@@ -24,11 +24,12 @@ const wide:Key[]=[
   [33.3,0,22,2,0,4.2,centre,44],
   [34.6,0,5.5,-12,0,6.5,centre,45],
   [37,0,3.3,-20,0,6.7,-52,42],
-  // While the names roll the camera looks up, and they rise out of the river.
+  // While the names roll the camera looks up, and they rise out of the river. It
+  // comes down again as the last of them climbs, so the picture is never empty.
   [51.2,0,3.3,-20,0,6.7,-52,42],
   [55.6,0,3.3,-20,0,12.7,-52,42],
-  [end-9,0,3.3,-20,0,12.7,-52,42],
-  [end-5.8,0,3.3,-20,0,6.7,-52,42],
+  [end-12.6,0,3.3,-20,0,12.7,-52,42],
+  [end-7.4,0,3.3,-20,0,6.7,-52,42],
   [end+30,0,3.3,-20,0,6.7,-52,42]
 ]
 const tall:Key[]=[
@@ -50,8 +51,8 @@ const tall:Key[]=[
   [37,0,3.9,-20,0,9.6,-52,58],
   [51.2,0,3.9,-20,0,9.6,-52,58],
   [55.6,0,3.9,-20,0,18.2,-52,58],
-  [end-9,0,3.9,-20,0,18.2,-52,58],
-  [end-5.8,0,3.9,-20,0,9.6,-52,58],
+  [end-12.6,0,3.9,-20,0,18.2,-52,58],
+  [end-7.4,0,3.9,-20,0,9.6,-52,58],
   [end+30,0,3.9,-20,0,9.6,-52,58]
 ]
 // A smooth way through all keys: slopes as in a monotone spline, so that the

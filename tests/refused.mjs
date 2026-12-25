@@ -22,6 +22,17 @@ test('a device without graphics is asked once',()=>{
   gives=false;draw();assert.equal(said(),'flat');assert.ok(!waiting()&&!page.listeners)
   mock.timers.tick(60000);onceMore();see(false);assert.equal(said(),'');made=undefined
 })
+// Before any other stop: from the second one on it is known that there were graphics once.
+for(const [when,soon] of [['when they are back',true],['a second later',false]])test('whoever asks between the first loss and the return gets graphics '+when,async()=>{
+  const {graphics,again,waiting,guard}=await import('../src/overture/kept.ts?'+when),got=[]
+  const ask=()=>{got.push(graphics(canvas,{})?'3D':'flat');again(ask)}
+  guard(()=>{},()=>{});const ear=ears.pop(),tell=kind=>ear.dispatchEvent(new Event(kind,{cancelable:true}))
+  gives=true;ask();tell('webglcontextlost')
+  gives=false;ask();assert.deepEqual(got,['3D','flat']);assert.ok(waiting())
+  gives=soon;tell('webglcontextrestored')
+  if(!soon){assert.deepEqual(got,['3D','flat','flat']);gives=true;mock.timers.tick(1000)}
+  assert.equal(got.at(-1),'3D');assert.ok(!waiting()&&!page.listeners)
+})
 test('when all is well after a stop, nothing waits and nobody listens',()=>{
   gives=true;stop();assert.equal(said(),'prepare 3D');assert.ok(!waiting()&&!page.listeners)
   mock.timers.tick(60000);onceMore();see(true);see(false);assert.equal(said(),'')

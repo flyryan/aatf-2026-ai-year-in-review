@@ -19,7 +19,7 @@ try{
     const load=async p=>{const i=new Image();i.src='/'+p+'.webp';await i.decode();return i}
     const read=(t,w,h)=>{g.bindFramebuffer(g.FRAMEBUFFER,fb);g.framebufferTexture2D(g.FRAMEBUFFER,g.COLOR_ATTACHMENT0,g.TEXTURE_2D,t,0);const d=new Uint8Array(w*h*4);g.readPixels(0,0,w,h,g.RGBA,g.UNSIGNED_BYTE,d);return d}
     const sources=[['canvas, one strip',paint(200,60)],['canvas',paint(1000,407)],['canvas that is read',paint(1000,407,{willReadFrequently:true})],['large canvas',paint(2200,901)]]
-    for(const p of ['june/engine','june/coach','july/waterfront','ending/snow/sit','ending/landing/him'])sources.push([p,await load(p)])
+    for(const p of ['june/engine','june/coach','july/waterfront','ending/snow/sit','ending/landing/close-him'])sources.push([p,await load(p)])
     for(const [name,s] of sources){
       const w=s.naturalWidth??s.width,h=s.naturalHeight??s.height,t=g.createTexture();g.bindTexture(g.TEXTURE_2D,t)
       g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,true);g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);g.pixelStorei(g.UNPACK_COLORSPACE_CONVERSION_WEBGL,g.NONE);g.texImage2D(g.TEXTURE_2D,0,g.RGBA8,g.RGBA,g.UNSIGNED_BYTE,s)

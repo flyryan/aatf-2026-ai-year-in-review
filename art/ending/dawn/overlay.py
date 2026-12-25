@@ -1,7 +1,7 @@
 """The solids drawn over the painting: do they stand where the paint says?
    python art/ending/dawn/overlay.py PAINTING.png X Y W OUT.jpg [SHARE [upright]]   (X Y W: its box in units)
-With SHARE, over a frame of the film: where the light of that sun, straight through the two windows,
-must end on the desk and on the wall at the right. This is plain geometry and knows nothing of the
+With SHARE, over a frame of the film: where the light of that sun, straight through the window, must
+end on the desk, and where the shadows of its bars lie. This is plain geometry and knows nothing of the
 light that Blender made, so the two check each other."""
 import sys,cv2,numpy as np
 from model import *
@@ -20,20 +20,14 @@ for n,(v,q,smooth) in parts().items():
         if smooth and len(s)==2 and s[0]==s[1]:continue
         if min(d[a],d[b])>.05:cv2.line(i,*[tuple((np.clip(p[j],-9e3,9e3)*16).astype(int)) for j in(a,b)],c,2,cv2.LINE_AA,4)
 if len(sys.argv)>6:
-    upright=len(sys.argv)>7;fly=towards(*sun(float(sys.argv[6])));P=parts(upright);w=room['windows'];r=w['frame'];m=w['deep']/2
-    aside,down=-fly[0]/fly[1],fly[2]/fly[1]  # how far the light goes on its way through the depth of the wall
+    upright=len(sys.argv)>7;fly=towards(*sun(float(sys.argv[6]),upright));P=parts(upright);w=room['window'];r=w['frame'];m=corner[0]+w['deep']/2
+    aside,down=fly[1]/fly[0],fly[2]/fly[0]  # how far the light goes to the front and down, on a metre away from the wall
     px=lambda p:((seen(p)-[X,Y])*S*16).round().astype(int)
-    desk=[p for p in P['desk'][0][:len(back)+len(front)]];side=[corner,corner+up*3,corner+up*3-[0,1.1,0],corner-[0,1.1,0]]
-    for ground,far,axis,one in((desk,0.,2,None),(side,corner[0],0,0)):
-        clip=np.zeros(i.shape[:2],np.uint8);cv2.fillPoly(clip,[px(np.array(ground))],255,cv2.LINE_8,4);layer=i.copy()
-        for n,(v,q) in window(upright).items():
-            if 'bar' not in n or one is not None and not n.startswith('window %d'%one):continue
-            hit=v+fly*((far-v[:,axis])/fly[axis])[:,None];cv2.polylines(layer,[cv2.convexHull(px(hit))],True,(0,0,255),2,cv2.LINE_AA,4)
-        for k,a in enumerate(w['each']):
-            if one not in(None,k):continue
-            # The light ends at the frame, or at an edge of the wall outside or inside of it.
-            lo,hi=a['from']+max(r,m*aside),a['to']-max(r,m*aside);z0,z1=w['sill']+max(r,m*down),w['top']-max(r,m*down)
-            v=np.array([(lo,m,z0),(hi,m,z0),(hi,m,z1),(lo,m,z1)])
-            hit=v+fly*((far-v[:,axis])/fly[axis])[:,None];cv2.polylines(layer,[px(hit)],True,(0,220,255),2,cv2.LINE_AA,4)
-        i[clip>0]=layer[clip>0]
+    clip=np.zeros(i.shape[:2],np.uint8);cv2.fillPoly(clip,[px(np.array(P['desk'][0][:len(back)+len(front)]))],255,cv2.LINE_8,4);layer=i.copy()
+    land=lambda v:v+fly*(-v[:,2]/fly[2])[:,None]
+    for n,(v,q) in window(upright).items():
+        if n.startswith(('window up','window across')):cv2.polylines(layer,[cv2.convexHull(px(land(v)))],True,(0,0,255),2,cv2.LINE_AA,4)
+    # The light ends at the frame, or at an edge of the wall outside or inside of it.
+    d=w['deep']/2;lo,hi=w['to']+max(r,d*aside),w['from']-max(r,d*aside);z0,z1=w['sill']+max(r,d*down),w['top']-max(r,d*down)
+    cv2.polylines(layer,[px(land(np.array([(m,lo,z0),(m,hi,z0),(m,hi,z1),(m,lo,z1)])))],True,(0,220,255),2,cv2.LINE_AA,4);i[clip>0]=layer[clip>0]
 cv2.imwrite(sys.argv[5],i,[1,88])

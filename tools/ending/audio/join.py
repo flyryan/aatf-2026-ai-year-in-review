@@ -50,11 +50,10 @@ def info(path):
     return dict(d["streams"][0], comment=d["format"].get("tags", {}).get("comment"))
 
 
-def decode(path, start=0., length=None):
-    """FFmpeg's decoder, from the beginning of the file."""
-    x = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-f", "f32le", "-ac", "2", "-"], stdout=subprocess.PIPE, check=True).stdout
-    x = np.frombuffer(x, "f4").reshape(-1, 2)
-    return x[round(start*sr):None if length is None else round((start+length)*sr)]
+def decode(path, a, b):
+    """FFmpeg's decoder, from the beginning of the file. Keeps samples a to b."""
+    x = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-af", f"atrim=start_sample={a}:end_sample={b}", "-f", "f32le", "-ac", "2", "-"], stdout=subprocess.PIPE, check=True).stdout
+    return np.frombuffer(x, "f4").reshape(-1, 2)
 
 
 def apple(path, around, reach=400):
@@ -98,16 +97,17 @@ def main(source="Handles", length=duration, name="review.m4a"):
     assert float(after["start_time"]) == 0 and abs(float(after["duration"])-START-length) < .022, after
     print(f"packets: {len(a)} of December, untouched, then {len(b)} of the ending. {after['duration']} s")
     # What comes out at the joint, against December before it and the print after it.
-    ref = decode(december)
-    for by, (y, start) in (("FFmpeg", (decode(new), 0)), ("Apple", apple(new, JOINT))):
-        want, i = ref[JOINT*PACKET-sr:JOINT*PACKET], JOINT*PACKET-start
+    here = JOINT*PACKET
+    ref, near_by = decode(december, here-sr, here), here-4*sr
+    for by, (y, start) in (("FFmpeg", (decode(new, near_by, here+4*sr), near_by)), ("Apple", apple(new, JOINT))):
+        want, i = ref, here-start
         want = np.concatenate((want, x[RUN*PACKET:RUN*PACKET+sr])).astype(float)
         off = min(range(-2200, 2201, 1), key=lambda k: np.abs(y[i-600+k:i+600+k].astype(float)-want[sr-600:sr+600]).sum())
         e = (y[i-sr+off:i+sr+off]-want).reshape(-1, 480, 2).std(axis=(1, 2))
         e = 20*np.log10(e+1e-9)
         level = 20*np.log10(want.std())
         near = e[96:104].max()
-        print(f"{by}: offset {off} samples, music {level:.1f} dB, coding noise within 40 ms of the joint {near:.1f} dB, elsewhere at most {max(e[:90].max(), e[110:].max()):.1f} dB, length {len(y)/sr:.3f} s")
+        print(f"{by}: offset {off} samples, music {level:.1f} dB, coding noise within 40 ms of the joint {near:.1f} dB, elsewhere at most {max(e[:90].max(), e[110:].max()):.1f} dB")
         assert near < max(e[110:].max(), -30)+3, "the joint can be heard"
     os.replace(new, out/name)                               # nobody ever finds half a file
     if name == "review.m4a":

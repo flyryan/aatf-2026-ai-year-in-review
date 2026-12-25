@@ -27,10 +27,11 @@ export interface Card{
 }
 // Seconds for each card, on the beat. The tools stand for a moment, then they
 // are the first lines of the roll (roll.ts), and that has all the others.
-export const plan:readonly (readonly [string,number])[]=[['ryan',6.4],['astra',5.6],['claude',5.6],['tools',lasts.names-22.4],['source',4.8]]
-export const roll={from:19.2,to:lasts.names-4.8}
-// Above it the heading of a list waits until its last name has passed.
-export const heading=.050
+const news=6.4
+export const plan:readonly (readonly [string,number])[]=[['ryan',6.4],['astra',5.6],['claude',5.6],['tools',lasts.names-17.6-news],['source',news]]
+// The last card does not wait until the picture is empty: it takes over while
+// the last line of the roll is still at `rest`, in parts of the picture's height.
+export const roll={from:19.2,to:lasts.names-news,rest:.27}
 // Where type fades out above and comes up out of the light below, in parts of
 // the picture's height.
 export const edges=(phone:boolean)=>phone?[.066,.115,.845,.905] as const:[.066,.118,.82,.89] as const
@@ -59,6 +60,21 @@ export const turn=(card:Card,t:number)=>({show:sat((t-card.from+.08)/.30),gone:s
 export const sizes={
   ryan:{wide:{name:68,role:17,title:20,red:.032},phone:{name:36,role:14.5,title:16.5,red:.023}},
   model:{wide:{name:80,by:21,line:25},phone:{name:42,by:16,line:18}}
+}
+// How the cards of both models are set, in pixels: they begin at the same height
+// and are of one size. In a very wide picture the longest of them needs more
+// height than there is above the hill of covers. There both move up a little and
+// get a little smaller, so that the last line stands where it does at 16:9.
+const foot=.5985,highest=.075
+export function modelAt(w:number,h:number,rows:number,breaks:number){
+  const phone=w/h<1,size=sizes.model[phone?'phone':'wide'],lay=(u:number)=>{
+    const big=size.name*u,line=size.line*u,step=line*1.36,gap=line*(phone?.95:.85)
+    // From the top of the name to the lowest letter, and from there to its base.
+    const cap=big*.73,by=big*.52,first=by+big*(phone?.62:.6)
+    return {big,by:size.by*u,line,step,gap,cap,byAt:by,first,tall:cap+first+rows*step-step*.3+breaks*gap+line*.22}
+  }
+  const u=unit(w,h),H=Math.round(h*(phone?.61:.60)),k=Math.min(1,(foot-highest)*h/lay(u).tall),q=lay(u*k)
+  return {...q,top:phone?H*.235+q.big*.8:Math.min(H*.16+q.big*.8,foot*h-q.tall+q.cap)}
 }
 const site='news.aatf.ai'
 export const promise='2027, one day at a time.'
@@ -118,14 +134,15 @@ export function* paintCard(card:Card,w:number,h:number,{badge,logo}:Marks,now:bo
     put(site,mid,q.base,'900 Gotham',q.big,gold,'center',-.012)
     put(promise,mid,q.next,'700 Gotham',(phone?20.5:28)*u,cream)
   }else if(card.head){
-    const lines=card.lines!,size=sizes.model[phone?'phone':'wide'],big=size.name*u,small=size.line*u,step=small*1.36,gap=small*(phone?.95:.85)
-    const rows=lines.map(l=>phone?wrap(c,l.replace('|',' '),font('500 Work',small),w*.88):l.split('|'))
-    // Both cards of this kind begin at the same height.
-    let y=H*(phone?.235:.16)+big*.8
-    put(card.head.name,mid,y,'900 Gotham',big,cream,'center',-.015)
-    y+=big*.52;put(card.head.by!,mid,y,'600 Jet',size.by*u,gold)
-    y+=big*(phone?.62:.6)
-    for(const r of rows){for(const s of r){y+=step;put(s,mid,y-step*.3,'500 Work',small,cream)}y+=gap}
+    const small=sizes.model[phone?'phone':'wide'].line*u,rowsOf=(lines:string[])=>lines.map(l=>phone?wrap(c,l.replace('|',' '),font('500 Work',small),w*.88):l.split('|'))
+    // The longest card of this kind sets the size and the height of them all.
+    const all=cards.filter(k=>k.lines).map(k=>rowsOf(k.lines!)),count=(r:string[][])=>r.flat().length*100+r.length
+    const most=all.reduce((a,b)=>count(b)>count(a)?b:a),q=modelAt(w,h,most.flat().length,most.length-1)
+    let y=q.top
+    put(card.head.name,mid,y,'900 Gotham',q.big,cream,'center',-.015)
+    put(card.head.by!,mid,y+q.byAt,'600 Jet',q.by,gold)
+    y+=q.first
+    for(const r of rowsOf(card.lines!)){for(const s of r){y+=q.step;put(s,mid,y-q.step*.3,'500 Work',q.line,cream)}y+=q.gap}
   }else{
     const list=card.entries!,cols=phone?1:card.columns!,tiny=card.id!=='tools'
     const role=(phone?14.5:20)*u,name=(tiny?phone?20.5:28:phone?29:42)*u,by=(phone?14.5:20)*u,lead=name*1.2

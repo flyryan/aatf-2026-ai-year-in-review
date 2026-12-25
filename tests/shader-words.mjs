@@ -61,10 +61,10 @@ test('No shader uses a word as a name that GLSL keeps for itself',()=>{
 
 test('The words that would stop a scene are noticed, and good shaders pass',()=>{
   // The room of the landing, once with the name that stopped the ending in Safari.
-  const room=shaders.filter(s=>s.at.startsWith('src/ending/landing/long.ts')&&/\barms\b/.test(s.text))
+  const room=shaders.filter(s=>s.at.startsWith('src/ending/landing/long.ts')&&/\bcoloured\b/.test(s.text))
   assert.equal(room.length,1)
   assert.deepEqual(faults(room[0].text),[])
-  assert.deepEqual(faults(room[0].text.replace(/\barms\b/g,'cast')),['cast'])
+  assert.deepEqual(faults(room[0].text.replace(/\bcoloured\b/g,'cast')),['cast'])
   assert.deepEqual(faults('void main(){float flat=1.;}'),['flat'])
   assert.deepEqual(faults('uniform sampler2D day,night,smooth;'),['smooth'])
   assert.deepEqual(faults('vec3 light(vec3 input){return input;}'),['input'])

@@ -54,7 +54,7 @@ test('the release carries every file of the ending, and none that nobody asks fo
     const come=[...files.open,...files.dawn].filter(f=>fits(f,aspect))
     assert.ok(come.every(f=>!/open\/(wide|tall)-/.test(f)||f.includes('open/'+kind+'-')))
     assert.deepEqual(come.filter(f=>files.dawn.includes(f)),files.dawn.filter(f=>!/dawn\/(wide|tall)/.test(f)||f.includes('dawn/'+kind)))
-    assert.equal(come.filter(f=>f.includes('dawn/'+kind)).length,6)
+    assert.equal(come.filter(f=>f.includes('dawn/'+kind)).length,7)
   }
   assert.ok(later.every(f=>f.startsWith('ending/films/')))
 })

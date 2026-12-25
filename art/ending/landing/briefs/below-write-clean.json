@@ -1,0 +1,9 @@
+{
+ "prompt": "Use: one cut-out cel of a hand-inked 2D animated film, seen from straight above. Reference 1 is the finished cel: a cartoon skunk's LEFT arm from below, the back of the paw up, writing with a short red pencil.\n\nGive back reference 1 LINE FOR LINE, at the same place and size to the pixel: the same outline, the same fingers, the same thumb, the same pencil, the same circuit lines, the same colours, equally dark. ONLY ONE thing changes: on the back of the paw, below the base of the thumb, there is a faint flat patch with straight edges and hard corners, a little lighter than the fur around it. It goes. In its place the dark fur runs on without a seam from the back of the paw into the base of the thumb, softly shaded and round, with three or four short fine fur strokes along the form.\n\nBackground: true transparent alpha everywhere around the arm and in every gap between fingers. No desk, no paper, no cast shadow, no glow, no border, no text, no second arm.",
+ "refs": [
+  "working/ending/build/landing/masters/below-write-1.png"
+ ],
+ "ratio": "2:3",
+ "resolution": "4K",
+ "transparent": true
+}

@@ -8,7 +8,9 @@ import {cut,whole} from '../../glass/cut.ts'
 // for the picture.
 export class Unpacked{
   private held=new Map<HTMLImageElement,(t:number)=>void>()
-  get empty(){return !this.held.size}
+  holds(images:readonly HTMLImageElement[]){return images.every(im=>this.held.has(im))}
+  // One of them is not needed any more.
+  drop(image:HTMLImageElement){this.held.get(image)?.(-1e9);this.held.delete(image)}
   // From here on whoever draws them takes the files again.
   close(){for(const update of this.held.values())update(-1e9);this.held.clear()}
   // Chrome shrinks a picture by steps of two and keeps the step it needed first. For

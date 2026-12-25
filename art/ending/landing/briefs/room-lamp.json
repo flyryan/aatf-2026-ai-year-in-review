@@ -1,0 +1,10 @@
+{
+ "prompt": "Use: the same background painting for a hand-inked 2D animated film, one second earlier. Reference 1 is the finished painting of the room at night with the desk lamp OFF. Give back the SAME painting at the same size, LINE FOR LINE, every object at exactly the same place, with ONE change: the brass desk lamp is ON.\n\nReference 2 shows the light it gives; match its colours and its darkness: the bulb and the inside of the shade glow warm white, a soft cone of golden light falls on the monitor's top, the keyboard and the desk top in front of it and around the lamp's foot, and fades softly to all sides; the wall behind lamp and monitor has a faint warm glow close to the lamp and is deep dark teal-blue elsewhere; the desk is warm red-brown wood in the light. The left end of the desk, the floor and the lower parts sink into dark shade.\n\nThe window is untouched: the same dark navy sky, the same houses, the same small lit windows, the same snow, the same frame and sill. No reflections and no light streaks in the glass. The floor and the wall below the window are plain as in reference 1, without a skirting board. The monitor stays switched off.\n\nSame confident dark ink outline, same soft gouache shading. No people, no animals, no stool, no paper on the desk, no curtains, no fireworks, no text, no border, no seam. No second window: the wall left of the lamp stays plain.",
+ "refs": [
+  "working/ending/build/landing/refs/room-dark.png",
+  "working/ending/build/landing/refs/room-lamp-mood.png"
+ ],
+ "ratio": "16:9",
+ "resolution": "4K",
+ "transparent": false
+}

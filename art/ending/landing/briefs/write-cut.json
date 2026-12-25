@@ -1,9 +1,0 @@
-{
-  "prompt": "Use: a cel of a hand-inked 2D animated film. Reference 1 is a finished shot. Give back ONLY the skunk and the stool he sits on, cut out of it: the SAME drawing at the same size and at exactly the same place in the frame, line for line, colour for colour, with the same warm lamp light on him. His far paw with the short red pencil, his flat near paw, his leg, foot and whole tail are complete; the pencil belongs to him. Everything that is not skunk or stool is gone: true transparent alpha there, also between arm and body and between the stool's legs. No desk, no page, no lamp, no monitor, no keyboard, no window, no wall, no shadow, no glow, no text, no border.",
-  "refs": [
-    "working/ending/build/landing/masters/write-2.png"
-  ],
-  "ratio": "1:1",
-  "resolution": "4K",
-  "transparent": true
-}

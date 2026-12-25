@@ -1,0 +1,10 @@
+{
+ "prompt": "Use: the same background painting for a hand-inked 2D animated film, at another time of day. Reference 1 is the finished painting of the room in the early morning. Give back the SAME painting at the same size, LINE FOR LINE, every object at exactly the same place: desk with its grain and legs, brass desk lamp with its cable, old blue-grey monitor, cream keyboard, the plain wall left of the lamp, the corner, the right-hand wall, the big window with its dark steel frame and bars, the pale sill board, every house of the snowy city. ONLY the light and the time of day change.\n\nNow it is a winter NIGHT and the desk lamp is OFF. Reference 2 shows the same desk in the dark in the finished film; match its mood, its colours and its darkness: everything in quiet deep blue; bulb and shade are dull, unlit brass; the monitor's glass is dark, switched off. All light comes from the window at the right: a soft, even, cool blue light lies on the sill, on the window's reveal, on the right end of the desk and on the right sides of keyboard, monitor and lamp, and fades softly to the left. One can still read every object. NO hard edges of light, no bright patches and no shadows of the window's bars on desk, wall or floor: the film adds those later.\n\nBehind the window it is deep night: a dark navy-blue sky, clear, lighter just above the roofs, the city in quiet dark blue with small warm lit windows, the snow on the roofs a dim blue-grey.\n\nThe sill board INSIDE the room is bare, without snow; snow lies only outside, on the roofs and on the outer ledges of the bars. Same confident dark ink outline, same soft gouache shading. No people, no animals, no stool, no paper on the desk, no curtains, no fireworks, no text, no border, no seam. No second window: the wall left of the lamp stays plain.",
+ "refs": [
+  "working/ending/build/landing/refs/room-shade.png",
+  "working/ending/build/landing/refs/long-night.png"
+ ],
+ "ratio": "16:9",
+ "resolution": "4K",
+ "transparent": false
+}

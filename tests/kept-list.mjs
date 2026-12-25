@@ -18,9 +18,6 @@ const reasons={
     september/feature.ts Feature.c Feature.frame · opus/film.ts Opus.c Opus.canvas · astra/feature.ts Astra.c · astra/score/view.ts openScore.canvas
     windmill/play.ts mountGame.canvas mountGame.c · august/hand-ink.ts renderer.c · gallery.ts Orbit.canvas · stage/screen.ts c
     ending/credits.ts Credits.canvas · ending/reel.ts Ending.page Ending.screen Alone.stage Alone.screen · ending/landing/index.ts Film.c`,
-  'The old closing scene, which is about to be replaced. The new one lets go of them.':`
-    ending/landing/bend.ts Bend.frame · ending/landing/room.ts Room.face · ending/landing/grasp.ts casts flatOne
-    ending/landing/hand.ts left · ending/landing/macro.ts close · ending/landing/mood.ts head grain`,
   'Every picture fills all of it, with pixels or one plain colour, which suffers no harm on an old canvas.':`
     april/glove.ts buffer · january/plume.ts Plume.buf · riemann/mist.ts painting
     ending/landing/bend.ts off`,
@@ -33,7 +30,7 @@ const reasons={
     september/canvas-atrium.ts CanvasAtrium.image · september/canvas-hall.ts Pool.wide Pool.fine Pool.texture CanvasHall.image CanvasHall.light
     september/canvas-river.ts CanvasRiver.mirror CanvasRiver.sky · riemann/city.ts Airborne.canvas
     opus/film.ts Opus.behind · opus/arrival.ts Sheet.canvas Sheet.texture · opus/stage.ts Stage.canvas decode.bitmap
-    ending/landing/page.ts Page.covers`,
+    ending/landing/page.ts Page.covers Page.old Page.backs · ending/landing/rake.ts Rake.lit`,
   'Its 3D canvas hears of the stop itself. three.js makes the targets again, and the scene repaints what lies on the card.':`
     astra/feature.ts Astra.desk · astra/lens.ts Lens.mirror Lens.exposure Lens.targets · astra/night.ts Night.canvas · astra/reel.ts Reel.label
     overture/vortex.ts Vortex.context Vortex.canvas`,

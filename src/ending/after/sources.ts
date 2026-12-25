@@ -1,14 +1,17 @@
 import recordings from './recordings.json' with {type:'json'}
 
-// The complete credits. The last pictures name everyone briefly and say that the
-// rest is under Sources. The wording for the voices is part of their licence:
-// makers, year, licence with its link, where it comes from and what we changed.
+// The complete credits: what, who, and where the screen gives less than this page
+// does, its short form (names/roll.ts). The wording for the voices is part of their
+// licence: makers, year, licence with its link, where it comes from and what we changed.
 const plain=(s:string)=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')
 const out=(href:string,text:string)=>`<a target="_blank" rel="noopener noreferrer" href="${plain(href)}">${plain(text)}</a>`
 export const news='https://news.aatf.ai/'
 const zero=out('https://creativecommons.org/publicdomain/zero/1.0/','CC0 1.0'),open=out('https://openfontlicense.org/','SIL Open Font License 1.1')
 const people=new Set((recordings as string[][]).map(r=>r[1])).size
-export const rows:readonly (readonly [string,string])[]=[
+export const field=['Field recordings',`${recordings.length} recordings by ${people} people on ${out('https://freesound.org/','Freesound')} and ${out('https://bigsoundbank.com/','BigSoundBank')}, all ${zero}.`] as const
+const gotham='Gotham by '+out('https://www.typography.com/','Hoefler&Co.'),three=out('https://threejs.org/','three.js'),mit=out('https://github.com/mrdoob/three.js/blob/r182/LICENSE','MIT License')
+const faces=[['https://github.com/weiweihuanghuang/Work-Sans','Work Sans'],['https://github.com/JetBrains/JetBrainsMono','JetBrains Mono'],['https://github.com/productiontype/Newsreader','Newsreader'],['https://github.com/googlefonts/caveat','Caveat'],['https://github.com/googlefonts/AntonFont','Anton']].map(([a,b])=>out(a,b)).join(', ')+' and '+out('https://github.com/jpt/barlow','Barlow Condensed')
+export const rows:readonly (readonly [what:string,who:string,short?:string])[]=[
   ['Every story',out(news,'AI News Daily, news.aatf.ai')],
   ['Idea, choice of stories, direction, final word','Ryan Duff'],
   ['Film, code, animation and score','GPT-6.3 Astra by OpenAI, from the opening through December’s first full cut. Claude Opus 5.6 by Anthropic from December 22 on, including June’s railway yard, six longer December stories, the landing and the credits.'],
@@ -27,14 +30,15 @@ export const rows:readonly (readonly [string,string])[]=[
   ['Notification sound',out('https://www.youtube.com/watch?v=b8HbliNN3Gw','Sound Wala, Twitter Notifications')],
   ['Spoken lines in October',`${out('https://huggingface.co/hexgrad/Kokoro-82M','Kokoro-82M')}, Apache License 2.0, and ${out('https://github.com/espeak-ng/espeak-ng','eSpeak NG')}.`],
   ['Handwriting in the paper town','<span data-writers>Quotations from 133 works, in 51 handwriting typefaces.</span>'],
-  ['Typefaces',`Gotham by ${out('https://www.typography.com/','Hoefler&Co.')} Under the ${open}: ${[['https://github.com/weiweihuanghuang/Work-Sans','Work Sans'],['https://github.com/JetBrains/JetBrainsMono','JetBrains Mono'],['https://github.com/productiontype/Newsreader','Newsreader'],['https://github.com/googlefonts/caveat','Caveat'],['https://github.com/googlefonts/AntonFont','Anton']].map(([a,b])=>out(a,b)).join(', ')} and ${out('https://github.com/jpt/barlow','Barlow Condensed')}.`],
-  ['Drawn with',`${out('https://threejs.org/','three.js')}. Copyright © 2010–2025 three.js authors, ${out('https://github.com/mrdoob/three.js/blob/r182/LICENSE','MIT License')}.`]
+  ['Typefaces',`${gotham} Under the ${open}: ${faces}.`,`${gotham}, ${faces}`],
+  // The years are those in the notice of the version we ship.
+  ['Drawn with',`${three}. Copyright © 2010–2025 three.js authors, ${mit}.`,`${three}, ${mit}`]
 ]
 export const credits=`
 <section class="full" id="credits" aria-labelledby="fullCredits">
 <h3 id="fullCredits">Credits</h3>
 <dl>${rows.map(([what,who])=>`<dt>${what}</dt><dd>${who}</dd>`).join('')}
-<dt>Field recordings</dt><dd>${recordings.length} recordings by ${people} people on ${out('https://freesound.org/','Freesound')} and ${out('https://bigsoundbank.com/','BigSoundBank')}, all ${zero}.
+<dt>${field[0]}</dt><dd>${field[1]}
 <details><summary>All ${recordings.length} recordings</summary><ul>${(recordings as string[][]).map(([title,who,url])=>`<li>${out(url,title)} by ${plain(who)}</li>`).join('')}</ul></details></dd></dl>
 </section>`
 

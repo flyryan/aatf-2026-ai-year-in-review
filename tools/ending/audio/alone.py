@@ -37,7 +37,7 @@ def main():
         return desk_.signal.sosfilt(low, x, axis=0).astype("f4")
     # As loud as in the long version, where the violin is counted too.
     trim = gain(desk_.TARGET["landing"]-loudness(desk_.window(balance(stems["red"]+stems["gold"]), "landing"))[0])
-    music = balance(stems["gold"])*trim
+    music = balance(stems["gold"])*trim*desk_.ride(desk_.RIDE["landing"])
     carry = np.zeros_like(music)
     nxt = read(root/"working/december/audio/Next.wav", 2)
     carry[:len(nxt)] = nxt
@@ -56,6 +56,7 @@ def main():
         a, b = frames(pre+1), frames(pre+SAME)
         off = np.abs(long[a:b]-out[a:b]).max()
         print(f"against the long version up to the glow: at most {20*np.log10(off+1e-9):.0f} dB")
+        assert off < gain(-55), "the landing is not the same in both versions"
     except FileNotFoundError:
         pass
     print(f"last five seconds {loudness(out[frames(pre+LENGTH-5):frames(pre+LENGTH)])[0]:.1f} LUFS")

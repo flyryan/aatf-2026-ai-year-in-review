@@ -1,0 +1,9 @@
+{
+ "prompt": "Use: one cut-out cel of a hand-inked 2D animated film: a cartoon skunk's LEFT arm seen from straight above, lying level, the paw at the left, the arm running off the right border.\nReference 1 is the layout of the pose before. Paint the next one: the paw has let go of something small that lay between thumb and first finger, and lifts off. It stays at the same place and has the same size, but it OPENS: the thumb swings away from the fingers, upwards in the picture, so that the gap between thumb and first finger is about twice as wide and round at its root; the three fingers stretch a little and spread a little, with narrow open gaps between their tips. There is NO pencil. Where paw and forearm meet, just left of the small rings, a vertical seam and a small step in the outline go: one fur, one outline.\n\nWhat stays to the pixel: the whole forearm from the small rings at the wrist to the right border, with its outline, tufts, fur, rims and circuit lines, at the same place and size.\nThe paw: exactly THREE short plump fingers and ONE thumb, no nails, no claws, no pads, no creases or wrinkles. We look at the BACK of the paw, never into the palm. Near-black charcoal fur as in the reference, thin warm highlights where they are now, a cold dark blue rim at the edges, near-black ink outline of even weight, a few small fur tufts at the edges.\n\nBackground: true transparent alpha everywhere, also in every gap between fingers. No desk, no paper, no cast shadow, no glow, no border, no text, no second arm.",
+ "refs": [
+  "working/ending/build/landing/guides/below-own-free.png"
+ ],
+ "ratio": "21:9",
+ "resolution": "4K",
+ "transparent": true
+}

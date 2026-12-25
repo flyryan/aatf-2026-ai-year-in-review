@@ -1,32 +1,39 @@
 import {type C,type Paints,ease,mix,sheet} from '../../overture/paint.ts'
 import {source} from '../../overture/plates.ts'
-import {guard} from '../../overture/kept.ts'
+import {afresh,again,guard,waiting} from '../../overture/kept.ts'
 import type {Step} from '../../overture/shaders.ts'
 import type {MakeLanding,LandingFilm,LandingKit} from '../station.ts'
 import times from '../../previously/times.json' with {type:'json'}
 import {alone,landing as lasts,start} from '../timing.ts'
-import {cues,lamp,says} from './times.ts'
-import {Page,above,dot,dotSize,dots,forgetDots,prepareDots,size,specks} from './page.ts'
-import {drawHand,drawLeft,forgetLeft,hand,prepareLeft} from './hand.ts'
-import {brace,forgetPaws,prepareBrace,shadows} from './grasp.ts'
-import {Room,type RoomArt,placement,resting,wide} from './room.ts'
+import {asleep,cues,lamp,says} from './times.ts'
+import {Page,above,dot,dotSize,dots,pageAt,prepareDots,size} from './page.ts'
+import {Leaf,goes,high} from './leaf.ts'
+import {drawLeft,forgetLeft,grown,hand,other,prepareLeft,setHand,setOther} from './hand.ts'
+import {Paws,armFiles} from './arms.ts'
+import {type On,Shade,forgetPencil} from './shade.ts'
+import {Room,type RoomArt,resting,wide} from './room.ts'
 import {Glass} from '../../glass/glass.ts'
-import {Rake} from './rake.ts'
-import {Macro,ember,forgetWax,last,prepareWax,wax} from './macro.ts'
+import {Rake,breathing} from './rake.ts'
+import {Macro,ember,last,prepareWax,wax} from './macro.ts'
 import {now} from './slice.ts'
-import {dust,forgetHead,hum,leaning,passing,turnHead,warmth} from './mood.ts'
-import {Window,type WindowArt,starVertex} from './window.ts'
-import {Long,longFiles} from './long.ts'
+import {dust,hum,warmth} from './mood.ts'
+import {Window,starVertex,windowFiles} from './window.ts'
+import {Long,roomFiles} from './long.ts'
+import {Him,himFiles} from './him.ts'
+import {Cast,follows} from './cast.ts'
+import {limbs} from './limbs.ts'
+import {leant} from './seat.ts'
 import {Unpacked} from './unpack.ts'
+import {Supply} from './supply.ts'
 import {Bend} from './bend.ts'
 import {glow,open} from './alone.ts'
+import {Lying} from './fly.ts'
+import {board,flat,flight,hanging,invert,mul,standing,type Way,way} from './space.ts'
 
 export const files={
-  near:'ending/landing/near.webp',tail:'ending/landing/tail.webp',sweep:'ending/landing/sweep.webp',empty:'may/empty-keys.webp',photo:'previously/happy-new-year.jpg',
-  desk:'overture/desk.webp',stock:'overture/stock.webp',crest:'brand/aatf.webp',
-  city:'ending/landing/window.webp',him:'ending/landing/him.webp',key:'ending/landing/key.webp',eyes:'ending/landing/eyes.webp',lids:'ending/landing/lids.webp',
-  eyeMap:'ending/landing/eye-map.webp',cityPanes:'ending/landing/panes.webp',parts:'ending/landing/parts.webp',shadow:'ending/landing/shadow.webp',arm:'ending/landing/tap-arm.webp',behind:'ending/landing/tap-back.webp',
-  ...longFiles
+  near:'ending/landing/near.webp',photo:'previously/happy-new-year.jpg',
+  desk:'ending/landing/desk.webp',stock:'overture/stock.webp',crest:'brand/aatf.webp',
+  ...roomFiles,...himFiles,...armFiles,...windowFiles
 }
 type Name=keyof typeof files
 
@@ -45,7 +52,17 @@ class Film implements LandingFilm{
   private page!:Page
   private inside!:Room
   private long!:Long
+  private him!:Him
+  private cast!:Cast
+  private lying!:Lying
+  private leaf!:Leaf
+  private paws!:Paws
+  private shade!:Shade
+  private tube?:{key:string,c:C,texture:WebGLTexture}
   private glass!:Glass
+  // The tube has a canvas of its own. On a shared one its size changed twice a
+  // picture, and Safari waited for that at the join.
+  private tubes!:Glass
   private rake!:Rake
   private macro!:Macro
   private bend!:Bend
@@ -53,32 +70,75 @@ class Film implements LandingFilm{
   private ready=false
   private phone?:boolean
   private unpacked=new Unpacked()
+  private supply?:Supply
+  private low=typeof matchMedia!=='undefined'&&matchMedia('(prefers-reduced-motion:reduce)').matches
   private filling?:Generator<Step>
   private watching?:ReturnType<typeof setTimeout>
   private gone=false
-  private again?:Generator<Step>
+  // What frameAt was last asked for, whether it could draw it or not.
+  private last=0
+  private failed=false
+  private mending?:ReturnType<typeof setTimeout>
   private seen={t:-1,at:-1e9}
   private resting?:ReturnType<typeof setTimeout>
   constructor(private kit:LandingKit){this.c=kit.canvas.getContext('2d',{alpha:false})!;here=this;listen()}
-  // Safari stopped its graphics process: everything painted ahead is empty. The
-  // frames themselves rebuild it, a few steps in each.
-  lost(){this.unpacked.close();this.ready=false}
+  // The browser stopped its graphics process: everything painted ahead is empty.
+  lost(){this.building?.return(undefined);this.building=undefined;this.pack();this.ready=false}
+  private pack(){this.filling?.return(undefined);this.filling=undefined;this.unpacked.close();this.supply?.close()}
   back(){
-    if(this.gone||!this.page)return
-    this.glass.dispose();forgetPaws();forgetHead();forgetWax();forgetDots();forgetLeft();this.phone=undefined
-    this.again=this.prepare()
+    // Without a glass it has not begun yet, or could not: then this is another try.
+    if(this.gone||!this.glass&&!this.failed)return
+    this.failed=false;this.glass?.dispose();this.tubes?.dispose();this.tube=undefined;this.phone=undefined
+    this.building=this.build(Math.max(0,this.last));this.mend(0)
+  }
+  // While the film plays, its frames build everything again, a few steps in each. A
+  // paused film asks for none, so it goes on by itself, for as long as somebody sees it.
+  private mend(ms:number){
+    clearTimeout(this.mending)
+    this.mending=setTimeout(()=>{
+      if(this.gone||this.failed||this.kit.canvas.hidden)return
+      const step=this.some(8)
+      if(this.ready)this.frameAt(this.last,this.low);else this.mend(step==='wait'?4:0)
+    },ms)
+  }
+  private some(ms:number){
+    let step:Step='work'
+    for(const start=performance.now();!this.ready&&step==='work'&&performance.now()-start<ms;)step=this.advance()
+    return step
+  }
+  // Until the graphics are back there is nothing to do but wait.
+  private advance():Step{
+    if(!this.building)return 'wait'
+    try{
+      const {done,value}=this.building.next()
+      if(done)this.building=undefined
+      return done?'work':value
+    }catch(e){
+      this.failed=true;this.building=undefined
+      // After a stop the browser may refuse new graphics for a moment. kept.ts asks again.
+      if(again(()=>this.back())&&waiting())return 'wait'
+      throw e
+    }
   }
   // Whoever stops in the middle gets everything back.
-  *prepare():Generator<Step>{yield* this.building=this.build()}
+  // It is built for one second first: the start, or where somebody jumped to.
+  *prepare(t=0):Generator<Step>{
+    this.last=t;this.building=this.build(Math.max(0,t))
+    while(!this.ready&&!this.gone&&(!this.failed||waiting()))yield this.advance()
+  }
   private building?:Generator<Step>
-  private *build():Generator<Step>{
+  private *build(from:number):Generator<Step>{
     const glass=this.glass=new Glass()
-    this.rake=new Rake(glass);this.macro=new Macro(glass);this.bend=new Bend(glass);this.window=new Window(glass);this.long=new Long(glass)
+    this.rake=new Rake(glass);this.macro=new Macro(glass);this.bend=new Bend(this.tubes=new Glass());this.window=new Window(glass);this.long=new Long(glass);this.him=new Him(glass);this.cast=new Cast(glass);this.lying=new Lying(glass);this.leaf=new Leaf(glass);this.paws=new Paws(glass);this.shade=new Shade(glass)
+    this.lying.compile();yield 'work'
+    this.leaf.compile();this.paws.compile();this.shade.compile();yield 'work'
     this.rake.compile();yield 'work'
     this.macro.compile();yield 'work'
     this.bend.compile();yield 'work'
     this.window.compile();yield 'work'
     this.long.compile(starVertex);yield 'work'
+    this.him.compile();yield 'work'
+    this.cast.compile();yield 'work'
     let open=0
     for(const name of Object.keys(files) as Name[]){
       open++
@@ -89,7 +149,7 @@ class Film implements LandingFilm{
     while(open||!set)yield 'wait'
     const a=this.art
     this.page=new Page(a as unknown as Paints)
-    this.inside=new Room(a as unknown as RoomArt,this.long,this.bend)
+    this.inside=new Room(a as unknown as RoomArt,this.bend)
     this.resize(this.kit.canvas.width,this.kit.canvas.height)
     yield 'work'
     // The page is printed from two pictures. It needs them only now. The paper stays
@@ -97,47 +157,86 @@ class Film implements LandingFilm{
     const print=new Unpacked();let paper=false
     a.stock.decode().catch(()=>{}).then(()=>{paper=true})
     try{yield* print.open([a.crest]);while(!paper)yield 'wait';yield* this.fit()}finally{print.close()}
-    yield* shadows();prepareBrace();yield 'work';yield* turnHead(a.shadow)
-    yield* this.window.prepare({...a,night:a.city,lit:a.key,panes:a.cityPanes} as unknown as WindowArt)
-    yield* this.long.prepare(a)
-    for(const name of ['rake','paper','bent',...this.window.programs,...this.long.programs])while(!this.glass.ready(name))yield 'wait'
-    yield* this.unpacked.open(this.plates(),[this.art.arm,this.art.behind])
-    yield* this.proof()
+    yield* this.lying.prepare(a.desk)
+    this.inside.cutOut();yield 'work'
+    for(const name of ['rake','early','paper','bent','lying',...this.leaf.programs,...this.paws.programs,...this.shade.programs,...this.window.programs,...this.long.programs,...this.him.programs,...this.cast.programs])while(!(name==='bent'?this.tubes:this.glass).ready(name))yield 'wait'
+    yield* this.unpacked.open(this.plates())
+    const supply=this.supply=new Supply([...this.long.goods(a),...this.him.goods(a),...this.window.goods(a),...this.paws.goods(a)],exact)
+    yield* supply.open(this.moment(from))
+    // Somebody may have turned the phone since the page was printed, or turns it during the proof.
+    yield* this.fit();yield* this.proof();yield* this.fit()
     this.ready=true
   }
-  private plates(){const a=this.art;return [a.near,a.tail,a.empty,a.desk,a.arm,a.behind,a.photo,a.sweep]}
+  private plates(){return [this.art.desk,this.art.photo]}
   // The credits need the memory. While the landing isn't on, its paintings are
   // packed up again, and come back one strip a frame when somebody returns.
   private watch(){
-    if(this.watching)return
+    if(this.watching||exact)return
     this.watching=setTimeout(()=>{
       this.watching=undefined
       if(this.gone)return
-      if(this.kit.canvas.hidden)this.unpacked.close();else this.watch()
+      // Somebody who went back to December comes here again soon.
+      if(!this.kit.canvas.hidden||performance.now()-this.asked<3000){this.watch();return}
+      this.pack()
     },6000)
-    if(this.unpacked.empty)this.filling=this.unpacked.open(this.plates(),[this.art.arm,this.art.behind])
+  }
+  private asked=-1e9
+  // One small step towards what the second t shows, and then towards what comes after it.
+  private next(real:number):Step|undefined{
+    const supply=this.supply!,t=this.moment(real),soon=this.low?this.moment(real+1.5):t
+    if(!supply.whole(t))return supply.step(t,soon)
+    if(!this.unpacked.holds(this.plates()))this.filling??=this.unpacked.open(this.plates())
+    if(!this.filling)return supply.step(t,soon)
+    const {done,value}=this.filling.next()
+    if(done)this.filling=undefined
+    return done?'work':value
+  }
+  // The second that is shown at t.
+  private moment(t:number){
+    t=Math.max(0,this.kit.alone?t:Math.min(lasts,t))
+    return !this.low?t:this.kit.alone&&t>=cues.page.leave?alone:still(t)
+  }
+  // For the player, after a jump: whether all that it shows is there, and one small
+  // step towards it. While the film plays, every frame takes such steps by itself.
+  whole(t:number){return this.ready&&this.supply!.whole(this.moment(t))}
+  step(t:number):Step|undefined{
+    this.asked=performance.now();this.watch()
+    if(this.failed)return waiting()?'wait':undefined
+    return this.ready?this.next(t):this.advance()
   }
   // Every shader draws once where nobody sees it. The first time takes longest, and
   // whoever asks the card for anything meanwhile waits: so a picture lies between two.
   private *proof():Generator<Step>{
-    const {width:w,height:h}=this.kit.canvas,g=sheet(8,8),phone=w/h<1.01,m=new DOMMatrix()
-    this.rake.draw(g,w,h,30.4,m,phone,Math.min(1,1700/Math.max(w,h)));yield 'wait'
+    const {width:w,height:h}=this.kit.canvas,g=sheet(8,8),phone=w/h<1.01,m=new DOMMatrix(),at=standing(resting(w,h),w,h)
+    this.rake.draw(g,w,h,28.4,flat(m),phone,Math.min(1,1700/Math.max(w,h)));yield 'wait'
+    this.rake.over(g,w,h,cues.flashes[0].at+.1,flat(m),phone,Math.min(1,1700/Math.max(w,h)));yield 'wait'
     this.macro.draw(g,w,h,m,40);yield 'wait'
-    this.window.draw(g,w,h,38,false);yield 'wait'
+    this.window.draw(g,w,h,32,false);yield 'wait'
     this.inside.newYear(w,h,1.7,false,m);this.bend.hide();yield 'wait'
     this.bend.proof(w,h);yield 'wait'
-    this.long.room(g,w,h,30.4,new DOMMatrix([w/1700,0,0,w/1700,w*.45,0]));yield 'wait'
-    this.long.him(g,w,h,30.4,m,false);yield 'wait'
+    this.glass.size(w,h)
+    this.long.room(w,h,26.9,at,false);yield 'wait'
+    this.lying.page(w,h,at,phone,false);yield 'wait'
+    for(const what of ['shade','leaf'] as const){this.leaf.draw(g,w,h,(cues.leaf.lift+cues.leaf.settle)/2,phone,above(w,h),what);yield 'wait'}
+    this.leaf.free();this.paws.proof();yield 'wait'
+    this.him.draw(w,h,24.4,at,false,false);yield 'wait'
+    this.him.proof();yield 'wait'
+    this.cast.draw(w,h,21.6,at,false,0,limbs(21.6,false),this.long.at);yield 'wait'
   }
+  // What is printed for upright or wide only. Whoever turns the phone meanwhile gets the other one too.
   private *fit():Generator<Step>{
-    const phone=this.kit.canvas.width/this.kit.canvas.height<1.01
-    if(phone===this.phone)return
-    this.phone=phone
-    yield* this.page.bind(phone)
-    yield* prepareDots(phone);yield* prepareWax(phone)
-    prepareLeft(phone);yield 'work'
-    yield* this.rake.prepare(phone)
+    for(let phone=this.upright;phone!==this.phone;phone=this.upright){
+      this.phone=phone
+      yield* this.page.bind(phone)
+      this.page.before(phone);yield 'work'
+      yield* this.leaf.bind(this.page,phone)
+      yield* prepareDots(phone);yield* prepareWax(phone)
+      prepareLeft(this.art,phone);yield 'work'
+      yield* this.rake.prepare(phone)
+      yield* this.lying.bind(this.page,phone,c=>this.left(c,phone))
+    }
   }
+  private get upright(){return this.kit.canvas.width/this.kit.canvas.height<1.01}
   resize(w:number,h:number){
     if(this.kit.canvas.width!==w)this.kit.canvas.width=w
     if(this.kit.canvas.height!==h)this.kit.canvas.height=h
@@ -145,19 +244,22 @@ class Film implements LandingFilm{
     if(this.ready)now(this.fit())
   }
   frameAt(t:number,low:boolean){
-    if(this.again){
-      const start=performance.now()
-      while(performance.now()-start<10){const step=this.again.next();if(step.done){this.again=undefined;break}if(step.value==='wait')break}
-    }
+    this.last=t
+    if(!this.ready&&!this.failed)this.some(10)
     if(!this.ready)return
     this.bend.live=!low&&this.playing(t);this.bend.direct=!exact&&!low
-    this.watch();if(this.filling?.next().done)this.filling=undefined
-    t=Math.max(0,this.kit.alone?t:Math.min(lasts,t))
-    if(low)t=this.kit.alone&&t>=cues.page.leave?alone:still(t)
+    this.watch()
+    this.low=low
+    const real=t;t=this.moment(t)
+    const supply=this.supply!,start=performance.now(),late=!supply.shows(t)
+    for(let step:Step|undefined='work';step==='work'&&performance.now()-start<(late?10:2);)step=this.next(real)
+    // After a jump the picture from before stays until the new one is there.
+    if(late&&!supply.shows(t))return
     const {width:w,height:h}=this.kit.canvas,c=this.c
+    afresh(c)
     c.save();c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over'
     c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high'
-    if(t>=cues.window&&t<cues.back)this.window.draw(c,w,h,t,low)
+    if(t>=cues.close&&t<cues.back)this.window.draw(c,w,h,t,low)
     else this.desk(c,w,h,t,low)
     c.restore()
   }
@@ -178,63 +280,91 @@ class Film implements LandingFilm{
       if(performance.now()-this.seen.at<90)this.rest();else if(this.bend.live)this.frameAt(this.seen.t,false)
     },100)
   }
-  // Room and page are one place and one camera, as at 0:23.
+  // Room and page are one place and one camera, as at 0:23. In the room it stands still
+  // and only the frame moves over what it sees; to the page and back it flies; above the
+  // page it hangs, and there the page is drawn as sharp as it was a year ago.
   private desk(c:C,w:number,h:number,t:number,low:boolean){
-    const aspect=w/h,phone=aspect<1.01,[W,H]=size(phone),back=t>=cues.back
-    const room=this.inside,zoom=phone?1.071:1.159
-    const fit=Math.min(w/(W*(phone?1.16:1.25)),h/(H*1.27)),degrees=180/Math.PI
-    const base=above(w,h)
-    let paper:DOMMatrix,close:number
-    if(back){
-      // His eyes go down to the page, and on to the last dot he made.
-      const v=beyond(t,w,h,phone,fit*zoom,this.kit.alone);close=v.k
-      paper=new DOMMatrix().translate(w/2,h/2).rotate(v.roll*degrees).scale(v.k).translate(-v.x,-v.y)
-    }else{
-      const look=over(t,phone,W,H),mid=base.transformPoint({x:look.x,y:look.y});close=fit*zoom*look.z
-      paper=new DOMMatrix().translate(w/2,h/2).scale(look.z).rotate(look.roll*degrees).translate(-mid.x,-mid.y).multiply(base)
-    }
+    const phone=w/h<1.01,back=t>=cues.back,base=above(w,h),
+      // A picture that stands still shows the page from further up: all three dots are on it, upright too.
+      {paper,close}=hangs(low&&t<cues.page.dot?Math.min(t,cues.page.over-.8):t,w,h,this.kit.alone)
     // Down to the page, up again for the lamp, down along the willow's light.
-    const {leave,overhead}=cues.room,[rise,risen]=cues.rise,[sink,sunk]=cues.sink,book=placement(phone,aspect)
+    const {leave,overhead}=cues.room,[rise,risen]=cues.rise,[sink,sunk]=cues.sink
     const [from,to,up]=back?[cues.page.leave,cues.page.over,0]:t<rise?[leave,overhead,0]:t<sink?[rise,risen,1]:[sink,sunk,0]
-    const step=(a:number,b:number)=>{const u=low?+(t>=(up?from:to)):ease(mix(from,to,up?1-b:a),mix(from,to,up?1-a:b),t);return up?1-u:u}
-    const pan=step(0,1),angle=step(back?.25:.5,1)
-    const eye=room.eye(w,h,t)
-    const target=book.transformPoint({x:W/2,y:H/2}),overhead1=paper.multiply(book.inverse()),there=overhead1.transformPoint(target)
-    const near=close/Math.hypot(book.a,book.b),k=eye.k*(near/eye.k)**pan
-    let camera=new DOMMatrix().translate(w/2,h/2).scale(eye.k).translate(-eye.x,-eye.y)
-    if(pan>0){
-      // On the way up it makes room for his head, on the way down it leaves him at once.
-      const swing=4*pan*(1-pan)*(back||t<rise?0:t<sink?-1:1)
-      const px=mix(w/2+(target.x-eye.x)*eye.k,there.x,pan)+(phone?.17*w*swing:0),py=mix(h/2+(target.y-eye.y)*eye.k,there.y,pan)-(phone?0:.24*h*Math.min(0,swing))
-      camera=new DOMMatrix().translate(px,py).multiply(new DOMMatrix([mix(k,overhead1.a,angle),overhead1.b*angle,overhead1.c*angle,mix(k,overhead1.d,angle),0,0])).translate(-target.x,-target.y)
+    const jump=t>=(up?from:to)!==!!up?1:0,goes=low?{size:jump,swing:jump}:way(t,from,to,!!up),night=t>cues.lampOff
+    // The desk of the opening takes over while the view tips.
+    const wood=ease(.12,.85,goes.swing)
+    if(goes.size<1||goes.swing<1)this.scene(c,w,h,t,low,phone,paper,goes,wood)
+    else{
+      this.wood(c,w,h,phone,paper.multiply(base.inverse()))
+      const r=paper.multiply(base.inverse());c.save();c.transform(r.a,r.b,r.c,r.d,r.e,r.f);this.book(c,w,h,t,phone,back,paper,low);c.restore()
+      if(back)this.closer(c,w,h,t,paper,phone,close,low?1:ease(cues.page.over,cues.page.over+.7,t))
+      if(breathing(t))this.rake.over(c,w,h,t,invert(flat(paper)),phone,Math.min(1,1700/Math.max(w,h)))
+      if(night)this.rake.draw(c,w,h,t,invert(flat(paper)),phone,Math.min(1,1700/Math.max(w,h)))
     }
-    const at=pan<1?camera.multiply(book):paper,lit=lamp(t),night=lit<.999&&t>cues.lampOff,fine=Math.min(1,1700/Math.max(w,h))
-    const wood=step(.52,.95),paws=back?0:step(.51,.58)
-    const lay=(what:()=>void)=>{const r=at.multiply(base.inverse());c.save();c.transform(r.a,r.b,r.c,r.d,r.e,r.f);what();c.restore()}
-    // Painted room and opening's desk change over while the camera moves. By the
-    // lamp the desk comes over the room. In the dark it has its light first, and
-    // the room goes away over it: no moment is brighter than both.
-    if(night&&wood>0){lay(()=>this.wood(c,w,h,phone,1,true));if(wood<1)this.rake.draw(c,w,h,t,at.inverse(),phone,fine)}
-    if(pan<1)room.draw(c,w,h,t,camera,eye.k,low,this.news,night?1-wood:1,at.multiply(base.inverse()).multiply(this.sheet(w,h,phone)))
-    if(!night&&wood>0)lay(()=>this.wood(c,w,h,phone,wood,phone))
-    if(back||t>cues.room.wide*.45){
-      lay(()=>this.book(c,w,h,t,phone,back,paws,low))
-      if(back&&pan>.5)this.closer(c,w,h,t,at,phone,close)
-      if(night){
-        // The same light on the page, inside of its edges.
-        this.rake.draw(c,w,h,t,at.inverse(),phone,fine,1,wood<1)
-      }else if(!back&&t>cues.laid[1]&&wood>0)this.rake.draw(c,w,h,t,at.inverse(),phone,fine,wood)
+    if(!back){const level=lamp(t)*wood;warmth(c,w,h,level);if(!low){dust(c,w,h,t,level);if(level>0)hum(c,w,h,t,level)}}
+    this.inside.vignette(c,w,h,back||t>=cues.room.wide?1:ease(.8,cues.room.wide,t))
+  }
+  // The room under a camera that stands or flies. All of it comes from the card in one
+  // picture; only the tube, as long as the camera stands, has its own way between.
+  private scene(c:C,w:number,h:number,t:number,low:boolean,phone:boolean,paper:DOMMatrix,goes:Way,wood:number){
+    const {glass,long,him,lying,rake,inside:room}=this,eye=room.eye(w,h,t),stands=standing(eye,w,h),flies=goes.size>0
+    const camera=flies?flight(stands,hanging(paper,phone),goes,phone,w,h):stands
+    const scale=Math.min(1,2000/Math.max(w,h)),X=Math.round(w*scale),Y=Math.round(h*scale)
+    const sheet=above(w,h).inverse().multiply(this.sheet(w,h,phone)),toPage=invert(board(camera,phone))
+    const night=t>cues.lampOff,last=t<cues.leaf.settle,on=room.shows(t),caught=flies||t>=cues.rise[0]&&t<cues.keys,bang=breathing(t),bodies=bang?limbs(t,phone):[]
+    const send=()=>{c.save();c.setTransform(1,0,0,1,0,0);c.drawImage(glass.canvas,0,0,X,Y,0,0,w,h);c.restore()}
+    long.bare=ease(.86,1,goes.swing);long.tube=caught&&on||asleep(t)?this.caught(t,low):undefined;long.shines=caught
+    him.lever=long.at.lever1
+    glass.size(X,Y)
+    if(wood>0){
+      // The desk of the opening has its light first, and the painted one goes away over
+      // it: no moment is brighter than both.
+      const under=mul(invert(flat(sheet)),toPage)
+      lying.desk(w,h,under,part);if(bang)rake.breathes(w,h,t,toPage,phone);if(night)rake.pass(w,h,t,toPage,phone)
+      long.room(w,h,t,camera,flies,bodies,1-wood,under)
+    }else long.room(w,h,t,camera,flies,bodies)
+    lying.page(w,h,camera,phone,last,rake.mark(t,phone))
+    // The lamp's own light is in the paintings. From the first bang on, page and leaf take
+    // the light from outside under every camera.
+    if(bang)rake.breathes(w,h,t,toPage,phone,true)
+    if(night)rake.pass(w,h,t,toPage,phone,1,true)
+    // What he keeps from the lamp. It lies on all of that, and goes out with it.
+    if(goes.swing<.3&&t<cues.lampOff+.5){const {deep,moved}=leant(w,h,t,low);this.cast.draw(w,h,t,camera,flies,goes.swing,limbs(t,phone),long.at,flies?follows(camera,deep,moved):undefined)}
+    // Seen from above he would be a sheet of paper; then he is out of the picture. On the
+    // way back he sits where he will be, and the camera brings his paws in at its edge.
+    if(flies&&goes.swing<(t<cues.leaf.takes?.1:!phone&&w/h<1.6?.475:.41))him.draw(w,h,t,camera,true,low)
+    send()
+    if(flies)return
+    const m=new DOMMatrix([eye.k,0,0,eye.k,w/2-eye.x*eye.k,h/2-eye.y*eye.k])
+    c.save();c.transform(m.a,m.b,m.c,m.d,m.e,m.f)
+    room.sharp(c,t)
+    const edges={left:-m.e/eye.k-3,top:-m.f/eye.k-3,right:(w-m.e)/eye.k+3,bottom:(h-m.f)/eye.k+3}
+    if(!caught){if(on)room.glass(c,w,h,t,eye.k,edges,low,this.news);room.glow(c,t)}
+    c.restore()
+    glass.size(X,Y);glass.clear();him.draw(w,h,t,camera,false,low);send()
+  }
+  // From the first flight to the click the tube stands still, and in the last flight again.
+  // Its picture is taken once, as the camera saw it from its first place, and lies on the
+  // monitor from then on.
+  private caught(t:number,low:boolean){
+    const box=[250,86,300,268] as const,k=3,{width:w,height:h}=this.kit.canvas,news=t<cues.keys,key=[news?'news':'year',w,h].join()
+    if(this.tube?.key!==key){
+      const c=this.tube?.c??sheet(box[2]*k,box[3]*k),{gl}=this.glass,texture=this.tube?.texture??gl.createTexture()!
+      c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,c.canvas.width,c.canvas.height);c.setTransform(k,0,0,k,-box[0]*k,-box[1]*k)
+      this.inside.glass(c,w,h,news?cues.room.leave:cues.page.leave,k,{left:box[0],top:box[1],right:box[0]+box[2],bottom:box[1]+box[3]},low,this.news)
+      gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texture)
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE)
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c.canvas);gl.generateMipmap(gl.TEXTURE_2D)
+      for(const [n,v] of [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR]])gl.texParameteri(gl.TEXTURE_2D,n,v)
+      this.tube={key,c,texture}
     }
-    if(!back&&!low&&t>cues.scoot[2].start-.1){c.save();c.transform(at.a,at.b,at.c,at.d,at.e,at.f);passing(c,this.art.sweep,t,phone);c.restore()}
-    if(pan<1)room.him(c,w,h,t,camera,low,back||t<leave?1:1-step(.52,.59))
-    if(!back){const level=lit*wood;warmth(c,w,h,level);if(!low){dust(c,w,h,t,level);if(level>0)hum(c,w,h,t,level)}}
-    room.vignette(c,w,h,back||t>=cues.room.wide?1:ease(.8,cues.room.wide,t))
+    return {picture:{texture:this.tube.texture},box}
   }
   // From here on paper has fibres and wax has ridges.
-  private closer(c:C,w:number,h:number,t:number,at:DOMMatrix,phone:boolean,scale:number){
-    this.macro.draw(c,w,h,at.inverse(),scale)
+  private closer(c:C,w:number,h:number,t:number,at:DOMMatrix,phone:boolean,scale:number,level:number){
+    this.macro.draw(c,w,h,at.inverse(),scale,level)
     c.save();c.transform(at.a,at.b,at.c,at.d,at.e,at.f)
-    wax(c,phone,ease(2.6,4.6,scale*1080/Math.min(w,h)));if(this.kit.alone)ember(c,phone,glow(t))
+    wax(c,phone,level*ease(2.6,4.6,scale*1080/Math.min(w,h)));if(this.kit.alone)ember(c,phone,glow(t))
     c.restore()
   }
   // For the credits. The last picture is: page, three dots, and what is red.
@@ -243,33 +373,6 @@ class Film implements LandingFilm{
     const phone=w/h<1.01,{x,y,scale}=last(w,h),d=dots(phone)[2]
     c.save();c.translate(x,y);c.scale(scale,scale);c.translate(-d[0],-d[1])
     wax(c,phone,1,true)
-    c.restore()
-  }
-  // The whole room as he sits in it, with or without the book.
-  room(c:C,w:number,h:number,book=true){
-    const phone=w/h<1.01,t=cues.page.leave,eye=resting(w,h),camera=new DOMMatrix().translate(w/2,h/2).scale(eye.k).translate(-eye.x,-eye.y),room=this.inside
-    room.resize(c,w,h)
-    room.draw(c,w,h,t,camera,eye.k,true)
-    if(book){
-      const r=camera.multiply(placement(phone,w/h)).multiply(above(w,h).inverse())
-      c.save();c.transform(r.a,r.b,r.c,r.d,r.e,r.f);this.book(c,w,h,lasts,phone,true,0);c.restore()
-    }
-    room.vignette(c,w,h,1)
-    room.resize(this.c,this.kit.canvas.width,this.kit.canvas.height)
-  }
-  // The book from straight above in the page's own units, on whatever the
-  // canvas is set to. Clear around it, but for its shadow.
-  flat(c:C,phone:boolean){
-    const [w,h]=phone?[590,1280]:[1600,900],r=above(w,h).inverse()
-    c.save();c.transform(r.a,r.b,r.c,r.d,r.e,r.f);this.book(c,w,h,lasts,phone,true,0);c.restore()
-  }
-  // The book alone, on a clear canvas, exactly where the last picture has it.
-  // The credits lift it off the desk.
-  paper(c:C,w:number,h:number){
-    const phone=w/h<1.01,eye=resting(w,h),camera=new DOMMatrix().translate(w/2,h/2).scale(eye.k).translate(-eye.x,-eye.y)
-    const r=camera.multiply(placement(phone,w/h)).multiply(above(w,h).inverse())
-    c.save();c.transform(r.a,r.b,r.c,r.d,r.e,r.f)
-    this.book(c,w,h,lasts,phone,true,0)
     c.restore()
   }
   // The opening's desk under the opening's camera, and the lamp's warmth over
@@ -283,66 +386,89 @@ class Film implements LandingFilm{
     const im=this.art.desk,k=Math.max(w/(im.naturalWidth*.68),h/(im.naturalHeight*.636))
     return {W:im.naturalWidth*k,H:im.naturalHeight*k,x:w*.515,y:h*(phone?.467:.496),zoom:phone?1.071:1.159}
   }
-  private wood(c:C,w:number,h:number,phone:boolean,level:number,on:boolean){
+  private wood(c:C,w:number,h:number,phone:boolean,at:DOMMatrix){
     const im=this.art.desk,{W,H,x,y,zoom}=this.lies(w,h,phone)
-    c.save();c.globalAlpha*=level
+    c.save();c.transform(at.a,at.b,at.c,at.d,at.e,at.f)
     c.translate(x,y);c.scale(zoom,zoom);c.rotate(-.064);c.translate(-x,-y)
     c.drawImage(source(im),w/2-W*.47,h/2-H*.645,W,H)
-    // Where the film ends with the page, it lies high on a phone and the desk's
-    // picture stops above the lower edge. Mirrored there, the grain runs on. The
-    // mirror stands just above a knot that the picture's own edge cuts in two.
-    if(on){
-      const tall=H*part
-      c.translate(0,2*(h/2-H*.645+tall));c.scale(1,-1);c.drawImage(source(im),0,0,im.naturalWidth,im.naturalHeight*part,w/2-W*.47,h/2-H*.645,W,tall)
-    }
+    // Where the page lies high, or the camera is near the pencil, the desk's picture stops
+    // above the lower edge. Mirrored there, the grain runs on. The mirror stands just above
+    // a knot that the picture's own edge cuts in two.
+    const tall=H*part
+    c.translate(0,2*(h/2-H*.645+tall));c.scale(1,-1);c.drawImage(source(im),0,0,im.naturalWidth,im.naturalHeight*part,w/2-W*.47,h/2-H*.645,W,tall)
     c.restore()
   }
-  private book(c:C,w:number,h:number,t:number,phone:boolean,back:boolean,paws:number,low=false){
-    const r=dotSize(phone)
-    // His left paw lies on the corner next to him. It leaves when the right one
-    // goes to the paper, and comes back when that one is at the lamp.
-    const hold=back?0:t<18?1-ease(cues.wood[cues.wood.length-1]-.1,cues.paper[0]+.15,t):ease(cues.laid[1]+.3,cues.rise[0],t)*(1-ease(cues.word.first-.35,cues.word.clear+.1,t))
-    // In a still it is there or it isn't.
-    const shown=low&&hold<.5?0:hold
-    const b=above(w,h),place=dots(phone)
+  // What he leaves on it: three dots, and the pencil on the open leaf.
+  private left(c:C,phone:boolean){
+    for(const [i,[x,y]] of dots(phone).entries())dot(c,x,y,dotSize(phone),i,1)
+    drawLeft(c,this.art,phone)
+  }
+  private book(c:C,w:number,h:number,t:number,phone:boolean,back:boolean,paper:DOMMatrix,low=false){
+    const r=dotSize(phone),b=above(w,h),place=dots(phone),{leaf,paws,shade}=this,open=back||t>=cues.leaf.settle,moves=!low&&goes(t)
     c.save();c.transform(b.a,b.b,b.c,b.d,b.e,b.f)
-    this.page.lie(c,phone,Math.atan2(b.b,b.a))
-    for(const [i,[x,y]] of place.entries())dot(c,x,y,r,i,back||t>=cues.circles[i][1]?1:t<cues.circles[i][0]?0:.012+.988*(t-cues.circles[i][0])/(cues.circles[i][1]-cues.circles[i][0]))
-    if(back||t>=cues.laid[1])drawLeft(c,phone);else if(t>cues.room.leave)specks(c,t,phone,cues.room.leave)
-    if(shown>0&&paws>0){
-      const away=1-shown,[x,y]=phone?[318,455]:[590,352]
-      c.save();c.globalAlpha*=paws;brace(c,x+(phone?150:230)*away,y+(phone?260:250)*away,phone?.43:.505,-1.12+.10*away,away,t>=cues.rise[0])
-      c.restore()
-    }
-    if(!back&&paws>0){
-      const at=hand(t,phone)
-      if(at){c.save();c.globalAlpha*=paws;drawHand(c,at,phone);c.restore()}
-      if(!low||t<cues.rise[0])leaning(c,this.art.shadow,t,phone)
+    this.page.lie(c,phone,Math.atan2(b.b,b.a),open,open?1:moves?ease(cues.leaf.settle-.25,cues.leaf.settle,t):0)
+    if(!back)this.rake.bylamp(c,t,phone)
+    for(const [i,[x,y]] of place.entries())dot(c,x,y,r,i,back?1:grown(i,t))
+    if(back||t>=cues.laid[1])drawLeft(c,this.art,phone)
+    if(!back){
+      // Until the leaf stands its edge is between them: the thumb before the paper, all the
+      // rest behind it. From then on the paw lies on top.
+      const right=other(t,phone,pageAt(paper,w,h)),turning=(what:'shade'|'leaf')=>moves?leaf.draw(c,w,h,t,phone,paper,what):what==='leaf'&&!open?this.page.leaf(c,phone):undefined
+      if(!moves)leaf.free()
+      const left=hand(t,phone),eye=[...pageAt(paper,w,h),high(phone)],keeps=(side:'left'|'right',part:'all'|'thumb',on:On)=>shade.draw(c,w,h,paper,paws.meshes(side,part),paws.box(side),eye,on)
+      if(!left&&!right)shade.free()
+      turning('shade')
+      // First what it throws on the page, then on the leaf, for that is nearer.
+      const lift=right&&(right.on||right.thumb)?right.z:0
+      if(right){setOther(paws,t,right,phone);keeps('right','all',{lift,leaf:moves?leaf.seen?.shadow:undefined})}
+      if(right?.thumb)paws.draw(c,w,h,paper,'right','under')
+      turning('leaf')
+      if(right){
+        const part=right.thumb?'thumb':'all'
+        if(moves)keeps('right',part,{lift,ground:lift,sheet:leaf.seen?.paper});else if(right.thumb)keeps('right',part,{lift})
+        paws.draw(c,w,h,paper,'right',part)
+      }
+      if(left){setHand(paws,left,phone);keeps('left','all',{});paws.draw(c,w,h,paper,'left')}
     }
     c.restore()
   }
   dispose(){
-    this.building?.return(undefined);this.filling?.return(undefined)
-    this.glass?.dispose()
-    this.gone=true;if(here===this){here=undefined;forgetPaws();forgetLeft()}
-    clearTimeout(this.watching);clearTimeout(this.resting);this.unpacked.close()
+    this.building?.return(undefined);this.filling?.return(undefined);this.supply?.close()
+    this.glass?.dispose();this.tubes?.dispose()
+    this.gone=true;if(here===this){here=undefined;forgetPencil();forgetLeft()}
+    clearTimeout(this.watching);clearTimeout(this.resting);clearTimeout(this.mending);this.unpacked.close()
     for(const c of [this.kit.canvas])c.width=c.width
   }
 }
 // So much of the desk's picture is mirrored below itself.
 const part=.99
-// Where the camera over the desk looks, in the page's own units.
-function over(t:number,phone:boolean,W:number,H:number){
-  const keys:readonly [number,number,number,number,number][]=phone?
-    [[10.8,W/2+92,H/2+40,.735,0],[13.2,W/2+88,H/2+44,.745,0],[14.4,W/2+8,H/2+62,.93,.003],[17.2,W/2-4,H/2+76,1.03,.006],[21.9,W/2-10,H/2+70,1.08,.010],[23.4,W/2+48,H/2+40,.90,.004],[31.4,W/2+4,H/2+48,1.05,0],[35.2,W/2,H/2+56,1.11,-.004]]:
-    [[10.8,W/2+110,H/2+4,.86,0],[13.2,W/2+106,H/2+6,.87,0],[14.4,W/2+20,H/2+16,.93,.003],[17.2,W/2-10,H/2+30,1.02,.007],[21.9,W/2-22,H/2+34,1.08,.012],[23.4,W/2+54,H/2+8,.96,.005],[31.4,W/2-10,H/2+36,1.08,.002],[35.2,W/2-8,H/2+46,1.15,-.004]]
-  if(t<=keys[0][0]){const [,x,y,z,roll]=keys[0];return {x,y,z,roll}}
-  for(let i=1;i<keys.length;i++){
-    const a=keys[i-1],b=keys[i]
-    if(t<=b[0]){const u=ease(a[0],b[0],t);return {x:mix(a[1],b[1],u),y:mix(a[2],b[2],u),z:mix(a[3],b[3],u),roll:mix(a[4],b[4],u)}}
+// Where the page lies in the frame, from straight above, and how large one unit of it is.
+export function hangs(t:number,w:number,h:number,alone=false){
+  const phone=w/h<1.01,[W,H]=size(phone),whole=Math.min(w/(W*(phone?1.16:1.25)),h/(H*1.27))*(phone?1.071:1.159),degrees=180/Math.PI
+  if(t>=cues.back){
+    // His eyes go down to the page, and on to the last dot he made.
+    const v=beyond(t,w,h,phone,whole,alone)
+    return {close:v.k,paper:new DOMMatrix().translate(w/2,h/2).rotate(v.roll*degrees).scale(v.k).translate(-v.x,-v.y)}
   }
-  const [,x,y,z,roll]=keys[keys.length-1]
-  return {x,y,z,roll}
+  const base=above(w,h),look=over(t,w,h,phone,whole),mid=base.transformPoint({x:look.x,y:look.y})
+  return {close:whole*look.z,paper:new DOMMatrix().translate(w/2,h/2).scale(look.z).rotate(look.roll*degrees).translate(-mid.x,-mid.y).multiply(base)}
+}
+// Where the camera over the desk looks, in the page's own units.
+function over(t:number,w:number,h:number,phone:boolean,fits:number){
+  const [W,H]=size(phone),[paw,ends,low,aside]=phone?[172,325,60,-150]:[200,668,70,-190],[x]=dots(phone)[0],[,to]=cues.near
+  const fit=(from:number,until:number,most:number,y:number)=>[(from+until)/2-W/2,y,Math.min(w/fits*.985/(until-from),most)] as const
+  // From the leaf's lift to the last dot one slow move, soon under way and long in coming to rest: his whole paw, the
+  // print and the three dots. Then with him to the left, where he lays the pencil down.
+  // When; how far right of the page's middle and below it; how large; how it leans.
+  const side=fit(aside,ends,.96,phone?30:16)
+  // It goes with his paw to the edge he takes, so far that the paw is in the picture, and
+  // comes back with the leaf.
+  const corner=Math.max(0,Math.min(w*(phone?.045:.06)/(fits*.97),W/2+(phone?64:74)-w*.485/(fits*.97)))*ease(cues.room.overhead+.3,cues.leaf.takes,t)*(1-ease(cues.leaf.lift+.1,cues.leaf.upright+.05,t))
+  const keys:readonly (readonly [number,number,number,number,number])[]=t<cues.rise[1]?
+    [[cues.room.overhead,0,0,.93,0],[cues.leaf.takes,0,0,.97,0],[cues.leaf.lift,0,0,.97,0],[to,...fit(x-paw,ends,1.15,low),.006],[cues.paws.left[1],...side,.002],[cues.rise[0],...side,.002]]:
+    [[cues.sink[1],0,26,1,0],[cues.close,0,36,1.09,-.004]]
+  const i=Math.max(0,Math.min(keys.length-2,keys.findLastIndex(k=>k[0]<=t))),a=keys[i],b=keys[i+1],s=Math.max(0,Math.min(1,(t-a[0])/(b[0]-a[0]))),u=b[0]===to?1-(1-s)**4*(1+4*s):ease(0,1,s),v=a.map((n,m)=>mix(n,b[m],u)),z=v[3],k=fits*z
+  return {x:W/2+v[1]+corner-w*.015/k,y:H/2+v[2]+h*(phone?.033:.004)/k,z,roll:v[4]}
 }
 // The way down: the whole page, then one dot of it, straight from above.
 function beyond(t:number,w:number,h:number,phone:boolean,whole:number,alone=false){
@@ -353,8 +479,10 @@ function beyond(t:number,w:number,h:number,phone:boolean,whole:number,alone=fals
   const k=a.k*(b.k/a.k)**u,far=(1/k-1/a.k)/(1/b.k-1/a.k)
   return {k,x:mix(a.x,b.x,far),y:mix(a.y,b.y,far),roll:mix(roll,end.roll,u)}
 }
-// With reduced motion the landing is this many pictures.
-export const stills=[[0,0],[2.4,6.6],[8.4,9.18],[11.0,12.2],[14.0,15],[17.6,18.5],[19.2,20.1],[20.8,21.95],[23.0,23.2],[24.4,25.5],[25.6,27.4],[28,28.3],[30.4,30.75],[31.4,33.2],[35.2,40.5],[42.4,43.72],[44.4,44.9],[46.6,47.1],[47.2,48.7],[49.6,50.5],[51,56]] as const
+// With reduced motion the landing is this many pictures. What one hears changes the picture
+// when one hears it: the stool, the lamp's click, every bang, the key.
+export const stills=[[0,0],[2.4,5],[cues.scoot[0].start,6.75],[6.8,9.4],[11.9,12.35],[13,13.3],[14.4,15.4],[16,17],[17.6,18.4],[19.1,19.5],[19.8,21.1],[21.4,cues.press.touches],
+  [cues.lampOff,22.3],[cues.scoot[1].start,23.9],[24,24.8],[cues.flashes[2].whistle,27.6],[cues.flashes[2].at,28.9],[30.8,31.7],[32,32.6],[33.6,34.1],[36,36.6],[38.4,39.95],[cues.keys,40.6],[42.4,43],[44.2,44.5],[cues.page.over,cues.page.over],[48.8,49.6]] as const
 const still=(t:number)=>stills.findLast(([at])=>t>=at)![1]
 export const make:MakeLanding=kit=>new Film(kit)
 export {lamp,last,wide}

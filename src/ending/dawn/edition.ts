@@ -7,5 +7,5 @@ import edition from './edition.json' with {type:'json'}
 export type Edition={shows:'waiting'}|{shows:'edition',date:string,headline:string,cover:string}
 export const today=edition as Edition
 // Every picture of the morning. Wide and upright each have their own.
-export const pictures:readonly string[]=[...['wide','tall'].flatMap(k=>['','-blue','-fill','-light-0','-light-1','-light-2'].map(n=>'ending/dawn/'+k+n+'.webp')),
+export const pictures:readonly string[]=[...['wide','tall'].flatMap(k=>['','-blue','-fill','-him','-light-0','-light-1','-light-2'].map(n=>'ending/dawn/'+k+n+'.webp')),
   today.shows==='waiting'?'ending/dawn/town.webp':today.cover]

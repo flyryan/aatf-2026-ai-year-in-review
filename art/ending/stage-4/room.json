@@ -1,0 +1,91 @@
+{
+ "note": "The room of the closing scene in metres. X along the back wall to the right, Y into the back wall (wall Y 0, we are at Y<0), Z up from the desk's top. Camera, lamp, monitor and keys are read off the painting in its thousand units (x right, y down), as in ../dawn/room.json; room.py puts them into metres. Angles in degrees; a direction in the plan counts from X towards Y, so 0 looks at the window, 90 at the back wall.",
+ "camera": {
+  "f": 1211,
+  "cx": 483,
+  "horizon": 44.6,
+  "turned": 35.64,
+  "away": 1.637,
+  "above": 0.45
+ },
+ "desk": {
+  "from": -1.9,
+  "front": -0.79,
+  "thick": 0.036,
+  "floor": 0.51,
+  "legs": [[-0.06, -0.74], [1.5, -0.74]]
+ },
+ "wall": {
+  "x": 1.62,
+  "deep": 0.09,
+  "tall": 3.2
+ },
+ "window": {
+  "from": -0.1,
+  "to": -1.24,
+  "sill": 0.05,
+  "top": 1.48,
+  "frame": 0.03,
+  "board": 0.1,
+  "up": [-0.47, -0.85],
+  "upWide": 0.022,
+  "across": [0.37, 0.74, 1.11],
+  "acrossWide": 0.018
+ },
+ "pad": {
+  "note": "A true rectangle: middle, width in metres, size in the page's own units, turn. words: the red line of last year, dots: his three dots, in page units, from src/ending/landing/page.ts",
+  "wide": {"middle": [0.385, -0.555], "wide": 0.25, "size": [710, 431], "turn": 24, "line": [81, 350, 127]},
+  "tall": {"middle": [0.385, -0.555], "wide": 0.17, "size": [410, 560], "turn": 24, "line": [38, 406, 93]},
+  "thick": 0.012
+ },
+ "stool": {
+  "seat": -0.13,
+  "radius": 0.125,
+  "thick": 0.03
+ },
+ "places": {
+  "P": [0.619, -0.91],
+  "K": [0.905, -0.91],
+  "W": [1.06, -0.92],
+  "Q": [0.54, -0.905]
+ },
+ "burst": {
+  "across": 14,
+  "high": 12,
+  "seen": {"wide": {"across": 21, "high": 8}, "tall": {"across": 28, "high": 14}},
+  "close": {"wide": {"across": 48.5, "high": 16.5}, "tall": {"across": 60.5, "high": 32.5}},
+  "soft": 1.5
+ },
+ "close": {
+  "note": "Camera 3, close to him at the window: where it stands, where it looks, how many degrees wide, least height for that width",
+  "wide": {"from": [1.06, -1.74, 0.1], "to": [1.52, -0.85, 0.285], "open": 48, "least": 0.5625},
+  "tall": {"from": [1.05, -1.95, 0.06], "to": [1.44, -0.93, 0.42], "open": 40, "least": 1.7}
+ },
+ "lamp": {
+  "foot": [117, 443],
+  "radius": 80,
+  "thick": 0.022,
+  "bars": [[[112, 402], [44, 180], 4.5], [[130, 398], [62, 180], 4.5], [[46, 165], [152, 22], 4.5], [[62, 176], [168, 38], 4.5]],
+  "plates": [[[103, 415], [103, 372], 14], [[122, 395], [118, 362], 13], [[28, 168], [60, 180], 13], [[150, 10], [174, 24], 13]],
+  "cords": [[[142, 24], [140, -10], [150, -35], [175, -50], [198, -42]], [[50, 141], [30, 146], [20, 165], [34, 186]]],
+  "head": {"top": [198, -42], "mouth": [251, 52], "rim": 63, "lean": 0.36, "profile": [[0, 0.1], [0.06, 0.32], [0.1, 0.37], [0.46, 0.5], [0.52, 0.72], [0.7, 0.92], [1, 1]]},
+  "lever": {"note": "Metres and degrees from upright, to the right positive. flat: the way along the desk that runs level in the painting; thick: along the stem up to the middle of the round tip, how thick", "pivot": [0.4926874, -0.33982, 0.0243973], "flat": [1.036, 0, -0.185], "long": 0.0348, "on": -10, "off": 50, "thick": [[0, 0.0029], [0.3, 0.0036], [0.6, 0.0053], [0.85, 0.0066], [1, 0.0068]], "collar": 0.0105}
+ },
+ "monitor": {
+  "foot": [[270, 421], [530, 372]],
+  "face": [[247, 92], [535, 88], [548, 346], [262, 406]],
+  "slab": 0.075,
+  "deep": 0.3,
+  "rear": [[156, 172], [166, 316]],
+  "backIn": 0.14,
+  "opening": [[273, 118], [521, 113], [531, 304], [286, 344]],
+  "recess": 0.028
+ },
+ "keys": {
+  "front": [[397, 546], [590, 488]],
+  "left": [290, 482],
+  "wide": 0.44,
+  "low": 0.018,
+  "high": 0.04
+ }
+}

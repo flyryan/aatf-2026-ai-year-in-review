@@ -6,7 +6,7 @@
 // jumps between two pictures. 5. Everything is given back to the card.
 // 6. Type sent in strips stands as it was painted. In WebKit
 // (last word `webkit`) 4 is left out: it is long.
-// A width among the words (1280, 590, 1680, 1024, 960, 390) tests that size alone.
+// A width among the words (1280, 590, 1680, 1024, 960, 390, 1920, 844) tests that size alone.
 // 390x664 is a phone whose browser shows its bars, 960x1280 an upright tablet.
 import {createServer} from 'vite'
 import {chromium,webkit} from 'playwright'
@@ -15,9 +15,9 @@ import {mkdirSync,writeFileSync} from 'node:fs'
 import sharp from 'sharp'
 const which=process.argv.includes('webkit')?webkit:chromium,out='working/ending/build/names/check/'
 mkdirSync(out,{recursive:true})
-const {lasts}=await import('../../../src/ending/timing.ts'),last=lasts.names
+const {lasts}=await import('../../../src/ending/timing.ts'),{roll}=await import('../../../src/ending/names/cards.ts'),last=lasts.names
 const only=process.argv.slice(2).map(Number).filter(Boolean)
-const server=await createServer({server:{host:'127.0.0.1',port:0,hmr:false,watch:null},optimizeDeps:{entries:['ending.html','src/ending/year/look.html']},logLevel:'error',cacheDir:'node_modules/.vite-ending'})
+const server=await createServer({server:{host:'127.0.0.1',port:0,hmr:false,watch:{ignored:['**']}},optimizeDeps:{entries:['ending.html','src/ending/year/look.html']},logLevel:'error',cacheDir:'node_modules/.vite-ending'})
 await server.listen()
 const browser=await which.launch(which===chromium?{channel:'chrome',args:['--mute-audio','--enable-gpu','--enable-unsafe-swiftshader']}:{})
 let failed=0
@@ -38,7 +38,7 @@ const say=(ok,text)=>{if(!ok)failed++;console.log((ok?'ok      ':'FAILED  ')+tex
   for(const [name,[a,b,c]] of Object.entries(times)){const n=c-(a+.742*(b-a));say(n>=need[name]-.005,'sign '+name+': whole for '+n.toFixed(2)+' s')}
 }
 try{
-  for(const id of ['year','names'])for(const [w,h] of [[1280,720],[590,1280],[1680,720],[1024,768],[960,1280],[390,664]].filter(([w])=>!only.length||only.includes(w))){
+  for(const id of ['year','names'])for(const [w,h] of [[1280,720],[590,1280],[1680,720],[1024,768],[960,1280],[390,664],[1920,950],[844,390]].filter(([w])=>!only.length||only.includes(w))){
     const page=await browser.newPage({viewport:{width:900,height:900}}),wrong=[],name=id+' '+w+'x'+h
     page.on('pageerror',e=>wrong.push(e.message));page.on('console',m=>{if(['error','warning'].includes(m.type()))wrong.push(m.text().slice(0,400)+' '+(m.location().url??''))})
     page.on('response',r=>{if(r.status()>=400)wrong.push(r.status()+' '+r.url())})
@@ -82,7 +82,7 @@ try{
       const off=[(x0+x1)/2/w-box.x,(y0+y1)/2/h-box.y,(x1-x0)/w-box.width]
       say(Math.abs(off[0])<.012&&Math.abs(off[1])<.02&&Math.abs(off[2])<.04,name+' at '+t+': address off by '+off.map(v=>(v*100).toFixed(1)+' %').join(', ')+' (middle x, middle y, width)')
     }
-    const shown=id==='year'?[8,11,23.4,25,27.6]:[3,9,15,18.4,...[.2,.4,.6,.8].map(k=>+(19.2+k*(last-24)).toFixed(2)),last-3]
+    const shown=id==='year'?[8,11,23.4,25,27.6]:[3,9,15,18.4,...[.2,.4,.6,.8].map(k=>+(roll.from+k*(roll.to-roll.from)).toFixed(2)),last-3]
     // The type keeps clear of the edges of the picture. Below it are lit windows.
     const tight=[]
     for(const t of shown){

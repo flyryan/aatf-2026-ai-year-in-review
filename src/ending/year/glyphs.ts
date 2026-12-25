@@ -4,18 +4,13 @@ import {carry} from './letters.ts'
 
 // Type that runs or changes: the roll of credits, the clock over the eight days.
 // Every letter is painted once, at the size it has in the picture, and a row of
-// type is a row of small windows on that sheet. Hundreds of names cost no more
-// room on the card than one large word, and nothing is painted while it moves.
+// type is a row of small windows on that sheet. All of it costs no more room on
+// the card than one large word, and nothing is painted while it moves.
 export interface Style{font:string,size:number,ink:string}
 export type Styles=Record<string,Style>
 // Places in pixels of the picture, y is the baseline.
 export interface Row{text:string,style:string,x:number,y:number,align?:'left'|'center'|'right',alpha?:number}
 
-// Two letters that Gotham lacks are drawn: a small half ring, and a dot under its
-// own ê. No font is ever asked for them, or Safari would search the device for one.
-const ring='ʾ',nang='ệ'
-export const drawn=[ring,nang]
-export const stand=(s:string)=>s===ring?'’':s===nang?'ê':s
 const face=(font:string,px:number)=>font.replace(' ',' '+px+'px ')+', Jet, sans-serif'
 const em=100,known=new Map<string,Float32Array>()
 let ruler:CanvasRenderingContext2D|undefined
@@ -28,8 +23,8 @@ export function measure(font:string,text:string):Float32Array{
   ruler.font=face(font,em)
   const all=[...text],out=new Float32Array(all.length+1);let seen='',wide=0
   all.forEach((c,i)=>{
-    const own=ruler!.measureText(stand(c)).width,before=seen?ruler!.measureText(seen).width:0
-    seen+=stand(c)
+    const own=ruler!.measureText(c).width,before=seen?ruler!.measureText(seen).width:0
+    seen+=c
     const next=ruler!.measureText(seen).width
     wide+=next-before;out[i]=wide-own;out[i+1]=wide
   })
@@ -62,14 +57,7 @@ export function* sheet(kit:Kit,styles:Styles,letters:Record<string,Iterable<stri
   for(const [name,letter,{x,y,w,h,pad,base}] of jobs){
     const {font,size}=styles[name],px=size*unit
     c.save();c.beginPath();c.rect(x,y,w,h);c.clip()
-    if(letter===ring){
-      // A small half ring, open to the left.
-      c.lineWidth=px*.075;c.strokeStyle='#fff';c.beginPath();c.arc(x+pad+px*.07,y+base-px*.62,px*.105,-Math.PI/2,Math.PI/2);c.stroke()
-    }else{
-      c.font=face(font,px);c.fillText(stand(letter),x+pad,y+base)
-      if(letter===nang){c.beginPath();c.arc(x+w/2,y+base+px*.16,px*.082,0,7);c.fill()}
-    }
-    c.restore()
+    c.font=face(font,px);c.fillText(letter,x+pad,y+base);c.restore()
     if(!now&&++k%70===0)yield 'work'
   }
   if(!now)yield 'work'

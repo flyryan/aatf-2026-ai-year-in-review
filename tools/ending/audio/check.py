@@ -72,8 +72,8 @@ print("      loudest 3 s anywhere:", "  ".join(f"{n} {three(whole[frames(at[n]):
 b = whole[frames(at["year"]+year["lift"]-.3):frames(at["year"]+year["lift"]-.02)]
 quiet = 20*np.log10(b.std()+1e-9)
 say(-40 < quiet < -20, f"year: held breath, the line and the hall at {quiet:.0f} dB")
-row = [20*np.log10(whole[frames(a):frames(a+8)].std()+1e-9) for a in (8, 16, 24, 32, 40, 48)]
-say(min(row) > -31, "landing, dB RMS per 8 s from 8 to 56: "+" ".join(f"{v:.1f}" for v in row))
+row = [20*np.log10(whole[frames(a):frames(a+8)].std()+1e-9) for a in range(8, int(lasts["landing"])-7, 8)]
+say(min(row) > -31, "landing, dB RMS per 8 s from 8 on: "+" ".join(f"{v:.1f}" for v in row))
 handles = load("Handles").astype(float)
 print(f"      join: December's last 2 s {loudness(handles[:frames(2)])[0]:.1f}, my first 1.5 s {loudness(whole[:frames(1.5)])[0]:.1f} LUFS")
 nxt = read(root/"working/december/audio/Next.wav", 2).astype(float)

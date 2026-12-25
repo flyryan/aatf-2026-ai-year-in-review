@@ -2,6 +2,7 @@
 clock. The fireworks are a recording of their own, art/ending/foley. Every
 other one is in the film already, and credited.
 """
+from contextlib import contextmanager
 from functools import lru_cache
 from importlib.util import module_from_spec, spec_from_file_location
 
@@ -40,6 +41,52 @@ def pluck(name, note):
 
 def wood(i, rate=1., top=7000):
     return foley.knock(i, rate, top)
+
+
+@lru_cache(maxsize=None)
+def overture():
+    spec = spec_from_file_location("overture", root/"tools/overture-score.py")
+    module = module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def played(length, seed, play, rooms):
+    """The film's first minute on its own instruments: `play` gets that program."""
+    o = overture()
+    o.FRAMES, o.RNG = frames(length), np.random.default_rng(seed)
+    o.uniform = o.RNG.uniform
+    o.mix, o.room, o.hall = (np.zeros((o.FRAMES, 2)) for _ in range(3))
+    play(o)
+    for bus, *size in rooms:
+        o.reverb(getattr(o, bus), *size)
+    return o.band(o.mix, 32, 16000)
+
+
+@lru_cache(maxsize=None)
+def first(note):
+    return loud(played(5.5, note, lambda o: o.piano(.02, note, -20, 0., 3.65, .45), (("room", .51, .008, .55), ("hall", 2.83, .028, .46))))
+
+
+@lru_cache(maxsize=None)
+def first_strings(note, length):
+    return loud(played(length+3, note, lambda o: o.strings(.03, length, note, -20, -.1, attack=1.03, release=1.2), (("room", .51, .008, .55), ("hall", 2.83, .028, .46))))
+
+
+def carried(length, upright):
+    """The leaf of 0:43, but his paw carries it: slowly at first, loudest where it
+    stands upright (`upright` of the way), and laid down, not dropped. The recording
+    is read in short grains, so it gets longer and keeps its pitch."""
+    rng, take = np.random.default_rng(1030), band(foley.recording("leaf"), 160, 5600)
+    d, size = length+.1, frames(.07)
+    out, bow = np.zeros(frames(d)+2*size), np.hanning(size)
+    for t in np.arange(0, d, .0175):
+        at_ = np.interp(t/length, (0, upright, .9, 1.1), (.02, .36, .74, .98))+rng.uniform(-.012, .012)
+        grain = take[max(0, frames(at_)):][:size]
+        out[frames(t):][:len(grain)] += grain/(np.sqrt((grain**2).mean())+.0008)*bow[:len(grain)]
+    t = time(d)
+    level = np.interp(t/length, (0, .12, .22, upright, .62, .8, .93, 1.05), (-16, -12, -8, 0, -2, -7, -10, -20))
+    return unit(out[:len(t)])*gain(level)*fade(t, .05, .12)
 
 
 class Effects:
@@ -113,7 +160,7 @@ BANGS = {"clean": (0., 1.0977), "street": (1.1977, 1.7612), "plain": (3.0589, .9
          "double": (7.2433, 1.3521), "deep": (8.6954, .8346), "crackle": (9.63, 1.655), "sizzle": (11.385, 2.0453), "last": (13.5304, 2.5949)}
 CRACK = .005                                                # each begins this long before its crack
 # Which one is which burst of the landing. No two are the same.
-SKY = ("street", "hard", "sizzle", "clean", "plain", "crackle", "last")
+SKY = ("street", "hard", "sizzle", "clean", "plain", "crackle")
 
 
 @lru_cache(maxsize=None)
@@ -128,7 +175,10 @@ def bang(name):
     env = ndimage.uniform_filter1d(env, frames(.03))/env.max()
     x = x*np.maximum(env, 10**(-46/20))[:, None]**-.42
     x = np.tanh(loud(x))
-    return x*fade(time(len(x)/sr), .001, .12)[:, None]
+    # Late in that echo people cheer in the street, and nobody is in the picture: the
+    # recording leaves after half a second, and the built roll goes on without it.
+    t = time(len(x)/sr)
+    return (x*(fade(t, .001, .12)*(1-ramp(t, .4, .8)))[:, None])[:frames(.8)]
 
 
 def moment(x):
@@ -150,10 +200,9 @@ def aloud(x, lufs, peak=.55):
     return peak*np.tanh(k*x), k
 
 
-# From the same evening: rockets on their way up, falling sparks, and the people
-# down in the street. Where in art/ending/foley/sky.flac, and how long.
-SKYLINE = {"rocket 1": (0., .783), "rocket 2": (.883, 1.07), "rocket 3": (2.053, 1.64), "rocket 4": (3.793, 1.34),
-           "sparks 1": (5.233, 1.995), "sparks 2": (7.328, 1.595), "people": (9.023, 8.54)}
+# From the same evening: rockets on their way up. Where in art/ending/foley/sky.flac,
+# and how long.
+SKYLINE = {"rocket 1": (0., .783), "rocket 3": (.883, 1.64), "rocket 4": (2.623, 1.34)}
 
 
 @lru_cache(maxsize=None)
@@ -178,93 +227,200 @@ def rocket(name):
     return y[:len(x)]
 
 
-def sparks(e, t, db, x, turns, name=None, top=11000):
-    """What is left of a star crackles on its way down: bright, dry, ever less."""
-    for later, take, rate, more in turns:
-        y = band(tape(skyline(take), rate), 2200, top, 2)
-        more_ = frames(.137)                                # twice, so that it is rain and not single stones
-        y = np.concatenate((y, np.zeros((more_, 2))))+.8*np.concatenate((np.zeros((more_, 2)), y[:, ::-1]))
-        y = tame(y, 8.)
-        n = len(y)/sr
-        e.put(t+later, y*fade(time(n), .12, .55*n)[:, None], db+more, .5*x, .12, .2, name=name)
+def sparks(e, t, db, x, turns, name=None):
+    """What is left of a star crackles on its way down, softly, ever less: many tiny
+    dry pops, each at its own place in the sky. (In the recording there are people
+    shouting between them, and nobody is in this picture.)"""
+    rng = e.rng
+    for later, d, dense, more in turns:
+        n = frames(d+.1)
+        out = np.zeros((n, 2))
+        for long, share, lo, hi in ((.0009, .5, 1500, 8000), (.0022, .35, 900, 5000), (.005, .15, 500, 3000)):
+            when = rng.beta(1.5, 2.6, round(dense*d*share))*d   # they swell, and thin out
+            loudly = rng.lognormal(0, .7, len(when))*(1-.5*when/d)
+            where = rng.uniform(-.8, .8, len(when))
+            pops = np.zeros((n, 2))
+            for side, g in ((0, np.sqrt(.5-.5*where)), (1, np.sqrt(.5+.5*where))):
+                np.add.at(pops[:, side], (when*sr).astype(int), loudly*g)
+            grain = band(rng.normal(size=frames(.05)), lo, hi, 1)*np.exp(-time(.05)/long)
+            out += signal.fftconvolve(pops, grain[:, None]/np.sqrt((grain**2).sum()), axes=0)[:n]
+        out += .12*np.column_stack([pink(rng, d+.1, 900, 5000)[:n] for _ in range(2)])*unit(ndimage.uniform_filter1d(np.abs(out).mean(axis=1), frames(.12)))[:, None]*np.abs(out).max()**.5
+        y = window(tame(out, 9.), 3.)
+        e.put(t+later, y*fade(time(n/sr), .15, .5*d)[:, None], db+more, .5*x, .12, .25, name=name)
         name = None
 
 
-# How each one comes and goes: the whistle, how fast, how loud; and its sparks.
-RISES = (("rocket 4", .9, -34), ("rocket 2", .84, -25.5), ("rocket 4", 1., -26.5), ("rocket 1", .8, -29), ("rocket 2", 1.1, -27.5), ("rocket 3", .93, -24), ("rocket 4", 1.15, -30))
-FALLS = (((.16, "sparks 2", 1.05, -5),), ((.10, "sparks 2", 1., 0),), ((.12, "sparks 1", .8, 3), (1.35, "sparks 2", .72, 2)), ((.12, "sparks 2", 1.15, -1),), ((.1, "sparks 2", .88, 0),),
-         ((.12, "sparks 1", .95, 3), (1.1, "sparks 2", .85, 1)), ((.15, "sparks 2", 1.25, -3),))
-SPARKS = -25
+# How each one comes and goes: the whistle, how fast, how loud; and its sparks: how
+# much later, how many seconds, how many a second, how loud.
+RISES = (("rocket 1", .74, -31), ("rocket 3", .68, -33), ("rocket 4", .62, -34.5), ("rocket 4", .7, -34.5), ("rocket 1", .68, -33), ("rocket 3", .6, -32.5))
+FALLS = (((.14, 1.9, 190, 2),), ((.12, 2.1, 210, 1),), ((.15, 2.6, 190, 1), (1.2, 2.7, 110, -1)), ((.12, 1.4, 170, 0),), ((.1, 1.7, 190, 0),), ((.12, 2.6, 260, 1), (1.1, 2., 90, -2)))
+SPARKS, HISS, OPEN, THUMP = -24, 0, 1.9, .3
 
 
 def firework(e, f, name, rise, falls, first=False):
     """A rocket goes up, whistling, and bursts: light and bang are one moment.
-    Then its sparks crackle down. All of it is one recording of one evening, only
-    the ground's soft answer is built."""
+    Then its sparks crackle down. Whistle and bang are one recording of one evening,
+    the hiss, the crackle and the ground's soft answer are built."""
     x = bang(name)
     far = f.get("outside", False)                           # he hears this one before he has turned round
-    x = band(x, 60, .55*AIR, 1) if far else band(x, 45, AIR, 1)
-    x = x*(FRONT+(1-FRONT)*ramp(time(len(x)/sr), CRACK, CRACK+.022))[:, None]     # round, as from high above
+    x = window(band(x, 120, 12000, 2) if far else x, OPEN)
+    x = x*(FRONT+(1-FRONT)*ramp(time(len(x)/sr), CRACK, CRACK+.03))[:, None]     # round, as from high above
     size = 10*np.log10(f["size"])
-    x, _ = aloud(x, FIRST if first else SHOT+.6*size-(1 if far else 0))
-    e.put(f["at"]-CRACK, x, 3, .5*f["x"], .06, .3, name="firework", level=False)   # 3 dB: a panned stereo picture loses them
+    thud, _ = players.load(players.july/"Percussion/BDrumNewhit_v7_rr1_Sum.wav")
+    low = band(loud(tape(thud[:frames(1.4)].mean(axis=1), .72)), 50, 420, 2)
+    n = min(len(x), len(low))
+    x[:n] += (0 if far else THUMP)*loud(low[:n])[:, None]                     # first of all it is a thump
+    x, _ = aloud(x, FIRST if first else SHOT+.35*size-(1 if far else 0))
+    e.put(f["at"]-CRACK, x, 3, .7*f["x"], .06, .3, name="firework", level=False)   # 3 dB: a panned stereo picture loses them
     if rise:
         take, rate, db = rise
-        y = tape(rocket(take), rate)
-        y = band(y, 200, 3300, 2) if far else y
+        y = window(tape(rocket(take), rate)[:, None], 1.5 if far else 3.)[:, 0]
+        y = y[-frames(f["at"]-f["whistle"]+.01):]
         n = len(y)/sr
         start = f["at"]-.07-n
         side = np.linspace(.2, .5, len(y))*f["x"]
-        e.put(start, y*(ramp(time(n), 0, .7*n)**1.3*.92+.08)*fade(time(n), .05, .05), db, side, .05, .4, name="a rocket goes up")
-        thump, _ = players.load(players.july/"Percussion/BDrumNewhit_v7_rr1_Sum.wav")
-        e.put(start-.12, band(loud(tape(thump[:frames(.5)].mean(axis=1), 1.15)), 70, 420, 2)*fade(time(.5/1.15), .002, .25), db-6, .2*f["x"], 0., .5, name="it leaves the ground")
-    sparks(e, f["at"], SPARKS+.8*size, f["x"], falls, "sparks", 4200 if far else 11000)
+        way = (ramp(time(n), 0, .7*n)**1.3*.92+.08)*fade(time(n), .05, .05)
+        e.put(start, y*way, db, side, .05, .4, name="a rocket goes up")
+        # A thin high whistle is a bird, whoever listens. So it is played slower and
+        # deeper than it was, and it burns: it hisses all the way up.
+        hiss = window(pink(e.rng, n, 900, 7000)[:, None], 3.)[:, 0][:len(way)]
+        e.put(start, hiss*way[:len(hiss)]**1.4, db+HISS, side[:len(hiss)], .05, .3)
+        e.put(start-.12, band(loud(tape(thud[:frames(.5)].mean(axis=1), 1.15)), 70, 420, 2)*fade(time(.5/1.15), .002, .25), db-6, .2*f["x"], 0., .5, name="it leaves the ground")
+    sparks(e, f["at"], SPARKS+.8*size, f["x"], falls, "sparks")
     d = 3.4
     t = time(d)
-    thud, _ = players.load(players.july/"Percussion/BDrumNewhit_v7_rr1_Sum.wav")
-    low = band(loud(tape(thud[:frames(1.4)].mean(axis=1), .58)), 38, 210, 2)
     rolls = pink(e.rng, d, 90, ROLL[0])*np.exp(-t/ROLL[1])*ramp(t, .08, .6)
-    e.put(f["at"], mix(d, (0, loud(low), .9), (0, loud(rolls), ROLL[2])), -14+size-(3 if first else 6), .3*f["x"], .05, .4)
+    e.put(f["at"], rolls, -33+.6*size-(2 if first else 12 if far else 4), .3*f["x"], .05, .4)
 
 
-# How loud, in LUFS over .4 s: well above the music, and part of the same evening.
-# The first one he sees is the loudest thing in the landing.
-FIRST, SHOT = -12.4, -14.8
-CHEER = -27
-# They burst high over the city and behind glass. With all its treble and its hard
-# front the bang is a gun in a room; round and soft above, it is a firework.
-AIR, FRONT, ROLL = 2600, .3, (600, 1.1, .3)
+def window(x, open_=1.):
+    """What a closed window leaves of the street: all of the thump, the whistle and
+    the crackle softly, and next to nothing above 4 kHz."""
+    n = len(x)+4096
+    f = np.maximum(np.fft.rfftfreq(n, 1/sr), 1)
+    g = 1/np.sqrt(1+(f/(1000*open_))**2)/(1+(f/4000)**6)
+    return np.fft.irfft(np.fft.rfft(x, n, axis=0)*g[:, None], n, axis=0)[:len(x)]
+
+
+# How loud, in LUFS over .4 s: well above the strings, which play on under them. The
+# first one he sees is loud, and only the big one at the end is louder. They burst high over the
+# city and behind glass: with treble and a hard front a bang is a gun in a room.
+FIRST, SHOT = -17.2, -17.6
+FRONT, ROLL = .16, (600, 1.1)
 EAR = np.array([[1.53512485958697, -2.69169618940638, 1.19839281085285, 1, -1.69065929318241, .73248077421585], [1, -2, 1, 1, -1.99004745483398, .99007225036621]])
 
 
-def hop(e, h, k, near=1.):
-    """He moves with his stool: four wooden legs leave the floor, and land again
-    with him on them."""
-    rng, a, b = e.rng, h["start"], h["end"]
-    db = -24.5+20*np.log10(near)
-    scrape = foley.creaking(rng, .17, [(0, 95), (.17, 150)], [(310, 390, 5, 1.), (930, 1180, 5, .5), (2100, 2400, 4, .2)])
-    e.put(a-.02, scrape*fade(time(.17), .03, .08), db-9, -.12, .35, .15, name="the stool lifts")
-    e.put(a-.05, cloth(rng, .5), db-11, 0., .3, name="sleeve")
-    legs = mix(.45, *((d, loud(wood((k*4+j) % 7, .46+.05*j, 1900)), (1, .7, .55, .4)[j]) for j, d in enumerate((0, .013, .024, .041))),
-               (0, loud(part("desk", 0., .4, .74, (.001, .2), (45, 900))), .8))
-    e.put(b-.001, legs, db, -.1, .4, .2, name="the stool lands")
-    slide = foley.creaking(rng, .11, [(0, 170), (.11, 70)], [(350, 300, 5, 1.), (1050, 900, 5, .4)])
-    e.put(b+.035, slide*fade(time(.11), .005, .07), db-10, -.1, .35, .1)
-    e.put(b+.02, breath(rng, .32, False), db-15, .05, .2, name="hff")
-    if "sits" in h:
-        creak = foley.creaking(rng, .5, [(0, 22), (.5, 9)], [(250, 170, 7, 1.), (640, 380, 6, .45)])
-        e.put(h["sits"]-.25, creak*fade(time(.5), .1, .25), db-15, -.1, .4, .1, name="the stool")
+@contextmanager
+def apart(e, seed, n):
+    """A stream of its own for what is played inside. The common one goes on by the n
+    steps it always did here, so a new length or a new sound changes no noise after it."""
+    rng, e.rng = e.rng, np.random.default_rng(seed)
+    yield e.rng
+    e.rng, old = rng, rng.bit_generator.state
+    rng.bit_generator.advance(n)
+    rng.bit_generator.state = dict(rng.bit_generator.state, has_uint32=old["has_uint32"], uinteger=old["uinteger"])
 
 
-def circles(e, a, b, turns, db, pan=.06, name="the dot grows"):
-    """The pencil goes round and round on one place: a stroke down and across,
-    which is loud, and one back up, which is light."""
-    d, n = b-a, round(2*turns)
+def pace(t, top, end):
+    """How fast it goes, 0 to 1: from rest at 0, fastest at top, at rest again at end."""
+    return np.where(t < top, np.sin(np.pi/2*np.clip(t/top, 0, 1)), np.cos(np.pi/2*np.clip((t-top)/(end-top), 0, 1)))**2
+
+
+def drag(e, a, fast, b, db, pan, name, knocks=4, pitch=1., pushes=None, near=.4, far=.15, top=4200):
+    """A small wooden stool skids over floorboards, as loud as it is fast. Its legs hum
+    in the wood and knock at a few of the gaps. An even hum that swells and fades is a
+    zipper, and an even crackle is a firework: so it chatters over the boards, or, where
+    he pushes more than once, it is loud after each push and light before the next."""
+    d, rng = b-a, e.rng
+    t = time(d)
+    speed = pace(t, fast-a, d)
+    slow = lambda n, x: np.interp(t, np.linspace(0, d, n), x)      # noqa: E731
+    hum = pitch*(255+105*speed if pushes else 230+20*speed)*(1+(.03 if pushes else .16)*slow(30 if pushes else 60, rng.normal(size=30 if pushes else 60)))
+    phase = np.cumsum(hum)/sr
+    slips = np.flatnonzero(np.diff(np.floor(phase)) > 0)
+    x = np.zeros(len(t))
+    x[slips] = rng.uniform(.75, 1, len(slips))
+    legs = np.zeros(len(t))
+    for f, q, level in ((330, 7, 1.), (590, 9, .8), (1130, 9, .5), (1900, 7, .22)):
+        legs += level*unit(signal.lfilter(*signal.iirpeak(f*pitch**.5, q, fs=sr), x))
+    if pushes:
+        one, two = (max(p-a, 0) for p in pushes)
+        load = np.interp(t, (one, one+.05, two-.02, two+.02, two+.12, two+.3, d), (0, 1, .5, .12, 1, .45, .2))*np.minimum(1, speed*3)
+        grain = pink(rng, d, 500, 4200)[:len(t)]*(.35+.65*np.abs(unit(ndimage.uniform_filter1d(np.abs(legs), frames(.002)))))
+        skid = band((.36*unit(legs)+.17*grain)*load, 240, top)
+    else:
+        n = int(d/.018)+2
+        load = (.5+.5*np.abs(slow(n, rng.normal(size=n))))*speed**.8
+        skid = band((.2*unit(legs)+.2*pink(rng, d, 700, 3200)[:len(t)])*load, 240, 5000)
+    way = np.cumsum(speed)
+    x = mix(d+.2, (0, loud(skid), .3), *((float(np.interp((k+.5)/knocks*way[-1], way, t)), loud(band(wood((3*k) % 7, 1.05-.05*(k % 2), top), 260, top)), 1.05*(1, .7)[k % 2]*(1-.08*k)) for k in range(knocks)))
+    u = np.linspace(0, 1, len(x))
+    e.put(a, x, db, np.interp(u, (0, .15, 1), (pan[0], pan[0], pan[1])), near, far, name=name)
+
+
+def whir(rng, top, d):
+    """The seat turns on its bearing: a soft rush, louder the faster it turns. No ticks,
+    those are a zipper, and no hum: a small one that slides is a cough or a cat."""
+    t = time(d)
+    return loud(pink(rng, d, 700, 2600)[:len(t)]*pace(t, top, d))
+
+
+def pat(e, t, db, pan, name):
+    """A furry paw, flat on wood. Nothing low in it: a thud here is thunder far away."""
+    e.put(t-.004, mix(.3, (0, loud(band(wood(3, .75, 1500), 240, 1500)), .7), (0, loud(part("press", .07, .26, .7, (.004, .1), (240, 1500))), .8)), db, pan, .35, .05, name=name)
+
+
+def stands(e, h, pan, db):
+    """The stool comes to a halt, and his quiff arrives a moment later."""
+    x = mix(.3, (0, loud(band(wood(2, .98, 4000), 220, 4000)), 1), (.06, loud(band(wood(5, 1.15, 4200), 260, 4200)), .55))
+    e.put(h["end"]-.001, x, db-2, pan, .25, .08, name="the stool stands")
+    e.put(h["end"]+.05, breath(e.rng, .26, False), db-10, pan, .2, name="hff")
+    # A small seat, and it goes up at the end.
+    seat = foley.creaking(e.rng, .24, [(0, 70), (.24, 150)], [(520, 760, 9, 1.), (1080, 1490, 8, .4)])
+    e.put(h["sits"], seat*fade(time(.24), .05, .1), db-7, pan, .4, .1, name="he sits")
+
+
+def slide(e, h, pan, db=-28):
+    """To the page. His feet hang free, so his paw does it: it takes the edge of the
+    desk and pulls."""
+    e.put(h["takes"]-.2, cloth(e.rng, .45), db-9, pan[0], .3, name="sleeve")
+    pat(e, h["takes"], db-3, pan[0], "his paw takes the edge")
+    drag(e, h["start"], h["fastest"], h["end"], db, pan, "the stool slides", 4, 1.32)
+    e.put(h["end"]+.03, cloth(e.rng, .6, 1900), db-9, pan[1], .3, .05, name="his tail follows")
+    pat(e, h["home"], db-2, pan[1], "his paw lands on the desk")
+    stands(e, h, pan[1], db)
+
+
+def spin(e, h, pushes, sill, pan, db=-29.4):
+    """To the window. He pushes off twice, the stool runs over the floor, and the seat
+    turns on a little longer than it runs. Then his paws are on the sill. The strings
+    are full here, and only the top of the stool would come through them, as metal: it
+    has none."""
+    turn = h["turn"]
+    e.put(h["start"]-.15, cloth(e.rng, .45), db-9, pan[0], .3, name="sleeve")
+    for when, less in zip(pushes, (1, 5), strict=True):
+        pat(e, when, db-less, pan[0], "his paw pushes off")
+    drag(e, h["start"], h["fastest"], h["end"], db-2, pan, "the stool slides", 4, 1.2, pushes, top=1500)
+    x = whir(e.rng, turn["fastest"]-turn["start"], turn["end"]-turn["start"])
+    e.put(turn["start"], x, db-13, np.linspace(*pan, len(x)), .3, .05, name="the seat turns")
+    e.put(h["fastest"]-.25, cloth(e.rng, .6, 1900), db-9, pan[1], .3, .05, name="his tail follows")
+    stands(e, h, pan[1], db)
+    for when, side, less in zip(sill, (-.06, .06), (4, 5), strict=True):
+        pat(e, when, db-less, pan[1]+side, "his paw on the sill")
+
+
+def circles(e, rng, a, b, turns, db, ring, pan=.06, name="the dot grows"):
+    """First the ring, `ring` seconds, one round line. Then he fills it, round and
+    round: a stroke down and across, which is loud, and one back up, which is light."""
+    x = stroke(rng, 1.05, ring*.95)
+    e.put(a, band(x, 1700, 14000, 2), db+.5, pan+.03*np.sin(np.linspace(0, 2*np.pi, len(x))), .3, .05)
+    a_, d = a+ring, b-a-ring
+    n = max(2, round(2*(turns-1)))
     for k in range(n):
-        u = (k+e.rng.uniform(-.06, .06)*(k > 0))/n
-        long = d/n*e.rng.uniform(.8, .95)
-        x = band(stroke(e.rng, e.rng.uniform(.95, 1.15), long), 1700, 14000, 2)
-        e.put(a+d*u, x, db+(0 if k % 2 == 0 else -5)+e.rng.uniform(-1, 1), pan+(.03 if k % 2 else -.03), .3, .05)
+        u = (k+rng.uniform(-.06, .06)*(k > 0))/n
+        long = d/n*rng.uniform(.8, .95)
+        x = band(stroke(rng, rng.uniform(.95, 1.15), long), 1700, 14000, 2)
+        e.put(a_+d*u, x, db+(0 if k % 2 == 0 else -5)+rng.uniform(-1, 1), pan+(.03 if k % 2 else -.03), .3, .05)
     e.log.append(dict(t=round(float(a), 3), name=name, db=db))
 
 
@@ -274,116 +430,148 @@ def click(e, t, db, pan=0., rate=1.25, name="click", held=.078):
     e.put(t-.002, mix(held+.15, (0, down, 1), (held, up, .45), (0, loud(wood(4, 1.1, 2600)), .25)), db, pan, .3, .06, name=name)
 
 
+def flip():
+    """The lamp's lever goes over: one dry knock, loudest .003 s in. `switch` was recorded
+    with two, .03 s apart, and both together are a button. Here is only its second."""
+    def one(x, d):
+        lead = frames(.003)
+        x = np.pad(x, (lead, 0))[int(np.abs(x).argmax()):]
+        t = time(len(x)/sr)[:len(x)]
+        return loud(x*np.minimum(1, t/.0015)*np.where(t < .003, 1, np.exp(-(t-.003)/d)))
+    return mix(.2, (0, one(part("switch", .0535, .115, .8, (.0006, .02), (160, 11000)), .03), .8), (0, one(part("pickup", .099, .16, .8, (.0006, .02), (500, 13000)), .025), 1),
+               (0, one(part("bolts", 1.4285, 1.475, 1.1, (.0006, .015), (300, 10000)), .02), .5), (0, one(wood(5, .75, 1200), .025), .3))
+
+
+def asleep():
+    """The old set goes off, .36 s: dry static, ever less and ever darker as the line of
+    light falls into a dot. Nothing in it hums or slides down in pitch: alone that is a
+    cough, a cat or worse. It comes in over a tenth of a second: ticks right behind the
+    lamp's lever make several clicks of its one."""
+    d, rng = .36, np.random.default_rng(22)
+    t = time(d)
+    ticks, u = np.zeros(len(t)), 0.
+    while (u := u+rng.exponential(1/(140*max(.05, 1-u/.33)))) < .33:
+        x = rng.normal(size=frames(.0009))
+        ticks[frames(u):][:len(x)] += x*np.linspace(1, 0, len(x))*rng.uniform(.3, 1)*(1-.6*u/.33)
+    f, when, z = signal.stft(pink(rng, d, 500, 12000)[:len(t)], sr, "hann", 512, 448)
+    _, x = signal.istft(z/(1+(f[:, None]/(1500+5500*np.exp(-when/.1)))**4), sr, "hann", 512, 448)
+    static = np.pad(x, (0, len(t)))[:len(t)]*np.exp(-t/.09)
+    return mix(d, (0, loud(band(ticks, 1800, 11000)), .8), (0, loud(static), .45))*np.minimum(1, t/.1)**1.5*fade(t, .003, .08)
+
+
 def landing(e):
     cues, rng = scene("landing"), e.rng
     end = at["open"]+6
     t = time(end)
-    off, on, down = cues["lampOff"], cues["lampOn"], cues["page"]["over"]+.7
+    off, down, over, leaf, up, home = cues["lampOff"], cues["page"]["over"]+.7, cues["room"]["overhead"], cues["leaf"], cues["looksUp"], cues["back"]
+    digit, dots, keys = cues["digit"], cues["dots"], cues["keys"]
+    push, turn = cues["scoot"]
     # The room is there from the moment the news turns out to be a screen: a real
     # room, and far below it the city. As he turns to the window it comes closer.
     room = np.column_stack([endless(band(foley.recording("office"), 45, 5000, 2), end, rng) for _ in range(2)])
-    env = np.interp(t, (0, 1.5, 7, off, off+.6, on, on+.6, down, end), (0, 0, 1, 1, .8, .8, 1, 1, 0))
+    env = np.interp(t, (0, 1.5, 6, off, off+.6, keys, keys+.8, down, end), (0, 0, 1, 1, .8, .8, 1, 1, 0))
     e.put(0, room*env[:, None], -40, 0., .12, level=False, name="the room")
     town = lambda: endless(band(field(181801), 90, 520, 2), end, rng, 2.)      # noqa: E731
-    look = cues["window"]
-    env = np.interp(t, (0, 2, 8, off, look-2, look, look+1.8, on-.5, on+1.5, down, end), (0, 0, .75, .75, 1, 1.2, 1.25, 1.2, .8, .7, 0))
-    e.put(0, np.column_stack((town(), town()))*env[:, None], -42, 0., .05, .2, level=False, name="wind over the city")
-    for when, rate, side, db in ((3.5, .62, -.6, -40), (12.4, .72, .5, -41), (26.2, .62, .6, -40), (40.9, .7, -.5, -38), (47.6, .6, .3, -41)):
+    env = np.interp(t, (0, 2, 6, off, turn["end"], turn["end"]+1.8, home, home+1.5, down, end), (0, 0, .75, .75, 1.2, 1.25, 1.2, .8, .7, 0))
+    e.put(0, np.column_stack((town(), town()))*env[:, None], -42, .3, .05, .2, level=False, name="wind over the city")
+    for when, rate, side, db in ((push["end"]+.9, .62, .6, -41), (leaf["settle"]-.9, .72, .7, -41), (cues["word"]["fading"]-3., .62, .6, -40), (home-.6, .7, .7, -38), (cues["looksDown"]-.4, .6, .5, -41)):
         car = tape(band(foley.recording("ev"), 110, 1500, 2), rate)
         car = car*fade(time(len(car)/sr), 3., 5.)
-        e.put(when, car, db+2, side*np.linspace(1, -1, len(car)), .05, .45, name="a car, far below")
+        e.put(when, car, db+2, side*np.linspace(1, .1, len(car)), .05, .45, name="a car, far below")
+    # The lamp hums until he switches it off. Later only the old tube does.
     hum = lambda t: sum(a*np.sin(2*np.pi*f*t+p) for f, a, p in ((60, .5, 0), (120, 1, 1), (180, .5, 2), (240, .35, .4), (360, .15, 1.)))      # noqa: E731
-    lamp = np.interp(t, (0, 4, 9, off-.01, off+.01, on-.01, on+.02, down, end-6), (0, 0, 1, 1, .3, .3, 1, .8, 0))
-    e.put(0, hum(t)*lamp, -53, -.3, .2, name="lamp and tube")
-    # The pencil on the desk. Every beat, every second, every fourth.
-    point = cues["paper"][0]
+    e.put(0, hum(t)*np.interp(t, (0, 3.5, 7, off-.01, off+.01), (0, 0, 1, 1, 0)), -53, -.1, .2, name="the lamp hums")
+    # The pencil on the desk, on every beat, nearer and nearer.
     joint = read(root/"working/december/audio/Clack.wav", 1)
+    first, last = cues["wood"][0], cues["wood"][-1]
     for j, when in enumerate(cues["wood"]):
-        slow = when > point-1.2
-        db = float(np.interp(when, (2.4, 5.2, 7.2, 10.8, 12., 15., 19.2), (-34, -27, -22, -18.5, -18, -18.5, -20)))
-        db += (0 if slow or j % 2 == 0 else -1.4)+rng.normal(0, .5)
-        x = wood(j % 7, .94+.02*(j*3 % 5), 8500)
-        late = rng.normal(0, .003) if not slow else 0
-        e.put(when+late-.001, x, db, .16, .4, .12, name="tap")
+        db = float(np.interp(when, (first, first+.8, last), (-32, -27, -21.5)))+(0 if j % 2 == 0 else -1.4)+rng.normal(0, .5)
+        late = rng.normal(0, .003)-.001
+        e.put(when+late, wood(j % 7, 1.3+.03*(j*3 % 5), 11000), db-1, .16, .3, .08, name="tap")
         if j < 2:                                               # the train's last joint is still in the first two
-            e.put(when+late-.001, band(joint, 250, 5200), db+1-5*j, .1, .3, .25)
-        if when > 5:                                            # his sleeve goes up and down with it
-            e.put(when+.07, cloth(rng, .3), db-19+rng.normal(0, 1), .22, .25, name="sleeve")
-        if when > 7:                                            # a crumb of red lead rolls away
-            crumb = np.diff(rng.normal(size=frames(.05)), prepend=0)*np.exp(-time(.05)/.006)
-            e.put(when+rng.uniform(.02, .06), crumb, db-23, .2, .2)
-    # To the page, to the window, back to the page, to the keyboard. The first
-    # hop to the window is only heard: we are still over the page.
-    for k, h in enumerate(cues["scoot"]):
-        hop(e, h, k, 1. if k < 2 else .75)
+            e.put(when+late, band(joint, 250, 5200), db+1-5*j, .1, .3, .25)
+    # To the page, and back to the keyboard.
+    with apart(e, 25, 52504):
+        slide(e, push, (.22, -.16))
+    with apart(e, 23, 52392):
+        spin(e, turn, cues["pushes"], cues["sill"], (-.16, .22))
+    # Last year's leaf goes over, as the first page of the film did.
+    page = lambda a, d: part("fibre", a, a+d*.8, .8, (.2*d, .35*d), (200, 3000))      # noqa: E731
+    e.put(leaf["takes"]-.05, page(.1, .4), -34, .4, .25, name="his paw takes the corner")
+    x = carried(leaf["settle"]-leaf["lift"], (leaf["upright"]-leaf["lift"])/(leaf["settle"]-leaf["lift"]))
+    e.put(leaf["lift"], x, -25.5, np.linspace(.42, -.5, len(x)), .3, .1, name="the page turns")
+    # It lies down on the left, and he smooths it with a flat paw along the fold.
+    e.put(leaf["settle"]-.03, mix(.35, (0, loud(part("press", .07, .26, .62, (.012, .14), (200, 1500))), .6), (0, loud(page(.9, .22)), .5)), -33, -.45, .3, .08, name="the leaf lies")
+    a, z = leaf["smooths"]
+    x = part("sheet", .12, .12+(z-a)*.8, .8, (.3*(z-a), .45*(z-a)), (260, 2600))
+    e.put(a, x, -35, np.linspace(-.4, -.05, len(x)), .35, name="he smooths it")
     # He sets the point down and does not write. He lifts it again.
-    for when in cues["paper"]:
-        e.put(when, mix(.3, (0, loud(wood(3, .8, 3200)), .7), (.01, stroke(rng, .7, .05), .3)), -29, .08, .35, .1, name="point on paper")
-        e.put(when+.15, stroke(rng, .55, .16), -41, .08, .3, name="the point rests")
-        e.put(when+.95, stroke(rng, 1., .06), -38, .08, .3, name="lifts")
-    # His arm on the desk, his hand on the page. While the willow hangs and the
-    # word stands he holds his breath, and nothing moves.
-    lean, digit, dots, hover, reach, keys = (cues[k] for k in ("lean", "digit", "dots", "hover", "reach", "keys"))
+    point, lifts = cues["paper"][0], cues["lifts"][0]
+    e.put(point, mix(.3, (0, loud(wood(3, .8, 3200)), .7), (.01, stroke(rng, .7, .05), .3)), -28, .12, .35, .1, name="point on paper")
+    e.put(point+.15, stroke(rng, .55, .16), -40, .12, .3, name="the point rests")
+    e.put(lifts, stroke(rng, 1., .06), -37, .12, .3, name="lifts")
+    # The right paw lies down on the corner, flat, and holds the pad.
+    e.put(cues["paws"]["holds"][0], mix(.3, (0, loud(part("press", .07, .26, .66, (.008, .12), (220, 1300))), .8), (.01, loud(page(1.5, .16)), .3)), -36, .35, .3, .05, name="his paw holds the pad")
+    # His arms and paws. While the willow hangs and the word stands nothing moves.
     willow = next(f for f in cues["flashes"] if "hold" in f)
     burning = willow["at"], willow["at"]+willow["hold"]
-    page = lambda a, d: part("fibre", a, a+d*.8, .8, (.2*d, .35*d), (200, 3000))      # noqa: E731
-    for when, d, db in ((point-1., .9, -34), (point+1.1, .5, -37), (lean["start"]+.05, 1.2, -33), (hover[0], 1.2, -33), (reach[0], off-reach[0]-.05, -32),
-                        (off+.4, 1.1, -37), (cues["looksUp"]-.1, .9, -38), (reach[1]-.15, on-reach[1]+.1, -33), (on+.3, .5, -37), (keys-.5, .5, -34), (cues["looksDown"], 1.4, -36), (cues["page"]["leave"]+.8, 1.4, -38)):
-        e.put(when, cloth(rng, d), db+1.5, .1, .3, .05, name="sleeve")
-    for when, a, d, db in ((point-.8, .1, .8, -35), (hover[0]+.3, .7, 1., -33), (burning[1]+.4, .9, .6, -38)):
-        e.put(when, page(a, d), db+1.5, .05, .25, name="his hand on the page")
-    creak = foley.creaking(rng, 1.4, [(0, 11), (1.4, 19)], [(240, 160, 7, 1.), (610, 320, 6, .45)])
-    e.put(lean["start"]+.1, creak*fade(time(1.4), .42, .56), -42, -.1, .4, .1, name="the stool")
-    # He breathes. Held while he looks, let go when he has decided.
     big = max(cues["flashes"], key=lambda f: f["size"])["at"]
-    for when, d, inward, db in ((5.0, 1.4, 0, -40), (6.75, .8, 1, -39), (9.6, 1.6, 0, -36), (11.9, 1.1, 1, -38), (point+.4, .9, 1, -37),
-                                (lean["breathIn"]-.15, 1.0, 1, -33), (lean["breathOut"]+.02, .95, 0, -31), (dots[2]+1.25, 1.2, 0, -37),
-                                (cues["flashes"][0]["at"]+.15, .9, 1, -35), (off+.7, 1.7, 0, -35), (burning[0]-.95, .9, 1, -37), (burning[1]+.25, .75, 0, -34),
-                                (cues["looksUp"]-.2, 1., 1, -34), (cues["looksUp"]+1.3, 1.5, 0, -36), (big-.9, .8, 1, -37), (big+.8, 1.9, 0, -33), (on+.1, .6, 1, -38),
-                                (keys-.35, 1.2, 0, -36), (digit["start"]-.5, 1.1, 1, -37), (digit["lands"]+.4, 1.8, 0, -34), (52.3, 1.3, 1, -38), (53.9, 1.7, 0, -38)):
-        e.put(when, breath(rng, d, inward), db+1.5, .05, .2, name="breath")
+    lays, (reach, there) = cues["laid"], cues["reach"]             # his arm goes to the lamp without haste
+    for when, d, db, side in ((cues["paws"]["right"][0]-.1, .7, -34, .5), (leaf["lift"]+.2, leaf["settle"]-leaf["lift"], -36, .2), (cues["paws"]["left"][0]-.1, 1., -34, .3), (lifts, .6, -37, .2), (lays[0]-.2, .9, -35, -.15),
+                              (reach, there-reach, -35, .1), (up-.1, .8, -38, .1), (home, .9, -39, .1), (keys-.5, .5, -39, .1)):
+        e.put(when, cloth(rng, d), db+1.5, side, .3, .05, name="sleeve")
+    # At the end his paws lie still on the keys, and nothing is heard of him but his
+    # breath. The common stream goes on as if he had moved twice more.
+    for _ in range(2):
+        cloth(rng, 1.4)
+    e.put(point-.75, page(.1, .7), -34.5, .15, .25, name="his hand on the page")
+    # He breathes. In when he hears something, out when it is over.
+    for when, d, inward, db in ((cues["looksOver"]-.1, .7, 1, -37), (point-1., .8, 1, -36), (lifts+.05, .7, 0, -35), (dots[2]+1.25, 1.1, 0, -37), (cues["flashes"][0]["at"]+.15, .9, 1, -34),
+                                (off+.1, .6, 1, -36), (burning[0]-.95, .9, 1, -37), (burning[1]+.25, .75, 0, -34), (up-.2, .9, 1, -34), (big-.9, .8, 1, -37), (big+.8, 1.6, 0, -33),
+                                (keys-.35, 1.2, 0, -36), (digit["start"]-.5, 1.1, 1, -37), (digit["lands"]+.4, 1.4, 0, -34), (cues["page"]["leave"]+1.3, 1.3, 1, -38), (cues["page"]["over"]+.1, 1.7, 0, -38)):
+        e.put(when, breath(rng, d, inward), db+1.5, .1, .2, name="breath")
     for j, when in enumerate(dots):
-        x = mix(.5, (0, loud(wood(2+j, .74, 3600)), .8), (0, loud(part("press", .07, .26, .9, (.001, .1), (120, 4200))), .7),
+        x = mix(.5, (0, loud(wood(2+j, 1.5, 9000)), .5), (0, loud(part("press", .07, .26, .9, (.001, .1), (220, 5200))), .7),
                 (.045, stroke(rng, .8, .05), .35))
         e.put(when-.001, x, -20.5-.5*j, .06, .35, .15, name="dot")
     for j, (a, b, turns) in enumerate(cues["circles"]):
-        circles(e, a, b, turns, -30-.4*j)
-    # He lays the pencil on the wood.
-    e.put(cues["laid"][1]-.001, mix(.3, (0, loud(wood(5, 1.7, 7000)), 1), (.05, loud(wood(3, 2., 7000)), .35), (.085, loud(wood(1, 2.1, 7000)), .15)), -25, .2, .4, .1, name="pencil down")
-    # The lamp's brass button.
-    for when in (off, on):
-        button = mix(.3, (0, loud(part("switch", .022, .16, .9, (.001, .05), (180, 8000))), 1), (.004, loud(wood(4, 1.6, 5000)), .1))
-        e.put(when-.003, button, -23, -.45, .35, .05, name="lamp")
+        circles(e, np.random.default_rng(14+j), a, b, turns, -29.5-.4*j, cues["ring"])
+    # The dots have streams of their own too, so here the common one also goes on as it did.
+    rng.bit_generator.advance(70); rng.integers(9); rng.random(1)      # noqa: E702
+    # He lays the pencil on last year's leaf: paper, and only a little wood under it.
+    e.put(lays[1]-.001, mix(.3, (0, loud(band(wood(5, 1.5, 3200), 300, 3200)), .7), (0, loud(part("press", .07, .26, .9, (.003, .1), (260, 3000))), .6), (.055, loud(band(wood(3, 1.8, 3000), 400, 3000)), .22)), -27, -.2, .35, .08, name="pencil down")
+    # The lamp's brass lever. His paw meets it, and it goes over. The touch stays under
+    # the music: as soon as it can be heard, the lever clicks twice.
+    n = frames(.012)
+    e.put(cues["press"]["touches"], band(np.random.default_rng(6).normal(size=n), 700, 4500)*np.hanning(n), -62, -.05, .12, name="his paw meets the lever")
+    e.put(off-.003, flip(), -21, -.05, .12, name="lamp")
+    e.put(off+.012, asleep(), -36, -.12, .3, name="the set falls asleep")
     # The fireworks. Light and bang are one moment.
     seen = next(f for f in cues["flashes"] if f.get("seen"))
     for f, name, rise, falls in zip(cues["flashes"], SKY, RISES, FALLS, strict=True):
         firework(e, f, name, rise, falls, f is seen)
-    # People and bells somewhere below, in the gaps.
-    crowd = band(foley.recording("stands")[frames(1.2):frames(6.8)], 220, 1300, 2)
-    crowd = crowd*fade(time(len(crowd)/sr), 1.8, 2.4)
-    for when, rate, db, side in ((look+.6, 1., -40, .3), (look+2.8, .97, -40, -.1)):
-        e.put(when, tape(crowd, rate), db, side, .1, .9, name="people")
-    # They cheer and clap, down in the street: at the first one, and at the big one.
-    glad = tame(band(skyline("people"), 260, 3600, 2), 4.)
-    first = seen["at"]
-    for when, a, long, db in ((first+.55, .55, 2.6, CHEER-4), (big+.45, .55, on+.9-big-.45, CHEER)):
-        x = glad[frames(a):][:frames(long)]
-        e.put(when, x*fade(time(len(x)/sr), .35, .45*long)[:, None], db, -.25, .05, .45, name="they cheer")
-    for k in range(7):
+    # He pulls the stool up to the keys, and there it stands.
+    (a, b), (takes, _) = cues["pulls"], cues["comes"]["edge"]
+    with apart(e, 24, 24795):
+        pat(e, takes, -38, .2, "his paw takes the edge again")
+        drag(e, a, .55*a+.45*b, b, -35, (.2, .24), "he pulls the stool up", 2, 1.4, near=.1, far=0.)
+    foley.creaking(rng, .6, [(0, 9), (.6, 20)], [(240, 170, 7, 1.), (610, 380, 6, .45)])      # only its draws: it doesn't creak any more
+    # Bells, far below.
+    for k in range(int((keys-.4-up-1.2)/1.6)+1):
         ring = band(field(611469)[frames(.05):frames(3.4)], 120, 2200, 2)
-        e.put(look+1.2+1.6*k, ring*fade(time(len(ring)/sr), .01, 1.6), -36-1.1*k, -.5, .1, 1., name="bell")
+        e.put(up+1.2+1.6*k, ring*fade(time(len(ring)/sr), .01, 1.6), -36-1.1*k, .55, .1, 1., name="bell")
     # His paws come down on the keys, and the old monitor wakes.
     for j, (d, db) in enumerate(((0, 0), (.021, -3), (.047, -2), (.071, -5))):
-        key(e, keys+d, j+2, -27+db, (-.1, .1, -.05, .12)[j], .92, "paws on the keys")
-    e.put(keys+.14, part("switch", .022, .16, .8, (.001, .05), (180, 5200)), -31, -.15, .4, .1, name="the monitor wakes")
+        key(e, keys+d, j+2, -30+db, (.05, .2, .08, .22)[j], .92, "paws on the keys")
+    e.put(keys+.14, part("switch", .022, .16, .62, (.002, .05), (140, 2200)), -34, .1, .4, .1, name="the monitor wakes")
     d = end-6-keys-.15
     t = time(d)
-    e.put(keys+.15, hum(t)*np.interp(t, (0, .9, d-2, d), (0, 1, .8, 0)), -46, -.12, .3, name="its tube")
+    e.put(keys+.15, hum(t)*np.interp(t, (0, .9, d-2, d), (0, 1, .8, 0)), -46, .1, .3, name="its tube")
     # The last digit rolls over.
     a, b = digit["start"], digit["lands"]
     whirr = part("dial", .1, .1+b-a-.1, 1., (.05, .1), (250, 3200))
-    e.put(a, whirr, -33, -.12, .25, name="digit rolls")
-    e.put(b-.004, mix(.4, (0, loud(part("flap", .05, .3, .7, (.001, .15), (120, 3600))), 1), (0, loud(wood(5, .8)), .4)), -23, -.12, .3, .1, name="digit lands")
+    e.put(a, whirr, -33, .1, .25, name="digit rolls")
+    e.put(b-.004, mix(.4, (0, loud(part("flap", .05, .3, .62, (.002, .15), (120, 2200))), 1), (0, loud(wood(5, .7, 2400)), .5)), -26, .1, .3, .1, name="digit lands")
 
 
 # ------------------------------------------------------------------- open

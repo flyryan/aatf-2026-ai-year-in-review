@@ -1,77 +1,67 @@
 import {ease,mix} from '../../overture/paint.ts'
+import paintings from '../../../art/ending/landing/layout.json' with {type:'json'}
+import track from '../../../art/ending/landing/seat.json' with {type:'json'}
 import {cues} from './times.ts'
 
 // Where he is. He never leaves his stool, and the stool has three places along
-// the desk's front edge. Metres from the plan in working notes and from
-// art/ending/dawn/room.json; `stand` is that room's camera.
-export const places={keyboard:.905,page:.62,window:.27} as const
-type Place=keyof typeof places
-// The seat of the stool in the room's own units, and how large he is there: 1 beside the page.
-export function stand(X:number){
-  const z=.5908+.5827*X
-  // May's stool at the keyboard stands a little deeper in the room.
-  const deep=51*ease(places.page,places.keyboard,X)
-  return {x:483+1211*(.8127*X-.4236)/z,y:44.6+1211*.65/z-deep,s:.9521/z}
+// the desk's front edge: at the pad, at the keyboard, and turned round to the
+// window. Metres as in art/ending/dawn/room.json; `stand` is that room's camera.
+export const places={page:.619,keyboard:.905,sill:1.06} as const
+// The seat of the stool in the room's own units, how large he is there, and how deep in
+// the room, along the camera's first view, he sits.
+export function stand(X:number,Y=seatY){
+  const deep=.5827*X+.8127*(Y+1.637)
+  return {x:483+1211*(.8127*X-.5827*(Y+1.637))/deep,y:44.6+1211*(.45+.13)/deep,s:.95/deep,deep}
 }
-export type Hop={start:number,end:number,from:number,to:number}
-export const hops:Hop[]=[]
-{
-  let at:number=places.keyboard
-  const all=cues.scoot as {start:number,end:number,to:Place,sits?:number}[]
-  for(const [i,h] of all.entries()){
-    // Two hops for each way, and the first one goes a little further.
-    const goal=places[h.to],to=h.sits===undefined?mix(at,goal,.56):goal
-    hops.push({start:h.start,end:h.end,from:at,to});at=to
-    if(h.sits!==undefined&&i<all.length-1)at=goal
-  }
+const seatY=-.91
+// Its three ways, read off the movement (art/ending/stage-4): to the page; round to the window,
+// a little back from the desk, because his tail needs the room; and back to the keys.
+type Spot=readonly [t:number,X:number,Y:number]
+const track3=track as unknown as readonly (readonly Spot[])[]
+function rolled(t:number):readonly [number,number]{
+  const way=track3.findLast(w=>t>=w[0][0])
+  if(!way)return [places.keyboard,seatY]
+  const i=way.findLastIndex(([at])=>t>=at),a=way[i],b=way[i+1]
+  return b?[mix(a[1],b[1],(t-a[0])/(b[0]-a[0])),mix(a[2],b[2],(t-a[0])/(b[0]-a[0]))]:[a[1],a[2]]
 }
-// `here`: he sits at the keyboard as May painted him. The others are drawings
-// of their own, on the same stool.
-export type Pose='here'|'crouch'|'hop'|'back'|'write'|'press'
-const poses:readonly (readonly [number,Pose])[]=[
-  [0,'here'],[7.36,'crouch'],[7.58,'hop'],[8.04,'crouch'],[8.38,'hop'],[8.84,'crouch'],[8.94,'write'],
-  [cues.laid[1],'press'],[cues.back-1,'back'],[43.70,'press'],[44.98,'back'],[46.50,'here']]
-// Where one drawing follows another he is on his way down or up, and both of them
-// go a little towards the other one.
-const turns:readonly (readonly [number,1|-1])[]=[[7.36,-1],[8.94,1],[43.70,1],[44.98,-1],[46.50,1]]
-export const pose=(t:number)=>poses.findLast(([at])=>t>=at)![1]
-export type Seat={X:number,lift:number,squash:number,lean:number,tail:number,nod:number,scarf:number,pose:Pose}
+// After his last move he is one painting, at the keyboard.
+export type Pose=keyof typeof paintings.figure
+type Cel={rect:number[],square:number[],seat:number[],night?:boolean|string,Y?:number,file?:string}
+export const cels=paintings.figure as unknown as Record<Pose,Cel>
+// The place along the desk each was drawn at: where its seat is in the room's picture.
+export const far=(p:Pose)=>cels[p].Y??seatY
+export const home=(p:Pose)=>{const u=(cels[p].seat[0]-483)/1211,s=far(p)+1.637;return (u*.8127+.5827)*s/(.8127-u*.5827)}
+export const moves=[[0,8],[20.2,27.9],[38.4,41]] as const
+// From when to when it can be seen.
+export const seenAs:Partial<Record<Pose|`${Pose}-night`,(readonly [number,number])[]>>={'k-keys-night':[[moves[2][1],cues.page.over]]}
+export type Seat={X:number,Y:number,squash:number,lean:number,tail:number,nod:number,pose:Pose}
 export function seat(t:number,low=false):Seat{
-  let X:number=places.keyboard,lift=0,squash=0,lean=0,tail=0,nod=0,scarf=0
-  for(const {start,end,from,to} of hops){
-    const way=Math.sign(to-from),long=end-start
-    // He gathers himself: down, and towards where he wants to go.
-    const gather=ease(start-.24,start-.05,t)*(1-ease(start-.03,start+.09,t))
-    squash-=.075*gather;lean+=way*.045*gather;tail+=way*.10*gather
-    if(t<start)continue
-    const u=Math.min(1,(t-start)/long)
-    X=mix(from,to,u<1?u*(1.12-.12*u):1)
-    lift+=4*u*(1-u)*30
-    // Off the floor he is long, and his tail stays behind.
-    const air=Math.sin(Math.PI*u)
-    scarf-=way*.42*air
-    squash+=.05*air*(1-u*.6);tail-=way*.17*air;lean+=way*.028*air
-    if(t<end)continue
-    // The stool stops, he doesn't yet. The tail comes last.
-    const d=t-end
-    if(d>3)continue
-    squash-=.085*Math.exp(-d*8.5)*Math.cos(d*24)
-    lean+=way*.055*Math.exp(-d*5.2)*Math.sin(d*13)
-    tail+=way*.20*Math.exp(-d*2.7)*Math.sin(d*7.6)
-    nod+=.05*Math.exp(-d*6)*Math.sin(d*17)
-    scarf+=way*.55*Math.exp(-d*3.4)*Math.sin(d*11)
-  }
-  if(!low)for(const [at,up] of turns)squash+=up*(t<at?.075*ease(at-.10,at,t):-.095*(1-ease(0,.17,t-at)))
-  // The button of the lamp: a small push from the shoulder.
-  for(const at of [cues.lampOff,cues.lampOn]){const d=(t-at)/.09;lean-=.010*Math.exp(-d*d);nod+=.012*Math.exp(-(((t-at-.05)/.12)**2))}
-  // A bang outside: he starts a little.
-  for(const f of cues.flashes){const d=t-f.at;if(d>0&&d<1.5){nod-=.030*f.size*Math.exp(-d*4)*Math.sin(Math.min(1,d/.10)*1.57);tail+=.05*f.size*Math.exp(-d*3)*Math.sin(d*9)}}
-  if(!low){squash+=.0045*Math.sin(t*1.75);tail+=.022*Math.sin(t*1.1)+.008*Math.sin(t*2.7);nod+=.006*Math.sin(t*1.3);scarf+=.03*Math.sin(t*1.9)}
-  return {X,lift,squash,lean,tail,nod,scarf,pose:pose(t)}
+  // He breathes, and his tail is never quite still. Before he moves the pictures themselves have it (nets.ts).
+  const [X,Y]=rolled(t),still=low?0:ease(moves[2][1],moves[2][1]+.8,t)
+  return {X,Y,squash:.0045*Math.sin(t*1.75)*still,lean:0,tail:(.022*Math.sin(t*1.1)+.008*Math.sin(t*2.7))*still,nod:.006*Math.sin(t*1.3)*still,pose:'k-keys'}
 }
-// Eyes shut, 0 to 1.
-export function blink(t:number){
-  let v=0
-  for(const at of [25.60,27.25,29.3,44.42]){const u=(t-at)/.22;if(u>0&&u<1)v=Math.max(v,u<.36?ease(0,.36,u):1-ease(.5,1,u))}
-  return v
+// While the camera goes past him to the page, he leans out of its way.
+export const aside=(t:number)=>t<cues.leaf.takes?ease(cues.room.leave+.4,cues.room.leave+.9,t):0
+// How far the stool goes with him, down to the page and up from it: just so far that his
+// arms stay out of the picture until the view tips.
+export const makesRoom=(shape:number,up:boolean)=>shape<1.01?up?60:120:up?120+40*wider(shape):120-20*Math.min(1,Math.max(0,(shape-1.33)/.45))+40*wider(shape)
+const wider=(shape:number)=>Math.min(1,Math.max(0,(shape-1.78)/.38))
+// Where a point of him is, as he leans back for the camera with his stool, in the room's units.
+export function leant(w:number,h:number,t:number,low:boolean){
+  const {X,Y}=seat(t,low),on=stand(X,Y),much=low?0:aside(t),a=.2094*much,m=Math.sin(a),k=Math.cos(a),away=makesRoom(w/h,t>cues.rise[0])*much
+  return {deep:on.deep,moved:([x,y]:readonly [number,number]):readonly [number,number]=>{const p=x-on.x,q=y-on.y;return [on.x+away+k*p-m*q,on.y+k*q+m*p]}}
+}
+// The stool's seat in the room's picture, how many of its units are a metre there, and how far the painted legs are turned.
+export function stool(t:number,w:number,h:number,low=false):[x:number,y:number,metre:number,turned:number]{
+  const {X,Y}=seat(t,low),on=stand(X,Y);return [on.x+(low?0:aside(t)*makesRoom(w/h,t>cues.rise[0])),on.y,1211/on.deep,0]
+}
+// Where the head turns, in the whole square of the painting: from the joint to its
+// end, how wide it is, and from where on it goes along fully.
+const [jointX,jointY,endX,endY,wide,full]=[.47,.39,.40,.13,.24,.7]
+// The tail: where it grows, and a fence round it of eight posts. What is inside turns, the
+// further out the more, behind everything else. So nothing of him is pulled along.
+const grows=[.585,.64] as const,fence1=[.60,.24,.588,.42,.602,.54,.57,.64,.60,.688,.68,.70,.95,.60,.95,.24] as const
+export function jointed(s:Seat,{square:[x,y,w,h],seat:[X,Y]}:Cel){
+  const fence=fence1.map((v,i)=>i%2?y+v*h-Y:x+v*w-X)
+  return {joint:[x+jointX*w-X,y+jointY*h-Y,x+endX*w-X,y+endY*h-Y],part:[wide*w,s.nod,full],fence,tail:[x+grows[0]*w-X,y+grows[1]*h-Y,.33*w,s.tail*.75]}
 }

@@ -30,16 +30,16 @@ leave=get('without','').split(',') if get('without','') else []
 behind,things=[],[];upright=get('upright','')=='1'
 for n,(v,q,s) in model.parts(upright).items():
     if any(n.startswith(x) for x in leave):continue
-    (behind if n in('wall','side','desk','floor') else things).append(put(n,v,q,s))
-frame=[put(n,v,q,False) for n,(v,q) in model.window(upright).items()] if get('window','1')=='1' else []
-for ob in frame:ob.visible_camera=bool(get('fill',''))
+    (behind if n in('wall','desk','floor') else things).append(put(n,v,q,s))
+if get('window','1')=='1':
+    for n,(v,q) in model.window(upright).items():(behind if n.startswith('side') else things).append(put(n,v,q,False))
 X,Y,W,H=map(float,get('box','-260,-129.7,1440,810').split(','));k=float(get('scale','1'))
 r=scene.render;r.resolution_x,r.resolution_y=round(W*k),round(H*k);r.resolution_percentage=100
 c=bpy.data.cameras.new('eye');co=bpy.data.objects.new('eye',c);scene.collection.objects.link(co);scene.camera=co
 big=max(W,H);c.sensor_width=36;c.sensor_fit='AUTO';c.lens=model.f/big*36;c.clip_start=.01
 c.shift_x=(X+W/2-model.cx)/big;c.shift_y=(model.horizon-(Y+H/2))/big
 co.location=Vector(model.eye);co.rotation_euler=Vector(model.ahead).to_track_quat('-Z','Y').to_euler()
-sun=bpy.data.lights.new('sun','SUN');sun.energy=math.pi;sun.angle=math.radians(float(get('soft',model.room['sun']['wide'])));sun.use_shadow=get('shadows','1')=='1';so=bpy.data.objects.new('sun',sun);scene.collection.objects.link(so)
+sun=bpy.data.lights.new('sun','SUN');sun.energy=math.pi;sun.angle=math.radians(float(get('soft',model.room['sun']['soft'])));sun.use_shadow=get('shadows','1')=='1';so=bpy.data.objects.new('sun',sun);scene.collection.objects.link(so)
 w=bpy.data.worlds.new('dark');scene.world=w;w.color=(0,0,0)
 if w.node_tree:
     for n in w.node_tree.nodes:
@@ -58,25 +58,24 @@ except Exception as e:print('CPU:',e)
 r.film_transparent=True;scene.view_settings.view_transform='Raw';r.image_settings.file_format='PNG';r.image_settings.color_mode='RGBA';r.image_settings.color_depth='16'
 def shot(name):r.filepath=out+'/'+name;bpy.ops.render.render(write_still=True)
 def see(layer):
-    for ob in frame+behind:ob.is_holdout=layer=='things'
+    for ob in behind:ob.is_holdout=layer=='things'
     for ob in things:ob.visible_camera=layer!='behind'
 if get('fill',''):
     # The same room with its colours, as far as light goes: wood, wall, fur, housing.
-    tint={'window':.55,'wall':.55,'side':.55,'floor':.35,'desk':.45,'him':.25,'keys':.7,'lamp':.4,'monitor':.3,'glass':.03}
-    for ob in frame+behind+things:
+    tint={'window':.35,'wall':.55,'side':.55,'floor':.35,'desk':.45,'him':.25,'keys':.7,'lamp':.4,'monitor':.3,'glass':.03}
+    for ob in behind+things:
         k=next(v for n,v in tint.items() if ob.name.startswith(n));m=white.copy()
         next(x for x in m.node_tree.nodes if x.type=='BSDF_DIFFUSE').inputs[0].default_value=(k,k,k,1);ob.data.materials[0]=m
-    y.use_denoising=True;sun.energy=math.pi*1.2;so.rotation_euler=Vector(model.towards(*model.sun(1))).to_track_quat('-Z','Y').to_euler()
+    y.use_denoising=True;sun.energy=math.pi*1.2;so.rotation_euler=Vector(model.towards(*model.sun(1,upright))).to_track_quat('-Z','Y').to_euler()
     def both(name):
         for layer in('behind','things'):see(layer);shot(name+'-'+layer)
     for name,b in(('bounce',5),('direct',0)):y.max_bounces=y.diffuse_bounces=b;both(name)
-    sun.energy=0;y.max_bounces=y.diffuse_bounces=5;w=model.room['windows']
-    for one in w['each']:
-        a=bpy.data.lights.new('sky','AREA');a.shape='RECTANGLE';a.size=one['to']-one['from'];a.size_y=w['top']-w['sill'];a.energy=26*a.size*a.size_y
-        ao=bpy.data.objects.new('sky',a);scene.collection.objects.link(ao);ao.location=((one['to']+one['from'])/2,w['deep']+.01,(w['top']+w['sill'])/2);ao.visible_camera=False;ao.rotation_euler=Vector((0,-1,0)).to_track_quat('-Z','Z').to_euler()
+    sun.energy=0;y.max_bounces=y.diffuse_bounces=5;w=model.room['window'];wide,high=w['from']-w['to'],w['top']-w['sill']
+    a=bpy.data.lights.new('sky','AREA');a.shape='RECTANGLE';a.size=wide;a.size_y=high;a.energy=26*wide*high
+    ao=bpy.data.objects.new('sky',a);scene.collection.objects.link(ao);ao.location=(model.corner[0]+w['deep']+.01,(w['from']+w['to'])/2,(w['top']+w['sill'])/2);ao.visible_camera=False;ao.rotation_euler=Vector((-1,0,0)).to_track_quat('-Z','Z').to_euler()
     both('sky');sys.exit()
 n=int(get('steps','2'))
-for i,(a,h) in enumerate([map(float,s.split(',')) for s in get('sun','').split(';')] if get('sun','') else [model.sun(i/(n-1)) for i in range(n)]):
+for i,(a,h) in enumerate([map(float,s.split(',')) for s in get('sun','').split(';')] if get('sun','') else [model.sun(i/(n-1),upright) for i in range(n)]):
     so.rotation_euler=Vector(model.towards(a,h)).to_track_quat('-Z','Y').to_euler()
     for layer in get('layers','all').split(','):
         see(layer);shot('%s-%02d.png'%(layer,i))

@@ -31,11 +31,15 @@ from stage import (art, at, keep, fetch, duration, frames, gain, halt, lasts, lo
 SECTIONS = list(at)
 # How loud each section is, in LUFS over its own length. The film sits between
 # -18 and -14.8. The landing is measured without December's bars.
-TARGET = {"landing": -28.5, "open": -25.5, "snow": -21, "pool": -19, "swirl": -18.5, "music": -19, "films": -21.5, "year": -15.8, "names": -17.2, "dawn": -30}
+TARGET = {"landing": -27.7, "open": -25.5, "snow": -21, "pool": -19, "swirl": -18.5, "music": -19, "films": -21.5, "year": -15.8, "names": -17.2, "dawn": -30}
 POOL, YEAR = scene("pool"), scene("year")
 DIVE = POOL["under"]
+GOLD = next(f["at"] for f in scene("landing")["flashes"] if "hold" in f)
+SINK = scene("landing")["sink"]
 # Hands on the faders, seconds of the station and decibels.
 RIDE = {
+    # The page is dark, and everybody waits for the gold.
+    "landing": [(0, 0), (SINK[0], 0), (SINK[1], -3), (GOLD-.05, -3), (GOLD+.25, 0), (lasts["landing"], 0)],
     "open": [(0, 0), (16, 1)],
     "snow": [(0, 0), (19, -1), (22.4, 0), (25.6, 1), (32, 0)],
     "pool": [(0, 1), (DIVE-2.5, 1.5), (DIVE-.1, 1), (DIVE+.6, -5), (DIVE+2.9, -2.5), (POOL["fly"], 0), (POOL["film"]-.2, 2.5), (POOL["line"]-.4, 1),
@@ -108,9 +112,10 @@ def speaker(x):
     y = mid+(y-mid)*(1-u)
     pressed = np.tanh(3.2*y)/3.2*1.25
     y = y*(1-.6*u)+pressed*.6*u
-    # He moves away from it, and we go with him.
-    level = np.interp(t, (-2, .2, 2.4, 5.2, 7.6, 9.6, 11.), (0, 0, -3, -8, -12, -24, -70))
-    level[t > 11.] = -120
+    # He moves away from it, and we go with him. Above the page it is gone.
+    away, over = scene("landing")["scoot"][0]["end"], scene("landing")["room"]["overhead"]
+    level = np.interp(t, (-2, .2, 2.4, away-1.6, away, over-.2, over+1.2), (0, 0, -3, -8, -12, -26, -70))
+    level[t > over+1.2] = -120
     y = y*gain(level)[:, None]
     from acoustics import air
     box = np.zeros((frames(16), 2))

@@ -7,11 +7,11 @@ import {parseEnv} from 'node:util'
 import sharp from 'sharp'
 const model='google/gemini-nano-banana-3'
 const key=process.env.OPENROUTER_API_KEY||parseEnv(await readFile(process.env.REVIEW_ENV_FILE,'utf8')).OPENROUTER_API_KEY
-const masters='working/ending/build/dawn/masters/'
+const masters='working/ending/build/dawn3/masters/'
 await mkdir(masters,{recursive:true})
 const rule='For any depiction of Skunky, keep the canonical bare muzzle. Never show teeth, white triangles, fangs, canines or a toothy grin. Keep his ears bare.'
 async function paint(name){
-  const spec=JSON.parse(await readFile('art/ending/dawn/briefs/'+name.replace(/-\d$/,'')+'.json','utf8'))
+  const spec=JSON.parse(await readFile((process.env.BRIEFS||'art/ending/dawn/briefs/')+name.replace(/-\d$/,'')+'.json','utf8'))
   const target=masters+name
   if(await stat(target+'.png').catch(()=>null)){console.log(name,'exists');return}
   const refs=await Promise.all(spec.refs.map(async file=>{

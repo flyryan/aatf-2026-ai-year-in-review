@@ -3,6 +3,7 @@
 import {readFile,writeFile,mkdir,copyFile} from 'node:fs/promises'
 import {createHash} from 'node:crypto'
 import sharp from 'sharp'
+import {withLever} from './lamp.mjs'
 
 const mockups=['switchyard','fleet','globe','jalapeno','signals','departure','platform','signal','hours','lab','line','silicon']
 const retired=['stitch','sewing','gap']
@@ -27,7 +28,7 @@ for(const slug of [...mockups,...sets,...parts,...retired]){
   // Match the calibrated coordinate system of the May workstation.
   const pipeline=slug==='listening'?sharp(bytes).resize(spec.width,2600,{fit:'fill'}):
     sharp(bytes).resize({width:spec.width,withoutEnlargement:true})
-  await pipeline.webp({quality:slug==='listening'?94:parts.includes(slug)?93:90,alphaQuality:100,effort:5})
+  await (await withLever(pipeline,id)).webp({quality:slug==='listening'?94:parts.includes(slug)?93:90,alphaQuality:100,effort:5})
     .toFile('public/june/'+slug+'.webp')
 }
 const totalUSD=Number(masters.reduce((s,m)=>s+m.costUSD,0).toFixed(8))
