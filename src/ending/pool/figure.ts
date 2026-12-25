@@ -1,5 +1,6 @@
 import * as T from 'three'
-import {ascent,type Ascent} from '../../september/ascent.ts'
+import type {Ascent} from '../../september/ascent.ts'
+import {ascent} from './stand.ts'
 import {coatSheet,pawSheet,portraitSheet,rig,type Rig} from '../../september/pose.ts'
 import {source} from '../../overture/plates.ts'
 import {witness,type WitnessArt} from '../../september/witness.ts'
