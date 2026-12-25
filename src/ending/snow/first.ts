@@ -1,7 +1,7 @@
 import {NoColorSpace,Vector2,type Texture} from 'three'
 import type {Kit,Step} from '../station.ts'
 import {readAlong} from '../../overture/hands.ts'
-import {ease,mix,pulse,sheet,spot} from '../../overture/paint.ts'
+import {ease,mix,pulse,sheet,spot,type C} from '../../overture/paint.ts'
 import {command,tap} from './times.ts'
 import {Flat,plain,type Box} from './flat.ts'
 import {Page} from './live.ts'
@@ -9,8 +9,8 @@ import {Page} from './live.ts'
 // The first paws, as they typed on the evening of December 17 when the note
 // came. The drawing of the paws, their keys and their path are the old ones.
 type Key=readonly [index:number,x:number,y:number]
-const left:readonly Key[]=[[1,295,1103],[3,390,1077],[4,444,1156],[6,487,1077],[7,431,1156],[8,346,1103],[11,342,1077]]
-const right:readonly Key[]=[[0,625,1128],[2,646,1103],[5,633,1077],[9,574,1128],[10,681,1077],[12,725,1128],[13,858,1103]]
+export const left:readonly Key[]=[[1,295,1103],[3,390,1077],[4,444,1156],[6,487,1077],[7,431,1156],[8,346,1103],[11,342,1077]]
+export const right:readonly Key[]=[[0,625,1128],[2,646,1103],[5,633,1077],[9,574,1128],[10,681,1077],[12,725,1128],[13,858,1103]]
 // He types it three times: enough to feel what the note says.
 export const begin=1.2,again=3.2
 const strike=(index:number,round:number)=>begin+round*again+(index===13?14:index)*tap
@@ -19,9 +19,10 @@ const rounds=(keys:readonly Key[])=>[0,1,2].flatMap(r=>keys.map(([i,x,y])=>({i,x
 const hands=[rounds(left),rounds(right)]
 const k=1.03*.000743*1080,wide=1300,high=731
 
-const all:Box=[0,0,wide,high],moving:Box=[170,478,860,253]
+const all:Box=[0,0,wide,high]
+export const moving:Box=[170,478,860,253]
 // From the old drawing to this picture.
-const X=(x:number)=>1.25*(455.2+k*(x-650)),Y=(y:number)=>1.25*(436.32-495+k*(y-490))
+export const X=(x:number)=>1.25*(455.2+k*(x-650)),Y=(y:number)=>1.25*(436.32-495+k*(y-490))
 
 // The room and Skunky stand still and lie on the graphics card. Only the paws
 // and the keys under them are drawn, and only while they move.
@@ -30,7 +31,6 @@ export class First{
   private readonly flat:Flat
   private readonly u
   private last=''
-  private c=this.page.c
   static *make(kit:Kit):Generator<Step,First>{
     const own:Texture[]=[];let whole=false
     const get=function*(name:string){const t=yield* kit.texture('ending/snow/first-'+name+'.webp',{color:NoColorSpace});own.push(t);return t}
@@ -71,11 +71,11 @@ export class First{
     const typed=t<begin||t>strike(13,round)+.12?0:[...command].filter((_,i)=>t>=strike(i,round)).length
     const end=650-.5*this.long+typed*this.long/command.length
     this.u.typed.value=end;this.u.cursor.value.set(end+4,.7+.27*Math.cos(t*7))
-    this.page.draw(c=>{c.scale(1.25,1.25);c.translate(1315.2-860,436.32-495);c.scale(k,k);c.translate(-650,-490);this.paw(t,0);this.paw(t,1)})
+    this.page.draw(c=>{c.scale(1.25,1.25);c.translate(1315.2-860,436.32-495);c.scale(k,k);c.translate(-650,-490);this.paw(c,t,0);this.paw(c,t,1)})
     this.flat.draw()
   }
-  private paw(t:number,side:0|1){
-    const {c}=this,far=side===0,keys=hands[side],drop=399
+  private paw(c:C,t:number,side:0|1){
+    const far=side===0,keys=hands[side],drop=399
     const move=1-ease(begin-.9,begin-.1,t)
     let i=0
     while(i<keys.length-1&&keys[i+1].at<t)i++

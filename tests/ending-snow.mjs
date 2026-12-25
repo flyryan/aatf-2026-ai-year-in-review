@@ -126,8 +126,9 @@ test('every clock has its date, and it is the right evening',()=>{
 
 // The head is drawn once for each look and turned by the graphics card. Its turn
 // has to be the one of the film's own drawing.
-class Path{constructor(){}}
-for(const n of ['moveTo','lineTo','bezierCurveTo','quadraticCurveTo','closePath','ellipse','addPath','arc','rect'])Path.prototype[n]=()=>{}
+class Path{points=[];constructor(d){if(typeof d==='string'){const n=d.match(/-?[\d.]+/g).map(Number);for(let i=0;i+1<n.length;i+=2)this.points.push([n[i],n[i+1]])}}}
+for(const n of ['closePath','ellipse','addPath','arc','rect'])Path.prototype[n]=()=>{}
+for(const n of ['moveTo','lineTo','bezierCurveTo','quadraticCurveTo'])Path.prototype[n]=function(...a){this.points.push(a.slice(-2))}
 test('his head turns as in the film',async()=>{
   globalThis.Path2D??=Path
   const [{nod},{watch}]=await Promise.all([import('../src/ending/snow/live.ts'),import('../src/may/typingFace.ts')])
@@ -157,4 +158,47 @@ test('the train goes forward in the picture as long as it is seen, and the camer
       assert.ok(passed(l,t+dt)-passed(l,t)>=-1e-6,'the camera goes back, '+at)
     }
   }
+})
+// A canvas that remembers where something was drawn on it, until it is wiped away.
+function paper(){
+  const el={width:300,height:150,marks:[]},kept=[];let m=[1,0,0,1,0,0]
+  const on=([x,y])=>[m[0]*x+m[2]*y+m[4],m[1]*x+m[3]*y+m[5]]
+  const by=([a,b,c,d,e,f])=>{m=[m[0]*a+m[2]*b,m[1]*a+m[3]*b,m[0]*c+m[2]*d,m[1]*c+m[3]*d,...on([e,f])]}
+  const mark=points=>{for(const p of points){const [x,y]=on(p);if(x>=0&&y>=0&&x<el.width&&y<el.height)el.marks.push([x,y])}}
+  const pen=new Proxy({canvas:el,globalAlpha:1,
+    save(){kept.push(m)},restore(){m=kept.pop()??m},setTransform(...a){m=a},getTransform(){const [a,b,c,d,e,f]=m;return {a,b,c,d,e,f}},transform(...a){by(a)},
+    translate(x,y){by([1,0,0,1,x,y])},scale(x,y){by([x,0,0,y,0,0])},rotate(r){by([Math.cos(r),Math.sin(r),-Math.sin(r),Math.cos(r),0,0])},
+    fill(p){mark(p.points)},stroke(p){mark(p.points)},
+    clearRect(x,y,w,h){const [a,b]=on([x,y]),[c,d]=on([x+w,y+h]);el.marks=el.marks.filter(([u,v])=>u<a||v<b||u>=c||v>=d)},
+    drawImage(from,sx,sy,sw,sh,x,y,w,h){mark((from.marks??[]).filter(([u,v])=>u>=sx&&v>=sy&&u<sx+sw&&v<sy+sh).map(([u,v])=>[x+(u-sx)*w/sw,y+(v-sy)*h/sh]))},
+    measureText:s=>({width:s.length*24})
+  },{get:(o,k)=>k in o?o[k]:()=>String(k).startsWith('create')?{addColorStop(){}}:undefined})
+  el.getContext=()=>pen
+  return el
+}
+// They were lost once: drawn on the sheet, and wiped off before the card took it.
+test('both of the first paws are in the picture under every key they strike',async()=>{
+  const old=[globalThis.Path2D,globalThis.document]
+  globalThis.Path2D=Path;globalThis.document={createElement:paper,fonts:{load:async()=>[]}}
+  try{
+    const [{First,left,right,moving,X,Y,begin,again},{Texture}]=await Promise.all([import('../src/ending/snow/first.ts'),import('three')])
+    // What the card is given at the moment when it puts the picture together
+    let given=[],version=-1
+    const render=scene=>{for(const {material:{uniforms:u}} of scene.children)if(u.map?.value.image?.marks){given=[...u.map.value.image.marks];version=u.map.value.version}}
+    const nothing=()=>null,kit={renderer:{getRenderTarget:nothing,setRenderTarget:nothing,setClearColor:nothing,clear:nothing,render},
+      *texture(){return new Texture()},*send(){return new Texture()},picture:async()=>({width:1300,height:731})}
+    const making=First.make(kit);let step=making.next()
+    while(!step.done){await new Promise(go=>setTimeout(go,1));step=making.next()}
+    const first=step.value,k=.92
+    first.frame(.1);assert.equal(given.length,0,'they are there before they come')
+    let last=version
+    for(let round=0;round<2;round++)for(const [name,keys] of Object.entries({left,right}))for(const [i,x,y] of keys){
+      const t=begin+round*again+(i===13?14:i)*tap;if(t>6.3)continue
+      first.frame(t)
+      const at=[(X(x)-moving[0])*k,(Y(y)-moving[1])*k],n=given.filter(([u,v])=>Math.hypot(u-at[0],v-at[1])<60).length
+      assert.ok(n>=40,`${name} paw on key ${i} at ${t.toFixed(2)}: ${n} strokes in the picture`)
+      assert.ok(version>last,'the card keeps an older sheet at '+t.toFixed(2));last=version
+    }
+    first.dispose()
+  }finally{[globalThis.Path2D,globalThis.document]=old}
 })

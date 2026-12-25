@@ -33,7 +33,8 @@ const found=(name:Shared)=>{
 const inside=(name:Shared|'neck')=>{const [x,y,w,h]=boxes[name];return `p.x>${x}.8&&p.x<${x+w-1}.2&&p.y>${y}.8&&p.y<${y+h-1}.2`}
 
 export class Page{
-  readonly c:C
+  // Drawn on by draw() alone: whatever else is put here, draw() wipes away.
+  private readonly c:C
   readonly texture:CanvasTexture
   readonly of:Box
   readonly k:number
