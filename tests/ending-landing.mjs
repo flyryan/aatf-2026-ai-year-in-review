@@ -404,19 +404,23 @@ test('his paintings come before they are seen, go when their part is over, and n
 
 test('when the browser loses its graphics, a paused picture comes back by itself, and only where somebody looks',async()=>{
   const heard={},page={width:1600,height:900,hidden:false,getContext:()=>new Proxy({},{get:(o,k)=>()=>{},set:()=>true})}
+  const {make}=await load('/src/ending/landing/index.ts'),{Supply}=await load('/src/ending/landing/supply.ts')
   const was=globalThis.document;globalThis.document={createElement:()=>({getContext(){},addEventListener(what,f){(heard[what]??=[]).push(f)}})}
-  const {make}=await load('/src/ending/landing/index.ts'),{Supply}=await load('/src/ending/landing/supply.ts'),f=make({canvas:page})
-  globalThis.document=was
+  const f=make({canvas:page});globalThis.document=was
   const drawn=[],built=[],tell=what=>{for(const f of heard[what])f({preventDefault(){}})},pause=ms=>new Promise(go=>setTimeout(go,ms))
-  f.build=function*(t){f.glass={dispose(){}};built.push(t);for(let i=0;i<40;i++)yield i%9?'work':'wait';f.supply=new Supply([]);f.ready=true}
+  // However slow the machine is: it waits for what should happen, and gives up after so many turns.
+  const until=async there=>{for(let n=0;!there()&&n<5000;n++)await pause(1)}
+  let done=0
+  f.build=function*(t){f.glass={dispose(){}};built.push(t);for(done=0;done<40;done++)yield done%9?'work':'wait';f.supply=new Supply([]);f.ready=true}
   f.next=()=>undefined;f.bend={};f.desk=(c,w,h,t)=>drawn.push(t);f.window={draw:(c,w,h,t)=>drawn.push(t)}
   for(const step of f.prepare(14.2))assert(step)
   f.frameAt(14.2,false);assert.deepEqual(drawn,[14.2]);assert(f.whole(14.2))
   // Paused: nobody asks for a picture any more.
   tell('webglcontextlost');assert(!f.whole(14.2));assert.equal(f.step(14.2),'wait','until the graphics are back');await pause(20);assert.equal(built.length,1)
-  tell('webglcontextrestored');await pause(150);assert.deepEqual(built,[14.2,14.2]);assert.deepEqual(drawn,[14.2,14.2],'the same picture again, once');assert(f.whole(14.2))
+  tell('webglcontextrestored');await until(()=>drawn.length>1);await pause(50);assert.deepEqual(built,[14.2,14.2]);assert.deepEqual(drawn,[14.2,14.2],'the same picture again, once');assert(f.whole(14.2))
   // Lost once more while it is built: from the start, and still only one picture.
-  tell('webglcontextlost');tell('webglcontextrestored');await pause(6);tell('webglcontextlost');tell('webglcontextrestored');await pause(150);assert.equal(drawn.length,3)
+  done=0;tell('webglcontextlost');tell('webglcontextrestored');await until(()=>done>9);assert(!f.whole(14.2));tell('webglcontextlost');tell('webglcontextrestored');await until(()=>drawn.length>2);await pause(50)
+  assert.equal(built.length,4);assert.equal(drawn.length,3)
   // December or the credits are on: it draws nothing over them, and is built when somebody comes back.
   page.hidden=true;tell('webglcontextlost');tell('webglcontextrestored');await pause(100);assert.equal(drawn.length,3);assert(!f.whole(33))
   page.hidden=false;f.frameAt(33,false);for(let n=0;!f.whole(33);n++){assert(f.step(33));assert(n<100)}
