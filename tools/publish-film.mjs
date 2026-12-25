@@ -66,8 +66,8 @@ export async function deploy({host=origin,auth=credentials,commit=env.GITHUB_SHA
   assert.equal(range.status,206)
   assert.deepEqual(Buffer.from(await range.arrayBuffer()),files.get(sound).subarray(-8192))
   // This limit only ends a browser that hangs. GitHub's machine has no graphics
-  // card, and a sound check has taken it from one minute to six.
-  execFileSync(process.execPath,['tools/check-film.mjs',host+release.entry],{stdio:'inherit',timeout:600000})
+  // card, and a sound check has taken it from three minutes to more than ten.
+  execFileSync(process.execPath,['tools/check-film.mjs',host+release.entry],{stdio:'inherit',timeout:1200000})
 
   const fresh=await auth()
   await assertCurrent()
