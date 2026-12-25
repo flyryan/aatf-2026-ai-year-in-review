@@ -48,8 +48,13 @@ precision highp float;
 in vec2 across;out vec4 color;
 void main(){float a=clamp(across.x+.5,0.,1.)-clamp(across.x-across.y+.5,0.,1.);color=vec4(.016,.014,.018,1.)*a;}`
 
-// The file is packed, for not every server packs one of this kind on its way.
-const unpacked=(r:Response)=>new Response(r.body!.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
+// The file is packed, for not every server packs one of this kind on its way. Safari unpacks
+// by itself from 16.4 on. For an older one there is a script, which only it asks for.
+export async function unpacked(r:Response):Promise<ArrayBuffer>{
+  if(typeof DecompressionStream!=='undefined')return new Response(r.body!.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
+  const [packed,{gunzipSync}]=await Promise.all([r.arrayBuffer(),import('three/examples/jsm/libs/fflate.module.js')])
+  return gunzipSync(new Uint8Array(packed)).slice().buffer as ArrayBuffer
+}
 export class Nets{
   static compile(glass:Glass){glass.compile('piece',piece,bends);glass.compile('ink',ink,inkBends)}
   // The card builds a program when it first draws with it. So each draws a point of nothing beforehand.

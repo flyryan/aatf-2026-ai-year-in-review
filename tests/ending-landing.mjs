@@ -451,6 +451,15 @@ test('he watches the last and largest burst with open eyes',async()=>{
   let shut=0;for(let t=cues.looksUp+.2;t<last;t+=.01)shut=Math.max(shut,blinks(t));assert(shut>.9,'he blinks before it')
 })
 
+test('a browser that can not unpack his movement by itself does it with a script, to the byte',async()=>{
+  const {unpacked}=await load('/src/ending/landing/nets.ts'),own=globalThis.DecompressionStream
+  for(const name of ['slides','pulls','returns']){
+    const packed=readFileSync('public/ending/landing/'+name+'.bin'),right=gunzipSync(packed)
+    try{
+      for(const has of [own,undefined]){globalThis.DecompressionStream=has;const got=await unpacked(new Response(packed));assert(got instanceof ArrayBuffer);assert(right.equals(Buffer.from(got)),name)}
+    }finally{globalThis.DecompressionStream=own}
+  }
+})
 test('site and offline film take along exactly the pictures that the landing loads',async()=>{
   const {files}=await load('/src/ending/landing/index.ts'),{himNets}=await load('/src/ending/landing/him.ts'),{files:taken}=await load('/src/ending/files.ts')
   assert.deepEqual([...taken.landing].sort(),[...new Set([...Object.values(files),...himNets].filter(f=>f.startsWith('ending/landing/')))].sort())
