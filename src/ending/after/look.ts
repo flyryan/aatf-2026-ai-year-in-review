@@ -55,7 +55,7 @@ export function lookAround(film:House,quiet:()=>boolean){
     const probe=says.cloneNode() as HTMLElement,{width,height,left,top}=box.getBoundingClientRect()
     if(!walk||!width||!height)return
     says.style.minHeight='';probe.removeAttribute('aria-live');probe.setAttribute('aria-hidden','true')
-    Object.assign(probe.style,{position:'absolute',visibility:'hidden',margin:'0',width:says.offsetWidth+'px'});says.after(probe)
+    Object.assign(probe.style,{position:'absolute',visibility:'hidden',margin:'0',minHeight:'0',width:says.offsetWidth+'px'});says.after(probe)
     let high=0;for(const s of stories[seen].says){probe.textContent=s;high=Math.max(high,probe.offsetHeight)}
     probe.remove();says.style.minHeight=high+'px'
     const out=one('.out').getBoundingClientRect()
