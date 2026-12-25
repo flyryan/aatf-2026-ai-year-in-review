@@ -13,8 +13,9 @@ import {emptied} from '../overture/kept.ts'
 // June: elbows down, cheeks in both paws, watching something small.
 export type Pose={x:number,y:number,turn:number,breath:number,tail:number,gaze:Gaze,warm:number,cool:number,cel?:Cel,lids?:number,lean?:number,head?:Head,
   // How far he holds the pencil out. The town draws that arm. Without the
-  // town it is drawn here, and this says how far he has ducked.
-  reach?:number,flat?:number}
+  // town it is drawn here, and this says how far he has ducked. Bare means
+  // that no page lies in front of him either.
+  reach?:number,flat?:number,bare?:boolean}
 export type Cel='awe'|'string'|'offer'
 export type Frame={x:number,y:number,width:number,desk?:boolean,duck?:number}
 const shoulder='M116 381 L1250 516 L1280 -197 L132 -197Z'
@@ -83,6 +84,8 @@ export function seated(p:Pose):Seat{
   }
 }
 const ledge=(x:number)=>381+(x-116)*.119
+// All that is behind the edge of the desk, or hangs over it by this much.
+const behind=(low:number)=>new Path2D(`M-400 -900H1700V${ledge(1700)+low}L-400 ${ledge(-400)+low}Z`)
 function cel(c:C,a:Art,p:Pose){
   // The page hides the rest of his sleeves, until the camera goes under it.
   const k=cels[p.cel!],[l,r]=k.arms,reach=p.cel==='offer'?502:620
@@ -96,7 +99,9 @@ function cel(c:C,a:Art,p:Pose){
       over[i?'lineTo':'moveTo'](a+p.x+cos*x-sin*y,b+p.y+sin*x+cos*y)
     })
     c.clip(over)
-  }else c.clip(new Path2D(`M-400 -900H1700V${ledge(1700)}L${r} ${ledge(r)}V${reach}H${l}V${ledge(l)}L-400 ${ledge(-400)}Z`))
+    // Without the page his arm lies on the desk until he ducks behind it.
+  }else if(p.bare&&p.flat!==undefined)c.clip(behind(Math.max(0,60-1.33*p.flat)))
+  else c.clip(new Path2D(`M-400 -900H1700V${ledge(1700)}L${r} ${ledge(r)}V${reach}H${l}V${ledge(l)}L-400 ${ledge(-400)}Z`))
   c.translate(k.pivot[0]+p.x,k.pivot[1]+p.y);c.rotate(p.turn);c.scale(1-.0025*p.breath,1+.005*p.breath)
   if(p.head){
     c.save();c.translate(k.x-k.pivot[0],k.y-k.pivot[1]);c.scale(k.size/1500,k.size/1500);bust(c,a,p.head);c.restore();c.restore()
@@ -114,8 +119,7 @@ function cel(c:C,a:Art,p:Pose){
     if(near>.01){c.globalAlpha=near;spot(c,k.x-k.pivot[0]+.595*k.size,k.y-k.pivot[1]+.785*k.size,.13*k.size,.07*k.size,'#1a0f1c8c','#1a0f1c00');c.globalAlpha=1}
     if(p.flat!==undefined){
       // Over the edge of the desk, and behind it once he ducks.
-      const low=Math.max(0,45-p.flat);c.restore();c.save()
-      c.clip(new Path2D(`M-400 -900H1700V${ledge(1700)+low}L-400 ${ledge(-400)+low}Z`))
+      c.restore();c.save();c.clip(behind(Math.max(0,45-p.flat)))
       c.translate(k.pivot[0]+p.x,k.pivot[1]+p.y);c.rotate(p.turn);c.scale(1-.0025*p.breath,1+.005*p.breath)
       const arm=a['offer-arm'],image=source(arm),{naturalWidth:W,naturalHeight:H}=arm
       flat((sx,sy,sw,sh,u,v,w,h)=>c.drawImage(image,sx*W,sy*H,sw*W,sh*H,k.x-k.pivot[0]+u*k.size,k.y-k.pivot[1]+v*k.size,w*k.size,h*k.size))

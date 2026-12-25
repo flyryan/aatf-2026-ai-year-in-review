@@ -51,7 +51,7 @@ export function studio(g:C,art:Art,b:number,{view:v,frame,shot}:ReturnType<typeo
     }
     if(shot.who==='offer'){
       // His left arm comes out over the town, which draws it.
-      pose.reach=out(b);if(!paper||!early)pose.flat=frame.duck??0
+      pose.reach=out(b);if(!paper||!early)pose.flat=frame.duck??0;pose.bare=!paper
       const at=seated(pose)
       if(pose.flat===undefined)v.arm={b,seat:(p,q)=>{const [x,y]=at(p,q);return [(x-frame.x)/frame.width*2,-(y-frame.y)/(frame.width*shape)*2]}}
     }
