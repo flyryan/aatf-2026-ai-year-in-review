@@ -174,6 +174,7 @@ function lightMill(c:C,age:number){
     halo(c,...path(rush),15,15)
   }
   litWindows(c,age)
+  whole(c)
   dissolve(c,awake*end,()=>{
     const tip=vane(age)
     const glow=pulse(age,.53,.27)+pulse(age,4.704,.18)
@@ -184,9 +185,11 @@ function lightMill(c:C,age:number){
       halo(c,...pt(light),17,17)
     }
     shine(c,...axle,21,.42+.38*glow)
+    whole(c)
     const pull=ease(4.704,5.099,age)
     const bright=ease(.48,.67,age)*(1-pull)
     shine(c,...tip,14+15*glow,bright,.13)
+    whole(c)
     if(pull>0){
       const pt=(u:number)=>vane(age,6.34*(1-u),.57*(1-u))
       filament(c,pt,Math.max(0,pull-.44),pull,'#ffce6c',1.26)
@@ -216,6 +219,7 @@ export const mill:Shot=(c,w,h,time,a,low)=>{
   c.save()
   c.imageSmoothingQuality='medium'
   const state=game(c,f,{board:a.board,plaster:a.plaster},'november',t,low)
+  whole(c)
   lens(c,f)
   lightMill(c,state.finish)
   c.restore()
