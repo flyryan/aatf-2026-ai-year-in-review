@@ -23,6 +23,8 @@ Object.assign(globalThis,{document:page,location:{search:'',hash:''},devicePixel
 globalThis.HTMLImageElement=Image
 const {loadCels,scene,streaming}=await import('../src/overture/stream.ts')
 const {player}=await import('../src/overture/player.ts')
+let drawn=0
+const turn=async()=>{now+=40;const due=frames;frames=[];for(const f of due)f(now);await settled()}
 const settled=async()=>{for(let i=0;i<9;i++)await new Promise(r=>setImmediate(r))}
 
 test('The cover brings the first scenes before anyone presses Play, and no more',async()=>{
@@ -30,9 +32,8 @@ test('The cover brings the first scenes before anyone presses Play, and no more'
   const art=await loadCels('month',names),has=()=>names.filter(n=>art[n].src)
   let built=0
   scene(-1,[art.room]);scene(0,[art.room,art.title]);scene(3.14,[art.article],()=>{built++});scene(9,[art.quote]);scene(20,[art.city])
-  player({length:60,cues:[[0,'First']],playLabel:'Play',score:'score.m4a',load:async()=>({resize(){},prepare(){},frameAt(){}})})
+  player({length:60,cues:[[0,'First']],playLabel:'Play',score:'score.m4a',load:async()=>({resize(){},prepare(){},frameAt(){drawn++}})})
   await settled()
-  const turn=async()=>{now+=40;const due=frames;frames=[];for(const f of due)f(now);await settled()}
   for(let i=0;i<5;i++)await turn()
   // Someone who goes straight to a chapter has the line to themselves.
   assert.deepEqual(has(),[])
@@ -41,4 +42,15 @@ test('The cover brings the first scenes before anyone presses Play, and no more'
   for(let i=0;i<20;i++)await turn()
   assert.deepEqual(has(),['room','title','article','quote'])
   assert.equal(built,1)
+})
+
+// A picture of the opening lets go of the ending, and so of what is being built there.
+test('the cover holds still while a later place is on its way, and is drawn again after it',async()=>{
+  let come;scene(40,[],()=>new Promise(r=>{come=r}))
+  drawn=0;await turn();assert.ok(drawn>0)
+  const rail=get('position');rail.value='41';rail.dispatchEvent(new Event('input'));await settled();assert.ok(come)
+  drawn=0
+  for(let i=0;i<5;i++){get('screen').dispatchEvent(new Event('backdropready'));await turn()}
+  assert.equal(drawn,0)
+  come();await settled();await turn();assert.ok(drawn>0)
 })

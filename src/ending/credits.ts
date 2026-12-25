@@ -176,7 +176,7 @@ export class Credits{
         this.canvas.dataset.station=p.id
         yield* compile(this.renderer,[view]);yield* proof(this.renderer,[view])
         s.group.visible=false;this.scene.add(s.group);p.station=s;p.ready=true
-        if(p!==this.guest)this.host.says?.(at[p.id],s.says),this.host.arrived()
+        if(p!==this.guest)this.host.says?.(at[p.id],s.says)
         return
       }catch(e){console.error('Station '+p.id+' could not be built',e)}
       // It failed, or somebody jumped on in the middle of it (see `drop`). It may
@@ -198,6 +198,13 @@ export class Credits{
     this.scene.remove(p.station.group);p.station.dispose();p.station=undefined
     for(const [id,l] of this.links)if(id===p.id||ids[ids.indexOf(id)+1]===p.id){this.scene.remove(l.root);l.dispose();this.links.delete(id)}
   }
+  // One step of a place, undefined if it can't be built. When it stands, the page hears of
+  // it, and only after the step: it draws at once, and may let go of this very place.
+  private next(p:Place):Step|undefined{
+    const next=(p.steps??=this.build(p)).next()
+    if(!next.done)return next.value
+    if(p.ready){this.host.arrived();return 'work'}
+  }
   // One small piece of work. Says whether anything is left to do.
   step(time:number):Step|undefined{
     // While somebody is away on a visit, nothing else is built.
@@ -207,10 +214,9 @@ export class Credits{
     // One that turns out to be seen a little later than expected is kept.
     if(!this.master)for(const p of this.places)if((p.station||p.steps)&&!wanted.includes(p)&&!(time<at[p.id]&&time>at[p.id]-over-lead))this.drop(p)
     for(const p of wanted)if(!p.ready){
-      const next=(p.steps??=this.build(p)).next()
-      if(!next.done)return next.value
-      // Built, but does its art fit this shape? That is the next step.
-      if((p as Place).ready)return 'work'
+      // Built, but does its art fit this shape? That is the step after the last one.
+      const next=this.next(p)
+      if(next)return next
     }else if(!this.fits(p)){
       const {width:w,height:h}=this.canvas,left=p.station!.turn!(w,h)
       if(left)return left
@@ -229,7 +235,7 @@ export class Credits{
   async ready(time:number){
     while(!this.lost&&!this.guest){
       const s=this.step(time)
-      if(!s&&this.set&&this.wanted(time).every(p=>p.ready||p.steps?.next().done))return
+      if(!s&&this.set&&this.wanted(time).every(p=>p.ready||p.steps&&!this.next(p)))return
       if(s==='wait')await new Promise<void>(go=>setTimeout(go,4))
     }
   }
