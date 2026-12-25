@@ -95,9 +95,10 @@ try{
     await page.goto(url,{waitUntil:'domcontentloaded',timeout:90000})
     await page.waitForFunction(()=>!document.body.classList.contains('loading')&&window.track?.readyState>0,null,{timeout:90000})
     const stands=()=>page.waitForFunction(()=>!track.seeking&&!document.querySelector('#screen').hasAttribute('aria-busy'),null,{timeout:120000})
-    // Both taps in one turn of the page, whatever else it has to do.
+    // Both taps in one turn of the page, whatever else it has to do. The jump counts from
+    // the picture, which stands well behind the sound on a machine without a graphics card.
     const taps=(x,n=2)=>page.evaluate(([x,n])=>{
-      const from=track.currentTime,el=document.querySelector('#screen'),at={clientX:390*x,clientY:380,bubbles:true}
+      const from=Number(document.querySelector('#position').value),el=document.querySelector('#screen'),at={clientX:390*x,clientY:380,bubbles:true}
       for(let i=0;i<n;i++){el.dispatchEvent(new PointerEvent('pointerdown',{...at,pointerType:'touch'}));el.dispatchEvent(new MouseEvent('click',at))}
       return {from,time:Number(document.querySelector('#position').value),state:document.body.dataset.state,mark:document.querySelector('.skipping #skip b')?.textContent}
     },[x,n])
@@ -107,10 +108,10 @@ try{
     await page.waitForFunction(t=>!track.paused&&track.currentTime>t+.5,from,{timeout:60000})
     const back=await taps(.1)
     assert.equal(back.mark,'−10 s');assert.equal(back.state,'playing')
-    assert.ok(back.time<from-7&&back.time>from-11,'Ten seconds back from '+back.from+' is '+back.time)
+    assert.ok(Math.abs(back.from-10-back.time)<.02,'Ten seconds back from '+back.from+' is '+back.time)
     await stands();await page.waitForFunction(()=>!track.paused&&track.volume===1&&!document.body.classList.contains('skipping'),null,{timeout:60000})
     const on=await taps(.9,3)
-    assert.equal(on.mark,'+20 s');assert.equal(on.state,'playing');assert.ok(Math.abs(on.time-on.from-20)<1,'Twenty seconds on from '+on.from+' is '+on.time)
+    assert.equal(on.mark,'+20 s');assert.equal(on.state,'playing');assert.ok(Math.abs(on.time-on.from-20)<.02,'Twenty seconds on from '+on.from+' is '+on.time)
     await stands();await page.waitForFunction(()=>!document.body.classList.contains('skipping'))
     // Real fingers: one in the middle pauses, two on a side of a film that stands still leave it still.
     await page.touchscreen.tap(195,380);assert.equal(await page.evaluate(()=>document.body.dataset.state),'paused')
