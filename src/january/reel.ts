@@ -57,7 +57,7 @@ export class January {
     const width=Math.min(1000,Math.max(492,w/h*562.5))
     this.planes.prepare(width,width*h/w,w/h<1.12)
     if(!pause){this.coast.postcard(w,h);return}
-    return this.coast.prepaint(w,h,pause)
+    return pause().then(()=>this.coast.prepaint(w,h,pause))
   }
   // The film continues into the workshop. January's own page ends on Mars.
   frameAt(t:number,reduced=false,onward=false){

@@ -1,5 +1,5 @@
 import {type C,sheet,tint,ease,mix,spot,oval,paint,TAU} from '../overture/paint.ts'
-import {Lens,lane,widthAt,cliff} from './lens.ts'
+import {type Lens,lane,widthAt,cliff} from './lens.ts'
 import {rand} from '../stage/math.ts'
 
 const floorScale=56, depth=46, fieldLeft=-17
@@ -208,7 +208,8 @@ function field(){
 export class Meadow{
   private tufts=Array.from({length:10},(_,i)=>tuft(i))
   private blades=field()
-  constructor(private atlas:HTMLCanvasElement){}
+  private atlas:HTMLCanvasElement
+  constructor(atlas:HTMLCanvasElement){this.atlas=atlas}
   floor(c:C,v:Lens,angle:number){
     headland(c,v)
     terrain(c,v,this.atlas)

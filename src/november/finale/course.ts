@@ -85,9 +85,18 @@ const trace=(c:C,points:Point[],k:number,dy=0)=>{
 type Shore={key:unknown,wet:HTMLCanvasElement,mirror:HTMLCanvasElement,vista:HTMLCanvasElement,turf:HTMLCanvasElement}
 let shore:Shore|undefined
 const px=.72,vp=1.28
-// Prints made once from the two paintings.
-function prints(a:Art):Shore{
-  if(shore&&shore.key===a.headland)return shore
+// Prints made once from the two paintings, during the scene before.
+const printed=(a:Art)=>!!shore&&shore.key===a.headland
+export function* prepareCourse(a:Art){
+  if(printed(a))return
+  const made=yield* printing(a)
+  if(!printed(a))shore=made
+}
+function prints(a:Art){
+  for(const _ of prepareCourse(a));
+  return shore!
+}
+function* printing(a:Art):Generator<void,Shore>{
   // The rock is dark and slick as high as the swell climbs it.
   const wet=sheet(1600*px,900*px)
   wet.drawImage(a.headland,0,0,1600*px,900*px)
@@ -96,10 +105,12 @@ function prints(a:Art):Shore{
   for(const [w,ink] of [[92,'#12323c24'],[64,'#12323c30'],[42,'#0c2a3548'],[22,'#08222c5c']] as const){
     trace(wet,foot,px);wet.lineWidth=w*px;wet.strokeStyle=ink;wet.stroke()
   }
+  yield
   // Its reflection hangs from the same edge, column by column.
   const mirror=sheet(1600*px,1010*px)
   mirror.lineJoin='round'
   for(let x=60;x<1540;x+=2){
+    if(x%370===0)yield
     const y=footAt(x),h=176
     mirror.save()
     mirror.translate(0,2*y*px);mirror.scale(1,-1)
@@ -116,6 +127,7 @@ function prints(a:Art):Shore{
   for(const [w,ink] of [[118,'#0a313d1a'],[84,'#0a313d26'],[54,'#0a313d3a'],[28,'#06283468']] as const){
     trace(mirror,foot,px,6);mirror.lineWidth=w*px;mirror.strokeStyle=ink;mirror.stroke()
   }
+  yield
   // Everything beyond the course: the sky, islands, and both arms of the
   // bay. Below the far shoreline the painting stops and the water begins.
   const vista=sheet(1600*vp,560*vp)
@@ -147,6 +159,7 @@ function prints(a:Art):Shore{
     const y=mix(a[1],b[1],sat((x-a[0])/(b[0]-a[0])))+.6+rand(i*3)**4*8
     oval(vista,x,y,3+13*rand(i*5)**2,.3+.45*rand(i*11),i%3?'#fbf7e88c':'#fffdf3d8',.06)
   }
+  yield
   // Four mirrored panes of the painted meadow repeat without a seam.
   const [tw,th]=[700*vp,124*vp],turf=sheet(2*tw,2*th)
   for(const i of [0,1])for(const j of [0,1]){
@@ -157,7 +170,7 @@ function prints(a:Art):Shore{
   }
   turf.globalCompositeOperation='soft-light'
   turf.fillStyle='#f4e08cb0';turf.fillRect(0,0,2*tw,2*th)
-  return shore={key:a.headland,wet:wet.canvas,mirror:mirror.canvas,vista:vista.canvas,turf:turf.canvas}
+  return {key:a.headland,wet:wet.canvas,mirror:mirror.canvas,vista:vista.canvas,turf:turf.canvas}
 }
 
 type Frame={l:number,top:number,r:number,base:number}

@@ -1,5 +1,5 @@
 import {type C,ease,sheet} from '../overture/paint.ts'
-import {loadCels,scene} from '../overture/stream.ts'
+import {loadCels,scene,spread,type PaintBreak} from '../overture/stream.ts'
 import {falloff} from '../february/desk.ts'
 import {March,length as start} from '../march/reel.ts'
 import {drawGlass} from './glass.ts'
@@ -36,10 +36,7 @@ export class April{
     this.glass=prepareSpecimen(plates.specimen)
     const {walnut,nocturne,specimen,sky,writing,stock,office,printer,bat,arena,hall}=plates
     const {board,plaster}=this.playset,p=earlier.character
-    const night=()=>{
-      void this.glass.wings
-      this.night??=prepareNight(walnut,nocturne)
-    }
+    const night=(pause?:PaintBreak)=>spread(this.nightfall(),pause)
     scene(start,[walnut,nocturne,specimen,board,plaster],night)
     scene(cut.proof,[walnut,nocturne,specimen,writing,stock,sky],()=>{
       night()
@@ -54,6 +51,11 @@ export class April{
   }
   resize(w:number,h:number){this.earlier.resize(w,h)}
   prepare(){this.earlier.prepare()}
+  private *nightfall(){
+    yield* this.glass.prepare()
+    yield
+    this.night??=prepareNight(this.plates.walnut,this.plates.nocturne)
+  }
   get newsroom(){
     const {walnut,stock}=this.plates
     return {...this.earlier.newsroom,walnut,stock,specimen:this.glass,wingPlate:this.plates.specimen}
