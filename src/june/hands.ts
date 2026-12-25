@@ -118,7 +118,7 @@ export function hands(c:C,t:number,s:Cloth,a:JuneArt){
     const pose=poseAt(side,t,s),high=pose.lift[1]/23
     // The dark line under the hand goes as soon as it leaves the cloth. The wide
     // shadow stays, moves away and pales.
-    for(const [far,dark] of [[2.1,.46-.12*high],[.62,.5*(1-.8*high)]]){
+    for(const [far,dark] of [[2.1,.3-.08*high],[.62,.34*(1-.8*high)]]){
       c.save();c.globalAlpha*=dark
       arm(c,a[`hand-${side}-shade`],side,pose,far);c.restore()
     }

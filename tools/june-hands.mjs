@@ -35,7 +35,9 @@ for(const [side,{name,turn,tip,knuckles,wrist}] of Object.entries(plans)){
   console.log(side,'tip',at(tip),'knuckles',Math.round(at(knuckles)[1]),'wrist',Math.round(at(wrist)[1]),'height',out.height)
   // A small silhouette, already soft. The film only moves it.
   const width=Math.round(cut.width/8),height=Math.round(cut.height/8),pad=16
-  const alpha=await arm.clone().extractChannel(3).resize(width,height).extend({top:pad,bottom:pad,left:pad,right:pad,background:'#000'}).blur(3.2).extractChannel(0).raw().toBuffer()
+  // One pipeline takes out only one channel, so the silhouette is a picture of its own first.
+  const flat=await arm.clone().extractChannel(3).png().toBuffer()
+  const alpha=await sharp(flat).resize(width,height).extend({top:pad,bottom:pad,left:pad,right:pad,background:'#000'}).blur(3.2).extractChannel(0).raw().toBuffer()
   const size={width:width+2*pad,height:height+2*pad}
   const soft=await sharp({create:{...size,channels:3,background:'#1c0a0d'}}).joinChannel(alpha,{raw:{...size,channels:1}})
     .webp({quality:80,alphaQuality:90,effort:5}).toFile(join(to,'hand-'+side+'-shade.webp'))

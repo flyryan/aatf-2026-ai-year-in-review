@@ -103,3 +103,13 @@ test('The cut end of a sleeve never shows',()=>{
     }
   }
 })
+
+test('The shadow of an arm is its silhouette, as dark under the sleeve as under the hand',async()=>{
+  for(const side of ['left','right']){
+    const {data,info}=await sharp(`public/june/hand-${side}-shade.webp`).ensureAlpha().raw().toBuffer({resolveWithObject:true})
+    const alpha=[];for(let i=3;i<data.length;i+=info.channels)alpha.push(data[i])
+    const full=alpha.filter(a=>a>=250).length,half=alpha.filter(a=>a>40&&a<250).length
+    // All of it is dark except for the soft edge.
+    assert.ok(full>1.5*half,`${side} ${full} ${half}`)
+  }
+})
