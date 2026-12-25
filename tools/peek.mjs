@@ -71,6 +71,14 @@ try{
       return result
     }
     window.print=async t=>(await reduce(t,small)).canvas.toDataURL('image/png').split(',')[1]
+    // When the graphics process stops, everything the film has painted once and
+    // kept is empty: windows without light, letters gone. A red canvas is kept
+    // the same way, and a WebGL canvas hears of the stop.
+    const kept=document.createElement('canvas').getContext('2d'),seen=canvas(1,1)
+    kept.canvas.width=kept.canvas.height=64;kept.fillStyle='#f00';kept.fillRect(0,0,64,64)
+    const ear=document.createElement('canvas');let stopped=false
+    ear.addEventListener('webglcontextlost',()=>{stopped=true});ear.getContext('webgl')
+    window.whole=()=>{seen.drawImage(kept.canvas,0,0,1,1);return !stopped&&seen.getImageData(0,0,1,1).data[0]>250}
   },{width,height})
   const sketch=async times=>{
     const result=[]
@@ -99,6 +107,7 @@ try{
       const input=await sharp(Buffer.from(png,'base64')).extend({top:gap,bottom:gap,left:gap,right:gap,extendWith:'copy'}).png().toBuffer()
       return {input,left:j%across*(width+2*gap),top:Math.floor(j/across)*(height+2*gap)}
     }))
+    if(!await page.evaluate(()=>window.whole()))throw Error('The graphics process stopped while '+name(i)+' was drawn. Parts are missing. Draw it again.')
     const data=await sharp({create:{width:across*(width+2*gap),height:Math.ceil(cells.length/across)*(height+2*gap),channels:3,background:'#091920'}})
       .composite(cells).avif({quality,effort:5}).toBuffer()
     if(errors.length)throw Error(errors[0])
