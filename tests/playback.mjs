@@ -130,12 +130,15 @@ test('there is one loop, however playback is started, and it ends with a pause o
   assert.equal(view.frames.size,1)
   play()
   assert.equal(view.status(),'paused')
+  // The picture it stops at comes once more (second-picture.mjs). Then nothing asks for a frame.
+  view.turn();view.turn()
   assert.equal(view.frames.size,0)
   play();play();play()
   assert.equal(view.frames.size,1)
   view.audio.currentTime=19.99
   view.turn(.1)
   assert.equal(view.status(),'end')
+  view.turn();view.turn()
   assert.equal(view.frames.size,0)
   assert.equal(view.audio.paused,true)
 })

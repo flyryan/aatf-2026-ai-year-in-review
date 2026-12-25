@@ -289,25 +289,42 @@ export function player(options:Options){
     if(c)afresh(c)
     film!.frameAt(t,reduced)
   }
-  function render(){
+  // In the first picture that uses an image, Chrome can leave thin lines: the graphics card ends
+  // there what it paints together, and the edge of that stays a little see-through. The next
+  // picture has none. Where the film stands still there is no next one, so the same moment is
+  // painted once more, as soon as the first picture has been on the screen.
+  let second=0,drawn=false
+  const captured=new URLSearchParams(location.search).has('capture')
+  function settle(){
+    cancelAnimationFrame(second)
+    if(playing||captured||poster&&!reduced)return
+    second=requestAnimationFrame(()=>{
+      second=requestAnimationFrame(()=>{if(drawn&&!playing)render(true)})
+    })
+  }
+  function render(last=false){
     if(!film||starting||preview!==undefined)return
     if(poster){
       // Each picture of the cover lets go of the ending. Not while somebody waits for it.
       if(!coverReady||buffering)return
       still?.classList.remove('waiting')
       attempt(()=>draw(reduced?-1:-1-performance.now()/1000))
+      drawn=true
+      if(!last)settle()
       return
     }
     position(time)
     if(buffering)return
     still?.classList.remove('waiting')
     attempt(()=>{
-      if(excerpt){
+      if(excerpt&&!last){
         if(reduced)excerpt.clip.pause()
         else excerpt.clip.sync(time-excerpt.at,playing,render)
       }
       draw(time)
     })
+    drawn=true
+    if(!last)settle()
     // A link can ask for a hair less than a cut. The picture rounds up too.
     let idx=cues.length-1
     while(idx>0&&cues[idx][0]>time+5e-4)idx--
@@ -331,6 +348,7 @@ export function player(options:Options){
     since=tries=retry=0;speed=unknown;asked++
     excerpt?.clip.pause()
     cancelAnimationFrame(frame)
+    settle()
     state()
   }
   function seek(t:number){
@@ -410,10 +428,11 @@ export function player(options:Options){
     const task=(launch?openAt:need)(time,(done,total)=>{if(id===request)meter(done,total)},reduced)
     if(buffering)clearLoad()
     if(!task)return false
-    buffering=true
+    buffering=true;drawn=false
     if(game)game.disabled=true
     grab('status').textContent=''
     cancelAnimationFrame(frame)
+    cancelAnimationFrame(second)
     if(gesture&&audio.paused){
       // Authorize this same media element inside the tap on iOS. Pause
       // in the same event before it can advance or emit any audio.
@@ -695,7 +714,7 @@ export function player(options:Options){
     if(direct){
       poster=false;seek(Number(at));state()
     }else frame=requestAnimationFrame(tick)
-    if(new URLSearchParams(location.search).has('capture')){
+    if(captured){
       cancelAnimationFrame(frame)
       const capture=(t:number,w?:number,h?:number,low=false)=>{
         if(w&&h&&(el.width!==w||el.height!==h))film!.resize(w,h)
