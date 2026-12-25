@@ -24,8 +24,9 @@ interface Picture{
 }
 
 export function taps(film:Picture,clock:Pick<typeof globalThis,'setTimeout'|'clearTimeout'>=globalThis){
-  let first:{side:Side,at:number,playing:boolean}|undefined
-  let going:{side:Side,at:number,sum:number,playing:boolean}|undefined
+  // `made` is what the first tap has already made of the film, playing or not.
+  let first:{side:Side,at:number,made?:boolean}|undefined
+  let going:{side:Side,at:number,sum:number}|undefined
   let due:(()=>void)|undefined
   let waiting:ReturnType<typeof setTimeout>|undefined,over:typeof waiting
   // The tap before was one of its own.
@@ -40,10 +41,10 @@ export function taps(film:Picture,clock:Pick<typeof globalThis,'setTimeout'|'cle
     going=undefined
     film.mark(0)
   }
-  function skip(at:number){
+  function skip(at:number,playing=film.playing()){
     const now=going!
     now.at=at;now.sum+=step
-    const edge=film.skip(now.side*step,now.playing)
+    const edge=film.skip(now.side*step,playing)
     film.mark(now.side,edge==='start'?'Start':edge==='end'?'End':(now.side<0?'−':'+')+now.sum+' s')
     clock.clearTimeout(over)
     over=clock.setTimeout(rest,more)
@@ -54,21 +55,24 @@ export function taps(film:Picture,clock:Pick<typeof globalThis,'setTimeout'|'cle
     if(going)rest()
     if(side&&first?.side===side&&at-first.at<pair){
       clock.clearTimeout(waiting);due=undefined
-      going={side,at,sum:0,playing:first.playing}
+      // Whoever pauses or plays between two taps has the last word. Only what the
+      // first tap did itself, the second takes back.
+      const now=film.playing(),playing=first.made===now?!now:now
+      going={side,at,sum:0}
       first=undefined
-      skip(at)
+      skip(at,playing)
       return
     }
     settle()
     first=undefined
     if(!side){film.toggle();return}
-    const playing=film.playing()
-    first={side,at,playing}
+    first={side,at}
+    const playing=film.playing(),turn=()=>{film.toggle();first!.made=film.playing()}
     // A film that plays stops at once. One that stands still waits for the second
     // tap, or every jump would let a scrap of sound out.
     if(playing)film.hold()
-    else if(!film.free()){film.toggle();return}
-    due=()=>{if(film.playing()===playing)film.toggle()}
+    else if(!film.free()){turn();return}
+    due=()=>{if(film.playing()===playing)turn()}
     waiting=clock.setTimeout(settle,pair)
   }
 }

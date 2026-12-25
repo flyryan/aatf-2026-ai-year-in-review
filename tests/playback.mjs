@@ -207,3 +207,29 @@ test('a mouse and a screen reader keep the plain click',async t=>{
   view.canvas.dispatchEvent(Object.assign(new Event('click'),{clientX:10}))
   assert.equal(view.status(),'playing')
 })
+test('Pause between the taps is a real pause: no jump and no waiting tap starts the film again',async t=>{
+  const {view,go}=await quick(t),at=()=>view.audio.currentTime
+  const stopped=what=>{assert.equal(view.status(),'paused',what);assert.equal(view.audio.paused,true,what)}
+  // Neither the picture nor the fading sound asks for another frame.
+  const still=what=>{stopped(what);assert.equal(view.frames.size,0,what)}
+  // One tap on a side, then the button while it is still open what the tap was.
+  view.press('play');go(1)
+  touch(view,.9);go(.1);view.press('play');stopped('at once');go(.4);still('after the time for a second tap')
+  // The same, and then the second tap after all.
+  view.press('play');go(.5)
+  const from=at()
+  touch(view,.9);go(.1);view.press('play');go(.1);touch(view,.9)
+  stopped('after the jump');assert.ok(Math.abs(at()-from-10)<.02);go(1);still('later')
+  // Two taps, the button, and a third.
+  touch(view,.1);go(.1);touch(view,.1);go(1);view.press('play');go(.5)
+  touch(view,.1);go(.1);touch(view,.1);go(.2);assert.equal(view.status(),'playing')
+  view.press('play');go(.2);touch(view,.1);stopped('with the third tap');go(1);still('later')
+})
+test('three taps back from the end play on',async t=>{
+  const {view,go}=await quick(t)
+  view.press('play');go(.5)
+  for(let i=0;i<3;i++){touch(view,.9);go(.1)}
+  assert.equal(view.status(),'end');go(1)
+  for(let i=0;i<3;i++){touch(view,.1);go(.1)}
+  assert.equal(view.status(),'playing');assert.equal(view.audio.paused,false)
+})

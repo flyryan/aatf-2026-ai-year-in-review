@@ -13,7 +13,9 @@ function phone({playing=true,time=50,free=true}={}){
     toggle(){film.held=false;film.on=!film.on;log.push(film.on?'play':'pause')},
     hold(){film.held=true;log.push('hold')},
     skip(seconds,on){
-      film.held=false;film.time=Math.max(0,Math.min(100,film.time+seconds));film.on=on&&film.time<100
+      // As the player does it: back from the end the film goes on.
+      const ended=film.time===100
+      film.held=false;film.time=Math.max(0,Math.min(100,film.time+seconds));film.on=(on||ended)&&film.time<100
       log.push(seconds)
       return film.time===0?'start':film.time===100?'end':undefined
     },
@@ -108,4 +110,27 @@ test('Whoever pauses or plays in between has the last word',()=>{
   const {film,log,tap,wait}=phone()
   tap(-1);film.toggle();wait(400);assert.deepEqual(log,['hold','pause'])
   tap(-1);film.toggle();wait(400);assert.equal(film.on,true)
+})
+test('A pause between two taps stays a pause, and the jump still counts',()=>{
+  // After the first tap, by a key or a button.
+  const one=phone()
+  one.tap(1);one.wait(100);one.film.toggle();one.wait(100);one.tap(1)
+  assert.equal(one.film.on,false);assert.equal(one.film.time,60)
+  one.wait(1000);assert.equal(one.film.on,false)
+  // While the mark still shows.
+  const two=phone()
+  two.tap(1);two.wait(100);two.tap(1);two.wait(300);two.film.toggle();two.wait(300);two.tap(1)
+  assert.equal(two.film.on,false);assert.equal(two.film.time,70);assert.deepEqual(two.film.shown,[1,'+20 s'])
+  // The other way round, a film that somebody starts there plays on.
+  const three=phone({playing:false})
+  three.tap(1);three.wait(100);three.tap(1);three.wait(300);three.film.toggle();three.wait(300);three.tap(1)
+  assert.equal(three.film.on,true);assert.equal(three.film.time,70)
+  // The first tap had to start the sound itself, and somebody has stopped it since.
+  const four=phone({playing:false,free:false})
+  four.tap(1);four.wait(100);four.film.toggle();four.tap(1);assert.equal(four.film.on,false);assert.equal(four.film.time,60)
+})
+test('Three taps back from the end play on, like two',()=>{
+  const {film,tap,wait}=phone({playing:false,time:100})
+  tap(-1);wait(100);tap(-1);assert.equal(film.on,true)
+  wait(100);tap(-1);assert.equal(film.on,true);assert.equal(film.time,80)
 })
