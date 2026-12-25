@@ -6,23 +6,62 @@ import {pencil} from './hands.ts'
 // is behind the collar, the elbow bears weight on the desk, and hand and
 // forearm have one continuous silhouette. No joint caps at the wrists.
 const edge='#15131a'
-export function chest(c:C,x:number,y:number){
+const front=(on='L')=>'M616 334 Q606 390 593 405 Q600 402 604 396 Q604 427 597 438 Q602 435 606 429 Q604 448 621 471 '+on+'721 482 Q733 432 715 400 L723 408 Q718 391 699 361Z'
+const side=(on='L')=>'M604 342 Q631 296 710 301 C801 318 883 425 892 501 '+on+'614 483 Q602 448 601 384Z'
+// Behind a desk he goes on far below its edge, or on a tall page the wall would show under him.
+const onward=['Q632 486 634 520 V1600 H711 V530 Q713 512 ','Q896 535 897 580 V1600 H623 V530 Q621 503 '] as const
+// The back edge of the painted desk: its height at x = 0, and how much it falls
+// to the right. He sits behind it, and his arms come over it.
+export type Desk=readonly [y:number,fall:number]
+export function beyond([y,fall]:Desk,down=0){
+  const p=new Path2D()
+  p.moveTo(-900,y-900*fall+down);p.lineTo(1900,y+1900*fall+down)
+  p.lineTo(1900,-1900);p.lineTo(-900,-1900);p.closePath()
+  return p
+}
+export function wood([y,fall]:Desk){
+  const p=new Path2D()
+  p.moveTo(-900,y-900*fall);p.lineTo(1900,y+1900*fall)
+  p.lineTo(1900,2600);p.lineTo(-900,2600);p.closePath()
+  return p
+}
+export function chest(c:C,x:number,y:number,desk?:Desk){
+  if(desk){
+    c.save();c.clip(beyond(desk))
+    body(c,x,y,...onward)
+    // Down there the edge of the desk takes the light away from him.
+    const [at,fall]=desk,low=at+700*fall
+    c.translate(x,y)
+    paint(c,front(onward[0]),tint(c,700+20*fall-x,low-20-y,700-x,low-y,'#1b0e0a00','#1b0e0a4a','#1b0e0ab8'))
+    c.restore()
+    c.save();c.clip(wood(desk))
+    spot(c,742+x*.5,low+42*fall+3,176,19,'#170a06c4','#170a0600')
+    c.restore()
+    c.save();c.lineCap='round'
+    paint(c,'M'+(600+x)+' '+(at+(600+x)*fall)+'L'+(889+x)+' '+(at+(889+x)*fall),null,1.7,'#1a100e')
+    c.restore()
+    return
+  }
+  body(c,x,y)
+}
+function body(c:C,x:number,y:number,white?:string,dark?:string){
   c.save()
   c.translate(x,y)
-  paint(c,'M604 342 Q631 296 710 301 C801 318 883 425 892 501 L614 483 Q602 448 601 384Z',
+  paint(c,side(dark),
     tint(c,683,381,848,432,'#342e32','#24222a','#242733','#171823'),2.1,edge)
   paint(c,'M761 326 Q863 397 886 482 Q862 428 822 413 Q842 421 847 428 L794 393Z','#73829b')
   paint(c,'M772 337 Q838 385 864 432 L839 407 Q855 417 854 422Z','#b9c7d8')
   paint(c,'M798 410 L813 435 L827 442 L840 472 M810 403 L825 425 L839 431 L855 475',null,1.9,'#9f9eac8a')
   oval(c,824,461,2.3,2.3,'#898997')
-  paint(c,'M616 334 Q606 390 593 405 Q600 402 604 396 Q604 427 597 438 Q602 435 606 429 Q604 448 621 471 L721 482 Q733 432 715 400 L723 408 Q718 391 699 361Z',
+  paint(c,front(white),
     tint(c,619,391,701,461,'#aa8362','#ebd6ac','#fff8e4','#e8ddca','#978c81'),1.85,edge)
   paint(c,'M614 407 Q611 433 620 440 L615 426 Q627 444 637 451 Q614 412 640 407Z','#e2c89e')
   paint(c,'M674 440 Q702 425 704 409 L704 416 L710 404 Q713 429 693 439 L699 432Z','#cdba9b8c')
   c.restore()
 }
-export function collar(c:C,p:{torso:CanvasImageSource},x:number,y:number) {
+export function collar(c:C,p:{torso:CanvasImageSource},x:number,y:number,desk?:Desk) {
   c.save()
+  if(desk)c.clip(beyond(desk))
   c.translate(x+459,y+234)
   c.scale(.442,.471)
   c.clip(new Path2D('M261 215 L270 21 H959 V270 H777 L711 213 L699 191 L665 175 Q624 197 592 237 Q552 284 459 344 Q415 369 373 425 Q299 343 278 235Z'))
@@ -69,7 +108,7 @@ export function proppingPaw(c:C,image:HTMLImageElement,x:number,y:number,angle:n
   c.restore()
 }
 
-export function writingArm(c:C,p:Paints,dx:number,dy:number,t:number,poster:boolean,withPencil=true,clear=0){
+export function writingArm(c:C,p:Paints,dx:number,dy:number,t:number,poster:boolean,withPencil=true,clear=0,desk?:Desk){
   const up=windowed(t,7.24,7.81,10.81,12.2)
   const poised=windowed(t,9.67,10.18,10.38,10.95)
   const set=poster?1:ease(15.71,16.37,t)
@@ -132,7 +171,7 @@ export function writingArm(c:C,p:Paints,dx:number,dy:number,t:number,poster:bool
   oval(c,33,87,3.7,3.7,'#c3c4d39c')
   c.restore()
 
-  c.save();c.translate(-wx,-wy);collar(c,p,dx,dy);c.restore()
+  c.save();c.translate(-wx,-wy);collar(c,p,dx,dy,desk);c.restore()
   if(set<1){
     paint(c,'M-84 2 Q-88 -25 -59 -29 Q-39 -30 -35 -14 L-66 4Z',tint(c,-78,-21,-62,2,'#85694e','#4b3d36','#211e22'),2,edge)
     if(withPencil)pencil(c,tx-wx,ty-wy,tilt,length)

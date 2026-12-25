@@ -1,7 +1,7 @@
 import {type C,type Paints,type Point,paint,tint,oval,spot,ease,mix,keys,windowed,type,pulse} from '../overture/paint.ts'
 import {head,Gaze} from '../overture/face.ts'
-import {chest,writingArm} from '../overture/arms.ts'
-import {deskShadow,drawArm,pointing,resting,type Arm} from '../overture/far-arm.ts'
+import {beyond,chest,wood,writingArm,type Desk} from '../overture/arms.ts'
+import {deskShadow,drawArm,gesture,pointing,resting,type Arm} from '../overture/far-arm.ts'
 import {Squadron} from './planes.ts'
 import {rand} from '../stage/math.ts'
 
@@ -30,13 +30,20 @@ function notebook(c:C){
   }
   c.restore()
 }
-// He sends the red plane off, points after it while it climbs, and lets it go
-// before it is above his head.
-function sending(rest:Arm,t:number,plane:(t:number)=>Point|undefined,small:boolean){
-  const off=small?2.1:2.45,down=ease(off,off+.85,t),raised=ease(.8,1.42,t)*(1-down)
-  const target=raised>0&&plane(Math.min(t,off+.12)-.04)
-  if(!target)return {arm:rest,raised:0}
-  return {arm:pointing(rest,target,188,raised,down>0),raised}
+// He sends the red plane off and points after it until it is high above him. Head and
+// eyes go along, and the arm stays clear of his face.
+const highest=.82
+// How brightly the planes light his paw.
+export const shine=.7
+function sending(rest:Arm,t:number,plane:(t:number)=>Point|undefined):Arm{
+  if(t<.62||t>4.7)return rest
+  const home=t>3.2,way=(late:number)=>home?1-ease(3.35,4.45,t-late):ease(.72,1.5,t-late)
+  const target=plane(Math.min(t,3.4)-.04)
+  if(!target)return rest
+  const [x,y]=rest.shoulder,angle=Math.atan2(y-target[1],x-target[0])
+  const held=angle<.5?angle:.5+(highest-.5)*(1-Math.exp(-(angle-.5)/(highest-.5)))
+  const at:Point=[x-900*Math.cos(held),y-900*Math.sin(held)]
+  return gesture(rest,pointing(rest.shoulder,at,.98),way,home)
 }
 
 function follow(c:C,p:Paints,t:number,small:boolean,reduced:boolean,planes:Squadron){
@@ -53,22 +60,23 @@ function follow(c:C,p:Paints,t:number,small:boolean,reduced:boolean,planes:Squad
     quirk:windowed(t,1.36,2.47,3.54,4.39)+.62*returning
   }
   const scale=.648, x=small?257:284, y=small?176:181
-  const mask=new Path2D('M-10 488 L411 426 L1000 518 L1000 -20 H-10 Z')
-  c.save();c.clip(mask);c.translate(x,y);c.scale(scale,scale)
-  c.save();c.translate(795+dx*.2,490)
+  // The painted desk ends at this line. He sits behind it.
+  const desk:Desk=[(358.6+.1609*x-y)/scale,.1609]
+  c.save();c.translate(x,y);c.scale(scale,scale)
+  c.save();c.clip(beyond(desk));c.translate(795+dx*.2,490)
   c.rotate(.105*Math.sin(t*2)-.146*pulse(t,1.36,.36)-.104*returning)
   c.drawImage(p.tail,-131,-361,416,416);c.restore()
-  chest(c,dx,dy)
+  chest(c,dx,dy,desk)
   c.restore()
   notebook(c)
   c.save();c.translate(x,y);c.scale(scale,scale)
-  const {arm,raised}=sending(resting(dx,dy),t,at=>{
+  const rest=resting(dx,dy),arm=sending(rest,t,at=>{
     const plane=planes.lead(at)
     return plane&&[(plane.x-x)/scale,(plane.y-y)/scale]
-  },small)
-  deskShadow(c,arm,raised)
-  drawArm(c,p.arm,arm)
-  writingArm(c,p,dx,dy,18,false,false)
+  })
+  c.save();c.clip(wood(desk));deskShadow(c,rest,arm);c.restore()
+  drawArm(c,p.arm,arm,shine*arm.reach)
+  writingArm(c,p,dx,dy,18,false,false,0,desk)
   spot(c,659+dx,349+dy,116,47,'#2c0c0d6b','#241a1700')
   const turn=keys(t,[[0,-.11],[.7,-.14],[2.41,.068],[3.37,.113],[4.58,.22],[5.41,.056],[6.07,-.121],[6.29,.019],[6.77,-.126],[7.5,-.077]])
   head(c,p,63+t,643+dx+gaze.look*10,370+dy-9*launch,turn,reduced,small,undefined,gaze)

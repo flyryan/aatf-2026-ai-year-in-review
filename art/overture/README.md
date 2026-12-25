@@ -4,7 +4,7 @@ The [desktop](wide.webp), [phone](phone.webp) and [city](field.webp) mockups set
 
 [Skunky’s grip](grip-study.webp), [resting paws](page-paws.webp) and [pencil from above](pencil-pov.webp) are pose references. All three came from Nano Banana 3 through the AATF OpenRouter account. The player animates the outlines of the near arm and its paw directly. The unused reach study remains in the receipts.
 
-His far arm is painted. [At rest](arm-rest.webp), [half open](arm-half.webp) and [pointing](arm-point.webp) share one forearm. `uv run tools/overture-arm.py` straightens that forearm and packs it with the three paws into `public/overture/arm.webp`, and `src/overture/far-arm.ts` bends it along the arm of every frame. He points at the terminals with it here, and at the red plane in January.
+His far arm is a painted puppet. The [poses](arm-poses.webp) set how it rests, rises, opens and points, and the [parts](arm-parts.webp) are the straight pieces it is made of. `uv run tools/overture-arm.py` gives the parts their thickness and packs them into `public/overture/arm.webp`. In every frame `src/overture/far-arm.ts` bends them along the bones of the arm and its four digits, on the way from one pose to the next. He points at the terminals with it here, and at the red plane in January. It rests on the workshop table in February.
 
 Open [the offline player](../../AATF-2026-Opening.html), or run `npm run dev` from the project root and visit `/opening.html`. The earlier full review prototype remains at `/`. The player’s sources panel explains the two stories and distinguishes the illustrated details from the reports.
 
@@ -23,14 +23,12 @@ npx --yes wrangler@4.175.0 whoami
 npx --yes wrangler@4.175.0 deploy --dry-run --config wrangler.opening.jsonc
 ```
 
-Preview with `npx --yes wrangler@4.175.0 dev --local --config wrangler.opening.jsonc`. Run both tests below with the preview URL. For an authorized release use `npx --yes wrangler@4.175.0 deploy --config wrangler.opening.jsonc`, then repeat against the live domain.
+`node tools/ending/hosted.mjs 4173` serves the built site on this machine with the Worker's own code, the way 2026.aatf.ai does. Publishing is described in [docs/releases.md](../../docs/releases.md). To play the whole live film through its check, wide or upright:
 
 ```sh
-uv run --with playwright python tests/review-site.py https://2026.aatf.ai/ --through
-PLAYWRIGHT_BROWSERS_PATH="$PWD/working/qa/browsers" uv run --with playwright python tests/review-site.py https://2026.aatf.ai/ --phone --through
+node tools/check-film.mjs https://2026.aatf.ai/
+FILM_SIZE=550x950 node tools/check-film.mjs https://2026.aatf.ai/
 ```
-
-The tests suppress speaker output while the score drives the playhead. Omit `--through` for a quick check of chapter navigation, Sources, the windmill game and replay. The desktop run also verifies the served files against the local build.
 
 Keep `npm run opening:site` and `tests/opening-site.py` for the original 52-second proof. That command replaces the staging folder with only the opening. Run `npm run review:site` again to prepare the public film.
 

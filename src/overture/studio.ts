@@ -1,8 +1,8 @@
 import {type C,type Paints,type Point,ease,mix,windowed,keys,pulse,spot,paint,tint,oval,sheet,within} from './paint.ts'
 import type {Paper} from './paper.ts'
 import {head,eyeCamera,type Reflection} from './face.ts'
-import {chest,writingArm} from './arms.ts'
-import {counting,deskShadow,drawArm,resting} from './far-arm.ts'
+import {beyond,chest,wood,writingArm,type Desk} from './arms.ts'
+import {counting,deskShadow,drawArm,lamps,resting,type Arm} from './far-arm.ts'
 import {terminalAt} from './terminals.ts'
 import {drawTumbler} from './tumbler.ts'
 import {rand} from '../stage/math.ts'
@@ -25,8 +25,9 @@ function pose(t:number,reduced:boolean){
   const tail= .068*Math.sin(rt*1.58-.7)-.146*pulse(t,8.13,.4)+.092*pulse(t,10.98,.42)-.077*lean
   return {dx,dy,headX:643+dx-turn,headY:372+dy-lift,yaw,tail}
 }
-function tabletop(c:C,notes:HTMLCanvasElement|undefined){
-  spot(c,594,504,312,62,'#241516c7','#25141100')
+function tabletop(c:C,notes:HTMLCanvasElement|undefined,desk:Desk){
+  // Its shade falls on the wood, not on him or the wall behind.
+  c.save();c.clip(wood(desk));spot(c,594,504,312,62,'#241516c7','#25141100');c.restore()
   paint(c,'M162 601 L555 473 L836 521 L827 543 L570 674Z','#603626',2)
   paint(c,'M150 601 L545 475 L824 513 L821 534 L565 667Z',tint(c,757,513,768,536,'#5f3421','#efd5ac','#856454'),2)
   paint(c,'M552 659 L821 525 M554 664 L822 530',null,.8,'#79563b')
@@ -46,37 +47,106 @@ function tabletop(c:C,notes:HTMLCanvasElement|undefined){
   paint(c,'M154 600 Q169 521 238 542 Q351 573 537 600 Q609 612 565 671 L158 606Z',tint(c,328,551,312,598,'#765436','#eed8ae','#b08b62'),1.8,'#372522')
 }
 
-function actor(c:C,p:Paints,t:number,gx:number,reduced:boolean,poster:boolean,phone:boolean,page:Paper,at:ReturnType<typeof pose>,tile:(i:number)=>Point,reflection?:Reflection,reach=0){
+function actor(c:C,p:Paints,desk:Desk,t:number,gx:number,reduced:boolean,poster:boolean,phone:boolean,page:Paper,at:ReturnType<typeof pose>,tile:(i:number)=>Point,paw:LitPaw,reflection?:Reflection,reach=0){
   const {dx,dy,headX,headY,yaw,tail}=at
   // Tail and spine behind the back edge of the desk.
   c.save()
-  c.clip(new Path2D('M146 386 L1211 522 L1360 -181 L176 -190Z'))
+  c.clip(beyond(desk))
   c.save();c.translate(814+dx*.2,490)
   c.rotate(tail);c.drawImage(p.tail,-133,-383,425,425);c.restore()
   c.restore()
-  tabletop(c,poster?undefined:page.deskSheet(c.canvas.width/c.canvas.height<1.01,t>=15))
+  // He sits behind the desk. Chest and scarf end at its back edge, and both arms come
+  // over it. On a tall page the notebook covers a part of that edge.
+  chest(c,dx,dy,desk)
+  tabletop(c,poster?undefined:page.deskSheet(c.canvas.width/c.canvas.height<1.01,t>=15),desk)
   whole(c)
   // When the pencil is clear, the other paw takes the corner of the leaf. On a
   // phone the windows are above his head, and he follows them by eye alone.
   const rest=resting(dx,dy,ease(366,450,gx),Math.max(reach,ease(43.76,44.95,t)))
-  const {arm,raised,light}=phone||reduced||t>13?{arm:rest,raised:0,light:0}:counting(rest,t,tile)
-  deskShadow(c,rest,raised)
-  drawArm(c,p.arm,arm,light)
-  c.save();c.clip(new Path2D('M146 386 L1211 522 L1360 -181 L176 -190Z'))
-  chest(c,dx,dy)
-  c.restore()
-  writingArm(c,p,dx,dy,t,poster,true,reach)
+  const {arm,light}=phone||reduced||t>13?{arm:rest,light:0}:counting(rest,t,tile)
+  c.save();c.clip(wood(desk));deskShadow(c,rest,arm);c.restore()
+  paw.draw(c,p.arm,arm,light)
+  writingArm(c,p,dx,dy,t,poster,true,reach,desk)
   spot(c,659+dx,349+dy,116,47,'#2c0c0d6b','#241a1700')
   head(c,p,t,headX,headY,yaw,reduced,phone,reflection)
   whole(c)
 }
 
+// The title lies in the dark, and that shade falls over his paw as well. But the terminals
+// shine on it. So the paw is taken out of the finished room, as far as it is not behind
+// the glass, and the film lays it over the shade once more.
+const tumbler='M-65 0C-62 40 -56 133 -54 164L54 164C56 133 62 40 65 0C65 -17 -65 -17 -65 0Z'
+class LitPaw {
+  private q?:C
+  private x=0
+  private y=0
+  private light=0
+  private fade:readonly [number,number,number,number]=[0,0,0,0]
+  // Room for the whole gesture at once. Growing with the arm would cost time in every frame.
+  room(k:number){
+    const size=(n:number)=>256*Math.ceil(n*k/256),w=size(340),h=size(295),q=this.q??=sheet(w,h),el=q.canvas
+    if(el.width<w||el.height<h||el.width>2*w){el.width=w;el.height=h}
+    return q
+  }
+  clear(){
+    if(this.q)this.q.canvas.width=this.q.canvas.height=0
+    this.q=undefined
+  }
+  draw(c:C,image:HTMLImageElement,arm:Arm,light:number){
+    this.light=image.naturalWidth?light:0
+    if(light<=0){drawArm(c,image,arm);return}
+    const {a:k,e,f}=c.getTransform(),q=this.room(k),el=q.canvas
+    this.x=Math.floor(e+k*294);this.y=Math.floor(f+k*204)
+    q.resetTransform();q.clearRect(0,0,el.width,el.height)
+    q.setTransform(k,0,0,k,e-this.x,f-this.y)
+    drawArm(q,image,arm,light)
+    // Up the arm the light is lost.
+    this.fade=[arm.wrist[0]+4,arm.wrist[1],arm.wrist[0]+4+58*Math.cos(arm.turn),arm.wrist[1]+58*Math.sin(arm.turn)]
+    c.save();c.resetTransform();c.drawImage(el,this.x,this.y);c.restore()
+    whole(c)
+  }
+  // When only the glass is missing.
+  take(c:C,gx:number,gy:number){
+    const q=this.q
+    if(this.light<=0||!q)return
+    const {width:w,height:h}=q.canvas
+    q.save()
+    q.globalCompositeOperation='destination-in';q.fillStyle=tint(q,...this.fade,'#000','#0000')
+    q.fillRect(-9999,-9999,29999,29999)
+    q.globalCompositeOperation='destination-out';q.translate(gx,gy);q.fillStyle='#000';q.fill(new Path2D(tumbler))
+    q.resetTransform();q.globalCompositeOperation='source-in'
+    within(q,c.canvas as HTMLCanvasElement,this.x,this.y,w,h,0,0,w,h)
+    q.restore()
+  }
+  show(c:C){
+    if(this.light<=0||!this.q)return
+    c.save();c.globalAlpha*=.75*this.light
+    c.drawImage(this.q.canvas,this.x,this.y)
+    c.restore()
+    whole(c)
+    this.light=0
+  }
+}
+
+// How much of the room is in the picture from left to right.
+function across(aspect:number){
+  const span=aspect<1.12?Math.max(502,Math.min(766,aspect*899)):mix(806,1000,ease(1.12,1.79,aspect))
+  return Math.max(span,Math.min(1230,aspect*480))
+}
+
 export class Studio {
+  readonly paw=new LitPaw()
   private reflection=sheet(320,384)
   private requested?:HTMLImageElement
   private p:Paints
   private page:Paper
   constructor(p:Paints,page:Paper){this.p=p;this.page=page}
+  // What he needs to count the terminals. On a phone he only follows them with his eyes.
+  *count(w:number,h:number,reduced=false){
+    const still=w/h<1.12||reduced
+    if(!still)this.paw.room(1.051*w/across(w/h))
+    yield* lamps(this.p.arm,still?0:1,w)
+  }
   backdrop(aspect:number){
     return aspect<1.12?this.p['studio-phone']:this.p.studio
   }
@@ -100,8 +170,10 @@ export class Studio {
     const p=this.p, aspect=w/h, poster=t<0
     const tall=1-ease(.79,1.53,aspect)
     const phone=aspect<1.12
-    const span=phone?Math.max(502,Math.min(766,aspect*899)):mix(806,1000,ease(1.12,1.79,aspect))
-    const vw=Math.max(span,Math.min(1230,aspect*480))
+    const vw=across(aspect)
+    // For the few who come back to the count after it was put away.
+    if(t>5&&t<7.4)this.count(w,h,reduced).next()
+    else if(t>12.2)this.paw.clear()
     const vh=vw/aspect
     const compact=phone?0:1-ease(1.14,1.54,aspect)
     const centerX=mix(500,557,tall)-compact*51
@@ -150,6 +222,9 @@ export class Studio {
     const y0=Math.min(by,y-h/2/scale-1), y1=Math.max(by+H,y+h/2/scale+1)
     const x0=Math.min(bx,x-w/2/scale-1),x1=Math.max(bx+W,x+w/2/scale+1)
     c.drawImage(bg,x0,y0,x1-x0,y1-y0)
+    // Where the back edge of the desk runs in either painting, from 0 to 1.
+    const [high,fall]=bg===p.studio?[.6451,.238]:[.699,.0834],slope=fall*(y1-y0)/(x1-x0)
+    const desk:Desk=[y0+high*(y1-y0)-x0*slope,slope]
     const u=reduced?0:t
     for(let i=1;i<=36;i++){
       const life=rand(i)*6.28+u*.59
@@ -167,7 +242,7 @@ export class Studio {
       const [x,y]=terminalAt(i,w*.059,tab)
       return [(x-left)/scale,(y-top)/scale]
     }
-    actor(c,p,acting,gx,reduced,poster,phone,this.page,at,tile,eye?.reflection,reach)
+    actor(c,p,desk,acting,gx,reduced,poster,phone,this.page,at,tile,this.paw,eye?.reflection,reach)
     const glow=poster?.12:.15*windowed(t,7.2,7.8,11.28,11.91)+.42*windowed(t,16.28,19.85,36.98,39.47)
     c.save();c.globalCompositeOperation='screen'
     c.globalAlpha*=glow
@@ -177,6 +252,7 @@ export class Studio {
     const r=this.reflection
     r.clearRect(0,0,r.canvas.width,r.canvas.height)
     within(r,c.canvas,left+scale*(gx-100),top+scale*(gy-30),200*scale,240*scale,0,0,320,384)
+    this.paw.take(c,gx,gy)
     drawTumbler(c,t,r.canvas,reduced,city,!detail)
     detail?.surface(c)
     c.restore()

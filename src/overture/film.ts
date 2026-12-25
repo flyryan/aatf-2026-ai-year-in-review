@@ -1,5 +1,5 @@
 import {type C,type Paints,assets,ease,stops} from './paint.ts'
-import {loadCels,scene,lettering,streaming,type PaintBreak} from './stream.ts'
+import {loadCels,scene,lettering,spread,streaming,type PaintBreak} from './stream.ts'
 import {Paper,type NotebookTurn} from './paper.ts'
 import {Studio} from './studio.ts'
 import {Vortex} from './vortex.ts'
@@ -31,7 +31,7 @@ export class Film {
       const room=[art.head,art.tail,art.torso,art.arm,this.room.backdrop(innerWidth/innerHeight)]
       scene(-1,room)
       scene(0,desk,()=>this.print())
-      scene(6.78,[...desk,...room])
+      scene(6.78,[...desk,...room],pause=>spread(this.room.count(frame.width,frame.height),pause))
       // Compile the city shaders during the pause on the last word,
       // before the camera moves back to Skunky.
       const town=(pause?:PaintBreak)=>slowly(this.steps(),pause)
@@ -55,6 +55,7 @@ export class Film {
     city.draw(21,false)
     city.draw(29,false)
     this.print()
+    spread(this.room.count(this.frame.width,this.frame.height))
   }
   private *steps():Generator<Step>{
     const city=this.town()
@@ -95,6 +96,7 @@ export class Film {
     }
     c.fillStyle=this.shade!;c.fillRect(0,0,w,h)
     if(room||city)captions(c,w,h,t,reduced,tab,cut)
+    if(room)this.room.paw.show(c)
     c.restore()
   }
   dispose(){this.city?.dispose()}
