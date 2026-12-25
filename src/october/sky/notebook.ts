@@ -67,16 +67,6 @@ function problem(c:C,t:number){
   c.restore()
 }
 
-function result(c:C,t:number){
-  alpha(c,ease(68.4,68.64,t),()=>{
-    const k=1+.133*pulse(t,68.58,.114)
-    c.translate(99,106);c.rotate(-.049);c.scale(k,k)
-    text(c,'49 / 50',0,10,29,red,'900 Gotham','center',134)
-    const circle=new Path2D()
-    circle.ellipse(0,0,74,23,.015,-1.9,-1.9+6.53*ease(68.61,68.99,t))
-    paint(c,circle,null,2.07,red)
-  })
-}
 function answers(c:C,t:number){
   text(c,'Astra’s answers',99,-106,19.5,ink,'900 Gotham','center',161)
   for(let i=0;i<50;i++){
@@ -85,8 +75,10 @@ function answers(c:C,t:number){
     box(c,x-7.46,y-10.4,14.92,20.8,1.52,'#fff6d99c',.96,'#747261a8')
     if(p>.01)alpha(c,p,()=>oval(c,x,y,9,12,'#ffa93d62'))
   }
+  // The score is printed at the foot of the sheet, like the miss on the left.
+  // The pencil has only to find it.
+  text(c,'49 / 50',99,116,29,ink,'900 Gotham','center',134)
   marks(c,t)
-  result(c,t)
 }
 // Tilt past the desk to the computer. The same cover swings back about
 // its cloth hinge before the notebook passes below the lens.

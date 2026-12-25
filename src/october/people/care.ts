@@ -61,6 +61,16 @@ export function visitAt(t:number){
   return {usual:elapsed,summary:Math.min(elapsed,summary),card:ease(120.92,121.4,t)}
 }
 
+// The board hangs on the back wall from the start, over the painted picture.
+// That wall runs from the corner at 388 to the window frame at 729. The board
+// is laid out around (511, 191.5) and hung at this place and size.
+const hung={x:559,y:205,k:.835}
+const onWall=(x:number,y:number):[number,number]=>[hung.x+(x-511)*hung.k,hung.y+(y-191.5)*hung.k]
+export const hangs=[...onWall(323,73),376*hung.k,237*hung.k] as const
+
+// Its lamp is off while she reads, and comes on when the view reaches it.
+export const lit=(t:number)=>ease(116.98,117.62,t)
+
 function dial(c:C,t:number,x:number,minute:number,limit:number,caption:string){
   c.save()
   c.translate(x,197)
@@ -86,29 +96,37 @@ function dial(c:C,t:number,x:number,minute:number,limit:number,caption:string){
     box(c,-51,-19,102,39,5,milk,1.5,'#b68b53')
     label(c,limit+' min',0,9,26,color,'900 Gotham','center',92)
   })
-  alpha(c,ease(117.62,118.12,t),()=>label(c,caption,0,97,22,milk,'700 Gotham','center',164))
+  label(c,caption,0,97,22,milk,'700 Gotham','center',164)
   c.restore()
 }
 
 export const patient:Shot=(c,w,h,t,a,low)=>{
   if(low)t=122.4
-  const read=ease(113.48,116.47,t),pan=ease(116.19,118.14,t)
-  const closer=ease(118.14,123.71,t)
-  const down=ease(114.08,115.16,t),[x,y,sw,sh]=windowView(true)
-  room(c,w,h,a['people-clinic'],
-    mix(x,mix(776-11*read,511,pan),down),mix(y,mix(334-12*read,215,pan),down),
-    mix(sw,mix(265-37*read,439,pan)-38*closer,down),
-    mix(sh,mix(263-34*read,337,pan)-20*closer,down))
+  const f=clinicView(t),{pan}=f
+  room(c,w,h,a['people-clinic'],f.x,f.y,f.sw,f.sh)
   leaves(c,t)
-  alpha(c,ease(116.78,117.72,t),()=>board(c,t))
+  board(c,t)
   // The nearer chair moves past the frame faster than the wall behind it.
   c.translate(235*pan,0)
   reader(c,a['people-reader'],t)
   c.restore()
 }
 
+// From the window to the patient, then across the wall to the board.
+export function clinicView(t:number){
+  const read=ease(113.48,116.47,t),pan=ease(116.19,118.14,t)
+  const closer=ease(118.14,123.71,t)
+  const down=ease(114.08,115.16,t),[x,y,sw,sh]=windowView(true)
+  const [bx,by]=onWall(511,215),k=hung.k
+  return {pan,x:mix(x,mix(776-11*read,bx,pan),down),y:mix(y,mix(334-12*read,by,pan),down),
+    sw:mix(sw,mix(265-37*read,439*k,pan)-38*k*closer,down),
+    sh:mix(sh,mix(263-34*read,337*k,pan)-20*k*closer,down)}
+}
+
 function board(c:C,t:number){
   const d=visitAt(t)
+  c.save()
+  c.translate(hung.x,hung.y);c.scale(hung.k,hung.k);c.translate(-511,-191.5)
   // The comparison slips down from behind the frame only once both hands stop.
   if(d.card>0){
     c.save()
@@ -119,11 +137,15 @@ function board(c:C,t:number){
     label(c,(usual-summary)+' minutes shorter',0,10,25,blue,'900 Gotham','center',238)
     c.restore()
   }
-  box(c,325,86,377,235,12,'#17171a63')
+  // The window is on the right, so the shadow falls down to the left.
+  box(c,315,84,377,236,12,'#17171a63')
   box(c,323,73,376,237,9,brass(c,400,74,485,313),2.5,ebony)
   box(c,330,80,362,223,4,tint(c,341,102,610,355,'#384846','#1e3036','#182632'),1.5,ebony)
   for(const x of [343,680])screw(c,x,95,4)
-  alpha(c,ease(117.62,118.12,t),()=>label(c,'Median visit length',511,116,27,gilt,'900 Gotham','center'))
+  label(c,'Median visit length',511,116,27,gilt,'900 Gotham','center')
   dial(c,t,424,d.usual,usual,'Usual care')
   dial(c,t,598,d.summary,summary,'AI summary')
+  const off=1-lit(t)
+  if(off>0)alpha(c,off,()=>box(c,331,81,360,221,3,'#0c1b28c9'))
+  c.restore()
 }

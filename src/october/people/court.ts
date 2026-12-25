@@ -4,6 +4,7 @@ import {alpha,box,edge,portrait} from '../../august/stage.ts'
 import {sat} from '../../stage/math.ts'
 import {room,rectClip,sprite,milk,ebony,windowView} from './stage.ts'
 import {behindLip,center,deck,hole,ramp,target} from './board.ts'
+import {sign,signShade} from './sign.ts'
 
 const scale=.358,origin:Point=[278,237]
 const land=target-12,contact=deck(land,center),loft=2.7
@@ -158,22 +159,6 @@ function simulate(c:C,t:number){
   label(c,'Simulation',605,389,34,milk,'900 Gotham','center')
 }
 
-function streak(c:C,t:number){
-  const lower=ease(95.65,95.98,t)
-  alpha(c,lower,()=>{
-    const posts=[deck(19,1),deck(46,1)]
-    for(const foot of posts){
-      edge(c,[foot[0],410],foot,4,ebony)
-      edge(c,[foot[0],410],foot,1.5,'#ae7956')
-    }
-    c.translate((posts[0][0]+posts[1][0])/2,399+17*(1-lower))
-    box(c,-64,-27,128,54,4,'#14232e',2,'#593728')
-    box(c,-60,-23,120,46,1,null,1,'#edc479')
-    label(c,'7 in a row',0,2,18,'#ffdb76','900 Gotham','center')
-    for(let i=0;i<7;i++)oval(c,(i-3)*11,13,2.8,2.8,'#ffb74b')
-  })
-}
-
 export const cornhole:Shot=(c,w,h,t,a,low)=>{
   if(low)t=95.14
   const sim=ease(91.33,91.69,t)*(1-ease(92.89,93.47,t))
@@ -189,7 +174,9 @@ export const cornhole:Shot=(c,w,h,t,a,low)=>{
   alpha(c,1-sim,()=>{
     const robot=t>=92.5,dt=t-(robot?94.10:90.60)
     thrower(c,a[robot?'people-apollo':'people-player'],dt,robot)
+    sign(c,t)
     ramp(c,false)
+    signShade(c,t)
     // The board slides under the headline's side of a wide picture as the
     // camera moves in. Drop Apollo into shadow before the type reaches it.
     const dim=portrait(w,h)?0:ease(95.1,95.36,t)
@@ -198,7 +185,6 @@ export const cornhole:Shot=(c,w,h,t,a,low)=>{
       c.fillRect(f.left,f.top,640-f.left,f.width*h/w)
     })
     sack(c,dt,robot)
-    streak(c,t)
   })
   alpha(c,sim,()=>{
     c.fillStyle='#0b2b40cc'

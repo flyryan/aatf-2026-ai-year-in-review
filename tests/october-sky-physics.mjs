@@ -1,7 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {bookView,trajectory} from '../src/october/sky/notebook.ts'
-import {graphiteTip,markTime,point,square} from '../src/october/sky/pencil.ts'
+import {circled,graphiteTip,markTime,missRing,point,scoreRing,square} from '../src/october/sky/pencil.ts'
 
 test('the notebook remains open through the score, then closes on its hinge and clears the monitor',()=>{
   for(const [w,h] of [[320,780],[412,884],[740,822],[960,810],[1920,1080],[2060,768]]){
@@ -68,4 +68,43 @@ test('The pencil returns above each row and rests clear of the score',()=>{
     assert.ok(y<square(i)[1])
   }
   assert.deepEqual(graphiteTip(69.14),[197,139])
+})
+
+test('One pencil crosses the miss, circles it and circles the score without ever leaping',()=>{
+  const near=(a,b,d)=>Math.hypot(a[0]-b[0],a[1]-b[1])<=d
+  // Each ring starts where the point already is.
+  assert.ok(near(missRing(0),point(49,1),.6))
+  assert.ok(near(graphiteTip(68.6),scoreRing(0),.01))
+  // The point is on the ring while the ring grows.
+  for(let u=.02;u<1;u+=.02){
+    const t=circled[0]+u*(circled[1]-circled[0]),tip=graphiteTip(t)
+    let best=Infinity
+    for(let i=0;i<=2000;i++){const [x,y]=scoreRing(i/2000);best=Math.min(best,Math.hypot(x-tip[0],y-tip[1]))}
+    assert.ok(best<.3)
+  }
+  // Sixty pictures a second: no step longer than the return to a new row.
+  let last=graphiteTip(68.22)
+  for(let t=68.22+1/60;t<69.4;t+=1/60){
+    const tip=graphiteTip(t)
+    assert.ok(near(last,tip,31),`${t.toFixed(3)}: ${last} to ${tip}`)
+    last=tip
+  }
+})
+
+test('Both rings close, stay on the page and keep clear of the answers and the score',()=>{
+  const [mx,my]=square(49)
+  for(let i=0;i<=200;i++){
+    const [x,y]=scoreRing(i/200)
+    assert.ok(x>11&&x<186&&y>75&&y<140,`${x} ${y}`)
+    // "49 / 50" is about 112 wide and 21 tall around (99, 106).
+    assert.ok(((x-99)/58)**2+((y-106)/12)**2>1)
+    const [a,b]=missRing(i/200)
+    assert.ok(Math.hypot(a-mx,b-my)<14.5)
+  }
+  for(const ring of [missRing,scoreRing]){
+    // 6.6 rad is more than one turn, so the end crosses the start.
+    const [x,y]=ring(1);let best=Infinity
+    for(let i=0;i<30;i++){const [a,b]=ring(i/200);best=Math.min(best,Math.hypot(a-x,b-y))}
+    assert.ok(best<4)
+  }
 })

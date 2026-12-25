@@ -1,4 +1,4 @@
-import {type C,type Point,ease,mix,oval,paint,pulse,spot,tint} from '../../overture/paint.ts'
+import {type C,type Point,ease,mix,oval,paint,spot,tint,windowed} from '../../overture/paint.ts'
 import {alpha,cubic,edge,xy} from '../../august/stage.ts'
 
 export function markTime(i:number){
@@ -11,6 +11,28 @@ export function square(i:number):Point{
 const graphite='#284046',red='#b23924'
 const strokeTime=(i:number)=>i===49?.179:.052
 const finished=markTime(49)+strokeTime(49)
+
+// Without lifting the pencil he circles the miss, drops to the printed score
+// and circles that as well. The point lands on 68.58, as the sound does.
+const missed=finished+.134,landed=68.58
+export const circled=[68.61,68.99] as const
+const around=(x:number,y:number,a:number,rx:number,ry:number,tilt:number):Point=>{
+  const u=rx*Math.cos(a),v=ry*Math.sin(a)
+  return [x+u*Math.cos(tilt)-v*Math.sin(tilt),y+u*Math.sin(tilt)+v*Math.cos(tilt)]
+}
+export function missRing(u:number):Point{
+  // The line runs on from the foot of the cross out into the circle.
+  const [x,y]=square(49),k=mix(.698,1,ease(0,.13,u))
+  return around(x,y,2.171+6.6*u,9.65*k,13.4*k,.16)
+}
+export function scoreRing(u:number):Point{
+  return around(99,106,-.62+6.62*u,73+3*u,22+2*u,-.034)
+}
+function circle(c:C,ring:(u:number)=>Point,u:number,width:number){
+  const path=new Path2D()
+  for(let i=0;i<=72;i++)path.lineTo(...ring(u*i/72))
+  paint(c,path,null,width,red)
+}
 
 // The pencil and the line use the same sample, including the little lift
 // between strokes of the final cross. The order is illustrative.
@@ -26,14 +48,13 @@ export function point(i:number,u:number):Point{
 export function marks(c:C,t:number){
   c.save();c.lineCap='round'
   for(let i=0;i<50;i++){
-    const [x,y]=square(i),u=ease(markTime(i),markTime(i)+strokeTime(i),t)
+    const u=ease(markTime(i),markTime(i)+strokeTime(i),t)
     if(u<=0)break
     if(i===49){
       edge(c,point(i,0),point(i,Math.min(u,.43)),2.95,red)
       if(u>.57)edge(c,point(i,.57),point(i,u),2.95,red)
-      const ring=new Path2D()
-      ring.ellipse(x,y,9.65,13.4,.16,.14,.14+6.67*ease(finished,68.76,t))
-      paint(c,ring,null,1.46,red)
+      if(t>finished)circle(c,missRing,ease(finished,missed,t),1.46)
+      if(t>circled[0])circle(c,scoreRing,ease(...circled,t),2.07)
     }else{
       edge(c,point(i,0),point(i,Math.min(u,.35)),2.66,graphite)
       if(u>.35)edge(c,point(i,.35),point(i,u),2.89,graphite)
@@ -55,7 +76,14 @@ export function graphiteTip(t:number):Point{
       return [q[0],q[1]-(i%10===9?24:3.6)*Math.sin(Math.PI*u)]
     }
   }
-  return cubic(point(49,1),[205,31],[202,89],[197,139],ease(finished,68.97,t))
+  if(t===finished)return point(49,1)
+  if(t<missed)return missRing(ease(finished,missed,t))
+  if(t<circled[0]){
+    const u=ease(missed,landed,t),[x,y]=xy(missRing(1),scoreRing(0),u)
+    return [x,y-5*Math.sin(Math.PI*u)]
+  }
+  if(t<circled[1])return scoreRing(ease(...circled,t))
+  return cubic(scoreRing(1),[182,107],[194,121],[197,139],ease(circled[1],69.14,t))
 }
 
 function pencil(c:C,t:number){
@@ -72,11 +100,11 @@ function pencil(c:C,t:number){
     tint(c,-8,0,8,0,'#942c16','#ffa984','#ae3923'),1.21,'#602616')
   paint(c,'M-9 -148Q0 -146 9 -148V-162Q0 -160 -9 -162Z',metal,1.31,'#603719')
   for(let i=0;i<3;i++)paint(c,`M-8 ${-151-3.47*i}q8 1.42 16 0`,null,.89,'#96592b')
-  alpha(c,.57*pulse(t,markTime(49),.14),()=>oval(c,0,-7.7,2.4,1.8,red))
+  alpha(c,.57*windowed(t,markTime(49)-.05,markTime(49),circled[1],circled[1]+.1),()=>oval(c,0,-7.7,2.4,1.8,red))
 }
 export function pencilPass(c:C,t:number){
   const [x,y]=graphiteTip(t)
-  const setDown=ease(finished,68.97,t)
+  const setDown=ease(circled[1],69.2,t)
   // Stand the pencil up as it approaches the outer edge of the page.
   const angle=mix(.537-.00226*x+.031*Math.sin(7.48*t),-.025,setDown)
   const lift=ease(69.53,70.63,t)
