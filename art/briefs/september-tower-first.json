@@ -1,0 +1,11 @@
+{
+  "prompt": "A single full-bleed 2D hand-inked feature animation shot, in the same exquisite style as the reference frames. Painterly cel detail, warm highlights, atmospheric depth, dark indigo shadows. This is a layer for animation. Keep it clean, no letters, no layout, no text, no border or UI. Expand ONLY the TOP RIGHT image from the concept grid to a standalone painted background. Inside a grand circular cathedral of science with a tall bell jar glass dome glowing at sunset. A dark art deco brass open-work computer tower stands at the center on the right half of the composition. It is a very tall dark cylinder made of precisely evenly spaced tiers of dark unlit smoked glass, unlit black windows with thin brass rims and dark overhead crown. The tower is straight and cylindrical, no trail, no lights, only dark stacked cylindrical windows. An empty brass balcony rail near the lower left, dramatic airy glow spilling in from upper right. Left third in shadow, no people or markings.",
+  "refs": [
+    "masters/september-andante.png",
+    "masters/september-dome.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2060
+}

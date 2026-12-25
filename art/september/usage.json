@@ -1,5 +1,5 @@
 {
-  "totalUSD": 2.8529205,
+  "totalUSD": 2.9157945,
   "masters": [
     {
       "name": "september-flight",
@@ -112,6 +112,16 @@
       "costUSD": 0.0588495
     },
     {
+      "name": "september-tower-first",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "46e548c0c95bb84b9030ec9f7afab450bd7f25ee18b0dfd05e46f7b54215402b",
+      "costUSD": 0.064749
+    },
+    {
       "name": "september-inbetweens",
       "model": "google/gemini-nano-banana-3",
       "provider": "OpenRouter",
@@ -208,8 +218,8 @@
       "width": 2720,
       "height": 1530,
       "alpha": false,
-      "sha256": "46e548c0c95bb84b9030ec9f7afab450bd7f25ee18b0dfd05e46f7b54215402b",
-      "costUSD": 0.064749
+      "sha256": "eb06dc343c5ba3e5d94d7df1f8f74f43c25add8e788fc4831374607030a35c08",
+      "costUSD": 0.062874
     },
     {
       "name": "september-cage",
