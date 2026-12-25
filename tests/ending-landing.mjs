@@ -3,6 +3,8 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readdirSync,readFileSync} from 'node:fs'
 import {createServer} from 'vite'
+import sharp from 'sharp'
+import {browser,Canvas,acted,forever,stop} from './lib/graphics.mjs'
 
 // The last 49.6 seconds of the story, without a browser.
 globalThis.Path2D??=class{moveTo(){}lineTo(){}closePath(){}quadraticCurveTo(){}bezierCurveTo(){}ellipse(){}arc(){}rect(){}addPath(){}}
@@ -443,4 +445,67 @@ test('every picture of the landing is used, and every used picture is there',asy
   const {files}=await load('/src/ending/landing/index.ts'),{himNets}=await load('/src/ending/landing/him.ts'),of='ending/landing/'
   const wanted=new Set([...Object.values(files),...himNets].filter(f=>f.startsWith(of)).map(f=>f.slice(of.length)))
   assert.deepEqual(readdirSync('public/'+of).sort(),[...wanted].sort())
+})
+
+// The landing is built in many small steps, and somebody may turn the phone between any two of
+// them. The page, its leaf and its word are printed for upright or wide only. So the canvas turns
+// here at different steps, on the canvases of lib/graphics.mjs, which write down what is drawn on
+// them and from where. Afterwards every picture has to be drawn as if the phone had been held that
+// way from the start. From here on this file has a document: these tests stay the last ones.
+const wide=[1280,720],upright=[720,1280],rest=()=>new Promise(go=>setTimeout(go,1))
+// In the room, on the way to the page, the leaf, the pencil, back up, the word in the light, the last dot.
+const moments=[cues.room.wide,(cues.room.leave+cues.room.overhead)/2,(cues.leaf.lift+cues.leaf.settle)/2,cues.dots[1]+.3,(cues.rise[0]+cues.rise[1])/2,cues.word.clear,cues.page.over+.4]
+let scene
+const drawnScene=()=>scene??=(async()=>{
+  const place=url=>'public/'+url.replace(/^\.\//,'').replace(/\?.*/,'')
+  browser(async at=>{const {width,height}=await sharp(typeof at==='string'?place(at):Buffer.from(await at.arrayBuffer())).metadata();return [width,height]})
+  globalThis.fetch=async url=>new Response(readFileSync(place(String(url))))
+  // Loaded once more: what is loaded already has found no document.
+  const own=await createServer({configFile:false,server:{middlewareMode:true,hmr:false,ws:false,watch:null},appType:'custom',optimizeDeps:{noDiscovery:true,include:[]},logLevel:'error'})
+  test.after(()=>own.close())
+  const {make}=await own.ssrLoadModule('/src/ending/landing/index.ts'),{resource}=await own.ssrLoadModule('/src/overture/stream.ts')
+  return {make,picture:async path=>{const im=new Image();im.src=resource(path);await im.decode();return im}}
+})()
+// Builds it and says what every moment draws. `turn` is asked before every step, and gives the
+// new size when the phone is turned there. `lost`: the graphics stop once it is built, and it
+// turns while everything is built again.
+async function built(size,lost=false,turn=()=>undefined){
+  const {make,picture}=await drawnScene(),canvas=forever(new Canvas(...size)),news=forever(new Canvas(1600,900))
+  const f=make({canvas,picture,film:()=>news,alone:false}),{proof,build}=f;let asks=!lost
+  f.proof=function*(){f.proofs=0;for(const step of proof.call(f)){f.proofs++;yield step}f.proven=true;yield 'work'}
+  f.build=function*(t){f.supply=undefined;f.proven=false;f.proofs=0;for(const step of build.call(f,t)){const to=asks&&turn(f);if(to)f.resize(...to);yield step}}
+  f.resize(...size)
+  // One step. There is none once it has given up, and from then on the landing is dark.
+  const go=async t=>{const step=f.step(t);assert(step,'the landing can no longer be built');if(step==='wait')await rest()}
+  try{
+    for(const step of f.prepare(moments[0]))if(step==='wait')await rest()
+    if(lost){asks=true;stop();while(!f.ready)await go(moments[0])}
+    assert.equal(f.phone,canvas.height>canvas.width,'printed for the way the phone is held')
+    const drawn=[]
+    for(const t of moments){
+      while(!f.whole(t))await go(t)
+      // Some light is painted once and kept: the second picture has only what every picture has.
+      f.frameAt(t,false);drawn.push(acted(()=>f.frameAt(t,false)).map(a=>a.what).join('\n'))
+    }
+    return drawn
+  }finally{f.dispose()}
+}
+for(const [name,from,to] of [['upright',wide,upright],['wide',upright,wide]])for(const lost of [false,true])
+test('whoever turns the phone to '+name+' while the landing is built'+(lost?' again after a stop of the graphics':'')+' gets the picture of a phone held that way from the start',async()=>{
+  const right=await built(to),before=await built(from)
+  assert(right.every((d,i)=>d&&d!==before[i]),'both shapes are drawn, and differ')
+  // Turned at each of `turns`, one after the other: [when, to which size].
+  const turned=async(what,wanted,...turns)=>{
+    const left=[...turns],drawn=await built(from,lost,f=>left.length&&left[0][0](f)?left.shift()[1]:undefined)
+    assert(!left.length,what+': never turned');drawn.forEach((d,i)=>assert(d===wanted[i],`turned ${what}: another picture at ${moments[i].toFixed(2)}`))
+  }
+  const printing=f=>f.phone!==undefined,printed=f=>f.supply,proving=f=>f.proofs>2,proven=f=>f.proven,next=()=>true,other=f=>f.phone===(to===upright)
+  await turned('while the page is printed',right,[printing,to])
+  await turned('when it is printed',right,[printed,to])
+  await turned('while every shader draws once',right,[proving,to])
+  await turned('after that',right,[proven,to])
+  await turned('there and back at once',before,[printed,to],[next,from])
+  await turned('there, and back while the other page is printed',before,[printed,to],[other,from])
+  await turned('there, back, and there again',right,[printed,to],[other,from],[proving,to])
+  await turned('there at the very end, and back while that page is printed',before,[proven,to],[other,from])
 })

@@ -163,7 +163,8 @@ class Film implements LandingFilm{
     yield* this.unpacked.open(this.plates())
     const supply=this.supply=new Supply([...this.long.goods(a),...this.him.goods(a),...this.window.goods(a),...this.paws.goods(a)],exact)
     yield* supply.open(this.moment(from))
-    yield* this.proof()
+    // Somebody may have turned the phone since the page was printed, or turns it during the proof.
+    yield* this.fit();yield* this.proof();yield* this.fit()
     this.ready=true
   }
   private plates(){return [this.art.desk,this.art.photo]}
@@ -222,18 +223,20 @@ class Film implements LandingFilm{
     this.him.proof();yield 'wait'
     this.cast.draw(w,h,21.6,at,false,0,limbs(21.6,false),this.long.at);yield 'wait'
   }
+  // What is printed for upright or wide only. Whoever turns the phone meanwhile gets the other one too.
   private *fit():Generator<Step>{
-    const phone=this.kit.canvas.width/this.kit.canvas.height<1.01
-    if(phone===this.phone)return
-    this.phone=phone
-    yield* this.page.bind(phone)
-    this.page.before(phone);yield 'work'
-    yield* this.leaf.bind(this.page,phone)
-    yield* prepareDots(phone);yield* prepareWax(phone)
-    prepareLeft(this.art,phone);yield 'work'
-    yield* this.rake.prepare(phone)
-    yield* this.lying.bind(this.page,phone,c=>this.left(c,phone))
+    for(let phone=this.upright;phone!==this.phone;phone=this.upright){
+      this.phone=phone
+      yield* this.page.bind(phone)
+      this.page.before(phone);yield 'work'
+      yield* this.leaf.bind(this.page,phone)
+      yield* prepareDots(phone);yield* prepareWax(phone)
+      prepareLeft(this.art,phone);yield 'work'
+      yield* this.rake.prepare(phone)
+      yield* this.lying.bind(this.page,phone,c=>this.left(c,phone))
+    }
   }
+  private get upright(){return this.kit.canvas.width/this.kit.canvas.height<1.01}
   resize(w:number,h:number){
     if(this.kit.canvas.width!==w)this.kit.canvas.width=w
     if(this.kit.canvas.height!==h)this.kit.canvas.height=h
