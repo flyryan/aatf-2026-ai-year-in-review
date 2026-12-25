@@ -1,5 +1,6 @@
 import {type C,type Point,TAU,tint,oval} from '../overture/paint.ts'
 import {line,pen,dissolve,halo,sparkle} from './light.ts'
+import {whole} from '../stage/whole.ts'
 import type {Art} from './art.ts'
 
 export const metal=['#32191b','#845025','#ffc261','#ffefb2','#c68237','#52301d','#241619']
@@ -50,6 +51,7 @@ export function armillary(c:C,r:number,incline:number,azimuth:number,front:boole
     }
     last=[p,q,b]
   }
+  let lit=false
   for(let i=0;i<12;i++){
     const a=(phase+i*TAU/12+100*TAU)%TAU
     if(front!==(Math.sin(a)<0))continue
@@ -58,6 +60,9 @@ export function armillary(c:C,r:number,incline:number,azimuth:number,front:boole
     oval(c,x,y,.5*s,.5*s,'#273446')
     if(flame>0)dissolve(c,flame,()=>{
       halo(c,x,y,s*5,s*5)
+      // This pass began before the first lamp and is as tall as the ring. The star ends it.
+      if(!lit)whole(c)
+      lit=true
       sparkle(c,x,y,s*1.8)
     })
   }
