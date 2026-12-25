@@ -532,3 +532,25 @@ test('whoever turns the phone to '+name+' while the landing is built'+(lost?' ag
   await turned('there, back, and there again',right,[printed,to],[other,from],[proving,to])
   await turned('there at the very end, and back while that page is printed',before,[proven,to],[other,from])
 })
+
+// How he moves comes in three files, and a file can get lost on its way.
+for(const [name,needs] of [['slides',2],['pulls',24],['returns',39]])
+test('while the file with his movement at '+needs+' s is missing, every other moment still comes, and that one as soon as the file is there',async()=>{
+  const {make,picture}=await drawnScene(),canvas=forever(new Canvas(...wide)),news=forever(new Canvas(1600,900)),was=globalThis.fetch
+  let lost=true,asked=0
+  globalThis.fetch=async url=>{if(!String(url).includes(name+'.bin'))return was(url);asked++;if(lost)throw Error('no network');return was(url)}
+  const f=make({canvas,picture,film:()=>news,alone:false});f.resize(...wide)
+  const comes=async(t,ms)=>{for(const end=performance.now()+ms;!f.whole(t);)if(performance.now()>end)return false;else if(f.step(t)==='wait')await rest();return true}
+  try{
+    // Built for the very start, as in the film.
+    const end=performance.now()+20000
+    for(const step of f.prepare(0)){assert(performance.now()<end,'it is never built');if(step==='wait')await rest()}
+    for(const t of [2,10,24,33,39,45,10,2].filter(t=>t!==needs)){assert(await comes(t,20000),t+' s waits for a file that it does not need');f.frameAt(t,false)}
+    assert(!await comes(needs,2500),'and this one can not be there');assert(asked>1,'it is asked for again')
+    lost=false;assert(await comes(needs,20000),'it comes with the file');f.frameAt(needs,false)
+    // Paused there when the graphics stop: nobody asks for a picture, and the file takes longer than all else.
+    lost=true;let shown=0;const {frameAt}=f;f.frameAt=(t,low)=>{frameAt.call(f,t,low);if(f.whole(t))shown++}
+    stop();for(const end=performance.now()+20000;!f.ready;await rest())assert(performance.now()<end,'it is never built again')
+    assert.equal(shown,0);lost=false;for(const end=performance.now()+20000;!shown;await rest())assert(performance.now()<end,'the paused picture never comes back')
+  }finally{f.dispose();globalThis.fetch=was}
+})

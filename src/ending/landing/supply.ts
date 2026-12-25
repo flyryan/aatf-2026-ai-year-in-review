@@ -15,6 +15,9 @@ const due=({uses}:Good,t:number,after=0)=>Math.min(Infinity,...uses.filter(([,to
 export class Supply{
   private there=new Set<Good>()
   private work?:{good:Good,steps:Generator<Step>}
+  // Those that have done nothing but wait so far: their file isn't here. They hold no memory
+  // yet, so the others go first. Whoever has begun to unpack gets through before the next one.
+  private waits=new Map<Good,Generator<Step>>()
   // `all`: nothing goes again. Whoever takes single pictures wants no waiting.
   constructor(private goods:readonly Good[],private all=false){}
   // Everything that this second and the next one show is there.
@@ -27,25 +30,31 @@ export class Supply{
     const wanted=(g:Good,after=0)=>Math.min(due(g,t,after),due(g,soon,after))
     if(!this.work){
       if(!this.all)for(const g of this.there)if(wanted(g,.5)>(g.lead??lead)+.5){g.drop();this.there.delete(g)}
-      let good:Good|undefined,soon=Infinity
-      for(const g of this.goods){
-        const d=wanted(g),comes=this.all?0:d<=(g.lead??lead)?d:Infinity
-        if(comes<soon&&!this.there.has(g)){soon=comes;good=g}
+      const next=this.goods.filter(g=>!this.there.has(g)&&(this.all||wanted(g)<=(g.lead??lead)))
+      if(!this.all)next.sort((a,b)=>wanted(a)-wanted(b))
+      for(const good of next){
+        const steps=this.waits.get(good)??good.bring(),{done,value}=steps.next()
+        if(value==='wait'){this.waits.set(good,steps);continue}
+        this.waits.delete(good)
+        if(done)this.there.add(good);else this.work={good,steps}
+        return 'work'
       }
-      if(!good)return
-      this.work={good,steps:good.bring()}
+      return next.length?'wait':undefined
     }
     const {good,steps}=this.work,{done,value}=steps.next()
     if(!done)return value
     this.there.add(good);this.work=undefined;return 'work'
   }
-  // What nobody can do without at t. What comes after it is brought while the film plays.
+  // What nobody can do without at t. What comes after it is brought while the film plays,
+  // and so is what only waits for its file: somebody may want another moment meanwhile.
   *open(t:number):Generator<Step>{
-    for(let s:Step|undefined='work';s&&(this.all||!this.whole(t));){s=this.step(t);if(s)yield s}
+    for(let s:Step|undefined='work';s&&(this.all||!this.whole(t)&&(s==='work'||this.work));){s=this.step(t);if(s)yield s}
   }
   // Somebody else needs the memory.
   close(){
     if(this.work){this.work.steps.return(undefined);this.work.good.drop();this.work=undefined}
+    for(const s of this.waits.values())s.return(undefined)
+    this.waits.clear()
     for(const g of this.there)g.drop()
     this.there.clear()
   }

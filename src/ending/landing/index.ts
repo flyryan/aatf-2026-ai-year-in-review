@@ -97,8 +97,9 @@ class Film implements LandingFilm{
     clearTimeout(this.mending)
     this.mending=setTimeout(()=>{
       if(this.gone||this.failed||this.kit.canvas.hidden)return
-      const step=this.some(8)
-      if(this.ready)this.frameAt(this.last,this.low);else this.mend(step==='wait'?4:0)
+      // It can stand before the last file is here.
+      const step=this.ready?this.next(this.last):this.some(8)
+      if(this.ready&&this.supply!.shows(this.moment(this.last)))this.frameAt(this.last,this.low);else this.mend(step==='wait'?4:0)
     },ms)
   }
   private some(ms:number){
