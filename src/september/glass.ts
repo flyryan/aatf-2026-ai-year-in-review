@@ -75,26 +75,32 @@ const lit=(t:number,j:number)=>inBand(j)?ease(0,.24,t-lightAt(bandOf(j))):0
 
 type Node=ReturnType<typeof backbone>
 // Taper each half turn with the lens, then add its ink, glass and highlight.
+// The first and last node lie past its ends and only give the direction there.
 function strand(c:C,nodes:Node[],front:boolean){
-  if(nodes.length<2)return
-  const edge=(grow:number,shift=0)=>{
+  const last=nodes.length-2,edge=(grow:number,shift=0,short=0)=>{
     const path=new Path2D(),back:Point[]=[]
-    nodes.forEach((n,i)=>{
-      const a=nodes[Math.max(0,i-1)],b=nodes[Math.min(nodes.length-1,i+1)]
+    for(let i=1+short;i<=last-short;i++){
+      const n=nodes[i],a=nodes[i-1],b=nodes[i+1]
       const d=Math.hypot(b.x-a.x,b.y-a.y)||1,nx=-(b.y-a.y)/d,ny=(b.x-a.x)/d
-      const r=8.1*n.q*grow,o=8.1*n.q*shift
-      path.lineTo(n.x+nx*(o+r),n.y+ny*(o+r));back.push([n.x+nx*(o-r),n.y+ny*(o-r)])
-    })
+      // Inside a tight bend the edge stops at its middle and can't fold over.
+      const bend=2*((n.x-a.x)*(b.y-n.y)-(n.y-a.y)*(b.x-n.x))/(Math.hypot(n.x-a.x,n.y-a.y)*Math.hypot(b.x-n.x,b.y-n.y)*d||1)
+      const off=(v:number)=>v*bend>.98?.98/bend:v
+      const u=off(8.1*n.q*(shift+grow)),v=off(8.1*n.q*(shift-grow))
+      path.lineTo(n.x+nx*u,n.y+ny*u);back.push([n.x+nx*v,n.y+ny*v])
+    }
     back.reverse().forEach(q=>path.lineTo(...q));path.closePath()
     return path
   }
-  const a=nodes[0],b=nodes[nodes.length-1]
-  c.fillStyle='#06202c';c.fill(edge(1.3))
+  // The half behind reaches one step under the one in front and outlines that
+  // step for both, so no ink crosses the glass inside the tightest bend.
+  const a=nodes[front?1:2],b=nodes[front?last:last-1]
+  c.fillStyle='#06202c';c.fill(edge(1.3,0,front?1:0))
   // Front and back meet in the same middle tone at the edge of the coil.
   c.fillStyle=front?tint(c,a.x,a.y,b.x,b.y,'#3b8391','#8fd3d3','#b4e8e4','#8fd3d3','#3b8391'):
     tint(c,a.x,a.y,b.x,b.y,'#3b8391','#285f70','#1f5060','#285f70','#3b8391')
   c.fill(edge(1))
-  c.fillStyle=front?'#2f7f8f66':'#17465799';c.fill(edge(.34,.62))
+  c.fillStyle=tint(c,a.x,a.y,b.x,b.y,...(front?['#23637380','#2f7f8f66','#2f7f8f66','#23637380']:['#23637380','#17465799','#17465799','#23637380']))
+  c.fill(edge(.34,.62))
   c.fillStyle=front?tint(c,a.x,a.y,b.x,b.y,'#f0fffb00','#f0fffbd9','#f0fffbe8','#f0fffbd9','#f0fffb00'):
     tint(c,a.x,a.y,b.x,b.y,'#8fc9cc00','#8fc9cc4d','#8fc9cc00')
   c.fill(edge(.16,-.42))
@@ -107,8 +113,11 @@ function bases(c:C,p:Plan,t:number,j:number,s:number){
   const a=backbone(p,s,t,0),b=backbone(p,s,t,1),on=lit(t,j)
   const [one,two]=pairs[pairAt(j)],x=mix(a.x,b.x,.5),y=mix(a.y,b.y,.5)
   const r=(4.5+.8*(a.z+b.z))*a.q
-  const bar=(from:{x:number,y:number},color:string)=>{
-    c.beginPath();c.moveTo(from.x,from.y);c.lineTo(x,y)
+  const bar=(from:Node,color:string)=>{
+    // At the edge of the coil a strand is seen from its side, and the base
+    // starts below it. Anywhere else it starts in the middle of the strand.
+    const long=Math.hypot(x-from.x,y-from.y)||1,u=Math.min(.6,10.3*from.q*(1-ease(.1,.5,Math.abs(from.z)))/long)
+    c.beginPath();c.moveTo(mix(from.x,x,u),mix(from.y,y,u));c.lineTo(x,y)
     c.lineWidth=r+2.6*a.q;c.strokeStyle='#072330';c.stroke()
     c.lineWidth=r;c.strokeStyle=color;c.stroke()
   }
@@ -116,19 +125,22 @@ function bases(c:C,p:Plan,t:number,j:number,s:number){
   alpha(c,shade,()=>{bar(a,one);bar(b,two)})
   if(on>0)alpha(c,on,()=>{bar(a,'#ffd068');bar(b,'#ffb23f')})
 }
+// Each strand passes from front to back exactly at the edge of the coil. The
+// half behind runs on under the one in front, so no gap can open.
+const fine=32
+export const lap=turn/2/fine
+export function halves(t:number,i:number,from:number,to:number){
+  const zero=slide(t)+turn*(.34*t+i*2.46)/TAU,list:{from:number,to:number,front:boolean}[]=[]
+  for(let k=Math.floor((from+zero)/(turn/2));k*turn/2-zero<to;k++){
+    const front=rem(k/2)<.25,over=front?0:lap
+    list.push({from:k*turn/2-zero-over,to:(k+1)*turn/2-zero+over,front})
+  }
+  return list
+}
 function helix(c:C,p:Plan,t:number){
   const from=-760,to=1240,offset=slide(t)
-  const arcs:{nodes:Node[],front:boolean}[]=[]
-  for(let i=0;i<2;i++){
-    let current:Node[]=[],front=false
-    for(let s=from;s<=to;s+=11){
-      const n=backbone(p,s,t,i)
-      if(!current.length)front=n.z>0
-      current.push(n)
-      if((n.z>0)!==front){arcs.push({nodes:current,front});current=[n];front=!front}
-    }
-    arcs.push({nodes:current,front})
-  }
+  const arcs=[0,1].flatMap(i=>halves(t,i,from,to).map(({from,to,front})=>({front,
+    nodes:Array.from({length:Math.round((to-from)/lap)+3},(_,k)=>backbone(p,from+(k-1)*lap,t,i))})))
   const far=(s:number)=>.27+.73*ease(1180,330,s)
   c.save();c.lineCap='butt'
   const depth=(list:typeof arcs)=>list.sort((a,b)=>a.nodes[0].q-b.nodes[0].q)
