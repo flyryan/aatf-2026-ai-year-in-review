@@ -311,6 +311,26 @@ test('a broken station leaves a stand-in in its place and the film goes on',asyn
   const c=player(),p=c.places[2],log={},said=await quietly(async()=>{p.steps=c.build(p,fake(log,{*prepare(){yield 'work';throw Error('broken')}}));await run(p.steps)})
   assert.ok(p.ready&&p.station);assert.equal(log.gone,1);assert.equal(said.length,1);assert.match(said[0],RegExp(p.id+' could not be built'))
 })
+test('a scene that can’t be built shows and says no word of the code, and the film goes on into the next one',async()=>{
+  const made=document.createElement,written=[],said=[]
+  // Whatever is written on any canvas meanwhile.
+  document.createElement=(...a)=>{
+    const c=made(...a),get=c.getContext
+    c.getContext=(...b)=>{const pen=get.apply(c,b);return pen&&new Proxy(pen,{get:(o,k)=>k==='fillText'||k==='strokeText'?t=>written.push(t):o[k],set:(o,k,v)=>{o[k]=v;return true}})}
+    return c
+  }
+  try{
+    for(const [i,[id]] of stations.entries()){
+      const c=player({host:{arrived(){},says:(from,lines)=>said.push(...lines)}}),build=c.build,t=at[id]+2,next=stations[i+1]?.[0]
+      c.build=function(p){return build.call(this,p,fake({},{says:[],...p.id===id&&{*prepare(){yield 'work';throw Error('broken')}}}))}
+      const wrong=await quietly(()=>c.ready(t)),place=c.places[i]
+      assert.equal(wrong.filter(w=>w.includes(id+' could not be built')).length,1);assert.ok(c.whole(t)&&place.station.group.children.length,id)
+      assert.deepEqual([written,said],[[],[]],id)
+      if(!next)continue
+      await quietly(()=>c.ready(at[next]+2));assert.ok(c.whole(at[next]+2)&&c.places[i+1].station,next)
+    }
+  }finally{document.createElement=made}
+})
 test('each station is prepared before it is seen, goes afterwards, and the last one stays',()=>{
   const c=player(),wanted=t=>c.wanted(t).map(p=>p.id)
   for(const [id] of stations)for(let t=Math.max(0,at[id]-8);t<at[id]+lasts[id];t+=.5)assert.ok(wanted(t).includes(id),id+' at '+t)
