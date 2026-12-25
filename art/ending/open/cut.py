@@ -1,17 +1,20 @@
 """The painted room taken apart: who is where, and what was hidden behind.
    python art/ending/open/cut.py [page]     (needs numpy, opencv, pillow; `page`: only the page, its leaf and its wax)
 Reads the pictures of bake.mjs and writes public/ending/open/ and src/ending/open/shape.json. The outlines of
-wall, table, tube and keyboard were traced once, on paintings that are no longer there. So the sheets that
-lie in public/ending/open/ take the new room over: each keeps its outline, its colours come from the room wherever
-nothing stood before it, and what was hidden gets its light from beside it. The lamp's outline is lamp.png beside this
-file, drawn after the painting; to it belongs the lever on its foot, turned off, whose tip stands above the foot's
-edge. He comes with his own outline. Everything lies in the room's own units (src/ending/landing/room.ts)."""
+wall, table, tube and keyboard were traced once, on paintings that are no longer there. What was cut along them
+then lies in traced/ beside this file, and nothing writes to it. Each new sheet takes its outline from there, its
+colours from the room wherever nothing stood before it, and what was hidden gets its light from beside it and its
+grain from the traced sheet. The lamp's outline is lamp.png beside this file, drawn after the painting; to it belongs
+the lever on its foot, turned off, whose tip stands above the foot's edge. He comes with his own outline.
+Everything lies in the room's own units (src/ending/landing/room.ts).
+The same bake gives the same files, byte for byte, however often this runs. It used to read its own last result,
+and with each run the outlines grew softer and wider."""
 import json,os,sys
 import cv2,numpy as np
 from PIL import Image
-P='public/ending/open/';B=os.environ.get('OPEN_BAKE','working/ending/build/hall/bake/');OLD=os.environ.get('OPEN_SHEETS',P);S='src/ending/open/shape.json'
+P='public/ending/open/';B=os.environ.get('OPEN_BAKE','working/ending/build/hall/bake/');T='art/ending/open/traced/';S='src/ending/open/shape.json'
 k=2;order=['wall','table','lamp','tube','board','him'];made_of=lambda n:np.asarray(Image.open(B+n+'.png').convert('RGBA')).astype(np.float32)
-was=json.load(open(os.environ.get('OPEN_SHAPE',S)));now=json.load(open(B+'shape.json'))
+traced=json.load(open(T+'shape.json'));now=json.load(open(B+'shape.json'))
 def save(a,name,q,aq=92):Image.fromarray(np.clip(a+.5,0,255).astype(np.uint8)).save(P+name+'.webp',quality=q,alpha_quality=aq,exact=True,method=6)
 # Around the paint its own colours go on, so that no dark seam comes in and nothing bleeds.
 def beyond(c,a,sizes=(1.5,4,10,30)):
@@ -53,10 +56,10 @@ def lever(H,W,x0,y0):
     n,m=a.shape[1]//4,a.shape[0]//4;to=np.array([[w*k/n,0,(x-x0)*k],[0,h*k/m,(y-y0)*k]],float);to[:,2]+=[(to[0,0]-1)/2,(to[1,1]-1)/2]
     return cv2.warpAffine(cv2.GaussianBlur(a[m:2*m,2*n:3*n],(0,0),.7),to,(W,H),flags=cv2.INTER_AREA)
 def sheets(name,g):
-    lit=made_of(name+'-room')[...,:3];H,W=lit.shape[:2];x0,y0,_,_=g['box'];rects=was[name]['sheets'];old={};full={}
+    lit=made_of(name+'-room')[...,:3];H,W=lit.shape[:2];x0,y0,_,_=g['box'];rects=traced[name];old={};full={}
     yy,xx=np.mgrid[0:H,0:W];X=x0+xx/k;Y=y0+yy/k
     for o in order[:5]:
-        old[o]=np.asarray(Image.open(OLD+name+'-'+o+'.webp').convert('RGBA')).astype(np.float32)
+        old[o]=np.asarray(Image.open(T+name+'-'+o+'.webp').convert('RGBA')).astype(np.float32)
         x,y,a,b=rects[o];im=cv2.resize(old[o],(round(a*k),round(b*k)),interpolation=cv2.INTER_CUBIC);l,t=round((x-x0)*k),round((y-y0)*k)
         full[o]=np.zeros((H,W,4),np.float32);h,w=min(H-t,im.shape[0]),min(W-l,im.shape[1]);full[o][t:t+h,l:l+w]=np.clip(im[:h,:w],0,255)
     alpha={o:full[o][...,3].copy() for o in order[:5]}
@@ -100,5 +103,5 @@ def sheets(name,g):
     save(pic(made['wall'],1.35 if name=='wide' else .75),name+'-wall',84);save(pic(made_of(name+'-whole')[...,:3],.2),name+'-light',80)
     out['wall']=g['box'];return out
 for name,g in now.items():
-    page(name,g);g['lit']=light(name,g);g['sheets']=was[name]['sheets'] if sys.argv[1:]==['page'] else sheets(name,g)
+    page(name,g);g['lit']=light(name,g);g['sheets']=json.load(open(S))[name]['sheets'] if sys.argv[1:]==['page'] else sheets(name,g)
 json.dump(now,open(S,'w'),separators=(',',':'))
