@@ -13,7 +13,7 @@ import {mkdirSync,writeFileSync,rmSync} from 'node:fs'
 import {part,place} from './place.mjs'
 const args=process.argv.slice(2),get=(n,d)=>args.includes('--'+n)?args[args.indexOf('--'+n)+1]:d
 const [from,to]=part(args[0]),[w,h]=get('size','960x540').split('x').map(Number),out=get('out','working/ending/build/pops'),rate=Number(get('rate',30))
-const server=await createServer({server:{host:'127.0.0.1',port:0,hmr:false,watch:null},optimizeDeps:{entries:['ending.html']},logLevel:'error',cacheDir:'node_modules/.vite-ending'})
+const server=await createServer({server:{host:'127.0.0.1',port:0,hmr:false,watch:{ignored:['**']}},optimizeDeps:{entries:['ending.html']},logLevel:'error',cacheDir:'node_modules/.vite-ending'})
 await server.listen()
 const flags=['--mute-audio','--enable-gpu','--enable-unsafe-swiftshader'];if(process.platform==='darwin')flags.push('--enable-features=Metal')
 const browser=await chromium.launch({channel:'chrome',args:flags})

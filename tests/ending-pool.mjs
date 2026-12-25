@@ -20,7 +20,7 @@ Object.assign(globalThis,{window:globalThis,location:{href:'http://film/',search
   createImageBitmap:async()=>({close(){}}),document:{baseURI:'http://film/',createElement:canvas,querySelector:()=>null,fonts:{load:async()=>[]}},
   Image:class{naturalWidth=64;naturalHeight=32;width=64;height=32;decode(){return Promise.resolve()}},
   fetch:async()=>({ok:true,blob:async()=>({}),arrayBuffer:async()=>plan.buffer.slice(plan.byteOffset,plan.byteOffset+plan.byteLength)})})
-const server=await createServer({server:{middlewareMode:true,hmr:false,watch:null},appType:'custom',optimizeDeps:{noDiscovery:true,include:[]},logLevel:'error'})
+const server=await createServer({server:{middlewareMode:true,hmr:false,watch:{ignored:['**']}},appType:'custom',optimizeDeps:{noDiscovery:true,include:[]},logLevel:'error'})
 test.after(()=>server.close())
 const load=p=>server.ssrLoadModule(p)
 const T=await load('three'),{air}=await load('/src/ending/world/air.ts'),{make}=await load('/src/ending/pool/index.ts')

@@ -48,7 +48,7 @@ export async function cold(times,{url,size=[960,540],lanes=4}={}){
     process.env.FILM_ENDS??='december'
     const {createServer}=await import('vite')
     const {releasePage,filmCover}=await import(pathToFileURL(root+'tools/previously-film.mjs').href)
-    server=await createServer({root,server:{host:'127.0.0.1',port:0,hmr:false,watch:null},optimizeDeps:{entries:['december.html']},logLevel:'error',
+    server=await createServer({root,server:{host:'127.0.0.1',port:0,hmr:false,watch:{ignored:['**']}},optimizeDeps:{entries:['december.html']},logLevel:'error',
       plugins:[{name:'film-opening',transformIndexHtml:{order:'pre',handler:html=>filmCover(releasePage(html),months)
         // With this line the page loads scene by scene, like the site.
         .replace('</head>','  <meta name="film-audio" content="./december/review.m4a">\n</head>')}}]})

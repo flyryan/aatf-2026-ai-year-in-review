@@ -4,7 +4,7 @@ import {chromium} from 'playwright'
 import {mkdirSync,writeFileSync,rmSync} from 'node:fs'
 import {start} from '../../../tools/ending/place.mjs'
 const [out,size]=process.argv.slice(2),[w,h]=size.split('x').map(Number)
-const server=await createServer({server:{host:'127.0.0.1',port:0,hmr:false,watch:null},optimizeDeps:{entries:['ending.html']},logLevel:'error',cacheDir:'node_modules/.vite-ending'})
+const server=await createServer({server:{host:'127.0.0.1',port:0,hmr:false,watch:{ignored:['**']}},optimizeDeps:{entries:['ending.html']},logLevel:'error',cacheDir:'node_modules/.vite-ending'})
 await server.listen()
 const browser=await chromium.launch({channel:'chrome',args:['--mute-audio','--enable-gpu','--enable-unsafe-swiftshader']})
 rmSync(out,{recursive:true,force:true});mkdirSync(out,{recursive:true})

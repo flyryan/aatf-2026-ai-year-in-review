@@ -5,7 +5,7 @@
 import {createServer} from 'vite'
 import * as browsers from 'playwright'
 const which=process.argv[2]??'chromium'
-const server=await createServer({server:{host:'127.0.0.1',port:0,hmr:false,watch:null},optimizeDeps:{entries:['ending.html']},logLevel:'error',cacheDir:'node_modules/.vite-ending'})
+const server=await createServer({server:{host:'127.0.0.1',port:0,hmr:false,watch:{ignored:['**']}},optimizeDeps:{entries:['ending.html']},logLevel:'error',cacheDir:'node_modules/.vite-ending'})
 await server.listen()
 const browser=await browsers[which].launch(which==='chromium'&&process.platform==='darwin'?{channel:'chrome'}:{})
 let failed=0

@@ -4,7 +4,7 @@
 import {createServer} from 'vite'
 import {MeshBasicMaterial} from 'three'
 import {existsSync,readFileSync,writeFileSync} from 'node:fs'
-const server=await createServer({server:{middlewareMode:true,hmr:false,watch:null},appType:'custom',optimizeDeps:{noDiscovery:true,include:[]},logLevel:'error'})
+const server=await createServer({server:{middlewareMode:true,hmr:false,watch:{ignored:['**']}},appType:'custom',optimizeDeps:{noDiscovery:true,include:[]},logLevel:'error'})
 const load=p=>server.ssrLoadModule('/src/breakdown/sheets/'+p)
 const {stand}=await load('skin.ts'),{net}=await load('net.ts'),{block,widths}=await load('words.ts'),{papers,margin,letters,numbers,disc}=await load('page.ts')
 const plain=()=>new MeshBasicMaterial(),ink={home:plain,roof:plain,tree:plain,moon:plain,plain}

@@ -102,7 +102,7 @@ async function main(){
   // The page sends its frames here, and each goes straight into FFmpeg.
   const takers=new Map(),running=new Set(),empty=[],meets=new Map(),seams=[]
   let done=0
-  const server=await createServer({server:{host:'127.0.0.1',port:0,hmr:false,watch:null},optimizeDeps:{entries:['ending.html']},logLevel:'error',cacheDir:'node_modules/.vite-ending',
+  const server=await createServer({server:{host:'127.0.0.1',port:0,hmr:false,watch:{ignored:['**']}},optimizeDeps:{entries:['ending.html']},logLevel:'error',cacheDir:'node_modules/.vite-ending',
     plugins:[{name:'frames',configureServer(s){s.middlewares.use('/frame',(req,res)=>{
       const [k,i]=req.url.slice(1).split('/').map(Number),chunks=[]
       req.on('data',c=>chunks.push(c)).on('end',async()=>{

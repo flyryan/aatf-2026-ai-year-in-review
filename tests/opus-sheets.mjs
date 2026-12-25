@@ -5,7 +5,7 @@ import {createServer} from 'vite'
 
 // The cut and fold sheets: what is drawn on the page has to fold up into the
 // building that stands in the town.
-const server=await createServer({server:{middlewareMode:true,hmr:false,watch:null},appType:'custom',optimizeDeps:{noDiscovery:true,include:[]},logLevel:'error'})
+const server=await createServer({server:{middlewareMode:true,hmr:false,watch:{ignored:['**']}},appType:'custom',optimizeDeps:{noDiscovery:true,include:[]},logLevel:'error'})
 const load=p=>server.ssrLoadModule(p)
 const {folded,edge,home}=await load('/src/breakdown/sheets/net.ts'),{stand}=await load('/src/breakdown/sheets/skin.ts')
 const {areas,around,parts,printable}=await load('/src/breakdown/sheets/print.ts'),{papers,margin}=await load('/src/breakdown/sheets/page.ts')
