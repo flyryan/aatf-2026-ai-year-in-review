@@ -6,6 +6,7 @@ import {scorecard} from '../april/cards.ts'
 import type {Art} from './art.ts'
 import {fold,may,steps,stepAt} from './timing.ts'
 import {demonstration} from './grippers.ts'
+import {whole} from '../stage/whole.ts'
 
 export const ink='#192a39',brown='#60381b'
 export function worktop(c:C,wood:HTMLImageElement,f:Frame){
@@ -47,6 +48,7 @@ export function paper(c:C,stock:HTMLImageElement,x:number,y:number,w:number,h:nu
   c.shadowColor='#210f09c4';c.shadowOffsetX=-1;c.shadowOffsetY=2;c.shadowBlur=10
   paint(c,shape,'#24110b88')
   c.restore()
+  whole(c)
   paint(c,shape,'#f5e2b9',1.8,'#593823')
   c.clip(shape)
   c.drawImage(stock,-w*.5,-h*.5-curl,w,h+2*curl)

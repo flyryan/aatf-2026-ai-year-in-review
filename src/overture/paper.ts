@@ -3,6 +3,7 @@ import {brace,readAlong,pencil,leftGrasp,pinchCorner} from './hands.ts'
 import {terminals} from './terminals.ts'
 import {sat,rand} from '../stage/math.ts'
 import {passing} from './shadow.ts'
+import {whole} from '../stage/whole.ts'
 
 const red='#c12829', black='#232028',gray='#514e46'
 const graphite='#514338'
@@ -185,6 +186,7 @@ export function turn(c:C,front:HTMLCanvasElement,stock:HTMLImageElement,w:number
   c.restore()
   paint(c,back,null,.76,'#754524bf')
   c.restore()
+  whole(c)
 }
 
 function write(c:C,w:number,h:number,at:number) {

@@ -10,6 +10,7 @@ import {flyby} from '../../riemann/causeway.ts'
 import {beacon} from '../../riemann/crown.ts'
 import {stageTime} from '../../riemann/interview.ts'
 import {at,presentation} from '../timing.ts'
+import {whole} from '../../stage/whole.ts'
 import {type C,type Art,focus,rand,sat,mix,ease,sheet,spot,halo,pulse,sparkle,track,cover,foley} from './stage.ts'
 
 function lamps(){
@@ -104,6 +105,9 @@ export function whirl(c:C,w:number,h:number,t:number){
   // Light adds up in any order. Safari is quicker with all the lamps first
   // and all the trails after them than with the two by turns.
   const trails:(()=>void)[]=[]
+  // Chrome takes thousands of lamps in several passes and does not say where one ends.
+  let many=0
+  const often=()=>{if(++many%200===0)whole(c)}
   for(const s of seeds){
     const life=(s.start+pose.clock/s.speed)%1
     const pos=travel(s.n,life)
@@ -124,6 +128,7 @@ export function whirl(c:C,w:number,h:number,t:number){
     const width=Math.max(.85,r*.767)
     c.globalAlpha=sat(pow*Math.min(1,r*.49)*(.26+.55*s.heat))
     c.drawImage(hot?gold:amber,X-width,Y-width,2*width,2*width)
+    often()
     if(s.fire>.942&&flash>.6)sparkle(c,X,Y,r*flash*.76,.21*t+s.shift)
     if(!s.exposure||spread>.87||diam<18)continue
     trails.push(()=>{
@@ -147,6 +152,7 @@ export function whirl(c:C,w:number,h:number,t:number){
       c.stroke()
     })
   }
-  for(const draw of trails)draw()
+  for(const draw of trails){draw();often()}
   c.restore()
+  whole(c)
 }

@@ -17,6 +17,7 @@ import {breach} from './breach.ts'
 import {reservoir,Reflections} from './reservoir.ts'
 import {lastLight} from './paper.ts'
 import {captions,stillTime} from './story.ts'
+import {whole} from '../stage/whole.ts'
 
 export const cels=['emissary','stack','witness','dome','portrait','coat','paw'] as const
 export type Plates=Record<typeof cels[number],HTMLImageElement>
@@ -99,7 +100,7 @@ export class Feature {
       couriers(c,w,h,t,this.plates.emissary)
     }
     c.save()
-    if(t<5.12)desk(c,w,h,this.room,t,reduced,tunnel)
+    if(t<5.12){desk(c,w,h,this.room,t,reduced,tunnel);whole(c)}
     else if(t<10.5){
       tunnel()
       if(t>7.09)lens(c,w,h,t,hall)
