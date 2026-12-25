@@ -133,6 +133,35 @@ test('What the page scrolls past is drawn once before, as large as it is there, 
   assert.ok(still(at.title+.6));for(let t=0;t<at.endScroll;t+=.05)assert.ok(moving(t),String(t))
 })
 
+test('Where the page scrolls fastest on a narrow screen its body text gets paler, its headlines and pictures never',async()=>{
+  const {Article,loadArticle}=await import('../src/previously/article.ts'),article=new Article(await loadArticle()),c=pen()
+  article.calendar={draw(){}};globalThis.innerWidth=1280;globalThis.matchMedia=()=>({matches:false})
+  // The ink of every word and picture on the moving page, in the order they are drawn.
+  const inks=(w,h,t)=>{
+    article.layout(c,w,h);article.motion=undefined
+    let ink=1;const kept=[],seen={text:[],head:[],picture:[]},page=new Proxy({canvas:{width:w,height:h}},{
+      get:(o,k)=>k in o?o[k]:k==='globalAlpha'?ink:k==='save'?()=>kept.push(ink):k==='restore'?()=>{ink=kept.pop()}:
+        k==='fillText'?()=>seen[+/(\d+)px/.exec(o.font)[1]>=20?'head':'text'].push(ink):k==='drawImage'?()=>seen.picture.push(ink):k.startsWith('create')?()=>({addColorStop(){}}):()=>{},
+      set:(o,k,v)=>{if(k==='globalAlpha')ink=v;else o[k]=v;return true}})
+    article.motion=page;article.opening(t<at.rewind?page:c,w,h,t,false);article.motion=undefined
+    return seen
+  }
+  const full=list=>list.every(a=>a===1)
+  for(const [w,h] of [[720,1280],[960,720],[1280,720],[1560,720]]){
+    let palest=1,heads=0,pictures=0
+    for(let t=at.startScroll+.1;t<at.endScroll-.1;t+=.05){
+      const {text,head,picture}=inks(w,h,t);palest=Math.min(palest,...text)
+      heads+=head.length;pictures+=picture.length;assert.ok(full(head)&&full(picture),`${w}x${h} at ${t}`)
+    }
+    assert.ok(heads>9&&pictures>9)
+    if(w/h>1.55)assert.equal(palest,1);else assert.ok(palest<.6&&palest>.4,`${w}x${h}: ${palest}`)
+    // Where it slows down to be read, the ink is back.
+    const slow=inks(w,h,at.endScroll-.4).text;assert.ok(slow.length&&full(slow),`${w}x${h}`)
+    // Behind the cover it comes in as one sheet with its headlines.
+    const {text,head}=inks(w,h,at.reveal+.15),all=new Set([...text,...head]);assert.ok(text.length&&all.size===1&&text[0]>0&&text[0]<1,`${w}x${h}: ${[...all]}`)
+  }
+})
+
 test('Months that arrive at the size the page already has leave the picture on the screen',async()=>{
   const {Film}=await import('../src/overture/film.ts')
   let emptied=0

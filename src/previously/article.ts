@@ -29,6 +29,7 @@ export class Article {
   private padding=0
   private soft?:HTMLCanvasElement
   private motion?:C
+  private body=1
   private words=''
   private last=0
   private iw=0
@@ -115,6 +116,7 @@ export class Article {
         const r=wrap(txt,width-indent,size,kind==='intro'?35:0,bullet?Math.max(5,txt.split(' ').slice(0,3).join(' ').length):0)
         add(r.length*27+(bullet?4:13),ctx=>{
           if(bullet){ctx.font=face(size);ctx.fillStyle=ink;ctx.fillText('•',7,18)}
+          ctx.globalAlpha*=this.body
           textRows(r,indent,18,27)(ctx)
         })
       }
@@ -173,7 +175,11 @@ export class Article {
     // small vertical interval instead of double-printing each word.
     const pad=32
     const view=this.motion??=sheet(w,h+2*pad)
+    // Up to 3:2 the column fills the picture. At full speed its paragraphs and the gaps between
+    // them would flash, so the body text gets paler. Headlines and pictures keep their ink.
+    this.body=w/h<1.55?1-.55*ease(.011,.027,speed/h):1
     this.page(view,x,y+pad,z,w,h+pad*2)
+    this.body=1
     const reach=Math.min(22,(speed-5)*.206)
     c.save()
     for(let i=0;i<8;i++){
