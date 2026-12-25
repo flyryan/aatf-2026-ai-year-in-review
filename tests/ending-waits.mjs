@@ -67,3 +67,26 @@ test('a landing that keeps everything is never asked, and one that can’t go on
   const {film:f}=film({whole:undefined,step:undefined});assert.ok(f.stands(start+20));f.prepareNext(start-3)
   const {film:g}=film({whole:()=>false,step:()=>undefined});assert.ok(!g.stands(start+5));await g.arrive(()=>start+5);assert.ok(g.stands(start+5))
 })
+
+test('a page whose graphics come back in a moment still gets the ending',async()=>{
+  const was={document:globalThis.document,location:globalThis.location}
+  // The page is opened anew each time, and its graphics are missing for the first `gone` questions.
+  const visit=async(hash,gone)=>{
+    let asked=0
+    const rail={value:'0',max:'2249'},gl={getExtension:()=>null}
+    globalThis.location={search:'',hash}
+    globalThis.document={...was.document,createElement:()=>({getContext:()=>asked++<gone?null:gl}),getElementById:()=>rail,querySelector:s=>s.includes('film-ends')?{content:'credits'}:null}
+    server.moduleGraph.invalidateAll()
+    const join=await server.ssrLoadModule('/src/ending/join.ts'),{ends}=await server.ssrLoadModule('/src/ending/timing.ts'),at=performance.now()
+    const waited=!!join.deciding;await join.deciding
+    return {waited,whole:join.extra===ends.credits,extra:join.extra,sound:join.sound,rail,time:performance.now()-at}
+  }
+  try{
+    const now=await visit('',0);assert.ok(!now.waited&&now.whole);assert.equal(now.sound,'ending/review.m4a')
+    const link='#t='+(start+landing+200),[late,never,plain]=[await visit(link,7),await visit('',Infinity),await visit('',2)]
+    assert.ok(late.waited&&late.whole,'a link into the credits waits');assert.equal(late.rail.max,'2249')
+    assert.ok(plain.whole,'and so does the start, for a moment')
+    // Without graphics the film ends with December, and nobody waits long to see it.
+    assert.equal(never.extra,0);assert.equal(never.sound,'december/review.m4a');assert.ok(Number(never.rail.max)<2249);assert.ok(never.time<2500)
+  }finally{Object.assign(globalThis,was);server.moduleGraph.invalidateAll()}
+})

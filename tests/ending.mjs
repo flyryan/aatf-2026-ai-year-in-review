@@ -66,7 +66,7 @@ test('the released film takes one small file of the ending, which fetches the re
   const pages=readdirSync(root).filter(f=>f.endsWith('.html')&&f!=='ending.html'),code=files('src/')
   assert.ok(pages.length&&code.length>100)
   for(const f of pages)assert.doesNotMatch(read(f),/src\/ending|public\/ending/,f)
-  const taken=(f,where)=>[...read(f).matchAll(/^(?:import|export)(?! type)[^'"]*['"]([^'"]+)['"]/gm)].map(m=>m[1]).filter(p=>where.test(p))
+  const taken=(f,where)=>[...read(f).matchAll(/^(?:import|export)(?! type)(?:[^'"=]*\bfrom)?\s*['"]([^'"]+)['"]/gm)].map(m=>m[1]).filter(p=>where.test(p))
   for(const f of code)assert.deepEqual(taken(f,/\/ending\//),f==='src/december/player.ts'?['../ending/join.ts']:[],f)
   for(const f of code)assert.doesNotMatch(read(f),/import\(\s*['"][^'"]*\/ending\//,f)
   assert.deepEqual(taken('src/ending/join.ts',/^\.\//),['./timing.ts'])
