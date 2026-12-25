@@ -49,7 +49,7 @@ export function skunky(c:C,a:Art,t:number,p:Pose,low=false){
 
 // Three drawings for the moments the resting pose cannot act: looking up at
 // the tree, holding the moon's string and passing the pencil on.
-const cels:Record<Cel,{x:number,y:number,size:number,arms:[number,number],pivot:[number,number],arm?:[number,number][]}>={
+export const cels:Record<Cel,{x:number,y:number,size:number,arms:[number,number],pivot:[number,number],arm?:[number,number][]}>={
   awe:{x:548,y:-4,size:512,arms:[600,900],pivot:[770,470]},
   string:{x:490,y:-42,size:635,arms:[738,905],pivot:[850,520],
     // The outline of the arm on the desk, in 900ths of the drawing. His chest
