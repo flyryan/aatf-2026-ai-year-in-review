@@ -30,6 +30,23 @@ export const frontAt=(x:number,t:number)=>noseAt(t)-lead+lag*Math.abs(x-own)
 // The moment the new gauge passes a lamp.
 export const turnAt=(x:number,z:number)=>cues.last-(z+lead-11-lag*Math.abs(x-own))/cues.speed
 
+// Where the brass rails lie in the painting. Each strays a few centimetres
+// from the plan: left and right rail of tracks -5 to 8, at these distances.
+const marks=[14,18,23,29,37,48,62,78]
+const strays=[
+  [0,0,0,0,0,0,0,0],[26,26,26,26,26,26,23,13],[-21,-21,-21,-21,-21,-19,-18,-18],[0,0,0,0,0,0,0,0],
+  [-21,-21,-25,-26,-26,-25,-24,-23],[2,2,-1,-3,-4,-4,-5,-5],[6,6,9,8,6,3,1,-1],[-2,-2,1,1,-1,-3,-5,-7],
+  [-1,-1,0,0,0,0,0,0],[2,1,0,-1,-2,-2,-3,-3],[0,-3,-3,-2,0,2,4,5],[3,0,-1,-2,-2,-2,-2,-2],
+  [6,2,-3,-3,-1,2,5,8],[0,-4,-5,-5,-4,-3,-2,-1],[-2,-2,-3,-1,2,5,8,10],[-9,-9,-6,-4,-2,0,2,3],
+  [-3,-3,-3,-2,0,4,7,10],[3,3,3,3,2,2,2,1],[27,27,27,27,15,8,3,0],[36,36,36,36,15,4,2,4],
+  [16,16,16,16,16,4,0,1],[14,14,14,14,14,2,1,3],[11,11,11,11,11,6,1,-4],[6,6,6,6,6,1,1,4],
+  [6,6,6,6,6,6,0,-6],[2,2,2,2,2,2,2,1],[5,5,5,5,5,5,-1,-4],[1,1,1,1,1,1,8,12]]
+export function brassAt(i:number,side:number,z:number){
+  const row=strays[(i+5)*2+Number(side>0)],k=marks.findIndex(m=>z<m)
+  const off=!row?0:k===0?row[0]:k<0?row[7]:mix(row[k-1],row[k],(z-marks[k-1])/(marks[k]-marks[k-1]))
+  return trackAt(i)+side*gauge/2+off/100
+}
+
 const near=12.6
 type Car={art:'yard-engine'|'yard-coach',left:number,top:number,side:number,length:number}
 const engine:Car={art:'yard-engine',left:1277,top:505,side:8.75,length:18}
@@ -111,6 +128,37 @@ function ground(c:C,a:JuneArt,f:Frame,t:number){
     c.drawImage(source(a['yard-iron']),0,250,2560,1190)
     c.restore()
   }
+  // New rails run ahead along the bolt holes. They are the painted ones,
+  // uncovered early, so they run into the finished track without a joint.
+  c.save();c.beginPath()
+  // The further to the right, the more of its side a rail shows the lens.
+  for(const r of ahead(f,t))along(c,r,-.16-.008*Math.max(0,trackAt(r.i)),.12)
+  c.clip();c.drawImage(source(a.yard),0,150,2560,1290);c.restore()
+}
+const reach=9.5
+type Rail={i:number,side:number,from:number,tip:number}
+function ahead(f:Frame,t:number){
+  const list:Rail[]=[]
+  for(let i=-6;i<=13;i++){
+    // Nearer than nine metres is below the picture. A rail ends there until
+    // the finished track has come all the way.
+    const x=trackAt(i),z=frontAt(x,t),tip=Math.max(tipAt(i,t),(9-x*S)/K)
+    if(z+2.6<=tip||depth(x,z)>120)continue
+    for(const side of [-1,1]){
+      const from=z+2.6,ends=[tip,from].map(z=>project(brassAt(i,side,z),0,z)[0])
+      if(Math.max(...ends)>f.left-60&&Math.min(...ends)<f.left+f.width+60)list.push({i,side,from,tip})
+    }
+  }
+  return list
+}
+export const tipAt=(i:number,t:number)=>frontAt(trackAt(i),t)-reach*(.82+.18*Math.sin(t*3.1+i*2.4))
+// The outline of a rail on the ground, between two edges beside its middle.
+function along(c:C,{i,side,from,tip}:Rail,left:number,right:number){
+  const n=6,at=(k:number,off:number)=>{const z=mix(from,tip,k/n);return project(brassAt(i,side,z)+off,0,z)}
+  c.moveTo(...at(0,left))
+  for(let k=1;k<=n;k++)c.lineTo(...at(k,left))
+  for(let k=n;k>=0;k--)c.lineTo(...at(k,right))
+  c.closePath()
 }
 
 // At dusk the brass still holds the last light from the horizon.
@@ -118,43 +166,36 @@ function gleam(c:C,f:Frame,t:number,dusk:number){
   if(dusk<=0)return
   c.save();c.globalCompositeOperation='screen'
   for(let i=-8;i<=22;i++)for(const side of [-1,1]){
-    const x=trackAt(i)+side*gauge/2,z=Math.max(frontAt(x,t),12.4-x*.28),[u,v]=project(x,.1,z),[p,q]=project(x,.1,230)
+    const x=trackAt(i)+side*gauge/2,z=Math.max(tipAt(i,t),12.4-x*.28)
+    const at=(z:number)=>project(brassAt(i,side,z),0,z),[u,v]=at(z),[p,q]=at(230)
     if(u<f.left-30&&p<f.left-30)continue
     c.strokeStyle=tint(c,p,q,u,v,'#ffb26a00','#ffa95ce6','#ffb871b0','#ffc98666')
     c.globalAlpha=dusk*.85;c.lineWidth=Math.min(4.2,1.1+38/depth(x,z))
-    c.beginPath();c.moveTo(p,q);c.lineTo(u,v);c.stroke()
+    c.beginPath();c.moveTo(p,q)
+    for(const m of [...marks].reverse())if(m>z)c.lineTo(...at(m))
+    c.lineTo(u,v);c.stroke()
   }
   c.restore()
 }
 
-// New rails run ahead along the bolt holes. Their tips throw sparks.
-const reach=9.5
-function rails(c:C,f:Frame,t:number){
+// The new rails glow towards their tips, which throw sparks.
+function heat(c:C,f:Frame,t:number){
   c.save()
-  for(let i=-6;i<=13;i++){
-    const x=trackAt(i),z=frontAt(x,t),tip=z-reach*(.82+.18*Math.sin(t*3.1+i*2.4))
-    if(depth(x,tip)<9||depth(x,z)>120)continue
-    for(const side of [-1,1]){
-      const m=x+side*gauge/2,r=.062
-      const [a,b]=[project(m-r,.1,z+1.6),project(m+r,.1,z+1.6)],[p,q]=[project(m+r,.1,tip),project(m-r,.1,tip)]
-      if(p[0]<f.left-60||a[0]>f.left+f.width+60)continue
-      const g=c.createLinearGradient(a[0],a[1],p[0],p[1])
-      g.addColorStop(0,'#d99a3f');g.addColorStop(.55,'#f2b655');g.addColorStop(.88,'#ffdf9b');g.addColorStop(1,'#fffbe6')
-      c.fillStyle='#1d110ccc'
-      c.beginPath();c.moveTo(a[0],a[1]+3);c.lineTo(b[0],b[1]+4);c.lineTo(p[0]+1,p[1]+6);c.lineTo(q[0]-1,q[1]+5);c.fill()
-      c.fillStyle=g;c.beginPath();c.moveTo(...a);c.lineTo(...b);c.lineTo(...p);c.lineTo(...q);c.fill()
-    }
+  for(const r of ahead(f,t)){
+    const [a,b]=[r.from,r.tip].map(z=>project(brassAt(r.i,r.side,z),0,z))
+    c.fillStyle=tint(c,a[0],a[1],b[0],b[1],'#f2b65500','#f2b65500','#f6c06866','#ffdf9bd0','#fffbe6')
+    c.beginPath();along(c,r,-.105,.08);c.fill()
   }
   c.restore()
 }
 function sparks(c:C,f:Frame,t:number){
   c.save();c.lineCap='round'
   for(let i=-6;i<=13;i++){
-    const x=trackAt(i),tip=frontAt(x,t)-reach*(.82+.18*Math.sin(t*3.1+i*2.4)),d=depth(x,tip)
+    const tip=tipAt(i,t),d=depth(trackAt(i),tip)
     if(d<9||d>95)continue
     c.globalAlpha=1
     for(const side of [-1,1]){
-      const [u,v]=project(x+side*gauge/2,.12,tip)
+      const [u,v]=project(brassAt(i,side,tip),0,tip)
       if(u<f.left-80||u>f.left+f.width+80)continue
       const flick=.72+.28*Math.sin(t*41+i*7+side)
       spot(c,u,v,2300/d*flick,1500/d*flick,'#ffe0a0e8','#ff9a2c8a','#ff6a1000')
@@ -164,7 +205,7 @@ function sparks(c:C,f:Frame,t:number){
     for(let n=0;n<26;n++){
       const life=.36+.34*rand(n*17+i*5),q=t*1.0/life+rand(n+i*31),u=q-Math.floor(q),k=Math.floor(q)*13+n*7+i
       const side=rand(k)<.5?-1:1,vx=(rand(k+1)-.5)*5.4,vy=1.9+4.2*rand(k+2),vz=-1.2-4.2*rand(k+3),s=u*life
-      const p=(q:number)=>project(x+side*gauge/2+vx*q,Math.max(.03,.1+vy*q-4.9*q*q),tip+vz*q)
+      const p=(q:number)=>project(brassAt(i,side,tip)+vx*q,Math.max(0,.02+vy*q-4.9*q*q),tip+vz*q)
       const [x0,y0]=p(s),[x1,y1]=p(Math.max(0,s-.06))
       c.globalAlpha=(1-u)**1.2
       for(const [w,ink] of [[118,'#ff8a1f66'],[56,u<.4?'#fff3c0':'#ffb648']] as const){
@@ -433,7 +474,7 @@ export function yard(c:C,w:number,h:number,t:number,low:boolean,a:JuneArt){
   c.save();c.globalCompositeOperation='screen';c.globalAlpha=.85-.35*dim
   spot(c,mix(1500,1900,sun.u),horizon+130,1500,520,dim>.5?'#ff8a4a4a':'#ffe08a66','#ffc45a22','#ffb04a00')
   c.restore()
-  rails(c,f,t)
+  heat(c,f,t)
   mist(c,f,t,dawn+.5*dusk)
   for(const l of lamps)if(l.d<75)shade(c,l.x,l.z,lampHeight,.16,sun)
   const far=[...masts.map(m=>({d:m.d,draw:()=>mast(c,a,m,t,dim,sun)})),...lamps.filter(l=>l.x>own).map(l=>({d:l.d,draw:()=>lamp(c,a,f,l,t,dim)}))].sort((a,b)=>b.d-a.d)

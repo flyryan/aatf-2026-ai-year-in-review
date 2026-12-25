@@ -14,7 +14,7 @@ test('950 lights search and the find lands on a downbeat with the strand almost 
 })
 
 test('the strand never moves half a rung between frames, where it would seem to turn backward',()=>{
-  for(let t=at.enzyme-1;t<at.hearing+1;t+=1/60)
+  for(let t=at.enzyme-1;t<at.council+1;t+=1/60)
     assert.ok(Math.abs(slide(t+1/60)-slide(t))<rung/2,'strobes at '+t)
 })
 
@@ -28,7 +28,7 @@ test('the repeats light outward from the find at an even pace, on both sides',()
 
 test('the enzyme’s pocket stays in the picture until the lens enters it',()=>{
   for(const [w,h] of [[1920,1080],[1080,1920],[390,844],[1024,768]])
-    for(let t=found+.8;t<at.hearing;t+=.05){
+    for(let t=found+.8;t<at.council;t+=.05){
       const [x,y]=nucleus(w,h,t)
       assert.ok(x>.3*w&&x<w&&y>.35*h&&y<h,`${w}x${h} at ${t}: ${x},${y}`)
     }

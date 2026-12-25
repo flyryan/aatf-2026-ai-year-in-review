@@ -4,6 +4,7 @@ import {type Key,type View,dissolve,track,halo,line} from './light.ts'
 import {clearance} from './choreography.ts'
 import {eyes,faceLight} from './reflection.ts'
 import {smear,stockSmear} from './smear.ts'
+import {whole} from '../stage/whole.ts'
 
 // Pivot in the fur just behind the scarf knot. Every move through
 // Skunky's reflection is specified in terms of that eye, including
@@ -66,6 +67,9 @@ function rig(c:C,art:Art,t:number,roll:number,k:number){
     c.clip(new Path2D('M59 8H690L691 418L605 491L556 522Q499 553 444 576Q337 624 331 618Q297 609 286 573L249 564L62 536Z'))
     c.drawImage(a,0,0,801,801)
     c.restore()
+    // The light in his eyes begins a new pass on a graphics card. The one before it holds
+    // only his turned head, and its lower edge would stay on his scarf as a thin line.
+    whole(c)
   }
   faceLight(c,t)
   c.save();c.globalCompositeOperation='screen'
