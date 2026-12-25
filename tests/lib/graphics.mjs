@@ -44,7 +44,7 @@ class Matrix{
   transformPoint({x=0,y=0}={}){return {x:this.a*x+this.c*y+this.e,y:this.b*x+this.d*y+this.f,z:0,w:1}}
 }
 const none=()=>{}
-class Path{}
+class Path{constructor(d){this.d=d}}
 for(const k of ['moveTo','lineTo','arc','arcTo','ellipse','rect','roundRect','closePath','quadraticCurveTo','bezierCurveTo','addPath'])Path.prototype[k]=none
 
 function pen(el){
@@ -266,5 +266,14 @@ export function browser(size,{search='',vendor='',meta={}}={}){
   Object.defineProperty(globalThis,'navigator',{value:{vendor,userAgent:'',hardwareConcurrency:4},configurable:true})
   Object.defineProperty(globalThis,'window',{value:globalThis,configurable:true})
   const w=new Target();for(const k of ['addEventListener','removeEventListener','dispatchEvent'])globalThis[k]=w[k].bind(w)
+}
+// A canvas that writes down each mark: which path or picture, through which matrix, how wide and in what colour.
+export function written(width,height){
+  const c=new Canvas(width,height).getContext('2d'),marks=[]
+  for(const how of ['fill','stroke','fillRect','drawImage']){
+    const draw=c[how]
+    c[how]=(...at)=>{marks.push({how,at,m:c.getTransform().list,color:how==='stroke'?c.strokeStyle:c.fillStyle,width:c.lineWidth,cap:c.lineCap,alpha:c.globalAlpha,mode:c.globalCompositeOperation,clipped:!!c.clipped});draw(...at)}
+  }
+  return {c,marks}
 }
 export const forever=el=>Object.assign(el,{forever:true})
