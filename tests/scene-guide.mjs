@@ -1,7 +1,8 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {existsSync,mkdtempSync,readFileSync,rmSync,writeFileSync} from 'node:fs'
-import {join} from 'node:path'
+import {existsSync,mkdirSync,mkdtempSync,readFileSync,rmSync,symlinkSync,utimesSync,writeFileSync} from 'node:fs'
+import {execFileSync} from 'node:child_process'
+import {dirname,join,resolve} from 'node:path'
 import {tmpdir} from 'node:os'
 import {clock,feedback,merge,pin,position} from '../tools/scene-guide/notes.mjs'
 import {project,receiver} from '../tools/scene-guide/receiver.mjs'
@@ -98,6 +99,67 @@ test('Merged feedback is chronological and stale tabs cannot bring back deleted 
   assert.throws(()=>merge([{...note,text:'  '}]))
   assert.throws(()=>merge([{...note,time:1}]))
   assert.throws(()=>merge([{...note,text:'a'.repeat(12001)}]))
+})
+
+test('Notes saved in two tabs at the same moment both stay in the browser',()=>{
+  const code=readFileSync(new URL('../tools/scene-guide/guide.js',import.meta.url),'utf8')
+  const part=code.slice(code.indexOf('function readRows('),code.indexOf('function state('))+
+    code.slice(code.indexOf("window.addEventListener('storage'"),code.indexOf("window.addEventListener('focus'"))
+  let stored=null,behind,writes=0
+  const events=[],tabs=[0,1].map(self=>{
+    let hear
+    const localStorage={getItem:()=>behind===undefined?stored:behind,setItem:(_,text)=>{
+      if(text===stored)return
+      stored=text
+      assert.ok(++writes<20,'the tabs answer each other forever')
+      events.push([1-self,text])
+    }}
+    const page=new Function('merge','localStorage','window','key','draw','sync','let rows=[],savedLocally=true;'+part+';return {keep,rows:()=>rows}')
+      (merge,localStorage,{addEventListener:(_,f)=>{hear=f}},'notes',()=>{},()=>{})
+    return {...page,hear:e=>hear(e)}
+  })
+  const together=(first,second)=>{
+    // Neither has heard of the other one's note yet.
+    behind=stored
+    tabs[0].keep([first]);tabs[1].keep([second])
+    behind=undefined
+    while(events.length){const [to,newValue]=events.shift();tabs[to].hear({key:'notes',newValue})}
+  }
+  together(note,{...note,id:'two',text:'From the other tab.'})
+  assert.deepEqual(JSON.parse(stored).map(n=>n.id),['one','two'])
+  together({...note,updated:20,text:'Hold it.'},{...note,updated:20,text:'Let it go.'})
+  assert.deepEqual(JSON.parse(stored).map(n=>n.text),['Let it go.','From the other tab.'])
+  for(const tab of tabs)assert.deepEqual(tab.rows(),JSON.parse(stored))
+})
+
+// A guide of its own for a film of two seconds, to see when it offers its PDF.
+test('A new source in the month’s outline hides the PDF that still has the old one',t=>{
+  const root=mkdtempSync(join(tmpdir(),'guide-build-')),repo=resolve(import.meta.dirname,'..')
+  t.after(()=>rmSync(root,{recursive:true,force:true}))
+  const put=(name,data)=>{mkdirSync(dirname(join(root,name)),{recursive:true});writeFileSync(join(root,name),typeof data==='string'?data:JSON.stringify(data))}
+  for(const name of ['public','node_modules'])symlinkSync(join(repo,name),join(root,name))
+  put('research/reader/reader.css',readFileSync(join(repo,'research/reader/reader.css'),'utf8'))
+  put('art/october/cues.json',{duration:2,shots:[{id:'one',start:0,day:1}]})
+  put('art/october/guide.json',{one:{title:'One',detail:'The only scene.',at:.5}})
+  put('art/october/captions.json',{})
+  put('research/2026-catalog.json',{records:[{id:'a1',sources:[{label:'A',url:'https://example.org/a'}]},{id:'b1',sources:[{label:'B',url:'https://example.org/b'}]}]})
+  const plan=ref=>put('research/outline/10.json',{refs:[ref],film:{order:1,seconds:2},beats:[]})
+  plan('a1')
+  execFileSync('ffmpeg',['-v','error','-f','lavfi','-i','color=c=teal:s=320x180:d=2:r=10',join(root,'AATF-2026-October-Only.mp4')])
+  const pdf='working/october/output/pdf/AATF-2026-October-Scenes.pdf'
+  put(pdf,'%PDF')
+  const build=()=>{
+    execFileSync(process.execPath,[join(repo,'tools/scene-guide/build.mjs')],{cwd:root,stdio:'pipe'})
+    return readFileSync(join(root,'AATF-2026-October-Scenes.html'),'utf8')
+  }
+  const later=s=>new Date(Date.now()+s*1000)
+  utimesSync(join(root,pdf),later(10),later(10))
+  assert.ok(build().includes('href="'+pdf+'"'))
+  plan('b1')
+  utimesSync(join(root,'research/outline/10.json'),later(20),later(20))
+  const page=build()
+  assert.ok(page.includes('https://example.org/b'))
+  assert.ok(!page.includes('href="'+pdf+'"'),'The PDF still names https://example.org/a')
 })
 
 test('Only the authorized local guide can save or read the review file',async t=>{

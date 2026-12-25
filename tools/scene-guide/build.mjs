@@ -30,7 +30,8 @@ const hash=createHash('sha256')
 for await(const bytes of createReadStream(movie))hash.update(bytes)
 const cut=hash.digest('hex').slice(0,10)
 const index=new Date('1 '+chapter+' 2026 UTC').getUTCMonth()+1
-const outline=json('research/outline/'+String(index).padStart(2,'0')+'.json')
+const plan='research/outline/'+String(index).padStart(2,'0')+'.json'
+const outline=json(plan)
 const stories=[outline,...outline.beats]
 const scenes=[]
 const rows=[]
@@ -74,7 +75,7 @@ if(print){
   })
 }
 const printed=statSync(pdf,{throwIfNoEntry:false})?.mtimeMs
-const current=printed&&[movie,directory+'guide.json',directory+'cues.json',directory+'captions.json','research/2026-catalog.json']
+const current=printed&&[movie,directory+'guide.json',directory+'cues.json',directory+'captions.json',plan,'research/2026-catalog.json']
   .every(file=>statSync(file).mtimeMs<=printed)
 let fonts=read('research/reader/reader.css').split(':root')[0]
 for(const [tag,name] of Object.entries({bold:'Gotham-Bold.otf',black:'Gotham-Black.otf',mono:'jetbrains.woff2',body:'work.woff2'})){

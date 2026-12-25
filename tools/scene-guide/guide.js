@@ -111,8 +111,8 @@ $('#notesTab').onclick=()=>panel(true)
 
 // Commit to the browser before making any optional project write. Never
 // send drafts. Unavailable or closed receivers leave Copy and Download usable.
-function readRows(){
-  try{return merge(JSON.parse(localStorage.getItem(key)??'[]'))}
+function readRows(stored=localStorage.getItem(key)){
+  try{return merge(JSON.parse(stored??'[]'))}
   catch{savedLocally=false;return []}
 }
 function keep(records){
@@ -151,8 +151,11 @@ async function sync(){
 }
 window.addEventListener('storage',e=>{
   if(e.key!==key)return
-  const updated=merge(rows,readRows())
-  if(JSON.stringify(updated)!==JSON.stringify(rows)){rows=updated;draw();sync()}
+  // When two tabs save at the same moment, the later one overwrites the list of the
+  // other. This one still knows both, so it writes them down together.
+  const previous=JSON.stringify(rows)
+  keep(readRows(e.newValue))
+  if(previous!==JSON.stringify(rows)){draw();sync()}
 })
 window.addEventListener('focus',()=>{if(!connected&&rows.length)sync()})
 function flash(text){
