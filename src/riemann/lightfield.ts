@@ -3,6 +3,7 @@ import {sat} from '../stage/math.ts'
 import {type View,halo,sparkle,track,dissolve} from './light.ts'
 import {impression,rosettePan,type Impression} from './inscription.ts'
 import {type Stars,lattice,fileCount,windowRadius} from './tracery.ts'
+import {emptied} from '../overture/kept.ts'
 
 export function aisle(v:View,t:number){
   const {w,h,portrait:p}=v
@@ -78,6 +79,7 @@ export class Lights{
   private stars?:Stars
   private dots?:Dots
   private imprint?:Impression
+  constructor(){emptied(me=>{me.dots=undefined},this)}
   trace(){return this.stars??=lattice()}
   lettering(){return this.imprint??=impression(this.trace())}
   prepare(){this.lettering()}

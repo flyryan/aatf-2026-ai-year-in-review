@@ -7,6 +7,7 @@ import {dolly} from '../march/camera.ts'
 import {type Rect,at,amber,cutout,filament,flare,lens,mint,panorama,shot,stage} from './frame.ts'
 import {type Route,centre,facet,radial,rim,routes,sealed} from './signals.ts'
 import type {JulyArt} from './art.ts'
+import {emptied} from '../overture/kept.ts'
 
 const windowLight:Point=[841,136]
 const iron='#2e201f'
@@ -194,6 +195,7 @@ export function prepareBrass(plate:HTMLImageElement){
   return brass
 }
 export function releaseBrass(){brass=undefined}
+emptied(releaseBrass)
 function instrument(c:C,t:number,plate:HTMLImageElement){
   const casting=prepareBrass(plate)
   c.save();c.translate(...centre)

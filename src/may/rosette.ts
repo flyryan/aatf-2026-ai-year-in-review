@@ -4,6 +4,7 @@ import type {PaintBreak} from '../overture/stream.ts'
 import {type C,ease,mix} from '../overture/paint.ts'
 import {rand} from '../stage/math.ts'
 import {beats,dotsAt,flight,paces,plan,released,type Shot} from './pairing.ts'
+import {again as later} from '../overture/kept.ts'
 
 // The lattice, the 385 dots and all their pairs as light, drawn by the
 // graphics card. The film lays this picture over the night with `screen`.
@@ -251,7 +252,11 @@ function open(){
   try{
     const here=rosette=new Rosette()
     here.glass.canvas.addEventListener('webglcontextlost',()=>{if(rosette===here)release()},{once:true})
-  }catch{failed()}
+  }catch{
+    failed()
+    // After a stop kept.ts says when to ask again, also for a film that stands still.
+    if(later(()=>{release();failures=again=0}))again=Infinity
+  }
   return rosette
 }
 export function prepareRosette(pause?:PaintBreak){

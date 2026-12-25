@@ -19,6 +19,7 @@ import {silicon,contactAt,waferAt} from './chip.ts'
 import {pivot,returnTrip} from './return.ts'
 import {launch} from './flock.ts'
 import {reveal} from './frame.ts'
+import {emptied} from '../overture/kept.ts'
 
 export class July{
   private c:C
@@ -30,6 +31,7 @@ export class July{
     return new July(canvas,previous,a)
   }
   constructor(private canvas:HTMLCanvasElement,private previous:June,private a:JulyArt){
+    emptied(me=>{me.second=undefined},this)
     this.c=canvas.getContext('2d',{alpha:false})!
     const train=[a.engine,a.coach,a.waterfront]
     const pitch=[a.stadium,a.passenger]

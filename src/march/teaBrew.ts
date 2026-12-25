@@ -1,5 +1,6 @@
 import {type C, type Point, TAU, ease, mix, keys, pulse, spot, tint, oval, paint} from '../overture/paint.ts'
 import {rand} from '../stage/math.ts'
+import {emptied} from '../overture/kept.ts'
 
 // Coordinates on the 1092 × 728 cup painting, relative to the waterline.
 // The two arcs follow the liquid and the near lip of the glazed mug.
@@ -8,6 +9,7 @@ const packet=new Path2D('M-44 -4 L-43 -96 L-25 -120 Q-23 -123 -18 -123 L21 -124 
 const leaves=new Path2D('M-43 -44 Q-30 -56 -14 -50 Q4 -42 27 -56 Q38 -58 43 -53 L45 -8 L-44 -9Z')
 const outline='#593e32'
 let paper:HTMLCanvasElement|undefined
+emptied(()=>{paper=undefined})
 
 // Cache the flecks and paper fibres once. They stay fixed to the sachet as
 // it swings, even if playback is paused or moved backwards.

@@ -3,11 +3,13 @@ import {type Camera,point} from './cupola.ts'
 import {type Paper,manuscript} from './catalogue.ts'
 import {type Pose} from './manuscripts.ts'
 import {alpha,star,rand} from '../september/stage.ts'
+import {emptied} from '../overture/kept.ts'
 
 // One sweep takes two beats to read across all three figures. The arc
 // catches the top of each page a fraction before the bottom.
 export const ignition=(p:Paper)=>39+1.48*(p.slot.x+3.42)/6.84+.021*(3.59-p.slot.y)
 let haze:HTMLCanvasElement|undefined
+emptied(()=>{haze=undefined})
 export function glow(){
   if(haze)return haze
   const c=sheet(112,112)

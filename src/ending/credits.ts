@@ -17,6 +17,7 @@ import {Dust} from './world/dust.ts'
 import {line,type Line} from './world/line.ts'
 import {send,type SendOptions} from './world/send.ts'
 import {lift} from './world/type.ts'
+import {graphics} from '../overture/kept.ts'
 
 const ids=stations.map(([id])=>id)
 const soft=(x:number)=>{const t=sat(x);return t*t*t*(t*(t*6-15)+10)}
@@ -24,6 +25,9 @@ const soft=(x:number)=>{const t=sat(x);return t*t*t*(t*(t*6-15)+10)}
 const limit=1920*1200
 // This long before a station is seen, its work begins.
 const lead=17
+// How far each reached when it was last built. New credits after a stop of the graphics
+// process know it from the start.
+const reach=new Map<StationId,Pick<Station,'early'|'late'>>()
 interface Place{
   id:StationId
   matrix:Matrix4
@@ -82,7 +86,7 @@ export class Credits{
   private wide=1
   private tall=1
   constructor(readonly canvas:HTMLCanvasElement,private readonly host:Host,private readonly master=false,private readonly only?:StationId){
-    const context=canvas.getContext('webgl2',{alpha:false,antialias:false,preserveDrawingBuffer:master,powerPreference:'high-performance'})
+    const context=graphics(canvas,{alpha:false,antialias:false,preserveDrawingBuffer:master,powerPreference:'high-performance'})
     if(!context)throw Error('The credits need WebGL 2')
     // Safari can stop its graphics process when memory is short.
     canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();this.lost=true})
@@ -99,7 +103,7 @@ export class Credits{
       mirror:{picture:this.hall.target.texture,depth:this.hall.target.depthTexture!,from:this.hall.from,wanted:false},film:(s,w,h)=>this.film(s,w,h)}
     const m=new Matrix4()
     this.places=[...ids,...only&&!ids.includes(only)?[only]:[]].map(id=>{
-      const place:Place={id,matrix:only?new Matrix4():m.clone(),ready:false},[x,z,turn]=leads[id]??[0,0,0]
+      const place:Place={id,matrix:only?new Matrix4():m.clone(),ready:false,...reach.get(id)},[x,z,turn]=leads[id]??[0,0,0]
       m.multiply(new Matrix4().makeRotationY(turn).setPosition(x,0,z))
       return place
     })
@@ -168,7 +172,7 @@ export class Credits{
       if(!one)continue
       let s:Station|undefined
       try{
-        s=one(this.kit);p.early=s.early;p.late=s.late;yield 'work'
+        s=one(this.kit);p.early=s.early;p.late=s.late;reach.set(p.id,{early:s.early,late:s.late});yield 'work'
         yield* s.prepare()
         s.group.matrixAutoUpdate=false;s.group.matrix.copy(p.matrix)
         lift(s.group)
@@ -225,9 +229,19 @@ export class Credits{
   }
   private fits(p:Place){return !p.station?.turn||p.fits===this.canvas.width+'x'+this.canvas.height}
   // Whether everything stands that this moment shows. Nothing helps a lost card.
-  whole(time:number){
+  whole(time:number,low=false){
     if(this.lost||this.guest)return true
-    return this.set&&this.wanted(time).every(p=>{const [a,b]=this.span(p);return p.ready&&this.fits(p)||!this.only&&(time<a||time>=b)})
+    const seen=(p:Place,t:number)=>{const [a,b]=this.span(p);return t>=a&&t<b},shown=low?this.still(time):time
+    const all=this.set&&this.wanted(time).every(p=>p.ready&&this.fits(p)||!this.only&&!seen(p,time)&&!(this.again&&(seen(p,shown)||this.linked(p,shown))))
+    if(all)this.again=false
+    return all
+  }
+  // After a stop of the graphics process a picture that stands still has to be all it was. So
+  // the first one also waits for the place that the line comes from or is on its way to.
+  again=false
+  private linked(p:Place,time:number){
+    const from=this.places[this.places.indexOf(p)-1],red=from?.station?.red
+    return time>=at[p.id]+lasts[p.id]||!!red?.leave&&time>=at[from.id]+(red.from??lasts[from.id]-2)
   }
   // Seconds until something is seen that isn't ready yet.
   left(time:number){return Math.min(this.set?Infinity:-time,...this.wanted(time).filter(p=>!p.ready).map(p=>this.span(p)[0]-time))}

@@ -12,6 +12,7 @@ import {exchange,counter,printOverChip} from './exchange.ts'
 import {stageTime,at} from '../timing.ts'
 import {manifest,releaseMap} from '../manifest.ts'
 import type {Shot} from '../art.ts'
+import {emptied} from '../../overture/kept.ts'
 export {assets,shots} from './assets.ts'
 
 function matchGlass(c:C,b:C,t:number,w:number,h:number){
@@ -64,6 +65,7 @@ const cuts=[
   [90.31,91.32],[94.99,95.28],[99.62,100.32]
 ]
 let second:C|undefined
+emptied(()=>{second=undefined})
 export const drawCrossing:Shot=(c,w,h,time,a,low)=>{
   const t=stageTime(time)
   const i=cuts.filter(([,finish])=>t>=finish).length

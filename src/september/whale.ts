@@ -1,6 +1,7 @@
 import {type C,paint,tint,spot,oval,ease,windowed,within,sheet} from '../overture/paint.ts'
 import {rand,star,edge,source,rem,type Frame} from './stage.ts'
 import {waterline,reflection,crest,swim,type Stroke} from './swimming.ts'
+import {emptied} from '../overture/kept.ts'
 
 const rearFluke=new Path2D('M0 189L103 222L129 238L168 249L186 328L0 328Z')
 const frontFin=new Path2D('M305 168Q308 148 335 148Q356 151 343 173Q326 195 325 204Q323 212 313 217L304 227L316 231L291 285L199 298L193 264L232 240L253 228L258 226Q273 199 277 195Z')
@@ -57,6 +58,7 @@ function streams(c:C,t:number){
 // Mirror the live pose at the waterline. Resolve the reflection in narrow
 // horizontal rows to let the river's moving highlights break up its outline.
 let mirror:C|undefined
+emptied(()=>{mirror=undefined})
 function reflected(c:C,t:number,im:HTMLImageElement,p:Stroke,frame:Frame){
   const strength=reflection(t)
   if(!strength)return

@@ -1,6 +1,7 @@
 import {type C,ease,mix,paint,oval,sheet,spot} from '../overture/paint.ts'
 import {Plume} from './plume.ts'
 import {whole} from '../stage/whole.ts'
+import {emptied} from '../overture/kept.ts'
 
 function foldedMap(){
   const q=sheet(384,253)
@@ -41,6 +42,7 @@ function stock(c:C,im:HTMLCanvasElement,w:number,h:number,pitch:number,pad:numbe
 export class Delivery {
   private smoke=new Plume()
   private map=foldedMap()
+  constructor(){emptied(me=>{me.map=foldedMap()},this)}
   draw(c:C,t:number,art:HTMLCanvasElement,cx:number,cy:number,vw:number,vh:number,reduced:boolean){
     if(t<6.1)return
     const push=reduced?+(t>=9):ease(7.65,9.24,t)

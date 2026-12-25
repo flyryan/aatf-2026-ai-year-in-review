@@ -6,6 +6,7 @@ import {type C,type Art,spot,sheet,rand,TAU,ease,pulse,mix,track,halo,sparkle,
   oval,line,text,focus,dissolve,foley,windowed,tint} from './stage.ts'
 import {glintPoint} from '../crossing/office.ts'
 import {night} from './whirl.ts'
+import {emptied} from '../../overture/kept.ts'
 
 let plasma:HTMLCanvasElement|undefined
 function photosphere(){
@@ -36,6 +37,7 @@ function photosphere(){
 }
 export function warmStar(){plasma??=photosphere()}
 export function clearStar(){plasma=undefined}
+emptied(clearStar)
 function sun(c:C,t:number,dim:number){
   const age=t-288
   c.save()

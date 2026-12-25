@@ -7,6 +7,7 @@ import {type Set,type Art,sheet} from './stage.ts'
 import {scanning,printing,archiveStill} from './archive.ts'
 import {duration} from '../astra/cues.ts'
 import {at} from './timing.ts'
+import {again,emptied} from '../overture/kept.ts'
 
 export const short=[...assets,...plates]
 type Film=Pick<Astra,'preparePrints'|'resize'|'rehearse'|'frameAt'|'advance'|'dispose'>&{
@@ -44,10 +45,11 @@ export class Insert{
   private art:Art
   private make:Make
   private print:typeof printing
-  constructor(art:Art,make:Make,print=printing){this.art=art;this.make=make;this.print=print}
+  constructor(art:Art,make:Make,print=printing){this.art=art;this.make=make;this.print=print;emptied(me=>{me.reset();me.frame.width=me.frame.height=1},this)}
   private prepare(w:number,h:number){
     if(!this.film){
       this.film=this.make(this.frame,this.art)
+      again(()=>this.release())
       this.film.preparePrints()
     }
     if(w!==this.frame.width||h!==this.frame.height){

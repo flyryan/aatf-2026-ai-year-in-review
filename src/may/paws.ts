@@ -2,13 +2,14 @@ import {source} from '../overture/plates.ts'
 import {type C,type Point,ease,mix,oval,paint,sheet,spot,tint} from '../overture/paint.ts'
 import {position,commandMotion,weight,type Pose,type Finger,type Key} from './keyboard.ts'
 import {drawRoom} from './typingFrame.ts'
+import {emptied} from '../overture/kept.ts'
 
 const ink='#110e12'
 // The two arms cross in projection. The rear one disappears behind the
 // chest, the nearer one meets the shoulder just under the red scarf.
 const desk=new Path2D('M340 442 L545 380 L668 340 L700 349 Q681 369 691 382 Q684 393 686 426 L719 472 L721 540 L667 560 L373 559 Z')
 const rearLimit=new Path2D('M285 349 H680 L692 384 Q684 403 687 426 L680 438 L657 464 L712 521 L638 553 H300 Z')
-const behind=new WeakMap<HTMLImageElement,HTMLCanvasElement>()
+let behind=new WeakMap<HTMLImageElement,HTMLCanvasElement>()
 function drawBoard(c:C,image:HTMLImageElement){
   let insert=behind.get(image)
   if(!insert){
@@ -194,7 +195,8 @@ export function shadow(c:C,p:Pose){
   }
 }
 
-const shoulders=new WeakMap<HTMLImageElement,HTMLCanvasElement>()
+let shoulders=new WeakMap<HTMLImageElement,HTMLCanvasElement>()
+emptied(()=>{behind=new WeakMap();shoulders=new WeakMap()})
 export function sleeve(room:HTMLImageElement){
   let layer=shoulders.get(room)
   if(!layer){

@@ -4,6 +4,7 @@ import type {Art,Cel} from './art.ts'
 import {rand} from '../stage/math.ts'
 import {type Aisle,waves} from './lightfield.ts'
 import {windowRadius} from './tracery.ts'
+import {emptied} from '../overture/kept.ts'
 
 const flutes=Array.from({length:123},(_,i)=>({
   a:TAU*(i+rand(97*i))/123,h:rand(661*i),slender:rand(123*i),color:i%2?'#ffdda1':'#fffbb1'
@@ -32,7 +33,8 @@ export function shafts(c:C,x:number,y:number,r:number,t:number,brightness:number
 // Keep the tracery sharp from a distant pinprick all the way to
 // full frame. Scaling the 1830px compressed original at each new size
 // used to decode it again as the window crossed each power of two.
-const panes=new WeakMap<Cel,HTMLCanvasElement[]>()
+let panes=new WeakMap<Cel,HTMLCanvasElement[]>()
+emptied(()=>{panes=new WeakMap()})
 export function windowGlass(source:Cel){
   let levels=panes.get(source)
   if(levels)return levels

@@ -18,6 +18,7 @@ import {reservoir,Reflections} from './reservoir.ts'
 import {lastLight} from './paper.ts'
 import {captions,stillTime} from './story.ts'
 import {whole} from '../stage/whole.ts'
+import {graphics} from '../overture/kept.ts'
 
 export const cels=['emissary','stack','witness','dome','portrait','coat','paw'] as const
 export type Plates=Record<typeof cels[number],HTMLImageElement>
@@ -53,7 +54,7 @@ export class Feature {
     this.c=frame.getContext('2d',{alpha:false})!
     this.room=new Studio(art,new Paper(art))
     const target=document.createElement('canvas')
-    const gl=target.getContext('webgl2',{alpha:true,antialias:true,preserveDrawingBuffer:true})
+    const gl=graphics(target,{alpha:true,antialias:true,preserveDrawingBuffer:true})
     if(gl){
       try{
         this.world=new Optics(target,gl,plates.stack,plates.dome,library)

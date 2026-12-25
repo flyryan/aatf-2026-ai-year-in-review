@@ -2,6 +2,7 @@ import {type C,type Set,type Point,cover,rect,line,oval,spot,sheet,pen,rand,diss
   sat,mod,pulse,halo,track,sparkle,windowed,brass,focus,text,paint,edge} from './stage.ts'
 import {offices,storeys} from './windows.ts'
 import {source} from '../overture/plates.ts'
+import {emptied} from '../overture/kept.ts'
 
 // White is a hand, gold and cyan are the agents. In January nothing runs
 // unless the cursor comes to it. In December the same five windows are five
@@ -209,6 +210,7 @@ export function clearOut(){
   if(!done&&!working_)return
   store.clear();shutter=undefined;working_=undefined;done=false
 }
+emptied(clearOut)
 const step=(t:number,seed:number)=>mod(Math.floor(t*4.6+rand(seed)*phases*3),phases)
 
 // ------------------------------------------------------------------- towers

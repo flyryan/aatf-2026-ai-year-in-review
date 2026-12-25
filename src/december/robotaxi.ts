@@ -1,4 +1,5 @@
 import {type C,type Art,TAU,rect,oval,line,paint,spot,text,halo,sparkle,dissolve,ease,mod,rand,sheet} from './stage.ts'
+import {emptied} from '../overture/kept.ts'
 
 // A white electric I-PACE with the fifth-generation sensor suite, painted as
 // one long cel. The drawing is laid out in millimetres of the real car: the
@@ -67,7 +68,7 @@ const pools=(way:number)=>[0,1,2].map(i=>mod(way+430,spacing)+(i-1.5)*spacing)
 
 // Open the shutter for the turn a wheel makes in half a frame. The mean of
 // the exposures keeps the openings between the spokes see-through.
-const exposures=new WeakMap<CanvasImageSource&object,HTMLCanvasElement>()
+let exposures=new WeakMap<CanvasImageSource&object,HTMLCanvasElement>()
 function blurred(im:HTMLImageElement){
   let el=exposures.get(im)
   if(!el){
@@ -146,6 +147,7 @@ function arc(c:C,r:number,from:number,to:number,width:number,color:string){
 // Under the car, before it is drawn: the pools of the street lamps, its own
 // image in the damp asphalt, then the shadow it stands in.
 let puddle:{key:CanvasImageSource,el:HTMLCanvasElement}|undefined
+emptied(()=>{puddle=undefined;exposures=new WeakMap()})
 function mirrored(a:Art){
   const key=a.robotaxi
   if(puddle?.key!==key){

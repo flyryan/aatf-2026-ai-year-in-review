@@ -6,6 +6,7 @@ import {taps} from './times.ts'
 import {shadow} from './shadow.ts'
 import {flat,now} from './slice.ts'
 import {broad,circle,crayon as wax,turns} from './wax.ts'
+import {emptied} from '../../overture/kept.ts'
 
 export const size=(phone:boolean):Point=>phone?[410,560]:[710,431]
 // The line under the print where "faster." stood a year ago.
@@ -111,6 +112,8 @@ export const crayon=(r:number,i:number,q:number,phone:boolean)=>wax(r,i,q,...dot
 const made=new Map<string,{canvas:HTMLCanvasElement,n:number}>()
 const at=(i:number,phone:boolean)=>i+(phone?'tall':'wide'),fine=6
 export const forgetDots=()=>made.clear()
+// The last picture has the dots too, for somebody who never saw the desk.
+emptied(()=>{made.clear();under=undefined})
 export function *prepareDots(phone:boolean){
   for(const i of [0,1,2])if(!made.has(at(i,phone))){made.set(at(i,phone),yield* crayon(dotSize(phone),i,fine,phone));yield 'work' as const}
 }

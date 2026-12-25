@@ -4,6 +4,7 @@ import {source} from '../overture/plates.ts'
 import {gauge} from '../september/carriage.ts'
 import {lever} from '../september/throttle.ts'
 import {rush,travelled,speed as pace} from './thousands.ts'
+import {emptied} from '../overture/kept.ts'
 
 // September's cab at night. Everything outside the glass stands still in one
 // world, and only the train moves through it, by way(t) meters. So lamps, rail
@@ -420,6 +421,7 @@ const through=(t:number,at:number,wide:number)=>{
 export const lights=(t:number)=>[through(t,14,6.5),through(t,8,5),through(t,3.5,4.5)] as const
 
 let works:C|undefined
+emptied(()=>{works=undefined})
 function controls(c:C,v:View,t:number,light:number,burn:number){
   // The dial goes past close before our eyes, still dark, and lights up as we sit back.
   const dusk=1-ease(.8,1,v.back)

@@ -3,6 +3,7 @@ import {cues,duration} from '../cues.ts'
 import {program,movement,melody,timecode} from './program.ts'
 import {Transport,type Listen,rate} from './transport.ts'
 import {Roll} from './roll.ts'
+import {shown} from '../../overture/kept.ts'
 
 // The listening print and the film's credits share a single instrument.
 // The credits own their audio graph only while the dialog is open.
@@ -209,7 +210,9 @@ export function openScore(root:Document|ShadowRoot,points:Parameters<typeof melo
     observer.observe(canvas)
     observer.observe(find('staves'))
     motion.addEventListener('change',()=>show(board.time()),{signal})
+    const rest=shown(resize)
     signal.addEventListener('abort',()=>{
+      rest()
       observer.disconnect()
       cancelAnimationFrame(frame)
       board.pause()

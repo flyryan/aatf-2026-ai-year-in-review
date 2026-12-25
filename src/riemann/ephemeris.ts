@@ -6,6 +6,7 @@ import {metal,ring,armillary} from './brass.ts'
 import {filmTime,stageTime} from './interview.ts'
 import {ports,release,filled,weave,burst,glare,strike} from './partners.ts'
 import type {Art} from './art.ts'
+import {emptied} from '../overture/kept.ts'
 
 // The front counts the years. On the back the clasp sparks travel in
 // opposite directions, meeting at the point of flight.
@@ -27,6 +28,7 @@ export function clearDials(){
   for(const d of dials.values())d.width=d.height=1
   dials.clear()
 }
+emptied(clearDials)
 function aperture(c:C,n:number,on:boolean){
   const w=TAU*faceRadius/n
   const a=w*(n===years?.361:.305),k=n===years?31:35

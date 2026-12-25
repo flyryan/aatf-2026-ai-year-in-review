@@ -7,6 +7,7 @@ import {expansion} from './departure.ts'
 import {closeUp,lightIn} from './thousands.ts'
 import {R,rise,tread,steps,bar,foot,top,level,half,arm,desk,box,go,lamp as warn,shut,halt,heroes,
   result,rehearse,where,turn,ground,stepAt,type Place} from './marbles.ts'
+import {emptied} from '../overture/kept.ts'
 
 // A street that ends in a flight of wide stone steps, on a wet night. A
 // hundred red lights run at the barrier. It stops 15. The night watchman at
@@ -137,6 +138,7 @@ export function strike(){
   for(const c of Object.values(layers))c.canvas.width=c.canvas.height=0
   quarry={};slabs=undefined;layers={};still=''
 }
+emptied(strike)
 
 const cap=level+.36
 function strips(c:C,v:View,tile:HTMLCanvasElement,e:number,from:number,to:number,left:number,right:number){

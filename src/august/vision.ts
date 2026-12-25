@@ -5,6 +5,7 @@ import {reveal} from '../july/frame.ts'
 import {rand} from '../stage/math.ts'
 import {cues} from './timing.ts'
 import {type Shot,alpha,at,cream,edge,flare,lens,plate,view,zoom} from './stage.ts'
+import {emptied} from '../overture/kept.ts'
 
 function camera(w:number,h:number,t:number){
   const push=ease(84.18,89.91,t),focus=ease(cues.focus-.78,91.35,t)
@@ -102,6 +103,7 @@ function feed(c:C,t:number,low:boolean){
 }
 
 let street:C|undefined,glider:Glider|undefined
+emptied(()=>{street=undefined})
 export function london(w:number,h:number,t:number){
   const look=ease(89.87,93.5,t)
   return zoom(view(w,h,631,215,792,458,.68,.539,.596),611,206,1.43-.32*look,-w*look*.04)

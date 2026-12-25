@@ -13,6 +13,7 @@ import {openingFlow} from './flow-map.ts'
 import {start,at,cuts,current,overlap,revealAt,still,end} from './timing.ts'
 import {headline} from './captions.ts'
 import {londonView,prepareThames,releaseThames} from './flyover.ts'
+import {again,emptied} from '../overture/kept.ts'
 import {fly,station} from './flight.ts'
 import {bridge,bridgePoint} from './bridge.ts'
 import {accord,firstMark,seal} from './accord.ts'
@@ -44,6 +45,8 @@ export class September{
   get playset(){return this.previous.playset}
   constructor(private canvas:HTMLCanvasElement,private previous:August,private a:Art){
     this.c=canvas.getContext('2d',{alpha:false})!
+    // After a stop it would go on without WebGL. It is built anew instead.
+    emptied(me=>{me.forget();me.second=undefined},this)
     const p=previous.character
     const water=[a.river,a.wharf,a.belfry],flight=[...water,a.whale,a.updraft],clouds=[a.updraft,a.sorting]
     const actor=[a.witness,a.portrait,a.coat,a.paw]
@@ -81,9 +84,11 @@ export class September{
     if(!this.proof){
       this.proof=new Feature(this.canvas,this.previous.character,this.a,library)
       this.proof.resize(this.canvas.width,this.canvas.height)
+      again(()=>this.forget())
     }
     return this.proof
   }
+  private forget(){this.proof?.dispose();this.proof=this.built=undefined}
   // Two scenes ask for this. The first one does the work. A jump can also
   // ask for a frame before it is finished.
   private build=(pause?:PaintBreak)=>this.built??=slowly(this.steps(),pause)

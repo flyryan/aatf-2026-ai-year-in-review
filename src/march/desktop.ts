@@ -1,7 +1,9 @@
 import {type C,ease,keys,oval,paint,pulse,spot,tint} from '../overture/paint.ts'
 import {photograph} from './windmill.ts'
+import {emptied} from '../overture/kept.ts'
 
 let postcard:HTMLCanvasElement|undefined
+emptied(()=>{postcard=undefined})
 export function preparePhoto(im:HTMLImageElement,stock:HTMLImageElement){
   if(postcard)return postcard
   const cv=document.createElement('canvas')

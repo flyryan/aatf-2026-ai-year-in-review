@@ -1,6 +1,7 @@
 import {source} from './plates.ts'
 import {type C,type Point,type Paints,ease,mix,windowed,paint,sheet,spot,tint,oval,pulse} from './paint.ts'
 import {pencil} from './hands.ts'
+import {emptied} from './kept.ts'
 
 // All registration points below use the 1000-unit desk composition. The shoulder
 // is behind the collar, the elbow bears weight on the desk, and hand and
@@ -94,6 +95,7 @@ export function proppedShoulder(c:C,p:Paints,[x,y]:Point,[ex,ey]:Point){
 // Both paws use the same filtered plate. Chromium can otherwise switch
 // the WebP decode size between the two scales on the first frame.
 let paws:HTMLCanvasElement|undefined
+emptied(()=>{paws=undefined})
 export function proppingPaw(c:C,image:HTMLImageElement,x:number,y:number,angle:number,size=1){
   if(!paws){
     const q=sheet(540,720)

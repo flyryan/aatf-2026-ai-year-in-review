@@ -3,6 +3,7 @@ import {loadCels} from '../overture/stream.ts'
 import article from './article.json' with {type:'json'}
 import {Calendar} from './calendar.ts'
 import at from './times.json' with {type:'json'}
+import {emptied} from '../overture/kept.ts'
 
 type Row={y:number,base:number,draw:(c:C)=>void}
 type Library=Record<string,HTMLImageElement>
@@ -31,7 +32,7 @@ export class Article {
   private words=''
   private last=0
   private iw=0
-  constructor(art:Library){this.art=art}
+  constructor(art:Library){this.art=art;emptied(me=>{me.soft=me.motion=undefined},this)}
   layout(c:C,w:number,h:number){
     if(this.view===w+'x'+h)return
     this.view=w+'x'+h

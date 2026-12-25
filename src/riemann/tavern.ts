@@ -2,6 +2,7 @@ import {type C,TAU,ease,mix,oval,paint,sheet,spot,tint,type as text} from '../ov
 import {fract,rand} from '../stage/math.ts'
 import {type View,dissolve,halo,line,track} from './light.ts'
 import type {Art,Cel} from './art.ts'
+import {emptied} from '../overture/kept.ts'
 
 const far=154,near=-131,half=105
 const places=[
@@ -219,6 +220,7 @@ function inn(c:C,v:View,t:number,m:Eye,art:Art){
 export class Tavern{
   private wood?:HTMLCanvasElement
   private answer?:C
+  constructor(){emptied(me=>me.dispose(),this)}
   private board(art:Art){
     if(this.wood)return this.wood
     const work=table(art)

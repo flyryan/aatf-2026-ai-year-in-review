@@ -5,6 +5,7 @@ import {type Lens,camera} from './lens.ts'
 import {type Meadow,meadow} from './meadow.ts'
 import {mill} from './mill.ts'
 import type {Plates} from './reel.ts'
+import {emptied} from '../overture/kept.ts'
 
 function horizon(c:C,v:Lens,plate:HTMLImageElement,t:number){
   const {w,h,hy}=v
@@ -59,12 +60,15 @@ function* drawing(source:C){
   return c.canvas
 }
 export class Coast {
-  private ground!:Meadow
+  private ground?:Meadow
   private sketch?:HTMLCanvasElement
   private wash=sheet(1,1)
   private dimensions=''
   private plates:Plates
-  constructor(plates:Plates){this.plates=plates}
+  constructor(plates:Plates){
+    this.plates=plates
+    emptied(me=>{me.ground=me.sketch=undefined},this)
+  }
   private scene(c:C,w:number,h:number,t:number){
     const lens=camera(w,h,t)
     // The wash reaches the sails before they turn. Hold the far side of
@@ -72,7 +76,7 @@ export class Coast {
     const theta=-.805-Math.max(0,t-2.36)**1.16*.726
     const wind=Math.max(0,t-3.12)
     horizon(c,lens,this.plates.coast,wind)
-    this.ground.floor(c,lens,theta)
+    this.ground!.floor(c,lens,theta)
     const flight=wind*.063
     for(let i=0;i<3;i++){
       const x=w*(.091+flight-.066*i)
@@ -80,7 +84,7 @@ export class Coast {
       gull(c,x,y,(i===0?.038:.022)*h/27,wind*3.52+i)
     }
     mill(c,lens,this.plates.plaster,theta)
-    this.ground.plants(c,lens,wind)
+    this.ground!.plants(c,lens,wind)
   }
   // The six-megapixel field, camera exposure and pencil conversion can
   // each take a frame. Publish the sketch only after all three finish.

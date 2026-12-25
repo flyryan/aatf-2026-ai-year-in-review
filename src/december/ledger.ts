@@ -1,6 +1,7 @@
 import {type C,type Set,type Point,locate,ease,dissolve,text,rect,oval,brass,spot,line,
   steel,edge,halo,windowed,track,tint,paint,pen,specks,rand,sheet,pearl,TAU,sparkle,sat} from './stage.ts'
 import {testify,strike,rings,landing} from './witness.ts'
+import {emptied} from '../overture/kept.ts'
 
 const W=598,H=541
 const copper='#94422b',ink='#193543'
@@ -139,6 +140,7 @@ function gloom(c:C){
 // On the desk around the page the dark runs out softly. With the edge of the
 // page it looked like a board.
 let veil:HTMLCanvasElement|undefined
+emptied(()=>{faces=[];veil=undefined})
 function dusk(c:C,level:number){
   if(level<=0)return
   if(!veil){

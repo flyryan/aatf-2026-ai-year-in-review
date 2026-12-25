@@ -2,6 +2,7 @@ import {type C,type Point,ease,mix,sheet} from '../overture/paint.ts'
 import {leftGrasp} from '../overture/hands.ts'
 import type {Inscription} from '../overture/paper.ts'
 import at from './times.json' with {type:'json'}
+import {emptied} from '../overture/kept.ts'
 
 // Registration on the actual 127px letterpress line. Each pen path is a
 // centerline within a glyph. The tip, reveal mask and scratch share a clock.
@@ -70,6 +71,7 @@ function nib(c:C,t:number):{tip:Point,lift:number}{
 
 export class Writing {
   private mask=sheet(960,234)
+  constructor(){emptied(me=>{me.mask=sheet(960,234)},this)}
   frame(t:number,low:boolean,desk:number):Inscription{
     // His right paw holds the far edge while the left one writes. They change
     // over before he reads the line back, which is where the opening begins.

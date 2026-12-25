@@ -4,6 +4,7 @@
 import {type C,type Set,type Point,type Ink,ease,mix,sat,dissolve,text,rect,oval,brass,bolt,line,pen,paint,
   tint,sheet,halo,edge,TAU,windowed} from './stage.ts'
 import {within} from '../overture/paint.ts'
+import {emptied} from '../overture/kept.ts'
 
 type Vec=[number,number,number]
 type Eye={x:number,y:number,z:number,pitch:number,cx:number,cy:number,f:number}
@@ -427,6 +428,7 @@ export function strike(){
   for(const p of [built.boards,built.room,...built.face,...built.sheets])for(const q of p.levels)q.width=q.height=0
   built=undefined
 }
+emptied(strike)
 // Both stand past the top edge of the last frame, so the binder is alone
 // on the table when its film begins. The third number turns the foot.
 export const props=({k,tall}:Frame,{cx}:Rig):{mic:Vec,plate:Point}=>(

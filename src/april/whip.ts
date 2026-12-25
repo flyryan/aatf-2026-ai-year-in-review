@@ -1,5 +1,6 @@
 import {type C,sheet} from '../overture/paint.ts'
 import {sat} from '../stage/math.ts'
+import {emptied} from '../overture/kept.ts'
 
 // One fast turn to the right carries us from Skunky's desk to the table
 // tennis hall. A dark door frame stands between the two rooms, so neither
@@ -23,6 +24,7 @@ const margin=(w:number)=>Math.ceil(w*(span*30/16/(before+after)*shutter/2+.004))
 export class Whip{
   private room?:C
   private sheets?:[C,C]
+  constructor(){emptied(me=>{me.room=undefined},this)}
   draw(c:C,w:number,h:number,age:number,desk:(c:C)=>void,court:(c:C)=>void){
     const m=margin(w),W=w+2*m
     if(this.room?.canvas.width!==w||this.room.canvas.height!==h){

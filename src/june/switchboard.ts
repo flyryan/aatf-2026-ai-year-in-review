@@ -8,6 +8,7 @@ import {dust,passingPier} from './camera.ts'
 import {bevel} from './train.ts'
 import {events} from './timing.ts'
 import type {JuneArt} from './art.ts'
+import {emptied} from '../overture/kept.ts'
 
 const ink='#1b1517'
 // Letter in the panel's own plane, at the height z above it.
@@ -100,6 +101,7 @@ function bulb(halo:string,lit:string){
 let panel:ReturnType<typeof housing>|undefined
 let red:HTMLCanvasElement,green:HTMLCanvasElement
 const resting:HTMLCanvasElement[]=[]
+emptied(()=>{panel=undefined;resting.length=0})
 export function prepareSwitch(image:HTMLImageElement){
   if(panel)return
   // Every toggle spends most of its time at rest. Paint that once.

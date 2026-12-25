@@ -2,6 +2,7 @@
 // enters. Use one world space for the ball, putter, rails, rim and flag.
 import {type C,type Point,type Art,line,tint,oval,pen,brass,spot,dissolve,sheet,
   mix,track,TAU,rand,mod,halo,sparkle,foley,ease,pulse,sat,paint} from './stage.ts'
+import {emptied} from '../../overture/kept.ts'
 
 const startX=-.27,bankZ=4.16,cupZ=8.88,r=.112,edge=1.5
 const slope=(edge-r-startX)/bankZ
@@ -84,6 +85,7 @@ const trace=(c:C,points:Point[],k:number,dy=0)=>{
 }
 type Shore={key:unknown,wet:HTMLCanvasElement,mirror:HTMLCanvasElement,vista:HTMLCanvasElement,turf:HTMLCanvasElement}
 let shore:Shore|undefined
+emptied(()=>{shore=undefined})
 const px=.72,vp=1.28
 // Prints made once from the two paintings, during the scene before.
 const printed=(a:Art)=>!!shore&&shore.key===a.headland

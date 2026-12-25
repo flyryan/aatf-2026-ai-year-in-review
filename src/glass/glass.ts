@@ -1,5 +1,6 @@
 import type {Step} from '../overture/shaders.ts'
 import {cut,whole} from './cut.ts'
+import {graphics} from '../overture/kept.ts'
 
 // A small WebGL canvas of its own: one canvas, a few programs. The rosette in
 // May draws with it, and the light of the landing in the ending.
@@ -19,7 +20,7 @@ export class Glass{
   private filled=false
   constructor(){
     this.canvas.width=this.canvas.height=2
-    const gl=this.canvas.getContext('webgl2',{alpha:true,premultipliedAlpha:true,antialias:false,depth:false,stencil:false,preserveDrawingBuffer:true})
+    const gl=graphics(this.canvas,{alpha:true,premultipliedAlpha:true,antialias:false,depth:false,stencil:false,preserveDrawingBuffer:true})
     if(!gl)throw Error('WebGL2')
     this.gl=gl
     this.corners=gl.createBuffer()!

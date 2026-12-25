@@ -1,6 +1,7 @@
 import {type Set,type C,rand,TAU,sheet,spot,cover,locate,dissolve,
   halo,sparkle,ease,sparkTrail} from './stage.ts'
 import {star,join,expansion} from './departure.ts'
+import {emptied} from '../overture/kept.ts'
 
 // The blue stars trace the outer edge of each arm. Dust lanes lie on
 // the inner edge, against an older gold stellar population. The texture
@@ -50,6 +51,7 @@ export function develop(){
   if(disks.length<3)disks.push(galaxy(disks.length))
 }
 export function clearDisks(){disks.length=0}
+emptied(clearDisks)
 export function disk(c:C,t:number,x:number,y:number,i:number,size:number,angle:number,tilt:number){
   c.save();c.translate(x,y);c.rotate(angle)
   c.scale(1,tilt);c.rotate(t*.134*(i%3===2?-1:1)+rand(i*31)*TAU)

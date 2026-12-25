@@ -5,6 +5,7 @@ import {type Art} from './art.ts'
 import {polygon} from './studio.ts'
 import {type Camera,type Mark,bays,eaves,level,radius,step,point} from './cupola.ts'
 import {recognize} from './witness.ts'
+import {emptied} from '../overture/kept.ts'
 
 // Around the galleries people work at desks like Skunky's, each under a green
 // lamp. In every notebook the last line is unfinished when the printed proof
@@ -157,7 +158,8 @@ function proof(border:boolean){
 }
 
 type Papers={own:HTMLCanvasElement[],others:HTMLCanvasElement[][],proof:HTMLCanvasElement[],bare:HTMLCanvasElement[],final:boolean}
-const made=new WeakMap<HTMLImageElement,Papers>()
+let made=new WeakMap<HTMLImageElement,Papers>()
+emptied(()=>{made=new WeakMap()})
 // Half as large each time, so a far desk doesn't sparkle.
 function sizes(im:HTMLCanvasElement,n:number){
   const all=[im]

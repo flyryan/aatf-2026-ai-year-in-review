@@ -5,6 +5,7 @@ import {project} from './origami.ts'
 import {rand} from '../stage/math.ts'
 import {type View,halo,dissolve,track,sparkle,line} from './light.ts'
 import type {Art} from './art.ts'
+import {emptied} from '../overture/kept.ts'
 
 type Zone={kind:number,x:number,h:number,size:number,offset:number}
 const spires:Zone[]=[
@@ -26,6 +27,7 @@ export function clearHorizon(){
   if(skies)skies.width=skies.height=1
   skies=undefined
 }
+emptied(clearHorizon)
 export function horizonPlate(art:Art){
   if(skies)return skies
   const a=art.afterglow,w=a.width,h=a.height,c=sheet(w,h)

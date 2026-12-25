@@ -9,6 +9,7 @@ import {rand,mod} from '../stage/math.ts'
 import {bottom} from './camera.ts'
 import {yardCues as cues,driver as radius} from './timing.ts'
 import type {JuneArt} from './art.ts'
+import {emptied} from '../overture/kept.ts'
 
 // The lens that painted both plates.
 const cx=1280,horizon=232,focal=2000,eye=9
@@ -336,6 +337,7 @@ function shadowOfTrain(c:C,nose:number,sun:ReturnType<typeof sunAt>){
 }
 
 let train:C|undefined
+emptied(()=>{train=undefined})
 function consist(c:C,a:JuneArt,f:Frame,t:number,tone:string){
   const nose=noseAt(t),{w,h}=f
   if(train?.canvas.width!==w||train.canvas.height!==h)train=sheet(w,h)

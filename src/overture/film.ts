@@ -5,6 +5,7 @@ import {Studio} from './studio.ts'
 import {Vortex} from './vortex.ts'
 import {captions} from './captions.ts'
 import {slowly,type Step} from './shaders.ts'
+import {again} from './kept.ts'
 
 export const length=52
 export async function loadArt(){
@@ -46,7 +47,12 @@ export class Film {
     this.shade=stops(this.c.createRadialGradient(w*.47,h*.46,Math.min(w,h)*.18,w*.5,h*.48,Math.hypot(w,h)*.55),['#130f0800','#100c0b02','#160c0d18','#0a050850'])
   }
   private town(){
-    const city=this.city??=new Vortex(this.bg,this.art.skyline)
+    if(!this.city){
+      this.city=new Vortex(this.bg,this.art.skyline)
+      // A canvas keeps its first context for life.
+      again(()=>{this.city=undefined;this.bg=document.createElement('canvas')})
+    }
+    const {city}=this
     city.resize(this.frame.width,this.frame.height)
     return city
   }

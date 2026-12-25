@@ -2,6 +2,7 @@ import {type C,type Point,ease,paint,oval,mix,tint,pulse,spot,type} from '../ove
 import type {Art} from './art.ts'
 import {edges,pins,unitPairs,tiltAt,spacing,slant,yaw} from './pins.ts'
 import {linkAt} from './timing.ts'
+import {emptied} from '../overture/kept.ts'
 
 const outline='#432317'
 export function joint(c:C,x:number,y:number,r:number,lit=0){
@@ -43,6 +44,7 @@ function rod(c:C,a:Point,b:Point,lit:number,reveal:number,bonus:boolean){
 // Its softness and offset are in pixels of the picture, however the camera sees
 // the board. So each shape gets a sheet of its own, in steps too fine to notice.
 const casts=new Map<string,{canvas:HTMLCanvasElement,u:number,v:number,angle:number}>()
+emptied(()=>{casts.clear()})
 function castOf(image:HTMLImageElement,size:number,tilt:number){
   const key=size+' '+tilt,kept=casts.get(key)
   if(kept)return kept

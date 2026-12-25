@@ -2,6 +2,7 @@ import {type C,type Point,TAU,tint,paint,oval,pulse,spot,ease,sheet,mix,type as 
 import {alpha,edge,star,rand} from '../september/stage.ts'
 import {metal} from '../riemann/brass.ts'
 import {travel} from '../september/camera.ts'
+import {emptied} from '../overture/kept.ts'
 
 // A one-inch radius on this plate reaches from hex (0,0) to (3,1).
 // Both have the same colour in this example. The theorem is about
@@ -59,6 +60,7 @@ function cell(c:C,x:number,y:number,index:number,r:number){
   }
 }
 let glass:HTMLCanvasElement|undefined
+emptied(()=>{glass=undefined})
 function field(c:C,t:number){
   if(t<56.55){
     for(const {x,y,ink,arrival} of tiles){

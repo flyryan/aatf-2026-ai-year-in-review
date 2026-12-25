@@ -2,6 +2,7 @@ import {type C,type Art,type Point,TAU,edge,pearl,cyan,gold,brass,enamel,pen,pai
   rand,halo,sparkle,spot,sheet,bolt,indicator,pulse,windowed,ease,mix,track,sat} from './stage.ts'
 import {source} from '../overture/plates.ts'
 import {type Project,lens,transform,plane,box,seamless} from './space.ts'
+import {emptied} from '../overture/kept.ts'
 
 // The agents built a virtual world for their group wedding. Its floor, the
 // chip they were hired to finish and the arch share one projected space, so
@@ -127,6 +128,7 @@ function person(c:C,i:number,t:number){
 }
 
 let garland:HTMLCanvasElement|undefined
+emptied(()=>{garland=undefined})
 const AW=360,AH=430
 function arch(){
   if(garland)return garland

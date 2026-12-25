@@ -3,6 +3,7 @@ import {falloff} from '../february/desk.ts'
 import {headline} from './captions.ts'
 import {track,captionAt,at,settling,type Id} from './timing.ts'
 import {type Guest} from './guest.ts'
+import {emptied} from '../overture/kept.ts'
 
 export type Shot=readonly [Id,Draw,number]
 function shoot(s:Set,[id,draw]:Shot){
@@ -36,6 +37,7 @@ export function project(s:Set,reel:Shot[],layer:()=>C,carry=false,guest?:Guest){
 
 export function layer(){
   let q:C|undefined
+  emptied(()=>{q=undefined})
   return (w:number,h:number)=>{
     if(!q)q=sheet(w,h)
     if(q.canvas.width!==w||q.canvas.height!==h){

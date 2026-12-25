@@ -1,4 +1,5 @@
 import {resource,soundtrack,streaming,need,openAt,prefetch} from './stream.ts'
+import {afresh,onceMore,shown} from './kept.ts'
 import type {Footage} from './footage.ts'
 import {screenKeeper} from './awake.ts'
 import {wholePage} from './whole-page.ts'
@@ -283,13 +284,18 @@ export function player(options:Options){
       console.error('Skipped a frame at '+label(time),error)
     }
   }
+  const draw=(t:number)=>{
+    const c=el.getContext('2d')
+    if(c)afresh(c)
+    film!.frameAt(t,reduced)
+  }
   function render(){
     if(!film||starting||preview!==undefined)return
     if(poster){
       // Each picture of the cover lets go of the ending. Not while somebody waits for it.
       if(!coverReady||buffering)return
       still?.classList.remove('waiting')
-      attempt(()=>film!.frameAt(reduced?-1:-1-performance.now()/1000,reduced))
+      attempt(()=>draw(reduced?-1:-1-performance.now()/1000))
       return
     }
     position(time)
@@ -300,7 +306,7 @@ export function player(options:Options){
         if(reduced)excerpt.clip.pause()
         else excerpt.clip.sync(time-excerpt.at,playing,render)
       }
-      film!.frameAt(time,reduced)
+      draw(time)
     })
     // A link can ask for a hair less than a cut. The picture rounds up too.
     let idx=cues.length-1
@@ -328,6 +334,7 @@ export function player(options:Options){
     state()
   }
   function seek(t:number){
+    onceMore()
     const atEnd=time===length
     time=Math.max(0,Math.min(t,length))
     epoch=alive=performance.now();epoch-=time*1000
@@ -449,6 +456,7 @@ export function player(options:Options){
   let replayAt=options.startAt??0
   function play(fromStart=false,offset=0){
     if(!film||starting||notes.open)return
+    onceMore()
     cancelAnimationFrame(frame)
     const launch=poster
     poster=held=false
@@ -517,6 +525,10 @@ export function player(options:Options){
     if(value===reduced)return
     reduced=value;syncIcons()
     message(reduced?'Reduced motion':'Full motion')
+    refresh()
+  }
+  // The same moment once more, after something that it is made of has changed.
+  function refresh(){
     const interrupted=buffering
     if(!poster&&!starting&&waitForArt())return
     render()
@@ -559,6 +571,9 @@ export function player(options:Options){
     tap(sideOf(e.clientX-left,width),e.timeStamp)
   })
   el.addEventListener('backdropready',()=>{if(!playing)render()})
+  // Safari's graphics process had stopped. The scene prepares again as after a
+  // jump, and a paused film, which would stay dark, is shown anew.
+  shown(refresh)
   window.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')showControls()})
   window.addEventListener('focusin',showControls)
   window.addEventListener('resize',resize)

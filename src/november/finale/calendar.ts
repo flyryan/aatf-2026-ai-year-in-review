@@ -2,6 +2,7 @@ import {type C,type Art,ease,mix,focus,foley,paint,tint,brass,text,sheet,
   spot,rect,oval,line,dissolve,TAU,track,rand,pen} from './stage.ts'
 import {drawStop} from '../workshop/stop.ts'
 import {board} from './delivery.ts'
+import {emptied} from '../../overture/kept.ts'
 
 const months=['November','December','January']
 export function monthGrid(i:number){
@@ -47,6 +48,7 @@ function calendar(i:number){
 let papers:HTMLCanvasElement[]|undefined
 export function prepareCalendar(){papers??=months.map((_,i)=>calendar(i))}
 export function releaseCalendar(){papers=undefined}
+emptied(releaseCalendar)
 
 export function turnAt(t:number){
   const selected=foley.months.filter(time=>t>=time).length

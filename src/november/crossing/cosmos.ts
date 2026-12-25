@@ -7,6 +7,7 @@ import {throughGlass} from './filing.ts'
 import {lensOfGlass} from './mill.ts'
 import {hit} from './timing.ts'
 import type {Shot} from '../art.ts'
+import {emptied} from '../../overture/kept.ts'
 
 // One orbiting volume fills the star field inside the fractured pane.
 // The discontinuity is deliberate. There is no pinprick of shadow in the
@@ -59,6 +60,7 @@ function brushes(){
 }
 
 let steam:HTMLCanvasElement[]|undefined
+emptied(()=>{steam=undefined})
 function cloud(c:C,i:number,x:number,y:number,r:number,ry:number,angle:number,j=i,blend=0){
   steam??=brushes()
   c.save()

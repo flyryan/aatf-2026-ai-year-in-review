@@ -1,5 +1,6 @@
 import {type C,type Set,type Point,cover,rect,line,oval,spot,sheet,pen,rand,dissolve,mix,tint,ease,
   sat,pulse,halo,track,sparkle,windowed,brass,focus,edge} from './stage.ts'
+import {emptied} from '../overture/kept.ts'
 
 // Forty-three towers, twenty windows across and fifty floors. In the
 // close shot a room is individually furnished. Farther back we print
@@ -71,6 +72,7 @@ export function glaze(steps=Infinity){
   while(steps-->0&&!glazing.next().done);
 }
 export function forget(){glass=[];glazing=undefined}
+emptied(forget)
 
 function signs(c:C,t:number){
   // A team assembles at a row of lit terminals before the pull-back.

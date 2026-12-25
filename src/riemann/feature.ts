@@ -26,6 +26,7 @@ import {observatory,focus} from './observatory.ts'
 import {letter,preparePaper,releasePaper} from './letter.ts'
 import {captions,stillTime,cuts} from './story.ts'
 import type {PaintBreak} from '../overture/stream.ts'
+import {again,emptied} from '../overture/kept.ts'
 
 export class Riemann{
   private city:Crossing
@@ -34,6 +35,7 @@ export class Riemann{
   private river=new River()
   private pub=new Tavern()
   private still?:number
+  private anew=()=>{this.still=undefined}
   private next=0
   private plates:Plates
   private art:Art
@@ -49,6 +51,7 @@ export class Riemann{
     this.plates=new Plates(art)
     this.art=this.plates.art
     this.c=frame.getContext('2d',{alpha:false})!
+    emptied(me=>{me.still=undefined},this)
   }
   resize(w:number,h:number){
     if(this.frame.width!==w)this.frame.width=w
@@ -190,6 +193,8 @@ export class Riemann{
       const g=flyby(t,v)
       passThrough(c,v,t,g,()=>{
         this.city.draw(c,v,t,g,reduced)
+        // A picture that stands still would keep the flat town.
+        again(this.anew)
         illumination(c,v,t,g)
         flotilla(c,v,t,g)
         riders(c,g,t)

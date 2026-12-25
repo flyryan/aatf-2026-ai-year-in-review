@@ -4,6 +4,7 @@ import {source} from '../overture/plates.ts'
 import {ceremony,flash} from './ceremony.ts'
 import {type V,transform,cameraDistance} from './space.ts'
 import {point,parts,foldProgress} from './fold.ts'
+import {emptied} from '../overture/kept.ts'
 
 const foil='#bf7931'
 type Edges=[left:number,top:number,right:number,bottom:number]
@@ -139,6 +140,7 @@ function origami(c:C,im:HTMLCanvasElement,t:number,angle:number){
 }
 let letter:C|undefined
 let letterReady=false
+emptied(()=>{letter=undefined;letterReady=false})
 export function wedding(s:Set){
   const {t,c,w,h,a,k,x:cx,y:cy}=s
   const f=t-4.8

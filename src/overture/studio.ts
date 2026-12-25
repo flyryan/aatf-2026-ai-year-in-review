@@ -8,6 +8,7 @@ import {drawTumbler} from './tumbler.ts'
 import {rand} from '../stage/math.ts'
 import {decode} from './stream.ts'
 import {whole} from '../stage/whole.ts'
+import {emptied} from './kept.ts'
 
 function pose(t:number,reduced:boolean){
   const rest=t<0, rt=reduced?0:t
@@ -80,6 +81,7 @@ function actor(c:C,p:Paints,desk:Desk,t:number,gx:number,reduced:boolean,poster:
 const tumbler='M-65 0C-62 40 -56 133 -54 164L54 164C56 133 62 40 65 0C65 -17 -65 -17 -65 0Z'
 class LitPaw {
   private q?:C
+  constructor(){emptied(me=>{me.q=undefined},this)}
   private x=0
   private y=0
   private light=0
@@ -142,7 +144,7 @@ export class Studio {
   private requested?:HTMLImageElement
   private p:Paints
   private page:Paper
-  constructor(p:Paints,page:Paper){this.p=p;this.page=page}
+  constructor(p:Paints,page:Paper){this.p=p;this.page=page;emptied(me=>{me.reflection=sheet(320,384)},this)}
   // What he needs to count the terminals. On a phone he only follows them with his eyes.
   *count(w:number,h:number,reduced=false){
     const still=w/h<1.12||reduced

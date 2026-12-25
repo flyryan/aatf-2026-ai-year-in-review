@@ -1,6 +1,7 @@
 import {type C,safari,sheet} from './paint.ts'
 import {held} from './plates.ts'
 import late from './late.json' with {type:'json'}
+import {renewed} from './kept.ts'
 
 // The hosted build carries the URL of a seekable soundtrack. Standalone
 // files, dev previews and frame exports still have the whole film up front.
@@ -147,13 +148,15 @@ function load(shot:Scene,progress?:Progress){
     // Only speculative work can wait. Once the playhead requests this
     // shot, finish the remaining layers without adding time to the seek.
     const pause=()=>shot.progress?Promise.resolve():new Promise<void>(resume=>setTimeout(resume,16))
-    shot.pending=Promise.all([...tasks,fonts]).then(()=>shot.prepare?.(shot.progress?undefined:pause)).then(()=>{
+    const pending=shot.pending=Promise.all([...tasks,fonts]).then(()=>shot.prepare?.(shot.progress?undefined:pause)).then(()=>{
+      // The graphics have stopped meanwhile: see below.
+      if(shot.pending!==pending)return
       shot.ready=true
       shot.progress?.(total,total)
       shot.progress=undefined
     }).catch(error=>{
       failed=true
-      shot.pending=undefined
+      if(shot.pending===pending)shot.pending=undefined
       shot.progress=undefined
       throw error
     })
@@ -161,6 +164,17 @@ function load(shot:Scene,progress?:Progress){
   progress?.(shot.loaded,total)
   return shot.pending
 }
+
+// The browser's graphics process has stopped (kept.ts), and all that the scenes
+// have painted beforehand is empty. Each prepares again: the one on the screen
+// at once, as after a jump, the ones ahead in their own time.
+function unprepare(){
+  for(const shot of scenes)if(shot.prepare){
+    shot.ready=shot.pending=undefined
+    shot.prefetched=false
+  }
+}
+renewed(unprepare)
 
 // Everything a moment needs, for whoever draws it without playing it.
 export const settle=(time:number)=>{
