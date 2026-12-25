@@ -210,14 +210,7 @@ try{
   const place=await page.evaluate(()=>[...document.querySelectorAll('#chapters [data-ending]')].map(b=>[Number(b.dataset.jump),b.textContent]))
   const {start:over,landing:until}=await import('../src/ending/timing.ts')
   assert.deepEqual(place,extra?[[+(lead+over).toFixed(3),'Ending']]:[])
-  if(last==='credits'){
-    await seek(lead+over+until+4)
-    await page.keyboard.press('s')
-    assert.equal(await page.locator('#month').inputValue(),String(place[0][0]))
-    assert.equal(await page.locator('#reader [data-ending] button').count(),2)
-    await page.locator('#notes #close').click()
-  }
-  for(const [t,name] of [...starts,...place]){
+  const sources=async([t,name])=>{
     await seek(t+.1)
     await page.keyboard.press('s')
     await page.locator('#notes').waitFor({state:'visible'})
@@ -225,6 +218,7 @@ try{
     assert.ok(await page.locator('[data-sources="'+t+'"]').isVisible())
     await page.locator('#notes #close').click()
   }
+  for(const month of starts)await sources(month)
   // The interview now plays only in the Riemann sequence. A jump to
   // the end of the October 6 shot should continue straight into October 7.
   if(starts.some(([,name])=>name==='October')){
@@ -450,6 +444,15 @@ try{
     const {channels}=await sharp(await page.locator('#theater').screenshot()).stats()
     assert.ok(Math.max(...channels.map(c=>c.stdev))>4,'Nothing to see in the last second')
     if(!offline)assert.ok((await ending()).length>12)
+    // Not before December has been seen: until then nothing of the ending may have loaded.
+    await sources(place[0])
+    if(last==='credits'){
+      await seek(lead+over+until+4)
+      await page.keyboard.press('s')
+      assert.equal(await page.locator('#month').inputValue(),String(place[0][0]))
+      assert.equal(await page.locator('#reader [data-ending] button').count(),2)
+      await page.locator('#notes #close').click()
+    }
     // Somebody jumps on, and back again before the first place stands. The film goes on from there.
     if(last==='credits'){
       const [on,back]=[part.films+5,part.snow+3].map(t=>lead+start+landing+t)
