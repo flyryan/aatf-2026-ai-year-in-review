@@ -43,12 +43,15 @@ export class Ending{
   private last=0
   private away?:number
   private hurrying=false
+  // The dark hall is drawn, and the morning is still on its way.
+  private dark=false
   // The size the film below was last set to.
   private small=''
   // `cues` is the player's own list for screen readers, on its own clock, `ahead` of
   // the film's. Each scene brings its lines along when it is built.
   static async load(screen:HTMLCanvasElement,cues:[number,string][]=[],ahead=0){
     const film=new Ending(screen,await December.load(screen),'credits',cues,ahead)
+    film.small=''
     if(master)await film.everything()
     return film
   }
@@ -59,6 +62,9 @@ export class Ending{
   private readonly broken=new Set<string>()
   constructor(private readonly screen:HTMLCanvasElement,private readonly december:December,private readonly until:'landing'|'credits'='credits',private readonly cues:[number,string][]=[],private readonly ahead=0){
     this.page=sheet(screen,'landing')
+    // Whoever is already watching has the film in its size. To set it again would wipe the
+    // picture that he still sees while the ending comes.
+    this.small=screen.width+'x'+screen.height
     this.over=ends[until];this.lands=until==='credits'?landing:Infinity
   }
   get playset(){return this.december.playset}
@@ -125,7 +131,7 @@ export class Ending{
   }
   frameAt(time:number,low=false){
     if(this.away===time)return
-    this.away=undefined;this.last=time
+    this.away=undefined;this.last=time;this.dark=false
     if(!this.there())void this.hurry()
     const t=time-start
     this.page.hidden=!(t>=0&&t<this.lands)
@@ -142,10 +148,10 @@ export class Ending{
     return t<this.lands?!!this.first&&!this.warming:!!this.credits?.whole(Math.min(t,duration)-landing)
   }
   private there(){return this.stands(this.last)}
-  // The player holds the film until a moment stands.
-  async arrive(when:()=>number){
-    while(!this.stands(when())){
-      this.last=when();await this.hurry()
+  // The player holds the film until a moment stands, or until nobody wants it any more.
+  async arrive(when:()=>number|undefined){
+    for(let t=when();t!==undefined&&!this.stands(t);t=when()){
+      this.last=t;await this.hurry()
       await new Promise(go=>setTimeout(go,4))
     }
   }
@@ -175,8 +181,15 @@ export class Ending{
     if(!this.credits)return false
     const there=this.there()
     if(!there)void this.hurry()
+    // The hall itself comes first, and tries out its lens on this same canvas. Nobody sees
+    // that: the picture from before the jump stays until then.
+    const hall=there||this.credits.whole(-begin)
+    if(!hall&&this.stage!.hidden)return false
     this.page.hidden=true;this.stage!.hidden=false
-    this.credits.frameAt(duration-landing+Math.max(0,seconds))
+    // Then it is dark until the morning, and nothing in it moves. Once is enough: without a
+    // graphics card every further picture would hold up the morning for most of a second.
+    if(there||!hall||!this.dark)this.credits.frameAt(duration-landing+Math.max(0,seconds))
+    this.dark=hall&&!there
     return there
   }
   // A station of its own in the hall that is already there. Afterwards the
@@ -185,11 +198,17 @@ export class Ending{
   async visit(make:Make,onStep?:(done:number)=>void):Promise<Visit&{leave():Promise<void>}>{
     this.page.hidden=true;this.reel;this.stage!.hidden=false
     this.away=this.last
-    const v=await this.reel.visit(make,onStep)
+    const v=await this.reel.visit(make,onStep).catch(e=>{
+      // Left before the hall was open, or it can't be built: the morning has to come back.
+      if(this.away!==undefined){this.away=undefined;this.frameAt(this.last)}
+      throw e
+    })
     return {draw:v.draw,leave:async()=>{
       v.leave()
       if(this.away===undefined)return
-      this.away=undefined;await this.credits?.ready(duration-landing)
+      // Only until somebody jumps somewhere else.
+      const end=this.away;this.away=undefined
+      await this.arrive(()=>this.last===end?end:undefined)
     }}
   }
   // Which canvas holds the picture now.
