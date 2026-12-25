@@ -94,7 +94,7 @@ test('December holds the pictures of one scene, or of two that follow each other
   }
   assert.equal(open.size,0)
 })
-for(const [name,from,to,keys,draw] of scenes)for(const [when,moment] of [['while its pictures are unpacked',from-1],['in the middle of it',from+.06]])
+for(const [name,from,to,keys,draw] of scenes)for(const [when,moment] of [['while its pictures are unpacked',from-1],['as it begins',from-.2],['in the middle of it',from+.06]])
   test(name+' is whole again after the browser lost its graphics process '+when,async()=>{
     open.clear();const art=painting(),c=paper(1920,1080).getContext('2d'),update=unpack(art)
     let lost=0,back=0
@@ -103,11 +103,12 @@ for(const [name,from,to,keys,draw] of scenes)for(const [when,moment] of [['while
       if(lost&&!back&&t>=lost+.4){back=t;tell('webglcontextrestored')}
       if(t>=from){
         drawn.clear();draw(stage(c,1920,1080,t,art))
-        // The layers wait for the next process: to cut them reads a canvas back.
-        const blank=[...drawn].filter(im=>empty(im)&&(im instanceof Bitmap||back&&im.width===1450))
+        // Until the next process is there, the layers are drawn from the files.
+        const blank=[...drawn].filter(im=>(empty(im)||lost&&!back&&'card' in im)&&(im instanceof Bitmap||im.width===1450))
         assert.equal(blank.length,0,t-from+': '+blank.map(im=>im.of?.key??'a layer of Skunky'))
       }
-      if(lost&&!back&&moment>from)assert.equal(reads,0)
+      // To cut them reads a canvas back, and that would hold up the page.
+      if(lost&&!back)assert.equal(reads,0,'a canvas was read '+(t-from)+' after the start')
       update(t);await new Promise(setImmediate)
     }
     assert.ok(back);update(to+30);assert.equal(open.size,0)

@@ -12,7 +12,7 @@ import {headline} from './captions.ts'
 import {freeze} from './cards.ts'
 import {assets as bench,shots as opening,drawWorkshop} from './workshop/index.ts'
 import {assets as crossing,shots as middle,drawCrossing} from './crossing/index.ts'
-import {assets as sprint,shots as ending,drawFinale,leaveCity} from './finale/index.ts'
+import {assets as sprint,shots as ending,drawFinale,leaveCity,clearCourse} from './finale/index.ts'
 import {unpack} from './crossing/exchange.ts'
 import {prepareWhirl,releaseWhirl} from './finale/whirl.ts'
 import {warmStar,clearStar} from './finale/star.ts'
@@ -78,6 +78,12 @@ export class November{
     if(t>=at.kepler-2.4&&t<at.orbit+.2)warmStar()
     else clearStar()
   }
+  // For a jump forwards out of November. Its own frames see to every other way out.
+  leave(){
+    if(this.inFeature)this.feature.dispose()
+    this.inFeature=false
+    clearCourse()
+  }
   frameAt(time:number,low=false){
     const t=time-start,{width:w,height:h}=this.canvas,c=this.c
     const picture=low?freeze(t):t,s=stageTime(picture)
@@ -87,6 +93,7 @@ export class November{
     if(live&&!this.inFeature)this.feature.resize(w,h)
     if(!live&&this.inFeature)this.feature.dispose()
     this.inFeature=live
+    if(t<at.unforced)clearCourse()
     if(t<0){
       this.joining=t>=-1
       this.previous.frameAt(time,low)
