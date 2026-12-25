@@ -14,6 +14,16 @@ const {SIZE='1280x720',VENDOR='',LOW='',STEP='1.7',FROM='0',TO=''}=process.env,[
 const cels=Object.fromEntries(readdirSync('public',{recursive:true}).filter(f=>/\.(webp|jpg)$/.test(f)).map(f=>[f,['0',1000]]))
 const place=url=>'public/'+url.replace(/^\.\//,'').replace(/\?.*/,'')
 console.log=(say=>(...a)=>String(a[0]).startsWith('THREE.')?undefined:say(...a))(console.log)
+// A scene that can't be built only says so, something else stands in its place, and the film goes
+// on. So whatever the film reports by itself makes the test fail in which it was said.
+const told=new Map
+for(const how of ['error','warn'])console[how]=(say=>(...a)=>{
+  const what=a.map(x=>x?.stack?.split('\n').slice(0,6).join('\n')??String(x)).join(' ')
+  told.set(what,(told.get(what)??0)+1);say(...a)
+})(console[how])
+test.afterEach(()=>{const all=[...told];told.clear();assert.ok(!all.length,'the film reports:\n'+all.map(([what,n])=>n+' times: '+what).join('\n'))})
+// The release's own list has the drawn logos too.
+for(const f of readdirSync('public',{recursive:true}))if(f.endsWith('.svg'))cels[f]=['0',1000]
 browser(async at=>{const {width,height}=await sharp(typeof at==='string'?place(at):Buffer.from(await at.arrayBuffer())).metadata();return [width,height]},{vendor:VENDOR,meta:{'film-rewind':'','film-audio':'none','film-cels':JSON.stringify(cels)}})
 innerWidth=w;innerHeight=h
 globalThis.fetch=async url=>{const from=new Response(readFileSync(place(String(url).replace('http://film/','')))),blob=await from.clone().blob();return Object.assign(from,{blob:async()=>Object.assign(blob,{address:String(url)})})}
