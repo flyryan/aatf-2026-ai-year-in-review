@@ -36,13 +36,18 @@ class Sound extends Node{
     if(this.currentTime>=this.breaks)this.fail()
   }
 }
-let now=0,frames=new Map(),timers=new Map(),sound,ids=0
+let now=0,frames=new Map(),timers=new Map(),sound,ids=0,dialog=null,awake=0
 const elements=new Map(),get=id=>elements.get(id)??elements.set(id,new Node()).get(id)
 const page=Object.assign(new Node(),{body:new Node(),hidden:false,fullscreenEnabled:false,getElementById:get,createElement:()=>new Node(),querySelectorAll:()=>[],
-  querySelector:s=>s.includes('film-audio')?{content:'score.m4a'}:s==='.invitation'?get(s):null})
+  querySelector:s=>s.includes('film-audio')?{content:'score.m4a'}:s==='.invitation'?get(s):s==='dialog[open]'?dialog:null})
 Object.assign(globalThis,{document:page,location:{search:'',hash:'#t=3'},devicePixelRatio:1,matchMedia:()=>Object.assign(new Node(),{matches:false}),
   Audio:function(){return sound},HTMLButtonElement:Node,requestAnimationFrame:f=>{frames.set(++ids,f);return ids},cancelAnimationFrame:id=>frames.delete(id)})
 performance.now=()=>now
+// One lock on the screen for as long as the film plays.
+Object.defineProperty(globalThis.navigator,'wakeLock',{value:{async request(){
+  let held=true;awake++
+  return Object.assign(new EventTarget(),{async release(){if(held){held=false;awake--}}})
+}}})
 let asked=0,speed=Infinity
 // Bytes arrive at so many a second of the test's own clock.
 const body=()=>{
@@ -56,7 +61,7 @@ const body=()=>{
 globalThis.fetch=async()=>{asked++;if(!sound.online)throw new TypeError('no connection');return {ok:true,body:body()}}
 
 async function start(t){
-  speed=Infinity;sound=new Sound();frames=new Map();timers=new Map();elements.clear();page.body=new Node()
+  speed=Infinity;sound=new Sound();frames=new Map();timers=new Map();elements.clear();page.body=new Node();awake=0
   globalThis.window=Object.assign(new Node(),{document:page,navigator:{maxTouchPoints:0},setTimeout:(f,ms=0)=>{timers.set(++ids,[now+ms,f]);return ids},clearTimeout:id=>timers.delete(id)})
   globalThis.clearTimeout=globalThis.window.clearTimeout
   const {player}=await import((process.env.PLAYER??'../src/overture/player.ts')+'?'+encodeURIComponent(t.name))
@@ -198,6 +203,25 @@ test('a call or a headset still stops the film, every time',async t=>{
     assert.equal(view.state(),'paused');assert.equal(sound.paused,true);assert.ok(view.at()-at<.05)
   }
 })
+test('a headset starts the film again as well, and the screen stays awake only while it plays',async t=>{
+  const view=await start(t);assert.equal(awake,0)
+  for(let i=0;i<3;i++){
+    const from=view.at();sound.play();await view.run(1,together(view))
+    assert.equal(view.state(),'playing');assert.ok(view.at()>from+.9);assert.equal(frames.size,1);assert.equal(awake,1)
+    sound.pause();await view.run(.5)
+    assert.equal(view.state(),'paused');assert.equal(frames.size,0);assert.equal(awake,0)
+  }
+  // Two quick presses: whatever the last one said holds.
+  sound.play();sound.pause();await view.run(.5);assert.equal(view.state(),'paused');assert.equal(sound.paused,true);assert.equal(awake,0)
+})
+test('behind an open dialog a headset starts nothing, neither picture nor sound',async t=>{
+  const view=await start(t);t.after(()=>{dialog=null})
+  const at=view.at();dialog={};sound.play();await view.run(1)
+  assert.equal(view.state(),'paused');assert.equal(sound.paused,true);assert.equal(view.at(),at);assert.equal(awake,0)
+  dialog=null;sound.play();await view.run(1);assert.equal(view.state(),'playing')
+  // What stops from outside stops, dialog or not.
+  dialog={};sound.pause();await view.run(.5);assert.equal(view.state(),'paused');assert.equal(awake,0)
+})
 test('Play fetches a sound that had failed before it',async t=>{
   const view=await start(t);sound.fail();await view.run(.1)
   get('play').onclick();assert.equal(sound.loads,1,'an iPhone only allows it within the tap')
@@ -213,4 +237,14 @@ test('a refusal asks for a tap, but never stops a film that already runs in sile
   sound.allowed=true;await view.press('play');sound.whole=false;sound.fail();await view.run(8)
   sound.whole=true;sound.allowed=false;const at=view.at();await view.run(25)
   assert.equal(view.state(),'playing');assert.ok(view.at()-at>24)
+})
+// The last one: its scene stays on the list of the loader, which all of them share.
+test('a scene that still loads holds sound and picture, and is not taken for a stop from outside',async t=>{
+  const {scene}=await import('../src/overture/stream.ts')
+  let ready;scene(150,[],()=>new Promise(go=>{ready=go}))
+  const view=await start(t);await view.press('play');await view.run(1)
+  get('position').value='160';get('position').dispatchEvent(new Event('input'));await view.run(2)
+  assert.equal(sound.paused,true);assert.equal(view.state(),'playing');assert.ok(view.at()<5);assert.equal(awake,1)
+  ready();await view.run(1,together(view))
+  assert.equal(view.state(),'playing');assert.equal(sound.paused,false);assert.ok(view.at()>160.8&&view.at()<161.1);assert.equal(awake,1)
 })
