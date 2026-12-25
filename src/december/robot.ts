@@ -3,23 +3,28 @@ import {type C,type Set,type Point,bench,camera,locate,dissolve,line,pen,spot,re
 import {type Project,box,plane,lens,transform,seamless,faces} from './space.ts'
 import {lab} from '../november/finale/lab.ts'
 
-// One arm shuts the block away. With all three drawers closed nothing in
+// One arm sets the block down, goes over the front and pushes the drawer
+// shut with its open jaws. With all three drawers closed nothing in
 // view gives the answer. A second arm has to remember it, take hold of the
 // right handle and pull. Its jaws and that handle share a contact frame.
 export const rest=136,pull=150
 // The runners stop the drawer while its back is still behind the cabinet's
 // face. Front, sides, floor and back stay one box at every distance.
 export const reach=178,deep=214,mouth=3
+// How far a front's face is ahead of `out`, and where the open jaws press on
+// it, one on each side of the handle.
+export const face=19,press=160
 export function pose(t:number){
-  const away=ease(1.5,2.62,t)
   const out=reach*(ease(.08,.8,t)-ease(1.72,2.21,t)+ease(4.03,4.63,t))
   const leave=ease(4.92,5.55,t)
   const drop=1-ease(.42,1.06,t)
   const store={
-    x:track(t,[[0,96],[1.02,0],[1.5,0],[2.62,310]]),
-    y:rest-560*drop-1080*away*away,z:out-86,
-    grip:1-.32*ease(1.27,1.43,t)-.5*away
+    x:track(t,[[0,96],[1.02,0],[2.26,0],[2.74,310]]),
+    y:track(t,[[1.36,rest],[1.55,24],[1.6,24],[1.74,press],[2.22,press],[2.74,press-1110,-3400]])-560*drop,
+    z:out+track(t,[[1.43,-86],[1.66,face+7]]),
+    grip:1-.32*ease(1.27,1.43,t)
   }
+  const touch=windowed(t,1.62,1.74,2.21,2.3)
   const down=ease(3.29,3.86,t)
   const seek={
     x:track(t,[[2.4,-300],[2.98,-235],[3.17,-229,60],[3.62,0]]),
@@ -27,7 +32,7 @@ export function pose(t:number){
     z:track(t,[[2.4,70],[3.3,84],[3.86,33]])+(t<3.9?0:out)+70*leave,
     grip:.24+.76*windowed(t,3.86,4.02,4.7,4.88)
   }
-  return {out,store,seek,recall:ease(3.05,3.3,t),fly:ease(5.16,6.52,t)}
+  return {out,store,touch,seek,recall:ease(3.05,3.3,t),fly:ease(5.16,6.52,t)}
 }
 function gripper(c:C,p:Project,{x,y,z,grip:shut}:{x:number,y:number,z:number,grip:number},recall=-1){
   const [u,v]=p(x,y,z)
@@ -144,7 +149,7 @@ export function drawer(c:C,p:Project,i:number,out:number,inside?:()=>void){
     inside?.()
   })
 }
-function front(c:C,p:Project,i:number,out:number){
+function front(c:C,p:Project,i:number,out:number,touch=0){
   const x=i*235,z=out+10
   const face=box(c,p,x-110,98,z+9,220,104,20,['#f1b869','#c47535','#8a482b'],'#ffc886','#452f2b',3)
   // Bead, screws and the shadow of the handle lie flat on the wood. They
@@ -155,6 +160,8 @@ function front(c:C,p:Project,i:number,out:number){
     c.save();seamless(c,a,b,d,220,104)
     for(const u of [-88,88])bolt(c,110+u,pull-99,5,.8)
     spot(c,110,pull-98+19,72,25,'#2b1418c4','#2b141800')
+    // The jaws of the first arm darken the wood they press on.
+    if(touch>0)dissolve(c,touch,()=>{for(const a of [-80,80])spot(c,110+a+4,press-98-20,34,56,'#2b1418d8','#2b141800')})
     c.restore()
   }
   // All three handles match. A bar stands clear of each front on two posts,
@@ -204,7 +211,7 @@ export function block(c:C,p:Project,x:number,y:number,z:number,glow:number){
 }
 export function robot(s:Set){
   const {w,h,c,t,k,a}=s
-  const {out,store,seek,recall,fly}=pose(t)
+  const {out,store,touch,seek,recall,fly}=pose(t)
   const entry=ease(-.04,.77,t)
   if(entry<1)lab(c,w,h,340+t,a)
   if(t<=0)return
@@ -247,11 +254,14 @@ export function robot(s:Set){
   // The lid overhangs the drawers and covers everything below it. Whatever
   // hangs from an arm is in front of the lid and behind the drawer's face.
   const clear=out>60
-  if(!clear)front(c,p,0,out)
+  if(!clear)front(c,p,0,out,touch)
   lid()
   if(hanging)block(c,p,store.x,y,z,glow)
-  if(t<2.75)gripper(c,p,store)
-  if(clear)front(c,p,0,out)
+  // Once it is over the front edge, the arm is on our side of the drawer.
+  const over=store.z>out+face
+  if(!over)gripper(c,p,store)
+  if(clear)front(c,p,0,out,touch)
+  if(over&&t<2.78)gripper(c,p,store)
   if(t>2.38&&t<5.56)gripper(c,p,seek,recall)
   c.restore()
   if(entry<1){

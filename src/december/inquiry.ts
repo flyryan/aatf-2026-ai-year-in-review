@@ -1,5 +1,5 @@
 import {type Set,type C,TAU,edge,brass,pearl,cyan,gold,paint,line,text,tint,oval,rect,dissolve,
-  halo,sparkle,specks,enamel,spot,bench,camera,locate,bolt,pulse,ease,mix,rand} from './stage.ts'
+  halo,sparkle,specks,enamel,spot,bench,camera,locate,bolt,pulse,ease,mix,rand,track} from './stage.ts'
 import {sky,figure,label,berths,progress,flare,names} from './genome.ts'
 import {study,descend,down} from './oversight.ts'
 import {at} from './timing.ts'
@@ -32,6 +32,19 @@ function glass(c:C,t:number){
 export const order=[0,1,2]
 export const arrival=(i:number)=>4.92+i*.24
 export const landing=.86,drop=7.4
+// The scissors hang below the drawer. Their card comes up on our side of it,
+// clear of the front edge and of the card next to it, and then drops in.
+export const over=.57,lip=-36
+export function flight(i:number,t:number,z:number){
+  const [bx,by,k]=berths[i],from=arrival(i),knock=5*pulse(t,from+landing+.04,.06)
+  const u=ease(from,from+(i===2?over:landing),t)
+  const angle=(1-u)*u*(i-1)*.7+(i-1)*.03*u,rest=-246+246*i
+  const common={u,angle,m:mix(k,.68,u),grow:mix(1.5,1,u)}
+  if(i===2)return {...common,ahead:t<from+over,
+    X:track(t,[[from,bx/z],[from+.46,rest+36],[from+over+.03,rest+36],[from+landing,rest]]),
+    Y:track(t,[[from,by/z],[from+over,-200],[from+landing,-146,260]])+knock}
+  return {...common,ahead:false,X:mix(bx/z,rest,u),Y:mix(by/z,-146,u)-120*Math.sin(Math.PI*u)*(1-.4*i)+knock}
+}
 function card(c:C,i:number,t:number,face=1){
   const w=262,h=236
   rect(c,-w/2,-h/2,w,h,12,tint(c,0,-h/2,0,h/2,'#12324c','#0b2136','#081829'),3.4,'#e9b765')
@@ -64,7 +77,16 @@ function front(c:C){
   rect(c,-262,4,524,62,7,brass(c,-6,74),2.4,edge)
   text(c,'Claude Conjectures',0,48,45,edge,'900 Gotham','center',500)
 }
-function assay(c:C,t:number){
+// The pipette sits on the end of a long steel tube that reaches in from
+// beyond the top right corner, past the words on the card. `far` is how much
+// of a way that is: to the top of the frame or to its side, whichever is less.
+export const lean=.46
+export const beyond=({w,x,y,k}:{w:number,x:number,y:number,k:number})=>40+Math.min(
+  ((y/k/.9+196)/.94-60)/Math.cos(lean),(((w-x)/k/.9-206)/.94-54)/Math.sin(lean))
+export const pipette=(t:number,far:number)=>t<7.3?
+  track(t,[[6.04,far],[6.58,235,-620],[6.95,0]]):
+  track(t,[[7.72,0],[8.2,235,820],[8.8,far,2600]])
+function assay(c:C,t:number,far:number){
   // One drop, one answer. This is the experiment the grants pay for.
   const fall=ease(7.02,drop,t),lit=ease(drop-.02,drop+.4,t)
   c.save();c.translate(0,0);glass(c,t)
@@ -76,13 +98,15 @@ function assay(c:C,t:number){
       if(u>0&&u<1)dissolve(c,1-u,()=>paint(c,'M-'+(170*u)+' 22A'+(170*u)+' '+(43*u)+' 0 1 0 '+(170*u)+' 22A'+(170*u)+' '+(43*u)+' 0 1 0 -'+(170*u)+' 22Z',null,4,'#d8ffe6'))
     }
   })
-  if(t>6.4){
-    const dip=ease(6.42,6.95,t)-ease(7.72,8.3,t)
-    c.save();c.translate(54,-60-260*(1-dip));c.rotate(.3)
+  const back=pipette(t,far)
+  if(back<far){
+    c.save();c.translate(54,-60);c.rotate(lean);c.translate(0,-back)
+    rect(c,-6,-268-2*far,12,2*far+8,3,tint(c,-6,0,6,0,'#51707b','#e4efe4','#8aa3a5','#2c4351'),2.4,edge)
     rect(c,-9,-250,18,196,6,tint(c,-9,0,9,0,'#d8fff6cc','#7fc9cf88','#e9fffbcc'),2.6,edge)
     rect(c,-7,-150,14,94,4,'#4fe08fcc')
     paint(c,'M-9 -54L-3.5 -4H3.5L9 -54Z','#bff5ecaa',2.4,edge)
     rect(c,-14,-268,28,30,8,brass(c,-268,-238),2.6,edge)
+    rect(c,-10,-284,20,16,4,brass(c,-284,-268),2.4,edge)
     c.restore()
     if(fall>0&&fall<1)oval(c,54,mix(-56,24,fall*fall),7,10,'#7affb0',0,2,'#1f6d4b')
   }
@@ -102,25 +126,24 @@ function catalog(s:Set){
   c.save()
   locate(s,z,-22*last,-12+92*last*z)
   if(down>0)dissolve(c,down,()=>{c.save();c.translate(0,-10);drawer(c,t);c.restore()})
-  for(const i of [2,1,0]){
-    const [bx,by,k]=berths[i],u=ease(arrival(i),arrival(i)+landing,t),seen=progress(i,t)
-    if(seen<=0)continue
-    const knock=pulse(t,arrival(i)+landing+.04,.06)
-    const X=mix(bx/z,-246+246*i,u),Y=mix(by/z,-146,u)-120*Math.sin(Math.PI*u)*(1-.4*i)+5*knock
+  const find=(i:number,near:boolean)=>{
+    const {X,Y,angle,u,m,grow,ahead}=flight(i,t,z),seen=progress(i,t)
+    if(seen<=0||ahead!==near)return
     c.save();c.translate(X,Y)
-    c.rotate((1-u)*u*(i-1)*.7+(i-1)*.03*u)
+    c.rotate(angle)
     if(u<1)dissolve(c,1-ease(.1,.42,u),()=>{
-      const m=mix(k,.68,u)
       halo(c,0,0,250*m*flare(i,t),150*m*flare(i,t),'gold')
       c.save();c.scale(m,m);figure(c,i,t,seen);c.restore()
       label(c,i,ease(.82,1,seen),[78,142,138][i])
     })
-    if(u>.1)dissolve(c,ease(.1,.42,u),()=>{const m=mix(1.5,1,u);c.scale(m,m);card(c,i,t)})
+    if(u>.1)dissolve(c,ease(.1,.42,u),()=>{c.scale(grow,grow);card(c,i,t)})
     c.restore()
   }
+  for(const i of [2,1,0])find(i,false)
+  if(down>0)dissolve(c,down,()=>{c.save();c.translate(0,-10);front(c);c.restore()})
+  find(2,true)
   if(down>0)dissolve(c,down,()=>{
-    c.save();c.translate(0,-10);front(c);c.restore()
-    c.save();c.translate(206,196);c.scale(.94,.94);assay(c,t);c.restore()
+    c.save();c.translate(206,196);c.scale(.94,.94);assay(c,t,beyond(s));c.restore()
   })
   specks(c,t,19)
   c.restore()
