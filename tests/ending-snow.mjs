@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {at,tap,command,deep,drawn,fur,hands,minutes,quiet,swung,wrote} from '../src/ending/snow/times.ts'
 import {strikes,enter} from '../src/may/timing.ts'
 import {position} from '../src/may/keyboard.ts'
-import {Space,wide,tall,limb,pose} from '../src/ending/snow/space.ts'
+import {Space,wide,tall,limb,pose,capsHigh,ground as plane} from '../src/ending/snow/space.ts'
 import {hallFlake,ground,reach,few,touch} from '../src/ending/snow/fall.ts'
 import {readFileSync} from 'node:fs'
 import {hits} from '../src/ending/music/arrive.ts'
@@ -11,7 +11,7 @@ import {cues,layout,noseAt,passed} from '../src/ending/music/place.ts'
 import {lasts} from '../src/ending/timing.ts'
 import {moment} from '../src/ending/world/moment.ts'
 import {count,passes,place,track} from '../src/ending/snow/prints.ts'
-import {shot} from '../src/ending/snow/layers.ts'
+import {lying,shot} from '../src/ending/snow/layers.ts'
 import study from '../src/ending/snow/study.json' with {type:'json'}
 
 const near=(a,b,most,what)=>assert.ok(Math.abs(a-b)<=most,`${what}: ${a} is not ${b}`)
@@ -87,6 +87,21 @@ test('the drawing stands before the fur, and the fur comes before the desk',()=>
     for(const o of list)if(!o.as)assert.ok(fur(o.comes,from)>from,'a sheet of the room comes before him')
     // Seen from the side, his parts may not drift apart.
     const him=list.filter(o=>o.as==='fur'||o.as==='gold').map(o=>o.far);assert.ok(Math.max(...him)-Math.min(...him)<.01)
+  }
+})
+// The painted keys come where the lines were. A sheet that slides in out of the depth
+// showed a second keyboard beside the first.
+test('the painted keyboard lies on the lines until they are gone, and never cuts the monitor',()=>{
+  const skin={of:[0,0,1,1]},far=(u,v)=>1/(plane[0]*u+plane[1]*(v+capsHigh)+plane[2])
+  for(const window of [wide,tall]){
+    const s=new Space(window),list=shot({live:{skins:{near:skin,far:skin,head:skin,caps:skin,screen:skin}}},window===tall),keys=list.filter(o=>o.desk),monitor=list.find(o=>o.order===22)
+    assert.equal(keys.length,2)
+    for(const [u,v] of [[280,450],[520,455],[640,366],[740,420],[400,540]])assert.ok(s.over(u,v,capsHigh).distanceTo(s.at(u,v,far(u,v)))<1e-6)
+    // The lines are gone at 21.15. Until then no key is an inch beside its own.
+    for(let t=keys[0].comes;t<21.15;t+=.01)for(const [u,v] of [[280,450],[640,366],[400,540]])assert.ok(s.at(u,v,1+(far(u,v)-1)*lying(t)).distanceTo(s.over(u,v,capsHigh))<.03,'at '+t)
+    // Its far corner, against the monitor that is still coming.
+    for(let t=monitor.comes;t<24;t+=.01){const x=Math.min(1,(t-monitor.comes)/1.15);assert.ok(monitor.far+1.05*(1-x)**3.2>1+(far(640,366)-1)*lying(t),'they cross at '+t)}
+    assert.equal(lying(22.55),0)
   }
 })
 // Between prints the way is drawn wider. At a print it goes through the marks.

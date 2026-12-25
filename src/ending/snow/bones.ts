@@ -5,7 +5,7 @@ import {keyboard,weight} from '../../may/keyboard.ts'
 import {sat} from '../../stage/math.ts'
 import {lighting} from '../world/air.ts'
 import {lit,noise} from '../world/glsl.ts'
-import {type Limb,type Space,desk,limb,pose} from './space.ts'
+import {type Limb,type Space,capsHigh,desk,limb,pose} from './space.ts'
 import caps from './keys.json' with {type:'json'}
 
 // What the study taught: which parts turn, and where. The bones hang on the
@@ -151,7 +151,7 @@ export class Board{
         const x=key.width===115?533.4:key.x,y=key.width===115?464:key.y
         if(Math.hypot(mx-x,(my-y)*1.4)<(key.width>20?26:8.6)&&!slot)slot=j+1
       })
-      const high=flat?0:5.4,born=from(mx,my)
+      const high=flat?0:capsHigh,born=from(mx,my)
       const top=cap.map(([u,v])=>space.over(u,v,high).clone())
       top.forEach((v,j)=>put(v,top[(j+1)%4],1,1,slot,born+.05*j,flat?.35:1))
       if(flat)return

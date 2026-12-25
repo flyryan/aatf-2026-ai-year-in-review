@@ -36,6 +36,12 @@ export function tip(t:number,phone:boolean){
   const h=k[i+1][0]-k[i][0],x=(t-k[i][0])/h,slope=(j:number)=>j<=0?0:j>=n?(k[n][1]-k[n-1][1])/(k[n][0]-k[n-1][0]):(k[j+1][1]-k[j-1][1])/(k[j+1][0]-k[j-1][0])
   return k[i][1]*(1+2*x)*(1-x)**2+k[i+1][1]*x*x*(3-2*x)+h*x*(1-x)*(slope(i)*(1-x)-slope(i+1)*x)
 }
+// Whether a place is in the picture: 0 outside, 1 once it is well inside its edges.
+export function inside({position,target,fov}:View,ratio:number,at:Vector3){
+  const eye=new Vector3(...position),ahead=new Vector3(...target).sub(eye).normalize(),right=ahead.clone().cross(new Vector3(0,1,0)).normalize(),up=right.clone().cross(ahead)
+  const to=at.clone().sub(eye),far=to.dot(ahead),half=Math.tan(fov*Math.PI/360)*far
+  return far<=0?0:smooth(0,.4,1-Math.max(Math.abs(to.dot(right))/half/ratio,Math.abs(to.dot(up))/half))
+}
 interface Art{maps:Record<typeof names[number]|'page'|'wax'|'through'|'ink'|'light',Texture>}
 
 class Room{
@@ -191,7 +197,12 @@ class Room{
     const slow=this.rest-6,ran=gone+.35*o,held=ran>slow?slow+6*(1-Math.exp(-(ran-slow)/6)):ran,end=mix(held,l.length,sat((t-12)/2.4)**1.5)
     const gold=smooth(7.2,14.5,t)*.96
     l.set(end,-wet,gold,1);l.root.visible=end>0;this.ink!.set(end+wet,0,gold,1);this.ink!.root.visible=o>0
-    if(end>0&&end<l.length-.05)kit.lights.spark(l.at(end).add(new Vector3(0,.05,0)),[1.6*smooth(.4,1.3,o),.18*smooth(.4,1.3,o),.07*smooth(.4,1.3,o)],mix(.3,1.1,smooth(.5,2,o)))
+    if(end>0&&end<l.length-.05){
+      // The dark panes mirror its light. While the tip runs past beside us, outside of the
+      // picture, a red ball would hang in the glass and nobody could say where it is from.
+      const tip=l.at(end),glow=smooth(.4,1.3,o)*inside(v,f.w/f.h,tip)
+      if(glow>0)kit.lights.spark(tip.add(new Vector3(0,.05,0)),[1.6*glow,.18*glow,.07*glow],mix(.3,1.1,smooth(.5,2,o)))
+    }
     // Glass.
     const open=smooth(when.open,when.opened,t),thick=mix(.004,.027,smooth(3.6,5.6,early)),edge=mix(.0,.55,smooth(2.6,5,early))+.35*open
     names.forEach((n,i)=>{const z=(i-(i<2?2:1))*thick,r=sheets[n]!.root.position,[ax,az]=apart[n];r.x=(phone?upright[n]:ax)*open;r.z=mix(z,az*(phone?.8:1),open);sheets[n]!.set(1,edge,smooth(2.4,5,early))})

@@ -18,12 +18,13 @@ Object.assign(globalThis,{innerWidth:1280,innerHeight:720,location:{search:''},P
   document:{baseURI:'http://film/',createElement:canvas,querySelector:()=>null,getElementById:()=>null,querySelectorAll:()=>[],fonts:{load:async()=>[]}},
   Image:class{naturalWidth=64;naturalHeight=32;decode(){return Promise.resolve()}},
   createImageBitmap:async(image,x,y,w,h)=>{const b={y,h,open:true,close(){this.open=false}};cuts.push(b);return b}})
-const server=await createServer({server:{middlewareMode:true,hmr:false,watch:null},appType:'custom',optimizeDeps:{noDiscovery:true,include:[]},logLevel:'error'})
+const server=await createServer({server:{middlewareMode:true,hmr:false,watch:{ignored:['**']}},appType:'custom',optimizeDeps:{noDiscovery:true,include:[]},logLevel:'error'})
 test.after(()=>server.close())
 const load=p=>server.ssrLoadModule(p)
 const T=await load('three'),{air}=await load('/src/ending/world/air.ts'),{Lights}=await load('/src/ending/world/light.ts')
 // All of them before the first test: the server closes after the last one that is known.
-const {make}=await load('/src/ending/open/index.ts')
+const {make,inside}=await load('/src/ending/open/index.ts')
+const year=Object.assign({},...await Promise.all(['city','days','moves','time','count','numbers'].map(n=>load('/src/ending/year/'+n+'.ts'))))
 const {line}=await load('/src/ending/world/line.ts'),{script,scripting}=await load('/src/ending/world/hand.ts'),{send}=await load('/src/ending/world/send.ts')
 const {Credits}=await load('/src/ending/credits.ts'),{Ending}=await load('/src/ending/reel.ts'),{wants}=await load('/src/ending/join.ts')
 // The rewind before the film, by which the player's clock is ahead. This page has none.
@@ -182,6 +183,52 @@ test('open leaves time to read: each statement stands whole for more than three 
 })
 
 // ——— What every station uses ———
+test('open: the red light is in the glass only while its tip is in the picture',()=>{
+  const view={position:[0,1.6,4],target:[0,1.6,0],fov:40},at=(x,y,z)=>inside(view,16/9,new T.Vector3(x,y,z))
+  assert.equal(at(0,1.6,0),1);assert.equal(at(4,1.6,0),0);assert.equal(at(0,-1,0),0);assert.equal(at(0,1.6,6),0)
+  // It comes on and goes out softly at the edge.
+  let old=at(-4,1.6,0),most=0;for(let x=-4;x<4;x+=.02){const k=at(x,1.6,0);most=Math.max(most,Math.abs(k-old));old=k}
+  assert.ok(most<.05,'a step of '+most)
+})
+test('year: a running time is seen only above the name of its day, and whole when the day is over',()=>{
+  const {above,chartOf,heightOf,share,seen,cue,smooth,sat,made,each,days,whole}=year
+  for(const [w,h] of [[1280,720],[2560,1080],[1024,768],[768,1024],[390,844]]){
+    const ratio=w/h,phone=w<h,c=chartOf(ratio),u=phone?Math.min(w/390,h/740):Math.min(w/1280,h/720),foot=phone?Math.min(21*u,c.column*w/1.5):Math.min(20*u,c.column*w/3)
+    for(let i=0;i<days;i++){
+      const x=c.first+i*c.step,old=i?Math.ceil(made.lengths[i-1]/each):0,all=Math.min(whole,Math.ceil(made.lengths[i]/each))
+      const at=t=>{
+        const here=smooth(cue.days[i]-.25,cue.days[i]+.1,t),full=heightOf(c,old)*here+(heightOf(c,all)-heightOf(c,old))*sat(share(i,t)*1.05)
+        const time=seen(t,ratio,[x,full,c.z+.05])[1]*h-(phone?6:9)*u,name=seen(t,ratio,[x,c.foot*.5,c.z+.05])[1]*h-foot*.36
+        return {show:above(time,name,u),room:name-time}
+      }
+      for(let t=cue.days[i]-.25;t<cue.made;t+=1/60){const {show,room}=at(t);if(show>0)assert.ok(room>=2*u,'day '+(i+1)+' at '+t)}
+      assert.equal(at(cue.days[i]+cue.day).show,1,'day '+(i+1)+' on '+w+'x'+h)
+    }
+  }
+})
+test('year: upright no picture flies over the date, and a wide picture stays as it was',()=>{
+  const {build,chartOf,seen,look,cue}=year,city=build(),mix=(a,b,k)=>a+(b-a)*k,eye=new T.PerspectiveCamera(),v=new T.Vector3()
+  assert.equal(chartOf(16/9).under,0);assert.equal(chartOf(4/3).under,0)
+  for(const [w,h] of [[390,844],[390,740],[768,1024]]){
+    const ratio=w/h,c=chartOf(ratio),u=Math.min(w/390,h/740),cw=c.wide/c.columns;let low=0,all=0
+    for(let t=cue.days[0];t<cue.made;t+=1/12){
+      const {position,target,fov}=look(t,ratio);eye.position.set(...position);eye.lookAt(...target);eye.updateMatrixWorld()
+      for(let i=0;i<city.count;i++){
+        const open=t-city.when[4*i+1];if(open<=.1||open>=cue.flies)continue
+        const x=open/cue.flies,way=x*x*(3-2*x),bow=Math.sin(way*Math.PI),past=1-.6*city.slot[4*i+3],n=city.slot[4*i+1]
+        const to=[c.first+city.slot[4*i]*c.step+((n%c.columns)+.5)*cw-c.wide/2,c.foot+(Math.floor(n/c.columns)+.5)*c.high,c.z],at=to.map((v,k)=>mix(city.home[4*i+k],v,way))
+        at[1]+=bow*(2.6+4.6*city.seed[4*i+1])*past;at[0]+=bow*(city.seed[4*i+2]-.5)*5*past
+        // The same as in windows.ts
+        v.set(...at).applyMatrix4(eye.matrixWorldInverse);const down=Math.min(1,bow*4)*.9*Math.log(1+Math.exp(Math.min(60,(v.y+v.z*c.under*Math.tan(fov*Math.PI/360))/.9)));at[1]-=down
+        if(position[2]-at[2]<1)continue
+        const [sx,sy]=seen(t,ratio,at);assert.ok(Math.abs(sx*w-w/2)>118*u||sy*h<.155*h-50*u||sy*h>.155*h+42*u,'at '+t.toFixed(2)+' on '+w+'x'+h)
+        all++;if(down>.6)low++
+      }
+    }
+    // Only a few have to give way: the bow is what one is to see.
+    assert.ok(low<all*.12,low+' of '+all)
+  }
+})
 test('the line keeps an even ribbon, so that its light has no teeth',()=>{
   const l=line(kit(),{seed:5,unrest:.6,press:m=>1+m/10,points:[[0,0,0],[1,.2,-2],[-1,0,-5],[2,.4,-9],[0,0,-14]]})
   const {info,position}=l.root.children[0].geometry.attributes

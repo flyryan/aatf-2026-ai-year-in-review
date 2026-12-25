@@ -8,6 +8,10 @@ import {print,sheet,type Print,type Row,type Sheet} from './glyphs.ts'
 import {seen} from './moves.ts'
 import {cue,sat,smooth} from './time.ts'
 
+// How much of a running time is to be seen: as long as its tower is lower than the
+// name of the day at its foot, it would rise right through that name.
+export const above=(time:number,name:number,u:number)=>smooth(2*u,12*u,name-time)
+
 // What is written while the eight days pass: which day it is, its date and time
 // running through 24 hours, and how long the film is on the roof of each tower.
 export class Count{
@@ -50,8 +54,8 @@ export class Count{
       if(here<=0)continue
       const old=i?Math.ceil(made.lengths[i-1]/each):0,all=Math.min(whole,Math.ceil(made.lengths[i]/each))
       const full=heightOf(c,old)*here+(heightOf(c,all)-heightOf(c,old))*sat(share(i,t)*1.05)
-      const [rx,ry]=seen(t,ratio,[x,full,front])
-      rows.push({text:long(lengthAt(i,t)),style:'roof',x:rx*w,y:ry*h-(phone?6:9)*u,align:'center',alpha:here})
+      const [rx,ry]=seen(t,ratio,[x,full,front]),y=ry*h-(phone?6:9)*u,free=above(y,fy*h-this.on!.styles.foot.size*u*.36,u)
+      if(free>0)rows.push({text:long(lengthAt(i,t)),style:'roof',x:rx*w,y,align:'center',alpha:here*free})
     }
     this.type.put(rows)
   }

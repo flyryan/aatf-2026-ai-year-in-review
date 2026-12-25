@@ -17,6 +17,11 @@ const level=.97*((520-px)/lens*normal.x+(455-py)/lens*normal.y+normal.z)
 // How far away the desk is at a point of the painting. 1 is the glass.
 export const desk=(u:number,v:number)=>level/((u-px)/lens*normal.x+(v-py)/lens*normal.y+normal.z)
 
+// The same for a shader: one over it is this times (u, v, 1).
+export const ground=[normal.x/lens/level,normal.y/lens/level,(normal.z-(px*normal.x+py*normal.y)/lens)/level] as const
+// How high the caps of the keys stand above the desk.
+export const capsHigh=5.4
+
 export class Space{
   // The one place from which every layer and every bone falls on the painting.
   readonly eye:Vector3

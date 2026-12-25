@@ -98,7 +98,7 @@ export function houses(uniforms:Record<string,T.IUniform>){
 const airVertex=`varying vec3 way;void main(){
   way=position;vec4 p=projectionMatrix*vec4(mat3(modelViewMatrix)*position,1.);gl_Position=p.xyww;}`
 const airFragment=base+tone+`
-uniform float time,night,warm,power,dusk;
+uniform float time,night,warm,power,dusk,glow;
 uniform vec3 evening[4];
 varying vec3 way;
 void main(){
@@ -114,6 +114,9 @@ void main(){
   vec3 e=mix(evening[0],evening[1],ramp(0.,.115,up));e=mix(e,evening[2],ramp(.115,.27,up));e=mix(e,evening[3],ease(.24,.50,up));
   e*=.86+.30*smoothstep(.35,.8,cloud)*smoothstep(0.,.3,up);
   e*=1.+.16*exp(-9.*d.x*d.x)*exp(-6.*up)-.06;
+  // Between the far houses one looks below the horizon. There it glows only once New
+  // York has gone: until then their roofs would stand black on its water.
+  e=mix(vec3(.034,.018,.022),e,max(glow,smoothstep(-.022,.004,up)));
   c=mix(c*night,e,dusk);
   c+=.010*(hash2(gl_FragCoord.xy)-.5);
   gl_FragColor=vec4(light(max(c*power,0.)),1.);
