@@ -22,7 +22,7 @@ const go=async t=>{at=t;await p.evaluate(t=>{const r=document.querySelector('#po
 const state=async()=>{const s=await p.evaluate(()=>[+document.querySelector('#position').value,maps]);at=s[0];mem=await weigh();return JSON.stringify(s[1])}
 let seed=Number(process.env.SEED??1);const rand=()=>(seed=(seed*16807)%2147483647)/2147483647;let bits=''
 try{
-  await p.goto(url==='here'?site.url:url,{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>!document.querySelector('#start').disabled,null,{timeout:120000});await p.waitForTimeout(1500);await p.click('#start');await p.waitForTimeout(2000)
+  await p.goto(url==='here'?site.url:url,{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>!document.body.classList.contains('loading'),null,{timeout:120000});await p.waitForTimeout(1500);await p.click('#start');await p.waitForTimeout(2000)
   const max=await p.evaluate(()=>+document.querySelector('#position').max)
   if(jumps==='drag'){
     // The hand on the slider, there and back, letting go at `from`.

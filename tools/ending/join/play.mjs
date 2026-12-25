@@ -23,6 +23,7 @@ await page.addInitScript(rate=>{
   }
   const Own=window.Audio;let track,was=0,since=0,stood=0,note
   window.Audio=class extends Own{constructor(...a){super(...a);track=this}}
+  document.addEventListener('loadstart',e=>{if(e.target.id==='soundtrack')track=e.target},true)
   new PerformanceObserver(l=>{for(const e of l.getEntries())log.asked.push([+(document.getElementById('position')?.value??0),new URL(e.name).pathname.replace(/^\/film\/\w{64}\//,''),e.transferSize,Math.round(e.duration)])}).observe({type:'resource',buffered:true})
   let last=0
   const tick=now=>{
@@ -46,7 +47,7 @@ await page.addInitScript(rate=>{
 },rate)
 if(process.env.SLOW)await (await page.context().newCDPSession(page)).send('Emulation.setCPUThrottlingRate',{rate:Number(process.env.SLOW)})
 await page.goto(site.url+(+from?'#t='+from:''))
-await page.waitForFunction(first=>(first?!document.querySelector('#start').disabled:document.body.dataset.state==='paused')&&!document.querySelector('#screen').hasAttribute('aria-busy'),!+from,{timeout:120000})
+await page.waitForFunction(first=>(first?!document.body.classList.contains('loading'):document.body.dataset.state==='paused')&&!document.querySelector('#screen').hasAttribute('aria-busy'),!+from,{timeout:120000})
 await page.click(+from?'#play':'#start')
 const end=Date.now()+Number(long)*1000,heard=[];let said=''
 while(Date.now()<end){

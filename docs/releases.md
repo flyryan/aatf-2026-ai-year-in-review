@@ -29,6 +29,12 @@ npm run peek                # every sheet, a few minutes
 
 Look at each sheet that changed. `npm test` fails when the film’s length, or the place of a cut, no longer matches the pictures. It can’t tell when a scene looks different at the same length, so run the tool after every change to the picture.
 
+### What the page loads first
+
+The cover needs the player and the look back at 2025, and nothing else. So the months, more than nine tenths of the script, are a file of their own. The page fetches it while the cover stands. If Play is pressed first, the pictures of 2025 come before it. It runs on the cover or while the look back stands still, because running it holds up a slow phone for a few pictures. A link into the film fetches it at once.
+
+`src/previously/ahead.ts` decides when, and `tools/ending/apart.mjs` makes the files. Whatever the cover imports ends up in the first file, so import a month only in `src/december/months.ts`. `npm test` fails when one script leans on another that comes later.
+
 ### Where the film ends
 
 The complete film goes live in one piece as soon as it is ready: the last three stories of December, the landing and the credits. That is `credits` below. Nothing waits for December 31. That day is only the announcement.

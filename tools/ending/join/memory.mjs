@@ -21,7 +21,7 @@ const card=pids=>{try{
   return [...text.matchAll(/Process ID\s+: (\d+)[\s\S]*?Used GPU Memory\s+: (\d+)/g)].filter(m=>pids.includes(Number(m[1]))).reduce((s,m)=>s+Number(m[2]),0)
 }catch{return 0}}
 await page.goto(site.url+(Number(from)?'#t='+from:''))
-await page.waitForFunction(()=>!document.querySelector('#start').disabled&&!document.querySelector('#screen').hasAttribute('aria-busy'),null,{timeout:120000})
+await page.waitForFunction(()=>!document.body.classList.contains('loading')&&!document.querySelector('#screen').hasAttribute('aria-busy'),null,{timeout:120000})
 await page.click(Number(from)?'#play':'#start')
 const rows=[],length=await page.evaluate(()=>Number(document.getElementById('position').max))
 let after=0

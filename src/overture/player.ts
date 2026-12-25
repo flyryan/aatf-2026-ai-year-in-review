@@ -12,6 +12,7 @@ interface Film {
   // The picture belongs to somebody else now: the opening, which has its own.
   leave?():void
   frameAt(time:number,reduced:boolean):void
+  excerpt?:{at:number,clip:Footage}
 }
 interface Options {
   load(el:HTMLCanvasElement):Promise<Film>
@@ -29,7 +30,9 @@ interface Options {
 }
 
 export function player(options:Options){
-  const {length,cues,excerpt}=options
+  const {length,cues}=options
+  // It may come with the film, later than the page.
+  const insert=()=>options.excerpt??film?.excerpt
   const grab=(id:string)=>document.getElementById(id)!
   const button=(id:string)=>grab(id) as HTMLButtonElement
   const el=grab('screen') as HTMLCanvasElement
@@ -92,9 +95,13 @@ export function player(options:Options){
     status.textContent='Buffering audio'
   }
 
-  const audio=new Audio()
-  audio.preload=soundtrack?'metadata':'auto'
-  audio.src=soundtrack||resource(options.score)
+  // The hosted page names the sound itself, so that its first bytes are on their way
+  // while the script still runs.
+  const named=soundtrack?document.querySelector<HTMLAudioElement>('#soundtrack'):null,audio=named??new Audio()
+  if(!named){
+    audio.preload=soundtrack?'metadata':'auto'
+    audio.src=soundtrack||resource(options.score)
+  }
   audio.addEventListener('loadedmetadata',()=>{
     if(time>0)audio.currentTime=time
   })
@@ -317,6 +324,7 @@ export function player(options:Options){
     if(buffering)return
     still?.classList.remove('waiting')
     attempt(()=>{
+      const excerpt=insert()
       if(excerpt&&!last){
         if(reduced)excerpt.clip.pause()
         else excerpt.clip.sync(time-excerpt.at,playing,render)
@@ -346,7 +354,7 @@ export function player(options:Options){
   function pause(){
     playing=held=false;audio.pause();clearAudio()
     since=tries=retry=0;speed=unknown;asked++
-    excerpt?.clip.pause()
+    insert()?.clip.pause()
     cancelAnimationFrame(frame)
     settle()
     state()
@@ -440,7 +448,7 @@ export function player(options:Options){
       audio.play().catch(()=>{})
     }
     audio.pause()
-    excerpt?.clip.pause()
+    insert()?.clip.pause()
     el.setAttribute('aria-busy','true')
     render()
     notice=window.setTimeout(()=>{
@@ -500,7 +508,7 @@ export function player(options:Options){
   function hold(){
     held=true
     cancelAnimationFrame(frame)
-    excerpt?.clip.pause()
+    insert()?.clip.pause()
     fade(0)
   }
   function skip(seconds:number,on:boolean){
@@ -562,7 +570,6 @@ export function player(options:Options){
   button('expand').hidden=!document.fullscreenEnabled&&!fillPage
   button('expand').onclick=toggleFullscreen
   button('sound').onclick=mute
-  button('start').onclick=()=>play(true,options.startAt)
   button('again').onclick=()=>play(true)
   button('replay').onclick=()=>play(true,replayAt)
   button('play').onclick=toggle
@@ -706,18 +713,25 @@ export function player(options:Options){
     if(!direct)render()
     document.body.classList.remove('loading')
     button('start').disabled=false
+    button('start').onclick=()=>play(true,options.startAt)
     invitation.textContent=options.playLabel
     options.ready?.(jump,more=>{
       cues.push(...more.map(([t,text]):[number,string]=>[t,text]));cues.sort(([a],[b])=>a-b)
       cue=-1
     })
+    // Play was pressed before the film could start (early.js). Whoever has left the page since
+    // finds it ready when they come back.
+    const pressed='pressed' in button('start').dataset&&!document.hidden
     if(direct){
       poster=false;seek(Number(at));state()
-    }else frame=requestAnimationFrame(tick)
+      if(pressed)play()
+    }else if(pressed)play(true,options.startAt)
+    else frame=requestAnimationFrame(tick)
     if(captured){
       cancelAnimationFrame(frame)
       const capture=(t:number,w?:number,h?:number,low=false)=>{
         if(w&&h&&(el.width!==w||el.height!==h))film!.resize(w,h)
+        const excerpt=insert()
         if(!low&&excerpt?.clip.visible(t-excerpt.at)){
           return excerpt.clip.capture(t-excerpt.at).then(()=>film!.frameAt(t,false))
         }

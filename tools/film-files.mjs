@@ -28,7 +28,7 @@ export function filmFiles(root='working/overture/site'){
     }
     // Every file lies in a folder of its own there. The ending's script finds the
     // film's own at its full address, so the page has each module only once.
-    if(/^assets\/ending-[\w-]+\.js$/.test(name))bytes=Buffer.from(bytes.toString().replace(lent,(_,script)=>'from"'+add('assets/'+script)+'"'))
+    if(/^assets\/(?:months|ending)-[\w-]+\.js$/.test(name))bytes=Buffer.from(bytes.toString().replace(lent,(_,script)=>'from"'+add('assets/'+script)+'"'))
     const hash=createHash('sha256').update(bytes).digest('hex')
     const path='/film/'+hash+'/'+hosted
     if(!asset(path)||!bytes.length)throw Error('Unsupported film file '+name)

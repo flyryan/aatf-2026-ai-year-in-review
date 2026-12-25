@@ -108,6 +108,10 @@ export function lettering(loading:Promise<unknown>){fonts=loading}
 // can share its preparation step with other scenes (e.g. April's butterfly).
 export function scene(start:number,images:readonly (HTMLImageElement|ImageBitmap)[],prepare?:Prepare,warmAt=start-14,stillAt=start,stands?:Scene['stands']){
   if(!streaming)return prepare?.()
+  if(joining){
+    if(start<0)return
+    start+=offset;warmAt+=offset;stillAt+=offset
+  }
   const plates=images.filter((im):im is HTMLImageElement=>im instanceof HTMLImageElement&&sources.has(im))
   scenes.push({start,stillAt,warmAt,images:[...new Set(plates)],prepare,loaded:0,stands})
   scenes.sort((a,b)=>a.start-b.start)
@@ -126,6 +130,13 @@ export function prependScenes(seconds:number){
     shot.warmAt+=seconds
   }
 }
+
+// The months come in a script of their own, behind the prologue. Until they are there, every
+// place from `from` on waits for them. Then they register their scenes, still on their own clock.
+let joining=false,behind=Infinity,rest:Promise<unknown>|undefined,bring:(()=>Promise<unknown>)|undefined
+export function later(from:number,coming:()=>Promise<unknown>){joining=true;behind=from;bring=coming;fetchRest().catch(()=>{})}
+// The list of paintings that appear in the middle of a scene knew none of theirs so far.
+const fetchRest=()=>rest??=bring!().then(()=>{joining=false;behind=Infinity;moments=undefined},e=>{rest=undefined;throw e})
 
 // The two-move game is available after the final frame, including a
 // direct visit to the end before the viewer has passed through March.
@@ -192,7 +203,8 @@ function currentShot(time:number,reduced:boolean){
   return scenes.findLast(s=>(reduced?s.stillAt:s.start)<=time)
 }
 const present=(shot:Scene,time:number,reduced:boolean)=>shot.stands!(time,reduced)&&shot.images.every(image=>image.complete&&image.naturalWidth>0)
-export function need(time:number,progress:Progress,reduced=false){
+export function need(time:number,progress:Progress,reduced=false):Promise<unknown>|undefined{
+  if(time>=behind)return fetchRest().then(()=>need(time,progress,reduced))
   const shot=currentShot(time,reduced)
   if(!shot)return
   if(shot.stands){
@@ -213,7 +225,7 @@ export function transferRate(resources:PerformanceResourceTiming[]){
   }
   return bytes>=300000&&end-begin>=250?1000*bytes/(end-begin):Infinity
 }
-export function reserve(time:number,rate:number,reduced=false){
+export function reserve(time:number,rate:number,reduced=false,asked:readonly HTMLImageElement[]=[]){
   const current=currentShot(time,reduced)
   // A cached player may have no timing sample and still be missing the
   // pictures on the other side of a cut. For a direct start only, budget
@@ -232,7 +244,7 @@ export function reserve(time:number,rate:number,reduced=false){
     if(shot.start<=time)continue
     if(shot.start-time>(unmeasured?3:time?54:7))break
     for(const image of shot.images){
-      if(seen.has(image)||image.src)continue
+      if(seen.has(image)||image.src&&(image.complete||!asked.includes(image)))continue
       seen.add(image)
       queue.push(image)
       total+=sizes.get(image)??0
@@ -258,26 +270,35 @@ export function reserve(time:number,rate:number,reduced=false){
   const grace=buffer.length?Math.min(6500,Math.max(2200,Math.ceil(1000*Math.min(bytes,shortfall)/rate))):0
   return {buffer,grace}
 }
-export function openAt(time:number,progress:Progress,reduced=false){
+export function openAt(time:number,progress:Progress,reduced=false):Promise<unknown>|undefined{
+  if(time>=behind)return fetchRest().then(()=>openAt(time,progress,reduced))
   const shot=currentShot(time,reduced)
   if(shot&&(shot.stands?present(shot,time,reduced):shot.ready))return need(time,progress,reduced)
-  const {buffer,grace}=reserve(time,transferRate(performance.getEntriesByType('resource') as PerformanceResourceTiming[]),reduced)
+  const rate=measured()
+  // Somebody can press Play before the page has received enough to tell how fast the
+  // connection is. The next pictures are asked for as on a slow one, and once the first
+  // are there it shows whether they have to be waited for.
+  const early=!time&&rate===Infinity
+  const {buffer,grace}=reserve(time,early?160_000:rate,reduced)
   if(!buffer.length)return need(time,progress,reduced)
-  return buffered(time,progress,buffer,grace,reduced)
+  return buffered(time,progress,buffer,early?undefined:grace,reduced)
 }
-async function buffered(time:number,progress:Progress,buffer:HTMLImageElement[],grace:number,reduced:boolean){
+const measured=()=>transferRate(performance.getEntriesByType('resource') as PerformanceResourceTiming[])
+async function buffered(time:number,progress:Progress,buffer:HTMLImageElement[],grace:number|undefined,reduced:boolean){
   let done=0,total=0,extra=0,active=true
   const current=need(time,(n,m)=>{done=n;total=m;progress(n+extra,m+buffer.length)},reduced)
-  const early=buffer.map(async image=>{
+  const early=new Map(buffer.map(image=>[image,(async()=>{
     try{await decode(image)}catch{/* The next shot can retry a failed speculative download. */}
     extra++
     if(active)progress(done+extra,total+buffer.length)
-  })
+  })()]))
   // A speculative request must never hold the requested scene hostage.
   let timeout=0
   try{
     await current
-    await Promise.race([Promise.all(early),new Promise(resolve=>{timeout=window.setTimeout(resolve,grace)})])
+    let wanted=buffer
+    if(grace===undefined)({buffer:wanted,grace}=reserve(time,measured(),reduced,buffer))
+    if(wanted.length)await Promise.race([Promise.all(wanted.map(image=>early.get(image))),new Promise(resolve=>{timeout=window.setTimeout(resolve,grace)})])
   }finally{
     active=false
     clearTimeout(timeout)

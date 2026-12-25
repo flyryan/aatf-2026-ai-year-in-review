@@ -39,6 +39,12 @@ if(november){
     assert.match(source,/<meta name="film-town" content="\.\/assets\/town-[\w-]+\.js">/)
   }
 }
+// The single file makes the film's sound itself. The hosted page brings it along.
+const hear=()=>{
+  const Audio=window.Audio
+  window.Audio=class extends Audio{constructor(...args){super(...args);window.track=this}}
+  document.addEventListener('loadstart',e=>{if(e.target.id==='soundtrack')window.track=e.target},true)
+}
 const browser=await chromium.launch({channel:'chrome',args:['--mute-audio','--enable-unsafe-swiftshader','--autoplay-policy=user-gesture-required']})
 try{
   const page=await browser.newPage({viewport:{width:1060,height:636},offline})
@@ -84,9 +90,9 @@ try{
   const touch=async()=>{
     const phone=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,deviceScaleFactor:2,offline}),page=await phone.newPage()
     page.on('pageerror',e=>errors.push('On a phone: '+e.message.slice(0,160)))
-    await page.addInitScript(()=>{const Audio=window.Audio;window.Audio=class extends Audio{constructor(...args){super(...args);window.track=this}}})
+    await page.addInitScript(hear)
     await page.goto(url,{waitUntil:'domcontentloaded',timeout:90000})
-    await page.waitForFunction(()=>!document.querySelector('#start').disabled&&window.track?.readyState>0,null,{timeout:90000})
+    await page.waitForFunction(()=>!document.body.classList.contains('loading')&&window.track?.readyState>0,null,{timeout:90000})
     const stands=()=>page.waitForFunction(()=>!track.seeking&&!document.querySelector('#screen').hasAttribute('aria-busy'),null,{timeout:120000})
     // Both taps in one turn of the page, whatever else it has to do.
     const taps=(x,n=2)=>page.evaluate(([x,n])=>{
@@ -118,6 +124,7 @@ try{
   // Chrome only warns about a picture that never loaded and went to the card empty.
   page.on('console',m=>{if(m.type()==='error'||/WebGL.*INVALID/.test(m.text()))errors.push(m.text().slice(0,160))})
   page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+new URL(r.url()).pathname)})
+  await page.addInitScript(hear)
   await page.addInitScript(checkVideo=>{
     const create=document.createElement
     document.createElement=function(...args){
@@ -125,8 +132,6 @@ try{
       if(node instanceof HTMLVideoElement)window.interview=node
       return node
     }
-    const Audio=window.Audio
-    window.Audio=class extends Audio{constructor(...args){super(...args);window.track=this}}
     if(checkVideo){
       // A decoded video can still be hidden behind the fallback still.
       // Observe the frames actually delivered to the film canvas.
@@ -146,7 +151,7 @@ try{
     }
   },!!november)
   await page.goto(url,{waitUntil:'domcontentloaded',timeout:90000})
-  await page.waitForFunction(()=>!document.querySelector('#start').disabled&&window.track?.readyState>0,null,{timeout:90000})
+  await page.waitForFunction(()=>!document.body.classList.contains('loading')&&window.track?.readyState>0,null,{timeout:90000})
   await page.evaluate(()=>document.fonts.ready)
   const initial=await page.evaluate(()=>[track.paused,track.muted,track.currentTime,track.duration])
   assert.deepEqual(initial.slice(0,3),[true,false,0])

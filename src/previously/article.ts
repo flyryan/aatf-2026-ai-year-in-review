@@ -219,6 +219,17 @@ export class Article {
     c.restore()
   }
 
+  // Pictures that the page scrolls past, each drawn once before, as large as they are there.
+  // Else the first look at one costs the picture in which it comes into sight.
+  *unpack(w:number,h:number,pictures:readonly HTMLImageElement[]){
+    const width=Math.min(this.width-this.padding*2-6,700)*Math.min(w/this.width,h/636)
+    for(const im of pictures){
+      yield
+      const high=width*im.naturalHeight/im.naturalWidth,c=sheet(Math.ceil(width),Math.ceil(high))
+      c.drawImage(im,0,0,width,high)
+      c.getImageData(0,0,1,1)
+    }
+  }
   opening(c:C,w:number,h:number,t:number,low:boolean){
     this.layout(c,w,h)
     const z=Math.min(w/this.width,h/636)

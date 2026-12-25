@@ -228,6 +228,13 @@ with sync_playwright() as pw:
           track.addEventListener('error',()=>console.error('Media error',track.error?.code))
           return track
         }})
+        // The hosted page brings the film's sound along.
+        document.addEventListener('loadstart',e=>{
+          if(e.target.id!=='soundtrack'||e.target===window.track)return
+          window.track=e.target
+          track.addEventListener('seeking',()=>window.seeks++)
+          track.addEventListener('error',()=>console.error('Media error',track.error?.code))
+        },true)
         window.addEventListener('securitypolicyviolation', e=>console.error(e.violatedDirective,e.blockedURI))
     }""")
     opened=monotonic()
