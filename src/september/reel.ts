@@ -8,7 +8,7 @@ import {August} from '../august/reel.ts'
 import {flare,wipe} from '../august/stage.ts'
 import {type Shot,type Art,rooms} from './art.ts'
 import {Feature,cels} from './feature.ts'
-import {Library} from './library.ts'
+import {Library,building} from './library.ts'
 import {openingFlow} from './flow-map.ts'
 import {start,at,cuts,current,overlap,revealAt,still,end} from './timing.ts'
 import {headline} from './captions.ts'
@@ -90,8 +90,14 @@ export class September{
   private *steps():Generator<Step>{
     openingFlow()
     yield 'work'
-    const shelves=this.proof?undefined:new Library(this.a.stack)
-    yield 'work'
+    // A jump can ask for a frame in between. It gets a library of its own, whole.
+    let shelves:Library|undefined
+    const work=building(this.a.stack)
+    while(!this.proof&&!shelves){
+      const {done,value}=work.next()
+      if(done)shelves=new Library(this.a.stack,value)
+      yield 'work'
+    }
     const proof=this.feature(shelves)
     yield 'work'
     yield* proof.steps()
