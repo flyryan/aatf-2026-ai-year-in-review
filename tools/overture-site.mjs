@@ -81,7 +81,7 @@ if(review){
     february:['workshop','machine','stamp','stage','case','postcard'],
     march:['window','crt','arms-rest','kitchen','cup','specs','room','cradle','board']
   }
-  if(included.includes('april'))chapters.april=['nocturne','specimen','stock','walnut','quill','sky','office','printer','hall','arena','bat']
+  if(included.includes('april'))chapters.april=['nocturne','specimen','stock','walnut','writing','sky','office','printer','hall','arena','bat']
   if(included.includes('may'))chapters.may=['workbench','portrait-bench','board','cheek','grasp','hall','memphis',
     'empty-keys','typing-room','print','study','nightdesk','teleprinter','bell','astronomy']
   if(included.includes('june'))chapters.june=juneCels

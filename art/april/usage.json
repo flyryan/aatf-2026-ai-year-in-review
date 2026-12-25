@@ -1,5 +1,5 @@
 {
-  "totalUSD": 1.3792755,
+  "totalUSD": 1.5216315,
   "masters": [
     {
       "name": "april-factors",
@@ -152,14 +152,14 @@
       "costUSD": 0.0579
     },
     {
-      "name": "april-quill",
+      "name": "april-writing",
       "model": "google/gemini-nano-banana-3",
       "provider": "OpenRouter",
-      "width": 2048,
-      "height": 2048,
+      "width": 1530,
+      "height": 2720,
       "alpha": true,
-      "sha256": "f34f31b2af555348fc0c8b1f048cfa831998a5e15b776c2156808276f3086b30",
-      "costUSD": 0.0663615
+      "sha256": "43dcc9542222d028c101f8f621fbe922611a15d645cdbbaca9ca84635d7db00e",
+      "costUSD": 0.0720285
     },
     {
       "name": "april-bat",
@@ -210,6 +210,26 @@
       "alpha": true,
       "sha256": "de881093641a0c75913bca7adcda7bf7dda5c08ec4b36d38036ef3a377190b57",
       "costUSD": 0.0700935
+    },
+    {
+      "name": "april-quill",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2048,
+      "height": 2048,
+      "alpha": true,
+      "sha256": "f34f31b2af555348fc0c8b1f048cfa831998a5e15b776c2156808276f3086b30",
+      "costUSD": 0.0663615
+    },
+    {
+      "name": "april-quill-long",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 1664,
+      "height": 2496,
+      "alpha": true,
+      "sha256": "3c03ac0dd959ef744fc76114907e5f77570dab998b61d38a2c5f951d0a66a8c8",
+      "costUSD": 0.0703275
     }
   ]
 }

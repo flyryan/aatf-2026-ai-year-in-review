@@ -15,7 +15,7 @@ import {drawScore} from './scorecard.ts'
 import {Whip,turning} from './whip.ts'
 import {backing,caption} from './captions.ts'
 
-const names=['nocturne','specimen','stock','walnut','quill','sky','office','printer','hall','arena','bat'] as const
+const names=['nocturne','specimen','stock','walnut','writing','sky','office','printer','hall','arena','bat'] as const
 type Plates=Record<typeof names[number],HTMLImageElement>
 export const length=cut.end
 
@@ -34,16 +34,16 @@ export class April{
   constructor(private canvas:HTMLCanvasElement,private earlier:March,private plates:Plates){
     this.c=canvas.getContext('2d',{alpha:false})!
     this.glass=prepareSpecimen(plates.specimen)
-    const {walnut,nocturne,specimen,sky,quill,stock,office,printer,bat,arena,hall}=plates
+    const {walnut,nocturne,specimen,sky,writing,stock,office,printer,bat,arena,hall}=plates
     const {board,plaster}=this.playset,p=earlier.character
     const night=()=>{
       void this.glass.wings
       this.night??=prepareNight(walnut,nocturne)
     }
     scene(start,[walnut,nocturne,specimen,board,plaster],night)
-    scene(cut.proof,[walnut,nocturne,specimen,quill,stock,sky],()=>{
+    scene(cut.proof,[walnut,nocturne,specimen,writing,stock,sky],()=>{
       night()
-      this.proof=prepareProof(quill,stock)
+      this.proof=prepareProof(writing,stock)
     })
     scene(cut.flight,[sky])
     scene(cut.press,[walnut,office,printer,specimen,p.head,p.tail,p.torso],()=>{

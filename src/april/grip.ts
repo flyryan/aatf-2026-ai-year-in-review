@@ -26,8 +26,9 @@ export function catchPose(w:number,h:number,t:number){
 }
 
 type Section=[number,number,number,number] // x y z radius
+// Three fingers and a thumb, as on every paw he has.
 export const fingers=[
-  [-.928,.307,1.42],[-.33,.354,1.61],[.308,.36,1.715],[.908,.346,1.85]
+  [-.838,.4,1.46],[.028,.398,1.7],[.862,.41,1.85]
 ] as const
 // Work out the closed arc on the sphere first, then open each joint
 // without changing the length of the digit. The little finger closes first.

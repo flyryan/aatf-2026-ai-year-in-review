@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import {readFileSync} from 'node:fs'
+import sharp from 'sharp'
 import {sentence} from '../src/february/copy.ts'
 import {shots,descriptions} from '../src/april/copy.ts'
-import {strokes,factors,point,pencilAt} from '../src/april/nib.ts'
+import {strokes,factors,point,pencilAt,penAt,pen,gone} from '../src/april/nib.ts'
+import {proofView} from '../src/april/proof.ts'
 import {april as cut,comparisonOpacity,roomFade} from '../src/april/timing.ts'
 import {after,before,frame,speed,turn} from '../src/april/whip.ts'
 const fade=roomFade
@@ -13,7 +15,7 @@ import {feed,fixCount,roller,wheel,gearAngle,stop} from '../src/april/counter.ts
 import drive from '../src/april/press-drive.json' with {type:'json'}
 import {flightAt,returns,playerAt,robotAt,lastDrive,catchTime} from '../src/april/ball.ts'
 import {incoming} from '../src/april/catch.ts'
-import {catchPose,finger,thumb,pocket} from '../src/april/grip.ts'
+import {catchPose,finger,fingers,thumb,pocket} from '../src/april/grip.ts'
 import {aceCalendar} from '../src/april/aceDate.ts'
 import {scoreAt} from '../src/april/cards.ts'
 
@@ -115,6 +117,55 @@ test('the graphite tracks the point of the pencil and the chord follows the thre
     assert.notEqual(y%x,0)
     assert.equal(n,gcd(x,y))
     near(cut.proof+at,[202.18,203.16,204.14][i])
+  }
+})
+
+test('he writes the three numbers with his left paw, like everywhere else, and is off the page before they are joined',async()=>{
+  // The tip and the foot of the forearm, as painted. The grip shows the back
+  // of a paw with its thumb on the side of the tip, so it is a left one while
+  // the arm hangs to the left of the tip.
+  const {data,info}=await sharp('public/april/writing.webp').ensureAlpha().raw().toBuffer({resolveWithObject:true})
+  assert.deepEqual([info.width,info.height],[pen.width,pen.height])
+  const ink=y=>{const row=[];for(let x=0;x<info.width;x++)if(data[(y*info.width+x)*4+3]>128)row.push(x);return row}
+  let tip=[0,0]
+  for(let y=0;y<700;y++){const x=ink(y).at(-1)??0;if(x>tip[0])tip=[x,y]}
+  assert.deepEqual(tip,pen.tip)
+  const foot=ink(info.height-1);assert.deepEqual([foot[0],foot.at(-1)],pen.foot)
+  const top=[...Array(info.height).keys()].find(y=>ink(y).length)
+  const on=(p,x,y)=>[p.x+p.size*(Math.cos(p.turn)*(x-pen.tip[0])-Math.sin(p.turn)*(y-pen.tip[1])),
+    p.y+p.size*(Math.sin(p.turn)*(x-pen.tip[0])+Math.cos(p.turn)*(y-pen.tip[1]))]
+  for(let t=0;t<gone;t+=.02){
+    const p=penAt(t)
+    assert.ok(p.x>on(p,pen.foot[1],pen.height)[0]+75,'the arm comes from the right at '+t)
+    // The painting ends in the forearm. Its foot never comes into the picture.
+    for(const [w,h] of [[1920,1080],[1440,1080],[1080,1920],[2160,1000],[390,844],[360,800],[820,1180]]){
+      const {paper:f,zoom}=proofView(w,h,t),r=-.096+.039*zoom
+      for(const x of pen.foot){
+        const [u,v]=on(p,x,pen.height),X=u-235,Y=v-224
+        const left=(663+Math.cos(r)*X-Math.sin(r)*Y-f.left)*w/f.width,down=(260+Math.sin(r)*X+Math.cos(r)*Y-f.top)*w/f.width
+        assert.ok(left<0||down>h,`the arm ends in the picture at ${t}, ${w}x${h}`)
+      }
+    }
+  }
+  assert.ok(pencilAt(0).tip[0]<0,'the pencil comes in from the left')
+  // Within a number the next digit follows at once: a low hop, or the whole arm would twitch.
+  strokes.slice(1).forEach((s,i)=>{
+    const from=strokes[i].end,gap=s.start-from,lift=pencilAt((from+s.start)/2).lift
+    assert.ok(gap<.1?lift<.15:lift>.9,'lift of '+lift.toFixed(2)+' in '+gap.toFixed(3)+' s')
+  })
+  // By the time the first line sets out, the paw is below it, and it is gone
+  // before the line arrives at the 10.
+  const [first]=factors
+  assert.ok(gone<first.at-.047)
+  let last=pencilAt(strokes.at(-1).end).tip[1]
+  for(let t=first.at-.608;t<gone;t+=.02){
+    const p=penAt(t),k=(t-first.at+.608)/.561
+    assert.ok(p.y>=last,'the paw turns back at '+t);last=p.y
+    assert.ok(on(p,pen.tip[0]-300,top)[1]>first.start[1]+(first.end[1]-first.start[1])*k*k*(3-2*k),'the paw covers the first line at '+t)
+  }
+  for(const [w,h] of [[1920,1080],[1440,1080],[1080,1920],[2160,1000],[390,844]]){
+    const {paper:f,zoom}=proofView(w,h,gone),r=-.096+.039*zoom,p=penAt(gone),X=p.x-235,Y=on(p,pen.tip[0]-300,top)[1]-224
+    assert.ok((260+Math.sin(r)*X+Math.cos(r)*Y-f.top)*w/f.width>h,`the paw vanishes in the picture, ${w}x${h}`)
   }
 })
 
@@ -357,7 +408,8 @@ test('Skunky catches the return palm out, then turns the same grip toward the ca
   const sounds=read('tools/april-score.py')
   assert.ok(sounds.includes('place('+(cut.rally+catchTime-4).toFixed(2)+',glove'))
   const distance=([x,y,z,r])=>Math.hypot(x-pocket[0],y-pocket[1],z-pocket[2])-r
-  const digits=t=>[0,1,2,3].map(i=>finger(i,t)).concat([thumb(t)])
+  assert.equal(fingers.length,3,'his paw has three fingers and a thumb')
+  const digits=t=>fingers.map((_,i)=>finger(i,t)).concat([thumb(t)])
   for(const section of digits(catchTime))assert.ok(distance(section.at(-1))>1.4)
   for(let i=0;i<=75;i++){
     const t=4.24+i/60
