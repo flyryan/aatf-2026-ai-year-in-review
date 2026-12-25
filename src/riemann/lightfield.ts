@@ -55,7 +55,8 @@ export class Lights{
   private stars?:Stars
   private dots?:Dots
   private imprint?:Impression
-  lettering(){return this.imprint??=impression(this.stars??=lattice())}
+  trace(){return this.stars??=lattice()}
+  lettering(){return this.imprint??=impression(this.trace())}
   prepare(){this.lettering()}
   dispose(){this.dots=undefined;this.stars=undefined;this.imprint=undefined}
   draw(c:C,v:View,t:number,cam:Aisle){

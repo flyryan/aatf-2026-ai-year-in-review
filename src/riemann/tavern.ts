@@ -66,7 +66,8 @@ function map(c:C,b:HTMLCanvasElement,m:Eye,v:View,x:number,width:number,back:num
   }
 }
 
-function table(art:Art){
+// The table top in three steps, for a film that is still playing somewhere else.
+function* table(art:Art):Generator<void,HTMLCanvasElement>{
   const k=8
   const b=sheet(k*2*half,k*(far-near))
   b.scale(k,k);b.translate(half,far)
@@ -86,6 +87,7 @@ function table(art:Art){
     oval(b,0,0,11.53,11.53,'transparent',0,.17,'#ffefad4b')
     b.restore()
   }
+  yield
   b.save();b.translate(card.x,-card.z);b.rotate(-.162)
   // Pressed pulp, a pair of circular rules and the comet from the sign.
   spot(b,1.2,1.3,45,41,'#161014df','#291213c1','#29111200')
@@ -111,6 +113,7 @@ function table(art:Art){
   }
   paint(b,'M0 15.9L.32 17.04L1.4 17.4L.32 17.76L0 18.9L-.32 17.76L-1.4 17.4L-.32 17.04Z','#953522')
   b.restore()
+  yield
   // A real object on the same plane, with a bevel, grain and cast shadow.
   b.save();b.translate(28,34);b.rotate(-.12)
   for(let n=12;n>=0;n--){
@@ -216,7 +219,14 @@ function inn(c:C,v:View,t:number,m:Eye,art:Art){
 export class Tavern{
   private wood?:HTMLCanvasElement
   private answer?:C
-  prepare(art:Art){this.wood??=table(art)}
+  private board(art:Art){
+    if(this.wood)return this.wood
+    const work=table(art)
+    let step=work.next()
+    while(!step.done)step=work.next()
+    return this.wood=step.value
+  }
+  *prepare(art:Art){if(!this.wood){const wood=yield* table(art);this.wood??=wood}}
   private copy(t:number){
     const c=this.answer??=sheet(840,840)
     c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,840,840)
@@ -240,7 +250,7 @@ export class Tavern{
     const m=pubCamera(t,v)
     c.fillStyle='#23151a';c.fillRect(0,0,v.w,v.h)
     inn(c,v,t,m,art)
-    map(c,this.wood??=table(art),m,v,-half,2*half,far,near)
+    map(c,this.board(art),m,v,-half,2*half,far,near)
     if(t>=9.22)map(c,this.copy(t),m,v,card.x-29,58,card.z+29,card.z-29)
     for(let i=0;i<places.length;i++)ale(c,t,art.pints,m,i)
     const p=point(m,24,0)
