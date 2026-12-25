@@ -9,7 +9,7 @@ const [from=0,to=Infinity]=process.argv.slice(2).map(Number),width=384,height=21
 const folder='working/ending/build/names/film/',name=i=>folder+String(i).padStart(4,'0')+'.jpg'
 mkdirSync(folder,{recursive:true})
 const months=['january','february','march','april','may','june','july','august','september','october','november','december']
-const server=await createServer({server:{host:'127.0.0.1',port:0,hmr:false},optimizeDeps:{entries:['december.html']},logLevel:'error',
+const server=await createServer({server:{host:'127.0.0.1',port:0,hmr:false,watch:{ignored:['**']}},optimizeDeps:{entries:['december.html']},logLevel:'error',
   plugins:[{name:'film-opening',transformIndexHtml:{order:'pre',handler:html=>filmCover(releasePage(html),months)}}]})
 await server.listen()
 const browser=await chromium.launch({channel:'chrome',args:['--mute-audio','--enable-gpu','--enable-unsafe-swiftshader']})

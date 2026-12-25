@@ -13,7 +13,7 @@ export async function withCamera(draw,offline,loop=false){
     else{
       // Avoid scanning unrelated review exports and unexpanded guide templates.
       server=await createServer({
-        server:{host:'127.0.0.1',port:0,hmr:false},
+        server:{host:'127.0.0.1',port:0,hmr:false,watch:{ignored:['**']}},
         optimizeDeps:{entries:['astra.html']},logLevel:'error'
       })
       await server.listen()

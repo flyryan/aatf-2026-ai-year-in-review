@@ -19,7 +19,7 @@ const [from=0,to=Infinity]=process.argv.slice(2).map(Number)
 if(!(from>=0&&to>from))throw Error('Give a start and an end in seconds, or nothing for the whole film')
 
 const months=['january','february','march','april','may','june','july','august','september','october','november','december']
-const server=await createServer({server:{host:'127.0.0.1',port:0,hmr:false},optimizeDeps:{entries:['december.html']},logLevel:'error',
+const server=await createServer({server:{host:'127.0.0.1',port:0,hmr:false,watch:{ignored:['**']}},optimizeDeps:{entries:['december.html']},logLevel:'error',
   // The page as it is released, with the rewind at the front.
   plugins:[{name:'film-opening',transformIndexHtml:{order:'pre',handler:html=>filmCover(releasePage(html),months)}}]})
 await server.listen()

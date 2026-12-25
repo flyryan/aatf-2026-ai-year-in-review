@@ -11,7 +11,7 @@ const flag=name=>{const i=args.indexOf('--'+name);if(i<0)return false;args.splic
 const [w,h]=take('size','1280x720').split('x').map(Number),cols=Number(take('cols','3')),tile=Number(take('tile','640'))
 const view=take('view','')
 const low=flag('low'),beats=flag('beats'),out=args.shift(),times=args.map(Number).map(v=>beats?v*.4:v)
-const server=await createServer({server:{host:'127.0.0.1',port:0,hmr:false},optimizeDeps:{entries:['december.html']},logLevel:'error'})
+const server=await createServer({server:{host:'127.0.0.1',port:0,hmr:false,watch:{ignored:['**']}},optimizeDeps:{entries:['december.html']},logLevel:'error'})
 await server.listen()
 const browser=await chromium.launch({channel:'chrome',args:['--mute-audio','--enable-gpu','--enable-features=Metal']})
 try{

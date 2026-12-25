@@ -10,7 +10,7 @@ const args=process.argv.slice(2),take=(name,fallback)=>{const i=args.indexOf('--
 const [w,h]=take('size','960x540').split('x').map(Number),fps=Number(take('fps','30')),from=Number(take('from','0')),to=Number(take('to','56'))
 const low=args.includes('--low'),out=args.find(a=>!a.startsWith('--')),hands=3
 const dir=join(tmpdir(),'opus-motion-'+process.pid);mkdirSync(dir)
-const server=await createServer({server:{host:'127.0.0.1',port:0,hmr:false},optimizeDeps:{entries:['december.html']},logLevel:'error'})
+const server=await createServer({server:{host:'127.0.0.1',port:0,hmr:false,watch:{ignored:['**']}},optimizeDeps:{entries:['december.html']},logLevel:'error'})
 await server.listen()
 const browser=await chromium.launch({channel:'chrome',args:['--mute-audio','--enable-gpu','--enable-features=Metal']})
 try{

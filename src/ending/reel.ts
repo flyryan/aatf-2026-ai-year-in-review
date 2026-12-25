@@ -1,5 +1,6 @@
 import {December} from '../december/reel.ts'
 import times from '../previously/times.json' with {type:'json'}
+import cues from '../../art/ending/landing/cues.json' with {type:'json'}
 import {start,landing,duration,ends,at,stations,type StationId} from './timing.ts'
 import type {LandingFilm,LandingKit,Make,MakeLanding,Station,Step} from './station.ts'
 import {loadCels,decode} from '../overture/stream.ts'
@@ -7,6 +8,8 @@ import {Credits,type Visit} from './credits.ts'
 import {begin,some} from './steps.ts'
 import './sheet.css'
 
+// From here on the film is small in the monitor, in seconds after the join.
+const shrunk='small' in cues?Number(cues.small):3.4
 const master=typeof location!=='undefined'&&new URLSearchParams(location.search).has('capture')
 const found=import.meta.glob<{make:MakeLanding}>('./landing/index.ts')
 const picture=async(path:string)=>{
@@ -129,7 +132,7 @@ export class Ending{
     if(this.warming)some(()=>{const next=this.warming!.next();if(!next.done)return next.value;this.warming=undefined},-t)
     // The credits begin once the film has shrunk into the monitor and no longer needs
     // the graphics card for itself. The landing has time to spare.
-    else if(t>3.4&&this.until==='credits')some(()=>this.reel.step(t-landing),this.reel.left(t-landing))
+    else if(t>shrunk&&this.until==='credits')some(()=>this.reel.step(t-landing),this.reel.left(t-landing))
   }
   frameAt(time:number,low=false){
     if(this.away?.at===time)return

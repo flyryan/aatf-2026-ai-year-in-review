@@ -7,7 +7,7 @@ import sharp from 'sharp'
 import {mkdirSync} from 'node:fs'
 const at=[65,114.5,148,214,243,424,549.5,618.5,768,942,1481,1762],w=768,h=432,out='public/ending/open/'
 mkdirSync(out,{recursive:true})
-const server=await createServer({server:{host:'127.0.0.1',port:0,hmr:false},optimizeDeps:{entries:['december.html']},logLevel:'error'})
+const server=await createServer({server:{host:'127.0.0.1',port:0,hmr:false,watch:{ignored:['**']}},optimizeDeps:{entries:['december.html']},logLevel:'error'})
 await server.listen()
 const browser=await chromium.launch({channel:'chrome',args:['--mute-audio','--enable-gpu','--enable-unsafe-swiftshader']})
 try{

@@ -8,7 +8,7 @@ import {mkdirSync} from 'node:fs'
 const [id,name,size,cols,...list]=process.argv.slice(2),[w,h]=size.split('x').map(Number),out='working/ending/build/names/'
 const times=list.flatMap(s=>{const [a,b,c]=s.split(':').map(Number);if(b===undefined)return [a];const r=[];for(let t=a;t<=b+1e-6;t+=c)r.push(+t.toFixed(3));return r})
 mkdirSync(out,{recursive:true})
-const server=await createServer({server:{host:'127.0.0.1',port:0,hmr:false},optimizeDeps:{entries:['december.html','src/ending/year/look.html']},logLevel:'error'})
+const server=await createServer({server:{host:'127.0.0.1',port:0,hmr:false,watch:{ignored:['**']}},optimizeDeps:{entries:['december.html','src/ending/year/look.html']},logLevel:'error'})
 await server.listen()
 const browser=process.env.WEBKIT?await webkit.launch():await chromium.launch({channel:'chrome',args:['--mute-audio','--enable-gpu','--enable-unsafe-swiftshader']})
 try{

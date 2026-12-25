@@ -88,7 +88,7 @@ test('each picture is drawn inside the stretch of film it stands for',()=>{
 
 test('no picture reaches across a cut into another scene',async()=>{
   // The descriptions pull in the whole story, so load them as the player does.
-  const server=await createServer({server:{middlewareMode:true,hmr:false,ws:false},appType:'custom',
+  const server=await createServer({server:{middlewareMode:true,hmr:false,ws:false,watch:{ignored:['**']}},appType:'custom',
     optimizeDeps:{noDiscovery:true},logLevel:'error'})
   let cues
   try{
