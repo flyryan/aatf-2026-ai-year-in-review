@@ -13,6 +13,9 @@ import {Crossing} from '../src/riemann/city.ts'
 import {focus,onrush} from '../src/riemann/observatory.ts'
 import {stillTime} from '../src/riemann/story.ts'
 import {stageTime} from '../src/riemann/interview.ts'
+import {bridgeGeometry,silhouette} from '../src/riemann/viaduct.ts'
+import {landscape} from '../src/riemann/dawnlight.ts'
+import {lightsAt} from '../src/riemann/causeway.ts'
 
 const shapes=[[1920,1080],[1440,1080],[1080,1920],[2340,1080]].map(s=>view(...s))
 const over=(a,b,step=1/60)=>Array.from({length:Math.round((b-a)/step)},(_,i)=>a+i*step)
@@ -205,4 +208,42 @@ test('With reduced motion no still picture is spread',()=>{
   Crossing.prototype.draw.call(city,0,0,130.66,0,true)
   Crossing.prototype.draw.call(city,0,0,130.66,0)
   assert.deepEqual(asked,[true,false])
+})
+
+test('The numbered plates go by too softly to flicker, and every number can be read',()=>{
+  // More than three a second, so the swing from plate to gap has to stay small.
+  assert.ok(1/(lightsAt(3)-lightsAt(2))>3)
+  const numbers=(code,pattern)=>code.match(pattern).slice(1).map(Number)
+  const tone=numbers(landscape,/paint=engraving\*vec3\(([\d.]+),([\d.]+),([\d.]+)\)/)
+  const [less,from,to]=numbers(landscape,/lit\*\(1\.-([\d.]+)\*smoothstep\(([\d.]+),([\d.]+),lag\)\)/)
+  const light=rgb=>rgb.map(c=>Math.min(1,c)).map(c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4).reduce((sum,c,i)=>sum+c*[.2126,.7152,.0722][i],0)
+  // The enamel and the ink that numerals() paints, #cb9d62 on average and #191521.
+  const enamel=[.796,.616,.384],ink=[.098,.082,.129],other=c=>light(c.map((x,i)=>x*tone[i]))
+  const contrast=(a,b)=>(a+.05)/(b+.05)
+  assert.ok(other(enamel)<.15,`${other(enamel)}`)
+  assert.ok(contrast(other(enamel),other(ink))>3,`${contrast(other(enamel),other(ink))}`)
+  // The gold strikes at full light and then settles, still far above the others.
+  const gold=[1,.632,.171].map((c,i)=>c+[.04,.31,.53][i]*enamel[1])
+  assert.ok(from>.1&&to<1)
+  assert.ok(light(gold.map(c=>c*(1-less)))>3.5*other(enamel))
+})
+
+test('From every side the struts of a tower have a thickness',()=>{
+  const p=bridgeGeometry().getAttribute('position').array
+  for(const [x,z,h,r] of [[-81,-494,43,19],[-88,-722,31,18],[98,-526,29,12],[125,-224,18,12]]){
+    const {head,lift,spire}=silhouette(x,z,h,r)
+    if(!spire)continue
+    const ends=Array.from({length:6},()=>[])
+    for(let i=0;i<p.length;i+=3){
+      const dx=p[i]-x,dz=p[i+2]-z,far=Math.hypot(dx,dz)/r
+      if(Math.abs(p[i+1]-head-1.22*lift)<.001&&far>.12&&far<.2)ends[Math.round(Math.atan2(dx,dz)/Math.PI*3+6)%6].push([dx/r,dz/r])
+    }
+    for(const end of ends){
+      assert.ok(end.length>=4)
+      for(let a=0;a<Math.PI;a+=.1){
+        const at=end.map(([u,v])=>u*Math.cos(a)+v*Math.sin(a))
+        assert.ok(Math.max(...at)-Math.min(...at)>.02,`${x} ${a}`)
+      }
+    }
+  }
 })

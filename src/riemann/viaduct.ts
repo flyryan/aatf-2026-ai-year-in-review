@@ -513,6 +513,10 @@ function buildTower(B:Batch,x:number,z:number,h:number,r:number,at:number,crowne
     B.quad(p(.76,-.043,-.22),p(.76,.043,-.22),p(.46,.043,.31),p(.46,-.043,.31),stone,white)
     B.quad(p(.46,-.043,.31),p(.46,.043,.31),p(.395,.036,.73),p(.395,-.036,.73),metal,honey)
     B.quad(p(.4,-.028,.73),p(.4,.028,.73),p(.178,.013,1.22),p(.178,-.013,1.22),stone,white)
+    // Above the lantern the strut stands free against the sky. Seen from the side
+    // it needs a thickness, or it is a line that breaks into dots.
+    for(const u of [-1,1])B.quad(p(.4,.028*u,.73),p(.364,.028*u,.73),p(.156,.013*u,1.22),p(.178,.013*u,1.22),stone,bone)
+    B.quad(p(.364,.028,.73),p(.364,-.028,.73),p(.156,-.013,1.22),p(.156,.013,1.22),stone,0xd5ab74)
   }
   peak(0,head+.925*lift,0,r*.748)
   if(seed>.467)saturn(B,x,head+.59*lift,z,r*1.024,r*.027,.245*(x<0?1:-1),at+.37)
