@@ -8,7 +8,7 @@ import article from '../src/previously/article.json' with {type:'json'}
 import layers from '../art/riemann/layers.json' with {type:'json'}
 import take from '../art/riemann/numberphile.json' with {type:'json'}
 import release from '../src/ending/release.json' with {type:'json'}
-import {ends,start as over} from '../src/ending/timing.ts'
+import {ends,landing,start as over} from '../src/ending/timing.ts'
 
 export const {lead}=timings
 // Where this release ends: with December, with the landing behind it, or with
@@ -57,6 +57,9 @@ export async function novemberMedia(hosted=false){
 // As the player's own clock: a second counts once it is over.
 const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60+1e-6)).padStart(2,'0')
 export const iso=t=>'PT'+Math.floor(t/60)+'M'+ +(t%60).toFixed(3)+'S'
+// What comes after December has a place of its own in Sources and on the cover. `End` is
+// the short form there. Without WebGL 2 the player takes all of it out again.
+const chapterName='Ending'
 const later=t=>Number(t)===0?'0':String(Number(t)+lead)
 
 export function releasePage(html){
@@ -76,7 +79,17 @@ export function releasePage(html){
     .replace(/<button data-jump="([\d.]+)" aria-label="Play [^<]+<span [^>]+>▶<\/span> \d+:\d+/g,
       (button,time)=>button.replace(/\d+:\d{2}/g,clock(Math.round(Number(time)))))
   if(!page.includes('data-jump="'+(lead+52)+'"')||!page.includes(iso(seconds)))throw Error('Check the January seam')
-  return page
+  return more?withEnding(page):page
+}
+function withEnding(page){
+  const at=+(over+lead).toFixed(3),places=[[at,chapterName],...last==='credits'?[[+(at+landing).toFixed(3),'Credits']]:[]]
+  const section='\n<div data-sources="'+at+'" data-ending hidden>\n'+places.map(([t,name])=>
+    '<section><button data-jump="'+t+'" aria-label="Play '+clock(t)+' · '+name+'"><span aria-hidden="true">▶</span> '+clock(t)+' · '+name+'</button></section>').join('\n')+'\n</div>'
+  const close='\n    </div>\n  </dialog>\n  <script type="module"'
+  const full=page.replace('</option></select>','</option><option value="'+at+'" data-ending>'+chapterName+'</option></select>')
+    .replace(', November and December"',', November, December and the ending"').replace(close,()=>section+close)
+  if(full.split('data-ending').length!==3||!full.includes('December and the ending"'))throw Error('Check the ending in Sources')
+  return full
 }
 
 // Use stream copy on an AAC packet boundary. Both tracks share the same
@@ -118,17 +131,17 @@ export function filmCover(html,included){
   // the latest month first. The public player leads with the whole film.
   const months=[...html.matchAll(/<option value="(\d+)">([A-Za-z]+)<\/option>/g)].slice(1)
   if(months.map(m=>m[2].toLowerCase()).join()!==included.join())throw Error('Chapter list changed')
-  const buttons=months.map(([,start,name])=>{
-    // Keep full accessible names and 44px targets when the row needs abbreviations.
-    const label=months.length<6||name.length<=3 ? name :
-      '<span>'+name.slice(0,3)+'<span class="suffix">'+name.slice(3)+'</span></span>'
-    return '<button data-jump="'+start+'" aria-label="Play from '+name+'" disabled>'+label+'</button>'
-  })
+  // Keep full accessible names and 44px targets when the row needs abbreviations.
+  const label=name=>months.length<6||name.length<=3 ? name :
+    '<span>'+name.slice(0,3)+'<span class="suffix">'+name.slice(3)+'</span></span>'
+  const buttons=months.map(([,start,name])=>'<button data-jump="'+start+'" aria-label="Play from '+name+'" disabled>'+label(name)+'</button>')
+  const [,end,ending]=html.match(/<option value="([\d.]+)" data-ending>(\w+)<\/option>/)??[]
+  if(ending)buttons.push('<button data-jump="'+end+'" data-ending aria-label="Play the '+ending.toLowerCase()+'" disabled>'+label(ending)+'</button>')
   const full=html.match(/<button id="full"[^>]*>[^<]*(<time .*?<\/time>)<\/button>/)?.[1]
   if(!full?.includes('datetime='))throw Error('Check film duration')
   html=html.replace(' · '+name+'</title>','</title>')
     .replace(/<time .*?<\/time>/,full)
-    .replace(/<button id="full".*?<\/button>/,'<nav id="chapters" aria-label="Start at a month">'+buttons.join('')+'</nav>')
+    .replace(/<button id="full".*?<\/button>/,'<nav id="chapters" aria-label="Start at a month'+(ending?' or the '+ending.toLowerCase():'')+'">'+buttons.join('')+'</nav>')
   if(!html.includes('id="chapters"')||html.includes('id="full"')||!html.includes(full))throw Error('Check cover controls')
   return html
 }

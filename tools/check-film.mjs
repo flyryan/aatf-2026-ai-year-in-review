@@ -79,6 +79,40 @@ try{
       return {wood:+(brown/front).toFixed(3),writing:+(sharp/above).toFixed(3)}
     },png)
   }
+  // On a phone: two quick taps on a side go ten seconds, every further one ten more,
+  // and at no moment does the page look paused.
+  const touch=async()=>{
+    const phone=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,deviceScaleFactor:2,offline}),page=await phone.newPage()
+    page.on('pageerror',e=>errors.push('On a phone: '+e.message.slice(0,160)))
+    await page.addInitScript(()=>{const Audio=window.Audio;window.Audio=class extends Audio{constructor(...args){super(...args);window.track=this}}})
+    await page.goto(url,{waitUntil:'domcontentloaded',timeout:90000})
+    await page.waitForFunction(()=>!document.querySelector('#start').disabled&&window.track?.readyState>0,null,{timeout:90000})
+    const stands=()=>page.waitForFunction(()=>!track.seeking&&!document.querySelector('#screen').hasAttribute('aria-busy'),null,{timeout:120000})
+    // Both taps in one turn of the page, whatever else it has to do.
+    const taps=(x,n=2)=>page.evaluate(([x,n])=>{
+      const from=track.currentTime,el=document.querySelector('#screen'),at={clientX:390*x,clientY:380,bubbles:true}
+      for(let i=0;i<n;i++){el.dispatchEvent(new PointerEvent('pointerdown',{...at,pointerType:'touch'}));el.dispatchEvent(new MouseEvent('click',at))}
+      return {from,time:Number(document.querySelector('#position').value),state:document.body.dataset.state,mark:document.querySelector('.skipping #skip b')?.textContent}
+    },[x,n])
+    // The last link on the cover: the ending, or December.
+    await page.locator('#chapters button').last().tap();await stands()
+    const from=await page.evaluate(()=>Number(document.querySelector('#chapters button:last-child').dataset.jump))
+    await page.waitForFunction(t=>!track.paused&&track.currentTime>t+.5,from,{timeout:60000})
+    const back=await taps(.1)
+    assert.equal(back.mark,'−10 s');assert.equal(back.state,'playing')
+    assert.ok(back.time<from-7&&back.time>from-11,'Ten seconds back from '+back.from+' is '+back.time)
+    await stands();await page.waitForFunction(()=>!track.paused&&track.volume===1&&!document.body.classList.contains('skipping'),null,{timeout:60000})
+    const on=await taps(.9,3)
+    assert.equal(on.mark,'+20 s');assert.equal(on.state,'playing');assert.ok(Math.abs(on.time-on.from-20)<1,'Twenty seconds on from '+on.from+' is '+on.time)
+    await stands();await page.waitForFunction(()=>!document.body.classList.contains('skipping'))
+    // Real fingers: one in the middle pauses, two on a side of a film that stands still leave it still.
+    await page.touchscreen.tap(195,380);assert.equal(await page.evaluate(()=>document.body.dataset.state),'paused')
+    const stood=await page.evaluate(()=>Number(document.querySelector('#position').value))
+    await page.touchscreen.tap(40,380);await page.touchscreen.tap(40,380);await stands()
+    const [time,state,zoom]=await page.evaluate(()=>[Number(document.querySelector('#position').value),document.body.dataset.state,visualViewport.scale])
+    assert.ok(Math.abs(stood-10-time)<.02,'Ten seconds back from '+stood+' is '+time);assert.equal(state,'paused');assert.equal(zoom,1)
+    await phone.close()
+  }
   const errors=[]
   page.on('pageerror',e=>errors.push(e.message.slice(0,160)))
   // Chrome only warns about a picture that never loaded and went to the card empty.
@@ -126,11 +160,12 @@ try{
   const sizes=[[320,568],[390,844],[418,900],[768,1024],[844,390],[1280,720],[1440,900]]
   if(november)sizes.push([568,320],[640,360],[740,360],[812,375])
   if(december)sizes.push([544,328],[650,370],[695,375],[765,410],[880,430],[1024,576],[1024,1024],[641,359],[696,390],[697,391],[766,678],[876,775],[1140,1231],[1600,1416])
+  if(extra)sizes.push([375,667],[575,420],[576,420],[667,375],[750,420],[751,420],[940,832],[976,864],[1094,615],[2560,1440])
   for(const [width,height] of sizes){
     await page.setViewportSize({width,height})
     const bad=await page.evaluate(()=>{
       const nav=document.querySelector('#chapters')
-      if(nav.childElementCount===12&&nav.scrollWidth-nav.clientWidth>1)return ['Month row overflow']
+      if(nav.childElementCount>11&&nav.scrollWidth-nav.clientWidth>1)return ['Month row overflow']
       const elements=[...document.querySelectorAll('#poster button,#modes button,#poster h1,.brand,.credit')]
       return elements.flatMap((el,i)=>{
         const a=el.getBoundingClientRect()
@@ -171,7 +206,18 @@ try{
   for(const [t,match] of [[.5,/2027/],[3,/Previously/],[17,/faster/],[24,/notebook/],[30,/pencil/],[41,/Boris/],[43.8,/turns/],[44.8,/five/],[59,/10,000/]]){
     assert.match(await seek(t),match)
   }
-  for(const [t,name] of starts){
+  // The ending has a place of its own after December, for as long as it plays.
+  const place=await page.evaluate(()=>[...document.querySelectorAll('#chapters [data-ending]')].map(b=>[Number(b.dataset.jump),b.textContent]))
+  const {start:over,landing:until}=await import('../src/ending/timing.ts')
+  assert.deepEqual(place,extra?[[+(lead+over).toFixed(3),'Ending']]:[])
+  if(last==='credits'){
+    await seek(lead+over+until+4)
+    await page.keyboard.press('s')
+    assert.equal(await page.locator('#month').inputValue(),String(place[0][0]))
+    assert.equal(await page.locator('#reader [data-ending] button').count(),2)
+    await page.locator('#notes #close').click()
+  }
+  for(const [t,name] of [...starts,...place]){
     await seek(t+.1)
     await page.keyboard.press('s')
     await page.locator('#notes').waitFor({state:'visible'})
@@ -404,6 +450,19 @@ try{
     const {channels}=await sharp(await page.locator('#theater').screenshot()).stats()
     assert.ok(Math.max(...channels.map(c=>c.stdev))>4,'Nothing to see in the last second')
     if(!offline)assert.ok((await ending()).length>12)
+    // Somebody jumps on, and back again before the first place stands. The film goes on from there.
+    if(last==='credits'){
+      const [on,back]=[part.films+5,part.snow+3].map(t=>lead+start+landing+t)
+      await page.evaluate(([on,back])=>new Promise(done=>{
+        const position=document.querySelector('#position'),jump=t=>{position.value=String(t);position.dispatchEvent(new Event('input'))}
+        jump(on);setTimeout(()=>{jump(back);done()},150)
+      }),[on,back])
+      await page.waitForFunction(()=>!track.seeking&&!document.querySelector('#screen').hasAttribute('aria-busy'),null,{timeout:120000})
+      await page.keyboard.press('k')
+      await page.waitForFunction(t=>!track.paused&&track.currentTime>t,back+3,{timeout:60000}).catch(()=>assert.fail('The film stands still after two quick jumps in the credits'))
+      await page.keyboard.press('k')
+      await page.waitForFunction(()=>document.body.dataset.state==='paused')
+    }
   }
   await seek(duration)
   // The film's last picture carries the way on: at its end, or after December.
@@ -423,6 +482,7 @@ try{
   assert.ok(await page.evaluate(()=>track.currentTime<3))
   // The opening has the picture to itself again.
   if(extra)assert.equal(await page.evaluate(()=>[...document.querySelectorAll('#landing,#hall')].filter(c=>!c.hidden).length),0)
+  await touch()
   assert.deepEqual(errors,[])
   console.log('Passed',duration+'s',starts.length,'chapters, Sources,'+(november?' November, Riemann video, finale,':''),(december?'December, listening room, paper town'+(town?'':' (a still picture: this browser has no WebGL 2)')+', ': '')+(extra?'the '+(last==='landing'?'landing':'landing, credits')+' and end screen, ':'')+'game and replay.')
 }finally{await browser.close()}

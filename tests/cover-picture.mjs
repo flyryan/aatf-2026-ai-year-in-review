@@ -20,9 +20,10 @@ function picture(width,height,months=12,t=-1){
 // mark. The style sheets put them beside it, and count on 68px on each side.
 const range=month=>{
   const css=readFileSync(new URL(`../src/${month}/${month}.css`,import.meta.url),'utf8')
-  return css.match(/\((\d+)px < width <= (\d+)px\)/).slice(1).map(Number)
+  return [...css.matchAll(/\((\d+)px < width <= (\d+)px\)/g)].map(m=>m.slice(1).map(Number))
 }
-const november=range('november'),december=range('december')
+// December's sheet has a second one, for the ending behind the twelve months.
+const [november]=range('november'),[december,ending]=range('december')
 
 test('An iPhone Duo folded on its side keeps Play and the mark off the picture',()=>{
   for(const height of [368,407]){
@@ -33,7 +34,7 @@ test('An iPhone Duo folded on its side keeps Play and the mark off the picture',
 })
 test('The film draws the cover as narrow as the style sheets expect, on every such page',()=>{
   assert.equal(november[1],december[0])
-  for(const [months,from,to] of [[11,...november],[12,...november],[12,...december]]){
+  for(const [months,from,to] of [[11,...november],[12,...november],[12,...december],[13,575,november[1]],[13,...ending]]){
     assert(from<to)
     // The rules hold while the page is wider than 28 to 25.
     for(let width=from+1;width<=to;width++)for(let height=200;height*28<width*25;height++){
@@ -41,6 +42,13 @@ test('The film draws the cover as narrow as the style sheets expect, on every su
       assert(Math.abs(film.width-page)<.01,`${months} months at ${width}x${height}: ${film.width}, the page expects ${page}`)
       assert(film.left>=68-1e-6)
     }
+  }
+})
+test('Where the links take two rows, the picture makes room for both',()=>{
+  // The narrowest pages at which each number of links still fits one row.
+  for(const [months,to] of [[11,495],[12,549],[13,575]])for(const width of [320,400,401,480,to]){
+    const height=Math.round(width*.6),film=picture(width,height,months),page=Math.min(width-136,(height-132)*1.79167)
+    assert(Math.abs(film.width-page)<.01,`${months} links at ${width}x${height}: ${film.width}, the page expects ${page}`)
   }
 })
 test('Phones, tablets and desktops keep their picture',()=>{
