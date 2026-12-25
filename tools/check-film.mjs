@@ -461,8 +461,11 @@ try{
         jump(on);setTimeout(()=>{jump(back);done()},150)
       }),[on,back])
       await page.waitForFunction(()=>!track.seeking&&!document.querySelector('#screen').hasAttribute('aria-busy'),null,{timeout:120000})
+        .catch(()=>assert.fail('After two quick jumps in the credits the film never comes to stand'))
+      await page.evaluate(()=>{window.halts=0;new MutationObserver(()=>{if(document.querySelector('#screen').hasAttribute('aria-busy'))halts++}).observe(document.querySelector('#screen'),{attributeFilter:['aria-busy']})})
       await page.keyboard.press('k')
-      await page.waitForFunction(t=>!track.paused&&track.currentTime>t,back+3,{timeout:60000}).catch(()=>assert.fail('The film stands still after two quick jumps in the credits'))
+      const went=await page.waitForFunction(t=>track.currentTime>t,back+3,{timeout:60000}).then(()=>true,()=>false),halts=await page.evaluate(()=>window.halts)
+      assert.ok(went&&!halts,'After two quick jumps in the credits the film '+(went?'halts '+halts+' times in three seconds':'stands still'))
       await page.keyboard.press('k')
       await page.waitForFunction(()=>document.body.dataset.state==='paused')
     }
