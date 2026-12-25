@@ -129,12 +129,14 @@ function crew(c:C,t:number,a:Art){
   part(c,a,cel('collar'))
 }
 
-export function passenger(c:C,v:View,t:number,g:Flight,a:Art){
-  if(t<136.5)return
+// `gone` runs from 0 to 1, where the last tuft of his hair is below the picture.
+export function passenger(c:C,v:View,t:number,g:Flight,a:Art,gone=0){
+  if(t<136.5||gone>=1)return
   const {x,y,k,angle,z}=dock(v,g,t)
   if(z<1||y-v.h>650*k)return
+  const s=k*(1+.2*gone)
   c.save()
-  c.translate(x,y);c.rotate(angle);c.scale(k,k);c.translate(-447,-482)
+  c.translate(x,y+gone*(v.h-y+490*s));c.rotate(angle);c.scale(s,s);c.translate(-447,-482)
   crew(c,t,a)
   threads(c,t)
   c.globalCompositeOperation='screen'

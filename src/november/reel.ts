@@ -97,14 +97,14 @@ export class November{
       // Follow the beacon a beat before the new story. The final horn
       // phrase still has room to finish under the camera move.
       if(low||t<at.unforced-1)this.feature.draw(t,low)
-      else leaveCity(c,w,h,s,()=>this.feature.draw(t,false))
+      else leaveCity(c,w,h,s,part=>this.feature.draw(t,false,part))
       return
     }
     c.save()
     if(t<at.hydrogen)drawWorkshop(c,w,h,t,this.a,low)
     else if(t<at.riemann)drawCrossing(c,w,h,picture,this.a,low)
     else{
-      if(live)leaveCity(c,w,h,s,()=>this.feature.draw(t,false))
+      if(live)leaveCity(c,w,h,s,part=>this.feature.draw(t,false,part))
       drawFinale(c,w,h,picture,this.a,low)
     }
     const shade=t<at.riemann?1-ease(at.riemann-approach,at.riemann-.82,t):ease(stageTime(at.unforced),flight.night,s)
