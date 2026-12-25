@@ -14,7 +14,7 @@ const page=await browser.newPage({viewport:{width:w,height:h},...(w<600?{hasTouc
 page.on('pageerror',e=>wrong.push(e.message));page.on('console',m=>{if(m.type()==='error'||m.type()==='warning'&&!/GPU stall/.test(m.text()))wrong.push(m.text().slice(0,300))})
 page.on('response',r=>{if(r.status()>=400)wrong.push(r.status()+' '+r.url())})
 await page.addInitScript(rate=>{
-  const log=window.seen={waits:[],late:[],asked:[],mute:[],gaps:[]}
+  const log=window.seen={waits:[],late:[],asked:[],mute:[],gaps:[],began:false,said:''}
   if(rate<60){
     // Every second picture is left out, as in a phone's power saving mode.
     const real=requestAnimationFrame.bind(window),drop=Math.round(60/rate);let n=0,id=0,due=new Map
@@ -32,9 +32,13 @@ await page.addInitScript(rate=>{
     last=s==='playing'?now:0
     // How long the sound has stood at one place. One long picture alone says nothing
     // about it: another one has to see it still there. Written down while it stands,
-    // because it may never come back.
+    // because it may never come back. One that never starts counts from when the page
+    // has its pictures.
+    if(s==='playing'&&track&&track.currentTime!==was)log.began=true
+    log.said||=document.getElementById('status')?.textContent.match(/^Sound unavailable.*/)?.[0]??''
     if(s!=='playing'||!track||track.currentTime!==was||track.ended){was=track?.currentTime??0;stood=0;note=undefined;since=s==='playing'&&!track?.ended?now:0}
-    else if(since&&++stood&&now-since>150){if(!note)log.mute.push(note=[at,0]);note[1]=Math.round(now-since)}
+    else if(!since)since=document.getElementById('screen').hasAttribute('aria-busy')?0:now
+    else if(++stood&&now-since>150){if(!note)log.mute.push(note=[at,0]);note[1]=Math.round(now-since)}
     requestAnimationFrame(tick)
   }
   requestAnimationFrame(tick)
@@ -65,7 +69,8 @@ console.log('late pictures (over '+Math.round(2100/rate)+' ms)',seen.late.length
 // and at 30: on a busy machine the longest of 155,000 took 167 without any halt.
 const begun=(seen.gaps[0]?.[0]??0)+1,halts=[
   ...seen.waits.filter(([t,what])=>what==='waits'&&t>begun).map(([t])=>'the film waits at '+t),
-  ...seen.mute.filter(([t,ms])=>t>begun||ms>1000).map(([t,ms])=>'the sound stands still for '+ms+' ms at '+t),
+  ...seen.began?seen.mute.filter(([t,ms])=>t>begun||ms>1000).map(([t,ms])=>'the sound stands still for '+ms+' ms at '+t):['the sound never started'],
+  ...seen.said?['the page says: '+seen.said]:[],
   ...seen.gaps.filter(([t,ms])=>t>begun&&ms>180).map(([t,ms])=>'one picture stands for '+ms+' ms at '+t)]
 wrong.push(...halts)
 writeFileSync(out+'/log.json',JSON.stringify({seen,heard,wrong}))
