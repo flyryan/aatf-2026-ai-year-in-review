@@ -394,6 +394,13 @@ test('a link still opens when the graphics process is lost before the credits ha
   asked=0;const never=async()=>{asked++;throw Error('The credits need WebGL 2')}
   await assert.rejects(patient(never,()=>true,1,400),/WebGL 2/);assert.equal(asked,2)
   asked=0;await assert.rejects(patient(never,()=>false,1,3),/WebGL 2/);assert.equal(asked,1)
+  // The refused canvas doesn't stay in the page.
+  const before=globalThis.document,page=new Set();globalThis.document={createElement:()=>{const c={setAttribute(){},getContext:()=>null,addEventListener(){},remove(){page.delete(c)}};return c}}
+  try{
+    const put=c=>page.add(c),film=Object.assign(Object.create(Ending.prototype),{screen:{after:put},page:{after:put}})
+    for(let i=0;i<3;i++)assert.throws(()=>film.reel,/WebGL 2/)
+    assert.equal(page.size,0,'an empty canvas stays behind');assert.equal(film.stage,undefined)
+  }finally{globalThis.document=before}
 })
 test('a jump to the very start of the film ends every wait in the ending',{timeout:20000},async t=>{
   // A place takes longer to build than two who wait for different ones leave each other.

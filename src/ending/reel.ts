@@ -87,7 +87,9 @@ export class Ending{
   private get reel(){
     if(!this.credits){
       this.stage=sheet(this.screen,'hall');this.page.after(this.stage)
-      this.credits=new Credits(this.stage,{film:this.film,arrived:()=>this.screen.dispatchEvent(new Event('backdropready')),says:(from,lines)=>this.tell(landing+from,lines),emptied:()=>this.renew()},master)
+      try{this.credits=new Credits(this.stage,{film:this.film,arrived:()=>this.screen.dispatchEvent(new Event('backdropready')),says:(from,lines)=>this.tell(landing+from,lines),emptied:()=>this.renew()},master)}
+      // Without graphics there is no hall. Whoever asks again begins with a new canvas.
+      catch(e){this.stage.remove();this.stage=undefined;throw e}
       this.credits.resize(this.w,this.h)
     }
     return this.credits
