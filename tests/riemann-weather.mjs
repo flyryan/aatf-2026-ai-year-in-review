@@ -1,7 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {view} from '../src/riemann/light.ts'
-import {moon} from '../src/riemann/highair.ts'
+import sharp from 'sharp'
+import {lunarHaze,moon} from '../src/riemann/highair.ts'
 import {aisle,Lights,restraint} from '../src/riemann/lightfield.ts'
 import {clipped} from '../src/riemann/flight.ts'
 import {banks,bodies,relief,veil,solid,misty,swelling,grown,beside,handover,ahead} from '../src/riemann/mist.ts'
@@ -99,4 +100,21 @@ test('Light that piles up in one line of sight is held back, and the two sides o
     }
   }
   globalThis.document=had;globalThis.Path2D=path
+})
+
+test('The haze in front of the moon ends at its painted edge',async()=>{
+  const {data,info:{width:w,height:h}}=await sharp('public/riemann/luna.webp').ensureAlpha().raw().toBuffer({resolveWithObject:true})
+  const c=(w-1)/2,reach=turn=>{
+    let r=w/2
+    while(r>0&&!(data[4*(Math.round(c+r*Math.sin(turn))*w+Math.round(c+r*Math.cos(turn)))+3]>127))r-=.5
+    return r/(w/2)
+  }
+  assert.equal(w,h)
+  let arc
+  lunarHaze({beginPath(){},fill(){},arc(...a){arc=a},createLinearGradient:()=>({addColorStop(){}})},300,200,100,150,260)
+  assert.deepEqual(arc.slice(0,2),[300,200])
+  for(let turn=0;turn<6.28;turn+=.05){
+    const past=arc[2]/100-reach(turn)
+    assert.ok(Math.abs(past)<.006,'the haze ends '+(past*100).toFixed(1)+' % of the radius away from the moon at '+turn.toFixed(2))
+  }
 })

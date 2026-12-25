@@ -128,6 +128,12 @@ export function moon(v:View,t:number){
   const a=Math.cos(bank),b=Math.sin(bank)
   return {x,y,r:s*(.143+.015*pull),at:[v.w/2+a*x-b*y,v.h/2+b*x+a*y] as Point}
 }
+// The painted moon fills nine tenths of its picture. The haze in front of it ends where the moon does.
+export function lunarHaze(c:C,x:number,y:number,r:number,deep:number,horizon:number){
+  c.beginPath();c.arc(x,y,r*.9,0,TAU)
+  c.fillStyle=tint(c,0,deep,0,horizon,'#8d6f8e00','#a07b8c5c','#c0958fc0','#c99c90fa')
+  c.fill()
+}
 export function highair(c:C,v:View,t:number,art:Art){
   const p=ease(50.63,53.19,t)
   if(p<=0)return
@@ -163,11 +169,7 @@ export function highair(c:C,v:View,t:number,art:Art){
   c.restore()
   c.drawImage(art.luna,moonX-mr,moonY-mr,2*mr,2*mr)
   const deep=horizon-s*.27
-  if(moonY+mr>deep){
-    c.beginPath();c.arc(moonX,moonY,mr*.995,0,TAU)
-    c.fillStyle=tint(c,0,deep,0,horizon,'#8d6f8e00','#a07b8c5c','#c0958fc0','#c99c90fa')
-    c.fill()
-  }
+  if(moonY+mr>deep)lunarHaze(c,moonX,moonY,mr,deep,horizon)
   dissolve(c,p,()=>{
     const cloud=(dist:number,ox:number,y:number,width:number,bright:number)=>{
       const mid=(ox-pan*dist)*s
