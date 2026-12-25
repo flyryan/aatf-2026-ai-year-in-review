@@ -1,6 +1,6 @@
 import original,{byteRange} from './score.mjs'
 import {publish} from './publish.mjs'
-import {asset} from './paths.mjs'
+import {asset,packedPage} from './paths.mjs'
 
 const root=new Map([['/','entry'],['/index.html','entry'],['/cover.jpg','cover'],['/licenses.txt','licenses'],['/robots.txt','robots']])
 const safe={
@@ -25,10 +25,10 @@ async function read(request,bucket,file,entry,alias){
   // Preserve the same HTML policy as the original static build. Edge
   // script injection breaks both the CSP and the staged page comparison.
   headers.set('Cache-Control',alias||file.name==='index.html'?'public, no-transform, max-age=0, must-revalidate':
-    'public, max-age=31536000, immutable'+(media||file.type.startsWith('image/')?', no-transform':''))
+    'public, max-age=31536000, immutable'+(media||file.type.startsWith('image/')||file.name===packedPage?', no-transform':''))
   if(entry)headers.set('X-Review-Commit',entry.customMetadata.commit)
   if(media)headers.set('Accept-Ranges','bytes')
-  if(request.headers.get('if-none-match')===item.httpEtag){
+  if(request.headers.get('if-none-match')?.replace(/^W\//,'')===item.httpEtag){
     await item.body?.cancel()
     return new Response(null,{status:304,headers})
   }
@@ -54,6 +54,51 @@ async function read(request,bucket,file,entry,alias){
   return new Response(head?null:(item.body??(await bucket.get(file.key)).body),{headers})
 }
 
+// A file at its own content's address never changes, so the edge may keep it.
+async function lasting(request,bucket,file,ctx){
+  const url=new URL(request.url)
+  url.search=''
+  const cacheable=request.method==='GET'&&!timed(file)&&file.name!=='index.html'&&
+    !request.headers.has('if-none-match')
+  if(cacheable){
+    const hit=await caches.default.match(url.href)
+    if(hit)return hit
+  }
+  const response=await read(request,bucket,file,null,false)
+  if(cacheable&&response.status===200)ctx.waitUntil(caches.default.put(url.href,response.clone()))
+  return response
+}
+
+// The edge puts an Accept-Encoding of its own into the request and keeps what
+// the browser said under cf.
+function takesBrotli(request){
+  const takes=(request.cf?request.cf.clientAcceptEncoding:request.headers.get('accept-encoding'))??''
+  return takes.toLowerCase().split(',').some(s=>/^\s*br\s*(;|$)/.test(s)&&!/;\s*q=0(\.0*)?\s*$/.test(s))
+}
+
+// The page forbids the edge to touch it, so the edge doesn't compress it either.
+// The release brings it packed as well, and names both in one step. Whoever can't
+// unpack it gets the plain page, and so does everybody if there is no other.
+async function front(request,bucket,entry,ctx){
+  const {entry:page,packed}=entry.customMetadata,plain=await read(request,bucket,asset(page),entry,true)
+  plain.headers.set('Vary','Accept-Encoding')
+  const file=packed&&takesBrotli(request)?asset(packed):undefined
+  if(!file)return plain
+  // The same page in other bytes on the line: a weak tag says so.
+  const tag='W/'+plain.headers.get('ETag')
+  if(plain.status!==200){plain.headers.set('ETag',tag);return plain}
+  const from=new Request(new URL(packed,request.url),{method:request.method})
+  const part=await lasting(from,bucket,file,ctx).catch(()=>undefined)
+  if(part?.status!==200)return plain
+  await plain.body?.cancel()
+  const headers=new Headers(plain.headers),size=part.headers.get('Content-Length')
+  headers.set('ETag',tag)
+  headers.set('Content-Encoding','br')
+  if(size)headers.set('Content-Length',size)
+  else headers.delete('Content-Length')
+  return new Response(part.body,{headers,encodeBody:'manual'})
+}
+
 export default {
   async fetch(request,env,ctx){
     const url=new URL(request.url),path=url.pathname,bucket=env.RELEASES
@@ -65,20 +110,12 @@ export default {
         ?await bucket.get('current'):await bucket.head('current')
       // During initial provisioning the approved static cut remains live.
       if(!entry)return env.ASSETS.fetch(request)
-      return read(request,bucket,asset(entry.customMetadata[alias]),alias==='entry'?entry:null,true)
+      if(alias==='entry')return front(request,bucket,entry,ctx)
+      return read(request,bucket,asset(entry.customMetadata[alias]),null,true)
     }
     const file=asset(path)
     // Keep old, already-open players and their original soundtrack working.
     if(!file)return original.fetch(request,env)
-    const cacheable=request.method==='GET'&&!timed(file)&&file.name!=='index.html'&&
-      !request.headers.has('if-none-match')
-    url.search=''
-    if(cacheable){
-      const hit=await caches.default.match(url.href)
-      if(hit)return hit
-    }
-    const response=await read(request,bucket,file,null,false)
-    if(cacheable&&response.status===200)ctx.waitUntil(caches.default.put(url.href,response.clone()))
-    return response
+    return lasting(request,bucket,file,ctx)
   }
 }
