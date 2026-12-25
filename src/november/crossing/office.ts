@@ -31,8 +31,8 @@ export function plateMotion(t:number,span=560){
 }
 
 // The telephone and holder stay on the same plank throughout both
-// visits. Only the lens moves. On the return, start at the receiver,
-// then follow the desk to the empty slot as the receiver settles.
+// visits. Only the lens moves. On the return, stay with the receiver
+// until it has settled, then follow the desk to the empty slot.
 const calledAt=deskInserts[1].at-deskInserts[1].seconds
 export function deskView(w:number,h:number,time:number){
   const returning=time>200
@@ -41,7 +41,7 @@ export function deskView(w:number,h:number,time:number){
   const dx=track(t,[[60.42,24,-6],[64.31,0,-6],[65.71,-7],[67.59,4,10]])
   const dy=track(t,[[60.42,-67,6],[64.31,-54],[65.12,-79],[66.27,-20,15],[67.55,-9]])
   const seconds=time-calledAt
-  const across=returning?ease(4.8,7.53,seconds):1
+  const across=returning?ease(5.12,7.6,seconds):1
   const scale=phone.k/.395
   const close=track(seconds,[[-1.5,.944,.032],[3.74,1.084,.009],[4.75,1.091],[7.55,.966]])
   const u=mix(phone.x+(-21+3.83*seconds)*scale,foot[0]+dx,across)
@@ -204,8 +204,8 @@ export const office:Shot=(c,w,h,t,a)=>{
   })
   telephone(c,returning?t-calledAt:-2,a)
   // On a wide screen the phone sits under the headline. Leave that end
-  // of the desk unlit once the camera reaches the nameplate.
-  const across=returning?ease(4.8,6.7,t-calledAt):1
+  // of the desk unlit once the receiver is down and the camera leaves it.
+  const across=returning?ease(5.7,6.9,t-calledAt):1
   if(w/h>=1.12&&across>0){
     c.save();c.globalAlpha*=across
     c.fillStyle=tint(c,f.left,0,592,0,'#081929','#081929fc','#081929f4','#08192900')

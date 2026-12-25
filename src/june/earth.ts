@@ -144,7 +144,7 @@ function grid(c:C,turn:number){
   paint(c,'M-181 0H181',null,1.13,'#fff3b2a1')
 }
 
-function ports(c:C,turn:number,alarm:number,pitch:number){
+function ports(c:C,turn:number,alarm:number,pitch:number,lights:number){
   // Distribute the etched points over land with an equal-area sequence.
   // Their longitudes rotate with the coastline, including at the limb.
   const dots=[new Path2D(),new Path2D()]
@@ -171,14 +171,14 @@ function ports(c:C,turn:number,alarm:number,pitch:number){
     const {x,y,z}=project(lon,lat,turn,pitch)
     if(z<.04)continue
     // The cities go dark for June's warning, or one could pass for an attack.
-    c.globalAlpha=z*(1-alarm)
+    c.globalAlpha=z*(1-alarm)*lights
     oval(c,x,y,1.57,1.57,'#fef9ab')
     spot(c,x,y,6.9,6.9,'#ffd581dd','#ff843a00')
   }
   c.restore()
 }
 
-export function earth(c:C,t:number,turn=spin(t),pitch=0){
+export function earth(c:C,t:number,turn=spin(t),pitch=0,lights=1){
   const alarm=windowed(t,78.4,79.12,90.3,90.9)
   c.save()
   const mask=oval(c,0,0,radius,radius,tint(c,-52,-189,25,166,'#257080','#14465a','#15394e','#092438','#081d31'),0,2.85,'#241923')
@@ -193,7 +193,7 @@ export function earth(c:C,t:number,turn=spin(t),pitch=0){
   paint(c,continents,null,4.28,'#061e38b4')
   paint(c,continents,null,1.94,'#b7b37a')
   grain(c)
-  ports(c,turn,alarm,pitch)
+  ports(c,turn,alarm,pitch,lights)
   c.restore()
   if(pitch)tiltedGrid(c,turn,pitch);else grid(c,turn)
   const shade=c.createRadialGradient(-42,-61,55,-14,-19,208)

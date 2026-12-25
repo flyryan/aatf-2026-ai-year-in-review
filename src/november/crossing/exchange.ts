@@ -113,9 +113,10 @@ export function bell(c:C,t:number){
 }
 
 // A single perforated slip. Its leading corner, the roller rotation and
-// all the letterforms advance together. The strip falls free of the roll
-// at the perforation, under its own weight, as we tilt up to the bell.
-const throat:Point=[574,458],length=384
+// all the letterforms advance together. The strip hangs from the roll,
+// tears off at the perforation, from the top corner down, and falls as
+// we tilt up to the bell. Its stub stays behind.
+const throat:Point=[574,458],length=384,stub=18
 export function ticket(t:number){
   const cycle=t-hit.ticker
   const feed=track(cycle,[[-.34,0],[-.06,87,632],[.21,268,504],
@@ -125,26 +126,40 @@ export function ticket(t:number){
   const right=left+feed
   const curve=(x:number)=>5.3*Math.sin((x-213)*.016+t*3.3)+.000431*(x-433)**2
   const drop=608*age*age
-  const y=(x:number)=>throat[1]+drop+curve(x)-curve(right)+age*.214*(right-x)
-  return {feed,left,right,y}
+  const hang=.05*ease(1.62,2,cycle)+age*.34
+  const y=(x:number)=>throat[1]+drop+curve(x)-curve(right)+hang*(right-x)
+  const open=.13*ease(1.84,2.02,cycle)+age*.5
+  return {feed,left,right,y,age,open}
 }
+// Eight teeth of the perforation, from the upper to the lower edge.
+const teeth=Array.from({length:17},(_,i)=>[i%2?-3:0,-36+4.5*i] as const)
 function tape(c:C,t:number,bottom:number){
-  const {feed,left,right,y}=ticket(t)
+  const {feed,left,right,y,age,open}=ticket(t)
   const roll=tint(c,557,0,586,0,...metal)
   // Feed channel and toothed bottom race, set into the register stile.
   rule(c,553,398,34,124,5,roll,2.4)
   rule(c,559,411,26,94,2,'#1b0e16',1.93)
+  const cut=left+length-stub,end=Math.min(cut,right)
+  // Until the tear starts the two sides of the perforation touch.
+  if(cut<right){
+    const root=age>0?throat[0]-stub:cut
+    const rest=new Path2D()
+    for(const [dx,dy] of teeth)rest.lineTo(root+dx,throat[1]+dy+(age>0?0:y(root)-y(right)))
+    rest.lineTo(throat[0]+4,throat[1]+36);rest.lineTo(throat[0]+4,throat[1]-36);rest.closePath()
+    paint(c,rest,tint(c,root,0,throat[0],0,'#c69e6d','#b58552'),1.6,'#613923')
+  }
   if(feed>.015&&y(right)-73<bottom){
     const strip=new Path2D()
     const n=37
     strip.moveTo(left,y(left)-27)
     const corner=Math.min(feed*.5,9)
     for(let i=0;i<=n;i++){
-      const x=mix(left+corner,right,i/n)
+      const x=mix(left+corner,end-(end<right?72*open:0),i/n)
       strip.lineTo(x,y(x)-36)
     }
+    if(end<right)for(const [dx,dy] of teeth)strip.lineTo(end+dx-(36-dy)*open,y(end)+dy)
     for(let i=n;i>=0;i--){
-      const x=mix(left,right,i/n)
+      const x=mix(left,end,i/n)
       strip.lineTo(x,y(x)+36)
     }
     strip.closePath()
