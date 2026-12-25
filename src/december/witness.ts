@@ -529,11 +529,16 @@ export function testify(s:Set,pose:Pose,leaf:(c:C)=>void){
   binder(c,s,eye,see,b,e)
   c.restore()
 }
-export function rings(c:C){
+// Six rings out of the holes of the stack, over the spine and into the binder,
+// or down through a leaf on the left. `left` and `right` are the cosines of the
+// leaves they end in: 1 lies flat on the right, -1 flat on the left.
+export function rings(c:C,left?:number,right=1){
+  const from=left===undefined?-35:18*left,a=7*Math.abs(left??1),b=7*Math.abs(right)
   for(let i=0;i<6;i++){
-    const y=42+i*92
-    oval(c,13,y,9,9,edge)
-    rect(c,-35,y-8,53,16,7,brass(c,y-8,y+8),2,edge)
+    const y=42+i*92,p=new Path2D()
+    for(const lean of left===undefined?[right]:[left,right])oval(c,13*lean,y,9*Math.abs(lean),9,edge)
+    p.roundRect(from,y-8,18*right-from,16,[a,b,b,a])
+    paint(c,p,brass(c,y-8,y+8),2,edge)
   }
 }
 function binder(c:C,s:Set,eye:Eye,see:Sight,{lay,unit,sheets,top}:Stage,e:number){

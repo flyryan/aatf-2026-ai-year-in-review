@@ -162,15 +162,18 @@ function turned(c:C){
   rect(c,-W,0,W,H,2,tint(c,-W,0,0,0,'#d7aa70','#fff0d4','#ffefcc','#dfbd8c'),2,'#834824')
   rect(c,-66,0,66,H,0,tint(c,-66,0,0,0,'#682e1700','#38221a66'))
 }
+// The angle of a turning page, `f` of its width out from the bound edge.
+const slope=(u:number,f:number)=>u*Math.PI+Math.sin(Math.PI*u)*.87*(f-.38)
 // Sweep the paper about its bound edge. Each strip is foreshortened
-// independently and casts its own shadow on the leaf beneath it.
+// independently and casts its own shadow on the leaf beneath it. Returns what
+// the paper covers beyond its own holes.
 function turn(c:C,img:HTMLCanvasElement,u:number,shaded=0){
   if(u<=0){c.drawImage(img,0,0,W,H);return}
-  const n=216
+  const n=216,over:Point=[W,-W]
   const curl=Math.sin(Math.PI*u),all=new Path2D()
   let x=0,z=0,v=0
   for(let i=0;i<n;i++){
-    const a=u*Math.PI+curl*.87*(i/n-.38)
+    const a=slope(u,i/n)
     x+=W/n*Math.cos(a);z+=W/n*Math.sin(a)
     const k=1550/(1550-z)
     const u1=x*k,w=u1-v
@@ -180,6 +183,7 @@ function turn(c:C,img:HTMLCanvasElement,u:number,shaded=0){
       c.drawImage(img,img.width*i/n,0,img.width/n,img.height,v,top,w+.55,H*k)
       rect(c,v,top,w+1,H*k,0,'rgba(35,17,12,'+(.24*curl*i/n)+')')
     }else rect(c,u1,top,-w+1,H*k,0,tint(c,u1,top,u1,H*k,'#cc935e','#ffeabe','#efc587'))
+    if(i*W/n>=22){over[0]=Math.min(over[0],v,u1);over[1]=Math.max(over[1],v,u1)}
     v=u1
   }
   // Past the spine it leaves the light of the lamp too, and as it comes down
@@ -191,6 +195,19 @@ function turn(c:C,img:HTMLCanvasElement,u:number,shaded=0){
     dissolve(c,shaded,()=>gloom(c))
     c.restore()
   }
+  return over
+}
+// The page slides along the rings with its holes. On the way up it hides them
+// from its holes on, on the way down it lies over their left half.
+function thread(c:C,u:number,[a,b]:Point,left?:number){
+  const lean=Math.cos(slope(u,6.5/W))
+  const within=(x0:number,x1:number,draw:()=>void)=>{
+    if(x1<=x0)return
+    c.save();c.beginPath();c.rect(x0,0,x1-x0,H);c.clip();draw();c.restore()
+  }
+  within(-40,a,()=>rings(c,left,Math.max(0,lean)))
+  // Each strip reaches one unit past its right end.
+  within(lean<0?b:b+1,40,()=>rings(c,lean<0?lean:left))
 }
 // The camera has landed square over the binder before its first page
 // turns. Everything up to then belongs to the witness table.
@@ -221,13 +238,16 @@ export function papers(s:Set){
   const lamp=s.tall?0:1,shaded=lamp*ease(.5,.95,page1)
   if(page1>=1)turned(c)
   dusk(c,shaded)
+  let over:Point|undefined,left:number|undefined
   if(page1>0&&page2<1){
     const sent=sat((t-4.17)/1.55),done=t>=5.9
-    turn(c,page(done?2:1),page2,shaded)
+    over=turn(c,page(done?2:1),page2,shaded)
     if(!done&&t>=4.1)route(c,sent,ease(4.1,4.26,t))
   }
-  if(page1<1)turn(c,page(0),page1,shaded)
-  rings(c)
+  if(page1<1)over=turn(c,page(0),page1,shaded)
+  else left=-1
+  if(over)thread(c,page1<1?page1:page2,over,left)
+  else rings(c,left)
   c.restore()
   specks(c,t,17)
   c.restore()
