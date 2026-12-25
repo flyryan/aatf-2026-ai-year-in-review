@@ -11,6 +11,8 @@ export const W=725,H=520
 export const swatch='#2F6FED'
 type Q=ReturnType<typeof sheet>
 const cuts=new Map<string,HTMLCanvasElement>()
+// The browser has lost its graphics process, and the next one is not there yet.
+let lost=false
 function cut(name:string,draw:(q:Q)=>void){
   let el=cuts.get(name)
   if(!el){
@@ -19,13 +21,24 @@ function cut(name:string,draw:(q:Q)=>void){
   }
   return el
 }
-const inset=(q:Q)=>q.translate(-300,0)
-const room=(p:Paints)=>cut('room',q=>{inset(q);q.drawImage(source(p.studio),-109,-86,1243,712)})
-const skunky=(p:Paints)=>cut('skunky',q=>{
+// A layer on its sheet. Until the next process is there a new cut would stay
+// empty, and reading one back makes the page wait. So it is drawn from the
+// pictures themselves, straight into its place.
+type Sheet=readonly [name:string,draw:(q:C)=>void]
+function lay(c:C,[name,draw]:Sheet){
+  if(!lost){c.drawImage(cut(name,draw),0,0,W,H);return}
+  c.save();c.beginPath();c.rect(0,0,W,H);c.clip()
+  draw(c);c.restore()
+}
+const inset=(q:C)=>q.translate(-300,0)
+const room=(p:Paints):Sheet=>['room',q=>{inset(q);q.drawImage(source(p.studio),-109,-86,1243,712)}]
+const skunky=(p:Paints):Sheet=>['skunky',q=>{
   inset(q);q.drawImage(source(p.tail),719,84,425,425);chest(q,0,0);head(q,p,-1,643,372,-.06,true,false)
-})
-function scarf(p:Paints,change:boolean){
-  return cut(change?'blue':'red',q=>{
+}]
+function scarf(p:Paints,change:boolean):Sheet{
+  return [change?'blue':'red',q=>{
+    // Only a finished cut can be dyed. Until then the scarf stays red.
+    if(lost){inset(q);collar(q,{torso:source(p.torso)},0,0);return}
     const m=sheet(760,500)
     m.scale(2,2);m.translate(-490,-205);collar(m,{torso:source(p.torso)},0,0)
     if(change){
@@ -40,15 +53,19 @@ function scarf(p:Paints,change:boolean){
       m.putImageData(patch,0,0)
     }
     q.drawImage(m.canvas,190,205,380,250)
-  })
+  }]
 }
 // The face overlaps the knot. Put the chin back over the scarf on its own cut.
-const chin=(p:Paints)=>cut('chin',q=>{
+const chin=(p:Paints):Sheet=>['chin',q=>{
   inset(q);head(q,p,-1,643,372,-.06,true,false)
-})
+}]
 export const marks={select:.52,lift:1.06,paint:2.92,type:4.06,clear:5.02,join:6.22}
 export const discard=()=>cuts.clear()
-export function warm(p:Paints){room(p);skunky(p);scarf(p,false);scarf(p,true);chin(p)}
+export const lose=()=>{lost=true}
+export const recover=()=>{lost=false;discard()}
+export function warm(p:Paints){
+  if(!lost)for(const [name,draw] of [room(p),skunky(p),scarf(p,false),scarf(p,true),chin(p)])cut(name,draw)
+}
 
 export const spread=(t:number)=>windowed(t,marks.lift,marks.lift+1.02,marks.join,marks.join+.72)
 const outline='M282 361Q339 400 455 322Q478 258 545 264Q533 285 514 299Q530 307 544 340Q489 352 468 325Q395 380 321 444Q297 411 282 361Z'
@@ -89,13 +106,13 @@ export function picture(s:Set,t:number,clip:Path2D){
   const sway=open*.035*Math.sin(t*1.3)
   const top=trim(open),high=H-2*top,round=mix(9,3,ease(.05,.5,open))
   const layers:Layer[]=[
-    {label:'Background',color:'#8fc4d6',depth:-1.4,on:1-clear,draw:()=>c.drawImage(room(p),0,0,W,H)},
-    {label:'Skunky',color:gold,depth:-.36,checked:1,draw:()=>c.drawImage(skunky(p),0,0,W,H)},
+    {label:'Background',color:'#8fc4d6',depth:-1.4,on:1-clear,draw:()=>lay(c,room(p))},
+    {label:'Skunky',color:gold,depth:-.36,checked:1,draw:()=>lay(c,skunky(p))},
     {label:'Scarf',color:cyan,depth:.62,draw:()=>{
-      c.drawImage(scarf(p,false),0,0,W,H)
+      lay(c,scarf(p,false))
       if(paintOn>0){
         c.save();c.beginPath();c.rect(0,0,281+262*paintOn,H);c.clip()
-        c.drawImage(scarf(p,true),0,0,W,H);c.restore()
+        lay(c,scarf(p,true));c.restore()
       }
     }},
     {label:'Text',color:'#ffb48a',depth:1.24,on:ease(marks.type-.1,marks.type+.1,t),draw:()=>{
@@ -128,7 +145,7 @@ export function picture(s:Set,t:number,clip:Path2D){
     c.save()
     place(l)
     c.globalAlpha*=on
-    if(open>.02){
+    if(open>.02&&!lost){
       if(l.checked||l.label==='Background')dissolve(c,open*.6,()=>c.drawImage(shadow(),-46,top-34,W+120,high+120))
     }
     // Only on its way through the opening does a sheet need the round corners
@@ -154,7 +171,7 @@ export function picture(s:Set,t:number,clip:Path2D){
     // The chin rests over the knot. It belongs to Skunky's sheet, so it stays
     // on the face while the scarf leaves and returns.
     if(l.label==='Scarf')dissolve(c,1-ease(.04,.3,open),()=>{
-      c.save();place(layers[1]);c.drawImage(chin(p),0,0,W,H);c.restore()
+      c.save();place(layers[1]);lay(c,chin(p));c.restore()
     })
   }
   c.restore()

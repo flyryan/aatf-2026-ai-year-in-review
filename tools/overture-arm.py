@@ -2,97 +2,116 @@
 # requires-python = ">=3.11"
 # dependencies = ["numpy", "pillow"]
 # ///
-"""Make public/overture/arm.webp from the painted cels in art/overture/arm-*.webp.
+"""Make public/overture/arm.webp from the painted parts in art/overture/arm-parts.webp.
 
   uv run tools/overture-arm.py
 
-The arm is straightened along its middle line, so the film can bend it again in
-any pose. The three paws keep their shape. All four pieces share one scale, and
-each paw ends in a short soft piece of the same forearm. No model is called.
+The painting holds a straight arm without digits, straight fingers and a thumb. The
+film bends them, src/overture/far-arm.ts. Here every part gets the thickness it has in
+the film. The ink and the light along its edge keep their own width, and only what is
+between them is squeezed or stretched. No model is called.
 """
 from pathlib import Path
 import numpy as np
 from PIL import Image
 
 root = Path(__file__).resolve().parent.parent
-names = ('rest', 'half', 'point')
-W, H = 1264, 848
-k = W / 1000
+Image.MAX_IMAGE_PIXELS = None
+Q = 5            # points of the picture for one unit of the desk
+INK = .058       # units of the desk for one point of the painting, along the edges
+EDGE = 3.2       # so far in from the outline nothing is squeezed, in units
 
-def load(name):
-    im = Image.open(root / f'art/overture/arm-{name}.webp').convert('RGBA')
-    im = np.asarray(im.resize((W, round(im.height * W / im.width)), Image.LANCZOS)).astype(float) / 255
-    im[..., :3] *= im[..., 3:]
-    return im
+art = np.asarray(Image.open(root / 'art/overture/arm-parts.webp').convert('RGBA')).astype(np.float32) / 255
+art = np.dstack([art[..., :3] * art[..., 3:], art[..., 3]])
+WIDE = art.shape[1] / 5440   # the coordinates below are those of the original painting
 
-def sample(im, x, y):
+def sample(x, y):
+    x, y = x * WIDE - .5, y * WIDE - .5
     x0, y0 = np.floor(x).astype(int), np.floor(y).astype(int)
-    out = np.zeros(x.shape + (4,))
+    out = np.zeros(x.shape + (4,), np.float32)
     for i in (0, 1):
         for j in (0, 1):
-            u, v = x0 + i, y0 + j
-            inside = (u >= 0) & (v >= 0) & (u < im.shape[1]) & (v < im.shape[0])
-            weight = (1 - np.abs(x - u)) * (1 - np.abs(y - v)) * inside
-            out += im[np.clip(v, 0, im.shape[0] - 1), np.clip(u, 0, im.shape[1] - 1)] * weight[..., None]
+            u, v = np.clip(x0 + i, 0, art.shape[1] - 1), np.clip(y0 + j, 0, art.shape[0] - 1)
+            out += art[v, u] * ((1 - np.abs(x - x0 - i)) * (1 - np.abs(y - y0 - j)))[..., None]
     return out
 
-# The middle of the arm from the wrist to the shoulder, on a picture 1000 wide.
-line = np.array([(352, 293), (405, 338), (470, 392), (540, 444), (607, 484), (662, 494), (722, 470), (790, 421), (886, 350)], float) * k
-def smooth(points, n=4000):
-    """A smooth curve through the points, and the length along it."""
-    p = np.vstack([2 * points[0] - points[1], points, 2 * points[-1] - points[-2]])
-    out = []
-    for i in range(1, len(p) - 2):
-        t = np.linspace(0, 1, n // len(points), endpoint=False)[:, None]
-        a, b, c, d = p[i - 1:i + 3]
-        out.append(.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t ** 2 + (3 * b - a - 3 * c + d) * t ** 3))
-    q = np.vstack(out + [points[-1:]])
-    s = np.r_[0, np.cumsum(np.hypot(*np.diff(q, axis=0).T))]
-    return q, s
-path, along = smooth(line)
-length = along[-1]
-wrist = along[np.argmin(np.hypot(*(path - line[1]).T))]
-half = round(118 * k)
-def at(u):
-    p = np.c_[np.interp(u, along, path[:, 0]), np.interp(u, along, path[:, 1])]
-    a = np.c_[np.interp(u - 14, along, path[:, 0]), np.interp(u - 14, along, path[:, 1])]
-    b = np.c_[np.interp(u + 14, along, path[:, 0]), np.interp(u + 14, along, path[:, 1])]
-    d = b - a
-    return p, d / np.hypot(*d.T)[:, None]
+def outline(x0, x1, y0, y1, smooth):
+    """The upper and the lower edge of a part, without its tufts."""
+    a = art[int(y0 * WIDE):int(y1 * WIDE), int(x0 * WIDE):int(x1 * WIDE), 3] > .5
+    top = a.argmax(0) / WIDE + y0
+    low = y1 - a[::-1].argmax(0) / WIDE
+    n = int(smooth * WIDE) | 1
+    def calm(e, worst):
+        pad = np.pad(e, n, mode='edge')
+        kept = np.array([worst(pad[i:i + 2 * n + 1]) for i in range(len(e))])
+        pad = np.pad(kept, n, mode='edge')
+        return np.convolve(pad, np.hanning(2 * n + 1) / np.hanning(2 * n + 1).sum(), 'valid')
+    middle = lambda q: lambda p: np.percentile(p, q)
+    return np.arange(len(top)) / WIDE + x0, calm(top, middle(60)), calm(low, middle(40))
 
-pictures = {name: load(name) for name in names}
-# The strip runs from left to right as from the wrist to the shoulder. It begins
-# a little inside the paw.
-start = wrist - 8 * k
-columns = np.arange(int(length - start))
-p, d = at(start + columns)
-v = np.arange(-half, half)[:, None]
-arm = pictures['point']
-ribbon = sample(arm, p[:, 0] - v * d[:, 1], p[:, 1] + v * d[:, 0])
+def strip(x, top, low, half, tall):
+    """Columns at x of the painting, each with its two edges, `half` units thick to either side."""
+    v = (np.arange(-tall * Q, tall * Q) + .5)[:, None] / Q
+    x, top, low, half = (np.broadcast_to(a, (v.shape[0], len(x))) for a in (x, top, low, half))
+    d = half - np.abs(v)                                    # how far inside, in units
+    e = np.minimum(EDGE, half * .6)
+    mid = (low - top) / 2
+    inner = e / INK + (d - e) / (half - e) * (mid - e / INK)
+    p = np.where(d < e, d / INK, inner)
+    return sample(x, np.where(v < 0, top + p, low - p))
 
-# Paws: turned so that the forearm leaves to the right on a level line, with the
-# wrist at one fixed place.
-size, foot = round(462 * k), (round(396 * k), round(215 * k))
-origin, direction = at(np.array([wrist]))
-origin, (cs, sn) = origin[0], direction[0]
-yy, xx = np.mgrid[0:size, 0:size].astype(float)
-xx -= foot[0]; yy -= foot[1]
-paws = []
-for key in names:
-    cel = sample(pictures[key], origin[0] + xx * cs - yy * sn, origin[1] + xx * sn + yy * cs)
-    cel *= np.clip((26 * k - xx) / (22 * k), 0, 1)[..., None]
-    paws.append(cel)
+def fade(a, x0, x1):
+    """Runs out softly from x0 to x1, in units from the left."""
+    u = np.clip(((np.arange(a.shape[1]) + .5) / Q - x0) / (x1 - x0), 0, 1)
+    return a * (1 - u * u * (3 - 2 * u))[None, :, None]
 
-gap = 6
-width = max(ribbon.shape[1], 3 * size + 2 * gap)
-sheet = np.zeros((2 * half + gap + size, width, 4))
-sheet[:2 * half, :ribbon.shape[1]] = ribbon
-for i, cel in enumerate(paws):
-    sheet[2 * half + gap:, i * (size + gap):i * (size + gap) + size] = cel
+def arm(length, tall):
+    x, top, low = outline(560, 4900, 600, 1620, 130)
+    # wrist, middle of the forearm, elbow, middle of the upper arm, shoulder
+    places, stops, halves = (1880, 2620, 3260, 4060, 4890), (0, 64, 120, 172, 226), (16.6, 22, 27, 28.5, 29.5)
+    s = (np.arange(length * Q) + .5) / Q
+    at = np.interp(s, stops, places)
+    return strip(at, np.interp(at, x, top), np.interp(at, x, low), np.interp(s, stops, halves), tall)
+
+def palm(length, tall):
+    x, top, low = outline(560, 4900, 600, 1620, 130)
+    s = (np.arange(length * Q) + .5) / Q
+    at = np.interp(s, (0, length), (1010, 2090))
+    a = strip(at, np.interp(at, x, top), np.interp(at, x, low), np.full(len(s), 16.6), tall)
+    a = fade(a, length - 9, length - 1)
+    return fade(a[:, ::-1], length - 12, length - 2)[:, ::-1]
+
+def digit(x0, x1, y0, y1, half, length, tall, soft):
+    """Its round tip keeps its shape: only what follows is stretched later."""
+    x, top, low = outline(x0, x1, y0, y1, 60)
+    r = (np.interp(x0 + 260, x, low) - np.interp(x0 + 260, x, top)) / 2
+    cap = 1.25
+    s = (np.arange(length * Q) + .5) / Q
+    at = np.interp(s, (0, cap * half, length), (x0, x0 + cap * r, x1 - 6))
+    held = np.maximum(at, x0 + cap * r)
+    a = strip(at, np.interp(held, x, top), np.interp(held, x, low), np.full(len(s), half), tall)
+    return fade(a, length - soft, length - .5)
+
+def curled(finger):
+    """A finger that is folded under: from the second joint on, what was its underside is on top."""
+    under = finger[::-1].copy()
+    under[..., :3] *= .82
+    u = np.clip(((np.arange(finger.shape[1]) + .5) / Q - 24) / 16, 0, 1)
+    return under + (finger - under) * (u * u * (3 - 2 * u))[None, :, None]
+
+finger = digit(414, 1500, 2100, 2500, 9.2, 62, 11, 12)
+parts = {   # and where each lies on the picture: src/overture/far-arm.ts has the same numbers
+    'arm': (0, 0, arm(226, 36)),
+    'palm': (0, 366, palm(66, 20)),
+    'finger': (336, 366, finger),
+    'curled': (336, 482, curled(finger)),
+    'thumb': (652, 366, digit(4090, 4930, 2040, 2570, 9.4, 50, 13, 12)),
+}
+sheet = np.zeros((592, 1130, 4), np.float32)
+for name, (x, y, a) in parts.items():
+    sheet[y:y + a.shape[0], x:x + a.shape[1]] = a
 alpha = sheet[..., 3:]
-sheet[..., :3] = np.where(alpha > 0, sheet[..., :3] / np.maximum(alpha, 1e-6), 0)
+sheet[..., :3] = np.where(alpha > 1e-3, sheet[..., :3] / np.maximum(alpha, 1e-6), 0)
 picture = Image.fromarray((np.clip(sheet, 0, 1) * 255 + .5).astype('uint8'), 'RGBA')
 picture.save(root / 'public/overture/arm.webp', quality=92, alpha_quality=100, method=6)
-print(picture.size, 'ribbon', ribbon.shape[1], 'half', half, 'overlap', round(8 * k, 1), 'paw', size, 'foot', foot, 'gap', gap,
-      'length', round(length - wrist, 1), 'elbow', round(along[np.argmin(np.hypot(*(path - line[5]).T))] - wrist, 1),
-      'angle', round(float(np.degrees(np.arctan2(sn, cs))), 1))
+print(picture.size, (root / 'public/overture/arm.webp').stat().st_size // 1024, 'KB')

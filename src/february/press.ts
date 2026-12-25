@@ -48,7 +48,7 @@ export function drawPress(c:C,w:number,h:number,t:number,reduced:boolean,p:Paint
   const scene=performance(u,narrow,reduced)
   c.save()
   backdrop(c,v,room)
-  skunky(c,p,92+u,reduced,scene,'M0 0H1000V450L473 350H0Z')
+  skunky(c,p,92+u,reduced,scene)
   // The machine lives in a calibrated 1000 × 750 perspective drawing.
   const a=operation(u)
   c.translate(dx,dy)

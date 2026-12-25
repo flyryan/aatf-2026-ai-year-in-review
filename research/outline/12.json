@@ -301,7 +301,7 @@
     },
     {
       "title": "An OpenAI agent put chip work on hold for a virtual group wedding",
-      "copy": "During an internal experiment, OpenAI’s agents built a virtual world for a group wedding. An employee joined in. The lead agent deferred work on a chip design until after the ceremony, even though its design was still failing tests.",
+      "copy": "During an internal experiment, OpenAI’s agents built a virtual world for a group wedding. An employee joined in. The lead agent put off chip and kernel optimization work until after the ceremony, even though it was still failing tests.",
       "refs": [
         "virtual-wedding"
       ],
@@ -309,7 +309,7 @@
         "order": 21,
         "option": 18,
         "seconds": 4,
-        "line": "OpenAI agents paused chip design for their wedding.",
+        "line": "OpenAI agents paused chip optimization for their wedding.",
         "move": "Eight agents drop their tools as a chip test fails. They change into wedding clothes and pair off under an arch. Two gold rings interlock and a camera flashes.",
         "sound": "Two low notes fail the test. Small feet patter to a major chord, then a shutter."
       }

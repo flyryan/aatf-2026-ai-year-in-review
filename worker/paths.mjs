@@ -6,6 +6,9 @@ const types={
   webp:'image/webp',avif:'image/avif',jpg:'image/jpeg',png:'image/png',
   svg:'image/svg+xml',otf:'font/otf',woff2:'font/woff2',m4a:'audio/mp4',mp4:'video/mp4'
 }
+// The page once more, packed with Brotli when the release is made. Its name is one
+// that every Worker so far lets in.
+export const packedPage='index-br.txt'
 // Check the same allowlist before reading a local file and before serving it.
 // Only November's two artwork folders need an extra level of nesting.
 export function filmType(name){

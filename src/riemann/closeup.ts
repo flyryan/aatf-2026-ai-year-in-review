@@ -1,6 +1,6 @@
 import {type C,type Point,tint,paint,ease,mix,pulse,oval} from '../overture/paint.ts'
 import type {Art,Cel} from './art.ts'
-import {type View,dissolve,track,halo,line} from './light.ts'
+import {type Key,type View,dissolve,track,halo,line} from './light.ts'
 import {clearance} from './choreography.ts'
 import {eyes,faceLight} from './reflection.ts'
 import {smear,stockSmear} from './smear.ts'
@@ -28,8 +28,11 @@ export function closeCamera(v:View,t:number){
   const aimX=w*(p?.5:.669)-w*(p?0:.169)*ease(67.34,69.3,t)
   const aimY=h*(p?.626:.53)-h*(p?.126:.03)*ease(67.34,69.3,t)
   const x=mix(eyeW,aimX,pull),y=mix(eyeH,aimY,pull)
-  const zoom=Math.exp(track(t,[[60,-.154],[61.89,-.04,.058],[63.59,.044,.092],
-    [64.41,.149,.40],[65.65,1.18,.94],[66.96,2.029,.408],[67.52,2.282,.678],[68.82,3.876,1.84],[69.82,6.061,2]]))
+  // On an upright screen his other eye, nose and fur leave the picture on the way
+  // in. There the camera sets off sooner and goes evenly, so they do not flicker by.
+  const dive:Key[]=p?[[62.6,-.005,.06],[64,.3,.48],[65.65,1.2,.57]]:
+    [[63.59,.044,.092],[64.41,.149,.40],[65.65,1.18,.94],[66.96,2.029,.408]]
+  const zoom=Math.exp(track(t,[[60,-.154],[61.89,-.04,.058],...dive,[67.52,2.282,.678],[68.82,3.876,1.84],[69.82,6.061,2]]))
   // Keep the balcony behind him until every corner falls on opaque fur.
   // A fixed zoom cutoff leaves the distant columns visible on wide screens.
   const magnification=k*zoom

@@ -1,10 +1,11 @@
 import {type C,type Paints,stops} from '../overture/paint.ts'
 import {notebook} from '../previously/timeline.ts'
 import {Film,loadArt} from '../overture/film.ts'
-import {type PaintBreak,loadCels,scene,streaming} from '../overture/stream.ts'
+import {dim,lamps} from '../overture/far-arm.ts'
+import {type PaintBreak,loadCels,scene,spread,streaming} from '../overture/stream.ts'
 import {Paper} from '../overture/paper.ts'
 import {Proof} from './proof.ts'
-import {flight} from './flight.ts'
+import {flight,shine} from './flight.ts'
 import {Squadron} from './planes.ts'
 import {Coast} from './coast.ts'
 import {drawMars,pinHead} from './mars.ts'
@@ -36,7 +37,7 @@ export class January {
     if(streaming){
       scene(52,[art.desk,art.stock,art.crest,art.trendai],()=>this.proof.prepare(canvas.width/canvas.height<1.01))
       scene(63,[images.newsroom,images.coast,images.plaster,images.meadow,images.trail,art.head,art.tail,art.torso,art.arm],
-        pause=>this.prepareCoast(pause))
+        pause=>this.prepareFlight(pause))
       scene(82,[images.terrain])
     }
   }
@@ -49,7 +50,11 @@ export class January {
   prepare(){
     this.opening.prepare()
     this.proof.prepare(this.canvas.width/this.canvas.height<1.01)
-    this.prepareCoast()
+    this.prepareFlight()
+  }
+  private prepareFlight(pause?:PaintBreak){
+    const paw=()=>spread(lamps(this.art.arm,shine,this.canvas.width),pause),coast=this.prepareCoast(pause)
+    return coast?coast.then(paw):paw()
   }
   private prepareCoast(pause?:PaintBreak){
     const {width:w,height:h}=this.canvas
@@ -61,6 +66,10 @@ export class January {
   }
   // The film continues into the workshop. January's own page ends on Mars.
   frameAt(t:number,reduced=false,onward=false){
+    // Light falls on his paw while he counts, and when he points at the red plane.
+    if(t>12.2&&t<48||t>(reduced?72:68))dim()
+    // For the few who come back to it after it was put away.
+    else if(t>60&&t<63.5)lamps(this.art.arm,shine,this.canvas.width).next()
     if(t<52){this.opening.frameAt(t,reduced);return}
     const c=this.c,{width:w,height:h}=this.canvas
     const pin=onward&&!reduced&&active(t)?pinHead(w,h,t-82):undefined

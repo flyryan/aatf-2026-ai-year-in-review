@@ -1,51 +1,107 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {counting,finger,pointing,resting} from '../src/overture/far-arm.ts'
+import {counting,gesture,pointing,resting,tip} from '../src/overture/far-arm.ts'
 import {startTimes,terminalAt} from '../src/overture/terminals.ts'
 import {routes} from '../src/january/planes.ts'
 import {origin} from '../src/january/glider.ts'
 
 // Terminals on the desk of a wide picture.
 const tile=i=>terminalAt(i,95,[326,245])
-const tip=({wrist:[x,y],turn})=>[x-finger*Math.cos(turn),y-finger*Math.sin(turn)]
 const far=([a,b],[c,d])=>Math.hypot(a-c,b-d)
+const digits=['index','middle','ring','thumb']
+const angle=n=>Math.abs(Math.atan2(Math.sin(n),Math.cos(n)))
+// How far beside the target the stretched finger points.
+const beside=(arm,[u,v])=>{
+  const [x,y]=tip(arm)
+  return angle(arm.turn-arm.hand.index[7]*Math.PI/180-Math.atan2(y-v,x-u))
+}
+// How far the wrist is bent.
+const wrist=({elbow,wrist:[x,y],turn})=>angle(Math.atan2(elbow[1]-y,elbow[0]-x)-turn)
 
 test('Skunky’s finger touches the fifth terminal as it lights, and aims at the others',()=>{
   const rest=resting(0,0)
-  const last=counting(rest,startTimes[4],tile)
-  assert.equal(last.arm.paw,2)
-  assert.ok(far(tip(last.arm),tile(4))<1.5)
+  const last=counting(rest,startTimes[4],tile),[x,y]=tip(last.arm),[u,v]=tile(4)
+  assert.ok(Math.abs(x-u)<1.5&&Math.abs(y-v)<9,[x,y,u,v]+'')
   for(let i=1;i<4;i++){
-    const {arm}=counting(rest,startTimes[i]+.1,tile),[x,y]=tip(arm),[u,v]=tile(i)
-    const [a,b]=arm.wrist,off=Math.abs((u-a)*(y-b)-(v-b)*(x-a))/far([u,v],arm.wrist)/finger
-    assert.ok(arm.paw===2&&off<.06,i+' '+off)
-    assert.ok(x>u+30,'the finger stays clear of the row')
+    const {arm}=counting(rest,startTimes[i]+.1,tile),off=beside(arm,tile(i))
+    // A little over it, or the glass would hide his other fingers.
+    assert.ok(off<.17,i+' '+off)
+    assert.ok(tip(arm)[0]>tile(i)[0]+30,'the finger stays clear of the row')
   }
-  assert.deepEqual(counting(rest,7.4,tile).arm,rest)
-  assert.deepEqual(counting(rest,11.7,tile).arm,rest)
+  assert.deepEqual(counting(rest,7.3,tile),{arm:rest,light:0})
+  assert.deepEqual(counting(rest,12,tile),{arm:rest,light:0})
 })
 
-test('His far arm moves without a jump and keeps its length',()=>{
+test('His wrist stays straight while he points',()=>{
   const rest=resting(0,0)
-  let before=counting(rest,7.3,tile).arm
-  for(let t=7.3;t<11.8;t+=1/60){
-    const {arm}=counting(rest,t,tile)
-    for(const joint of ['wrist','elbow'])assert.ok(far(arm[joint],before[joint])<24,joint+' '+t)
-    assert.ok(Math.abs(arm.turn-before.turn)<.2,'turn '+t)
-    assert.ok(Math.abs(arm.paw-before.paw)<=1,'paw '+t)
-    if(arm.paw===2)for(const [a,b] of [[arm.wrist,arm.elbow],[arm.elbow,arm.shoulder]]){
-      const l=far(a,b);assert.ok(l>88&&l<124,l+' at '+t)
+  for(let t=8.4;t<10.4;t+=1/60)assert.ok(wrist(counting(rest,t,tile).arm)<.2,'at '+t)
+})
+
+test('His far arm leaves the desk and comes home without a jump, in a new shape every frame',()=>{
+  const rest=resting(0,0)
+  let before=counting(rest,7.3,tile),quick=0
+  for(let t=7.3;t<12;t+=1/60){
+    const now=counting(rest,t,tile),{arm}=now,past=before.arm
+    for(const joint of ['wrist','elbow'])assert.ok(far(arm[joint],past[joint])<13,joint+' '+far(arm[joint],past[joint])+' at '+t)
+    for(const name of digits){
+      const way=far(tip(arm,name),tip(past,name))
+      quick=Math.max(quick,way)
+      assert.ok(way<21,name+' '+way+' at '+t)
     }
-    before=arm
+    assert.ok(Math.abs(arm.turn-past.turn)<.12,'turn '+t)
+    assert.ok(Math.abs(now.light-before.light)<.14,'light '+t)
+    for(const [a,b] of [[arm.wrist,arm.elbow],[arm.elbow,arm.shoulder]]){
+      const l=far(a,b);assert.ok(l>42&&l<130,l+' at '+t)
+    }
+    if(t>7.6&&t<8.1||t>10.7&&t<11.5)assert.ok(far(tip(arm),tip(past))>.2,'still at '+t)
+    before=now
   }
+  assert.ok(quick>8)
+})
+
+test('The paw rises before its finger is stretched, and lands with the fingertips last',()=>{
+  const rest=resting(0,0),to=pointing(rest.shoulder,tile(4),1,1)
+  const up=gesture(rest,to,late=>.5-late,false),down=gesture(rest,to,late=>.12+late,true)
+  assert.ok(up.wrist[1]<rest.wrist[1]-40)
+  // The wrist is nearly on the desk again, and the fingertips still hang above it.
+  const lift=name=>tip(rest,name)[1]-tip(down,name)[1]
+  assert.ok(lift('index')>4&&lift('index')>rest.wrist[1]-down.wrist[1]-20)
 })
 
 test('He points at the red plane while it climbs',()=>{
   const red=routes(1000,562.5,false).flock[0]
   for(const t of [1.6,2,2.3]){
     const plane=origin(red.pose(t)),to=[(plane.x-284)/.648,(plane.y-181)/.648]
-    const arm=pointing(resting(0,0),to,188,1,false),[x,y]=tip(arm)
-    const line=Math.atan2(arm.wrist[1]-to[1],arm.wrist[0]-to[0])
-    assert.ok(Math.abs(line-arm.turn)<.001&&x<arm.wrist[0]&&y<arm.wrist[1])
+    const arm=pointing(resting(0,0).shoulder,to,.98),[x,y]=tip(arm),[a,b]=arm.wrist
+    const off=beside(arm,to)
+    assert.ok(off<.02&&x<a&&y<b,t+' '+off)
+    assert.ok(wrist(arm)<.3,'wrist '+wrist(arm))
   }
+})
+
+// A pen that remembers its clips, for what lies in front of what.
+test('His chest ends at the back edge of the desk, and only where a desk is given',async t=>{
+  const previous=globalThis.Path2D
+  t.after(()=>{globalThis.Path2D=previous})
+  globalThis.Path2D=class{constructor(d){this.d=d;this.points=[]} moveTo(...p){this.points.push(p)} lineTo(...p){this.points.push(p)} closePath(){} arc(){} ellipse(){}}
+  const {chest,beyond,wood}=await import('../src/overture/arms.ts')
+  const drawn=desk=>{
+    const list=[],o={globalAlpha:1}
+    chest(new Proxy(o,{get:(o,k)=>k in o?o[k]:(...a)=>{
+      if(k.startsWith('create'))return {addColorStop(){}}
+      list.push([k,...a.map(n=>n instanceof globalThis.Path2D?(n.d??n.points):n)])
+    }}),0,0,desk)
+    return list
+  }
+  assert.ok(!drawn().some(([k])=>k==='clip'))
+  const desk=[300,.2],list=drawn(desk),first=list.findIndex(([k])=>k==='clip')
+  assert.ok(first>=0&&!list.slice(0,first).some(([k])=>k==='fill'||k==='stroke'))
+  assert.deepEqual(list[first][1],beyond(desk).points)
+  // Both sides meet at the same line.
+  assert.deepEqual(beyond(desk).points.slice(0,2),wood(desk).points.slice(0,2))
+})
+
+test('His finger never covers the fifth terminal',()=>{
+  const rest=resting(0,0),edge=tile(4)[0]
+  for(let t=7.4;t<12;t+=1/60)assert.ok(tip(counting(rest,t,tile).arm)[0]>edge-1,'at '+t)
 })

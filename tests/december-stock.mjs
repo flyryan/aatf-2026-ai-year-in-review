@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {existsSync,readFileSync} from 'node:fs'
-import {stock,groups,strips,spares,listens,folio,folds} from '../src/december/media.ts'
+import {stock,groups,strips,spares,listens,folio,folds,typeset} from '../src/december/media.ts'
 import {at,track,end,captionAt,land,start} from '../src/december/timing.ts'
 
 test('direct jumps, adjacent dissolves and reduced motion share the December plates',()=>{
@@ -43,6 +43,13 @@ test('Claude’s art loads at its own cut, and neither neighbour waits for it',(
     assert.equal(land(cut+slip),cut)
     assert.equal(byTime(cut+slip),byTime(cut))
   }
+})
+test('a jump anywhere into Claude’s film asks for its typefaces, also where the station folds up',()=>{
+  const shot=t=>stock.findLast(s=>s.start<=t)
+  for(let t=at.opus;t<at.pretraining;t+=.1)assert.ok(typeset(shot(t).names),String(t))
+  // Nobody else waits for them.
+  for(const s of stock)if(s.start<at.opus-.01||s.start>=at.pretraining-.01)assert.ok(!typeset(s.names),String(s.start))
+  assert.match(readFileSync('src/december/reel.ts','utf8'),/scene\(.+typeset\(item\.names\)\?lettering/)
 })
 test('December only includes stories with a matching AI News Daily item',()=>{
   const {records}=JSON.parse(readFileSync('research/2026-catalog.json','utf8'))

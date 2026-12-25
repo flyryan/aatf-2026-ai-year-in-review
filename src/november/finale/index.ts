@@ -49,6 +49,9 @@ export function leaveCity(c:CanvasRenderingContext2D,w:number,h:number,t:number,
   c.restore()
 }
 let layer:C|undefined
+// The frames of the finale let go of these themselves. Whoever jumps out of the
+// golf course gets no such frame any more.
+export function clearCourse(){layer=sheets.meadow=sheets.tube=undefined}
 // Feed time continuously through the cutaway so the last two lights
 // share the precise position and movement of Ben’s head switches.
 export const drawFinale:Shot=(c,w,h,time,a,low)=>{

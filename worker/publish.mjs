@@ -1,5 +1,5 @@
 import {createRemoteJWKSet,jwtVerify} from 'jose'
-import {asset} from './paths.mjs'
+import {asset,packedPage} from './paths.mjs'
 
 const issuer='https://token.actions.githubusercontent.com'
 const github=createRemoteJWKSet(new URL(issuer+'/.well-known/jwks'))
@@ -62,6 +62,11 @@ export async function storeRelease(request,bucket,job){
     const path=release?.[key]
     if(!files.includes(path)||asset(path)?.name!==name)return reply(400,'Missing '+name)
     meta[key]=path
+  }
+  // Older releases have no packed page.
+  if(release.packed!==undefined){
+    if(!files.includes(release.packed)||asset(release.packed)?.name!==packedPage)return reply(400,'Missing '+packedPage)
+    meta.packed=release.packed
   }
 
   // Reject a late job or a rerun of an older commit. The single conditional

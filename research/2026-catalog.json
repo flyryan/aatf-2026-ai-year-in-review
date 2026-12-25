@@ -10513,7 +10513,7 @@
       "month": 12,
       "topic": "Agents & software",
       "title": "An OpenAI agent put chip work on hold for a virtual group wedding",
-      "detail": "During an internal experiment, OpenAI’s agents built a virtual world for a group wedding. An employee joined in. The lead agent deferred work on a chip design until after the ceremony, even though its design was still failing tests.",
+      "detail": "During an internal experiment, OpenAI’s agents built a virtual world for a group wedding. An employee joined in. The lead agent put off chip and kernel optimization work until after the ceremony, even though it was still failing tests.",
       "evidence": "Firsthand",
       "sources": [
         {

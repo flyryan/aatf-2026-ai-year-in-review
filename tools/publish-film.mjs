@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import {execFileSync} from 'node:child_process'
 import {setTimeout as delay} from 'node:timers/promises'
+import {brotliDecompressSync} from 'node:zlib'
 import {filmFiles} from './film-files.mjs'
 
 const origin='https://2026.aatf.ai'
@@ -31,6 +32,12 @@ async function request(url,options={}){
   }
 }
 
+// What most browsers get has to unpack to exactly the page that was built.
+export async function unpacks(url,page){
+  const bytes=Buffer.from(await (await request(url)).arrayBuffer())
+  assert.deepEqual(brotliDecompressSync(bytes),page,'The packed page is not the page')
+}
+
 export async function deploy({host=origin,auth=credentials,commit=env.GITHUB_SHA,assertCurrent}={}){
   const {files,release}=filmFiles()
   const manifest=JSON.stringify({files:[...files.keys()],release})
@@ -53,6 +60,7 @@ export async function deploy({host=origin,auth=credentials,commit=env.GITHUB_SHA
   // Check the staged immutable URL, including a real late audio seek.
   const page=files.get(release.entry)
   assert.deepEqual(Buffer.from(await (await request(host+release.entry)).arrayBuffer()),page)
+  await unpacks(host+release.packed,page)
   const sound=page.toString().match(/name="film-audio" content="([^"]+)"/)[1]
   const range=await request(host+sound,{headers:{Range:'bytes=-8192'}})
   assert.equal(range.status,206)
@@ -68,7 +76,8 @@ export async function deploy({host=origin,auth=credentials,commit=env.GITHUB_SHA
   const response=await request(host+'/',{headers:{'Cache-Control':'no-cache'}})
   assert.equal(response.headers.get('x-review-commit'),commit)
   assert.deepEqual(Buffer.from(await response.arrayBuffer()),page)
-  console.log('Verified '+host+'/ at '+commit)
+  // fetch has unpacked it already. The Worker decides on its own whether to pack.
+  console.log('Verified '+host+'/ at '+commit+', sent '+(response.headers.get('content-encoding')??'plain'))
 }
 
 if(import.meta.main){

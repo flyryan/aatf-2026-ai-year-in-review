@@ -3,7 +3,7 @@ import {loadCels,scene,streaming} from '../overture/stream.ts'
 import type {Paints} from '../overture/paint.ts'
 import {November} from '../november/reel.ts'
 import {start,at,cutAt,land,fade} from './timing.ts'
-import {groups,stock,folio,faces,unpack} from './media.ts'
+import {groups,stock,typeset,faces,unpack} from './media.ts'
 import {type Shot,project,layer} from './projection.ts'
 import {opening} from './opening.ts'
 import {Insert,early} from './feature.ts'
@@ -61,7 +61,7 @@ export class December{
     for(const item of stock){
       const pictures=item.names.map(n=>a[n])
       if(pictures.some(el=>!el))throw Error('Missing December art at '+item.start)
-      scene(start+item.start,pictures,item.names===folio?lettering:undefined)
+      scene(start+item.start,pictures,typeset(item.names)?lettering:undefined)
     }
   }
   resize(w:number,h:number){this.previous.resize(w,h)}
@@ -95,6 +95,7 @@ export class December{
       this.previous.frameAt(time,low)
       return
     }
+    this.previous.leave()
     if(t>1.2)this.joining=false
     if(t<early||t>at.constants+.6)this.insert.release()
     this.guest.settle(t)

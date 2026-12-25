@@ -1,7 +1,8 @@
 import {readFileSync} from 'node:fs'
 import {join} from 'node:path'
 import {createHash} from 'node:crypto'
-import {asset,filmType} from '../worker/paths.mjs'
+import {brotliCompressSync,constants} from 'node:zlib'
+import {asset,filmType,packedPage} from '../worker/paths.mjs'
 import {lent} from './ending/apart.mjs'
 
 // Keep the original cel key for the player. The existing production
@@ -54,6 +55,9 @@ export function filmFiles(root='working/overture/site'){
   if(!page.includes('name="film-audio" content="/film/')||!page.includes('name="film-rewind"')||
      !page.includes('noindex,nofollow')||!page.includes('aria-label="Play from August"')||
      /\b(?:src|href|srcset|content)="\.\//.test(page))throw Error('Incomplete hosted film')
-  const entry=add('index.html',Buffer.from(page))
-  return {files,release:{entry,cover,licenses,robots}}
+  const whole=Buffer.from(page),entry=add('index.html',whole)
+  // Once more, packed as small as it gets, for every browser that takes Brotli.
+  const packed=add(packedPage,brotliCompressSync(whole,{params:{
+    [constants.BROTLI_PARAM_QUALITY]:constants.BROTLI_MAX_QUALITY,[constants.BROTLI_PARAM_SIZE_HINT]:whole.length}}))
+  return {files,release:{entry,cover,licenses,robots,packed}}
 }

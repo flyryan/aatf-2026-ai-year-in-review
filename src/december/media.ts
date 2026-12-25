@@ -3,7 +3,7 @@ import {plates as pages} from '../opus/plates.ts'
 import {assets} from '../overture/paint.ts'
 import {ahead} from '../overture/plates.ts'
 import {guard} from '../overture/kept.ts'
-import {discard} from './layers.ts'
+import {discard,lose,recover} from './layers.ts'
 import type {Art} from './stage.ts'
 import {type Id,at,near,fade,slicing,end} from './timing.ts'
 
@@ -20,6 +20,8 @@ export const listens=['Music.flac','Places.flac'] as const
 // Its credit is set in Work.
 export const folio=[...assets,'cheek',...pages] as const
 export const faces=['700 40px Caveat','500 40px Newsreader','600 40px Work'] as const
+// Whether these pictures are there for his film, alone or with the station's.
+export const typeset=(names:readonly string[])=>folio.every(k=>names.includes(k))
 
 export const groups={
   'november/finale':['lab'],
@@ -86,8 +88,8 @@ export const stock=exposures.flatMap(([id,names,margin=.275],i)=>{
 // are unpacked before the frame that needs them: at most those of the scene on
 // screen and the next. The browser would hold the same ones, only later.
 export function unpack(a:Art){
-  // The layers are not files: after a loss Skunky is cut again.
-  guard(()=>{},discard)
+  // The layers are not files: after a loss Skunky is cut again, as soon as he can be.
+  guard(lose,recover)
   const update=ahead([
     [at.qwen+slicing,at.qwen+slicing+.4,a.studio,a.tail,a.torso,a.head],
     [at.planet-fade.planet,at.waymo+fade.waymo,a.sidereal,a.universe],

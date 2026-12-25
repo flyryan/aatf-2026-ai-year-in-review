@@ -1,0 +1,10 @@
+{
+  "prompt": "Edit the FIRST picture: four key drawings of the same arm for a hand-drawn animated feature film on a transparent background. Keep the two upper drawings exactly as they are. Keep the forearms, elbows, upper arms, circuit traces, fur, ink line, colours, light, sizes and places of the two lower drawings exactly as they are.\n\nRedraw ONLY the PAW of the drawing at the BOTTOM RIGHT, from the wrist outward. It becomes the next key after the drawing at the bottom left, the same paw seen from the same side, a moment later: the back of the paw is the upper contour and runs in one smooth, almost straight line from the forearm over the wrist and the back of the paw into the index finger, with no bump and no bend at the wrist. The index finger is fully stretched along that same line to the same fingertip place as now, plump, evenly thick, softly rounded at the tip. The two other fingers are curled in under the paw, two short plump rounded shapes one behind the other below the root of the index finger. The thumb is short and round and lies relaxed along the lower near side of the paw, resting against the curled fingers, below the index finger, never above it. We do not see a palm or a fist from the front.\n\nIn all four drawings remove the small crease lines on the fingers: smooth fur, no wrinkles, no knuckle lines, no nails, no claws, no pads. Exactly three fingers and one thumb on each paw. Nothing else changes, nothing is added.",
+  "refs": [
+    "masters/overture-arm-poses-3.png",
+    "masters/overture-arm-poses-old.png"
+  ],
+  "ratio": "3:2",
+  "resolution": "4K",
+  "transparent": true
+}

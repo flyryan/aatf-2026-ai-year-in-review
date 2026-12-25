@@ -1,0 +1,9 @@
+{
+  "prompt": "PURPOSE: the separate parts of a cut-out animation puppet for a hand-drawn animated feature film, all in one picture on a fully transparent background, laid out neatly with wide empty space between them, nothing touching.\n\nThe parts belong to the arm in the FIRST picture: the same near-black charcoal fur with fine short painted strokes, a thin warm lamp light along the upper edge, a cool blue rim along the lower edge, the same crisp even dark ink outline, the same line weight. They will be bent along curves later, so every part is drawn perfectly STRAIGHT and HORIZONTAL, evenly lit along its length.\n\nUPPER HALF, one part, large, across the whole width: the ARM without any digits. From left to right: a smooth rounded paw without fingers and without thumb, like the closed end of a soft mitten; the slightly narrower wrist; the forearm getting gently thicker; the elbow, where a few small tufts of fur break the lower outline; the upper arm of even thickness, running out to a plain vertical cut at the right edge. Straight as a ruler, its middle line exactly horizontal. No circuit traces, no lines, no rings on it: only plain fur.\n\nLOWER HALF, in one row from left to right, four parts, each horizontal with its round tip to the LEFT and its cut root to the right:\n1. one finger, straight, long, plump, evenly thick, round soft tip.\n2. the same finger again, a little shorter.\n3. the same finger again, a little shorter still.\n4. the thumb: shorter and thicker, round soft tip, getting a little wider towards its root.\nThe upper and the lower outline of each digit run on to the root and simply stop there, no outline across the root.\n\nNo claws, no nails, no pads, no wrinkles, no creases, no knuckle lines, no circuit traces. No text, no labels, no frames, no shadows.",
+  "refs": [
+    "masters/overture-arm-poses-point-2.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "4K",
+  "transparent": true
+}

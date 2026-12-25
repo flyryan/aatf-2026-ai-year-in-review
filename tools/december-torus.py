@@ -7,6 +7,9 @@
 An elliptic curve over the complex numbers is a torus. Trace one in glass in
 the light of December’s library. donut.ts draws the curve's points over the
 print using the same orthographic camera, so TILT and MINOR are shared with it.
+
+The picture in the film was drawn before rays that only creep past the glass
+stopped counting as hits. Its dark outline is a little wider than this one's.
 """
 from pathlib import Path
 import sys
@@ -31,7 +34,8 @@ def march(p, d, sign, far=4.6, steps=78):
         s = sign*sdf(p+d*t)
         t = np.where(live, t+np.maximum(s, 2e-4), t)
         live &= (s > 4e-4) & (t < far)
-    return t, t < far
+    # A ray that is still on its way has not hit anything.
+    return t, ~live & (t < far)
 
 
 def normal(p):
@@ -81,7 +85,9 @@ def main(scale):
     up, eye = np.array([0, cs, -sn]), np.array([0, sn, cs])
     p0 = np.stack([x, y*up[1]+eye[1]*2.3, y*up[2]+eye[2]*2.3])
     d = -np.broadcast_to(eye[:, None, None], p0.shape)
-    t, hit = march(p0, d, 1)
+    # Along the rim a ray creeps past the glass. It takes this many steps to tell
+    # the ones that touch it from the ones that miss.
+    t, hit = march(p0, d, 1, steps=400)
     p = p0+d*t
     n = normal(p)
     cosine = np.clip(-(d*n).sum(0), 0, 1)
@@ -122,7 +128,9 @@ def main(scale):
     print(target, image.size, target.stat().st_size)
     check = Image.new('RGBA', image.size, '#243140')
     check.alpha_composite(image)
-    check.convert('RGB').resize((W//2, H//2)).save(root/'working/december/torus-check.jpg', quality=90)
+    proof = root/'working/december/torus-check.jpg'
+    proof.parent.mkdir(parents=True, exist_ok=True)
+    check.convert('RGB').resize((W//2, H//2)).save(proof, quality=90)
 
 
 if __name__ == '__main__':

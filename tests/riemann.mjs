@@ -1034,3 +1034,20 @@ test('the dial is open in the middle, so the only stars in it are the still ones
   // The type and the meridian map fit in the opening with room round them.
   assert.ok(opening>180&&opening<208)
 })
+
+test('On an upright screen the camera goes into his eye evenly and leaves him his laugh',()=>{
+  for(const size of [[1080,1920],[720,1280],[1170,2532],[1668,2388]]){
+    const v=view(...size)
+    if(!v.portrait)continue
+    const speed=t=>Math.log(closeCamera(v,t+.01).zoom/closeCamera(v,t-.01).zoom)/.02
+    for(let t=62;t<67.4;t+=1/30){
+      assert.ok(speed(t)>0&&speed(t)<.66,`${size} ${t} ${speed(t)}`)
+      assert.ok(Math.abs(speed(t+1/30)-speed(t))<.03,`${size} ${t}`)
+    }
+    // His other eye, 180 to the left of this one, is still there as the line comes up.
+    const g=closeCamera(v,64.6)
+    assert.ok(g.x-180*g.k*g.zoom>0,`${size} ${g.x-180*g.k*g.zoom}`)
+  }
+  // The dive on into the reflection is the same in every shape.
+  for(let t=67.52;t<69.8;t+=.1)assert.equal(closeCamera(view(1080,1920),t).zoom,closeCamera(view(1920,1080),t).zoom)
+})

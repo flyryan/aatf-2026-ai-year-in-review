@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import {createServer} from 'vite'
 import {building,Library} from '../src/september/library.ts'
 
 // Everything a scene is made of, without the names three.js gives at random.
@@ -56,4 +57,26 @@ test('No piece is a large part of the whole',()=>{
   }
   const sum=best.reduce((a,b)=>a+b)
   assert.ok(Math.max(...best)<sum/4,best.map(x=>x.toFixed(1)).join(' '))
+})
+
+// The film's own classes, as Vite hands them to the page. What they paint on is a stand-in.
+Object.assign(globalThis,{location:{search:''},HTMLImageElement:class{},Path2D:class{moveTo(){} lineTo(){} bezierCurveTo(){} quadraticCurveTo(){} arc(){} ellipse(){} rect(){} roundRect(){} addPath(){} closePath(){}},DOMMatrix:class{},
+  document:{baseURI:'http://film/',querySelector:()=>null,createElement:()=>({getContext:()=>null,style:{}})}})
+const server=await createServer({server:{middlewareMode:true,hmr:false,watch:{ignored:['**']}},appType:'custom',optimizeDeps:{noDiscovery:true,include:[]},logLevel:'error'})
+test.after(()=>server.close())
+const {September}=await server.ssrLoadModule('/src/september/reel.ts')
+
+test('The scene before takes the library in those same pieces, and stops when somebody jumps ahead',()=>{
+  const pieces=[...building(book)].length
+  const begin=()=>{
+    const got=[],film={a:{stack:book},proof:undefined,feature(library){got.push(library);return {*steps(){}}}}
+    return {got,film,steps:September.prototype.steps.call(film)}
+  }
+  const one=begin(),all=[...one.steps].length
+  assert.ok(all>=pieces,all+' steps for '+pieces+' pieces')
+  assert.ok(contents(one.got[0].views[0][0]).all.length>2)
+  // A jump has made the whole scene in the meantime. Nobody needs a second library.
+  const two=begin();for(let i=0;i<9;i++)two.steps.next()
+  two.film.proof={}
+  assert.ok([...two.steps].length<4);assert.deepEqual(two.got,[undefined])
 })

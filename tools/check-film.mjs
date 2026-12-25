@@ -157,12 +157,34 @@ try{
     const early=await page.evaluate(()=>performance.getEntriesByType('resource').map(e=>new URL(e.name).pathname))
     assert.equal(early.some(p=>/\/(january|may|august|september|october|november|riemann|astra|opus|december|peek)\//.test(p)),false)
   }
-  const sizes=[[320,568],[390,844],[418,900],[768,1024],[844,390],[1280,720],[1440,900]]
+  const sizes=[[320,568],[375,667],[390,844],[418,900],[768,1024],[844,390],[1280,720],[1440,900]]
   if(november)sizes.push([568,320],[640,360],[740,360],[812,375])
   if(december)sizes.push([544,328],[650,370],[695,375],[765,410],[880,430],[1024,576],[1024,1024],[641,359],[696,390],[697,391],[766,678],[876,775],[1140,1231],[1600,1416])
-  if(extra)sizes.push([375,667],[575,420],[576,420],[667,375],[750,420],[751,420],[940,832],[976,864],[1094,615],[2560,1440])
+  if(extra)sizes.push([430,932],[550,950],[575,420],[576,420],[667,375],[750,420],[751,420],[940,832],[976,864],[1094,615],[2560,1440])
+  // A notice never lies on anything one can press. The long one takes two lines on a phone.
+  const notice=()=>page.evaluate(()=>{
+    const status=document.querySelector('#status'),buttons=[...document.querySelectorAll('button,a,#position')].filter(b=>b.checkVisibility({visibilityProperty:true}))
+    const bad=['Loading the credits','Sound unavailable. Playback will continue silently.'].flatMap(text=>{
+      status.textContent=text
+      const a=status.getBoundingClientRect(),on=buttons.filter(button=>{
+        const b=button.getBoundingClientRect()
+        return Math.min(a.right,b.right)>Math.max(a.left,b.left)&&Math.min(a.bottom,b.bottom)>Math.max(a.top,b.top)
+      })
+      return [...on.map(b=>text+' lies on '+(b.id||b.textContent.trim())),...a.x<0||a.y<0||a.right>innerWidth?[text+' runs out of the page']:[]]
+    })
+    status.textContent=''
+    return bad
+  })
+  const notices=async where=>{
+    for(const [width,height] of [[320,568],[375,667],[390,844],[430,932],[550,950],[844,390],[1280,720]]){
+      await page.setViewportSize({width,height})
+      assert.deepEqual(await notice(),[],width+'x'+height+' '+where)
+    }
+    await page.setViewportSize({width:wide,height:high})
+  }
   for(const [width,height] of sizes){
     await page.setViewportSize({width,height})
+    if(december)assert.deepEqual(await notice(),[],width+'x'+height+' on the cover')
     const bad=await page.evaluate(()=>{
       const nav=document.querySelector('#chapters')
       if(nav.childElementCount>11&&nav.scrollWidth-nav.clientWidth>1)return ['Month row overflow']
@@ -219,6 +241,7 @@ try{
     await page.locator('#notes #close').click()
   }
   for(const month of starts)await sources(month)
+  if(december){await seek(december+4);await notices('in December')}
   // The interview now plays only in the Riemann sequence. A jump to
   // the end of the October 6 shot should continue straight into October 7.
   if(starts.some(([,name])=>name==='October')){
@@ -439,6 +462,9 @@ try{
       const {channels}=await sharp(await page.locator('#theater').screenshot()).stats()
       assert.ok(Math.max(...channels.map(c=>c.stdev))>4,'Nothing to see at '+(from+t))
     }
+    // Also while a way into one of the two films stands there.
+    await seek(lead+start+20);await notices('in the closing')
+    if(last==='credits'){await seek(lead+start+landing+part.films+8);await notices('in the credits')}
     // The last second still shows its picture, and says what it is.
     await seek(duration-1)
     const {channels}=await sharp(await page.locator('#theater').screenshot()).stats()
@@ -471,6 +497,7 @@ try{
     }
   }
   await seek(duration)
+  if(december)await notices('at the end')
   // The film's last picture carries the way on: at its end, or after December.
   const way=extra?'#after':'#bar'
   if(december){

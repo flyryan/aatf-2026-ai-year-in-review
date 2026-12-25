@@ -40,11 +40,12 @@ export function cleanNote(n){
   return {id,cut,scene,number,title,time,offset,text:n.deleted?'':text.trim(),updated,deleted:!!n.deleted}
 }
 // Keep deletion records so a stale browser tab cannot restore a deleted note.
+// Two edits from the same millisecond end alike in every tab, whichever came first.
 export function merge(...sets){
   const rows=new Map()
   for(const group of sets)for(const item of group){
     const n=cleanNote(item), before=rows.get(n.id)
-    if(!before||n.updated>before.updated||n.updated===before.updated&&n.deleted)rows.set(n.id,n)
+    if(!before||n.updated>before.updated||n.updated===before.updated&&(n.deleted||!before.deleted&&n.text>before.text))rows.set(n.id,n)
   }
   return [...rows.values()].sort((a,b)=>a.time-b.time||a.id.localeCompare(b.id))
 }
