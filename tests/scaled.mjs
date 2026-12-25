@@ -98,24 +98,48 @@ test('Chrome is asked for the whole piece as before, so its pictures stay the sa
   assert.deepEqual(c.calls,past.map(piece=>['low',im,...piece]))
 })
 
-// Safari empties every kept picture when its graphics process stops.
-test('Safari paints a glow once, and again after its graphics process has stopped',async()=>{
-  const glow=await load('Apple Computer, Inc.','glow'),ears={},page=globalThis.document
-  globalThis.document={createElement(){
-    const el={addEventListener:(kind,f)=>(ears[kind]??=[]).push(f)}
-    el.getContext=()=>new Proxy({canvas:el},{get:(o,k)=>o[k]??(/^create/.test(k)?()=>({addColorStop(){}}):()=>{}),set:()=>true})
-    return el
-  }}
-  try{
-    const c=context({}),draw=(...colors)=>{glow(c,10,20,5,6,...colors);return c.calls.at(-1)}
-    const [,first,...place]=draw('#fff','rgba(9, 8, 7, 0)')
-    assert.deepEqual(place,[5,14,10,12])
-    assert.equal(draw('#fff','rgba(9, 8, 7, 0)')[1],first)
-    assert.notEqual(draw('#fff','#fff0')[1],first)
-    ears.webglcontextlost.forEach(f=>f({preventDefault(){}}))
-    ears.webglcontextrestored.forEach(f=>f())
-    const again=draw('#fff','rgba(9, 8, 7, 0)')[1]
-    assert.notEqual(again,first)
-    assert.equal(draw('#fff','rgba(9, 8, 7, 0)')[1],again)
-  }finally{globalThis.document=page}
-})
+// Safari empties every kept picture when its graphics process stops. These canvases can hear of it.
+const ears={},page={createElement(){
+  const el={addEventListener:(kind,f)=>(ears[kind]??=[]).push(f)}
+  el.getContext=()=>new Proxy({canvas:el},{get:(o,k)=>o[k]??(/^create/.test(k)?()=>({addColorStop(){}}):()=>{}),set:()=>true})
+  sheets.push(el)
+  return el
+}}
+const stop=()=>{ears.webglcontextlost.forEach(f=>f({preventDefault(){}}));ears.webglcontextrestored.forEach(f=>f())}
+async function heard(play){
+  const before=globalThis.document
+  globalThis.document=page
+  try{await play()}finally{globalThis.document=before}
+}
+test('Safari paints a glow once, and again after its graphics process has stopped',()=>heard(async()=>{
+  const glow=await load('Apple Computer, Inc.','glow')
+  const c=context({}),draw=(...colors)=>{glow(c,10,20,5,6,...colors);return c.calls.at(-1)}
+  const [,first,...place]=draw('#fff','rgba(9, 8, 7, 0)')
+  assert.deepEqual(place,[5,14,10,12])
+  assert.equal(draw('#fff','rgba(9, 8, 7, 0)')[1],first)
+  assert.notEqual(draw('#fff','#fff0')[1],first)
+  stop()
+  const again=draw('#fff','rgba(9, 8, 7, 0)')[1]
+  assert.notEqual(again,first)
+  assert.equal(draw('#fff','rgba(9, 8, 7, 0)')[1],again)
+}))
+test('Safari halves a picture once, and again after every stop of its graphics process',()=>heard(async()=>{
+  for(const name of ['scaled','piece']){
+    const draw=await load('Apple Computer, Inc.',name),pictures=[plaster(),plaster()],c=context({})
+    c.imageSmoothingQuality='medium';c.matrix={a:.5,b:0,c:0,d:.5}
+    const small=()=>pictures.map(im=>{draw(c,im,0,0,512,512,0,0,512,512);return c.calls.at(-1)[1]})
+    let last=small()
+    for(let i=0;i<2;i++){
+      const made=sheets.length
+      assert.deepEqual(last.map(el=>el.width),[512,512])
+      assert.deepEqual(small().map((el,j)=>el===last[j]),[true,true])
+      assert.equal(sheets.length,made)
+      const old=last
+      stop();last=small()
+      assert.ok(last.every(el=>!old.includes(el)),name+' still draws from an empty copy')
+      assert.equal(sheets.length,made+2)
+    }
+  }
+  // One listener is enough for all pictures.
+  assert.ok(ears.webglcontextrestored.length<=2)
+}))

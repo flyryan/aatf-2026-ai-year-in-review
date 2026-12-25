@@ -1,5 +1,5 @@
 import {smooth as ease, mix} from '../stage/math.ts'
-import {painted} from './kept.ts'
+import {guard,painted} from './kept.ts'
 export {ease,mix}
 export type C = CanvasRenderingContext2D
 export type Ink = string | CanvasGradient | CanvasPattern
@@ -75,13 +75,15 @@ export function within(c:C,im:Picture|ImageBitmap,sx:number,sy:number,sw:number,
 // Asked for the finer scaling, Safari makes a new smaller copy for every call,
 // a fifth of a millisecond each. Halve a picture that is drawn many times a
 // frame once, and draw plainly from the copy nearest to the size shown.
-const copies=new WeakMap<Picture,Picture[]>()
+// Like everything kept they are empty after a stop of the graphics process (kept.ts).
+let copies=new WeakMap<Picture,Picture[]>(),listening=false
 function halved(im:Picture,times:number){
   const list=copies.get(im)??[im]
   while(list.length<=times){
     const last=list[list.length-1],c=sheet(Math.max(1,last.width>>1),Math.max(1,last.height>>1))
     c.drawImage(last,0,0,c.canvas.width,c.canvas.height)
     list.push(c.canvas)
+    if(!listening&&'addEventListener' in c.canvas){listening=true;guard(()=>{},()=>{copies=new WeakMap()})}
   }
   copies.set(im,list)
   return list[times]
