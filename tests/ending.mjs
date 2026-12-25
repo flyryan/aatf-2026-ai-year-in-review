@@ -26,7 +26,7 @@ const T=await load('three'),{air}=await load('/src/ending/world/air.ts'),{Lights
 const {make,inside,when}=await load('/src/ending/open/index.ts')
 const year=Object.assign({},...await Promise.all(['city','days','moves','time','count','numbers'].map(n=>load('/src/ending/year/'+n+'.ts'))))
 const {line}=await load('/src/ending/world/line.ts'),{script,scripting}=await load('/src/ending/world/hand.ts'),{send}=await load('/src/ending/world/send.ts')
-const {Credits}=await load('/src/ending/credits.ts'),{Ending}=await load('/src/ending/reel.ts'),{wants,linked}=await load('/src/ending/join.ts')
+const {Credits}=await load('/src/ending/credits.ts'),{Ending}=await load('/src/ending/reel.ts'),{wants,linked,patient}=await load('/src/ending/join.ts')
 // The rewind before the film, by which the player's clock is ahead. This page has none.
 const ahead=start-wants(start,0)
 const {moment}=await load('/src/ending/world/moment.ts')
@@ -382,6 +382,18 @@ test('a link builds the place it leads to, and not the station before it',{timeo
   // Without a place in the link each part waits for its own start.
   for(const hash of ['','#t=','#town'])assert.equal(linked(hash),0)
   assert.equal(linked('#t=2104.1'),2104.1)
+})
+test('a link still opens when the graphics process is lost before the credits have a canvas',async()=>{
+  // As Chrome does it: the canvas is refused at once, and the next who asks gets one.
+  let asked=0;const once=async()=>{if(!asked++)throw Error('The credits need WebGL 2');return 'stands'}
+  assert.equal(await patient(once,()=>true,1,400),'stands');assert.equal(asked,2)
+  // Or there are none for a while. Nobody asks for the credits in that time.
+  let there=false;asked=0;const waits=patient(once,()=>there,1,400);await pause(20);assert.equal(asked,1)
+  there=true;assert.equal(await waits,'stands');assert.equal(asked,2)
+  // What fails again is told, and so are graphics that stay away.
+  asked=0;const never=async()=>{asked++;throw Error('The credits need WebGL 2')}
+  await assert.rejects(patient(never,()=>true,1,400),/WebGL 2/);assert.equal(asked,2)
+  asked=0;await assert.rejects(patient(never,()=>false,1,3),/WebGL 2/);assert.equal(asked,1)
 })
 test('a jump to the very start of the film ends every wait in the ending',{timeout:20000},async t=>{
   // A place takes longer to build than two who wait for different ones leave each other.

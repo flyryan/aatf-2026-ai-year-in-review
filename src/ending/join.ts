@@ -13,11 +13,25 @@ const rail=typeof document==='undefined'?{} as HTMLInputElement:document.getElem
 const kind=typeof document==='undefined'?undefined:tag('film-ends') as Ends|undefined
 // The landing and the hall need WebGL 2. Without it the film ends with December,
 // as it did before, instead of running on in the dark.
-function able(){
+function graphics(){
   const test=document.createElement('canvas').getContext('webgl2')
   test?.getExtension('WEBGL_lose_context')?.loseContext()
-  if(!test)rail.max=String(december+(rewind?times.lead:0))
   return !!test
+}
+function able(){
+  const there=graphics()
+  if(!there)rail.max=String(december+(rewind?times.lead:0))
+  return there
+}
+// The browser can lose its graphics process before the credits have their canvas. For a
+// moment it gives none away then, and gives one again to the next who asks, perhaps only after a
+// second. So whoever has failed waits until there are graphics, and asks once more. A second
+// failure is told, and so is the first one if the graphics stay away.
+export async function patient<T>(ask:()=>Promise<T>,there=graphics,pause=250,tries=40){
+  try{return await ask()}catch(e){
+    while(!there()){if(!tries--)throw e;await new Promise(go=>setTimeout(go,pause))}
+    return ask()
+  }
 }
 export const extra=kind&&able()?ends[kind]:0
 // Two versions of the ending's sound: after the landing alone the last note rings out.
@@ -75,10 +89,10 @@ export function joined(screen:HTMLCanvasElement,first:December){
     // The monitor shows December's last picture, also to somebody who jumps here.
     const [film]=await Promise.all([open(),from===start&&settle(start+lead-.01)])
     // The player's own clock knows best where somebody has jumped.
-    await film.arrive(()=>{
+    await patient(()=>film.arrive(()=>{
       const opening=document.body.classList.contains('loading')
       return wants(opening?linked(location.hash):Number(rail.value),from,opening)
-    })
+    }))
   },Infinity,from,t=>!!ending?.stands(t-lead))
   if(streaming){
     part(start)
