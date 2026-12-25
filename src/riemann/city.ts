@@ -135,7 +135,7 @@ export class Airborne{
     yield* compile(this.renderer,views)
     yield* proof(this.renderer,views)
   }
-  render(c:C,v:View,t:number,pose:Flight){
+  render(c:C,v:View,t:number,pose:Flight,still=false){
     const {q,w,h}=v
     const width=Math.round(w*q),height=Math.round(h*q)
     const r=this.renderer
@@ -160,7 +160,7 @@ export class Airborne{
       outline(this.shade,this.sundial)
       this.shadeReady=true
     }
-    const cloudy=t>=misty,fast=t>low[0]&&t<low[1]
+    const cloudy=t>=misty,fast=!still&&t>low[0]&&t<low[1]
     if(cloudy||fast){
       this.weather.frame(v,pose,width,height)
       outline(this.weather.contour,this.weather.depths)
@@ -250,9 +250,10 @@ export class Crossing{
     this.warmed=true
   }
   // With the lens on it and the clouds that are farther off than the birds.
-  draw(c:C,v:View,t:number,g:Flight){
+  // In a still picture nothing moves, so nothing is spread.
+  draw(c:C,v:View,t:number,g:Flight,still=false){
     this.init()
-    if(this.city?.render(c,v,t,g))return
+    if(this.city?.render(c,v,t,g,still))return
     paperCity(c,v,t,g,this.art,this.plates!)
     vignette(c,v,.41)
     clouds(c,v,t,g,this.art,false)

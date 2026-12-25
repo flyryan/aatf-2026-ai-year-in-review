@@ -47,8 +47,9 @@ export function smear(c:C,v:View,length:number,draw:(c:C)=>void){
 }
 
 // The same for a dive: the finished picture is spread away from the point (x,y)
-// it heads for, `length` of the distance far. That point itself stays sharp.
-export function rush(c:C,x:number,y:number,length:number){
+// it heads for, `length` of the distance far. That point itself stays sharp, and
+// so does whatever lies beyond `reach` and only stands behind what comes closer.
+export function rush(c:C,x:number,y:number,length:number,reach=Infinity){
   const {width:w,height:h}=c.canvas
   // Half the size is enough where the light is spread over several pixels.
   let [a,b]=stock(Math.ceil(w/2),Math.ceil(h/2))
@@ -73,6 +74,11 @@ export function rush(c:C,x:number,y:number,length:number){
   const mask=a.createRadialGradient(X,Y,1.5/length,X,Y,8/length)
   mask.addColorStop(0,'#0000');mask.addColorStop(1,'#000')
   a.fillStyle=mask;a.fillRect(0,0,w,h)
+  if(reach<Math.hypot(w,h)){
+    const rim=a.createRadialGradient(X,Y,reach/2,X,Y,reach*.65)
+    rim.addColorStop(0,'#000');rim.addColorStop(1,'#0000')
+    a.fillStyle=rim;a.fillRect(0,0,w,h)
+  }
   c.save()
   c.setTransform(1,0,0,1,0,0)
   c.drawImage(a.canvas,0,0,2*a.canvas.width,2*a.canvas.height)

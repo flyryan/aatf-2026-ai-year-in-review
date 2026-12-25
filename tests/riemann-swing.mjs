@@ -9,6 +9,10 @@ import {Matrix4,PerspectiveCamera,Vector4} from 'three'
 import {align} from '../src/riemann/city.ts'
 import {flyby,road} from '../src/riemann/causeway.ts'
 import {Shutter,exposure,low} from '../src/riemann/shutter.ts'
+import {Crossing} from '../src/riemann/city.ts'
+import {focus,onrush} from '../src/riemann/observatory.ts'
+import {stillTime} from '../src/riemann/story.ts'
+import {stageTime} from '../src/riemann/interview.ts'
 
 const shapes=[[1920,1080],[1440,1080],[1080,1920],[2340,1080]].map(s=>view(...s))
 const over=(a,b,step=1/60)=>Array.from({length:Math.round((b-a)/step)},(_,i)=>a+i*step)
@@ -148,4 +152,57 @@ test('Every point is spread along its own way while the lens is open: the road f
   }
   assert.equal(copies,20)
   assert.equal(renderer.autoClear,true)
+})
+
+test('The brass of the great glass streaks only while the camera dives into it',()=>{
+  for(const v of shapes){
+    // From 34.52 on the light covers the whole glass.
+    const all=over(32,34.52).map(t=>onrush(v,t))
+    for(const t of over(32,33.75))assert.equal(onrush(v,t),0)
+    all.slice(1).forEach((length,i)=>assert.ok(length>=0&&Math.abs(length-all[i])<.02))
+    assert.ok(Math.max(...all)>.08&&Math.max(...all)<.16)
+    // A twenty-fifth of a second of its own way, less what the eye follows anyway.
+    for(const t of over(34,34.7,.1)){
+      const way=Math.log(focus(v,t+.02).r/focus(v,t-.02).r)
+      assert.ok(onrush(v,t)<way&&onrush(v,t)>way-.03,`${t} ${way} ${onrush(v,t)}`)
+    }
+  }
+})
+
+test('Only what flies with the glass is spread, the hall behind it is left alone',()=>drawn(()=>{
+  const run=reach=>{
+    const made=[],sheets=globalThis.document.createElement
+    globalThis.document.createElement=()=>{
+      const el=sheets(),c=el.getContext()
+      c.createRadialGradient=(...at)=>{const g={at,stops:[],addColorStop(k,colour){g.stops.push([k,colour])}};made.push(g);return g}
+      return el
+    }
+    clearSmear()
+    rush(canvas(1000,600).getContext(),500,300,.1,reach)
+    globalThis.document.createElement=sheets
+    return made
+  }
+  assert.equal(run().length,1)
+  const [,rim]=run(300)
+  // The copies are half as large as the picture.
+  assert.deepEqual(rim.at,[250,150,150,250,150,195])
+  assert.deepEqual(rim.stops,[[0,'#000'],[1,'#0000']])
+}))
+
+test('With reduced motion no still picture is spread',()=>{
+  const stills=new Set(over(0,200,.05).map(stillTime))
+  assert.ok(stills.size>30)
+  for(const still of stills){
+    const t=stageTime(still)
+    for(const v of shapes){
+      if(t<34.84)assert.equal(onrush(v,t),0)
+      if(t>59&&t<69)assert.ok(swing(v,t)<1)
+    }
+  }
+  // One of them is taken in the middle of the low flight over the road.
+  assert.ok([...stills].some(still=>exposure(stageTime(still))>.03))
+  const asked=[],city={init(){},city:{render:(...all)=>asked.push(all.at(-1))}}
+  Crossing.prototype.draw.call(city,0,0,130.66,0,true)
+  Crossing.prototype.draw.call(city,0,0,130.66,0)
+  assert.deepEqual(asked,[true,false])
 })

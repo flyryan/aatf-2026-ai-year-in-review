@@ -128,7 +128,7 @@ export class Riemann{
     c.fillStyle='#000';c.fillRect(0,0,v.w+1,v.h+1)
     this.plates.release(t)
     releasePaper(elapsed)
-    if(t<59||t>=69&&t<146)clearSmear()
+    if(t<33||t>=34.84&&t<59||t>=69&&t<146)clearSmear()
     if(elapsed<cuts.black){
       // Seeking past the blackout can release these images without
       // ever running prepareNext. Reuse them on the way back in.
@@ -189,7 +189,7 @@ export class Riemann{
     if(t>parting){
       const g=flyby(t,v)
       passThrough(c,v,t,g,()=>{
-        this.city.draw(c,v,t,g)
+        this.city.draw(c,v,t,g,reduced)
         illumination(c,v,t,g)
         flotilla(c,v,t,g)
         riders(c,g,t)
