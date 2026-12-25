@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {marks,spread,trim,W,H} from '../src/december/layers.ts'
+import {arm,desk,marks,off,spread,trim,W,H} from '../src/december/layers.ts'
 import {at} from '../src/december/timing.ts'
 
 test('every edit happens while the layers are apart, and they close before the cut',()=>{
@@ -19,4 +19,18 @@ test('a sheet leaves the screen and returns to it only as high as the opening',(
   for(let t=marks.lift;t<marks.join+.72;t+=1/240)if(spread(t)<.05)assert.ok(Math.abs(high(t)-406)<1e-6,String(t))
   assert.equal(trim(1),0)
   for(let t=marks.lift;t<marks.join+.7;t+=1/60)assert.ok(Math.abs(high(t+1/60)-high(t))<9,String(t))
+})
+test('his arms rest on the desk of the painting, and it begins where it does in the opening',()=>{
+  const back=x=>desk[0]+x*desk[1]
+  // The lower edge of the paw is on the wood, its upper one behind the edge of the desk.
+  assert.ok(arm.wrist[1]+16.6>back(arm.wrist[0])+5&&arm.wrist[1]-16.6<back(arm.wrist[0]))
+  // The studio of the opening: 1020 by 575 at (-10,-9.25).
+  for(const x of [450,600,750,900])assert.ok(Math.abs(back(x)-(-9.25+.6451*575+(x+10)*.238*575/1020))<4,String(x))
+})
+test('nothing of him is cut off along a desk that is gone',()=>{
+  assert.equal(off(marks.lift),0)
+  // The desk goes with the background, and he stays whole when the sheets close.
+  let last=0
+  for(let t=marks.lift;t<at.planet-at.edit;t+=1/60){assert.ok(off(t)>=last,String(t));last=off(t)}
+  for(let t=marks.lift+1.02;t<at.planet-at.edit;t+=1/60)assert.equal(off(t),1,String(t))
 })

@@ -91,7 +91,7 @@ export function unpack(a:Art){
   // The layers are not files: after a loss Skunky is cut again, as soon as he can be.
   guard(lose,recover)
   const update=ahead([
-    [at.qwen+slicing,at.qwen+slicing+.4,a.studio,a.tail,a.torso,a.head],
+    [at.qwen+slicing,at.qwen+slicing+.8,a.studio,a.tail,a.torso,a.head,a.arm],
     [at.planet-fade.planet,at.waymo+fade.waymo,a.sidereal,a.universe],
     [at.lyria-fade.lyria,at.agents+fade.agents,a.stage,a.case,a.postcard],
     [at.oversight-.3,at.resignation+.8,...late.oversight.map(n=>a[n])],
