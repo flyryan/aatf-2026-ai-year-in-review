@@ -26,7 +26,7 @@ const T=await load('three'),{air}=await load('/src/ending/world/air.ts'),{Lights
 const {make,inside,when}=await load('/src/ending/open/index.ts')
 const year=Object.assign({},...await Promise.all(['city','days','moves','time','count','numbers'].map(n=>load('/src/ending/year/'+n+'.ts'))))
 const {line}=await load('/src/ending/world/line.ts'),{script,scripting}=await load('/src/ending/world/hand.ts'),{send}=await load('/src/ending/world/send.ts')
-const {Credits}=await load('/src/ending/credits.ts'),{Ending}=await load('/src/ending/reel.ts'),{wants}=await load('/src/ending/join.ts')
+const {Credits}=await load('/src/ending/credits.ts'),{Ending}=await load('/src/ending/reel.ts'),{wants,linked}=await load('/src/ending/join.ts')
 // The rewind before the film, by which the player's clock is ahead. This page has none.
 const ahead=start-wants(start,0)
 const {moment}=await load('/src/ending/world/moment.ts')
@@ -369,6 +369,19 @@ test('jumping back while the first place is still on its way leaves only the sec
     for(let i=0;i<40;i++){await pause(2);assert.ok(film.stands(here),'cleared away again after '+quick)}
     assert.deepEqual(built,[]);await Promise.all(waits)
   }
+})
+test('a link builds the place it leads to, and not the station before it',{timeout:20000},async t=>{
+  for(const [id,s] of [['films',5.65],['names',8],['dawn',10]]){
+    const c=player(),build=c.build,built=[];c.build=function(p){built.push(p.id);return build.call(this,p,fake({}))};t.after(()=>{c.lost=true})
+    const film=Object.assign(Object.create(Ending.prototype),{credits:c,hurrying:false,lands:landing,broken:new Set(),last:0,screen:{dispatchEvent(){}},page:{},stage:{}})
+    // The player asks for the part before the place as well, and its clock still says 0.
+    const here=start+landing+at[id]+s,ids=stations.map(([id])=>id),i=ids.indexOf(id)
+    await Promise.all([ids[i-1],id].map(p=>start+landing+at[p]).map(from=>film.arrive(()=>wants(linked('#t='+(ahead+here).toFixed(2)),from,true))))
+    assert.ok(film.stands(here));assert.ok(!built.includes(ids[i-1]),'built for nobody: '+built)
+  }
+  // Without a place in the link each part waits for its own start.
+  for(const hash of ['','#t=','#town'])assert.equal(linked(hash),0)
+  assert.equal(linked('#t=2104.1'),2104.1)
 })
 test('a jump to the very start of the film ends every wait in the ending',{timeout:20000},async t=>{
   // A place takes longer to build than two who wait for different ones leave each other.
