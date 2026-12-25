@@ -11,6 +11,7 @@ import {bottom,dust} from './camera.ts'
 import {bevel} from './train.ts'
 import type {JuneArt} from './art.ts'
 import {emptied} from '../overture/kept.ts'
+import {whole} from '../stage/whole.ts'
 
 const cx=558,cy=504
 const dark='#281619'
@@ -42,6 +43,7 @@ function current(c:C,a:JuneArt,t:number){
   if(mask){
     c.save();c.globalAlpha=.29*turns+.54*cross
     c.drawImage(mask,-500,-500,1000,1000);c.restore()
+    whole(c)
     const first=Math.max(0,Math.floor((t-cues.spread)/.381)-3)
     for(let j=first;j<17;j++){
       const at=j<4?cues.trace-.01+.5625*j:cues.spread+(j-4)*.333
@@ -59,6 +61,7 @@ function current(c:C,a:JuneArt,t:number){
       c.arc(0,0,Math.max(.01,r-78),0,TAU,true)
       c.clip('evenodd');c.globalAlpha=.88*windowed(u,0,.09,.82,1)
       c.drawImage(mask,-500,-500,1000,1000);c.restore()
+      whole(c)
     }
   }
   spot(c,0,0,227,234,'rgba(99,245,252,'+(.21*turns+.36*cross+.38*pulse(t,cues.trace+.02,.34))+')','#1eb7ee00')
@@ -86,6 +89,7 @@ function current(c:C,a:JuneArt,t:number){
     c.restore()
   }
   c.restore()
+  whole(c)
 }
 
 // Lift a set of nested blocks orthogonally from the centre of the die.
@@ -200,19 +204,29 @@ function magnifier(c:C,t:number,a:JuneArt){
   oval(c,0,14,169,169,'#583922',0,2.24,dark)
   oval(c,0,10,169,169,tint(c,-162,4,172,7,...bevel),0,1.93,dark)
   c.restore()
-  c.save();c.clip(new Path2D('M-158 0a158 116 0 1 0 316 0a158 116 0 1 0 -316 0'))
+  // A graphics card paints the glass in several passes, and each would leave its edge there
+  // as a thin line. So the clip ends before the pass does, and the pass is made whole.
+  const glass=new Path2D('M-158 0a158 116 0 1 0 316 0a158 116 0 1 0 -316 0')
+  c.save();c.clip(glass)
   c.drawImage(source(a.study),-cx,-cy,1000,1000)
   const grade=ease(cues.trace+1.18,cues.spread+1.84,t)
   c.fillStyle=tint(c,0,-116,0,119,'rgba(37,68,77,'+(.17+.82*grade)+')','rgba(22,33,51,'+(.18+.81*grade)+')','rgba(10,20,33,'+(.27+.73*grade)+')')
   c.fillRect(-170,-135,340,269)
   spot(c,0,2,159,127,'#6edadb3b','#63daf700')
+  c.restore();whole(c)
   const s=.169
+  c.save();c.clip(glass)
+  c.scale(s,s)
+  c.translate(0,74*focus)
+  c.scale(1,pitch);c.rotate(angle)
+  traces(c,t,a)
+  spot(c,-11,72,561,454,'#061022','#16152984','#1e192200')
+  c.restore();whole(c)
+  // The chip lies well inside the rim and needs no clip, so its passes can be made whole too.
   c.save()
   c.scale(s,s)
   c.translate(0,74*focus)
   c.save();c.scale(1,pitch);c.rotate(angle)
-  traces(c,t,a)
-  spot(c,-11,72,561,454,'#061022','#16152984','#1e192200')
   // Extrude only the substrate, leaving a single row of pins per side.
   const rim=new Path2D()
   rim.roundRect(-396,-396,792,792,24)
@@ -225,15 +239,17 @@ function magnifier(c:C,t:number,a:JuneArt){
   // Filter them consistently on first seek and during normal playback.
   c.imageSmoothingQuality='medium'
   c.drawImage(a.chip,-500,-500,1000,1000)
+  whole(c)
   current(c,a,t)
   c.restore()
   districts(c,t,angle,pitch)
   c.restore()
-  c.save();c.globalCompositeOperation='screen';c.globalAlpha=(1-.9*grade)*awake
+  c.save();c.clip(glass)
+  c.globalCompositeOperation='screen';c.globalAlpha=(1-.9*grade)*awake
   spot(c,-77,-75,141,89,'#fff4b784','#ffdd8700')
   oval(c,-95,-73,43,5.9,'#fff1c8b1',-.54)
   oval(c,91,65,32,3.5,'#fffcd14d',-.61)
-  c.restore();c.restore()
+  c.restore()
   c.save();c.scale(1,.734)
   oval(c,0,0,164,164,'#00000000',0,13.9,tint(c,-144,-68,151,68,...bevel))
   oval(c,0,0,171,171,'#00000000',0,2.45,dark)
