@@ -382,12 +382,19 @@ function mist(c:C,f:Frame,t:number,amount:number){
   c.restore()
 }
 
-// The footbridge stands beside the lens, so it slides a little faster.
+// The footbridge stands beside the lens, so it slides a little faster. Its
+// painting is 1440 high. A picture taller than 16:9 gets a larger bridge, so
+// that it always stands on the lower edge. The lantern keeps its place.
+export function bridgeAt(f:Frame,t:number){
+  const small=f.w/f.h<1.12,tall=f.width*f.h/f.w
+  const plain=f.width/(small?1180:2560),s=small?plain:Math.max(plain,tall/1440)
+  const drift=mix(.032,.006,ease(cues.from,cues.last,t))*f.width
+  return {s,x:f.left+(small?.085*f.width-998*s:.004*f.width+998*(plain-s))+drift,
+    y:f.top+(small?.735*tall-735*s:(tall-1440*s)*.5)}
+}
 function bridge(c:C,a:JuneArt,f:Frame,t:number,dim:number){
   const small=f.w/f.h<1.12,green=ease(cues.lamp-.02,cues.lamp+.06,t),flash=pulse(t,cues.lamp+.15,.17)
-  const s=f.width/(small?1180:2560),tall=f.width*f.h/f.w
-  const drift=mix(.032,.006,ease(cues.from,cues.last,t))*f.width
-  const x=f.left+(small?.085*f.width-998*s:.004*f.width)+drift,y=f.top+(small?.735*tall-735*s:(tall-1440*s)*.5)
+  const {s,x,y}=bridgeAt(f,t)
   c.save();c.translate(x,y);c.scale(s,s)
   // A phone sees only the lantern and the corner of the handrail.
   if(small)c.drawImage(source(a['yard-bridge']),0,520,720,920,660,520,720,920)

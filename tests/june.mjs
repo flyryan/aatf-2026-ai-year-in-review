@@ -23,7 +23,7 @@ import {sewingAt} from '../src/june/seam.ts'
 import {windowAt} from '../src/june/window.ts'
 import {pins} from '../src/june/package.ts'
 import {cels} from '../src/june/art.ts'
-import {carry,coaches,depth,frontAt,lamps,noseAt,own,pitch,project as onGround,steam,sunAt,trackAt,turnAt,yard,yardCamera} from '../src/june/yard.ts'
+import {bridgeAt,carry,coaches,depth,frontAt,lamps,noseAt,own,pitch,project as onGround,steam,sunAt,trackAt,turnAt,yard,yardCamera} from '../src/june/yard.ts'
 
 const read=p=>readFileSync(p,'utf8')
 const close=(a,b,margin=1e-7)=>assert.ok(Math.abs(a-b)<=margin,a+' vs '+b)
@@ -603,5 +603,17 @@ test('The dots on the globe are laid down in one go for each colour',t=>{
     assert.ok(single<60,single+' rectangles')
     assert.equal(together.length,2)
     assert.ok(together[0]+together[1]>800)
+  }
+})
+
+test('The footbridge reaches the lower edge of every picture from 1.12:1 to ultrawide',()=>{
+  for(const [w,h] of [[1130,1000],[1200,1000],[1024,768],[1600,1000],[1280,720],[1408,652]]){
+    for(let t=yardCues.from;t<=yardCues.last;t+=.25){
+      const f=yardCamera(w,h,t),{s,x,y}=bridgeAt(f,t),low=f.top+f.width*h/w
+      assert.ok(y+1440*s>low-1e-6&&y-14*s<f.top,`${w}x${h} at ${t.toFixed(2)}`)
+      // The lantern stays where it has always been, right of the words.
+      const lantern=(x+998*s-f.left)/f.width
+      assert.ok(lantern>.39&&lantern<.43,lantern.toFixed(3))
+    }
   }
 })

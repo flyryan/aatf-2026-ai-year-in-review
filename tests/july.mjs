@@ -8,7 +8,7 @@ import {departure,trainPose} from '../src/july/express.ts'
 import {news,narration,parameters} from '../src/july/copy.ts'
 import {sentence} from '../src/february/copy.ts'
 import {game,pass,field,runner,XI} from '../src/july/pitch.ts'
-import {breachTip,strike,trail,archiveView,vaultView,pan} from '../src/july/archive.ts'
+import {breachTip,strike,trail,archiveView,glowAt,vaultView,pan} from '../src/july/archive.ts'
 import {doorPose,wheel,hinge,locks,middle,thick,on} from '../src/july/vault.ts'
 import {project,upright,mirrored,floor,scaleAt} from '../src/july/strongwall.ts'
 import {question,findings,responseAt,monitor} from '../src/july/investigation.ts'
@@ -460,4 +460,18 @@ test('The same legal route survives chapter jumps, scrubbing and reduced motion'
     assert.deepEqual(position(chapter,1,true).state,end.state)
     assert.equal(end.finish,chapter==='november'?100-85.25:0)
   }
+})
+
+test('The light in the glass box cools without a jump, and the alarm is one',()=>{
+  const parts=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16))
+  const jumps=[]
+  let last=glowAt(27.2)
+  assert.equal(last,'#ffcf79')
+  for(let i=1;i<=180;i++){
+    const t=27.2+i/60,now=glowAt(t)
+    assert.match(now,/^#[0-9a-f]{6}$/)
+    if(Math.max(...parts(now).map((v,j)=>Math.abs(v-parts(last)[j])))>24)jumps.push([last,now])
+    last=now
+  }
+  assert.deepEqual(jumps,[['#85f5e8','#ff5942']])
 })

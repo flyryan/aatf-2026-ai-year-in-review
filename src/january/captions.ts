@@ -26,6 +26,8 @@ export function captions(c:C,w:number,h:number,t:number,reduced:boolean,onward=f
   // Hold the veil over the cut between Mars captions and the final frame.
   c.save()
   if(day)c.globalAlpha*=amount
+  // The planes' veil is there from the cut and leaves with its words.
+  if(flight)c.globalAlpha*=1-ease(69.63,70.22,t)
   if(!phone&&!mars){
     // Let the coast and the lamp stay in sunlight below the type.
     c.scale(w*(flight?.556:.682),h*(flight?.421:.679))

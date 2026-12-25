@@ -11,9 +11,9 @@ import {arms,keyboard,keysInUse,position,weight} from '../src/may/keyboard.ts'
 import {framing} from '../src/may/typingFrame.ts'
 import {ring} from '../src/may/field.ts'
 import {squareGrid,projected,count} from '../src/may/pairs.ts'
-import {beats,plan,tally} from '../src/may/pairing.ts'
+import {beats,plan,released,tally} from '../src/may/pairing.ts'
 import {trialCount,deskFrame} from '../src/may/dispatch.ts'
-import {agentCount,jobs,bootFrame} from '../src/may/boot.ts'
+import {again,agentCount,jobs,bootFrame} from '../src/may/boot.ts'
 import {proofCount,results,sequences,sequenceCount,stars,starPath} from '../src/may/nexus.ts'
 import {banks,contact,progress,panel,target} from '../src/may/racks.ts'
 import {layoutAt} from '../src/may/colossus.ts'
@@ -177,6 +177,10 @@ test('385 dots make 1,688 pairs in the square grid and 2,112 in the projected on
   // One place in the turning pattern for every dot, and the counter ends on the sum.
   assert.equal(new Set(plan().places).size,385)
   assert.equal(tally(beats.release),1688)
+  assert.ok(plan().complete[0]<beats.release-.7,'1,688 stands long enough to be read')
+  // Nothing of the square grid is left to disappear when the counter starts again.
+  assert.equal(released(beats.release),0)
+  assert.equal(released(beats.turn-1e-9)>.999,true)
   assert.equal(tally(beats.inward),2112)
   assert.ok(plan().complete[1]<beats.inward-1,'the last number stands for a second')
 })
@@ -360,6 +364,42 @@ test('The news desk pans continuously. The windmill shot locks before typing.',(
       assert.ok(travel>=0 && travel<frame.width*.01)
       last=frame.left
     }
-    for(const t of [-.16,0,1.5,4.2,10.8])assert.deepEqual(bootFrame(w,h,t),framing(w,h))
+    for(const t of [-.16,0,1.5,4.2,again[0]])assert.deepEqual(bootFrame(w,h,t),framing(w,h))
+  }
+})
+
+test('The lamp stays clear of the words about the 93 agents in every shape',()=>{
+  // The brass shade in the room's own units.
+  const shade={left:187,right:309,top:-50,bottom:85}
+  for(const [w,h] of [[390,844],[720,1280],[768,1024],[900,900],[1200,1000],[1024,768],[1500,1000],[1600,1000],[1280,720],[1408,652]]){
+    const {k,left,top}=bootFrame(w,h,-8),a=w/h
+    const x=(shade.left-left)*k/w,y=(shade.top-top)*k/h,low=(shade.bottom-top)*k/h
+    if(a<1.12){
+      // Four lines of headline and three below them.
+      const size=Math.min(.0575*w,.033*h),words=.057+8.44*size/h
+      assert.ok(y>words,`${w}x${h}: lamp at ${y.toFixed(3)}, words to ${words.toFixed(3)}`)
+      assert.ok(x>0&&(shade.right-left)*k<w)
+      // It stays there while the camera goes back to Skunky.
+      for(let t=-3.06;t<=0;t+=.05){
+        const now=bootFrame(w,h,t),at=(shade.top-now.top)*now.k/h
+        assert.ok(at>words,`${w}x${h} at ${t.toFixed(2)}: lamp at ${at.toFixed(3)}, words to ${words.toFixed(3)}`)
+      }
+    }else assert.ok(x>.355||low<.12,`${w}x${h}: lamp at ${x.toFixed(3)}, down to ${low.toFixed(3)}`)
+    // The monitor's glass is whole.
+    assert.ok((276-left)*k>0&&(537-left)*k<w&&(330-top)*k<h)
+  }
+})
+
+test('Skunky has left the picture at the monitor before he appears at the drawing board',()=>{
+  // His nose is the leftmost part of his head, at 587.
+  for(const [w,h] of [[390,844],[720,1280],[768,1024],[1024,768],[1280,720],[1408,652]]){
+    const {k,left}=bootFrame(w,h,10.45)
+    assert.ok(left+w/k<588,`${w}x${h}: ${(left+w/k).toFixed(1)}`)
+    let last=bootFrame(w,h,again[0])
+    for(let t=again[0];t<again[1]+.5;t+=1/60){
+      const now=bootFrame(w,h,t)
+      assert.ok(now.k/last.k<1.03&&now.k>=last.k-1e-9,`${w}x${h} at ${t.toFixed(2)}`)
+      last=now
+    }
   }
 })

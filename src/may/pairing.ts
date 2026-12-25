@@ -5,7 +5,9 @@ import {squareGrid,projected,count,type Pattern} from './pairs.ts'
 // The same 385 dots twice. First Erdős's grid with every one-inch pair, then
 // the grid from four dimensions with every one of its pairs. Seconds are
 // those of the field scene.
-export const beats={gather:.8,grid:1.28,release:3.62,turn:3.74,lock:5.46,woven:5.34,run:6.75,inward:8.48,clear:9.85} as const
+export const beats={gather:.8,grid:1.28,release:3.44,turn:3.74,lock:5.46,woven:5.34,run:6.75,inward:8.48,clear:9.85} as const
+// The square grid's light and its count are gone before the dots set off.
+export const released=(t:number)=>ease(beats.release,beats.turn,t)
 // Every pair is one shot of light, from the dot nearer the centre to the
 // other. The light spreads in rings and takes `paces` seconds for an inch.
 export const flight=.3
@@ -127,7 +129,7 @@ export function dotsAt(t:number):Mote[]{
 // The centre dot shows its own partners: the circle's stars.
 export function partners(c:C,t:number,inch:number,k:number){
   const {grid,woven,reach}=plan(),second=t>=beats.turn
-  const from=second?beats.woven:beats.grid,gone=second?0:ease(beats.release,beats.release+.5,t)
+  const from=second?beats.woven:beats.grid,gone=second?0:released(t)
   const go=Math.min(1,Math.max(0,(t-from)/flight)),opacity=c.globalAlpha
   const start=beats.inward+.3*(reach-1),back=second?1-ease(start,start+.55,t):1
   const end=go*back
@@ -150,7 +152,7 @@ export function labels(c:C,x:number,top:number,bottom:number,fs:number,t:number,
   const shown=alpha*ease(1.05,1.6,t)*(1-ease(7.9,8.35,t))
   if(shown<.002)return
   const {grid,woven,complete,level}=plan(),later=t>=beats.turn
-  const first=1-ease(beats.release,beats.release+.4,t),second=ease(beats.lock-.4,beats.lock,t)*(1-ease(7.3,7.75,t))
+  const first=1-released(t),second=ease(beats.lock-.4,beats.lock,t)*(1-ease(7.3,7.75,t))
   c.save()
   c.globalAlpha=shown
   c.globalAlpha=shown*Math.max(first,second)

@@ -111,7 +111,7 @@ const layers=(c:C,w:number,h:number,t:number,a:WinterArt)=>[
   ()=>watch(c,Math.max(t,0),a['typing-room'],a['empty-keys'],ease(4.5,7.76,t))
 ]
 export function winter(c:C,w:number,h:number,age:number,low:boolean,a:WinterArt){
-  const t=low?(age<0?-3.48:age<2?.075:age<4.5?4.08:10.05):age
+  const t=low?(age<0?-3.48:age<2?.075:age<4.5?4.08:8.4):age
   c.save()
   for(const layer of layers(c,w,h,t,a))layer()
   c.restore()

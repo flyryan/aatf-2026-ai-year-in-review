@@ -1,4 +1,4 @@
-import {type C,type Point,ease,oval,paint,pulse,spot,tint,windowed} from '../overture/paint.ts'
+import {type C,type Point,ease,mix,oval,paint,pulse,spot,tint,windowed} from '../overture/paint.ts'
 import {sat} from '../stage/math.ts'
 import {dolly} from '../march/camera.ts'
 import {dust} from '../june/camera.ts'
@@ -40,10 +40,15 @@ export function archiveView(w:number,h:number,t:number){
   return dolly(read,leave,...monitor,ease(49.48,51.4,t))
 }
 
+const blend=(a:string,b:string,u:number)=>u<=0?a:u>=1?b:'#'+[1,3,5].map(i=>
+  Math.round(mix(parseInt(a.slice(i,i+2),16),parseInt(b.slice(i,i+2),16),u)).toString(16).padStart(2,'0')).join('')
+
+// The gold cools to mint while the camera arrives. The alarm is a switch.
+export const glowAt=(t:number)=>ease(29.12,30.08,t)>.32?alarm:blend('#ffcf79',mint,ease(28.26,28.56,t))
+
 // A tiny constellation moves freely inside a glass laboratory. Draw its
 // back, the points and the reflective front as separate depth planes.
 function enclosure(c:C,t:number){
-  const trigger=ease(29.12,30.08,t)
   const cold=ease(27.3,29.3,t)
   const abandon=ease(impact-.37,impact+.54,t)
   c.save()
@@ -57,7 +62,7 @@ function enclosure(c:C,t:number){
   paint(c,'M308 324L308 193L341 182L433 188V324L341 330Z',
     tint(c,321,193,423,328,'#24507b83','#abcde33d','#87b9c448','#5686931a'),1.77,'#10222c')
   paint(c,'M308 193L397 201L433 188M397 201V318L309 324M397 318L433 324',null,.8,'#a7e2f584')
-  const glow=trigger>.32?alarm:cold>.58?mint:'#ffcf79'
+  const glow=glowAt(t)
   c.save();c.globalCompositeOperation='screen'
   c.globalAlpha*=1-.76*abandon
   spot(c,...cell,109,126,glow+'cf',glow+'29',glow+'00')
