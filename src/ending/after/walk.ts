@@ -12,6 +12,13 @@ const gap=7.4,beside=2.35,turn=.42,wide=3.2,tall=1.8,high=1.62
 const side=(i:number)=>i%2?1:-1
 const centre=(i:number)=>new Vector3(side(i)*beside,high,-5.2-i*gap)
 const facing=(i:number)=>new Vector3(-side(i)*Math.sin(turn),0,Math.cos(turn))
+// How high the glass is in the frame when we stand close, and where its middle
+// is. It never lies under the button in the corner or behind the words.
+export function standing(aspect:number,phone:boolean,{left,top,foot}:{left:number,top:number,foot:number}){
+  const most=Math.min(.6,(phone?.93:.94)*aspect*tall/wide),head=.5-most*wide/tall/aspect/2<left?top:.04
+  const high=Math.max(.2,Math.min(most,foot-head)),middle=Math.max(head+high/2,Math.min(phone?.41:.365,foot-high/2))
+  return {high,middle}
+}
 // Two versions of one picture, wiped from left to right behind a gold edge.
 class Wipe{
   readonly to=new WebGLRenderTarget(1280,720,{depthBuffer:false,generateMipmaps:true,minFilter:LinearMipmapLinearFilter,magFilter:LinearFilter})
@@ -43,6 +50,9 @@ export class Walk implements Station{
   place=0
   close=0
   version=0
+  // What the page leaves free of the frame, from 0 to 1: under the button in the
+  // corner, which reaches as far as `left`, and above the words.
+  free={left:0,top:0,foot:1}
   private readonly panes:Pane[]=[]
   private readonly films:Texture[]=[]
   private path!:Line
@@ -95,12 +105,12 @@ export class Walk implements Station{
   // room for the words below it.
   private before(i:number,f:Frame,close:number){
     const fov=f.phone?52:40,up=Math.tan(fov*Math.PI/360),aspect=f.w/f.h
-    const room=(high1:number,wide1:number)=>Math.max(tall/(2*up*high1),wide/(2*up*aspect*wide1))
-    const d=mix(room(.50,f.phone?1.02:.62),room(.6,f.phone?.93:.94),close)
+    const fill=(high1:number,wide1:number)=>Math.min(high1,wide1*aspect*tall/wide),spot=standing(aspect,f.phone,this.free)
+    const d=tall/(2*up)*mix(1/fill(.50,f.phone?1.02:.62),1/spot.high,close)
     // Seen from a little nearer to the line until somebody wants it straight on.
     const n=facing(i),at=centre(i),p=at.clone().addScaledVector(n,d);p.x*=mix(.72,1,close)
     // The middle of the picture sits above the middle of the frame.
-    const drop=mix(f.phone?.05:.085,f.phone?.09:.135,close)*2*d*up
+    const drop=mix(f.phone?.05:.085,.5-spot.middle,close)*2*d*up
     p.y=mix(1.58,high-drop*.5,close);at.y-=drop
     return {p,at,fov,d}
   }
