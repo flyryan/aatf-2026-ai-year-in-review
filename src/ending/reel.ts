@@ -40,11 +40,10 @@ export class Ending{
   private making=false
   private opening?:Promise<void>
   private credits?:Credits
-  // The graphics process had stopped since they were built.
-  private again=false
   // They got no graphics, and will ask again.
   private none=false
-  private low=false
+  // Without motion a moment shows another one: the finished picture of its part.
+  low=false
   private w=size[0]
   private h=size[1]
   // Where the film stood when somebody went for a visit. The page may ask for
@@ -78,7 +77,7 @@ export class Ending{
     this.small=screen.width+'x'+screen.height
     this.over=ends[until];this.lands=until==='credits'?landing:Infinity
     // The hall may have come back before everything that it shows was painted again.
-    emptied(me=>{me.close();me.again=true;me.none=false;me.broken.clear();me.away=undefined},this)
+    emptied(me=>{me.close();me.none=false;me.broken.clear();me.away=undefined},this)
   }
   get playset(){return this.december.playset}
   // The film at any second of the live player's clock, drawn now on its own
@@ -100,7 +99,6 @@ export class Ending{
       // Without graphics there is no hall. Whoever asks again begins with a new canvas.
       catch(e){this.stage.remove();this.stage=undefined;this.none=again(()=>{this.none=false});throw e}
       this.credits.resize(this.w,this.h)
-      this.credits.again=this.again&&this.last>=start+this.lands;this.again=false
     }
     return this.credits
   }
@@ -241,7 +239,6 @@ export class Ending{
   // shows once more, as after a jump. A visit ends with it.
   private renew(){
     this.close();this.away=undefined
-    this.again=true
     if(this.last>=start+this.lands)this.frameAt(this.last)
     // The player holds the sound until this moment stands again.
     redraw()

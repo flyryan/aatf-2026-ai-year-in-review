@@ -98,7 +98,7 @@ type Scene=Moment&{
   prefetched?:boolean,progress?:Progress,loaded:number
   // A scene that is built while the film plays, and cleared away after it, says
   // for itself whether it is there.
-  stands?:(time:number)=>boolean
+  stands?:(time:number,reduced:boolean)=>boolean
 }
 const scenes:Scene[]=[]
 let fonts:Promise<unknown>
@@ -191,12 +191,12 @@ function currentShot(time:number,reduced:boolean){
   // corresponding animated reveal has exposed its first pixel.
   return scenes.findLast(s=>(reduced?s.stillAt:s.start)<=time)
 }
-const present=(shot:Scene,time:number)=>shot.stands!(time)&&shot.images.every(image=>image.complete&&image.naturalWidth>0)
+const present=(shot:Scene,time:number,reduced:boolean)=>shot.stands!(time,reduced)&&shot.images.every(image=>image.complete&&image.naturalWidth>0)
 export function need(time:number,progress:Progress,reduced=false){
   const shot=currentShot(time,reduced)
   if(!shot)return
   if(shot.stands){
-    if(present(shot,time))return
+    if(present(shot,time,reduced))return
     if(shot.ready)shot.ready=shot.pending=undefined
   }
   return shot.ready?undefined:load(shot,progress)
@@ -260,7 +260,7 @@ export function reserve(time:number,rate:number,reduced=false){
 }
 export function openAt(time:number,progress:Progress,reduced=false){
   const shot=currentShot(time,reduced)
-  if(shot&&(shot.stands?present(shot,time):shot.ready))return need(time,progress,reduced)
+  if(shot&&(shot.stands?present(shot,time,reduced):shot.ready))return need(time,progress,reduced)
   const {buffer,grace}=reserve(time,transferRate(performance.getEntriesByType('resource') as PerformanceResourceTiming[]),reduced)
   if(!buffer.length)return need(time,progress,reduced)
   return buffered(time,progress,buffer,grace,reduced)

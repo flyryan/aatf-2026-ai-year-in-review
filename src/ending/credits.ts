@@ -8,7 +8,7 @@ import {stations,at,lasts,credits as end,type StationId} from './timing.ts'
 import type {Kit,Station,Frame,Make} from './station.ts'
 import {finder} from './places.ts'
 import {standin} from './standin.ts'
-import {leads,joined,over} from './path.ts'
+import {leads,joined,over,reach} from './path.ts'
 import {Lights} from './world/light.ts'
 import {air} from './world/air.ts'
 import {Lens,type Look} from './world/lens.ts'
@@ -25,9 +25,6 @@ const soft=(x:number)=>{const t=sat(x);return t*t*t*(t*(t*6-15)+10)}
 const limit=1920*1200
 // This long before a station is seen, its work begins.
 const lead=17
-// How far each reached when it was last built. New credits after a stop of the graphics
-// process know it from the start.
-const reach=new Map<StationId,Pick<Station,'early'|'late'>>()
 interface Place{
   id:StationId
   matrix:Matrix4
@@ -103,7 +100,7 @@ export class Credits{
       mirror:{picture:this.hall.target.texture,depth:this.hall.target.depthTexture!,from:this.hall.from,wanted:false},film:(s,w,h)=>this.film(s,w,h)}
     const m=new Matrix4()
     this.places=[...ids,...only&&!ids.includes(only)?[only]:[]].map(id=>{
-      const place:Place={id,matrix:only?new Matrix4():m.clone(),ready:false,...reach.get(id)},[x,z,turn]=leads[id]??[0,0,0]
+      const place:Place={id,matrix:only?new Matrix4():m.clone(),ready:false},[x,z,turn]=leads[id]??[0,0,0]
       m.multiply(new Matrix4().makeRotationY(turn).setPosition(x,0,z))
       return place
     })
@@ -172,7 +169,7 @@ export class Credits{
       if(!one)continue
       let s:Station|undefined
       try{
-        s=one(this.kit);p.early=s.early;p.late=s.late;reach.set(p.id,{early:s.early,late:s.late});yield 'work'
+        s=one(this.kit);p.early=s.early;p.late=s.late;yield 'work'
         yield* s.prepare()
         s.group.matrixAutoUpdate=false;s.group.matrix.copy(p.matrix)
         lift(s.group)
@@ -189,7 +186,7 @@ export class Credits{
     }
   }
   // The last one stays for as long as somebody looks at it.
-  private span({id,early=over,late=over}:Place){return [at[id]-early,id===ids[ids.length-1]?Infinity:at[id]+lasts[id]+late] as const}
+  private span({id,early=over,late=reach[id]?.late??over}:Place){return [at[id]-early,id===ids[ids.length-1]?Infinity:at[id]+lasts[id]+late] as const}
   private wanted(time:number){
     if(this.only)return this.places.filter(p=>p.id===this.only)
     // What is seen now comes first: somebody may have jumped here.
@@ -228,20 +225,31 @@ export class Credits{
     }
   }
   private fits(p:Place){return !p.station?.turn||p.fits===this.canvas.width+'x'+this.canvas.height}
-  // Whether everything stands that this moment shows. Nothing helps a lost card.
+  // Whether everything stands that this moment shows. Nothing helps a lost card. While the
+  // film plays on, it is held up only for a place that is already seen. After a jump the
+  // first picture has to be all it will be: nothing may turn up in it later.
   whole(time:number,low=false){
     if(this.lost||this.guest)return true
-    const seen=(p:Place,t:number)=>{const [a,b]=this.span(p);return t>=a&&t<b},shown=low?this.still(time):time
-    const all=this.set&&this.wanted(time).every(p=>p.ready&&this.fits(p)||!this.only&&!seen(p,time)&&!(this.again&&(seen(p,shown)||this.linked(p,shown))))
-    if(all)this.again=false
+    const on=time>=this.stood&&time-this.stood<1,shown=low?this.still(time):time
+    const seen=(p:Place)=>{const [a,b]=this.span(p);return time>=a&&time<b}
+    const all=this.set&&this.wanted(time).every(p=>p.ready&&this.fits(p)||!this.only&&!seen(p)&&(on||!this.needs(shown,p)))
+    if(all)this.stood=time;else if(!on)this.stood=NaN
     return all
   }
-  // After a stop of the graphics process a picture that stands still has to be all it was. So
-  // the first one also waits for the place that the line comes from or is on its way to.
-  again=false
-  private linked(p:Place,time:number){
-    const from=this.places[this.places.indexOf(p)-1],red=from?.station?.red
-    return time>=at[p.id]+lasts[p.id]||!!red?.leave&&time>=at[from.id]+(red.from??lasts[from.id]-2)
+  // The last moment that stood. None yet, or somebody has jumped since.
+  private stood=NaN
+  // Whether a place has a part in the picture of second `t`: it is seen itself, the camera is
+  // still on its way from it or already on its way to it, or the red line runs between the two.
+  private needs(t:number,p:Place){
+    const i=this.places.indexOf(p),before=this.places[i-1],next=this.places[i+1],since=t-at[p.id]-lasts[p.id]
+    const {early=over,late=over}=reach[p.id]??{},turns=(q:Place)=>joined.includes(q.id)?0:over
+    if(t<at[p.id]){
+      const red=before?.station?.red
+      return at[p.id]-t<=Math.max(early,turns(p))||!!red?.leave&&t>at[before.id]+(red.from??lasts[before.id]-2)
+    }
+    if(since<0||!next)return true
+    const red=next.station?.red
+    return since<Math.max(late,turns(next),red?.enter?(red.until??0)+.5:0)
   }
   // Seconds until something is seen that isn't ready yet.
   left(time:number){return Math.min(this.set?Infinity:-time,...this.wanted(time).filter(p=>!p.ready).map(p=>this.span(p)[0]-time))}

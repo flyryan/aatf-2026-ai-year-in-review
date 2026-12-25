@@ -139,3 +139,41 @@ test('when the browser refuses all new graphics after a stop, a few attempts are
     assert.ok(!differs&&!errors.size,`${t.toFixed(2)} ${who}\n${differs}`)
   }
 })
+
+test('after a jump to either side of a change of station, the first picture of the credits is all it will be',async()=>{
+  const {at}=await load('ending/timing.ts'),{over,reach}=await load('ending/path.ts'),late=[]
+  await ready(lead+start+landing+1);frame(lead+start+landing+1)
+  const {credits}=ending,view=()=>[...credits.camera.matrixWorld.elements,credits.camera.fov].map(n=>n.toFixed(4)).join(' ')
+  // Nothing is left of the jump before, as if nobody had been here yet.
+  const jump=t=>{errors.clear();for(const p of credits.places){credits.drop(p);p.early=p.late=undefined}return ready(t)}
+  for(const still of [false,true]){
+    ending.low=still
+    const picture=t=>{
+      let last,now
+      do{last=now;now=acted(()=>attempt(t,()=>film.frameAt(t,still)))}while(!last||unlike(last,now))
+      return now
+    }
+    for(const after of [.4,1.4,2.7,3.3,4.4,-1,-1.9,-2.9,-3.8])for(const p of credits.places.slice(1)){
+      const t=lead+start+landing+at[p.id]+after
+      during(t.toFixed(2)+(still?' without motion':''))
+      await jump(t)
+      const first=picture(t),from=view(),built=credits.places.filter(p=>p.ready).map(p=>p.id)
+      // As it is for whoever has played on to here from the change of station.
+      await credits.ready(at[p.id]);await credits.ready(at[p.id]+after)
+      const differs=unlike(first,picture(t))||(view()===from?'':'    the camera')
+      if(differs||errors.size)late.push(`${p.id} ${after>0?'+':''}${after}${still?' without motion':''} with ${built.join(', ')}\n${differs}${[...errors.keys()].join('\n')}`)
+    }
+  }
+  assert.ok(!late.length,late.length+' pictures were not whole at once:\n'+late.join('\n'))
+  // What path.ts says of a station before it is built is what the station says itself.
+  for(const p of credits.places){
+    await credits.ready(at[p.id]+1)
+    for(const side of ['early','late'])assert.ok(Math.abs((reach[p.id]?.[side]??over)-(p.station[side]??over))<.001,p.id+' '+side+': '+p.station[side])
+  }
+  // Whoever plays on is held up only for what is already seen.
+  ending.low=false
+  const from=lead+start+landing+at.snow,snow=credits.places.find(p=>p.id==='snow')
+  await jump(from-2.5);credits.drop(snow)
+  for(let t=-2.5;t<-over-.05;t+=1/30)assert.ok(ending.stands(from+t-lead),'the film would stop at '+t.toFixed(2))
+  assert.ok(!ending.stands(from-over+.05-lead));await ready(from-over+.05);assert.ok(snow.ready)
+})
