@@ -1,0 +1,10 @@
+{
+ "prompt": "Use: a corrected cel of a hand-inked 2D animated feature film. Reference 1 is a LAYOUT: the finished dark room with the skunk's cel at its place. Reference 2 is that cel alone.\n\nGive back ONLY the skunk and his stool, as a cut-out, at the size and at the place of reference 1: head, eye, look, smile, quiff, bandana, back, tail, legs, feet and stool line for line as they are there. ONLY HIS TWO ARMS CHANGE: in reference 1 they are folded too low, in the empty air under the window. He leans on the WINDOW SILL now: both upper arms go forward from the shoulders, nearly level, the elbows are lifted, and both forearms lie folded on each other ON TOP of the sill, along the line through the two small bright GREEN DOTS, close below his chin, higher than the tip of his bandana; the bandana's point hangs down behind the arms. Paws with THREE short fingers and a thumb. The cream belly and the side of his body are free below the arms. The green dots are not drawn.\n\nLight: the lamp is off. No warm light anywhere; quiet blue-grey night shade on everything; only from the RIGHT, from a window, a cool pale blue light: a soft edge along his right-hand contour. White fur is a pale blue-grey, the bandana a deep dark red, the stool a dark red-brown, the silver traces a dull blue-grey. Every line stays readable.\n\nBackground: true transparent alpha everywhere, between arms and body and between the stool's legs. No room, no desk, no window, no sill, no floor, no shadow, no glow, no text, no border. Quiff, tail, paws and all four feet of the stool inside the frame. Mouth CLOSED, one soft ink line, a smile in the cheek. Paws with THREE short fingers and a thumb. No teeth, no whiskers.",
+ "refs": [
+  "working/ending/build/landing/guides/at-window-3.png",
+  "working/ending/build/landing/masters/window-dark-1.png"
+ ],
+ "ratio": "1:1",
+ "resolution": "2K",
+ "transparent": true
+}

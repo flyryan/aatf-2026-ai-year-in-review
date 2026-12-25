@@ -6,9 +6,9 @@ import {december} from '../year/numbers.ts'
 import {look} from '../year/moves.ts'
 import {line,type Line} from '../world/line.ts'
 import {above,addressOnCard,board,cards,company,paintCard,promise,roll,sourceAt,title,turn,unit,type Board,type Marks} from './cards.ts'
-import {parts,rolling,spoken,type Rolling} from './roll.ts'
+import {rolling,said,stops,type Rolling} from './roll.ts'
 
-const distance=9,last=end-before,pages=6
+const distance=9,last=end-before
 // How the camera stands at `t`, with the width of its view.
 const pose=(t:number,ratio:number)=>{
   const v=look(before+t,ratio),eye=new Vector3(...v.position),g=Math.tan(v.fov*Math.PI/360)
@@ -17,7 +17,7 @@ const pose=(t:number,ratio:number)=>{
 export const make:Make=(kit:Kit):Station=>{
   const group=new Group(),world=World.of(kit)
   let boards:Board[]=[],made='',marks:Marks|undefined,stroke:Line|undefined,running:Rolling|undefined,settled:Matrix4|undefined
-  const clear=()=>{for(const b of boards){group.remove(...b.meshes);b.dispose()}boards=[];if(running){group.remove(...running.meshes);running.dispose();running=undefined}if(stroke){group.remove(stroke.root);stroke.dispose();stroke=undefined}}
+  const clear=()=>{for(const b of boards){group.remove(...b.meshes);b.dispose()}boards=[];if(running){group.remove(running.mesh);running.dispose();running=undefined}if(stroke){group.remove(stroke.root);stroke.dispose();stroke=undefined}}
   function *hang(w:number,h:number,now:boolean):Generator<Step>{
     const key=w+'x'+h
     if(made===key||!marks)return
@@ -46,7 +46,7 @@ export const make:Make=(kit:Kit):Station=>{
       if(card.id==='tools'){
         // The roll begins right under it.
         const under=above(w<h)*h+p.top+p.canvas.height+(w<h?26:44)*unit(w,h)
-        running=yield* rolling(kit,w,h,unit(w,h),under,roll.from,roll.to,now);group.add(...running.meshes)
+        running=yield* rolling(kit,w,h,unit(w,h),under,now);group.add(running.mesh)
       }
       yield 'work'
     }
@@ -55,11 +55,8 @@ export const make:Make=(kit:Kit):Station=>{
     group,early:0,late:1.6,
     red:{leave:parting,leaves:.10,from:last-3},
     says:cards.map(c=>[c.from,c.badge?'AI News Daily, news.aatf.ai. '+promise:
-      [c.head?[c.head.role,c.head.name,c.head.by].filter(Boolean).join(', '):'',...(c.id==='ryan'?[title,company.name]:[]),...(c.lines??[]),...[...c.entries??[],...c.foot?[c.foot]:[]].map(e=>e.role+': '+e.name+(e.by?', '+e.by:''))].filter(Boolean).join('. ').replaceAll('|',' ').replaceAll('~',', ')] as const).toSpliced(-1,0,...parts.map((p,i)=>[+(roll.from+i*(roll.to-roll.from-2)/parts.length).toFixed(2),spoken(p)] as const)),
-    // Without motion the roll stands still, page by page. From one to the next it is
-    // a little less than a full picture, so that every line is whole on one of them.
-    stills:[...cards.map(c=>[Math.max(0,c.from-.4),c.badge?c.to-2.7:c.id==='tools'?roll.from-.95:(c.from+c.to)/2] as const),
-      ...Array.from({length:pages},(_,i)=>[roll.from+i/pages*(roll.to-roll.from),roll.from-.95+(i+1)*.1467*(roll.to-roll.from)] as const)].sort((a,b)=>a[0]-b[0]),
+      [c.head?[c.head.role,c.head.name,c.head.by].filter(Boolean).join(', '):'',...(c.id==='ryan'?[title,company.name]:[]),...(c.lines??[]),...[...c.entries??[],...c.foot?[c.foot]:[]].map(e=>e.role+': '+e.name+(e.by?', '+e.by:''))].filter(Boolean).join('. ').replaceAll('|',' ').replaceAll('~',', ')] as const).toSpliced(-1,0,...said.map((s,i)=>[+(roll.from+i*(roll.to-roll.from-2)/said.length).toFixed(2),s] as const)),
+    stills:[...cards.map(c=>[Math.max(0,c.from-.4),c.badge?c.to-2.7:c.id==='tools'?roll.from-.95:(c.from+c.to)/2] as const),...stops].sort((a,b)=>a[0]-b[0]),
     *prepare():Generator<Step>{
       yield* world.prepare()
       if(!world.group.parent)group.add(world.group)
@@ -68,7 +65,7 @@ export const make:Make=(kit:Kit):Station=>{
       while(!marks){if(failed)throw failed;yield 'wait'}
       const c=kit.renderer.domElement;yield* hang(c.width,c.height,false)
     },
-    view:({t,w,h}:Frame):View=>({...look(before+t,w/h),blur:.48+.14*smooth(0,2.4,t)-.3*smooth(last-5.8,last-3.8,t),focus:look(before+t,w/h).focus!*(1-smooth(0,2.4,t))+13*smooth(0,2.4,t)}),
+    view:({t,w,h}:Frame):View=>({...look(before+t,w/h),blur:.48+.14*smooth(0,2.4,t)-.3*smooth(last-7.4,last-5.4,t),focus:look(before+t,w/h).focus!*(1-smooth(0,2.4,t))+13*smooth(0,2.4,t)}),
     hall:()=>0,
     update({t,w,h,phone}:Frame){
       for(const _ of hang(w,h,true));

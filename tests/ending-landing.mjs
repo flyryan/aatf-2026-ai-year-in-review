@@ -1,9 +1,10 @@
+import {gunzipSync} from 'node:zlib'
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {readdirSync} from 'node:fs'
+import {readdirSync,readFileSync} from 'node:fs'
 import {createServer} from 'vite'
 
-// The last 56 seconds of the story, without a browser.
+// The last 49.6 seconds of the story, without a browser.
 globalThis.Path2D??=class{moveTo(){}lineTo(){}closePath(){}quadraticCurveTo(){}bezierCurveTo(){}ellipse(){}arc(){}rect(){}addPath(){}}
 globalThis.DOMMatrix??=class M{
   constructor([a,b,c,d,e,f]=[1,0,0,1,0,0]){Object.assign(this,{a,b,c,d,e,f})}
@@ -14,29 +15,105 @@ globalThis.DOMMatrix??=class M{
   inverse(){const {a,b,c,d,e,f}=this,k=a*d-b*c;return new M([d/k,-b/k,-c/k,a/k,(c*f-d*e)/k,(b*e-a*f)/k])}
   transformPoint({x,y}){return {x:this.a*x+this.c*y+this.e,y:this.b*x+this.d*y+this.f}}
 }
-const server=await createServer({server:{middlewareMode:true,hmr:false,watch:{ignored:['**']}},appType:'custom',optimizeDeps:{noDiscovery:true},logLevel:'error'})
+const server=await createServer({server:{middlewareMode:true,hmr:false,watch:null},appType:'custom',optimizeDeps:{noDiscovery:true},logLevel:'error'})
 const load=path=>server.ssrLoadModule(path)
 test.after(()=>server.close())
-const {cues,brightness,flashes,lamp}=await load('/src/ending/landing/times.ts')
+const {cues,brightness,flashes,lamp,together}=await load('/src/ending/landing/times.ts')
 
 test('everything one hears in the landing falls on the beat of the score',async()=>{
   const {beat,landing}=await load('/src/ending/timing.ts')
   assert.equal(cues.end,landing)
-  const seen=cues.scoot.filter(h=>h.start<34||h.start>36)
-  const heard=[...cues.wood,...cues.paper,...cues.dots,...cues.flashes.map(f=>f.at),...seen.flatMap(h=>[h.start,h.end]),cues.lampOff,cues.lampOn,cues.keys,cues.digit.start,cues.digit.lands]
+  const heard=[...cues.wood,...cues.dots,...cues.flashes.map(f=>f.at),cues.scoot[0].start,cues.scoot[0].end,cues.press.touches,cues.keys,cues.digit.start,cues.digit.lands]
   for(const t of heard)assert(Math.abs(t/beat-Math.round(t/beat))<1e-6,t+' s')
+  // The lever goes with the finger, and then the lamp goes out.
+  assert(cues.lampOff-cues.press.touches>0&&cues.lampOff-cues.press.touches<.1)
 })
 
-test('the pencil never jumps, taps on the wood and turns in circles where each dot grows',async()=>{
-  const {hand}=await load('/src/ending/landing/hand.ts'),{dots,dotSize}=await load('/src/ending/landing/page.ts'),{lying}=await load('/src/ending/landing/hand.ts')
+test('something new happens all the time: no pause is longer than the word needs to be read',()=>{
+  const {leaf,paws,flashes:f}=cues,on=[0,...cues.wood,cues.looksOver,...cues.scoot.flatMap(s=>[s.start,s.sits]),cues.room.leave,cues.room.overhead,paws.right[0],leaf.takes,leaf.lift,leaf.settle,paws.left[0],...cues.paper,...cues.lifts,...cues.circles.flatMap(([a,b])=>[a,b]),...cues.laid,...cues.rise,cues.looksRound,...cues.reach,cues.lampOff,...f.flatMap(x=>[x.whistle,x.at-.95,x.at]),...cues.swish,...cues.sink,cues.word.clear,cues.word.fading,cues.word.gone,cues.close,cues.looksUp,cues.wags,cues.back,cues.turned,cues.keys,cues.keys+.45,cues.digit.start,cues.digit.lands,cues.nod,cues.looksDown,cues.page.leave,cues.page.over,cues.page.dot].sort((a,b)=>a-b)
+  // Three times one only looks: at the room as it opens, at the word, and at the big one.
+  // A camera on its way, a stool or a leaf is something to see.
+  const moves=[[cues.room.leave,cues.room.overhead],cues.rise,cues.sink,[cues.page.leave,cues.page.over],[cues.leaf.lift,cues.leaf.settle],...cues.scoot.map(s=>[s.start,s.sits])],goes=(a,b)=>moves.some(([f,t])=>a>=f-1e-9&&b<=t+1e-9)
+  const long=on.slice(1).map((t,i)=>[on[i],t]).filter(([a,b])=>b-a>1.2+1e-9&&!goes(a,b))
+  for(const [a,b] of long)assert(a<2.4||a>=cues.word.clear&&b<=cues.word.gone||a>=33.6&&b<=37.2||a>=cues.page.leave,'nothing between '+a+' and '+b)
+})
+
+test('no paw is in the picture while the camera goes from the room to the page or back',async()=>{
+  const {hand,other}=await load('/src/ending/landing/hand.ts')
+  const moves=[[cues.room.leave,cues.room.overhead],cues.rise,cues.sink,[cues.page.leave,cues.page.over]]
+  for(const phone of [false,true])for(const [from,to] of moves)for(let t=from-.05;t<=to+.05;t+=1/120)assert(!hand(t,phone)&&!other(t,phone),'a paw at '+t.toFixed(2))
+})
+
+// From above, in every shape of screen: where a point of the page is, and where an arm
+// that starts there with this turn leaves the picture at the bottom.
+const shapes=[[1600,900],[1440,1080],[1944,900],[1080,1920],[1080,2340]]
+const leaves=(paper,h,[x,y],turn)=>{
+  const a=paper.transformPoint({x,y}),b=paper.transformPoint({x:x+Math.cos(turn),y:y+Math.sin(turn)})
+  return {at:a,x:a.x+(h-a.y)*(b.x-a.x)/(b.y-a.y),down:b.y>a.y}
+}
+test('he sits in front of the pad: both arms come from below, the left paw writes and the right one turns the leaf and holds the pad',async()=>{
+  const {hand,other,rests}=await load('/src/ending/landing/hand.ts'),{rightRuns}=await load('/src/ending/landing/arms.ts'),{pageAt,size}=await load('/src/ending/landing/page.ts'),{hangs}=await load('/src/ending/landing/index.ts')
+  assert.equal(cues.paws.writes,'left')
+  for(const [w,h] of shapes){
+    const phone=w/h<1.01,[W]=size(phone)
+    for(let t=cues.paws.right[0]+.01;t<cues.paws.left[1];t+=1/60){
+      const {paper}=hangs(t,w,h),a=other(t,phone,pageAt(paper,w,h)),b=hand(t,phone),said=w+'x'+h+' at '+t.toFixed(2)
+      for(const [side,at,turn] of [['right',a?.at,a&&rightRuns(t,phone)],['left',b?.at,b?.angle]]){
+        if(!at)continue
+        const v=leaves(paper,h,at,turn);if(v.at.y>h)continue
+        assert(v.down&&v.x<w*1.005,said+': the '+side+' arm leaves at '+(v.x/w).toFixed(2))
+        if(v.at.x>0)assert(v.x>-.12*w,said+': the '+side+' arm leaves at '+(v.x/w).toFixed(2))
+      }
+      // Never crossed: the left one stays left of the right one, wherever both are.
+      if(a&&b)assert(b.at[0]<a.at[0],said)
+    }
+  }
   for(const phone of [false,true]){
-    let before=hand(cues.wood[0],phone)
-    for(let t=cues.wood[0];t<cues.laid[1]-.001;t+=1/240){
+    const [comes,gone]=cues.paws.left,resting=t=>{const p=other(t,phone),q=rests(phone);return p.name==='rest'&&p.z<1e-6&&Math.hypot(p.at[0]-q[0],p.at[1]-q[1])<1e-6}
+    assert(hand(comes+.02,phone).held!=='free'&&hand(gone-.02,phone).held==='free','it brings the pencil and leaves it there')
+    // While the right one holds the pad the left one writes; never does one paw do both.
+    assert(resting(cues.paws.holds[0]+.05)&&!other(cues.paws.right[1]+.01,phone));for(const at of cues.dots)assert(hand(at+.1,phone).held==='write'&&resting(at+.1))
+  }
+})
+
+test('the leaf never moves without the paw: he carries it by its edge until it stands, and takes it down with the open paw on its back',async()=>{
+  const {above3,held,on,turned}=await load('/src/ending/landing/leaf.ts'),{other}=await load('/src/ending/landing/hand.ts'),{size}=await load('/src/ending/landing/page.ts')
+  const {takes,lift,upright,settle,smooths}=cues.leaf
+  assert(takes>=cues.room.overhead+1.2,'one can read it first');assert(settle<cues.paper[0]&&smooths[0]>=settle-1e-9)
+  for(const phone of [false,true]){
+    const [W,H]=size(phone),[x,y]=held(phone),eye=[W/2,H/2],rows=Array.from({length:23},(_,i)=>i/22*H)
+    for(let t=takes-.4;t<=lift+1e-9;t+=.01)assert(rows.every(r=>turned(t,r,phone)===0),'it lies still until fingers have it')
+    let before
+    for(let t=takes;t<settle+.3;t+=1/240){
+      const paw=other(t,phone,eye);assert(paw,'the paw is there at '+t.toFixed(3))
+      if(t>lift&&t<settle){
+        // It touches the paper, and the paper is exactly there.
+        const [s,row]=paw.on,[X,Y]=above3(on(t,s,row,phone),eye,phone);assert(Math.hypot(paw.at[0]-X,paw.at[1]-Y)<1e-6,'on it at '+t.toFixed(3))
+        if(t<upright)assert(s===x&&row===y&&(paw.thumb||t>upright-.16),'by the edge, the thumb before it, at '+t.toFixed(3))
+        // Over the fold no part of the paw is under the paper: all of it lies on top.
+        else assert(!paw.thumb&&s>0&&s<=x&&(t<upright+.1||s<.8*W),'on its back at '+t.toFixed(3))
+      }else if(t>=settle)assert(rows.every(r=>turned(t,r,phone)===1)&&!paw.thumb)
+      if(before)assert(Math.hypot(paw.at[0]-before[0],paw.at[1]-before[1])<(phone?11:18),'no jump at '+t.toFixed(3)+': '+Math.hypot(paw.at[0]-before[0],paw.at[1]-before[1]).toFixed(1))
+      before=paw.at
+    }
+    const stands=t=>on(t,x,y,phone)[0]
+    assert(stands(upright-.06)>0&&stands(upright+.06)<0,'it stands over the fold as he lets the thumb out')
+    // No sheet of paper gets longer.
+    for(let t=lift;t<settle;t+=.02)for(const r of [0,y,H]){let l=0,a=on(t,0,r,phone);for(let i=1;i<=60;i++){const b=on(t,i/60*W,r,phone);l+=Math.hypot(b[0]-a[0],b[2]-a[2]);a=b}assert(Math.abs(l-W)<W*.002,'as long as it is')}
+  }
+})
+
+test('the pencil never jumps and turns in circles where each dot grows',async()=>{
+  const {hand,lying}=await load('/src/ending/landing/hand.ts'),{dots,dotSize}=await load('/src/ending/landing/page.ts')
+  for(const phone of [false,true]){
+    const starts=cues.paws.left[0]+.02;let before=hand(starts,phone)
+    for(let t=starts;t<cues.laid[1]-.001;t+=1/240){
       const at=hand(t,phone),far=Math.hypot(at.tip[0]-before.tip[0],at.tip[1]-before.tip[1])
-      assert(far<9&&Math.abs(at.lift-before.lift)<.06&&Math.abs(at.tilt-before.tilt)<.06,'at '+t.toFixed(3)+': '+far.toFixed(2))
+      // It turns in his fingers on the way to the leaf, and that is one movement too.
+      assert(far<14&&Math.abs(at.lift-before.lift)<.06&&Math.abs(at.angle-before.angle)<.05&&Math.abs(at.pencil-before.pencil)<.08,'at '+t.toFixed(3)+': '+far.toFixed(2)+' '+at.lift.toFixed(3)+' '+before.lift.toFixed(3))
       before=at
     }
-    for(const t of [...cues.wood,...cues.paper])assert(hand(t,phone).lift<.03,'touches at '+t)
+    for(const t of [...cues.paper,...cues.dots])assert(hand(t,phone).lift<.03,'touches at '+t)
     // Inside of its own dot all the time, around its middle more than twice.
     cues.circles.forEach(([from,to],i)=>{
       const [x,y]=dots(phone)[i];let turned=0,last
@@ -52,17 +129,15 @@ test('the pencil never jumps, taps on the wood and turns in circles where each d
   }
 })
 
-test('the word stands still for two seconds, below the print and above the dots',async()=>{
-  const {pressed,dots,dotSize}=await load('/src/ending/landing/page.ts'),willow=flashes.find(f=>f.hold)
+test('the word stands still for two seconds: his own from last year, in its place, above the dots',async()=>{
+  const {pressed,line,dots,dotSize}=await load('/src/ending/landing/page.ts'),willow=flashes.find(f=>f.hold)
   assert(cues.word.fading-cues.word.clear>=2-1e-9)
   const light=[];for(let t=cues.word.clear;t<cues.word.fading;t+=.02)light.push(brightness(willow,t))
   assert(Math.min(...light)>.75*Math.max(...light))
   assert.equal(lamp(cues.word.clear)<1e-6,true)
-  for(const [phone,foot] of [[false,234],[true,313]]){
-    const {y,size}=pressed(phone)
-    // Air on both sides, or the page looks cramped where it matters most.
-    assert(y-.71*size>foot+.12*size,'clear of the print')
-    for(const d of dots(phone))assert(d[1]-dotSize(phone)>y+.15*size,'clear of the dots')
+  for(const phone of [false,true]){
+    assert.deepEqual(pressed(phone),line(phone))
+    const {y}=pressed(phone);for(const d of dots(phone))assert(d[1]-dotSize(phone)>y,'the letters stand above the dots')
   }
 })
 
@@ -116,29 +191,52 @@ test('the last picture has the whole dot inside every frame, with room for its l
   }
 })
 
-test('he gets from place to place on his stool, and only in the hops one sees or hears',async()=>{
-  const {seat,hops,places,pose,stand}=await load('/src/ending/landing/seat.ts')
-  assert.equal(hops.length,8);assert.deepEqual([hops[1].to,hops[3].to,hops[5].to,hops[7].to],[places.page,places.window,places.page,places.keyboard])
-  let before=seat(0),was='here'
+test('he gets from place to place on his stool, and never jumps',async()=>{
+  const {seat,moves,places,stand,stool}=await load('/src/ending/landing/seat.ts'),{ways}=await load('/src/ending/landing/him.ts')
+  assert.deepEqual([0,moves[0][1],moves[1][0],moves[1][1],moves[2][0],moves[2][1],cues.end].map(t=>seat(t).X),['keyboard','page','page','sill','sill','keyboard','keyboard'].map(p=>places[p]))
+  let before=seat(0)
   for(let t=0;t<cues.end;t+=1/240){
-    const s=seat(t),hop=hops.some(h=>t>=h.start-1e-6&&t<=h.end+1/240)
-    assert(Math.abs(s.X-before.X)<.006,'no jump at '+t.toFixed(2))
-    if(!hop)assert(s.X===before.X&&s.lift===0,'the stool stands at '+t.toFixed(2))
-    // One drawing follows another while the stool stands on the floor, or as it takes off.
-    if(pose(t)!==was){assert(s.lift<1&&(was!=='here'&&pose(t)!=='here'||s.X===places.keyboard),was+' to '+pose(t)+' at '+t.toFixed(2));was=pose(t)}
+    const s=seat(t),runs=moves.some(([a,b])=>t>=a&&t<=b+1/240)
+    assert(Math.hypot(s.X-before.X,s.Y-before.Y)<.008,'no jump at '+t.toFixed(2))
+    for(const k of ['squash','lean','tail','nod'])assert(Math.abs(s[k]-before[k])<.02,k+' at '+t.toFixed(2)+': '+(s[k]-before[k]).toFixed(3))
+    if(!runs)assert(s.X===before.X&&s.Y===before.Y,'the stool stands at '+t.toFixed(2))
     before=s
   }
   // Nearer means lower and larger.
-  const near=stand(places.window),far=stand(places.keyboard);assert(near.s>far.s&&near.y>far.y&&near.x<far.x)
+  const near=stand(places.page),far=stand(places.keyboard);assert(near.s>far.s&&near.y>far.y&&near.x<far.x)
+  // His nets are noted from the middle of its cushion, 3 cm below the seat.
+  // His pictures sit on that stool, both shapes, by the lamp and in the dark, and there is one for every moment.
+  for(const [name,[a,b]] of Object.entries(ways)){
+    const raw=gunzipSync(readFileSync('public/ending/landing/'+name+'.bin')),{streams}=JSON.parse(raw.subarray(4,4+raw.readUInt32LE(0)).toString())
+    for(const shape of ['wide','tall']){
+      const lights=streams.filter(s=>s.shape===shape)
+      for(let t=a;t<b-1e-6;t+=1/60)assert(lights.some(s=>t>s.from-1e-3&&t<s.from+s.many.length/60),name+' '+shape+' at '+t.toFixed(2))
+      for(const s of lights)s.seat.forEach(([x,y],i)=>{const at=stool(s.from+i/60,1920,1080,true),off=Math.hypot(at[0]-x,at[1]+.03*at[2]-y);assert(off<.6,name+' beside the stool at '+(s.from+i/60).toFixed(2)+': '+off.toFixed(2))})
+    }
+  }
 })
 
 test('one shadow of one window: where light falls depends on nothing that changes',async()=>{
-  const {falls}=await load('/src/ending/landing/long.ts')
+  const {falls}=await load('/src/ending/landing/through.ts')
   assert(!/uniform|\btime\b|burst|shine/.test(falls))
-  const {towards}=await load('/src/ending/landing/rake.ts'),{placement}=await load('/src/ending/landing/room.ts')
-  for(const [phone,a] of [[false,16/9],[false,21/9],[true,.46]]){const [x,y]=towards(placement(phone,a));assert(Math.abs(Math.hypot(x,y)-1)<1e-9&&y<0,'from the window')}
+  const {towards}=await load('/src/ending/landing/rake.ts')
+  for(const phone of [false,true]){const [x,y]=towards(phone);assert(Math.abs(Math.hypot(x,y)-1)<1e-9&&x>0,'from the window')}
 })
 
+test('a shadow takes away what the lamp gives, and no more: nothing gets brighter as the lamp goes out',async()=>{
+  const {stays}=await load('/src/ending/landing/cast.ts'),left=new Function('rest','lamp1','gets','max','return '+stays)
+  for(let rest=.02;rest<=1;rest+=.02)for(let on=0;on<=1;on+=.1)for(let gets=0;gets<=1;gets+=.05){
+    const lamp1=(1-rest)*on,open=rest+lamp1,seen=open*left(rest,lamp1,gets,Math.max)
+    assert(seen>=rest-1e-9&&seen<=open+1e-9,'by night '+rest.toFixed(2)+', in the shadow '+seen.toFixed(3))
+  }
+})
+
+test('by the lamp a burst arrives on the page as light and not as a cut',()=>{
+  const {at}=flashes[0],seen=t=>Math.max(...together(t)),steps=Array.from({length:12},(_,i)=>seen(at+i/60)),most=Math.max(...steps)
+  assert(at<cues.lampOff);assert.equal(seen(at-1/60),0);assert.equal(steps[0],0)
+  const grows=steps.findIndex(v=>v>.95*most);assert(grows>=4&&grows<=6,grows+' pictures')
+  for(let i=1;i<steps.length;i++)assert(steps[i]-steps[i-1]<.36*most,'picture '+i)
+})
 test('light comes with the bang, rises at once, falls slowly, and never flickers',()=>{
   for(const f of flashes){
     const most=Math.max(...Array.from({length:240},(_,i)=>brightness(f,f.at+i/120)))
@@ -146,23 +244,35 @@ test('light comes with the bang, rises at once, falls slowly, and never flickers
   }
   // Clear changes of brightness in any one second, from the first bang to the lamp.
   const all=t=>lamp(t)*1.2+flashes.reduce((s,f)=>s+brightness(f,t),0),turns=[]
-  let low=all(23),high=low,up=false
-  for(let t=23;t<47;t+=1/60){
+  let low=all(19),high=low,up=false
+  for(let t=19;t<44;t+=1/60){
     const v=all(t);if(v>high)high=v;if(v<low)low=v
     if(!up&&v>low+.2){up=true;high=v;turns.push(t)}else if(up&&v<high-.2){up=false;low=v;turns.push(t)}
   }
   for(const t of turns)assert(turns.filter(u=>u>=t&&u<t+1).length<=3,'at '+t.toFixed(1))
 })
 
+test('the lower a light stands over the page, the more it shows of the word',async()=>{
+  const {lights,towards}=await load('/src/ending/landing/rake.ts'),{arrow}=await load('/src/ending/landing/relief.ts')
+  for(const phone of [false,true]){
+    const {lamp,burst,sky,tube}=lights(phone)
+    assert(burst[2]>tube[2]&&tube[2]>sky[2]&&sky[2]>lamp[2]);assert(lamp[2]<burst[2]/6,'the lamp hardly shows it')
+    towards(phone).forEach((v,i)=>assert(Math.abs(v-burst[i])<1e-9))
+    // One depth for all of them, .06 mm: more of it only by where a light stands.
+    for(const l of [lamp,burst,sky,tube])assert(Math.abs(Math.hypot(...arrow(l,phone))/l[2]-(phone?.1297:.1527))<2e-4)
+  }
+})
+
 test('a screen reader hears the landing in order, each line while its picture is on',async()=>{
   const {says}=await load('/src/ending/landing/times.ts'),lasts=cues.end
   says.forEach(([t,line],i)=>{
-    assert.ok(t>=0&&t<lasts-3&&(!i||t>says[i-1][0]+3),line)
+    // Time enough to say the one before: three words a second.
+    assert.ok(t>=0&&t<lasts-3&&(!i||t-says[i-1][0]>=Math.min(3,says[i-1][1].split(' ').length/3)),line)
     assert.ok(!/[!]| — /.test(line),line)
   })
   // Dots, lamp and word are named once they are there.
   const at=word=>says.find(([,line])=>line.includes(word))[0]
-  assert.ok(at('three dots')>=cues.dots[0]);assert.ok(Math.abs(at('switches the lamp off')-cues.lampOff)<1);assert.ok(Math.abs(at('switches the lamp on')-cues.lampOn)<2.1)
+  assert.ok(at('three red dots')>=cues.dots[0]);assert.ok(Math.abs(at('switches the lamp off')-cues.lampOff)<1)
   assert.ok(at('“faster.”')>=flashes.find(f=>f.seen).at&&at('“faster.”')<cues.word.clear)
 })
 test('without motion the landing keeps every part of its story',async()=>{
@@ -173,11 +283,160 @@ test('without motion the landing keeps every part of its story',async()=>{
     assert(from<next||next===cues.end);assert(shows>=from&&shows<=next+1e-9,'picture '+i)
   })
   const shown=(a,b)=>assert(stills.some(([,t])=>t>=a&&t<=b),a+' to '+b)
-  shown(cues.scoot[1].end,cues.room.overhead);shown(cues.dots[2]+.2,cues.lampOff);shown(cues.lampOff+.5,28);shown(cues.word.clear,cues.word.fading);shown(cues.looksUp+.5,cues.lampOn);shown(cues.digit.lands,cues.page.leave)
+  shown(cues.room.overhead,cues.leaf.takes);shown(cues.leaf.settle,cues.paper[0]);shown(cues.dots[2]+.2,cues.lampOff);shown(cues.lampOff+.5,cues.sink[0]);shown(cues.word.clear,cues.word.fading);shown(cues.looksUp+.5,cues.back);shown(cues.digit.lands,cues.page.leave)
 })
 
+test('without motion a picture changes when one hears why',async()=>{
+  const {stills}=await load('/src/ending/landing/index.ts'),shows=t=>stills.findLast(([at])=>t>=at)[1]
+  // Right before it the picture is still from before, and right after it from after.
+  for(const at of [...cues.scoot.map(s=>s.start),cues.lampOff,cues.keys,...flashes.filter(f=>f.at>26).map(f=>f.at)]){
+    assert(shows(at-.01)<at,'too early at '+at);assert(shows(at)>=at,'too late at '+at)
+  }
+})
+
+test('what throws his shadow moves without a jump, and starts from the paws one sees',async()=>{
+  const {limbs}=await load('/src/ending/landing/limbs.ts'),{most}=await load('/src/ending/landing/through.ts')
+  const far=(a,b)=>Math.hypot(...a.map((v,i)=>v-b[i]))
+  for(const phone of [false,true])for(const [from,to] of [[4.4,8],[20,cues.lampOff+.49]]){
+    let was
+    for(let t=from;t<=to;t+=1/60){
+      const now=limbs(t,phone);assert(now.length<=most)
+      // Arms come first, and four bodies make one. No joint goes faster than a paw that reaches out.
+      if(was)now.slice(0,8).forEach((l,i)=>assert(far(l.b,was[i].b)<.045,`${t.toFixed(3)}: body ${i} goes ${(far(l.b,was[i].b)*1000).toFixed()} mm`))
+      was=now
+    }
+  }
+  // Up to then only paws and pencil lie over the desk: every body is thin.
+  for(const t of [0,2.5,4.9])assert(limbs(t,false).every(l=>Math.max(l.ra,l.rb)<=.03))
+  assert.equal(limbs(cues.lampOff+.6,false).length,0)
+})
+
+test('the last news stands on the tube until the lamp goes off, and only then falls into a point',async()=>{
+  const {asleep}=await load('/src/ending/landing/times.ts'),{Room,glows}=await load('/src/ending/landing/room.ts'),room=new Room({})
+  for(let t=0;t<=cues.lampOff;t+=.05){assert(room.shows(t),'dark at '+t.toFixed(2));assert(!asleep(t));if(t>3)assert(glows(t).length,'no light round it at '+t.toFixed(2))}
+  let [much,wide,high,line]=asleep(cues.lampOff+.001);assert(Math.abs(much-1)<.01&&wide>.99&&high>.99&&line<.01,'it starts as the whole picture')
+  for(let t=cues.lampOff+.01;t<cues.lampOff+.42;t+=.01){const next=asleep(t);assert(next[1]<=wide&&next[2]<=high);[much,wide,high,line]=next}
+  assert(wide<.02&&high<.02)
+  // Nothing on it until his paws come down on the keys.
+  for(const t of [cues.lampOff+.5,30,cues.back,cues.keys-.01])assert(!room.shows(t)&&!asleep(t)&&!glows(t).length,'on at '+t)
+  assert(room.shows(cues.keys)&&glows(cues.keys+.7).length)
+})
+
+test('where a paw stops doing one thing and does the next, it goes on without a jump',async()=>{
+  const {hand}=await load('/src/ending/landing/hand.ts'),{brightness,flashes}=await load('/src/ending/landing/times.ts')
+  for(const phone of [false,true]){
+    let was
+    for(let t=cues.paws.left[0]+.01;t<cues.laid[1];t+=1/240){
+      const h=hand(t,phone),now=h&&[h.at[0],h.at[1],600*h.angle,600*h.pencil]
+      if(now&&was){const steps=now.map((v,i)=>v-was.at[i]);// The point starts and stops its circles at once; a paw that is suddenly elsewhere is more.
+        if(was.steps)steps.forEach((v,i)=>assert(Math.abs(v-was.steps[i])<3.5,`a jump at ${t.toFixed(3)}, ${i}`));was={at:now,steps}}
+      else was=now&&{at:now}
+    }
+  }
+  for(const f of flashes)for(let t=f.at+.1;t<cues.end;t+=1/60)assert(Math.abs(brightness(f,t)-brightness(f,t-1/60))<.04,'the light of a burst ends at once at '+t.toFixed(2))
+})
+
+test('the page lies in the dark, still, before the gold light comes, and the willow falls as it always did',async()=>{
+  const {brightness,burns,flashes,outside}=await load('/src/ending/landing/times.ts'),gold=flashes.find(f=>f.hold)
+  assert(cues.sink[1]<=gold.whistle&&gold.at-cues.sink[1]>1&&cues.word.first===gold.at)
+  assert(cues.sink[1]-cues.flashes[1].at>2.4,'the light before it is gone')
+  for(let t=cues.sink[1];t<gold.at;t+=.02)assert(flashes.reduce((sum,f)=>sum+brightness(f,t),0)<.06,'not dark at '+t.toFixed(2))
+  // On the paper it is brightest and whitest in the very first picture, and sinks to embers.
+  const page=t=>outside(t).find(l=>l[3]>0),blue=t=>{const [r,,b]=page(t);return b/r}
+  assert(blue(gold.at)>.8&&blue(cues.word.clear)<.6);let last=Infinity
+  for(let t=gold.at;t<cues.close;t+=1/60){const v=page(t)[3];assert(v<last*1.012,'it flares up again at '+t.toFixed(2));last=v}
+  assert(page(cues.word.fading)[3]>.3*page(cues.word.clear)[3])
+  // From the bang on it is there at once, and in the window it hangs where it hung.
+  assert(brightness(gold,gold.at)>1);assert(Math.abs(burns(gold,cues.close)-2.06)<.002&&Math.abs(burns(gold,32.4)-2.65)<.01)
+  for(let t=gold.at;t<cues.close+2;t+=1/60){const d=burns(gold,t+1/60)-burns(gold,t);assert(d>0&&d<1/59,'its age jumps at '+t.toFixed(2))}
+})
+
+test('the lever goes over in one movement, is half way at the click, and then stays off',async()=>{
+  const {lever}=await load('/src/ending/landing/lever.ts'),{stills}=await load('/src/ending/landing/index.ts'),{leans:[on,half,off]}=JSON.parse(readFileSync('art/ending/landing/lever.json','utf8'))
+  assert(on<half&&half<off);assert.equal(lever(0),on);assert.equal(lever(cues.press.touches-.02),on)
+  for(const t of [cues.lampOff+.11,24,cues.end])assert.equal(lever(t),off)
+  // A still never shows it on its way.
+  for(const [,t] of stills)assert(Math.min(Math.abs(lever(t)-on),Math.abs(lever(t)-off))<.5,'on its way in the still at '+t)
+  // The light goes as it passes the middle, to within half a picture.
+  assert(lever(cues.lampOff-1/120)<half&&lever(cues.lampOff+1/120)>half)
+  for(let t=cues.press.touches-.02;t<cues.lampOff+.03;t+=1/240)assert(lever(t+1/240)>=lever(t)-1e-9,'back at '+t.toFixed(3))
+})
+
+test('the shadow on the floor stands where his stool stands, and changes without a jump',async()=>{
+  const {between,stands,tiles}=await load('/src/ending/landing/ground.ts'),{seat,aside}=await load('/src/ending/landing/seat.ts'),{seatOn}=await load('/src/ending/landing/him.ts')
+  for(const by of ['night','lamp']){
+    let last
+    for(let t=0;t<=cues.end;t+=1/60){
+      const [a,b,k]=between(t,by),now=new Array(tiles[0]*tiles[1]).fill(0);now[a]+=1-k;now[b]+=k
+      assert(k>=0&&k<=1);assert(now.every(v=>v>=0)&&now.length===tiles[0]*tiles[1])
+      if(last)assert(Math.max(...now.map((v,i)=>Math.abs(v-last[i])))<.13,by+' jumps at '+t.toFixed(2))
+      last=now
+    }
+  }
+  for(const [w,h] of [[1920,1080],[1080,1920],[1080,2340]])for(let t=0;t<=cues.end;t+=.05){
+    if(aside(t)>0)continue
+    // His painting notes its seat to a tenth.
+    const at=seatOn(seat(t)),[x,y]=stands(t,w,h);assert(Math.hypot(at.x-x,at.y-y)<.1,'beside it at '+t.toFixed(2))
+  }
+})
+
+test('his paintings come before they are seen, go when their part is over, and nobody sees a place without him',async()=>{
+  const {Supply}=await load('/src/ending/landing/supply.ts'),here=new Set()
+  // Each takes thirty small steps, and one of them waits for its file.
+  const good=(name,...uses)=>({uses,*bring(){for(let i=0;i<30;i++)yield i===3?'wait':'work';here.add(name)},drop(){here.delete(name)}})
+  const goods=[good('taps',[0,6]),good('slides',[5.6,8.8]),good('sits',[19.8,24]),good('sill',[24,31]),good('close',[30.8,38.4]),good('keys',[38.4,50])]
+  const fresh=()=>{here.clear();return new Supply(goods)},through=(s,t,soon)=>{let n=0;for(let x=s.step(t,soon);x;x=s.step(t,soon))assert(++n<1000,'it never ends');return n}
+  const seen=t=>goods.filter(g=>g.uses.some(([a,b])=>t>=a&&t<=b)).length
+  // Played through at thirty frames a second, three steps in each, it is never late.
+  let s=fresh(),most=0;for(const x of s.open(0))assert(x);assert.equal(here.size,1,'only the first before the film gets there')
+  for(let t=0;t<49.6;t+=1/30){assert(s.shows(t),'late at '+t.toFixed(2));for(let i=0;i<3;i++)s.step(t);most=Math.max(most,here.size)}
+  assert(most<=3,'and not all at once: '+most)
+  // Wherever somebody jumps to, forwards or back.
+  for(const t of [32.3,5.7,24,49,.2,22,38.4]){
+    s.step(t)
+    for(let n=0;!s.whole(t);n++){assert(s.step(t),'nothing left to do, and yet it is not there at '+t);assert(n<1000)}
+    assert(s.shows(t));through(s,t);assert(here.size>=seen(t));assert.equal(s.step(t),undefined);assert.equal(through(s,t),0,'and then it costs nothing')
+  }
+  // Without motion the next picture is there with the one that is shown.
+  s=fresh();through(s,5,32);assert(s.shows(5)&&s.shows(32));through(s,32);assert(s.shows(32)&&!here.has('taps'))
+  s.close();assert.equal(here.size,0);assert(!s.shows(5))
+})
+
+test('when the browser loses its graphics, a paused picture comes back by itself, and only where somebody looks',async()=>{
+  const heard={},page={width:1600,height:900,hidden:false,getContext:()=>new Proxy({},{get:(o,k)=>()=>{},set:()=>true})}
+  const was=globalThis.document;globalThis.document={createElement:()=>({getContext(){},addEventListener(what,f){(heard[what]??=[]).push(f)}})}
+  const {make}=await load('/src/ending/landing/index.ts'),{Supply}=await load('/src/ending/landing/supply.ts'),f=make({canvas:page})
+  globalThis.document=was
+  const drawn=[],built=[],tell=what=>{for(const f of heard[what])f({preventDefault(){}})},pause=ms=>new Promise(go=>setTimeout(go,ms))
+  f.build=function*(t){f.glass={dispose(){}};built.push(t);for(let i=0;i<40;i++)yield i%9?'work':'wait';f.supply=new Supply([]);f.ready=true}
+  f.next=()=>undefined;f.bend={};f.desk=(c,w,h,t)=>drawn.push(t);f.window={draw:(c,w,h,t)=>drawn.push(t)}
+  for(const step of f.prepare(14.2))assert(step)
+  f.frameAt(14.2,false);assert.deepEqual(drawn,[14.2]);assert(f.whole(14.2))
+  // Paused: nobody asks for a picture any more.
+  tell('webglcontextlost');assert(!f.whole(14.2));assert.equal(f.step(14.2),'wait','until the graphics are back');await pause(20);assert.equal(built.length,1)
+  tell('webglcontextrestored');await pause(150);assert.deepEqual(built,[14.2,14.2]);assert.deepEqual(drawn,[14.2,14.2],'the same picture again, once');assert(f.whole(14.2))
+  // Lost once more while it is built: from the start, and still only one picture.
+  tell('webglcontextlost');tell('webglcontextrestored');await pause(6);tell('webglcontextlost');tell('webglcontextrestored');await pause(150);assert.equal(drawn.length,3)
+  // December or the credits are on: it draws nothing over them, and is built when somebody comes back.
+  page.hidden=true;tell('webglcontextlost');tell('webglcontextrestored');await pause(100);assert.equal(drawn.length,3);assert(!f.whole(33))
+  page.hidden=false;f.frameAt(33,false);for(let n=0;!f.whole(33);n++){assert(f.step(33));assert(n<100)}
+  f.frameAt(33,false);assert.equal(drawn.at(-1),33)
+  // Nobody needs it any more.
+  tell('webglcontextlost');tell('webglcontextrestored');f.glass=undefined;f.dispose();const n=drawn.length;await pause(100);assert.equal(drawn.length,n)
+})
+
+test('he watches the last and largest burst with open eyes',async()=>{
+  const {blinks}=await load('/src/ending/landing/window.ts'),last=flashes.at(-1).at
+  for(let t=last-.2;t<last+2;t+=.02)assert.equal(blinks(t),0,'at '+t.toFixed(2))
+  let shut=0;for(let t=cues.looksUp+.2;t<last;t+=.01)shut=Math.max(shut,blinks(t));assert(shut>.9,'he blinks before it')
+})
+
+test('site and offline film take along exactly the pictures that the landing loads',async()=>{
+  const {files}=await load('/src/ending/landing/index.ts'),{himNets}=await load('/src/ending/landing/him.ts'),{files:taken}=await load('/src/ending/files.ts')
+  assert.deepEqual([...taken.landing].sort(),[...new Set([...Object.values(files),...himNets].filter(f=>f.startsWith('ending/landing/')))].sort())
+})
 test('every picture of the landing is used, and every used picture is there',async()=>{
-  const {files}=await load('/src/ending/landing/index.ts'),of='ending/landing/'
-  const wanted=new Set(Object.values(files).filter(f=>f.startsWith(of)).map(f=>f.slice(of.length)))
+  const {files}=await load('/src/ending/landing/index.ts'),{himNets}=await load('/src/ending/landing/him.ts'),of='ending/landing/'
+  const wanted=new Set([...Object.values(files),...himNets].filter(f=>f.startsWith(of)).map(f=>f.slice(of.length)))
   assert.deepEqual(readdirSync('public/'+of).sort(),[...wanted].sort())
 })

@@ -7,13 +7,12 @@ from july import CUTS, END, TAKES, bar, beat as pulse
 from stage import art, at, beat, duration, flakes, flights, lasts, parts, scene, work
 
 LAND, OPEN, SNOW, SWIRL, POOL, FILMS, YEAR, CARDS, DAWN = (scene(n) for n in ("landing", "open", "snow", "swirl", "pool", "films", "year", "names", "dawn"))
-LATER = lasts["names"]-51.2                                 # the breath in the middle of the song, seconds
 FIVE = ("D", "E", "F sharp", "A", "high D")
 r = lambda t: round(float(t), 3)                            # noqa: E731
 # What the picture can hang on. Seconds of the station, what it is, how strong (0 to 1).
 HITS = {
     "landing": [*zip(LAND["dots"], ("dot D", "dot E", "dot F sharp"), (.3, .3, .3)), (LAND["looksUp"], "A", .4), (LAND["digit"]["lands"], "high D", .6),
-                *[(f["at"], "a burst: light and bang", .9) for f in LAND["flashes"]], (LAND["keys"], "paws on the keys, the monitor wakes", .3), (r(LAND["end"]-1.6), "the line's voice comes in", .2)],
+                *[(LAND["room"]["overhead"]+d, n, .2) for d, n in ((0, "last year's page: the first minute's A"), (1.2, "its F sharp"))], *[(f["at"], "a burst: light and bang", .9) for f in LAND["flashes"]], (LAND["keys"], "paws on the keys, the monitor wakes", .3), (r(LAND["end"]-1.6), "the line's voice comes in", .2)],
     "open": [(0., "first long note of the credits", .3), (OPEN["finds"], "the ink finds the way out", .3), (OPEN["edge"], "the line leaves the page, F sharp", .4), (OPEN["panes"], "twelve panes light up, .155 s apart", .3),
              (6.4, "line reaches A", .5), (OPEN["open"], "the sheets come apart, harp", .3), (12.8, "harp opens upwards to the end", .5)],
     "snow": [(0., "two stiff sticks", .3), (4.4, "circle", .4), (6.4, "ten prints, one every .64 s", .4), (12.8, "joints, one every .2 s", .4), (16., "typed once", .5),
@@ -35,8 +34,8 @@ HITS = {
              *[(t, f"day {k+1}: {n}", .4+.05*k) for k, (t, n) in enumerate(zip(YEAR["days"], ("D", "E", "F sharp", "G", "A", "B", "C sharp", "high D")))], (YEAR["made"], "MADE IN EIGHT DAYS, the summit", 1.), (r(YEAR["made"]+1.6), "second chord, F sharp on top", .9),
              (r(YEAR["made"]+3.2), "surprise harmony, B flat", 1.), (r(YEAR["made"]+4.8), "C, high D on top", 1.), (r(YEAR["lift"]-.8), "HELD BREATH: only the violin", .1), (YEAR["lift"], "windows leave", .5), (YEAR["full"], "SWIRL", .9), (r(YEAR["full"]+1.4), "it draws itself up", .7), (YEAR["release"], "it lets go", .5)],
     "names": [(0., "the violin sings alone", .4), (8.6, "five notes on glass, for Astra", .4), (12.8, "all violins join it", .7), (14.8, "music box, for Claude", .4), (19.2, "top of the second wave", .8), (25.6, "the cellos have it, in G", .5), (28.8, "the line answers", .4), (32., "C", .4),
-              *([(38.4, "a breath: violin and piano", .4)] if LATER else []), (r(38.4+LATER), "everybody", .8), (r(41.6+LATER), "highest note", .85), (CARDS["source"], "one violin and a piano", .3),
-              (r(YEAR["last"]+YEAR["lastWay"]-lasts["year"]), "December's covers arrive", .2), (r(49.2+LATER), "the open E, into dawn", .2)],
+              (38.4, "everybody", .8), (41.6, "highest note", .85), (CARDS["source"], "the last card, on the downbeat: everybody, and the five notes", .7), (46.4, "one violin and a piano", .3),
+              (r(YEAR["last"]+YEAR["lastWay"]-lasts["year"]), "December's covers arrive", .2), (49.2, "the open E, into dawn", .2)],
     "dawn": [(0., "chord", .2), (1.6, "the line is home, its E ends", .2), (4., "chord", .2), (DAWN["wakes"], "the monitor wakes", .2), *zip(DAWN["dots"], ("dot D", "dot E", "dot F sharp: the last sound"), (.3, .3, .3))],
 }
 

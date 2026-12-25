@@ -1,7 +1,8 @@
 import {type C,type Paints,type Point,ease,mix,oval,paint,sheet,spot,tint,type} from '../../overture/paint.ts'
-import {Paper} from '../../overture/paper.ts'
+import {Paper,shadeLeaf} from '../../overture/paper.ts'
 import {source} from '../../overture/plates.ts'
 import {rand} from '../../stage/math.ts'
+import {whole as all} from '../../stage/whole.ts'
 import {taps} from './times.ts'
 import {shadow} from './shadow.ts'
 import {flat,now} from './slice.ts'
@@ -11,9 +12,8 @@ import {emptied} from '../../overture/kept.ts'
 export const size=(phone:boolean):Point=>phone?[410,560]:[710,431]
 // The line under the print where "faster." stood a year ago.
 export const line=(phone:boolean)=>phone?{x:38,y:406,size:93}:{x:81,y:350,size:127}
-// The word that went through to this page, clear of the print above it. His three
-// dots come to lie well under its letters.
-export const pressed=(phone:boolean)=>phone?{x:39,y:391,size:86}:{x:87,y:329,size:109}
+// It went through to this page: the same letters in the same place.
+export const pressed=line
 export const dots=(phone:boolean):Point[]=>{
   const {x,y:base,size}=line(phone),k=size/127,y=base+26
   return [[x+27*k,y-12*k],[x+82*k,y-11.2*k],[x+138.5*k,y-12.4*k]]
@@ -53,13 +53,18 @@ export function above(w:number,h:number){
   const phone=w/h<1.01,[W,H]=size(phone),zoom=phone?1.071:1.159,fit=Math.min(w/(W*(phone?1.16:1.25)),h/(H*1.27))
   return new DOMMatrix().translate(w*.515,h*(phone?.467:.496)).rotate((-.064+(phone?-.010:-.044))*180/Math.PI).scale(fit*zoom).translate(-W/2,-H/2)
 }
+// The point of the page in the middle of the frame, when the page lies there.
+export const pageAt=(paper:DOMMatrix,w:number,h:number):Point=>{const {x,y}=paper.inverse().transformPoint({x:w/2,y:h/2});return [x,y]}
+// What the picture of the whole pad covers: its shadow, and once it is open the leaf too.
+const pressing=2.4
+export const sheetBox=(phone:boolean,open:boolean)=>{const [W,H]=size(phone),left=open?W+40:64;return {x:-left,y:-64,w:W+left+76,h:H+150}}
 // Clear space around the book's own sheet, and around its shadow.
 const rim=12,pad=60
 // The book of the opening with this year's page in it. The book, its shadow,
 // the desk and the paws are the opening's own drawing code.
 export class Page{
   readonly paper:Paper
-  private covers=new Map<boolean,{sheet:HTMLCanvasElement,shade:HTMLCanvasElement,night:HTMLCanvasElement}>()
+  private covers=new Map<boolean,{sheet:HTMLCanvasElement,shade:HTMLCanvasElement,under:HTMLCanvasElement,night:HTMLCanvasElement}>()
   constructor(private art:Paints){this.paper=new Paper(art)}
   prepare(phone:boolean){
     const [w]=size(phone),plates=this.paper['plates']
@@ -86,9 +91,51 @@ export class Page{
     const n=sheet(g.canvas.width/3,g.canvas.height/3)
     n.drawImage(g.canvas,0,0,n.canvas.width,n.canvas.height)
     n.globalCompositeOperation='source-in';n.fillStyle='#31456e';n.fillRect(0,0,n.canvas.width,n.canvas.height)
-    const made={sheet:g.canvas,shade:yield* shadow(s,5.7,'#231306',.77),night:n.canvas}
+    // The open leaf is only paper: its shadow is thin and close.
+    const o=flat((W+2*rim)*.5,(H+2*rim)*.5);o.scale(.5,.5);o.translate(rim,rim);o.fillStyle='#fff';o.fillRect(0,0,W,H)
+    const made={sheet:g.canvas,shade:yield* shadow(s,5.7,'#231306',.77),under:yield* shadow(o,1.6,'#231306',.62),night:n.canvas}
     this.covers.set(phone,made)
+    yield 'work' as const
     return made
+  }
+  // Everything that lies there, as one picture in the page's own units: with last
+  // year's leaf still on it, or open as he leaves it. `draw` adds what lies on it then.
+  whole(phone:boolean,last:boolean,draw:(c:C)=>void){
+    const {x,y,w,h}=sheetBox(phone,!last),c=sheet(Math.round(w*pressing),Math.round(h*pressing)),r=above(...(phone?[590,1280]:[1600,900]) as [number,number])
+    c.imageSmoothingQuality='high';c.scale(pressing,pressing);c.translate(-x,-y)
+    this.lie(c,phone,Math.atan2(r.b,r.a),!last)
+    if(last)this.leaf(c,phone);else draw(c)
+    return c
+  }
+  // Last year's leaf as the opening wrote it, “faster.” in red pencil and all, while it
+  // lies there. How it turns over is in leaf.ts.
+  private old=new Map<boolean,HTMLCanvasElement>()
+  private backs=new Map<boolean,HTMLCanvasElement>()
+  leaf(c:C,phone:boolean){const [W,H]=size(phone);c.drawImage(this.before(phone),0,0,W,H)}
+  // Its back: the same paper, nothing on it. The fold is at the right.
+  blank(phone:boolean){
+    const was=this.backs.get(phone)
+    if(was)return was
+    const [W,H]=size(phone),c=sheet(W*2,H*2)
+    c.scale(2,2);c.save();c.translate(W,0);c.scale(-1,1);c.drawImage(this.art.stock,0,0,W,H)
+    shadeLeaf(c,W,H);c.restore()
+    c.save();c.globalCompositeOperation='multiply';c.fillStyle=tint(c,0,0,W,0,'#f6e2c0','#fdf0d6','#fff7e6');c.fillRect(0,0,W,H);c.restore()
+    for(let i=0;i<300;i++){c.fillStyle='rgba(103,57,34,'+rand(i+41)*.17+')';c.fillRect(rand(i+.7)*W,rand(i+.12)*H,rand(i+7)*2,.8)}
+    // It comes up from the desk to the fold.
+    c.fillStyle=tint(c,W-46,0,W,0,'#5a2f1200','#5a2f1226','#4a240c70');c.fillRect(W-46,0,46,H)
+    paint(c,'M0 0 H'+W+' M0 0 V'+H+' H'+W,null,1.1,'#59321a9c')
+    this.backs.set(phone,c.canvas);return c.canvas
+  }
+  before(phone:boolean){
+    const was=this.old.get(phone)
+    if(was)return was
+    // Of the opening's pages only the one with the quote is printed.
+    const paper=new Paper(this.art),[W,H]=size(phone),plates=paper['plates'],none=sheet(1,1).canvas
+    for(const page of ['notes','title','written'])plates.set(W+page,none)
+    paper.prepare(phone)
+    const plate=plates.get(W+'quote')!,c=sheet(plate.width,plate.height)
+    c.drawImage(plate,0,0);c.scale(plate.width/W,plate.height/H);shadeLeaf(c,W,H)
+    this.old.set(phone,c.canvas);return c.canvas
   }
   // Before the lamp is on, the page is as dark as the room around it.
   dim(c:C,phone:boolean,dark:number){
@@ -96,14 +143,19 @@ export class Page{
     const {sheet:book,night}=this.cover(phone)
     c.save();c.globalCompositeOperation='multiply';c.globalAlpha=dark
     c.drawImage(night,-rim,-rim,book.width/3,book.height/3)
-    c.restore()
+    c.restore();all(c)
   }
   // In the page's own units. `lean` is how the page is turned in the picture:
-  // its shadow falls down and to the right all the same.
-  lie(c:C,phone:boolean,lean:number){
-    const {sheet:book,shade}=this.cover(phone),x=12*Math.cos(lean)+18*Math.sin(lean),y=18*Math.cos(lean)-12*Math.sin(lean)
-    c.drawImage(shade,x-pad,y-pad,shade.width*2,shade.height*2)
-    c.drawImage(book,-rim,-rim,book.width/3,book.height/3)
+  // its shadow falls down and to the right all the same. `open`: last year's leaf lies
+  // turned over at its left. `near`: how close it is to that, for the thin shadow under it.
+  lie(c:C,phone:boolean,lean:number,open=false,near=open?1:0){
+    const {sheet:book,shade,under}=this.cover(phone),x=12*Math.cos(lean)+18*Math.sin(lean),y=18*Math.cos(lean)-12*Math.sin(lean)
+    c.drawImage(shade,x-pad,y-pad,shade.width*2,shade.height*2);all(c)
+    c.drawImage(book,-rim,-rim,book.width/3,book.height/3);all(c)
+    const [W,H]=size(phone)
+    if(near>0){c.save();c.globalAlpha*=near;c.drawImage(under,-W-rim+x*.28,-rim+y*.28,under.width*2,under.height*2);c.restore();all(c)}
+    if(!open)return
+    c.drawImage(this.blank(phone),-W,0,W,H);all(c)
   }
 }
 
@@ -111,13 +163,12 @@ export class Page{
 export const crayon=(r:number,i:number,q:number,phone:boolean)=>wax(r,i,q,...dots(phone)[i])
 const made=new Map<string,{canvas:HTMLCanvasElement,n:number}>()
 const at=(i:number,phone:boolean)=>i+(phone?'tall':'wide'),fine=6
-export const forgetDots=()=>made.clear()
 // The last picture has the dots too, for somebody who never saw the desk.
 emptied(()=>{made.clear();under=undefined})
 export function *prepareDots(phone:boolean){
   for(const i of [0,1,2])if(!made.has(at(i,phone))){made.set(at(i,phone),yield* crayon(dotSize(phone),i,fine,phone));yield 'work' as const}
 }
-// Under the point the wax comes as far as its circles have gone.
+// Under the point the wax comes as far as its circles have gone, the ring first.
 let under:C|undefined
 export function dot(c:C,x:number,y:number,r:number,i:number,drawn:number){
   if(drawn<=0)return
@@ -129,7 +180,7 @@ export function dot(c:C,x:number,y:number,r:number,i:number,drawn:number){
   g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';g.clearRect(0,0,W,W)
   g.setTransform(r*fine,0,0,r*fine,W/2,W/2);g.lineCap=g.lineJoin='round';g.lineWidth=broad*2;g.beginPath()
   const steps=Math.ceil(drawn*turns(i)*30)
-  for(let s=0;s<=steps;s++)g.lineTo(...circle(i,drawn*s/Math.max(1,steps)))
+  for(let s=0;s<=steps;s++)g.lineTo(...circle(i,1-drawn*s/Math.max(1,steps)))
   g.stroke()
   g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-in';g.drawImage(w.canvas,0,0)
   c.drawImage(g.canvas,x-w.n,y-w.n,2*w.n,2*w.n)
@@ -164,3 +215,4 @@ export function specks(c:C,t:number,phone:boolean,heard:number){
   c.restore()
 }
 export {mix,spot}
+

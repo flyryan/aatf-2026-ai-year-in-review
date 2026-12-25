@@ -14,11 +14,13 @@ import type {Visit} from '../credits.ts'
 // way into both companions while their films stand, and the end of the film.
 export interface Film{linger?(seconds:number):boolean|void,visit?(make:Make,onStep?:(done:number)=>void):Promise<Visit>}
 // Where a painting has room. The middle is given where a line leads there.
-type Room=Box&{middle?:number}
+type Room=Box&{middle?:number,only?:string}
 const waves='<svg viewBox="0 0 48 32" aria-hidden="true" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M3 14v4m7-8v12m7-17v22m7-16v10m7-18v26m7-19v12m7-8v4"/></svg>'
 const house='<svg viewBox="0 0 48 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 29q21-9 42 0M13 24V13.5l11-9.5 11 9.5V24M20 22v-7h8v7"/></svg>'
 const away='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18L18 6M9 6h9v9"/></svg>'
 const scored='How Astra scored its film',built='How Claude built its town'
+// Where there is little room, a long name stands on two lines: `on` is the second one.
+const two=(name:string,on:string)=>`<span class="two">${name.replace(on,`<span>${on}</span>`)}</span>`
 // While each film's page is open beside it, and Claude's until its town is left.
 // On the clock of the credits.
 const stands=[['listen',scored,waves,at.films+5,at.films+14.6],['town',built,house,at.films+17.8,at.films+lasts.films-.6]] as const
@@ -34,9 +36,9 @@ export function after(film:Film,{length,credits,part='credits'}:{length:number,c
   const address=make<HTMLAnchorElement>(`<a id="address" href="${news}" target="_blank" rel="noopener noreferrer" aria-label="news.aatf.ai, AI News Daily (opens in a new tab)" hidden></a>`)
   const beside=stands.map(([kind,text,icon])=>make<HTMLButtonElement>(`<button class="beside" data-${kind} aria-haspopup="dialog" hidden>${icon}<span>${text}</span></button>`))
   const end=make<HTMLElement>(`<nav id="after" aria-label="After the film" hidden>
-    <a class="today" href="${news}" target="_blank" rel="noopener noreferrer">Read today’s AI News Daily${away}<span class="sr"> (opens in a new tab)</span></a>
+    <a class="today" href="${news}" target="_blank" rel="noopener noreferrer">${two('Read today’s AI News Daily','AI News Daily')}${away}<span class="sr"> (opens in a new tab)</span></a>
     <ul><li><button class="large" data-look hidden>Look around</button></li><li><button class="large" data-again>Play again</button></li></ul>
-    <ul><li><button data-listen aria-haspopup="dialog">${scored}</button></li><li><button data-town aria-haspopup="dialog">${built}</button></li><li><button data-sources aria-haspopup="dialog">Sources</button></li></ul>
+    <ul><li><button data-listen aria-haspopup="dialog">${two(scored,'scored its film')}</button></li><li><button data-town aria-haspopup="dialog">${two(built,'built its town')}</button></li><li><button data-sources aria-haspopup="dialog">Sources</button></li></ul>
   </nav>`)
   screen.after(address,...beside,end)
   // Sources: everything by name, always one click away.
@@ -96,36 +98,52 @@ export function after(film:Film,{length,credits,part='credits'}:{length:number,c
     if(ended){stand(w,h);if(held)end.querySelector('a')!.focus({preventScroll:true})}
   }
   // The painting itself says where there is room, and the icons keep theirs.
-  // First every row whole, then with broken rows or as a column. A phone on its
-  // side has no such place: there the first line stands beside the icons, and the
-  // others run along the foot of the picture.
+  // First every row whole, then with broken rows, as a column, or with the long names on
+  // two lines. A phone on its side has room for one narrow column beside the lamp, and the
+  // first line stands beside the icons. Where there is no such place at all, the others run
+  // along the foot of the picture. After the credits no way on is ever left out.
   function stand(w:number,h:number){
-    const icons=document.getElementById('modes')?.getBoundingClientRect(),from=screen.getBoundingClientRect(),places=(part==='credits'?morning:paper)(w,h)
-    const [today,...rows]=[...end.children] as HTMLElement[]
+    const from=screen.getBoundingClientRect(),places:Room[]=(part==='credits'?morning:paper)(w,h)
+    const [today,...rows]=[...end.children] as HTMLElement[],icons=()=>document.getElementById('modes')?.getBoundingClientRect()
+    today.style.left=today.style.top=''
     end.dataset.on=part==='landing'&&w<h*1.01?'desk':'wall';end.dataset.part=part
-    const fits=(size:number,broken:boolean,kind='')=>places.some(({x,y,width,height,middle}:Room)=>{
-      let top=y*h,foot=(y+height)*h
-      if(icons?.height&&icons.right-from.left>x*w&&icons.left-from.left<(x+width)*w){
-        const a=icons.top-from.top,b=icons.bottom-from.top
+    // The first line, left of the icons if they stand above.
+    const first=()=>{
+      const at=icons(),beside=at?.height&&at.bottom-from.top<h/2?at:undefined,right=beside?beside.left-from.left-14:w-24,middle=beside?(beside.top+beside.bottom)/2-from.top:h*.1
+      Object.assign(today.style,{left:right-today.offsetWidth-end.offsetLeft+'px',top:middle-today.offsetHeight/2-end.offsetTop+'px'})
+    }
+    // Above the film's own bar, which has two rows on some phones, and from its left edge on.
+    const bar=()=>{const all=[...rail.parentElement!.querySelectorAll('*')].map(c=>c.getBoundingClientRect()).filter(b=>b.width);return {edge:Math.min(...all.map(b=>b.left))-from.left,floor:Math.max(54,from.top+h-Math.min(...all.map(b=>b.top))+2)}}
+    const fits=(size:number,broken:boolean,kind='',side=kind.startsWith('side'))=>places.some(({x,y,width,height,middle,only}:Room)=>{
+      if(side?only!=='side':only&&only!==kind)return false
+      end.className=kind;end.style.setProperty('--size',String(size))
+      let top=y*h,foot=(y+height)*h,left=x*w
+      const at=icons()
+      if(at?.height&&at.right-from.left>x*w&&at.left-from.left<(x+width)*w){
+        const a=at.top-from.top,b=at.bottom-from.top
         if(b<h/2)top=Math.max(top,b+6);else foot=Math.min(foot,a-6)
       }
-      end.className=kind;end.style.setProperty('--size',String(size))
-      Object.assign(end.style,{left:x*w+'px',top:top+'px',maxWidth:width*w+'px'})
+      if(side){const {edge,floor}=bar();left=Math.max(left,edge);foot=Math.min(foot,h-floor)}
+      const wide=(x+width)*w-left
+      Object.assign(end.style,{left:left+'px',top:top+'px',maxWidth:wide+'px'})
       const whole=rows.every(r=>r.offsetHeight<(r.lastElementChild as HTMLElement).offsetHeight*1.5)
       if(middle)end.style.top=Math.max(top,Math.min(foot-end.offsetHeight,middle*h-end.offsetHeight/2))+'px'
-      return end.offsetHeight<=foot-top+1&&end.scrollWidth<=width*w+1&&(broken||whole)
+      // Beside the icons the first line takes no room here.
+      const across=side?Math.max(...rows.map(r=>r.scrollWidth)):end.scrollWidth
+      return end.offsetHeight<=foot-top+1&&across<=wide+1&&(broken||whole)
     })
+    const all=part==='credits',upright=w<h*1.01
     for(const size of [1,.92,.85])if(fits(size,false))return
-    for(const size of [1,.92,.85])if(fits(size,true)||part==='credits'&&fits(size,true,'column'))return
-    if(part==='landing'||w<h)for(const size of [1,.92,.85])if(fits(size,true,'least')||part==='credits'&&fits(size,true,'column least'))return
-    end.className='foot';end.style.setProperty('--size',w<1000?'.85':'1');
-    // Above the film's own bar, which has two rows on some phones, and from its left edge on.
-    const bar=[...rail.parentElement!.querySelectorAll('*')].map(c=>c.getBoundingClientRect()).filter(b=>b.width)
-    end.style.setProperty('--edge',Math.min(...bar.map(b=>b.left))-from.left+'px');end.style.setProperty('--floor',Math.max(54,from.top+h-Math.min(...bar.map(b=>b.top))+2)+'px')
+    for(const size of [1,.92,.85,.8])if(size>.8&&fits(size,true)||all&&(size>.8&&fits(size,true,'column')||upright&&fits(size,true,'tight')))return
+    if(!all)for(const size of [1,.92,.85])if(fits(size,true,'least'))return
+    if(all&&!upright)for(const size of [1,.92,.85])if(fits(size,true,'tight'))return
+    if(all&&!upright)for(const size of [1,.92,.85])if(fits(size,true,'side')||fits(size,true,'side low'))return first()
+    end.className='foot';end.style.setProperty('--size',w<1000?'.85':'1')
+    const {edge,floor}=bar()
+    end.style.setProperty('--edge',edge+'px');end.style.setProperty('--floor',floor+'px')
     Object.assign(end.style,{left:'0',top:'0',maxWidth:'none'})
-    if(rows[0].getBoundingClientRect().right+14>rows[1].getBoundingClientRect().left)end.className='foot least'
-    const beside=icons?.height&&icons.bottom-from.top<h/2?icons:undefined,right=beside?beside.left-from.left-14:w-24,middle=beside?(beside.top+beside.bottom)/2-from.top:h*.1
-    Object.assign(today.style,{left:right-today.offsetWidth+'px',top:middle-today.offsetHeight/2+'px'})
+    if(rows[0].getBoundingClientRect().right+14>rows[1].getBoundingClientRect().left)end.className=all?'foot double':'foot least'
+    first()
   }
   function tick(now:number){
     const state=page.dataset.state??'poster'

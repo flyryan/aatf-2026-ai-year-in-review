@@ -1,10 +1,99 @@
 {
- "note": "The paintings behind public/ending/landing. The masters are kept outside the repository. paint.mjs makes one from its brief; passes.py, arm.py, room.py and long.py cut the pictures of the film from them. shade.webp comes from the model of the room (art/ending/dawn).",
+ "note": "The paintings behind public/ending/landing, but for his way from place to place (slides, pulls, returns), which is made in art/ending/turns. The masters are kept outside the repository. paint.mjs makes one from its brief; empty.py cuts the room, room.py its part around the keyboard (near.webp), keys.py him at the keys by night, close.py the close view at the window, arms.py his arms from above, which paws.py puts on one sheet each.",
+ "cuts": {
+  "k-keys-night.webp": {
+   "of": 2048,
+   "cut": [
+    272,
+    144,
+    1472,
+    1904
+   ],
+   "quality": 77
+  }
+ },
  "paintings": [
+  {
+   "name": "room-lamp-2",
+   "brief": "briefs/room-lamp.json",
+   "makes": "room.webp",
+   "model": "google/gemini-nano-banana-3",
+   "size": [
+    5440,
+    3060
+   ],
+   "sha256": "b37e3c7a69147aa1eba75f7711185eeb46fd85bacc2816a3f73345b294c5b405"
+  },
+  {
+   "name": "room-dark-1",
+   "brief": "briefs/room-dark.json",
+   "makes": "room-night.webp, and the town in both",
+   "model": "google/gemini-nano-banana-3",
+   "size": [
+    5440,
+    3060
+   ],
+   "sha256": "fe9c89796601210f72f92b554d98f55e28af6bd279dcaa29ec441aa4974c791b"
+  },
+  {
+   "name": "seat-dark-2",
+   "brief": "briefs/seat-dark.json",
+   "makes": "the stool in k-keys-night.webp",
+   "model": "google/gemini-nano-banana-3",
+   "size": [
+    2048,
+    2048
+   ],
+   "sha256": "c04d3c7efbfb42da333774bbffdc8af3c0597b18bb259136c6ead2c8e98b8d8d"
+  },
+  {
+   "name": "seat-alone-1",
+   "brief": "briefs/seat-alone.json",
+   "makes": "reference for seat-dark",
+   "model": "google/gemini-nano-banana-3",
+   "size": [
+    2048,
+    2048
+   ],
+   "sha256": "df28c0416e25983cdd7b7784664d6ea578cd688b3e83f71e90b46aea6729b576"
+  },
+  {
+   "name": "k-keys-dark-1",
+   "brief": "briefs/k-keys-dark.json",
+   "makes": "k-keys-night.webp",
+   "model": "google/gemini-nano-banana-3",
+   "size": [
+    2048,
+    2048
+   ],
+   "sha256": "8efb4e3b355b8a6b46b9bee4817ef656734f61e385cffc889adac413e54bc376"
+  },
+  {
+   "name": "p-look-dark-1",
+   "brief": "briefs/p-look-dark.json",
+   "makes": "reference for k-keys-dark",
+   "model": "google/gemini-nano-banana-3",
+   "size": [
+    2048,
+    2048
+   ],
+   "sha256": "443d891ab84b219d8b939ef4c338edd556ff5e9693e273ada69d50052eda460e"
+  },
+  {
+   "name": "k-keys-1",
+   "brief": "briefs/k-keys.json",
+   "makes": "reference for k-keys-dark",
+   "model": "google/gemini-nano-banana-3",
+   "size": [
+    2048,
+    2048
+   ],
+   "sha256": "aa6bcab0ce1855ee8cb9285ab4b79d32aa45512a93a876b81b697f21189d0265"
+  },
   {
    "name": "sill-ear-4",
    "brief": "briefs/sill-ear.json",
-   "makes": "him.webp",
+   "makes": "his head in close-him.webp",
    "model": "google/gemini-nano-banana-3",
    "size": [
     2048,
@@ -15,7 +104,7 @@
   {
    "name": "sill-eyes-1",
    "brief": "briefs/sill-eyes.json",
-   "makes": "eyes.webp",
+   "makes": "close-eyes.webp, close-eye-map.webp and close-glint.webp",
    "model": "google/gemini-nano-banana-3",
    "size": [
     2048,
@@ -26,7 +115,7 @@
   {
    "name": "sill-blink-1",
    "brief": "briefs/sill-blink.json",
-   "makes": "lids.webp",
+   "makes": "close-lids.webp",
    "model": "google/gemini-nano-banana-3",
    "size": [
     2048,
@@ -35,64 +124,9 @@
    "sha256": "dbf05bbc54927ce0181419082fc752d4bd1ef5acb17a7d0970579b13f169b3b3"
   },
   {
-   "name": "sill-lit-4",
-   "brief": "briefs/sill-lit.json",
-   "makes": "key.webp",
-   "model": "google/gemini-nano-banana-3",
-   "size": [
-    2048,
-    2048
-   ],
-   "sha256": "261e600048aec4a74247427fa0f19bd96ae0abf8abb907b3bacaa15bd8022390"
-  },
-  {
-   "name": "sill-rim-2",
-   "brief": "briefs/sill-rim.json",
-   "makes": "key.webp",
-   "model": "google/gemini-nano-banana-3",
-   "size": [
-    2048,
-    2048
-   ],
-   "sha256": "54a874a86eccac85171cf80792948e1963e0d2be180434d409f02ba51788c595"
-  },
-  {
-   "name": "window-night-2",
-   "brief": "briefs/window-night.json",
-   "makes": "window.webp",
-   "model": "google/gemini-nano-banana-3",
-   "size": [
-    4096,
-    4096
-   ],
-   "sha256": "50260a3d844c13395cb1e8d3ea9ba2a0c6ce4dad956a824e87d33bebce48f31b"
-  },
-  {
-   "name": "tapping-1",
-   "brief": "briefs/tapping.json",
-   "makes": "tap-arm.webp, tap-back.webp",
-   "model": "google/gemini-nano-banana-3",
-   "size": [
-    2048,
-    2048
-   ],
-   "sha256": "248afd7c320b5964d6bf8a4a0bc58ca0f42e029fa4458c653ad0e4f30769c049"
-  },
-  {
-   "name": "plate-room-1",
-   "brief": "briefs/plate-room.json",
-   "makes": "tap-back.webp",
-   "model": "google/gemini-nano-banana-3",
-   "size": [
-    3504,
-    4672
-   ],
-   "sha256": "cb148aaf6dce41d01f270290f985a0f3384e0b783066370ff453184f1b8c016c"
-  },
-  {
    "name": "room-wide-1",
    "brief": "briefs/room-wide.json",
-   "makes": "near.webp, long.webp, tail.webp",
+   "makes": "near.webp",
    "model": "google/gemini-nano-banana-3",
    "size": [
     5440,
@@ -112,169 +146,202 @@
    "sha256": "401d52a14051bec370121da61cae112eb323c26a9298a37b8cc2471d75a38cd6"
   },
   {
-   "name": "long-2",
-   "brief": "briefs/long.json",
-   "makes": "long.webp",
+   "name": "below-write-clean-2",
+   "brief": "briefs/below-write-clean.json",
+   "makes": "arm-write-thumb.webp, arm-pencil.webp, and the paw and wrist in arm-write-paw.webp",
    "model": "google/gemini-nano-banana-3",
    "size": [
-    5440,
-    3060
+    3328,
+    4992
    ],
-   "sha256": "ac3c45b7b974f5d6186069f3ab68213574af35289b713f1301809347a7b801a0"
+   "sha256": "aac7462d50d22d1cb33a9287544dcb1288600dc1c5cdddd930f91fcca5064dac"
   },
   {
-   "name": "night-1",
-   "brief": "briefs/night.json",
-   "makes": "night.webp",
+   "name": "below-write-1",
+   "brief": "briefs/below-write.json",
+   "makes": "reference for below-write-clean",
    "model": "google/gemini-nano-banana-3",
    "size": [
-    5440,
-    3060
+    3328,
+    4992
    ],
-   "sha256": "1769d688903efd63a7247daf5d2c9c7d2d009d5d2a801e063d95be5d3f42377a"
+   "sha256": "7067e6b0ced88766fd9f01f6458ebbca3dfc86b741e68bd5ec5747df2795f68b"
   },
   {
-   "name": "night-2",
-   "brief": "briefs/night.json",
-   "makes": "night.webp",
+   "name": "below-paw-left-1",
+   "brief": "briefs/below-paw-left.json",
+   "makes": "the empty paw in arm-write-paw.webp",
    "model": "google/gemini-nano-banana-3",
    "size": [
-    5440,
-    3060
+    6122,
+    2624
    ],
-   "sha256": "a0b63d5559814fcce1d446115d0ebef185db3cf82f320009777227d65f18d4c9"
+   "sha256": "aab0d288f4dcc58e3fefb61db91a3b9af629ecb2ab34485c464e7a03e99ab3a6"
   },
   {
-   "name": "write-2",
-   "brief": "briefs/write.json",
-   "makes": "cast-write.webp",
+   "name": "below-arm-left-2",
+   "brief": "briefs/below-arm-left.json",
+   "makes": "the forearm in arm-write-paw, arm-swing-paw, arm-lay-paw and arm-free.webp",
+   "model": "google/gemini-nano-banana-3",
+   "size": [
+    6122,
+    2624
+   ],
+   "sha256": "95e575ffbad748024ca50e4d33723c407a7893446366b034f349af88605983bb"
+  },
+  {
+   "name": "below-lay-grip-1",
+   "brief": "briefs/below-lay-grip.json",
+   "makes": "arm-swing-paw.webp",
+   "model": "google/gemini-nano-banana-3",
+   "size": [
+    6122,
+    2624
+   ],
+   "sha256": "a2b23b13791613f17e405b1fe151cc2986c58c08a57ae51ce1c77fe6c8b5c822"
+  },
+  {
+   "name": "below-lay-paw-1",
+   "brief": "briefs/below-lay-paw.json",
+   "makes": "arm-lay-paw.webp",
+   "model": "google/gemini-nano-banana-3",
+   "size": [
+    6122,
+    2624
+   ],
+   "sha256": "fc19e724ad73086aa93801d2cb8947e388718f9346f4a15533feea60c5498b95"
+  },
+  {
+   "name": "below-lay-open-2",
+   "brief": "briefs/below-lay-open.json",
+   "makes": "arm-free.webp",
+   "model": "google/gemini-nano-banana-3",
+   "size": [
+    6122,
+    2624
+   ],
+   "sha256": "c7428a67c7bf0c32166fa84ddada3fe3f0b2ee6f4627f806750d688bbe75903b"
+  },
+  {
+   "name": "below-rest-1",
+   "brief": "briefs/below-rest.json",
+   "makes": "arm-rest.webp",
+   "model": "google/gemini-nano-banana-3",
+   "size": [
+    3328,
+    4992
+   ],
+   "sha256": "a1c1c854b318402a9389638b52278dad587df267352c8151667911e6ef1e894d"
+  },
+  {
+   "name": "below-fur-right-2",
+   "brief": "briefs/below-fur-right.json",
+   "makes": "the forearm in arm-carry, arm-take, arm-open, arm-smooth and arm-rest.webp",
+   "model": "google/gemini-nano-banana-3",
+   "size": [
+    6122,
+    2624
+   ],
+   "sha256": "c1192ce958798906ea7b5ab6ed1c4a6f8a45dd22c229ccf01680b6416ce8998c"
+  },
+  {
+   "name": "below-leaf-pinch-1",
+   "brief": "briefs/below-leaf-pinch.json",
+   "makes": "arm-carry.webp and arm-thumb.webp",
+   "model": "google/gemini-nano-banana-3",
+   "size": [
+    6122,
+    2624
+   ],
+   "sha256": "8083436f432a55963d6c3297498261a44206450958c3533736394fc18f5542a0"
+  },
+  {
+   "name": "below-leaf-near-2",
+   "brief": "briefs/below-leaf-near.json",
+   "makes": "arm-take.webp and arm-thumb-take.webp",
+   "model": "google/gemini-nano-banana-3",
+   "size": [
+    6122,
+    2624
+   ],
+   "sha256": "0dc147a63e35fbe6ae5cc021f0f8fc23506eaaeab4406b9931e6407fcef3a5ac"
+  },
+  {
+   "name": "below-leaf-open-2",
+   "brief": "briefs/below-leaf-open.json",
+   "makes": "arm-open.webp",
+   "model": "google/gemini-nano-banana-3",
+   "size": [
+    6122,
+    2624
+   ],
+   "sha256": "1dd9655dc40a1b5f979168f2405a835ad585a7764f03c7792a8e1bfa8c9739bb"
+  },
+  {
+   "name": "below-leaf-flat-1",
+   "brief": "briefs/below-leaf-flat.json",
+   "makes": "arm-smooth.webp",
+   "model": "google/gemini-nano-banana-3",
+   "size": [
+    6122,
+    2624
+   ],
+   "sha256": "0351d052d42defed1cb6c4285b316041b33d24003ac8bfee34216143a9ff217a"
+  },
+  {
+   "name": "close-him-2",
+   "brief": "briefs/close-him.json",
+   "makes": "the body of close-him.webp",
+   "model": "google/gemini-nano-banana-3",
+   "size": [
+    2048,
+    2048
+   ],
+   "sha256": "f499247474254e0f514870b3895fd5a52ecf53fdf50ffcd546c889bb927f34b0"
+  },
+  {
+   "name": "window-arms-1",
+   "brief": "briefs/window-arms.json",
+   "makes": "reference for close-him",
+   "model": "google/gemini-nano-banana-3",
+   "size": [
+    2048,
+    2048
+   ],
+   "sha256": "037c7ff359b8bce51518f73d9b2e8babc3951df3d1c0e34fbc4bc2a2eb2591b9"
+  },
+  {
+   "name": "close-lit-2",
+   "brief": "briefs/close-lit.json",
+   "makes": "the light in close-key.webp",
+   "model": "google/gemini-nano-banana-3",
+   "size": [
+    2048,
+    2048
+   ],
+   "sha256": "346ec07835b999a2fbce2a8e2434139dc50480623cacf17ae20ec3779a61cb24"
+  },
+  {
+   "name": "close-rim-1",
+   "brief": "briefs/close-rim.json",
+   "makes": "the edges in close-key.webp",
+   "model": "google/gemini-nano-banana-3",
+   "size": [
+    2048,
+    2048
+   ],
+   "sha256": "c9f859fbf435d0705feaf87bb7d827fd12585ca15f7cf61e2c0fe50a71fdeea7"
+  },
+  {
+   "name": "close-room-1",
+   "brief": "briefs/close-room.json",
+   "makes": "close-room.webp and close-panes.webp",
    "model": "google/gemini-nano-banana-3",
    "size": [
     4096,
     4096
    ],
-   "sha256": "c4f5c976c574e1c7d5d40beee86d7d1952e1b9398c5cdddb422444601194bf98"
-  },
-  {
-   "name": "write-cut-1",
-   "brief": "briefs/write-cut.json",
-   "makes": "sit-write.webp",
-   "model": "google/gemini-nano-banana-3",
-   "size": [
-    4096,
-    4096
-   ],
-   "sha256": "f76a8729c7be2a9f765343d4ab027765f3b5dfaf39fe48bf6c64fca575174531"
-  },
-  {
-   "name": "reach-1",
-   "brief": "briefs/reach.json",
-   "makes": "reference for press",
-   "model": "google/gemini-nano-banana-3",
-   "size": [
-    4096,
-    4096
-   ],
-   "sha256": "7d96ce4b97b52d8ce37e7237fd8de46890db8dc7f2be07521fcef1378dec779d"
-  },
-  {
-   "name": "press-1",
-   "brief": "briefs/press.json",
-   "makes": "cast-press.webp",
-   "model": "google/gemini-nano-banana-3",
-   "size": [
-    4096,
-    4096
-   ],
-   "sha256": "2f87bcd0ef134eb90409d60ba2cd77042b9f2bdce031c31ae8cb1a607dc8c085"
-  },
-  {
-   "name": "press-cut-1",
-   "brief": "briefs/press-cut.json",
-   "makes": "sit-press.webp",
-   "model": "google/gemini-nano-banana-3",
-   "size": [
-    4096,
-    4096
-   ],
-   "sha256": "b0e0632f6022e10000379ac944103afeeba0d62c3275f58c17defe58e7444b66"
-  },
-  {
-   "name": "press-night-1",
-   "brief": "briefs/press-night.json",
-   "makes": "sit-press-night.webp",
-   "model": "google/gemini-nano-banana-3",
-   "size": [
-    4096,
-    4096
-   ],
-   "sha256": "f0065c5140a77ebad38186acb94580f707c85252936a1edcf9adc6ae2b54cb65"
-  },
-  {
-   "name": "press-blink-1",
-   "brief": "briefs/press-blink.json",
-   "makes": "sit-lid.webp",
-   "model": "google/gemini-nano-banana-3",
-   "size": [
-    4096,
-    4096
-   ],
-   "sha256": "4bf533a1fc5b2a5e83f5044bbdee9dcf6c226283b019f5bdca8e23f2eec71836"
-  },
-  {
-   "name": "hop-1",
-   "brief": "briefs/hop.json",
-   "makes": "sit-crouch.webp",
-   "model": "google/gemini-nano-banana-3",
-   "size": [
-    3504,
-    4672
-   ],
-   "sha256": "81a1fd0e978efe6754ec2d2c3e54d5aac19d43518ffa50af869d0cf3fc7f17f2"
-  },
-  {
-   "name": "hop-2",
-   "brief": "briefs/hop.json",
-   "makes": "sit-hop.webp",
-   "model": "google/gemini-nano-banana-3",
-   "size": [
-    3504,
-    4672
-   ],
-   "sha256": "10d13cbe6ff6515c60489d6033365731d0479a4b244ad415b9189958ea9fc56c"
-  },
-  {
-   "name": "hopback-1",
-   "brief": "briefs/hopback.json",
-   "makes": "sit-back.webp",
-   "model": "google/gemini-nano-banana-3",
-   "size": [
-    3504,
-    4672
-   ],
-   "sha256": "d9a918aad86b3de82eb36555de8c2f983020e25b605aab10192715ebed2e48c4"
-  },
-  {
-   "name": "hop-night-1",
-   "brief": "briefs/hop-night.json",
-   "makes": "sit-back-night.webp, sweep.webp",
-   "model": "google/gemini-nano-banana-3",
-   "size": [
-    3504,
-    4672
-   ],
-   "sha256": "5d4b4e76d35f041303add1cbeb2643b36d9f0e005745e8dffeb8280016f93bb9"
-  },
-  {
-   "name": "stool-1",
-   "brief": "briefs/stool.json",
-   "makes": "the legs of the stool in sit-write.webp and sit-press.webp",
-   "model": "google/gemini-nano-banana-3",
-   "size": [
-    3504,
-    4672
-   ],
-   "sha256": "a0c55a81ff872cc1dde7a4d7702534b7f6782ace8e95bdb7221090fdc1044160"
+   "sha256": "d65969826d04c36cf85336705b9f6c20d3ddb52940d20259c4b11452ed400ea8"
   }
  ]
 }

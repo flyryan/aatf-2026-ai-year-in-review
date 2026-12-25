@@ -1,142 +1,166 @@
-import {type C,ease} from '../../overture/paint.ts'
-import {source} from '../../overture/plates.ts'
-import sit from '../../../art/ending/landing/sit.json' with {type:'json'}
-import {Glass,type Texture,type Uniform} from '../../glass/glass.ts'
-import {brightness,cues,flashes,lamp,tones} from './times.ts'
-import {blink,seat,stand,type Pose,type Seat} from './seat.ts'
+import {ease} from '../../overture/paint.ts'
+import paintings from '../../../art/ending/landing/layout.json' with {type:'json'}
+import type {Glass,Texture,Uniform} from '../../glass/glass.ts'
+import {asleep,brightness,burns,cues,flashes,lamp,sees,snowing,together,tones,screen} from './times.ts'
+import {blankOn,type Good} from './supply.ts'
 import {parts,sparks} from './window.ts'
+import {type Camera,type M3,columns,first,see} from './space.ts'
+import {breath,falls,keys,packed,through,throughs} from './through.ts'
+import {between,stands,tiles} from './ground.ts'
+import {leverHead,levers} from './lever.ts'
+import {glows} from './room.ts'
 
 // The whole room, by the lamp and by what comes through the window. Units are
 // those of May's painting; the painting covers this much of them.
-export const long={x:-760,y:-260,w:2160,h:1215} as const
-const glassAt=[-700,-260,715] as const
-
-// The light of the bursts on anything that lies level on the desk. A place in
-// the picture becomes a place on the desk, in metres; from there one looks back
-// along the light to the window's wall and sees whether glass is there or a bar.
-// The bursts are far away and always in the same part of the sky, so nothing in
-// here knows about time: the shadow of the window can't move.
-export const falls=/* glsl */`
-vec2 desk(vec2 p){float s=544.95/max(p.y-44.6,1.),u=(p.x-483.)/1211.;return vec2(0.,-1.637)+s*(vec2(.5827,.8127)+u*vec2(.8127,-.5827));}
-float glassy(vec2 d){
-  float go=max(0.,-d.y)/.8942,x=d.x-.4478*go,z=.404*go,s=.0045+.0135*go;
-  float in1=smoothstep(-.22-s,-.22+s,x)*(1.-smoothstep(.27-s,.27+s,x))*smoothstep(.02-s,.02+s,z)*(1.-smoothstep(1.3-s,1.3+s,z));
-  vec3 bar=vec3(x+.048,x-.143,z-.66);
-  vec3 dark=smoothstep(vec3(.0135+s),vec3(.0135-s*.8),abs(bar));
-  return in1*(1.-dark.x)*(1.-dark.y)*(1.-dark.z);
-}`
-const head=/* glsl */`#version 300 es
+export const long={x:-760,y:-350,w:2320,h:1305} as const
+const glassAt=paintings.panes as unknown as readonly [number,number,number,number]
+export const head=/* glsl */`#version 300 es
 precision highp float;
 in vec2 uv;out vec4 color;
-uniform vec2 frame;uniform mat3 toRoom;uniform float lampOn,level;uniform vec3 shine;
-vec2 room(){return (toRoom*vec3(uv.x*frame.x,(1.-uv.y)*frame.y,1.)).xy;}
+uniform vec2 frame;uniform float lampOn,level,seeing;uniform vec3 shine;
+vec2 px(){return vec2(uv.x*frame.x,(1.-uv.y)*frame.y);}
 `
-const plate=head+falls+/* glsl */`
-uniform sampler2D lit,night,shade,panes;uniform vec4 world;uniform mat3 sheet;uniform vec3 pane;uniform vec4 burst[2];uniform vec4 hue[2];uniform float calm;
+const side=2
+const plate=head+through+falls+breath+leverHead+/* glsl */`
+uniform sampler2D lit,night,panes,tube,above,floor1;uniform vec3 stool,byNight,byLamp;uniform float stoolDeep,bare;uniform vec4 upper;uniform vec4 world,pane,tubeBox;uniform vec4 burst[2];uniform vec4 hue[2];uniform float calm;uniform vec4 shows,halo[4];uniform mat3 under;uniform vec3 screen,outside;uniform vec2 snow;
 float hash(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
 float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}
+float within(vec2 g){vec2 i=step(vec2(0.),g)*step(g,vec2(1.));return i.x*i.y;}
+// What stands in the room gets the colour where it looks towards the window.
+vec3 coloured(vec3 n,float how){
+  float ink=dot(n,vec3(.3,.59,.11)),power=max(shine.r,max(shine.g,shine.b));vec3 tone=shine/max(power,.001);
+  return mix(n,ink*1.5*tone+n*.35,min(.82,power*.72)*how*(.30+.70*smoothstep(.06,.34,ink)));
+}
+// The stool on the floor. Its painted legs are held where the seat is, so the floor is taken
+// where their feet stand: as many metres to the right and away from us as they are apart.
+float left1(vec2 m,vec3 which){
+  const vec2 n=vec2(${tiles.map(v=>v.toFixed(1)).join()});vec2 q=clamp(vec2(m.x,-m.y)/${side.toFixed(1)}+.5,.004,.996);
+  vec2 a=vec2(mod(which.x,n.x),floor(which.x/n.x)),b=vec2(mod(which.y,n.x),floor(which.y/n.x));
+  return mix(textureLod(floor1,(a+q)/n,0.).r,textureLod(floor1,(b+q)/n,0.).r,which.z);
+}
 void main(){
-  vec2 p=room(),st=(p-world.xy)/world.zw;
-  vec3 L=texture(lit,st).rgb,N=texture(night,st).rgb;float sh=texture(shade,st).r;
-  vec2 g=(p-pane.xy)/pane.z;vec2 open=texture(panes,g).rg;
-  open*=step(0.,g.x)*step(g.x,1.)*step(g.y,1.);
-  vec3 c=N;
-  if(lampOn<.999){
-    float ink=dot(N,vec3(.3,.59,.11)),sky=open.r,glass=open.g,wall=1.-glass;
-    // What stands in the room and looks towards the window is painted light and
-    // cool there. That is where the colour goes first.
-    float power=max(shine.r,max(shine.g,shine.b));vec3 tone=shine/max(power,.001);
-    c=mix(c,ink*1.5*tone+N*.35,min(.82,power*.72)*wall*(.30+.70*smoothstep(.06,.34,ink)));
-    // The desk. Its own wood under the light, not the blue of the night.
-    vec2 d=desk(p);float on=step(-.79,d.y)*step(d.y,-.004)*step(44.6,p.y)*sh;
-    float patch1=on>0.?glassy(d)*on:0.;
-    vec3 wood=max(N-vec3(0.,.012,.035),0.)*vec3(1.55,1.20,.98)+ink*vec3(.42,.33,.26);
-    float falls1=.62+.38*exp(min(d.y,0.)*1.1);
-    vec3 more=wood*patch1*falls1*(shine*1.75+vec3(.26,.37,.66)*calm);c=1.-(1.-c)*exp(-more*1.25);
-    // Roofs and snow behind the glass, and the sky itself.
-    c+=N*shine*(glass-sky)*(.55+1.3*smoothstep(.12,.5,ink));
+  vec2 at=px(),p=seen(at),real=p,st;
+  st=(p-world.xy)/world.zw;
+  vec3 L=look(lit,st,world.zw).rgb,N=look(night,st,world.zw).rgb;
+  // The lever on the lamp's foot.
+  {vec2 far=abs(p-leverBox.xy-leverBox.zw*.5)-leverBox.zw*.5;if(max(far.x,far.y)<0.){L=withLever(L,p,0.);N=withLever(N,p,1.);}}
+  // The window sill ends where the painting ends on the right. Beside it is only wall.
+  if(p.x>world.x+world.z-.6&&p.y>402.&&p.y<480.){float v=smoothstep(402.,480.,p.y);vec2 over=vec2(.9995,(402.-world.y)/world.w),low=vec2(.9995,(480.-world.y)/world.w);
+    L=mix(textureLod(lit,over,2.).rgb,textureLod(lit,low,2.).rgb,v);N=mix(textureLod(night,over,2.).rgb,textureLod(night,low,2.).rgb,v);}
+  // Below the painting the floor goes on, without the brush strokes that its last row happens to have.
+  if(p.y>world.y+world.w-150.&&p.x>228.){float v=smoothstep(-150.,10.,p.y-world.y-world.w);vec2 low=vec2(max(st.x,(340.-world.x)/world.z),.97);
+    L=mix(L,textureLod(lit,low,6.5).rgb,v);N=mix(N,textureLod(night,low,6.5).rgb,v);}
+  vec2 g=(p-pane.xy)/pane.zw,open=look(panes,g,pane.zw).rg*within(g);
+  // Over the painting's upper edge the window goes on until its frame closes. That picture has the glass below itself.
+  {vec2 a=(p-upper.xy)/upper.zw,h=vec2(1.,.5);
+    vec3 more=look(above,vec2(a.x,clamp(a.y,.001,.999))*h,upper.zw*2.).rgb;vec2 glass=look(above,vec2(a.x,clamp(a.y,.002,.998))*h+vec2(0.,.5),upper.zw*2.).rg;
+    if(p.y<world.y&&p.x>upper.x){L=N=more;open=glass;}}
+  // What stool and body keep from the floor: below the desk's edge and the foot of the wall,
+  // on both sides of the desk's near leg.
+  float ground=p.x>150.?smoothstep(210.,216.,p.x)*step(max(530.-.3033*(p.x-700.),752.+.4806*(p.x-1080.)),p.y):
+    (1.-smoothstep(101.,104.,p.x))*smoothstep(796.,799.,p.y+.368*(p.x-105.));
+  if(stoolDeep>0.&&ground>0.){
+    vec2 q=(upright(at,stoolDeep)-stool.xy)/stool.z;float far1=.8205/max(.58+q.y,.2);
+    vec2 m=vec2(q.x*far1,(far1-1.)*2.35);
+    if(max(abs(m.x),abs(m.y))<1.){if(lampOn<1.)N*=mix(1.,left1(m,byNight),ground);if(lampOn>0.)L*=mix(1.,left1(m,byLamp),ground);}
+  }
+  float moon=dot(N,vec3(.3,.59,.11));
+  N*=mix(seeing,1.,open.g);
+  vec3 c=N,far=vec3(0.);
+  // Roofs and snow behind the glass, and the sky itself: a burst lights them by lamp and by night.
+  if(open.g>.001){
+    float ink=dot(N,vec3(.3,.59,.11)),sky=open.r,glass=open.g;
+    far+=N*shine*(glass-sky)*(.55+1.3*smoothstep(.12,.5,ink));
     for(int i=0;i<2;i++){
       if(burst[i].w<=0.)continue;
       vec2 e=(p-burst[i].xy)/burst[i].z;float r=length(e);
       vec2 s=(e-vec2(.10*hue[i].w,-.03*hue[i].w))/(.42+.32*hue[i].w);
       float bright=exp(-hue[i].w*11.);
-      c+=mix(hue[i].rgb,vec3(1.),.55)*sky*bright*(1.5*exp(-r*r*70.)+.55*exp(-r*r*9.));
+      far+=mix(hue[i].rgb,vec3(1.),.55)*sky*bright*(1.5*exp(-r*r*70.)+.55*exp(-r*r*9.));
       float puff=noise(s*2.1+burst[i].xy)*.6+noise(s*4.7+3.)*.4,smoke=smoothstep(1.,.1,length(s)+1.1*(puff-.5));
-      c+=hue[i].rgb*burst[i].w*sky*(.30*exp(-r*r*.9)+.10*exp(-r*.8)+.20*smoke);
+      far+=hue[i].rgb*burst[i].w*sky*(.30*exp(-r*r*.9)+.10*exp(-r*.8)+.20*smoke);
     }
   }
-  c=mix(c,L,lampOn);
-  // Where the painting ends the light ends too.
-  float over=smoothstep(world.y+260.,world.y-420.,p.y);c=mix(c,c*.40+vec3(.008,.014,.027),over);
-  // The desk from above lies under it and shows through. Where its picture ends,
-  // the room stays whole: nothing else is behind it there.
-  vec2 e=(sheet*vec3(uv.x*frame.x,(1.-uv.y)*frame.y,1.)).xy,soft=fwidth(e);
-  vec2 over1=smoothstep(vec2(0.),soft,e)*smoothstep(vec2(0.),soft,1.-e);
-  color=vec4(c,1.)*mix(1.,level,over1.x*over1.y);
-}`
-// One drawing of him on his stool. Parts of it give way, each by its own weight.
-const body=head+/* glsl */`
-uniform sampler2D day,dark,lid,arms;uniform float throws;uniform vec4 rect,lids;uniform vec3 place;uniform vec4 give,knot;uniform vec2 gap;uniform float shut;
-const vec2 seat=vec2(591.9,947.);
-vec2 turn(vec2 p,vec2 c,float a){vec2 d=p-c;float s=sin(a),k=cos(a);return c+vec2(k*d.x-s*d.y,s*d.x+k*d.y);}
-// Between his back and his tail runs a gap, and it leans.
-float behind(vec2 q){return smoothstep(-5.,5.,q.x-mix(gap.x,gap.y,clamp((q.y+450.)/150.,-.2,1.5)));}
-vec4 take(sampler2D from,vec2 q){vec2 e=(q+seat-rect.xy)/rect.zw,i=step(vec2(0.),e)*step(e,vec2(1.));return texture(from,e)*i.x*i.y;}
-void main(){
-  vec2 q=(room()-place.xy)/place.z;
-  float squash=give.x,lean=give.y,tail=give.z,nod=give.w;
-  // The stool is wood. From the seat upwards everything is soft.
-  float up=max(0.,-q.y-70.);
-  q.x-=lean*(up+.0007*up*up);
-  up=up/(1.+squash);q.y=q.y<-70.?-70.-up:q.y;
-  q.x*=1.+squash*.55*smoothstep(0.,160.,up);
-  // The tail is a drawing of its own behind him, up to the gap between them.
-  vec2 root=vec2(150.,-92.),r=turn(q,root,-tail*smoothstep(20.,300.,length(q-root))*smoothstep(-108.,-150.,q.y));
-  q=turn(q,vec2(12.,-548.),-nod*smoothstep(-505.,-640.,q.y));
-  // The ends of his bandana hang from the knot and come after everything else.
-  vec2 k1=q-knot.xy;float loose=smoothstep(4.,58.,k1.x+.35*k1.y)*(1.-smoothstep(88.,122.,length(k1-vec2(30.,4.))))*(1.-smoothstep(knot.w,knot.w+24.,k1.y));
-  q=turn(q,knot.xy,-knot.z*loose);
-  vec4 a=take(day,q),b=take(dark,q);float own=1.-behind(q);a*=own;b*=own;
-  vec2 l=(q+seat-lids.xy)/lids.zw;vec4 k=texture(lid,l);
-  if(shut>0.&&l.x>0.&&l.y>0.&&l.x<1.&&l.y<1.){
-    // The lid comes down from above.
-    float come=smoothstep(-.12,.0,shut*1.12-l.y*1.02+.02)*k.a;
-    vec3 skin=k.rgb/max(k.a,.01);a.rgb=mix(a.rgb,skin*a.a,come);b.rgb=mix(b.rgb,skin*vec3(.80,.905,1.06)*a.a,come);
+  if(lampOn<.999){
+    float ink=dot(N,vec3(.3,.59,.11)),glass=open.g;
+    c=coloured(N,1.-glass);
+    // The desk. Its own wood under the light, not the blue of the night.
+    vec2 d=onDesk(p);float on=step(-.79,d.y)*step(d.y,-.004)*step(d.x,1.62)*step(44.6,p.y);
+    float patch1=on>0.?glassy(d)*on:0.,lies=smoothstep(-.93,-.64,d.y)*step(d.y,-.004)*step(d.x,1.62)*step(44.6,p.y);
+    vec3 wood=max(N-vec3(0.,.012,.035),0.)*vec3(1.55,1.20,.98)+ink*vec3(.42,.33,.26);
+    vec3 more=wood*patch1*(.62+.38*exp(min(d.x-1.62,0.)*.8))*(shine*1.75+vec3(.26,.37,.66)*calm)+wood*lies*screen*min(2.4,1.15*tubelit(d));c=1.-(1.-c)*exp(-more*1.25);
+    // What stands round the tube: its own frame, the wall, the lamp's arm.
+    {vec2 e=(p-vec2(405.,225.))/vec2(250.,210.);c+=N*screen*(1.-on)*(1.-glass)*1.5*exp(-dot(e,e)*1.3);}
+    c+=far;
   }
-  float there=behind(r);a+=take(day,r)*there*(1.-a.a);b+=take(dark,r)*there*(1.-b.a);
-  float ink=dot(b.rgb,vec3(.3,.59,.11));
-  // The window is on his left and behind the page: colour sits on his face, on
-  // his arms and along his front, and hardly on his back.
-  float front=smoothstep(330.,-170.,q.x-.10*q.y-40.);
-  float power=max(shine.r,max(shine.g,shine.b));vec3 tone=mix(shine/max(power,.001),vec3(1.),.30);
-  b.rgb=mix(b.rgb,ink*1.02*tone+b.rgb*.26,min(.80,power*.74)*(.22+.78*front)*(.35+.65*smoothstep(.03,.30,ink)))+shine*b.a*.022*front;
-  color=mix(b,a,lampOn);
-  // Under him what his arms throw on the desk. Its picture is empty at the border.
-  color.a+=(1.-color.a)*throws*texture(arms,(room()-vec2(60.,300.))/vec2(700.,500.)).a;
-  color*=level;
+  // By the lamp too, a burst breathes over the desk. Round it, over what looks to the window:
+  // the night's own picture knows that, for its light comes from there.
+  if(lampOn>.001&&max(outside.r,max(outside.g,outside.b))>.002){
+    vec2 d=onDesk(p);float on=step(-.79,d.y)*step(d.y,-.004)*step(d.x,1.62)*step(44.6,p.y);
+    float there=on>0.?(.10+.90*glassy(d)*past(vec3(d,0.)))*lampless(d):1.2*smoothstep(.04,.30,moon)*(1.-open.g);
+    L=L*takes(outside,there,dot(L,vec3(.3,.59,.11)))+far;
+  }
+  c=mix(c,L,lampOn);
+  // The snow of the picture at the window, seen from the desk: smaller, and it falls on.
+  if(snow.x>0.&&open.g>.001)for(int i=0;i<3;i++){
+    float z=1.+float(i)*.5,k=float(i)*17.3;
+    vec2 q=vec2(p.x/1025.+.02*sin(snow.y*.6+k)+.008*snow.y/z,p.y/1025.-snow.y*(.040+.013*float(i)))*(32./z)+k;
+    vec2 id=floor(q),f=fract(q)-.5,o=vec2(hash(id+k),hash(id+k+9.))-.5;
+    float on=step(1.-.34*snow.x,hash(id+3.7)),r=.045+.05*hash(id+5.);
+    c+=(vec3(.34,.42,.58)+shine*.7)*on*smoothstep(r,r*.25,length(f-o*.7))*open.g*.62;
+  }
+  // What the tube shows, while the camera is on its way.
+  if(shows.x>0.){
+    vec2 m=p-vec2(399.,220.),e=(m/shows.yz+vec2(399.,220.)-tubeBox.xy)/tubeBox.zw;vec4 k=look(tube,e,tubeBox.zw)*within(e);
+    k*=shows.x;c=c*(1.-k.a)+k.rgb;
+    // The line that is left of it, and then a point.
+    if(shows.w>0.){float r=length(vec2(max(0.,abs(m.x)-100.*shows.y),m.y));c+=shows.w*(vec3(.80,.93,1.)*1.4*exp(-r*r*.30)+vec3(.20,.42,.75)*.55*exp(-r*r*.012));}
+  }
+  // The tube's light round it, as the room draws it while the camera stands.
+  if(halo[0].z>0.){
+    float q=2.*length((p-halo[0].xy)/halo[0].zw);vec4 g=q<1.?mix(halo[1],halo[2],q):mix(halo[2],halo[3],min(1.,q-1.));
+    c=1.-(1.-c)*(1.-g.rgb*g.a);
+  }
+  // Where the painting ends the light ends too.
+  c=mix(c,c*.40+vec3(.008,.014,.027),smoothstep(world.y+350.,world.y-330.,p.y));
+  // The floor and the desk's leg go on downwards, and it gets darker slowly.
+  c=mix(c*(1.+.10*(noise(p*vec2(.006,.011))-.5)*smoothstep(900.,1000.,p.y)),vec3(.020,.031,.056),.90*smoothstep(690.,1480.,p.y));
+  // The desk as the opening paints it lies under it and shows through, as far as that
+  // picture goes and nothing stands on the desk there.
+  float gives=0.;
+  if(level<1.){vec3 q=under*vec3(at,1.);vec2 u=q.xy/q.z,soft=max(fwidth(u),vec2(1e-6)),i=clamp(min(u,1.-u)/soft+.5,0.,1.);
+    i.y=min(clamp((1.-u.y)/soft.y+.5,0.,1.),smoothstep(-.16,-.01,u.y));
+    // What stands on the painted desk is never clear: the lamp's foot, and the keyboard.
+    vec2 foot=(real-vec2(118.,437.))/vec2(84.,37.),k=onDesk(real)-vec2(${keys.x.toFixed(4)},${keys.y.toFixed(4)});
+    float free=mix(smoothstep(.96,1.10,length(foot))*(1.-step(abs(k.x),${(keys.w/2+.012).toFixed(4)})*step(abs(k.y),${(keys.d/2+.018).toFixed(4)})*onTop),1.,bare);
+    // And that picture goes on where the desk ends, until the view has tipped.
+    gives=max(onTop*free,below)*i.x*i.y*step(0.,q.z)*step(max(abs(u.x-.5),abs(u.y-.5)),1.);}
+  color=vec4(c,1.)*mix(1.,level,gives);
 }`
 const spark=/* glsl */`#version 300 es
 precision highp float;
 in vec2 at,px;in vec4 tint;in float tip;out vec4 color;
-uniform sampler2D panes;uniform mat3 toRoom;uniform vec3 pane;
+${through}
+uniform sampler2D panes;uniform vec4 pane;
 void main(){
   float x=max(0.,at.x-tint.w),r=length(vec2(x,at.y)),end=length(at-vec2(tint.w,0.));
   float line=exp(-r*r*1.5)+.15*exp(-r*r*.17)+tip*(1.4*exp(-end*end*.55)+.22*exp(-end*end*.09));
-  vec2 g=((toRoom*vec3(px,1.)).xy-pane.xy)/pane.z;
+  vec2 g=(seen(px)-pane.xy)/pane.zw;
   color=vec4(tint.rgb*line*texture(panes,g).r*step(0.,g.x)*step(g.x,1.)*step(g.y,1.),0.);
 }`
-const art={lit:'long',night:'night',shade:'shade',panes:'glass',lid:'sit-lid',
-  crouch:'sit-crouch',hop:'sit-hop',back:'sit-back',backNight:'sit-back-night',write:'sit-write',press:'sit-press',pressNight:'sit-press-night',castWrite:'cast-write',castPress:'cast-press'} as const
+const art={lit:'room',night:'room-night',panes:'sky',above:'above',floor1:'floor',lever1:'lever'} as const
+// Where the picture of the window's upper end lies (above.py).
+const upper=[690,-1010,900,660] as const
 export type Art=keyof typeof art
-export const longFiles=Object.fromEntries(Object.entries(art).map(([k,v])=>[k,'ending/landing/'+v+'.webp'])) as Record<Art,string>
-const drawing:Record<Exclude<Pose,'here'>,readonly [Art,Art]>={crouch:['crouch','crouch'],hop:['hop','hop'],write:['write','write'],back:['back','backNight'],press:['press','pressNight']}
-// The knot of the bandana, from the front of the seat, and how far down its ends hang.
-const knots:Record<Exclude<Pose,'here'>,readonly [number,number,number]>={crouch:[-22,-458,20],hop:[14,-470,20],back:[22,-470,20],write:[36,-566,96],press:[47,-556,96]}
-const rects=sit as unknown as Record<string,number[]>
+const of=(v:string)=>'ending/landing/'+v+'.webp'
+export const roomFiles=Object.fromEntries(Object.entries(art).map(([k,v])=>[k,of(v)])) as Record<Art,string>
 
-// Where a burst stands in the window, and how wide it opens.
-// Upright, the frame shows only the pane beside the wall.
-export const inWindow=(i:number,phone=false)=>{const f=flashes[i];return {x:phone?-172+f.x*60:-330+f.x*110,y:f.hold?92:112,r:140*(.45+.55*f.size)}}
+// From when to when each is seen. By day the room is only there until he has switched
+// the lamp off.
+const uses=(name:Art)=>[[0,name==='lit'?cues.lampOff+.6:cues.end]] as const
+// Where a burst stands in the window, and how wide it opens. They all hang in one part
+// of the sky, where their light comes from.
+export const inWindow=(i:number)=>{const f=flashes[i];return {x:1130+(f.x-.5)*330,y:f.hold?-60:-20,r:150*(.45+.55*f.size)}}
 // All bursts together, as light in the room.
 export function shining(t:number){
   const sum=[0,0,0]
@@ -145,54 +169,53 @@ export function shining(t:number){
 }
 // The window's own quiet blue, as soon as the eye is used to the dark.
 export const calm=(t:number)=>(1-lamp(t))*ease(cues.lampOff,cues.lampOff+1.1,t)
+// What room and he have in common: the camera and the light.
+export const shared=(w:number,h:number,t:number,camera:Camera,flies:boolean,level:number):Record<string,Uniform>=>({frame:[w,h],...throughs(camera,flies),lampOn:lamp(t),seeing:sees(t),level,shine:shining(t),screen:screen(t)})
 export class Long{
-  readonly programs=['plate','body','spark'] as const
-  private at={} as Record<Art,Texture>
-  constructor(private glass:Glass){}
-  compile(star:string){this.glass.compile('plate',plate);this.glass.compile('body',body);this.glass.compile('spark',spark,star)}
-  *prepare(pictures:Record<Art,HTMLImageElement>){
-    for(const name of Object.keys(art) as Art[])this.at[name]=yield* this.glass.send(pictures[name])
+  readonly programs=['plate','spark'] as const
+  readonly at={} as Partial<Record<Art,Texture>>
+  private clear?:Texture
+  // The tube with its picture, as the camera sees it from its first place.
+  tube?:{picture:Texture,box:readonly number[]}
+  // Whether its light round it is drawn here too.
+  shines=false
+  // How far the view has tipped onto the page: there the desk of the opening has no lamp and no keyboard.
+  bare=0
+  constructor(readonly glass:Glass){}
+  compile(star:string){this.glass.compile('plate',plate);this.glass.compile('spark',spark,star)}
+  goods(pictures:Record<string,HTMLImageElement>):Good[]{
+    const {glass,at}=this;this.clear=blankOn(glass)
+    return (Object.keys(roomFiles) as Art[]).map(name=>({uses:uses(name),*bring(){at[name]=yield* glass.send(pictures[name])},drop(){glass.gl.deleteTexture(at[name]?.texture??null);delete at[name]}}))
   }
-  private shared(w:number,h:number,t:number,camera:DOMMatrix,level:number){
-    const m=camera.inverse(),scale=Math.min(1,2000/Math.max(w,h)),W=Math.round(w*scale),H=Math.round(h*scale)
-    this.glass.size(W,H)
-    return {W,H,all:{frame:[w,h],toRoom:[m.a,m.b,0,m.c,m.d,0,m.e,m.f,1],lampOn:lamp(t),level,shine:shining(t)} as Record<string,Uniform>}
-  }
-  // `sheet`: where the desk from above lies, as a square from 0 to 1.
-  room(c:C,w:number,h:number,t:number,camera:DOMMatrix,level=1,sheet=new DOMMatrix()){
-    if(level<=0)return
-    const {W,H,all}=this.shared(w,h,t,camera,level),{glass,at}=this,k=Math.hypot(camera.a,camera.b)
-    const now=flashes.map((f,i)=>({f,i,age:t-f.at})).filter(s=>s.age>=0&&s.age<6).sort((a,b)=>brightness(b.f,t)-brightness(a.f,t)).slice(0,2)
+  // `level`: how much of the painted desk covers the one of the opening that is there
+  // already; `under` is the way from the frame to that one's picture.
+  room(w:number,h:number,t:number,camera:Camera,flies:boolean,bodies:Parameters<typeof packed>[0]=[],level=1,under:M3=[1,0,0,0,1,0,0,0,1]){
+    const {glass}=this,at={lit:this.clear!,night:this.clear!,panes:this.clear!,above:this.clear!,floor1:this.clear!,lever1:this.clear!,...this.at},all=shared(w,h,t,camera,flies,level),k=camera.f/first.f
+    const now=flashes.map((f,i)=>({f,i,age:t-f.at})).filter(s=>s.age>=0&&s.age<6+(s.f.hold??0)).sort((a,b)=>brightness(b.f,t)-brightness(a.f,t)).slice(0,2)
     const burst=new Array<number>(8).fill(0),hue=new Array<number>(8).fill(0)
-    now.forEach(({f,i,age},j)=>{const p=inWindow(i,w/h<1.01);burst.splice(j*4,4,p.x,p.y,p.r,Math.max(brightness(f,t),.0001));hue.splice(j*4,4,...tones[f.color],Math.min(4,age))})
-    const s=sheet.inverse()
-    glass.use('plate',{...all,sheet:[s.a,s.b,0,s.c,s.d,0,s.e,s.f,1],lit:at.lit,night:at.night,shade:at.shade,panes:at.panes,world:[long.x,long.y,long.w,long.h],pane:glassAt,burst,hue,calm:calm(t)});glass.fill()
+    now.forEach(({f,i,age},j)=>{const p=inWindow(i);burst.splice(j*4,4,p.x,p.y,p.r,Math.max(brightness(f,t),.0001));hue.splice(j*4,4,...tones[f.color],Math.min(4,age))})
+    const {tube}=this,stool=stands(t,w,h)
+    glass.use('plate',{...all,lit:at.lit,night:at.night,panes:at.panes,above:at.above,upper,floor1:at.floor1,lever1:at.lever1,...levers(t),stool,stoolDeep:this.at.floor1?first.f/stool[2]:0,byNight:between(t,'night'),byLamp:between(t,'lamp'),...(tube?{tube:tube.picture,tubeBox:tube.box}:{}),shows:tube?asleep(t)??[1,1,1,0]:[0,1,1,0],halo:this.shines?halo(t):new Array<number>(16).fill(0),bare:this.bare,world:[long.x,long.y,long.w,long.h],pane:glassAt,burst,hue,calm:calm(t),under:columns(under),outside:together(t),...packed(bodies),snow:[snowing(t),t]});glass.fill(level<1?'over':'none')
     if(lamp(t)<.99||t<cues.lampOff)for(const [i,f] of flashes.entries()){
       const age=t-f.at
       if(age<-.95||age>4.8+(f.hold??0)||(t<cues.lampOff&&t<f.at-.95))continue
-      const p=inWindow(i,w/h<1.01),q=camera.transformPoint({x:p.x,y:p.y}),kind=f.color==='gold'?1:f.color==='rose'?2:0
+      // It is far away: what counts is the direction.
+      const p=inWindow(i),[X,Y]=see(camera,away(p.x,p.y)),kind=f.color==='gold'?1:f.color==='rose'?2:0
       // The willow stands in the sky and burns: its age waits.
-      const hangs=f.hold?age<1.15?age:Math.max(1.15+(age-1.15)*.28,age-f.hold+.35):age
       const count=age<0?1:kind===1?74:78
-      glass.use('spark',{frame:[w,h],toRoom:all.toRoom,pane:glassAt,panes:at.panes,centre:[q.x/h,q.y/h],size:p.r*k/h,kind,seed:i*3.71+1,count,hue:sparks[f.color],age:age<0?age+.95:hangs+.05,rising:age<0?1:0,thin:Math.min(1,.62*k*1080/h)})
+      glass.use('spark',{...all,pane:glassAt,panes:at.panes,centre:[X/h,Y/h],size:p.r*k/h,kind,seed:i*3.71+1,count,hue:sparks[f.color],age:age<0?age+.95:burns(f,t)+.05,rising:age<0?1:0,thin:Math.min(1,.62*k*1080/h)})
       glass.many(count*parts)
     }
-    c.save();c.setTransform(1,0,0,1,0,0);c.drawImage(glass.canvas,0,0,W,H,0,0,w,h);c.restore()
-  }
-  him(c:C,w:number,h:number,t:number,camera:DOMMatrix,low:boolean,level=1){
-    const s=seat(t,low)
-    if(s.pose==='here'||level<=0)return
-    const {W,H,all}=this.shared(w,h,t,camera,level),{glass,at}=this,[day,dark]=drawing[s.pose],on=seatOn(s)
-    glass.clear()
-    glass.use('body',{...all,day:at[day],dark:at[dark],lid:at.lid,rect:rects[s.pose],lids:[338,182,136,150],place:[on.x,on.y,on.s],give:[s.squash,s.lean,s.tail,s.nod],knot:[...knots[s.pose].slice(0,2),s.scarf,knots[s.pose][2]],gap:s.pose==='write'||s.pose==='press'?[118,142]:[90,121],shut:s.pose==='press'&&!low?blink(t):0,
-      arms:s.pose==='write'?at.castWrite:at.castPress,throws:s.pose==='write'||s.pose==='press'?.55+.45*lamp(t):0})
-    glass.fill()
-    c.save();c.setTransform(1,0,0,1,0,0);c.drawImage(glass.canvas,0,0,W,H,0,0,w,h);c.restore()
   }
 }
-// The front of the stool's seat, where all drawings of him are held.
-export function seatOn({X,lift}:Pick<Seat,'X'|'lift'>){
-  const {x,y,s}=stand(X)
-  return {x:x+6.9*s,y:y+76*s-lift*s,s}
+// The tube's light (room.ts) for the shader: where, how wide and high, and its three colours.
+function halo(t:number){
+  const one=glows(t)[0];if(!one)return new Array<number>(16).fill(0)
+  const [much,x,y,rx,ry,...colors]=one
+  return [x,y,rx,ry,...colors.flatMap(k=>[1,3,5,7].map(i=>parseInt(k.slice(i,i+2),16)/255*(i===7?much:1)))]
 }
-export {source}
+// A place in the painted sky, a kilometre off.
+function away(x:number,y:number){
+  const a=(x-first.x)/first.f,b=(first.y-y)/first.f,s=Math.sin(first.heading),k=Math.cos(first.heading)
+  return [first.at[0]+1e3*(s+a*k),first.at[1]+1e3*(k-a*s),first.at[2]+1e3*b] as const
+}

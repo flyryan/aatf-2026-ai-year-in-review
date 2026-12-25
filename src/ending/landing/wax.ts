@@ -42,8 +42,19 @@ export function circle(i:number,u:number):readonly [number,number]{
   return [x+r*Math.cos(a)*1.03,y+r*Math.sin(a)*.96]
 }
 // q: pixels for one unit of the page. X, Y: the dot's place on it.
+// Seen from close by, a dot is a third of a second of sums. If the graphics stop, its canvas
+// is empty. What came out stays in the page's own memory, so it is only laid down again.
+const sums=new Map<string,ImageData>()
 export function *crayon(r:number,i:number,q:number,X:number,Y:number):Generator<Step,{canvas:HTMLCanvasElement,n:number}>{
-  const h=hands[i],n=Math.ceil(r*1.36),W=Math.ceil(2*n*q),T=new Float32Array(W*W),alongs=new Float32Array(W*W)
+  const n=Math.ceil(r*1.36),key=[r,i,q,X,Y].join()
+  let pixels=sums.get(key)
+  if(!pixels)sums.set(key,pixels=yield* rub(r,i,q,X,Y,n))
+  const c=document.createElement('canvas').getContext('2d')!;c.canvas.width=pixels.width;c.canvas.height=pixels.height
+  c.putImageData(pixels,0,0)
+  return {canvas:c.canvas,n}
+}
+function *rub(r:number,i:number,q:number,X:number,Y:number,n:number):Generator<Step,ImageData>{
+  const h=hands[i],W=Math.ceil(2*n*q),T=new Float32Array(W*W),alongs=new Float32Array(W*W)
   const start=circle(i,0),end=circle(i,1)
   for(let y=0;y<W;y++){
     yield* rest()
@@ -85,8 +96,7 @@ export function *crayon(r:number,i:number,q:number,X:number,Y:number):Generator<
       if(t>T[y*W+x])T[y*W+x]=Math.min(1,t)
     }
   }
-  const c=document.createElement('canvas').getContext('2d')!;c.canvas.width=c.canvas.height=W
-  const out=c.createImageData(W,W),D=out.data,step=Math.max(1,Math.round(q*.09))
+  const out=new ImageData(W,W),D=out.data,step=Math.max(1,Math.round(q*.09))
   for(let y=0;y<W;y++){
     if((y&3)===0)yield* rest()
     for(let x=0;x<W;x++){
@@ -100,6 +110,5 @@ export function *crayon(r:number,i:number,q:number,X:number,Y:number):Generator<
       D[at*4+3]=255*Math.min(1,t*1.06)
     }
   }
-  c.putImageData(out,0,0)
-  return {canvas:c.canvas,n}
+  return out
 }

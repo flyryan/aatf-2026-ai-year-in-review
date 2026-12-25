@@ -1,0 +1,10 @@
+{
+ "prompt": "Use: one finished background painting for a hand-inked 2D animated feature film. Reference 1 is the LAYOUT: exact perspective, exact places, flat colours. Reference 2 is the finished painting of the SAME room at night, with the same window seen from further away.\n\nPaint reference 1 as a finished background in exactly the look of reference 2: the same dark blue night room, the same soft gouache and watercolour brushwork with fine paper grain, the same thin dark ink lines along the edges of wood and wall, the same colours.\n\nPERSPECTIVE, copy precisely from reference 1, line for line: a low view from close to the wall, up and along the tall window at the right. The left jamb, the slanted top of the window at the upper left, the two upright glazing bars, the slanted cross bars that rise to the right, the thick right jamb, the reveal and the wall at the far right, and the broad window sill that comes towards us at the lower right. Nothing moves, nothing is added, no bar more, no bar less.\n\nWINDOW, as in reference 2: slim dark blue-grey painted wood, a soft light edge on each bar, a THIN soft ridge of snow lying outside on the slanted cross bars and in the lower corners of the panes. The glass is clear: no reflections, no light streaks, no frost flowers.\n\nSKY: completely smooth and EMPTY, a calm gradient from deep midnight blue at the top to a muted teal glow just above the roofs. No stars, no moon, no clouds, no fireworks, no snowflakes.\n\nTOWN: only a low strip just above the sill, in the place of the blocks of reference 1, painted as the town in reference 2: brick houses with flat snowy roofs, a few taller blocks, small warm yellow windows, tiny soft coloured lights far away.\n\nSILL: broad smooth painted wood, cool pale blue in the night light, a rounded front edge, empty. Beside and below it the plain dark wall.\n\nNo person, no animal, no furniture, no lamp, no monitor, no curtain, no text, no border.",
+ "refs": [
+  "working/ending/build/landing/guides/close-room.png",
+  "working/ending/build/landing/masters/room-dark-1.png"
+ ],
+ "ratio": "1:1",
+ "resolution": "4K",
+ "transparent": false
+}

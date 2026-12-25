@@ -42,7 +42,7 @@ export function inside({position,target,fov}:View,ratio:number,at:Vector3){
   const to=at.clone().sub(eye),far=to.dot(ahead),half=Math.tan(fov*Math.PI/360)*far
   return far<=0?0:smooth(0,.4,1-Math.max(Math.abs(to.dot(right))/half/ratio,Math.abs(to.dot(up))/half))
 }
-interface Art{maps:Record<typeof names[number]|'page'|'wax'|'through'|'ink'|'light',Texture>}
+interface Art{maps:Record<typeof names[number]|'page'|'wax'|'leaf'|'ink'|'light',Texture>}
 
 class Room{
   readonly root=new Group()
@@ -75,7 +75,7 @@ class Room{
   constructor(kit:Parameters<Make>[0],readonly phone:boolean,private readonly art:Art){
     const shape=this.shape=shapes[phone?'tall':'wide'] as unknown as Shape,[bx,by,bw,bh]=shape.box
     this.H=phone?3.3:3.05;const u=this.u=this.H/bh;this.W=bw*u
-    const {W,H,low}=this,cy=low+H/2,[a,b,c,d,e,f]=(phone?shape.page:shape.page[0]) as number[]
+    const {W,H,low}=this,cy=low+H/2,[a,b,c,d,e,f]=shape.page
     this.M.set(a*u,c*u,0,(e-bx)*u-W/2, -b*u,-d*u,0,low+H-(f-by)*u, 0,0,1,0, 0,0,0,1)
     this.fine=u*Math.sqrt(a*d-b*c)
     const on=(x:number,y:number,z=0)=>new Vector3(x,y,z).applyMatrix4(this.M)
@@ -97,7 +97,7 @@ class Room{
       s.root.position.y=cy;this.sheets[n]=s;this.set.add(s.root)
       yield 'work'
     }
-    this.page=new Page(kit,shape,art.maps,phone);this.page.mesh.matrix.copy(this.M);this.page.mesh.renderOrder=3
+    this.page=new Page(kit,shape,art.maps,phone);this.page.lie(this.M,3)
     this.set.add(this.page.root)
     yield 'work'
     // The line leaves the paper, comes out of the painting towards us, sweeps
@@ -192,7 +192,7 @@ class Room{
     this.set.matrix.makeTranslation(pin.x,pin.y,0).multiply(m).multiply(new Matrix4().makeTranslation(-pin.x,-pin.y,0));this.set.matrixWorldNeedsUpdate=true
     // How much of the page the short side of the picture covers now.
     const v=this.view(f),frame=2*v.position[2]*Math.tan(v.fov*Math.PI/360)/this.fine*Math.min(1,f.w/f.h)
-    page.set({frame,pixels:Math.min(f.w,f.h),phone,time:t,tip:tip(t,phone),dim:1-smooth(.1,1.0,early),head:smooth(1.6,2.2,t)*(1-smooth(when.edge-.05,when.edge+.2,t))})
+    page.set({frame,pixels:Math.min(f.w,f.h),phone,time:t,tip:tip(t,phone),dim:1-smooth(.1,1.0,early),head:smooth(1.6,2.2,t)*(1-smooth(when.edge-.05,when.edge+.2,t)),night:smooth(2.2,when.edge+.5,t)})
     // Out of the page and through the hall.
     const o=Math.max(0,t-when.edge),falls=Math.max(0,o-.24),pace=9.3,wet=this.ink!.length,gone=1.15*o+pace*(falls-.85*(1-Math.exp(-falls/.85)))-wet
     // Behind the painting it waits for us, then it runs on ahead.
@@ -231,7 +231,7 @@ export const make:Make=kit=>{
     const name=phone?'tall':'wide'
     if(art[name])return
     const maps={} as Art['maps']
-    for(const n of [...names,'page','wax','through','ink','light'] as const){maps[n]=yield* kit.texture('ending/open/'+name+'-'+n+'.webp',n==='ink'?{color:NoColorSpace}:undefined);loaded.push(maps[n])}
+    for(const n of [...names,'page','wax','leaf','ink','light'] as const){maps[n]=yield* kit.texture('ending/open/'+name+'-'+n+'.webp',n==='ink'?{color:NoColorSpace}:undefined);loaded.push(maps[n])}
     art[name]={maps}
   }
   let turning:Generator<Step>|undefined

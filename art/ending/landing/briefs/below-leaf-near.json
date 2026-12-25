@@ -1,0 +1,10 @@
+{
+ "prompt": "Use: one cut-out cel of a hand-inked 2D animated film: a cartoon skunk's RIGHT arm seen from straight above, lying level, the paw at the left, the arm running off the right border.\nReference 1 is the finished cel of the closed paw; reference 2 is the same paw fully open. Paint the pose BETWEEN them, much nearer to reference 1: the paw begins to open. Back of the paw, knuckles, wrist and light as in reference 1, line for line. Only the finger tips lift a little: the three bent fingers stretch slightly to the left, still side by side, and between the tip of the first finger and the tip of the thumb there is now a clear open gap, as wide as the thumb is thick. The thumb stays straight, pointing to the left. The THUMB IS AT THE LOWER SIDE of the paw, as in both references. The warm highlights lie on the upper left sides of the fingers, as in reference 1; the lower edges stay dark and cool. No finger is curled into the palm, no finger is seen below the thumb.\n\nWhat stays to the pixel: the whole forearm from the small rings at the wrist to the right border, with its outline, tufts, fur, rims and circuit lines, at the same place and size.\nThe paw: exactly THREE short plump fingers and ONE thumb, no nails, no claws, no pads, no creases or wrinkles. We look at the BACK of the paw, never into the palm. Near-black charcoal fur as in the reference, thin warm highlights where they are now, a cold dark blue rim at the edges, near-black ink outline of even weight, a few small fur tufts at the edges.\n\nBackground: true transparent alpha everywhere, also in every gap between fingers. No desk, no paper, no cast shadow, no glow, no border, no text, no second arm.",
+ "refs": [
+  "working/ending/build/landing/masters/below-leaf-pinch-1.png",
+  "working/ending/build/landing/masters/below-leaf-open-2.png"
+ ],
+ "ratio": "21:9",
+ "resolution": "4K",
+ "transparent": true
+}

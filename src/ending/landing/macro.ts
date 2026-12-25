@@ -2,6 +2,7 @@ import {type C,ease,spot} from '../../overture/paint.ts'
 import type {Glass} from '../../glass/glass.ts'
 import {crayon,dotSize,dots} from './page.ts'
 import {now} from './slice.ts'
+import {emptied} from '../../overture/kept.ts'
 
 // So close to the third dot that paper has a landscape. The sheet underneath is
 // still the page of the opening. Over it go the fibres that nobody saw before.
@@ -43,25 +44,26 @@ export function last(w:number,h:number){
   return {x:w*(phone?.40:.44),y:h*(phone?.50:.53),r,to:w*(phone?.40:.44)+2.3*r,thick:.16*r,roll:0,scale:r/dotSize(phone)}
 }
 
-// The fibres are drawn no finer than this many pixels along the long side. The
-// credits take over with the same number.
+// The fibres are no finer than this many pixels along the long side allow, however large
+// the picture is. The credits take over with the same number, and like them this draws
+// every pixel of its own: stretched, the paper would turn sharp in the first one of theirs.
 export const finest=1920
 export class Macro{
   constructor(private glass:Glass){}
   compile(){this.glass.compile('paper',paper)}
-  // Fibres over the page, as soon as one could see them.
-  draw(c:C,w:number,h:number,toPage:DOMMatrix,scale:number){
-    const amount=ease(2.6,7.5,scale*1080/Math.min(w,h)*(w<h?1.35:1))
+  // Fibres over the page, as soon as one could see them. `level`: they come up only when the camera has arrived.
+  draw(c:C,w:number,h:number,toPage:DOMMatrix,scale:number,level=1){
+    const amount=level*ease(2.6,7.5,scale*1080/Math.min(w,h)*(w<h?1.35:1))
     if(amount<=0)return
-    const k=Math.min(1,finest/Math.max(w,h)),W=Math.round(w*k),H=Math.round(h*k),m=toPage
-    this.glass.size(W,H)
+    const k=Math.min(1,finest/Math.max(w,h)),m=toPage
+    this.glass.size(w,h)
     this.glass.use('paper',{frame:[w,h],toPage:[m.a,m.b,0,m.c,m.d,0,m.e,m.f,1],amount,scale:scale*k})
     this.glass.fill()
-    c.save();c.globalCompositeOperation='multiply';c.drawImage(this.glass.canvas,0,0,W,H,0,0,w,h);c.restore()
+    c.save();c.globalCompositeOperation='multiply';c.drawImage(this.glass.canvas,0,0,w,h,0,0,w,h);c.restore()
   }
 }
 const close=new Map<string,{canvas:HTMLCanvasElement,n:number}>()
-export const forgetWax=()=>close.clear()
+emptied(()=>close.clear())
 export function *prepareWax(phone:boolean){
   const r=dotSize(phone)
   for(const i of [0,1,2])if(!close.has(i+':'+r)){close.set(i+':'+r,yield* crayon(r,i,20,phone));yield 'work' as const}

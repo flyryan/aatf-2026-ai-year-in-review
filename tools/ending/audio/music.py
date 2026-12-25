@@ -24,40 +24,106 @@ def landing(s):
     g, r, p = s("gold", 11), s("red", 12), s("band", 10)
     b = lambda t: t/.4                                       # noqa: E731
 
-    def held(name, a, z, n, db, shape, space=.9):
-        """One note, as many bows as it needs. `shape` is its loudness by the second."""
-        bows = max(1, round((z-a)/3.9))
+    def held(name, a, z, n, db, shape, space=.9, turn=None):
+        """One note, as many bows as it needs. `shape` is its loudness by the second.
+        With `turn` it has two, and the second starts there."""
+        bows = max(1, round((z-a)/3.9)) if turn is None else 2
         for k in range(bows):
-            u, v = (a+(z-a)*j/bows for j in (k, k+1))
+            u, v = (a+(z-a)*j/bows for j in (k, k+1)) if turn is None else ((a, turn), (turn, z))[k]
             x, y = (float(np.interp(w, *zip(*shape))) for w in (u+.3, v-.2))
             p.note(name, b(u), n, db+x, b(v-u)+(.4 if k < bows-1 else 0), slope=y-x, slur=k > 0, release=.5 if k < bows-1 else 1.1, space=space)
     cues = scene("landing")
-    lean, dots, off, on = cues["lean"], cues["dots"], cues["lampOff"], cues["lampOn"]
+    dots, off, over, leaf, home = cues["dots"], cues["lampOff"], cues["room"]["overhead"], cues["leaf"], cues["back"]
+    point, push = cues["paper"][0], cues["scoot"][0]["start"]
     # December's train comes down the five notes, D A F sharp E, and the last one is
-    # missing. Its A and E stay in the room when the speaker is gone, never more than
-    # two notes, and wait for their D until he makes the first dot.
-    point = cues["paper"][0]
-    held("violin-p", 2.2, dots[0]+.1, 64, -28.5, ((2.2, -8), (4., -1), (5.8, 1), (11, 0), (point+.6, -6), (dots[0]-.6, -3), (dots[0]+.1, -7)))
-    held("viola-p", 2.4, dots[1]+.1, 57, -25.5, ((2.4, -8), (4.2, -1), (5.8, 1), (10, 0), (13, 1), (15, 0), (lean["breathIn"]+.1, 3), (lean["breathOut"], 2), (dots[0]-.8, -5), (dots[1], -4)))
-    held("cello-p", dots[0]-.2, off+1., 50, -26, ((dots[0], -3), (dots[2], 1), (off+1., -5)))
-    held("viola-p", dots[1], off+1.4, 57, -28.5, ((dots[1], -3), (dots[2], 1), (off+1.4, -6)))
-    # In the dark, G and D. Nothing else while the willow hangs and the word stands.
+    # missing. Its A and E stay in the room when the speaker is gone, and wait for
+    # their D until he makes the first dot. With his face comes C sharp: it is A major
+    # from his first tap on, and it opens as he smiles.
+    seen, smile, slid = cues["wood"][0], cues["looksOver"], cues["scoot"][0]["end"]
+    held("violin-p", 2.2, dots[0]+.1, 64, -32, ((2.2, -7), (4., -2), (push, -2), (over-.6, -3), (over+.4, -6), (leaf["settle"], -5), (dots[0]-.6, -1), (dots[0]+.1, -6)))
+    held("viola-p", 2.4, dots[1]+.1, 57, -28.5, ((2.4, -8), (4.2, -2), (push, -2), (over-.6, -2), (over+.4, -4), (leaf["settle"], -4), (point, -3), (dots[0]-.4, 1), (dots[0], -2), (dots[1], -4)))
+    held("violin-p", seen, over+.5, 61, -28.5, ((seen, -4), (seen+.8, 0), (smile, 1), (slid, 1), (over+.5, -6)))
+    # Plucked strings tap along with his pencil, and climb. The harp takes the ride.
+    for j, (t, n) in enumerate(zip(cues["wood"], (57, 61, 64, 57, 61, 64, 69, 73), strict=True)):
+        p.note("violin-pizz" if n > 60 else "cello-pizz", b(t), n, -26+.4*j, .7, release=.2, seat=.2*(-1)**j, space=.8)
+    for j, n in enumerate((69, 73, 76, 81, 85)):
+        g.note("harp", b(push+(slid-push)*(j/4)**1.35), n, -28+.4*j, 2.5, seat=.2-.08*j, space=.8)
+    g.box(b(slid+.4), 88, -28, 1., 4., -.1, .9)
+    # Last year's page, alone. For one breath it is the film's first minute again,
+    # on its own piano: A, F sharp. Its D came when "faster." was written. Not now:
+    # while the leaf turns the piano looks for it, G, A, C sharp, and the dot has it.
+    for t, n, db in ((over, 69, -18.5), (over+1.2, 66, -20), (over+2.4, 67, -23), (over+3.6, 69, -22), (over+4.4, 73, -22.5)):
+        g.hit(b(t), sounds.first(n), db, .06, .35, "the first piano", n, 3.6)
+        g.box(b(t), n+12, db-11, 1., 4., .12, .9)
+    for t, *low in ((over, 45, 52, 57), (over+2.4, 45, 52, 61), (over+4.4, 45, 55, 64)):
+        for k, n in enumerate(low):
+            g.note("harp", b(t+.05*k), n, -32-k, 6, seat=.25, space=.85)
+    g.play(b(over-.6), sounds.first_strings(66, 3.6), -30, -.1, .5)
+    # The lamp goes out, and with it D major.
+    held("cello-p", dots[0]-.2, off+1., 50, -28, ((dots[0], -3), (dots[2], 1), (off+1., -5)))
+    # The violas' A stays through the dark, and the first burst he sees covers its end.
+    one = next(f["at"] for f in cues["flashes"] if f.get("seen"))
+    held("viola-p", dots[1], one, 57, -28.5, ((dots[1], -3), (dots[2], 1), (one, -4)))
+    # The third dot stays in the violins: with it the two others are D major.
+    held("violin-p", dots[2]+.1, off+.7, 66, -29.5, ((dots[2], -3), (dots[2]+1.6, 1), (off+.7, -5)))
+    # In the dark, G and D. We go down to the page with them and wait. With the gold
+    # both take a new bow and it brings the B: light, bang and third are one moment.
+    # Nothing else moves while the willow hangs and the word stands. The strings sing
+    # on under every burst.
     up, end = cues["looksUp"], cues["end"]
     gold = next(f for f in cues["flashes"] if "hold" in f)
+    big = max(cues["flashes"], key=lambda f: f["size"])["at"]
     a, z = gold["at"], gold["at"]+gold["hold"]
-    held("cello-p", off, up+.6, 43, -25.5, ((off, -4), (a, 0), (z, -.5), (z+1.5, .5), (up-1.8, 0), (up+.6, -6)))
-    held("viola-p", off+.8, up+.4, 62, -27.5, ((off+.8, -5), (a+.4, 0), (z, 0), (z+1.5, .5), (up-1.8, 0), (up+.4, -5)))
-    held("cello-p", up-.2, on+1., 54, -28.5, ((up-.2, -4), (up+2.2, 1), (on-.9, 0), (on+1., -7)))
-    held("viola-p", up+.2, on+.8, 62, -29.5, ((up+.2, -3), (up+2.2, 1), (on-.9, 0), (on+.8, -6)))
+    held("cello-p", off, up+.6, 43, -26, ((off, -3), (one, 2.5), (a, 2), (a+.3, 1), (z, 0), (up-.6, .5), (up+.6, -6)), turn=a)
+    held("viola-p", off+.8, up+.4, 62, -25.5, ((off+.8, -4), (one, 1.5), (a, 1), (a+.3, .5), (z, 0), (up-.6, .5), (up+.4, -5)), turn=a)
+    held("viola-p", a+.1, up+.3, 59, -25.5, ((a, -3), (a+1.6, 1), (up-.6, .5), (up+.3, -5)))
+    # He looks up, and the violins climb with the last three: A, and D with the big one.
+    held("cello-p", up-.2, home+1., 54, -26, ((up-.2, -4), (up+2.2, 1), (home-.9, 0), (home+1., -7)))
+    held("viola-p", up+.2, home+.8, 62, -26, ((up+.2, -3), (up+2.2, 1), (home-.9, 0), (home+.8, -6)))
+    held("violin-p", up+.3, big+.5, 69, -26.5, ((up+.3, -4), (up+2.2, 0), (big, 2), (big+.5, -4)))
+    held("violin-p", big-.1, home+1.6, 74, -26, ((big-.1, -2), (big+.8, 2), (home, 0), (home+1.6, -7)))
+    # The sparks fall through celesta and harp, each burst in the colour of its chord.
+    rng = np.random.default_rng(2027)
+    for f in cues["flashes"]:
+        tall = (95, 91, 86, 83, 79, 74, 71, 67) if off < f["at"] < up else (93, 90, 86, 81, 78, 74, 69, 66)
+        count, last = (3, 1.1) if f.get("outside") else (8, f["hold"]-.2) if "hold" in f else (8, 2.) if f["at"] == big else (5, 1.3)
+        for k, n in enumerate(tall[:count]):
+            t = f["at"]+.22+last*(k/count)**1.15+rng.uniform(-.03, .03)
+            soft = -29-.7*k-(5 if f.get("outside") else 0)
+            g.box(b(t), n, soft, 1., 5., .7*f["x"]+.25*(-1)**k, 1.)
+            if k % 2 == 0:
+                g.note("harp", b(t), n-12, soft-1, 5, seat=.6*f["x"], space=.95)
+    # Back at the keys: A major, waiting for the digit.
     lands = cues["digit"]["lands"]
-    held("cello-p", on-.4, lands+.8, 45, -27.5, ((on-.4, -5), (lands-1., 1), (lands+.8, -5)))
-    held("viola-p", on-.2, lands+.6, 64, -29., ((on-.2, -5), (lands-1., 1), (lands+.6, -5)))
-    held("cello-p", lands-.2, end+1., 50, -27.5, ((lands-.2, -3), (lands+1., 1), (end-3., 0), (end+1., -8)))
-    held("viola-p", lands-.1, end+.6, 57, -29., ((lands-.1, -3), (lands+1., 1), (end-3., 0), (end+.6, -8)))
+    held("viola-p", home-.2, lands+.6, 57, -26.5, ((home-.2, -5), (lands-1., 1), (lands+.6, -5)))
+    held("violin-p", home, lands+.5, 61, -27.5, ((home, -5), (lands-1., 1), (lands+.5, -5)))
+    held("violin-p", home+.3, lands+.4, 64, -28, ((home+.3, -5), (lands-1., 1), (lands+.4, -5)))
+    # 2027 is D major. Then the bass goes and takes the D with it. Two voices stay, up
+    # in the light: A, and F sharp, which steps up to G when the piano hangs on its E.
+    # That is a question, and only the credits' D answers it. They grow towards it.
+    leave, waits = cues["page"]["leave"], cues["page"]["dot"]-.8
+    turns = leave+2.2
+    held("cello-p", lands-.2, turns, 50, -29, ((lands-.2, -3), (lands+1., 1), (turns, -6)))
+    held("viola-p", lands-.1, turns+.4, 57, -28.5, ((lands-.1, -3), (lands+1., 0), (turns, 0), (turns+.4, -5)))
+    held("violin-p", turns-.4, end+.5, 69, -29, ((turns-.4, -5), (waits, 0), (end, 5), (end+.5, 0)))
+    held("viola-p", lands, waits+.2, 66, -28.5, ((lands, -3), (lands+1., 1), (turns, 0), (waits+.2, 0)))
+    held("viola-p", waits, end+.4, 67, -28.5, ((waits, 0), (end, 5), (end+.4, 0)))
+    # A harp walks along until the piano stops. Then three light notes wait: ". . ."
+    walk = np.arange(lands+1.2, waits-.1, .4)
+    for k, t in enumerate(walk):
+        g.note("harp", b(t), (57, 66, 69, 74, 64, 69, 76, 78)[k % 8], -31+2.5*k/len(walk), 2, seat=.25*(-1)**k, space=.85)
+    for k in range(3):
+        g.box(b(waits+.4+.4*k), 88, -30+.8*k, 1., 3., .15*(k-1), .9)
+        g.note("harp", b(waits+.4+.4*k), 76, -31+.8*k, 2, seat=.15*(k-1), space=.85)
+    # "2027 will be": the first minute's piano says its five notes, D E F sharp A, and
+    # where the high D should come it hangs on E. The D is the credits' first note, and
+    # the same piano plays it.
+    for j, (t, n, db) in enumerate(((leave, 62, -20.5), (leave+.8, 64, -20.1), (leave+1.6, 66, -19.7), (leave+2.6, 69, -19.5), (waits, 76, -19.5), (end, 74, -23.5))):
+        g.hit(b(t), sounds.first(n), db, .04+.03*j, .4, "the first piano", n, 3.6)
     # Three taps on paper. The note is inside the tap: wood, glass and one key.
     for j, (t, n) in enumerate(zip(dots, (74, 76, 78))):
         glass(g, b(t), n, -31-.4*j, .06, .5, j)
-        g.felt(b(t), n-12, -25.5-.3*j+(1.5 if j == 0 else 0), 5.5, space=.6)     # the first is the D the train left open
+        g.felt(b(t), n-12, -25.5-.3*j+(1.5 if j == 0 else 0), 5.5, space=.6)     # the first is the D that train and page left open
         g.box(b(t), n, -29-.4*j, 1., 5., .02, .8)
     # A, when he looks up. Farther away, warmer.
     q = b(up)
@@ -68,13 +134,13 @@ def landing(s):
     q = b(lands)
     glass(g, q, 86, -27.5, .1, .95, 4)
     g.felt(q, 74, -24, 12, space=.75)
-    g.felt(q, 38, -31, 12, space=.6)
+    g.felt(q, 50, -30, 10, space=.6)
     g.box(q, 86, -25.5, 1., 8., .03, 1.)
     g.note("harp", q, 62, -30, 8, seat=.3, space=.9)
     g.note("harp", q+.1, 69, -33, 8, seat=.3, space=.9)
-    # A bow is already on the string. The dot will be ink in a moment.
-    q = b(end-1.6)
-    red(r, [(q, 62, b(end)-q+6.4)], -29, arc=((q, -7), (q+6, 1)), loud=.42)
+    # The dot becomes ink, and only now a bow finds the D as well.
+    q = b(end)
+    red(r, [(q, 62, 6.4)], -29, arc=((q, -7), (q+4, 1)), loud=.42)
 
 
 # ------------------------------------------------------------------- open
@@ -852,25 +918,21 @@ def whirl(s):
 # ------------------------------------------------------------------ names
 def names(s):
     p, g, r, top_ = s("band", 90), s("gold", 91), s("red", 92), s("lead", 93)
-    # Four bars alone, four with the strings, four where the cellos have it. Then a
-    # breath, as long as the roll needs: the violin and a piano, and hardly anybody
-    # else. Two bars with everybody, and two for the address.
-    rest = round(lasts["names"]/3.2)-16
-    assert 0 <= rest <= 3, "the song has sixteen to nineteen bars"
-    m = 8*rest                                              # so much later comes what follows the breath
+    # Four bars alone, four with the strings, four where the cellos have it, low and
+    # close, and the others breathe. Two bars with everybody, and two for the last
+    # card, which has a downbeat of its own.
+    assert round(lasts["names"]/3.2) == 16, "the song has sixteen bars"
     harmony = [(38, 50, 57, 62, 66), (42, 50, 57, 62, 69), (43, 50, 59, 62, 66), (45, 52, 57, 62, 64),
                (35, 47, 54, 62, 69), (43, 50, 59, 66, 69), (40, 52, 59, 62, 67), (45, 52, 57, 61, 67),
                (43, 50, 59, 62, 67), (40, 52, 59, 62, 67), (36, 48, 55, 64, 71), (45, 52, 57, 62, 67),
-               *((35, 47, 54, 62, 66), (43, 50, 59, 62, 67), (45, 52, 57, 62, 64))[3-rest:],
-               (42, 54, 57, 62, 69), (43, 50, 59, 62, 69), (40, 47, 55, 62, 66), (45, 52, 57, 62, 64)]
-    level = [-38.5, -37.5, -36.5, -35.5, -33.5, -33, -32, -31.5, -37.5, -37, -36, -34, *(-39, -38.5, -36.5)[3-rest:], -32, -34, -39, -41]
+               (42, 54, 57, 62, 69), (43, 50, 59, 62, 69), (45, 50, 57, 62, 66), (45, 52, 57, 62, 64)]
+    level = [-38.5, -37.5, -36.5, -35.5, -33.5, -33, -32, -31.5, -37.5, -37, -36, -34, -32, -33.5, -33, -41]
     flow = [(50, 57, 62, 66, 69, 66, 62, 57), (54, 57, 62, 69, 74, 69, 62, 57), (55, 59, 62, 66, 71, 66, 62, 59), (52, 57, 62, 64, 69, 64, 62, 57),
             (54, 59, 62, 69, 74, 69, 62, 59), (55, 59, 66, 69, 74, 69, 66, 59), (52, 59, 62, 67, 71, 67, 62, 59), (52, 57, 61, 67, 73, 67, 61, 57),
             (55, 59, 62, 67, 71, 67, 62, 59), (52, 59, 62, 67, 71, 67, 62, 59), (52, 55, 60, 64, 71, 64, 60, 55), (52, 57, 62, 67, 69, 67, 62, 57),
-            *((54, 59, 62, 66, 71, 66, 62, 59), (55, 59, 62, 67, 71, 67, 62, 59), (52, 57, 62, 64, 69, 64, 62, 57))[3-rest:],
-            (54, 57, 62, 69, 74, 69, 62, 57), (55, 59, 62, 69, 71, 69, 62, 59), (52, 55, 62, 66, 71, 66, 62, 55), (52, 57, 62, 64, 69, 64, 62, 0)]
-    all_ = 12+rest                                          # the bar where everybody comes in
-    full, quiet = (4, 5, 6, 7, all_), range(12, all_)
+            (54, 57, 62, 69, 74, 69, 62, 57), (55, 59, 62, 69, 71, 69, 62, 59), (50, 57, 62, 66, 69, 66, 62, 57), (52, 57, 62, 64, 69, 64, 62, 0)]
+    all_ = 12                                               # the bar where everybody comes in
+    full = 4, 5, 6, 7, all_
     for b, notes in enumerate(harmony):
         q = 8*b
         chord(p, q, notes[:4] if b < 4 else notes, level[b], 8.1, (level[min(len(level)-1, b+1)]-level[b])*1.2, soft=b not in full, late=.03, slur=b > 0, space=.9, release=.5)
@@ -879,8 +941,8 @@ def names(s):
         p.note("cello" if b in full else "cello-p", q+.05, root+12 if root < 40 else root, level[b]+3.5, 8., slope=1, slur=b > 0, release=.5, space=.8)
         p.note("viola" if b in full else "viola-p", q+.05, notes[2], level[b]+2.5, 8., slope=1.5, slur=b > 0, release=.5, space=.85)
         # The piano keeps the time to itself at first: a left hand, two answers.
-        if b < 4 or b in (8, 9, *quiet) or b > all_:
-            soft = -2 if b > all_+1 else 0
+        if b < 4 or b in (8, 9) or b > all_:
+            soft = -2 if b > all_+2 else 1 if b == all_+2 else 0
             for off, n, d, db in ((0, notes[0], 6, 0), (2, flow[b][2], 3, -4), (3, flow[b][3], 4, -2.5), (5, flow[b][4], 3, -1.5), (6, flow[b][5], 2.5, -4)):
                 if n and not (b == all_+3 and off > 4):
                     g.felt(q+off+(.03 if off else 0), n, -25.5+db+soft, d, space=.5)
@@ -889,11 +951,11 @@ def names(s):
                 arch = 1.5*np.sin(np.pi*(j+.5)/8)+(1.2 if j == 0 else 0)-(1.2 if j % 2 else 0)
                 (g.note("harp", q+j+.02*np.sin(j*2.1+b), n, -32+arch, 1.9, seat=.35, space=.65) if (j+b) % 2 or b in (6, 7, all_) else None)
                 (g.felt(q+j, n, -28.5+arch, 2.2, space=.45) if (j+b) % 2 == 0 or b in (7, all_) else None)
-        if 2 <= b < all_+2 and b not in quiet:
+        if 2 <= b < all_+2:
             for off, n, d in ((0, notes[0], 1.5), (3, notes[1], .8), (4, notes[1], 1.2), (6, notes[0]+(12 if notes[0] < 38 else 0), 1.)):
                 if b in (*full, 10, 11, all_+1) or off in (0, 4):
                     p.note("cello-pizz", q+off, n if n >= 36 else n+12, -27.5-(2 if off else 0)+(1 if b in full else 0), d, release=.25)
-        if b in (3, *full, 11, all_+1, *quiet[2:]):
+        if b in (3, *full, 11, all_+1):
             v = 1. if b in full else -2
             kit_hand(p, q, "foot", -28+v, 7, 0., b, .4)
             if b in (*full, all_+1):
@@ -911,19 +973,13 @@ def names(s):
     # line listens to them, and answers.
     M = [(64, 55, 1.5), (65.5, 57, .5), (66, 59, 2), (68, 62, 4), (72, 67, 3), (75, 66, 1), (76, 64, 4),
          (80, 64, 3), (83, 62, 1), (84, 60, 2), (86, 59, 2), (88, 57, 4), (92, 62, 3), (95, 64, 1)]
-    address = scene("names")["source"]/beat
-    C = [(m+q, n, d) for q, n, d in ((96, 78, 5), (101, 76, 1), (102, 74, 2), (104, 83, 4), (108, 81, 3), (111, 78, max(3.2, address-m-112.2)))]
+    card = 112
+    assert abs(scene("names")["source"]/beat-card) < .6, "the last card comes on the first beat of a bar"
+    C = [(96, 78, 5), (101, 76, 1), (102, 74, 2), (104, 83, 4), (108, 81, 3), (111, 79, 1), (112, 78, 3.8)]
     red(r, A, -24, loud=.58, arc=((0, -1), (9, 1), (20, 0), (31, 1.5)), seed=921)
     red(r, B, -24.5, loud=.7, arc=((32, 0), (41, 1), (48, 2.5), (63, 2)), slides=(7,), seed=922)
     red(r, [(69.5, 74, 1.5), (71, 76, 1), (72, 83, 4), (76, 79, 4), (80, 76, 4), (84, 79, 2), (86, 76, 2), (88, 74, 4), (92, 73, 2), (94, 76, 1.8)], -27, loud=.5, arc=((69, -2), (76, 0), (95, 1.5)), seed=925)
-    if rest:                                                # down once more, and then up to all the others
-        breath_ = [(96, 74, 3), (99, 73, 1), (100, 71, 4), (104, 74, 2), (106, 71, 2), (108, 69, 4), (112, 66, 2), (114, 67, 2), (116, 69, 2), (118, 73, 1), (119, 76, 1)]
-        late = 24-m                                         # a shorter breath has only its end
-        red(r, [(q-late, n, d) for q, n, d in breath_ if q >= 96+late], -25, loud=.5, arc=((96, 0), (96+m-8, -1), (96+m, 2)), seed=926)
-        for k, (q, n) in enumerate(((98, 78), (98.5, 81), (102, 78), (102.5, 74), (106, 79), (110, 74), (110.5, 71), (114, 76))):
-            if q >= 96+late:
-                g.box(q-late, n+(12 if n < 80 else 0), -31, 1., 4., .3*(-1)**k, .95)
-    red(r, C, -25, loud=.75, arc=((m+96, 1), (m+104, 2.5), (m+114, -5)), seed=923)
+    red(r, C, -25, loud=.75, arc=((96, 1), (104, 2.5), (112, 1.5), (116, -5)), seed=923)
     sing_line(top_, "cello", [(q, n, d) for q, n, d in A if q >= 16], -31, octave=-12, space=.85, arc=((16, -4), (31, 1)))
     sing_line(top_, "cello", M, -26, space=.8, arc=((64, -1), (76, 1), (88, 0), (95, 2)))
     sing_line(top_, "cello", M, -30, space=.85, seat=.3, arc=((64, -1), (76, 1), (88, 0), (95, 2)))
@@ -931,7 +987,7 @@ def names(s):
     for name, octave, db in (("violin", 0, -26), ("violin", -12, -29), ("flute", 0, -35)):
         sing_line(top_, name, B, db, octave=octave, space=.86, arc=((32, -1.5), (48, 1.), (63, 1.5)), **({"seat": -.2} if octave else {}))
     for name, octave, db in (("violin", 0, -24.5), ("violin", -12, -27.5), ("flute", 0, -34), ("oboe", 0, -34)):
-        sing_line(top_, name, C, db, octave=octave, space=.88, arc=((m+96, 0), (m+104, .5), (m+108, -2), (m+114, -9)), **({"seat": -.2} if octave == -12 else {}))
+        sing_line(top_, name, C, db, octave=octave, space=.88, arc=((96, 0), (104, .5), (108, -1.5), (112, -1), (116, -9)), **({"seat": -.2} if octave == -12 else {}))
     # Each of the two films is remembered on its maker's card: a finger on a
     # glass, and a music box. They answer in the bars where the tune holds still.
     for k, (q, n) in enumerate(((21.5, 74), (22.5, 76), (23, 78), (25.5, 81), (27, 86))):
@@ -940,19 +996,25 @@ def names(s):
         g.box(q, n+12 if q > 45 else n, -28, .4, 2.6, -.3, .85, "musicbox")
     # Under it the five notes go on in the horns.
     sing_line(p, "horn-f", [(32, 50, 3), (35, 52, 1), (36, 54, 3), (39, 57, 5), (44, 62, 4), (48, 59, 4), (52, 55, 4), (56, 57, 4), (60, 61, 4),
-                            (m+96, 62, 8), (m+104, 59, 7)], -30.5, space=.95)
-    for q, v, d in ((48, (0, 55, 67, 79), 7.9), (56, (0, 57, 67, 76), 7.9), (m+88, (0, 57, 62, 74), 7.9), (m+96, (0, 57, 69, 78), 7.9), (m+104, (0, 59, 66, 74), 7.4)):
-        sing(p, q, v, d, {m+88: -36, m+104: -34}.get(q, -31.5), "oo" if q in (48, m+88, m+104) else "ah", "p" if q in (48, m+88, m+104) else "mf", 2 if q < m+96 else -3, "TAS" if q in (56, m+96, m+104) else "")
+                            (96, 62, 8), (104, 59, 8), (112, 57, 6)], -30.5, space=.95)
+    for q, v, d in ((48, (0, 55, 67, 79), 7.9), (56, (0, 57, 67, 76), 7.9), (88, (0, 57, 62, 74), 7.9), (96, (0, 57, 69, 78), 7.9), (104, (0, 59, 66, 74), 7.9), (card, (0, 57, 66, 74), 6)):
+        sing(p, q, v, d, {88: -36, 104: -34, card: -32.5}.get(q, -31.5), "oo" if q in (48, 88, 104) else "ah", "p" if q in (48, 88, 104) else "mf", 2 if q < 96 else -3, "TAS" if q in (56, 96, 104, card) else "")
     timpani(p, 32, 47, -30, 0)
-    timpani(p, m+96, 42, -27, 1)
-    roll(p, m+93.5, m+96, 45, -39, -30)
+    timpani(p, 96, 42, -27, 1)
+    roll(p, 93.5, 96, 45, -39, -30)
     p.swell(32, -39, .9)
-    p.swell(m+96, -33, .9)
-    # The address. One violin and a piano, and the phrase that is never finished:
+    p.swell(96, -33, .9)
+    # The last card says where all the news came from. It has the five notes with
+    # which the film began, on harp and bells.
+    timpani(p, card, 45, -28, 1)
+    p.swell(card, -35, .9)
+    for q, n in ((0, 74), (1, 76), (1.75, 78), (2.5, 81), (3, 86)):
+        g.note("harp", card+q, n-12, -27+.4*q, 4, seat=.3, space=.85)
+        g.box(card+q, n, -27+.4*q, .9, 5., .1, .9)
+    # Then one violin and a piano, and the phrase that is never finished:
     # its E is still there when the next morning begins, until the line is
     # back on the page.
-    turn = m+(118 if address-m < 116.5 else 119)
-    red(r, [(address, 67, turn-address), (turn, 66, m+120.-turn), (m+120, 62, 3.), (m+123, 64, 5.), (m+128, 64, 4.)], -24, loud=.56, arc=((m+115, 1), (m+122, 0), (m+127, -4), (m+129, -7), (m+132, -17)), seed=924)
+    red(r, [(116, 67, 2.), (118, 66, 2.), (120, 62, 3.), (123, 64, 5.), (128, 64, 4.)], -24, loud=.56, arc=((115, 1), (122, 0), (127, -4), (129, -7), (132, -17)), seed=924)
     # December's covers climb into the address, one after another.
     out = (66, 71, 69, 74, 71, 76, 74, 78, 76, 81, 78, 83, 81, 86, 83, 88, 90, 86, 88, 90, 93)
     climb = (scene("year")["last"]+scene("year")["lastWay"]-lasts["year"])/beat    # when the first of them is there

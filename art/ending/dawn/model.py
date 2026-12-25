@@ -106,9 +106,8 @@ def on_wall(x):
 def parts(upright=False):
     """All solids. He sits a little differently in the upright painting, from the hips down."""
     P={};put=lambda name,m,smooth=False:P.__setitem__(name,(m[0],m[1],smooth))
-    tall=3.;edge=[on_wall(-115)]+[p for p in back if p[0]>.3];n=len(edge)
+    tall=3.;edge=list(back);n=len(edge)
     v=np.concatenate([edge,np.array(edge)+up*tall]);v[:n,2]=-room['floor'];put('wall',(v,[(i,i+1,n+i+1,n+i) for i in range(n-1)]))
-    side=corner+np.array([0,-3.5,0]);put('side',(np.array([[corner[0],corner[1],-room['floor']],[side[0],side[1],-room['floor']],[side[0],side[1],tall],[corner[0],corner[1],tall]]),[(0,1,2,3)]))
     m=len(front);top=np.concatenate([back,front[::-1]]);low=top-up*room['board']
     # The top as a strip of quads between the two edges.
     v=np.concatenate([top,low]);N=len(top)
@@ -125,7 +124,9 @@ def parts(upright=False):
     h=L['head'];a,b=at(*h['top'],far),at(*h['mouth'],far);d=unit(b-a);lean=h['lean'];axis=unit(d*math.sqrt(1-lean*lean)-ahead*lean)
     size=np.linalg.norm(b-a)/math.sqrt(1-lean*lean);put('lamp head',lathe(a,axis,size,[(z,r*h['rim']*k) for z,r in h['profile']],48,False),True)
     put('lamp bulb',ball(a+axis*size*.72,24*k),True)
-    put('lamp knob',tube([on(157,432,L['thick']),on(157,432,L['thick'])+up*14*k],8*k))
+    # Its lever, as he left it at night: off.
+    p=on(*L['lever']['pivot'],L['thick']);l=depth(p)/f;tip=at(*L['lever']['tip'],l*f);rod=p-tip;size=np.linalg.norm(rod)
+    put('lamp lever',lathe(tip,rod/size,size,[(0,3.4*l),(.10,5.2*l),(.32,5.2*l),(1,2.2*l)],24),True);put('lamp collar',tube([p-up*3*l,p+up*l],9.5*l,24))
     # Monitor.
     M=room['monitor'];a,b=on(*M['foot'][0]),on(*M['foot'][1]);u=unit(b-a);v=np.array([-u[1],u[0],0.])
     if v[1]<0:v=-v
@@ -157,34 +158,35 @@ def parts(upright=False):
     for name,p in room['him'].items():put('him '+name,pillow(room['upright'].get(name,p['line']) if upright else p['line'],p['at'],p['thick']),True)
     return P
 def window(upright=False):
-    """The windows stand in the back wall, left of the lamp, as the landing has them. The right one is
-    where the paint has it, and right of it the wall of parts() goes on. The other is outside of every picture: its light lies on the page, on the
-    keys and on him, and the shadow of its post leaves the three dots one after the other.
-    Upright the page lies elsewhere, so the post stands elsewhere."""
-    w=room['windows'];P={};z0,z1,d,big,r=w['sill'],w['top'],w['deep'],9.,w['frame'];m,o=d*.5,d*.5+.025
-    put=lambda n,a0,b0,c0,a1,b1,c1:P.__setitem__('window '+n,block((a0,b0,c0),(a1,b1,c1)))
-    end=w['each'][0]['to'];put('wall low',-big,0,-big,end,d,z0);put('wall high',-big,0,z1,end,d,big)
-    for n,one in enumerate(w['each']):
-        lo,hi=one['from'],one['to'];n='%d '%n
-        if hi<end:put(n+'wall',hi,0,z0,end,d,z1)
-        end=lo
-        put(n+'frame 0',lo-.01,m,z0,lo+r,o,z1);put(n+'frame 1',hi-r,m,z0,hi+.01,o,z1);put(n+'frame 2',lo,m,z0-.01,hi,o,z0+r);put(n+'frame 3',lo,m,z1-r,hi,o,z1+.01)
-        for i,(c,b) in enumerate(one['up']):
-            if upright and c==w['each'][1]['up'][1][0]:c=room['upright']['post']
-            put(n+'bar up %d'%i,c-b/2,m+.004,z0,c+b/2,m+.018,z1)
-        for i,z in enumerate(one['across']):put(n+'bar across %d'%i,lo,m+.004,z-w['bar']/2,hi,m+.018,z+w['bar']/2)
-    put('wall end',-big,0,z0,end,d,z1)
+    """The right wall with its window: behind his back, as in the rest of the film. Low light finds its
+    way to the page only between his head and the monitor, so the window begins near the corner. The
+    lower bar across is as high as it is because its shadow lies on the three dots."""
+    w=room['window'];P={};z0,z1,d,r=w['sill'],w['top'],w['deep'],w['frame'];x=corner[0];m,o=x+d*.5,x+d*.5+.025;lo,hi=w['to'],w['from'];b,f=corner[1]+.3,-3.6
+    put=lambda n,y0,z0,x0,y1,z1,x1:P.__setitem__(n,block((x0,y0,z0),(x1,y1,z1)))
+    put('side low',f,-room['floor'],x,b,z0,x+d);put('side high',f,z1,x,b,3.,x+d);put('side near',f,z0,x,lo,z1,x+d);put('side far',hi,z0,x,b,z1,x+d)
+    put('window frame 0',lo-.01,z0,m,lo+r,z1,o);put('window frame 1',hi-r,z0,m,hi+.01,z1,o);put('window frame 2',lo,z0-.01,m,hi,z0+r,o);put('window frame 3',lo,z1-r,m,hi,z1+.01,o)
+    put('window sill',lo-.03,z0-.02,x-w['board'],hi+.03,z0+.002,m)
+    for i,(c,t) in enumerate(w['up']):put('window up %d'%i,c-t/2,z0,m+.004,c+t/2,z1,m+.018)
+    for i,(c,t) in enumerate(w['across']):
+        put('window across %d'%i,lo,c-t/2,m+.004,hi,c+t/2,m+.018)
     return P
-def sun(share):
-    """Where the sun stands in its short way: 0 as it comes in, 1 where it stays. Its cotangent goes
-    evenly, so a shadow goes evenly over the desk."""
-    s=room['sun'];(a,b),(c,d)=s['across'],s['height'];cot=lambda v:1/math.tan(math.radians(v))
-    return math.degrees(math.atan(1/(cot(a)+(cot(b)-cot(a))*share))),c+(d-c)*share
+def panes():
+    """Where one looks out, as the eye sees it: one shape for each pane."""
+    w=room['window'];m=corner[0]+w['deep']*.5;out=[]
+    cuts=lambda a,b,bars:list(zip([a]+[c+t/2 for c,t in sorted(bars)],[c-t/2 for c,t in sorted(bars)]+[b]))
+    for y0,y1 in cuts(w['to']+w['frame'],w['from']-w['frame'],w['up']):
+        for z0,z1 in cuts(w['sill']+w['frame'],w['top']-w['frame'],w['across']):out.append([seen((m,y,z)) for y,z in((y0,z0),(y1,z0),(y1,z1),(y0,z1))])
+    return out
+def sun(share,upright=False):
+    """Where the sun stands in its short way: 0 as it comes in, 1 where it stays. The cotangent of its
+    height goes evenly, so the shadow of a bar goes evenly over the desk."""
+    s=room['sun'];(a,b),(c,d)=s['across'],s['height']['tall' if upright else 'wide'];cot=lambda v:1/math.tan(math.radians(v))
+    return a+(b-a)*share,math.degrees(math.atan(1/(cot(c)+(cot(d)-cot(c))*share)))
 def towards(across,height):
-    """The way the light flies. across: degrees between it and the back wall, less than 0 away from it
-    into the room; height: the sun over the horizon."""
+    """The way the light flies. across: how far it comes from the corner's side, in degrees from the
+    back wall; height: the sun over the horizon."""
     a=math.radians(across);e=math.radians(height)
-    return np.array([math.cos(a)*math.cos(e),math.sin(a)*math.cos(e),-math.sin(e)])
+    return np.array([-math.cos(a)*math.cos(e),-math.sin(a)*math.cos(e),-math.sin(e)])
 if __name__=='__main__':
     print('wall away',round(away,3),'corner',np.round(corner,3))
     for x,y in room['back']:print(x,y,np.round(on(x,y),3))

@@ -31,10 +31,6 @@ test.after(()=>{ending.dispose();return server.close()})
 const load=path=>server.ssrLoadModule('/src/'+path)
 const {shown,afresh,waiting,onceMore}=await load('overture/kept.ts'),{need}=await load('overture/stream.ts')
 const {Ending}=await load('ending/reel.ts'),{length,start,landing,duration}=await load('ending/timing.ts'),{player}=await load('previously/player.ts'),{lead}=await load('previously/times.json')
-// The old closing scene does not come back whole: it can be built twice at once, and gives up when
-// it is refused. The new one, which is about to replace it, does, and takes this line with it,
-// and the word about ending/landing in `seen`.
-const old=t=>t-lead>=start&&t-lead<start+landing
 let shows=0
 shown(()=>{shows++})
 // Like the player.
@@ -72,7 +68,7 @@ const settled=async(t,enough=()=>false)=>{
 }
 // compile() and proof() in shaders.ts draw on purpose before there is anything to see. A strip
 // that was on its way to the card belongs to a scene that is thrown away.
-const seen=f=>!/[ .](proof|compile) \(| strip \(.*send\.ts|\/ending\/landing\/index\.ts/.test(f.seen)
+const seen=f=>!/[ .](proof|compile) \(| strip \(.*send\.ts/.test(f.seen)
 
 // Right after a stop the browser may refuse new graphics: the next `refuse` times it does. Whoever
 // was refused is noted with the moment.
@@ -92,7 +88,6 @@ const again=async t=>{for(let was=-1;was!==shows;){was=shows;await ready(t);atte
 test('after a stop of the graphics process every moment of the film is whole again',async()=>{
   const dark=[],other=[];let n=0
   for(let t=+FROM;t<(+TO||asked.length);t+=+STEP,n++){
-    if(old(t+.03))continue
     during(t.toFixed(2))
     await ready(t);frame(t);await rest();await ready(t+.03)
     // As it is when the film has played up to here: the neighbours stand as well.

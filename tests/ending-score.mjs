@@ -21,7 +21,7 @@ const open=Object.fromEntries([...readFileSync('src/ending/open/index.ts','utf8'
 const hit=(station,t)=>cues.stations[station].hits.some(h=>Math.abs(h.t-t)<.021)
 
 test('the score runs on the clock of the ending',()=>{
-  assert.equal(cues.duration,duration)
+  assert.ok(Math.abs(cues.duration-duration)<.0001)
   assert.deepEqual(Object.keys(cues.stations),['landing',...Object.keys(at)])
   assert.equal(cues.stations.landing.lasts,landing)
   assert.ok(Math.abs(landing+credits-duration)<.0001)
@@ -43,10 +43,28 @@ test('the notes and sounds of the landing and the morning lie on the picture',()
   near(heard('tap'),room.wood,.012)
   near(heard('dot'),room.dots,.005)
   near(heard('the dot grows'),room.circles.map(c=>c[0]),.005)
-  near(heard('the stool lands'),room.scoot.map(h=>h.end),.005)
-  near(heard('lamp'),[room.lampOff,room.lampOn],.005)
+  near(heard('the stool slides'),room.scoot.map(h=>h.start),.005)
+  near(heard('the stool stands'),room.scoot.map(h=>h.end),.005)
+  const [push,turn]=room.scoot
+  near(heard('his paw takes the edge'),[push.takes],.005)
+  near(heard('his paw lands on the desk'),[push.home],.005)
+  near(heard('his paw pushes off'),room.pushes,.005)
+  near(heard('the seat turns'),[turn.turn.start],.005)
+  near(heard('his paw on the sill'),room.sill,.005)
+  near(heard('he pulls the stool up'),[room.pulls[0]],.005)
+  near(heard('the page turns'),[room.leaf.lift],.03)
+  near(heard('he smooths it'),[room.leaf.smooths[0]],.005)
+  near(heard('his paw holds the pad'),[room.paws.holds[0]],.005)
+  near(heard('pencil down'),[room.laid[1]],.005)
+  near(heard('point on paper'),room.paper,.005)
+  near(heard('lamp'),[room.lampOff],.005)
+  near(heard('the set falls asleep'),[room.lampOff],.02)
+  near(heard('his paw meets the lever'),[room.press.touches],.005)
   // A burst is light and bang at once. The recording begins 5 ms before its crack.
   near(heard('firework'),room.flashes.map(f=>f.at),.006)
+  // Each rocket begins so softly that it is noticed when his ears turn to it.
+  near(heard('a rocket goes up'),room.flashes.map(f=>f.whistle-.08),.18)
+  assert.ok(room.flashes.every(f=>f.x>.3),'the window is on the right')
 })
 
 test('the great moments between them lie on the picture too',()=>{

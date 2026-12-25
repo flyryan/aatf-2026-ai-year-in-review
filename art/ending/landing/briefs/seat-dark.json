@@ -1,0 +1,9 @@
+{
+ "prompt": "Use: a relit cel of one prop of a hand-inked 2D animated feature film: a wooden stool. Reference 1 is the finished cel in warm lamp light. The lamp has just been switched off.\n\nGive back EXACTLY the drawing of reference 1, line for line, at the same place and size: the same seat, legs, cross-bars and grain. ONLY THE LIGHT CHANGES: no warm light anywhere, dark quiet night shade, the wood a dark dull red-brown; only from the RIGHT a cool pale blue light from a window: a soft thin edge along the right-hand side of the seat and of the legs.\n\nBackground: true transparent alpha everywhere, also between the legs. No animal, no person, no floor, no shadow, no glow, no text, no border.",
+ "refs": [
+  "working/ending/build/landing/masters/seat-alone-1.png"
+ ],
+ "ratio": "1:1",
+ "resolution": "2K",
+ "transparent": true
+}

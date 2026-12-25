@@ -5,10 +5,13 @@ import {pictures as dawn} from './dawn/edition.ts'
 const numbered=(name:string,n:number)=>Array.from({length:n},(_,i)=>name+(i+1))
 const many=(folder:string,names:readonly string[],type='webp')=>names.map(n=>'ending/'+folder+'/'+n+'.'+type)
 export const files={
-  landing:many('landing',['long','sweep','night','shade','glass','near','tail',...['write','press'].map(n=>'cast-'+n),
-    ...['lid','crouch','hop','write','press','press-night','back','back-night'].map(n=>'sit-'+n),'him','window','key','tap-back','tap-arm','panes','eyes','lids','eye-map','parts','shadow']),
+  landing:[...many('landing',['room','room-night','sky','above','floor','lever','near','desk',
+    'paw-left','paw-right','arm-pencil','slides','pulls','pulls-2','returns',
+    ...['room','him','key','parts','eyes','lids','eye-map','glint','shade','panes'].map(n=>'close-'+n),'k-keys-night']),
+    // How the paintings of him are bent while he moves.
+    ...many('landing',['slides','pulls','returns'],'bin')],
   open:many('open',[...Array.from({length:12},(_,i)=>'m'+String(i+1).padStart(2,'0')),
-    ...['wide','tall'].flatMap(k=>['board','him','lamp','light','page','table','through','tube','wall','wax','ink'].map(n=>k+'-'+n))]),
+    ...['wide','tall'].flatMap(k=>['board','him','lamp','light','page','table','leaf','tube','wall','wax','ink'].map(n=>k+'-'+n))]),
   snow:many('snow',['study','sit','first-room','keys','monitor','plate','gold','first-keys','first-skunky']),
   pool:[...many('pool',['plan'],'bin'),...many('pool',['first','study-2','study-3','study-4'])],
   music:[...many('music',['lines'],'bin'),...many('music',['skyline'])],

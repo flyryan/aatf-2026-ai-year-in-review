@@ -1,0 +1,9 @@
+{
+ "prompt": "Use: the lighting pass of a cel in a hand-inked 2D animated film. Reference 1 is the finished drawing. Give back the SAME drawing with ONE change: the light. The room is almost dark now. One single strong soft WHITE light comes from the upper RIGHT, from the night sky he looks at. It falls on the front of the muzzle, the nose, the forehead, the front of the quiff, the right rim of the near ear, the front of the bandana, the bit of chest beside it, the top of the shoulder, the tops of both forearms and both paws, and the right side of the tail's white stripe, with clean painted light shapes. What is turned away on the left sinks into deep blue-black shadow: the back of the head, the back, the underside of the arm, the left side of the tail. The light is neutral white, no warm and no coloured light.\n\nEverything else is untouched, line for line, at the same size and in the same place: pose, head, eye, nose, mouth, cheeks, quiff, ears, bandana, arms, paws, back, tail with its broad white stripe, circuit traces, outline weight. The straight cut at the bottom stays. Same framing, same scale, same margins, same true transparent alpha around him. No shadow on the ground, no glow or haze around him, no text, no border, no new detail.",
+ "refs": [
+  "working/ending/build/landing/masters/close-him.png"
+ ],
+ "ratio": "1:1",
+ "resolution": "2K",
+ "transparent": true
+}

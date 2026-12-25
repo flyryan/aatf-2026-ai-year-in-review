@@ -1,12 +1,18 @@
 import {type C,ease,mix} from '../../overture/paint.ts'
 import {rand,sat} from '../../stage/math.ts'
 import {Glass,type Texture} from '../../glass/glass.ts'
-import {brightness,cues,flashes,tones,type Flash} from './times.ts'
+import {brightness,burns,cues,flashes,seen,snowing,tones,type Flash} from './times.ts'
+import {blankOn,type Good} from './supply.ts'
 
-// Skunky at the window. The room is dark, the city is far away, and what
-// lights him comes from the sky.
-export type WindowArt=Record<'night'|'him'|'lit'|'eyes'|'lids'|'eyeMap'|'panes'|'parts',HTMLImageElement>
+// Skunky at the window. The room is dark, the city is far away, and what lights him
+// comes from the sky. In his square he looks to the right and lies with both arms on
+// the sill; the room is one picture with him, so both get closer together.
+const art={him:'close-him',key:'close-key',parts:'close-parts',eyes:'close-eyes',lids:'close-lids',eyeMap:'close-eye-map',glint:'close-glint',shade:'close-shade',night:'close-room',panes:'close-panes'} as const
+type Name=keyof typeof art
+export const windowFiles=Object.fromEntries(Object.values(art).map(v=>[v,'ending/landing/'+v+'.webp'])) as Record<typeof art[Name],string>
 type Box={x:number,y:number,s:number}
+// Where the room's square lies in his: its left upper corner, and how much larger it is.
+const around={x:-.10,y:-.787,s:1.85} as const
 
 const common=/* glsl */`#version 300 es
 precision highp float;
@@ -17,12 +23,11 @@ float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(ha
 float cloud(vec2 p){return noise(p)*.55+noise(p*2.1+7.3)*.28+noise(p*4.3+1.7)*.17;}
 `
 const city=common+/* glsl */`
-uniform sampler2D night,panes;uniform float time,snow;uniform vec4 haze[4];
+uniform sampler2D night,panes,shade;uniform vec3 place;uniform float time,snow;uniform vec4 haze[4];
 void main(){
   vec2 px=vec2(uv.x,1.-uv.y)*frame,p=(px-room.xy)/room.z;
   vec3 c=texture(night,p).rgb;
-  float below=smoothstep(.985,1.06,p.y),glass=texture(panes,p).r,open=texture(panes,p).g;
-  c*=1.-.75*below;
+  float glass=texture(panes,p).r,open=texture(panes,p).g;
   float town=open*(1.-glass),l=dot(c,vec3(.3,.59,.11));
   // Snow and wet roofs: painted light and cool, and only down there.
   float snowy=town*smoothstep(.27,.60,l)*smoothstep(-.02,.08,c.b-c.r);
@@ -47,12 +52,13 @@ void main(){
     // Frame, sill and wall inside: an edge of colour on the window's side.
     c+=c*glow[i].rgb*(1.-open)*(.10+1.5*exp(-r*2.4))*1.6;
   }
-  c*=mix(.42,1.,open);
   c+=sky*open;
+  // Where he lies on it, the sill is dark.
+  vec2 on=(px-place.xy)/place.z;c*=1.-.72*texture(shade,on).r*step(0.,on.x)*step(on.x,1.)*step(on.y,1.)*step(0.,on.y);
   // First flakes, small and far, then a few near the pane.
   if(snow>0.)for(int i=0;i<4;i++){
     float z=1.+float(i)*.62,k=float(i)*17.3;
-    vec2 q=vec2(px.x/frame.y+.03*sin(time*.6+k)-.012*time/z,px.y/frame.y-time*(.052+.018*float(i)))*(19./z)+k;
+    vec2 q=vec2(px.x/frame.y+.03*sin(time*.6+k)+.012*time/z,px.y/frame.y-time*(.052+.018*float(i)))*(19./z)+k;
     vec2 id=floor(q),f=fract(q)-.5,o=vec2(hash(id+k),hash(id+k+9.))-.5;
     float on=step(1.-.34*snow,hash(id+3.7)),r=.045+.05*hash(id+5.);
     c+=(vec3(.34,.42,.58)+light*.7)*on*smoothstep(r,r*.25,length(f-o*.7))*open*.62;
@@ -133,9 +139,9 @@ void main(){
 }`
 
 const skunk=common+/* glsl */`
-uniform sampler2D him,key,eyes,lids,eyeMap,panes,parts;
-uniform vec3 place;uniform vec4 pose;uniform vec4 pose2;uniform vec2 iris;uniform float blink,mirror,strength;
-const vec4 cut=vec4(.21875,.234375,.421875,.4453125);
+uniform sampler2D him,key,eyes,lids,eyeMap,glint,parts;
+uniform vec3 place;uniform vec4 pose;uniform vec4 pose2;uniform vec2 iris;uniform float blink;
+const vec4 cut=vec4(.546875,.2578125,.72265625,.4375);
 vec2 turn(vec2 p,vec2 c,float a,float w){a*=w;vec2 d=p-c;float s=sin(a),k=cos(a);return c+vec2(k*d.x-s*d.y,s*d.x+k*d.y);}
 float box(vec2 p,vec2 c,vec2 r){vec2 d=(p-c)/r;return 1.-smoothstep(.55,1.,length(d));}
 // From a place in the frame back to the painting: each part by its own weight.
@@ -143,15 +149,15 @@ vec2 back(vec2 p){
   float breath=pose.x,nod=pose.y,tail=pose.z,quiff=pose.w,ear=pose2.x,scarf=pose2.y,lean=pose2.z;
   vec3 w=texture(parts,p).rgb;                      // head, near ear, tail
   float ends=texture(key,p).b;
-  p=turn(p,vec2(.70,.90),-tail,w.b);
-  float up=smoothstep(.92,.52,p.y)*(1.-.8*w.b);
-  p.y+=breath*.0058*up;p.x+=(p.x-.42)*-breath*.011*box(p,vec2(.40,.74),vec2(.26,.20));
-  p.x-=lean*up;
-  p=turn(p,vec2(.47,.56),-nod,w.r);
-  p=turn(p,vec2(.525,.325),-ear,w.g);
-  float top=smoothstep(.215,.09,p.y)*smoothstep(.20,.27,p.x)*(1.-smoothstep(.49,.53,p.x));
-  p.x-=quiff*top*.020;p.y-=abs(quiff)*top*.003;
-  p.y-=scarf*.011*ends;p.x-=scarf*.003*ends;
+  p=turn(p,vec2(.3178,.8165),tail,w.b);
+  float up=smoothstep(.8332,.4993,p.y)*(1.-.8*w.b);
+  p.y+=breath*.0048*up;p.x-=(p.x-.5516)*breath*.011*box(p,vec2(.5683,.6830),vec2(.217,.167));
+  p.x+=lean*up;
+  p=turn(p,vec2(.5098,.5327),nod,w.r);
+  p=turn(p,vec2(.4639,.3365),ear,w.g);
+  float top=smoothstep(.2447,.1403,p.y)*(1.-smoothstep(.6768,.7352,p.x))*smoothstep(.4598,.4932,p.x);
+  p.x+=quiff*top*.0167;p.y-=abs(quiff)*top*.0025;
+  p.y-=scarf*.0092*ends;p.x+=scarf*.0025*ends;
   return p;
 }
 vec4 skin(vec2 q){
@@ -164,21 +170,13 @@ vec4 skin(vec2 q){
     vec3 white=textureGrad(eyes,e,ex,ey).rgb,o=c.rgb;
     vec2 s=e-iris*grow;vec4 n=textureGrad(eyeMap,s,ex,ey);
     vec3 painted=textureGrad(him,q-iris,qx,qy).rgb;
-    // At night his irises are nearly black, but for the fine line of gold.
-    painted*=mix(.50,1.,smoothstep(.52,.80,max(painted.r,max(painted.g,painted.b))));
     // What the lid covered of the iris is dark.
     painted=mix(vec3(.10,.045,.02),painted,smoothstep(.35,.9,n.r));
     vec3 open=mix(white,painted,n.g);
-    // Fireworks in his eyes.
-    for(int i=0;i<4;i++){
-      vec2 g=q-iris-vec2(.3045,.334)-vec2((from[i].x/frame.x-.25)*.03,-.001);
-      float ring=length(g)*150.,rays=pow(abs(cos(atan(g.y,g.x)*4.5+from[i].z*.2)),9.),wide1=min(1.,from[i].z*2.2+.15);
-      open+=(glow[i].rgb*1.25+.2*glow[i].a)*n.g*(exp(-ring*ring*3.2)+.85*rays*smoothstep(1.25*wide1,.75*wide1,ring)*smoothstep(.1,.5,ring)+.10*exp(-ring*ring*.5));
-    }
     float inside=smoothstep(.25,.75,m.r);
     vec3 eye=mix(mix(o,white,smoothstep(.0,.5,m.g)*(1.-inside)),open,inside);
     // The lid comes down over it.
-    vec2 l=(q-vec2(.321,.349))/vec2(.044,.0385);float line=mix(-1.25,1.02,min(1.,blink*1.08))+.30*l.x*l.x*(1.-blink*1.6);
+    vec2 l=(q-vec2(.6342,.3566))/vec2(.0367,.0321);float line=mix(-1.25,1.02,min(1.,blink*1.08))+.30*l.x*l.x*(1.-blink*1.6);
     vec3 shut=textureGrad(lids,e,ex,ey).rgb,fold=mix(shut,textureGrad(lids,e-vec2(0.,(blink<.9?.02:0.)),ex,ey).rgb,.5);
     float covered=smoothstep(.07,-.07,l.y-line)*inside;
     vec3 falling=mix(eye,fold,covered);
@@ -187,100 +185,106 @@ vec4 skin(vec2 q){
   }
   return c;
 }
+// The window and the bursts, as they stand in his eye. They go with the iris.
+vec3 shines(vec2 q){
+  vec2 grow=1./(cut.zw-cut.xy),e=(q-cut.xy)*grow,s=e-iris*grow,sx=dFdx(q)*grow,sy=dFdy(q)*grow;vec3 sum=vec3(0.);
+  if(all(greaterThan(e,vec2(0.)))&&all(lessThan(e,vec2(1.)))){
+    float seen=smoothstep(.25,.75,textureGrad(eyeMap,e,sx,sy).r)*(1.-smoothstep(.12,.5,blink)),pane=textureGrad(glint,s,sx,sy).g;
+    const vec2 C=(vec2(.6480,.3440)-cut.xy)/(cut.zw-cut.xy);
+    for(int i=0;i<4;i++){
+      if(glow[i].a<=0.)continue;
+      float wide1=min(1.,from[i].z*2.4+.22),star=textureGrad(glint,C+(s-C)/wide1,sx/wide1,sy/wide1).r;
+      sum+=pane*glow[i].rgb*.16+star*(glow[i].rgb+.35*glow[i].a);
+    }
+    sum*=seen;
+  }
+  return sum;
+}
+const mat3 cold=mat3(.474,.003,.077,.166,.679,.082,-.029,-.008,.626);
 void main(){
   vec2 px=vec2(uv.x,1.-uv.y)*frame,p=(px-place.xy)/place.z;
-  if(mirror>.5)p.x=1.-p.x;
   if(p.x<-.02||p.x>1.02||p.y<-.02||p.y>1.02){color=vec4(0.);return;}
   vec2 q=back(p);
-  vec3 light=vec3(0.);float edge=0.;
-  for(int i=0;i<4;i++)light+=glow[i].rgb;
-  if(mirror>.5){
-    // Only a breath of him on the pane.
-    vec4 c=texture(him,q,2.);float k=texture(key,q).r;
-    // It blinks when he does.
-    vec2 grow=1./(cut.zw-cut.xy),e=(q-cut.xy)*grow,ex=dFdx(q)*grow,ey=dFdy(q)*grow;
-    if(all(greaterThan(e,vec2(0.)))&&all(lessThan(e,vec2(1.))))c.rgb=mix(c.rgb,textureGrad(lids,e,ex*2.,ey*2.).rgb,textureGrad(eyeMap,e,ex,ey).b*smoothstep(.25,.85,blink));
-    vec2 r=(px-room.xy)/room.z;
-    color=vec4(c.rgb*(vec3(.30,.38,.52)+light*k*1.5)*strength*texture(panes,r).g,0.);return;
-  }
-  vec4 c=skin(q);vec2 pass=texture(key,q).rg;float k=pass.r,edge1=pass.g;
+  vec4 c=skin(q);vec2 pass=texture(key,q).rg;float k=pass.r,rim=pass.g;
   if(q.x<0.||q.x>1.||q.y<0.||q.y>1.)c.a=0.;
-  float power=dot(light,vec3(.3,.5,.2));
-  // White fur stays white and black stays black: over the forms goes only a
-  // breath of the colour, all of it sits on the edges towards the window.
-  // The key drawing already lets the light fall off over him. His tail keeps
-  // its white stripe in any light.
-  float side=smoothstep(1.15,.30,q.x+.10*q.y);
-  vec3 calm=vec3(.275,.325,.445)*(.56+.44*k)*(.72+.28*side);
-  vec3 pale=mix(vec3(power),light,.66);
-  vec3 lit=c.rgb*(calm+pale*pow(k,1.6)*side*1.02);
-  lit+=(light*1.18+vec3(power)*.18)*edge1*(.45+.55*c.rgb/max(.25,max(c.r,max(c.g,c.b))));
-  lit+=vec3(.16,.22,.36)*edge1*.56;
+  // The night on him, and over it the colour of every burst: on all that looks to the
+  // window, and most of all on his edges there.
+  vec3 lit=vec3(0.);float bright=0.;
+  for(int i=0;i<4;i++){
+    float power=dot(glow[i].rgb,vec3(.3,.5,.2));bright+=power;
+    // Under gold his white stays white fur: a part of the blue that gold lacks.
+    vec3 on=glow[i].rgb;on.b+=.42*max(0.,min(on.r,on.g)-on.b);
+    lit+=c.rgb*on*pow(k,1.4)*.85+rim*(on*.8+.15*power);
+  }
+  // Against a burst the night is hardly there, or all colours would end in white.
+  lit+=((cold*c.rgb+vec3(0.,.007,.021))*(.70+.22*k)+rim*vec3(.24,.37,.50))*(1.-.36*min(1.,bright)*k);
+  lit+=shines(q);
+  lit=mix(lit,1.-.25*exp(min((.75-lit)*4.,vec3(0.))),step(vec3(.75),lit));
   // He sinks into the dark at the lower edge of the frame.
-  lit*=1.-.42*smoothstep(.74,.94,q.y);
-  color=vec4(1.-exp(-lit*1.42),1.)*c.a;
+  lit*=1.-.42*smoothstep(.683,.850,q.y);
+  color=vec4(lit,1.)*c.a;
 }`
 
+// Eyes shut, 0 to 1. The last time is before the largest burst, never in it.
+export function blinks(t:number){
+  let shut=0
+  for(const at of [cues.looksUp-.18,flashes[flashes.length-1].at-.56]){const u=(t-at)/.27;if(u>0&&u<1)shut=Math.max(shut,u<.36?ease(0,.36,u):1-ease(.48,1,u))}
+  return shut
+}
 export class Window{
   readonly programs=['city','star','skunk'] as const
-  private at={} as Record<keyof WindowArt,Texture>
+  private at={} as Partial<Record<Name,Texture>>
+  private clear?:Texture
   constructor(private glass:Glass){}
   compile(){
     this.glass.compile('city',city);this.glass.compile('star',star,starVertex);this.glass.compile('skunk',skunk)
   }
-  *prepare(art:WindowArt){
-    for(const name of ['night','him','lit','eyes','lids','eyeMap','panes','parts'] as const)this.at[name]=yield* this.glass.send(art[name])
+  goods(pictures:Record<string,HTMLImageElement>):Good[]{
+    const {glass,at}=this;this.clear=blankOn(glass)
+    return (Object.keys(art) as Name[]).map(name=>({uses:[[cues.close,cues.back]] as const,lead:6,*bring(){at[name]=yield* glass.send(pictures[art[name]])},drop(){glass.gl.deleteTexture(at[name]?.texture??null);delete at[name]}}))
   }
+  // He stands on the lower edge, and the painted room has to reach the upper one.
   private shot(w:number,h:number,t:number){
-    const phone=w/h<1.01,u=(t-cues.window)/(cues.lampOn-cues.window),push=ease(-.4,1.3,u)
-    let him:Box,room:Box
-    if(phone){
-      const s=w*1.2,k=1+.045*push
-      him={s:s*k,x:w*.52-s*k*.46,y:h*1.002-s*k*.875}
-      const S=Math.max(h*1.02,w*2.1),K=1+.018*push
-      room={s:S*K,x:w*.5-S*K*.40,y:h*.545-S*K*.70}
-    }else{
-      const s=Math.min(h*1.17,w*.76),k=1+.04*push
-      him={s:s*k,x:Math.min(w*.655,w-s*.50)-s*k*.50,y:h*1.004-s*k*.875}
-      const S=Math.max(w*1.03,h*1.62),K=1+.014*push
-      room={s:S*K,x:w*.485-S*K*.487,y:h*.80-S*K*.70}
-    }
-    return {phone,him,room}
+    const a=w/h,phone=a<1.01,push=1+.045*ease(-.4,1.3,(t-cues.close)/(cues.back-cues.close))
+    const s=(phone?Math.max(1.10*w,h/1.6):Math.min(1.278*h,.908*w)),tall=sat((h/w-1.6)/.57)
+    const x=phone?-w*mix(.08,.24,tall):a<16/9?-.058*w*(16/9-a)/.445:.077*w*Math.min(1.4,(a-16/9)/.382)
+    // Closer to his eye.
+    const eye=x+.6*s,S=s*push,him:Box={s:S,x:eye-.6*S,y:h-.835*S},aside=phone?.20:0
+    return {phone,him,room:{s:S*around.s,x:him.x+(around.x-aside)*S,y:him.y+around.y*S} as Box,right:(w-him.x+(aside-around.x)*S)/(S*around.s)}
   }
-  // Where a burst stands: over the roofs, beside his head.
-  private sky(f:Flash,w:number,h:number,room:Box,phone:boolean){
-    const wide=[[.30,.45],[.30,.45],[.30,.45],[.32,.45],[.315,.405],[.235,.43],[.295,.385]],tall=[[.4,.4],[.4,.4],[.4,.4],[.36,.42],[.35,.385],[.265,.41],[.338,.37]]
+  // Where a burst stands: over the roofs, before his nose.
+  private sky(f:Flash,h:number,{room,right,phone}:{room:Box,right:number,phone:boolean}){
+    const wide=[[.60,.56],[.60,.56],[.60,.55],[.580,.555],[.660,.575],[.625,.555]],tall=[[.57,.26],[.57,.26],[.57,.25],[.555,.27],[.625,.31],[.580,.25]]
     const [x,high]=(phone?tall:wide)[flashes.indexOf(f)]
-    return [(room.x+room.s*x)/h,(room.y+room.s*high)/h] as const
+    return [(room.x+room.s*Math.min(x,right-.07))/h,(room.y+room.s*high)/h] as const
   }
   private reach=(f:Flash,phone:boolean)=>(phone?.135:.225)*(.45+.55*f.size)
   draw(c:C,w:number,h:number,t:number,low:boolean){
     const glass=this.glass,scale=Math.min(1,2200/Math.max(w,h)),W=Math.round(w*scale),H=Math.round(h*scale)
     glass.size(W,H)
-    const {phone,him,room}=this.shot(w,h,t),T=this.at,frame=[w,h]
-    const now=flashes.map(f=>({f,v:brightness(f,t),age:t-f.at})).filter(s=>s.age>=0&&s.age<6).sort((a,b)=>a.age-b.age).slice(0,4)
+    const shot=this.shot(w,h,t),{phone,him,room}=shot,clear=this.clear!,frame=[w,h]
+    const T:Record<Name,Texture>={him:clear,key:clear,parts:clear,eyes:clear,lids:clear,eyeMap:clear,glint:clear,shade:clear,night:clear,panes:clear,...this.at}
+    // The willow is still on his face when the camera finds it, and goes out while he looks up.
+    const last=.6*(1-ease(cues.close,cues.close+.65,t))
+    const now=flashes.map(f=>({f,v:brightness(f,t)+(f.hold?last:0),age:seen(f,t)})).filter(s=>t>=s.f.at&&t-s.f.at<6+(s.f.hold??0)).sort((a,b)=>a.age-b.age).slice(0,4)
     const glow=new Array<number>(16).fill(0),from=new Array<number>(16).fill(0),haze=new Array<number>(16).fill(0)
     now.forEach(({f,v,age},i)=>{
-      const [x,y]=this.sky(f,w,h,room,phone),[r,g,b]=tones[f.color]
+      const [x,y]=this.sky(f,h,shot),[r,g,b]=tones[f.color]
       glow.splice(i*4,4,r*v,g*v,b*v,Math.max(v,1e-5))
       const hang=.27*f.size*ease(.2,.9,age)*Math.exp(-Math.max(0,age-.9)/2.6)*(1-ease(4.4,6,age))
-      haze.splice(i*4,4,mix(.52,r,.42),mix(.60,g,.42),mix(.86,b,.42),hang);from.splice(i*4,4,x*h,y*h,t-f.at,this.reach(f,phone))
+      haze.splice(i*4,4,mix(.52,r,.42),mix(.60,g,.42),mix(.86,b,.42),hang);from.splice(i*4,4,x*h,y*h,age,this.reach(f,phone))
     })
-    const shared={frame,room:[room.x,room.y,room.s],glow,from}
-    glass.use('city',{...shared,haze,night:T.night,panes:T.panes,time:t,snow:ease(38.6,42,t)});glass.fill()
+    const shared={frame,room:[room.x,room.y,room.s],place:[him.x,him.y,him.s],glow,from}
+    glass.use('city',{...shared,haze,night:T.night,panes:T.panes,shade:T.shade,time:t,snow:snowing(t)});glass.fill()
     for(const [i,f] of flashes.entries()){
       const age=t-f.at
-      if(age<-.95||age>4.8)continue
-      const [x,y]=this.sky(f,w,h,room,phone),size=this.reach(f,phone)
+      if(age<-.95||age>4.8+(f.hold??0))continue
+      const [x,y]=this.sky(f,h,shot),size=this.reach(f,phone)
       const kind=f.color==='gold'?1:f.color==='rose'?2:0,count=age<0?1:kind===1?Math.round(58+34*f.size):Math.round(70+22*f.size)
-      glass.use('star',{frame,room:shared.room,panes:T.panes,centre:[x,y],size,kind,seed:i*3.71+1,count,hue:sparks[f.color],age:age<0?age+.95:age+.05,rising:age<0?1:0,thin:w<h?.58:1})
+      glass.use('star',{frame,room:shared.room,panes:T.panes,centre:[x,y],size,kind,seed:i*3.71+1,count,hue:sparks[f.color],age:age<0?age+.95:burns(f,t)+.05,rising:age<0?1:0,thin:w<h?.58:1})
       glass.many(count*parts)
     }
-    const a=this.acting(t,low)
-    const body={...shared,him:T.him,key:T.lit,eyes:T.eyes,lids:T.lids,eyeMap:T.eyeMap,panes:T.panes,parts:T.parts,...a}
-    const echo=him.s*.6
-    glass.use('skunk',{...body,mirror:1,strength:.040,place:[(phone?w*.27:w*.235)-echo*.55,(phone?h*.42:h*.47)-echo*.3,echo]});glass.fill('add')
-    glass.use('skunk',{...body,mirror:0,strength:1,place:[him.x,him.y,him.s]});glass.fill('over')
+    glass.use('skunk',{...shared,him:T.him,key:T.key,eyes:T.eyes,lids:T.lids,eyeMap:T.eyeMap,glint:T.glint,parts:T.parts,...this.acting(t,low)});glass.fill('over')
     c.drawImage(glass.canvas,0,0,W,H,0,0,w,h)
   }
   private acting(t:number,low:boolean){
@@ -288,17 +292,16 @@ export class Window{
     // Every burst: ears first, then the eyes.
     let ear=0,start=0,side=0
     for(const f of flashes){
-      const age=t-f.at
-      if(age<0||age>3)continue
+      const age=seen(f,t)
+      if(t<f.at||age>3)continue
       ear+=f.size*Math.exp(-age*2.6)*Math.sin(Math.min(1,age/.16)*Math.PI*.5)
       start+=f.size*Math.exp(-age*3)*ease(0,.22,age)
       side+=f.x*ease(.12,.4,age)*(1-ease(1.5,2.6,age))
     }
-    const breath=Math.sin((t-35.2)*Math.PI*2/3.6)
+    const breath=Math.sin((t-cues.close)*Math.PI*2/3.6)
     // From the roofs up into the sky.
-    const iris=[mix(.0035,0,up)+.0014*side+.0005*Math.sin(t*1.9)*s,mix(.0135,0,up)+.0022*ready-.0010*start]
-    let blink=0
-    for(const at of [36.62,40.02]){const u=(t-at)/.27;if(u>0&&u<1)blink=Math.max(blink,u<.36?ease(0,.36,u):1-ease(.48,1,u))}
+    const iris=[mix(-.0029,0,up)+.0012*side+.0004*Math.sin(t*1.9)*s,mix(.0113,0,up)+.0018*ready-.0008*start]
+    const blink=blinks(t)
     return {
       pose:[breath*s,mix(-.062,0,up)-.012*ready+.006*breath*s+.006*start,.013*Math.sin(t*.93)*s+.005*Math.sin(t*2.3+1)*s,(.45*Math.sin(t*1.31)+.3*Math.sin(t*2.17+.6))*s+.5*start],
       pose2:[.050*ear+.014*Math.sin(t*.9+2)*s,(.5*Math.sin(t*1.43)+.3*Math.sin(t*2.9))*s,.004*up+.002*Math.sin(t*.6)*s,0],

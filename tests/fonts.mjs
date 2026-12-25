@@ -53,9 +53,7 @@ test('no scene draws a letter that the film’s own fonts lack',()=>{
   const scenes=readdirSync('src',{recursive:true}).filter(f=>f.endsWith('.ts')&&!/^(breakdown|content)\//.test(f))
   // The captions turn the non-breaking hyphen into a plain one as they draw.
   // The poem's ✨ is three stars of our own.
-  const handled={'october/captions.ts':'‑','september/captions.ts':'‑','september/copy.ts':'‑','overture/player.ts':'‑','october/sky/aurora.ts':'✨',
-    // Two letters of the credits, drawn. tests/ending-names.mjs proves that no font is asked for them.
-    'ending/year/glyphs.ts':'ʾệ'}
+  const handled={'october/captions.ts':'‑','september/captions.ts':'‑','september/copy.ts':'‑','overture/player.ts':'‑','october/sky/aurora.ts':'✨'}
   assert.ok(scenes.length>300)
   for(const f of scenes)assert.deepEqual(missing(strings(readFileSync('src/'+f,'utf8'))).filter(v=>!(handled[f]??'').includes(v)),[],f)
   for(const month of ['october','november','december'])

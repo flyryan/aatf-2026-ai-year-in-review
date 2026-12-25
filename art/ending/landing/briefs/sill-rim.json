@@ -1,9 +1,0 @@
-{
-  "prompt": "Use: a lighting pass for compositing in a hand-inked 2D animated film. Reference 1 is the finished drawing. Give back the SAME drawing. ONLY the light changes: rim light only. He sits in a completely dark room at night. The one light is a hard, bright, pure white light far away outside a window at the upper LEFT. It draws a narrow, crisp, glowing white edge along everything that faces the upper left: the top of the nose and the bridge of the muzzle, the forehead, the upper side of every tuft of the quiff, the left and top rim of the ear, the upper edges and folds of the red bandana, the left edge of the shoulder and arm, the tops of both paws and forearms, the upper left edge of the tail and its white fur. Everything else is nearly black: deep, quiet, neutral dark grey, forms just barely readable. The eye stays dark with one small sharp white reflection. Neutral white light, no colour tint, no glow or haze outside the figure.\n\nEverything else is untouched, line for line, at the same size and in the same place: pose, head, nose, mouth, cheeks, quiff, ears, bandana, arms, paws, tail with its broad white stripe, circuit traces, outline weight. Same framing, same scale, same margins, same true transparent alpha around him. No shadow on the ground, no glow around him, no text, no border, no new detail.",
-  "refs": [
-    "working/ending/build/landing/masters/sill-ear-4.png"
-  ],
-  "ratio": "1:1",
-  "resolution": "2K",
-  "transparent": true
-}

@@ -1,0 +1,9 @@
+{
+ "prompt": "Use: one prop of a hand-inked 2D animated feature film, a cut-out cel. Reference 1 is a finished cel: a skunk on a wooden stool.\n\nGive back ONLY THE STOOL, empty, without the skunk: exactly the same drawing at exactly the same place and size in the frame, the same round seat in dark red-brown wood, the same four short round legs with the same cross-bars, the same grain, the same ink outline, the same warm lamp light from the upper left. Where he sat, the round top of the seat is now complete: a full flat ellipse of the same wood with a quiet grain, its far edge drawn with the same ink line.\n\nBackground: true transparent alpha everywhere, also between the legs. No skunk, no tail, no fur, no floor, no shadow, no text, no border.",
+ "refs": [
+  "working/ending/build/landing/masters/k-tap-1.png"
+ ],
+ "ratio": "1:1",
+ "resolution": "2K",
+ "transparent": true
+}

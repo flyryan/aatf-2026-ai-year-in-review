@@ -1,0 +1,9 @@
+{
+ "prompt": "Use: one cut-out cel of a hand-inked 2D animated film: a cartoon skunk's RIGHT arm seen from straight above, lying level, the paw at the left, the arm running off the right border.\nReference 1 is the finished cel of the paw at rest. Paint another pose of the same paw, same place of the wrist, same size of the paw: it lies FLAT and smooths a sheet of paper. The three fingers are stretched out straight to the left, side by side, touching each other, in line with the forearm; the thumb lies closer to them, pointing to the left and a little down. The back of the paw is broad and flat.\n\nWhat stays to the pixel: the whole forearm from the small rings at the wrist to the right border, with its outline, tufts, fur, rims and circuit lines, at the same place and size.\nThe paw: exactly THREE short plump fingers and ONE thumb, no nails, no claws, no pads, no creases or wrinkles. We look at the BACK of the paw, never into the palm. Near-black charcoal fur as in the reference, thin warm highlights where they are now, a cold dark blue rim at the edges, near-black ink outline of even weight, a few small fur tufts at the edges.\n\nBackground: true transparent alpha everywhere, also in every gap between fingers. No desk, no paper, no cast shadow, no glow, no border, no text, no second arm.",
+ "refs": [
+  "working/ending/build/landing/guides/below-whole-right.png"
+ ],
+ "ratio": "21:9",
+ "resolution": "4K",
+ "transparent": true
+}

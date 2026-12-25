@@ -1,17 +1,18 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync,readdirSync} from 'node:fs'
-import {cards,plan,roll,sizes,turn,title,company,promise} from '../src/ending/names/cards.ts'
-import {onCards,parse,parts,recordists,spoken,typefaces,writers} from '../src/ending/names/roll.ts'
-import {rows} from '../src/ending/after/sources.ts'
+import {registerHooks} from 'node:module'
+import {above,cards,edges,modelAt,paintCard,plan,roll,sizes,sourceAt,turn,title,company,promise,unit} from '../src/ending/names/cards.ts'
+import {closing,course,onCards,parse,parts,place,said,stops} from '../src/ending/names/roll.ts'
+import {credits,field,rows,writers} from '../src/ending/after/sources.ts'
 import {all,apart,december,each,ending,long,made,minutes,pictures,seconds,span} from '../src/ending/year/numbers.ts'
 import {build} from '../src/ending/year/city.ts'
 import {address,days as statement,every,how,names,signs} from '../src/ending/year/signs.ts'
 import {clockAt,lengthAt} from '../src/ending/year/days.ts'
-import {drawn,sheet,stand} from '../src/ending/year/glyphs.ts'
 import {cue,lasts as year} from '../src/ending/year/time.ts'
 import {moment} from '../src/ending/world/moment.ts'
 import {lasts} from '../src/ending/timing.ts'
+import {releasePage} from '../tools/previously-film.mjs'
 
 const read=file=>JSON.parse(readFileSync(new URL('../'+file,import.meta.url),'utf8'))
 const recordings=read('src/ending/after/recordings.json'),town=read('src/ending/after/writers.json'),book=read('art/ending/year/windows.json')
@@ -49,17 +50,45 @@ test('Ryan’s own card is no louder than those of the two models, and still rea
 })
 
 // What the pictures show, as one long text each.
-const onScreen=[...cards.map(c=>[c.head?.role,c.head?.name,c.head?.by,...c.lines??[],...[...c.entries??[],...c.foot?[c.foot]:[]].flatMap(e=>[e.role,e.name,e.by]),c.badge?'AI News Daily, '+address:''].filter(Boolean).join(' ').replaceAll('|',' ')),...parts.map(spoken)].join('\n')
+const onScreen=[...cards.map(c=>[c.head?.role,c.head?.name,c.head?.by,...c.lines??[],...[...c.entries??[],...c.foot?[c.foot]:[]].flatMap(e=>[e.role,e.name,e.by]),c.badge?'AI News Daily, '+address:''].filter(Boolean).join(' ').replaceAll('|',' ')),...said].join('\n')
 
-test('Everything under Sources stands on the screen, word for word',()=>{
-  const rolled=new Map(parts.map(p=>[p.role,p]))
-  for(const [role,html] of rows){
+test('Every row of Sources has its credit on the screen',()=>{
+  const rolled=new Map(parts.map(p=>[p.role,p])),short=[]
+  for(const [role,html,less] of [...rows,field]){
     if(onCards.includes(role))continue
     const p=rolled.get(role);assert.ok(p,role+' is missing')
-    assert.equal(p.runs.map(r=>r.text).join('').replace(/\.$/,''),plain(html).replace(/\.$/,''),role)
+    assert.equal(p.runs.map(r=>r.text).join('').replace(/\.$/,''),plain(less??html).replace(/\.$/,''),role)
+    if(less)short.push(role)
   }
+  // All others stand there word for word, above all the voices, whose licence asks for it.
+  assert.deepEqual(short,['Typefaces','Drawn with'])
   assert.equal(parts.length,rows.length-onCards.length+1)
-  assert.ok(!/under Sources/i.test(onScreen),'nothing sends people to Sources')
+  assert.equal(parts.findIndex(p=>p.role===field[0]),parts.findIndex(p=>p.role==='Humpback whales')+1)
+})
+
+test('The last line of the roll says where all the names are, and is no row of Sources',()=>{
+  assert.equal(closing,'Every recording, work and typeface is named under Sources.')
+  assert.ok(!plain(credits).includes(closing)&&!parts.some(p=>p.runs.some(r=>/Sources/.test(r.text))))
+  for(const phone of [false,true]){
+    const {rows}=drawnOn(()=>{},place(phone)),first=rows.findLastIndex(r=>r.text==='Every'),line=rows.slice(first),before=rows.slice(0,first)
+    assert.equal(line.map(r=>r.text).join(' '),closing);assert.ok(line.every(r=>r.style==='text'),'quiet')
+    assert.equal(before.findLast(r=>r.style==='role').text,'Drawn with')
+    // Its distance is that of a new credit, and it has no heading.
+    const baseline=[...new Set(before.map(r=>r.y))],[a,b]=[before.findLast(r=>r.style==='role').y,baseline.filter(y=>y<before.findLast(r=>r.style==='role').y).at(-1)]
+    assert.ok(Math.abs(line[0].y-baseline.at(-1)-(a-b))<.01)
+  }
+  const words=read('src/ending/says.json').names;assert.equal(words.at(-2)[1],closing);assert.ok(words.at(-2)[0]<roll.to-2)
+})
+
+test('A short form leaves out the notice, and no name',()=>{
+  for(const [role,html,less] of rows)if(less){
+    const names=s=>[...s.matchAll(/<a [^>]*>(.*?)<\/a>/g)].map(m=>m[0]).filter(a=>!a.includes('openfontlicense'))
+    assert.deepEqual(names(less),names(html),role)
+  }
+  // Under Sources stands the notice of the very version that the film ships.
+  const drawn=plain(rows.find(([role])=>role==='Drawn with')[1]),notice=readFileSync(new URL('../node_modules/three/LICENSE',import.meta.url),'utf8').match(/Copyright © [\d-]+ three\.js authors/)[0].replace('-','–')
+  assert.ok(drawn.includes(notice),drawn)
+  assert.ok(!/©|Copyright|Open Font/.test(onScreen))
 })
 
 test('What stands on the cards agrees with Sources',()=>{
@@ -75,20 +104,39 @@ test('What stands on the cards agrees with Sources',()=>{
   assert.deepEqual(rest.filter(w=>!/^(December.*|June.*|Film|The|From)$/.test(w)),[],'a name in Sources that no card shows')
 })
 
-test('Nobody is missing: recordists, writers, typefaces',()=>{
-  const field=parts.find(p=>p.role==='Field recordings'),paper=parts.find(p=>p.lists.length===2)
-  for(const [,who] of recordings)for(const one of who.split(' and '))assert.ok(field.lists[0].names.includes(one),one)
-  assert.ok(spoken(field).includes(recordings.length+' recordings by '+new Set(recordings.map(r=>r[1])).size+' people'))
-  for(const [who] of town.writers)assert.ok(paper.lists[0].names.includes(who),who)
-  for(const [name] of town.fonts)assert.ok(paper.lists[1].names.includes(name),name)
-  for(const list of [recordists,writers,typefaces])assert.equal(new Set(list).size,list.length,'nobody twice')
-  for(const who of ['Wilkins','Seetharaman','Wahl','Pardo','thepok','NOAA’s Pacific Marine Environmental Laboratory','National Park Service','Biodiversity Heritage Library','Kokoro-82M','eSpeak NG','Natural Earth','three.js','Gotham','Work Sans','JetBrains Mono','Newsreader','Caveat','Anton','Barlow Condensed'])
+test('Nobody is missing: recordists, writers, typefaces',async()=>{
+  const items=html=>[...html.matchAll(/<li>(.*?)<\/li>/gs)].map(m=>plain(m[1]).replaceAll('&#39;',"'"))
+  const listed=items(credits)
+  for(const [title,who] of recordings)assert.ok(listed.includes(title+' by '+who),title+' by '+who)
+  assert.equal(listed.length,recordings.length)
+  assert.ok(plain(field[1]).startsWith(recordings.length+' recordings by '+new Set(recordings.map(r=>r[1])).size+' people'))
+  const works=new Set(town.writers.map(([who,work])=>who+'|'+work))
+  assert.equal(plain(rows.find(([role])=>role==='Handwriting in the paper town')[1]),`Quotations from ${works.size} works, in ${town.fonts.length} handwriting typefaces.`)
+  // The ending's own page opens the list there, the film's has all of them at the story.
+  let shown='',open
+  const before=globalThis.document,line={insertAdjacentHTML:(_,html)=>{shown+=html},after(){}},more={open:true,dataset:{},addEventListener:(_,go)=>{open=go},insertAdjacentHTML:(_,html)=>{shown+=html}}
+  globalThis.document={getElementById:()=>null,createElement:()=>more}
+  // The page's own import of the list says nothing of its kind. Vite needs no word for it, Node does.
+  const hooks=registerHooks({load:(url,context,next)=>next(url,url.endsWith('writers.json')?{...context,importAttributes:{type:'json'}}:context)})
+  try{writers({querySelector:()=>line});await open()
+    const own=items(shown);assert.equal(own.length,town.writers.length+town.fonts.length)
+    for(const [who,work] of town.writers)assert.ok(own.some(i=>i.startsWith(who+', '+work+', ')),who+', '+work)
+    for(const [name] of town.fonts)assert.ok(own.some(i=>i.startsWith(name+'. ')),name)
+    shown='';globalThis.document={getElementById:()=>({})};writers({querySelector:()=>line});assert.ok(shown.includes('href="#story-opus"'))
+  }finally{globalThis.document=before;hooks.deregister()}
+  const written=readFileSync(new URL('../december.html',import.meta.url),'utf8')
+  for(const [file,page] of [['december.html',written],['the released page',releasePage(written)]]){
+    const from=page.indexOf('id="story-opus"'),story=page.slice(from,page.indexOf('</section>',from)),there=items(story)
+    for(const [who,work] of town.writers)assert.ok(there.some(i=>i.includes(who)&&i.includes(work)),file+': '+who+', '+work)
+    for(const [name,,,url] of town.fonts)assert.ok(story.includes(`href="${url}">${name}</a>`),file+': '+name)
+  }
+  for(const who of ['Wilkins','Seetharaman','Wahl','Pardo','thepok','NOAA’s Pacific Marine Environmental Laboratory','National Park Service','Freesound','BigSoundBank','Biodiversity Heritage Library','Kokoro-82M','eSpeak NG','Natural Earth','three.js','Gotham','Hoefler&Co.','Work Sans','JetBrains Mono','Newsreader','Caveat','Anton','Barlow Condensed'])
     assert.ok(parts.some(p=>p.runs.some(r=>r.name&&r.text.includes(who))),who+' stands there as a name')
   assert.ok(onScreen.includes('CC BY 4.0')&&onScreen.includes('Modified: retuned, layered, sequenced and mixed for this film.'))
 })
 
-// tests/fonts.mjs reads the code. The names come from lists, so they are looked at here.
-test('Gotham has every letter of every name, but for the two that are drawn',()=>{
+// tests/fonts.mjs reads the code. The names come from a list, so they are looked at here.
+test('Gotham has every letter of every name',()=>{
   const file=readFileSync(new URL('../public/fonts/Gotham-Bold.otf',import.meta.url)),has=new Set()
   for(let i=0;i<file.readUInt16BE(4);i++)if(file.toString('latin1',12+16*i,16+16*i)==='cmap'){
     const b=file.subarray(file.readUInt32BE(20+16*i))
@@ -99,28 +147,87 @@ test('Gotham has every letter of every name, but for the two that are drawn',()=
     }
   }
   assert.equal(has.size,344)
-  const set=[...new Set([...recordists,...writers,...typefaces,...parts.flatMap(p=>p.runs.filter(r=>r.name).map(r=>r.text))].join('')+'·')]
-  assert.deepEqual(set.filter(c=>!has.has(c.codePointAt(0))).sort(),[...drawn].sort())
-  for(const c of drawn)assert.ok(has.has(stand(c).codePointAt(0)),c+' is put together from a letter that is there')
+  const set=[...new Set(parts.flatMap(p=>p.runs.filter(r=>r.name).map(r=>r.text)).join(''))]
+  assert.deepEqual(set.filter(c=>!has.has(c.codePointAt(0))),[])
   // The other two typefaces set only what every font of the film has.
-  for(const p of parts)for(const c of p.role+p.runs.filter(r=>!r.name).map(r=>r.text).join('')+p.lists.map(l=>l.role).join(''))assert.ok(c.codePointAt(0)<256||'–—‘’“”'.includes(c),p.role+': '+c)
+  for(const p of parts)for(const c of p.role+p.runs.filter(r=>!r.name).map(r=>r.text).join(''))assert.ok(c.codePointAt(0)<256||'–—‘’“”'.includes(c),p.role+': '+c)
 })
 
-test('No font is ever asked for the two drawn letters',()=>{
-  const asked=[],strokes=[];let now
-  const c=new Proxy({},{get:(o,k)=>k==='canvas'?canvas:k==='measureText'?s=>{asked.push(s);return {width:50*[...s].length}}:k==='fillText'?s=>{asked.push(s);strokes.push([now,'type'])}
-    :k==='arc'?()=>strokes.push([now,'shape']):k in o?o[k]:()=>{},set:(o,k,v)=>{o[k]=v;return true}}),canvas={width:0,height:0,getContext:()=>c}
-  const before=globalThis.document;globalThis.document={createElement:()=>canvas}
-  try{
-    const kit={renderer:{capabilities:{getMaxAnisotropy:()=>1},initTexture(){}}},styles={list:{font:'700 Gotham',size:16,ink:'#fff'}}
-    for(const letter of drawn){now=letter;for(const _ of sheet(kit,styles,{list:[letter]},1,true));}
-    // And in the names they come from.
-    for(const name of writers.filter(n=>drawn.some(d=>n.includes(d))))for(const _ of sheet(kit,styles,{list:name},1,true));
-  }finally{globalThis.document=before}
-  assert.ok(asked.length>10);assert.deepEqual(asked.filter(s=>drawn.some(d=>s.includes(d))),[])
-  for(const letter of drawn)assert.ok(strokes.some(([l,how])=>l===letter&&how==='shape'),letter+' is drawn')
-  // The list in tests/fonts.mjs lets these two pass, and no others.
-  assert.ok(readFileSync(new URL('fonts.mjs',import.meta.url),'utf8').includes("'ending/year/glyphs.ts':'"+drawn.join('')+"'"))
+// Paints without a browser and writes down where. Gotham's own widths, the one
+// width of Jet, and Work a little wider than it is.
+const metrics=name=>{
+  const file=readFileSync(new URL('../public/fonts/Gotham-'+name+'.otf',import.meta.url)),table={},wide=new Map()
+  for(let i=0;i<file.readUInt16BE(4);i++)table[file.toString('latin1',12+16*i,16+16*i)]=file.subarray(file.readUInt32BE(20+16*i))
+  const em=table.head.readUInt16BE(18),many=table.hhea.readUInt16BE(34),b=table.cmap
+  for(let k=0;k<b.readUInt16BE(2);k++){
+    const t=b.subarray(b.readUInt32BE(8+8*k)),n=t.readUInt16BE(6);if(t.readUInt16BE(0)!==4)continue
+    for(let j=0;j<n;j+=2){const end=t.readUInt16BE(14+j),from=t.readUInt16BE(16+n+j),delta=t.readUInt16BE(16+2*n+j),jump=16+3*n+j,skip=t.readUInt16BE(jump)
+      for(let v=from;v<=end&&v<65535;v++){const g=skip?t.readUInt16BE(jump+skip+2*(v-from)):v+delta&65535;if(g)wide.set(v,table.hmtx.readUInt16BE(4*Math.min(g,many-1))/em)}}
+  }
+  return wide
+}
+const black=metrics('Black'),bold=metrics('Bold')
+const paper=(put=()=>{})=>({createElement:()=>{
+  const canvas={width:0,height:0},wide=s=>{
+    const [,px,family]=/([\d.]+)px (\w+)/.exec(c.font),each=family==='Gotham'?v=>(c.font.startsWith('900')?black:bold).get(v)??.6:family==='Jet'?()=>.6:v=>v===32?.3:.57
+    return [...s].reduce((n,l)=>n+each(l.codePointAt(0))*px+parseFloat(c.letterSpacing??0),0)
+  }
+  const c={canvas,font:'10px Work',measureText:s=>({width:wide(s)}),getImageData:(x,y,w,h)=>({data:new Uint8ClampedArray(w*h*4)}),drawImage(){},
+    fillText(s,x,y){const px=+/([\d.]+)px/.exec(c.font)[1],w=wide(s),left=x-(c.textAlign==='center'?w/2:c.textAlign==='right'?w:0);put({s,px,left,right:left+w,top:y-.74*px,foot:y+.22*px,canvas})}}
+  canvas.getContext=()=>c;return canvas
+}})
+const drawnOn=(put,work)=>{const before=globalThis.document;globalThis.document=paper(put);try{let n=work.next();while(!n.done)n=work.next();return n.value}finally{globalThis.document=before}}
+const shapes=[[1280,720],[1366,768],[1920,1080],[1920,1010],[1920,950],[1920,880],[844,390],[932,430],[568,320],[1680,720],[1728,720],[2560,1080],[1024,768],[1194,834],[1080,1080],[960,1280],[1080,1920],[390,844],[390,664],[320,568]]
+
+test('In every shape all lines of every card are there, and clear of the hill of covers',()=>{
+  const image={width:4,height:4}
+  for(const [w,h] of shapes){
+    const top=above(w<h)*h,sizesHere=[]
+    for(const card of cards){
+      const lines=[],p=drawnOn(l=>lines.push(l),paintCard(card,w,h,{badge:image,logo:image},true)),here=`${card.id} at ${w}x${h}: `
+      assert.ok(lines.length,here+'nothing painted')
+      for(const {s,left,right,top:a,foot,canvas} of lines)assert.ok(left>=w*.02&&right<=w*.98&&a>=0&&foot<=canvas.height&&foot+top<=h*.665,here+`“${s}” from ${Math.round(a)} to ${Math.round(foot)} of ${canvas.height}, ${Math.round(left)} to ${Math.round(right)} of ${w}`)
+      if(p.logo)assert.ok(p.logo.top+p.logo.canvas.height+top<h*.665,here+'the mark')
+      if(card.lines){sizesHere.push(lines[0].px,lines[0].top);assert.ok(lines.map(l=>l.s).join(' ').endsWith(card.lines.at(-1).replace('|',' ')),here+'its last line')}
+    }
+    assert.ok(Math.abs(sizesHere[0]-sizesHere[2])<.01&&Math.abs(sizesHere[1]-sizesHere[3])<.01,'both models are set alike at '+w+'x'+h)
+  }
+  // At 16:9 and in a narrower picture nothing about them has changed.
+  for(const [w,h] of [[1280,720],[1024,768]])assert.ok(Math.abs(modelAt(w,h,5,2).top-(Math.round(h*.6)*.16+64*w/1280))<.5&&Math.abs(modelAt(w,h,5,2).big-80*w/1280)<.01)
+  assert.ok(modelAt(1728,720,5,2).line/720>25/640*.93,'never much smaller')
+})
+
+test('The name of a licence never breaks, on any shape',()=>{
+  const wanted=parts.flatMap(p=>p.runs.map(r=>r.text).join('').match(/(?:[A-Z]\w* )+License(?: \d[\d.]*\d)?|CC0 1\.0|CC BY 4\.0/g)??[])
+  assert.ok(wanted.includes('Apache License 2.0')&&wanted.includes('CC BY 4.0')&&wanted.includes('MIT License'))
+  for(const phone of [false,true]){
+    const lines=new Map()
+    for(const r of drawnOn(()=>{},place(phone)).rows){if(!lines.has(r.y))lines.set(r.y,[]);lines.get(r.y).push(r)}
+    const all=[...lines.values()].map(l=>l.sort((a,b)=>a.x-b.x).map(r=>r.text).join(' '))
+    for(const name of new Set(wanted))assert.equal(all.reduce((n,l)=>n+l.split(name).length-1,0),wanted.filter(w=>w===name).length,(phone?'phone: ':'wide: ')+name)
+  }
+})
+
+test('The last line is still there when AI News Daily takes over',()=>{
+  const card=cards.at(-1)
+  assert.ok(card.to-card.from>6,'it has its time')
+  assert.ok(roll.rest>.2&&roll.rest<.4)
+})
+
+test('Without motion every credit of the roll is whole on one of its pages, in every shape',()=>{
+  const image={width:4,height:4},tools=cards.find(c=>c.id==='tools')
+  assert.ok(stops.every(([from,shows],i)=>from>=roll.from&&from<roll.to&&shows>roll.from+1.8&&shows<roll.to-.5&&(!i||shows>stops[i-1][1])))
+  for(const [w,h] of shapes){
+    const phone=w<h,u=unit(w,h),[,top,foot]=edges(phone),lines=[]
+    drawnOn(l=>lines.push(l),paintCard(tools,w,h,{badge:image,logo:image},true))
+    const below=above(phone)*h+Math.max(...lines.map(l=>l.foot))+(10+(phone?26:44))*u,{rows,high}=drawnOn(()=>{},place(phone)),{up}=course(below,high,u,h)
+    const blocks=[];for(const r of rows)if(r.style==='role')blocks.push([r]);else blocks.at(-1).push(r)
+    assert.equal(blocks.length,parts.length)
+    for(const b of blocks){
+      const first=below+b[0].y*u-.75*(phone?14:17.5)*u,end=below+Math.max(...b.map(r=>r.y))*u+.22*(phone?16:23)*u
+      assert.ok(stops.some(([,t])=>first-up(t)>=top*h&&end-up(t)<=foot*h),`${b[0].text} at ${w}x${h}`)
+    }
+  }
 })
 
 test('A new row, name and licence in Sources would come on the screen by itself',()=>{

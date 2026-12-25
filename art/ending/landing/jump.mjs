@@ -16,7 +16,7 @@ try{
     return page
   }
   for(const [w,h] of [[1920,1080],[590,1280]]){
-    const moments=process.argv[2]?process.argv[2].split(',').map(Number):[1.1,2.71,5,7.45,7.83,8.87,10.4,14.63,18.13,21.37,22.61,24.41,25.71,28.07,29.3,31.3,33.3,34.93,36.71,41.2,42.63,43.77,45.41,46.47,48.91,50.3,53.1,55.4]
+    const moments=process.argv[2]?process.argv[2].split(',').map(Number):[1.1,2.71,5,5.93,6.63,7.83,8.87,10.4,11.27,12.61,14.63,17.9,18.83,20.6,21.37,22.61,23.3,24.41,25.71,27.6,29.3,31.3,33.3,35.57,36.71,38.77,40.01,41.9,42.63,43.77,45.41,46.47,48.91]
     // Fresh page for every jump would take minutes: a page that saw nothing else but another moment will do.
     for(const [i,t] of moments.entries()){
       const page=await open('landing');

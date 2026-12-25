@@ -11,8 +11,8 @@ function listen(){
   ear=document.createElement('canvas')
   ear.width=ear.height=1
   // Without this the context never comes back.
-  ear.addEventListener('webglcontextlost',e=>e.preventDefault())
-  ear.addEventListener('webglcontextrestored',()=>{onceMore();stops++;tries=0;clears.forEach(attempt);redraw()})
+  ear.addEventListener('webglcontextlost',e=>{e.preventDefault();gone=true})
+  ear.addEventListener('webglcontextrestored',()=>{onceMore();stops++;gone=false;tries=0;clears.forEach(attempt);redraw()})
   ear.getContext('webgl',{antialias:false,depth:false})
 }
 export function guard(lost:()=>void,back:()=>void){
@@ -48,10 +48,10 @@ export const redraw=()=>shows.forEach(attempt)
 // start over. That happens after one, two and four seconds, and once more after a jump or when
 // somebody comes back to the page. Without a stop the answer is final: the device has no more.
 const pauses=[1000,2000,4000],due=new Set<()=>void>(),renews:(()=>void)[]=[]
-let refused=false,tries=0,timer:ReturnType<typeof setTimeout>|undefined
+let refused=false,gone=false,tries=0,timer:ReturnType<typeof setTimeout>|undefined
 export function graphics(canvas:HTMLCanvasElement,options:WebGLContextAttributes){
   const gl=canvas.getContext('webgl2',options)
-  if(!gl&&stops)refused=true
+  if(!gl&&(stops||gone))refused=true
   return gl
 }
 // Says whether anybody was refused at all. If not, nothing is kept and nothing runs.

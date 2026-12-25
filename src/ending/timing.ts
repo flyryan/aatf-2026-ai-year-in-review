@@ -4,10 +4,10 @@ import {length as start} from '../december/timing.ts'
 // December: 150 beats a minute. The credits breathe in half time.
 export {start}
 export const beat=.4,bar=3.2
-export const landing=56
+export const landing=49.6
 // In the order in which it all happened.
 export const stations=[
-  ['open',5],['snow',10],['music',9],['swirl',11],['pool',9],['films',12],['year',11],['names',19],['dawn',5]
+  ['open',5],['snow',10],['music',9],['swirl',11],['pool',9],['films',12],['year',11],['names',16],['dawn',5]
 ] as const
 export type StationId=typeof stations[number][0]
 export const at={} as Record<StationId,number>
@@ -19,6 +19,6 @@ export const duration=landing+credits
 export const length=start+duration
 // Where a release may end: src/ending/release.json, docs/releases.md. The landing
 // alone keeps its page open instead of following the line, so it needs longer.
-export const alone=59.2
+export const alone=52.8
 export const ends={december:0,landing:alone,credits:duration} as const
 export type Ends=keyof typeof ends

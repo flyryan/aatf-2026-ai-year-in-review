@@ -14,7 +14,7 @@
 .beside:not(.here){pointer-events:none}
 
 /* The end. The wall behind it is neither light nor dark: ivory type on a ground of its own. */
-#after{position:absolute;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:10px;color:var(--ivory);width:max-content;font:700 calc(16px*var(--size,1))/1.25 Work,sans-serif;--tall:max(44px,calc(clamp(48px,7vh,64px)*var(--size,1)));animation:arrive .9s both cubic-bezier(.2,.7,.2,1)}
+#after{position:absolute;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:calc(10px - 40px*(1 - var(--size,1)));color:var(--ivory);width:max-content;font:700 calc(16px*var(--size,1))/1.25 Work,sans-serif;--tall:max(44px,calc(clamp(48px,7vh,64px)*var(--size,1)));animation:arrive .9s both cubic-bezier(.2,.7,.2,1)}
 @keyframes arrive{from{opacity:0;transform:translateY(10px)}}
 #after ul{display:flex;flex-wrap:wrap;margin:0;padding:0;list-style:none;gap:0 clamp(14px,1.8vw,30px)}
 #after li{display:block}
@@ -22,7 +22,7 @@
 /* Without the credits there is one button less, and the two that are left stand side by side. */
 #after[data-part=landing]{flex-flow:row wrap}
 #after[data-part=landing] ul:last-of-type{flex-basis:100%}
-/* The smallest screens keep three ways on. Sources opens the two companions as well. */
+/* Without the credits the smallest screens keep three ways on. Sources opens the two companions as well. */
 #after.least li:has(>:is([data-listen],[data-town])){display:none}
 #after.least{flex-flow:row wrap}
 #after.least ul{gap:0 8px}
@@ -35,10 +35,24 @@
 #after ul:first-of-type{gap:10px}
 #after .large{padding:0 1.05em;border:2px solid currentColor;border-radius:4px;background:#071722a6;font:700 calc(clamp(17px,min(1.45vw,2.5vh),24px)*var(--size,1))/1.2 Gotham,sans-serif}
 #after :focus-visible{outline:3px solid var(--honey);outline-offset:4px}
-#after:not(.foot) ul:last-of-type{gap:8px}
+#after:not(.foot) ul:last-of-type{gap:calc(8px - 26px*(1 - var(--size,1)))}
 #after:not(.foot) ul:last-of-type :is(a,button){padding:0 .8em;border-radius:4px;background:#071722a6}
 #after.least:not(.foot){align-items:center}
 #after.column ul:last-of-type{flex-direction:column}
+/* Where there is little room: the long names on two lines. */
+#after:is(.tight,.side) .two{white-space:normal;width:min-content;line-height:1.16}
+#after .two>span{white-space:nowrap}
+#after.tight .today .two{white-space:nowrap;width:auto}
+#after.tight ul:last-of-type{flex-wrap:nowrap}
+#after.tight ul:last-of-type :is(a,button){padding:0 .6em}
+/* A phone on its side: a narrow column on the wall, and the first line beside the icons. */
+#after.side{--tall:44px;align-items:stretch}
+#after.side,#after.side ul:last-of-type,#after.side ul:first-of-type{flex-flow:column;gap:4px}
+#after.side.low ul:first-of-type{flex-flow:row}
+#after.side.low ul:first-of-type li{flex:auto}
+#after.side button{width:100%;padding:0 .75em}
+#after.side .large{font:inherit}
+#after.side .today{position:absolute;padding:0 .9em;font-size:15px}
 #after.foot{width:100%;height:100%;pointer-events:none}
 #after.foot>*{pointer-events:auto}
 #after.foot{--tall:44px}
@@ -46,6 +60,8 @@
 #after.foot ul{position:absolute;bottom:max(var(--floor),calc(54px + env(safe-area-inset-bottom)));flex-wrap:nowrap;gap:0 18px;color:var(--ivory);text-shadow:0 1px 6px #071722}
 #after.foot ul:first-of-type{gap:10px;left:max(var(--edge),env(safe-area-inset-left))}
 #after.foot ul:last-of-type{right:max(var(--edge),env(safe-area-inset-right))}
+#after.foot.double ul:first-of-type{transform:translateY(-48px)}
+#after.foot.double::before{height:160px}
 #after.foot .large{font:inherit}
 #after.foot::before{content:'';position:absolute;inset:auto 0 calc(var(--floor) - 14px);height:112px;background:linear-gradient(transparent,#071722d9 60%,transparent)}
 /* The end has its own way back and its own Sources. */
@@ -72,8 +88,15 @@
      it moves, so that the finger that called the controls still finds it. */
   .away:not(:has(#bar :focus-visible)) .beside{transform:translateY(118px)}
 }
-/* On a tablet held upright the film's icons share the row that the end leaves empty. */
+/* Upright the film's icons share the row that the end leaves empty, on a phone as on a tablet. */
 @media(min-width:530px) and (max-aspect-ratio:28/25){[data-state=end]:has(#after:not([hidden])) #bar .buttons{min-height:44px}}
+@media(max-width:529px) and (max-aspect-ratio:28/25){
+  [data-state=end]:has(#after[data-part=credits]:not([hidden])) #bar .buttons{min-height:44px}
+  [data-state=end]:has(#after[data-part=credits]:not([hidden])) #modes{bottom:max(env(safe-area-inset-bottom),12px)}
+}
+@media(max-width:529px) and (max-height:660px) and (orientation:portrait){
+  [data-state=end]:has(#after[data-part=credits]:not([hidden])) #modes{bottom:max(env(safe-area-inset-bottom),5px)}
+}
 @media(max-height:480px){
   .beside{bottom:calc(64px + env(safe-area-inset-bottom))}
   #after{gap:4px;--tall:44px}

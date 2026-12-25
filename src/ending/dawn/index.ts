@@ -1,12 +1,14 @@
 import {Group,Mesh,PlaneGeometry,ShaderMaterial,Matrix3,NoColorSpace,Vector2,Vector3,Vector4,type Texture} from 'three'
 import cues from '../../../art/ending/dawn/dawn.json' with {type:'json'}
+import place from '../../../art/ending/dawn/room.json' with {type:'json'}
 import type {Paints} from '../../overture/paint.ts'
 import {ease,mix} from '../../overture/paint.ts'
 import {rand} from '../../stage/math.ts'
 import type {Frame,Kit,Make,Station,Step,View} from '../station.ts'
 import {Page,dotSize,dots,size} from '../landing/page.ts'
 import {lying} from '../landing/hand.ts'
-import {type Box,desk,deskBox,onDesk} from './paint.ts'
+import {type Box,onDesk,onSheet,sheetBox} from './paint.ts'
+import {desk,pane,through} from './place.ts'
 import {today} from './edition.ts'
 import {card,paper,tube,tubeBox} from './screen.ts'
 import {fragmentShader,motes,vertexShader} from './light.ts'
@@ -18,39 +20,54 @@ type Kind='wide'|'tall'
 const kindOf=(aspect:number):Kind=>aspect>=1.01?'wide':'tall'
 const art:Record<Kind,Box>={wide:[-420,-219.7,1600,900],tall:[0,-742,1000,2040]}
 const lit:Record<Kind,Box>={wide:art.wide,tall:[0,-120,1000,900]}
+// He on his own, in each of the two.
+const his:Record<Kind,Box>={wide:[500,130,680,550],tall:[490,130,510,690]}
 // How much of the painting there is to see: on a tablet that stands, less of the floor.
-const room=(aspect:number):Box=>aspect>=1.01?art.wide:aspect>.6?[0,-258,1000,1333.3]:art.tall
+const room=(aspect:number):Box=>aspect>=1.01?art.wide:aspect>.74?[0,-258,1000,1333.3]:art.tall
+// Where the page lies, all around.
+const around=(kind:Kind)=>{const c=place.pad[kind].corners,[x,y]=[0,1].map(i=>c.map(p=>p[i]));return {left:Math.min(...x),top:Math.min(...y),low:Math.max(...y)}}
 
 // What of the room is in the frame. It comes a little closer, and then breathes.
-function framed(t:number,w:number,h:number):Box{
-  const aspect=w/h,wide=kindOf(aspect)==='wide',tablet=!wide&&aspect>.6,[X,Y,W,H]=room(aspect)
+export function framed(t:number,w:number,h:number):Box{
+  const aspect=w/h,wide=kindOf(aspect)==='wide',tablet=!wide&&aspect>.74,[X,Y,W,H]=room(aspect)
   let vw=Math.min(wide||tablet?W:948,H*aspect),vh=vw/aspect
   const near=.985-.03*ease(-1.6,cues.still,t)-.003*Math.sin(turn(t)*Math.PI*2)
   vw*=near;vh*=near
-  // The page and his face stay in, whatever is cut off. Wide, his tail does too, and
-  // what is left is for the window.
-  const cx=wide?1172-vw/2:tablet?X+W*.5:vw/2,cy=wide?Math.max(Y+H*.5,652-vh/2):tablet?Y+H*.45:250+.055*vh
+  // His face and the page stay in, whatever is cut off, and the page stays above the film's
+  // own bar. Wide, his tail does too, and what is left is for the window. On a phone that
+  // stands, the wall over the lamp is for the links of the end, as much as the page allows.
+  const cx=wide?1172-vw/2:tablet?X+W*.5:vw/2,cy=wide?Math.max(Y+H*.5,Math.min(46,around('wide').low+6-.92*vh)+vh/2):tablet?Y+H*.45:Math.max(-660,around('tall').low+8-.88*vh)+vh/2
   return [Math.max(X,Math.min(X+W-vw,cx-vw/2)),Math.max(Y,Math.min(Y+H-vh,cy-vh/2)),vw,vh]
 }
-// The sun in art/ending/dawn/room.json. Between where it comes in and where it stays its
-// cotangent goes evenly, so the shadows do, too. The desk in metres, and where it is seen.
-const cot=[3.1334,3.2709],sunHigh=[12,13.2]
-const seenAt=new Matrix3().set(951.03706,-235.2824,-385.27026,19.52853,27.23697,454.09959,.43786,.61069,1)
-const speed=.0969,rests=.8
-// How far the sun has come. The shadow of the post is on each dot as its note sounds.
+// The sun of art/ending/dawn/room.json. The cotangent of its height goes evenly, so the
+// shadows do, too. The lower bar's shadow leaves the three dots one after the other, from
+// left to right, each as its note sounds. Upright they lie a little further away.
+const deg=Math.PI/180,cot=(a:number)=>1/Math.tan(a*deg)
+export function sunAt(way:number,upright:boolean){
+  const {across:[a,b],height}=place.sun,[c,d]=height[upright?'tall':'wide']
+  return [mix(a,b,way)*deg,Math.atan(1/mix(cot(c),cot(d),way))] as const
+}
+// How far it has come: it sets out slowly, goes evenly from the first dot to the last,
+// and rests.
+const [from,rests]=cues.sun,even=6.5,last=cues.dots[2]
 export function share(t:number){
-  const u=Math.min(1,Math.max(0,(t-cues.dots[2])/rests))
-  return Math.max(0,.8+speed*(Math.min(t,cues.dots[2])-cues.dots[1])+speed*rests*(u-u*u/2))
+  const a=Math.min(even,Math.max(from,t))-from,b=Math.min(last,Math.max(even,t))-even,c=Math.min(rests,Math.max(last,t))-last
+  return (a*a/(2*(even-from))+b+c-c*c/(2*(rests-last)))/((even-from)/2+last-even+(rests-last)/2)
 }
 const turn=(t:number)=>(t-cues.still)/cues.round
 // Where the end screen may stand on this picture, largest place first, as parts
-// of the frame. None of it touches his face, the page or the monitor's name.
-export function free(w:number,h:number){
+// of the frame: the plain wall over the lamp's arm, left of it, and between the lamp
+// and the window. None of it touches his face, the page or the monitor's name.
+// Some only do for one of the small forms: the wall and the window beside it, and on a
+// phone on its side what lies left of the monitor's picture and of the page.
+export interface Free{x:number,y:number,width:number,height:number,only?:'tight'|'side'}
+export function free(w:number,h:number):Free[]{
   const [x,y,W,H]=framed(cues.still+cues.round,w,h),wide=w/h>=1.01,in1=.035
-  const places:Box[]=wide?[[330,-1e4,690,1e4+78],[568,-1e4,452,1e4+135]]:[[-1e4,-1e4,2e4,1e4-92],[-1e4,w/h>.6?900:1000,2e4,1e4]]
-  return places.map(([a,b,u,v])=>{
-    const l=Math.max(in1,(a-x)/W),t=Math.max(in1*w/h*(w<h?1.6:1),(b-y)/H),r=Math.min(1-in1,(a+u-x)/W),d=Math.min(1-in1,(b+v-y)/H)
-    return {x:l,y:t,width:r-l,height:d-t}
+  const {left,top}=around('wide'),places:(readonly [toX:number,toY:number,only?:Free['only'],fromX?:number])[]=wide?
+    [[74,112],[30,368],[665,72,,325],[262,top-8,'side'],[left-8,1e4,'side']]:[[716,-72],[1e4,-72,'tight']]
+  return places.map(([u,v,only,a=-1e4])=>{
+    const l=Math.max(in1,(a-x)/W),t=in1*w/h*(only?w<h?1:.4:w<h?1.6:1),r=Math.min(1-in1,(u-x)/W),d=Math.min(1-in1,(v-y)/H)
+    return {x:l,y:t,width:r-l,height:d-t,...only&&{only}}
   }).filter(b=>b.width>0&&b.height>0).sort((a,b)=>b.width*b.height-a.width*a.height)
 }
 // Here the red line comes home: a place in the hall, and the camera turns so
@@ -60,62 +77,62 @@ export const enter=[-9,.06,-31] as const,arrives=1.6
 export const make:Make=(kit:Kit):Station=>{
   const group=new Group(),vec=()=>new Vector4()
   const none=()=>({value:null as Texture|null}),num=()=>({value:0}),uniforms={
-    sun:none(),blue:none(),fill:none(),lightA:none(),lightB:none(),desk:none(),tube:none(),glass:none(),
-    view:{value:vec()},art:{value:vec()},lightBox:{value:vec()},deskBox:{value:new Vector4(...deskBox)},tubeBox:{value:new Vector4(...tubeBox)},
-    ofA:{value:new Vector3()},ofB:{value:new Vector3()},toPage:{value:new Matrix3()},toDesk:{value:seenAt.clone().invert()},
+    sun:none(),blue:none(),fill:none(),lightA:none(),lightB:none(),sheet:none(),tube:none(),glass:none(),him:none(),
+    view:{value:vec()},art:{value:vec()},lightBox:{value:vec()},sheetBox:{value:vec()},himBox:{value:vec()},tubeBox:{value:new Vector4(...tubeBox)},
+    ofA:{value:new Vector3()},ofB:{value:new Vector3()},toPage:{value:new Matrix3()},toDesk:{value:desk.clone().invert()},toWindow:{value:pane.clone().invert()},
     mote:{value:Array.from({length:motes},vec)},
     dots:{value:[new Vector3(),new Vector3(),new Vector3()]},gleam:{value:new Vector3()},centre:{value:new Vector2()},ray:{value:new Vector2()},sheetSize:{value:new Vector2()},thrown:{value:new Vector2()},pencil:{value:vec()},pencilThrown:{value:new Vector2()},
-    upright:num(),home:num(),radius:num(),pixel:num(),shown:num(),rise:num(),day:num(),gold:num(),wakes:num(),breath:num(),nod:num(),tail:num(),ear:num(),turn:num(),card:{value:today.shows==='waiting'?1:0}
+    home:num(),radius:num(),pixel:num(),shown:num(),rise:num(),day:num(),gold:num(),wakes:num(),breath:num(),nod:num(),tail:num(),ear:num(),turn:num(),card:{value:today.shows==='waiting'?1:0}
   }
   const picture=new Mesh(new PlaneGeometry(),new ShaderMaterial({uniforms,vertexShader,fragmentShader,transparent:true,depthTest:false,depthWrite:false}))
   picture.frustumCulled=false;picture.renderOrder=900;picture.layers.set(1);group.add(picture)
-  const own:Texture[]=[],plain={color:NoColorSpace},sets=new Map<Kind,Record<'sun'|'blue'|'fill'|'desk'|'tube',Texture>&{light:Texture[]}>()
-  let page:Page|undefined,screen:((upright:boolean)=>HTMLCanvasElement)|undefined,more:Generator<Step>|undefined,wanted:Kind|undefined,gone=false
+  const own:Texture[]=[],plain={color:NoColorSpace},sets=new Map<Kind,Record<'sun'|'blue'|'fill'|'him'|'sheet'|'tube',Texture>&{light:Texture[]}>()
+  let page:Page|undefined,pencil:HTMLImageElement|undefined,screen:((upright:boolean)=>HTMLCanvasElement)|undefined,more:Generator<Step>|undefined,wanted:Kind|undefined,gone=false
   const keep=(t:Texture)=>{own.push(t);return t}
   function *load(kind:Kind):Generator<Step>{
     if(sets.has(kind))return
     const upright=kind==='tall',part=function*(name:string){return keep(yield* kit.texture('ending/dawn/'+kind+name+'.webp',plain))}
-    const sun=yield* part(''),blue=yield* part('-blue'),fill=yield* part('-fill'),light=[yield* part('-light-0'),yield* part('-light-1'),yield* part('-light-2')]
-    page!.prepare(upright);yield 'work'
-    page!.cover(upright);yield 'work'
-    const c=desk(page!,upright);yield 'work'
+    const sun=yield* part(''),blue=yield* part('-blue'),fill=yield* part('-fill'),him=yield* part('-him'),light=[yield* part('-light-0'),yield* part('-light-1'),yield* part('-light-2')]
+    yield* page!.bind(upright);yield 'work'
+    const c=onSheet(page!,pencil!,upright);yield 'work'
     const g=screen!(upright);yield 'work'
-    sets.set(kind,{sun,blue,fill,light,desk:keep(yield* kit.send(c,plain)),tube:keep(yield* kit.send(g,plain))})
+    sets.set(kind,{sun,blue,fill,him,light,sheet:keep(yield* kit.send(c,plain)),tube:keep(yield* kit.send(g,plain))})
   }
   const show=(kind:Kind)=>{
-    const s=sets.get(kind)!,u=uniforms,upright=kind==='tall',m=onDesk(upright).inverse()
-    u.sun.value=s.sun;u.blue.value=s.blue;u.fill.value=s.fill;u.desk.value=s.desk;u.tube.value=s.tube;u.upright.value=upright?1:0
-    u.art.value.set(...art[kind]);u.lightBox.value.set(...lit[kind]);u.sheetSize.value.set(...size(upright))
-    u.toPage.value.set(m.a,m.c,m.e,m.b,m.d,m.f,0,0,1)
+    const s=sets.get(kind)!,u=uniforms,upright=kind==='tall',flat=onDesk(upright),back=flat.clone().invert()
+    u.sun.value=s.sun;u.blue.value=s.blue;u.fill.value=s.fill;u.him.value=s.him;u.sheet.value=s.sheet;u.tube.value=s.tube
+    u.art.value.set(...art[kind]);u.lightBox.value.set(...lit[kind]);u.himBox.value.set(...his[kind]);u.sheetBox.value.set(...sheetBox(upright));u.sheetSize.value.set(...size(upright))
+    u.toPage.value.copy(back)
     dots(upright).forEach(([x,y],i)=>u.dots.value[i].set(x,y,0));u.radius.value=dotSize(upright)
     // What stands `high` metres over the desk throws its shadow this far, on the page's own scale.
-    const thrown=(x:number,y:number,high:number)=>{
-      const p=onDesk(upright).transformPoint({x,y}),d=new Vector3(p.x,p.y,1).applyMatrix3(u.toDesk.value),far=high/Math.tan(sunHigh[1]*Math.PI/180),a=Math.atan(1/cot[1])
-      const q=new Vector3(d.x/d.z+far*Math.cos(a),d.y/d.z-far*Math.sin(a),1).applyMatrix3(seenAt),X=q.x/q.z-p.x,Y=q.y/q.z-p.y
-      return [m.a*X+m.c*Y,m.b*X+m.d*Y] as const
+    const [across,height]=sunAt(1,upright),thrown=(x:number,y:number,high:number)=>{
+      const [X,Y]=through(u.toDesk.value,...through(flat,x,y)),far=high/Math.tan(height)
+      const [a,b]=through(back,...through(desk,X-far*Math.cos(across),Y-far*Math.sin(across)))
+      return [a-x,b-y] as const
     }
-    // The sheets are 4 mm thick, the pencil is 6.
+    // The pad is 4 mm thick, the pencil 6.
     const [W,H]=size(upright),{x,y,angle,long}=lying(upright),X=x+long*Math.cos(angle),Y=y+long*Math.sin(angle)
-    u.thrown.value.set(...thrown(W/2,H/2,.004));u.pencil.value.set(x,y,X,Y);u.pencilThrown.value.set(...thrown((x+X)/2,(y+Y)/2,.006))
+    u.thrown.value.set(...thrown(W/2,H/2,.004));u.pencil.value.set(x,y,X,Y);u.pencilThrown.value.set(...thrown((x+X)/2,(y+Y)/2,.0058))
   }
   // The third dot, as a part of the frame.
   const third=(t:number,w:number,h:number)=>{
-    const [x,y,W,H]=framed(t,w,h),phone=kindOf(w/h)!=='wide',d=dots(phone)[2],p=onDesk(phone).transformPoint({x:d[0],y:d[1]})
-    return [(p.x-x)/W,(p.y-y)/H] as const
+    const [x,y,W,H]=framed(t,w,h),phone=kindOf(w/h)!=='wide',[X,Y]=through(onDesk(phone),...dots(phone)[2])
+    return [(X-x)/W,(Y-y)/H] as const
   }
   return {
     group,
     red:{enter,enters:.06,until:arrives},
-    says:[[.4,'New Year’s morning. Snow falls over the roofs, and the first sun comes through the windows. Skunky is asleep at his desk, his head on his arms. Beside him lies the page: “2027 will be”, and three red dots.'],
+    says:[[.4,'New Year’s morning. Snow falls over the roofs. Skunky is asleep at his desk, his head on his arms, and the first sun comes through the window behind him. Beside him lies the page: “2027 will be”, and three red dots. Next to it, on last year’s turned leaf, lies the red pencil.'],
       [cues.wakes+.4,'The old monitor wakes by itself. '+(today.shows==='waiting'?'It shows a test card, and in its circle it is snowing: AI News Daily, January 1, 2027.':'It shows AI News Daily, '+today.date+': “'+today.headline.replace(/[^.?!]$/,'$&.')+'”')]],
-    stills:[[-1.6,3.4],[4.6,cues.still]],
+    stills:[[-1.6,3.4],[4.6,cues.sun[1]]],
     hall:()=>0,
     *prepare():Generator<Step>{
-      let art:{crest:HTMLImageElement,stock:HTMLImageElement,desk:HTMLImageElement,shown:HTMLImageElement}|undefined,failed:unknown
-      Promise.all([kit.picture('brand/aatf.webp'),kit.picture('overture/stock.webp'),kit.picture('overture/desk.webp'),kit.picture(today.shows==='waiting'?'ending/dawn/town.webp':today.cover)]).then(([crest,stock,desk,shown])=>{art={crest,stock,desk,shown}},e=>{failed=e??Error('dawn')})
+      let art:Record<'crest'|'stock'|'shown'|'pencil',HTMLImageElement>|undefined,failed:unknown
+      Promise.all([kit.picture('brand/aatf.webp'),kit.picture('overture/stock.webp'),kit.picture(today.shows==='waiting'?'ending/dawn/town.webp':today.cover),kit.picture('ending/landing/arm-pencil.webp')]).then(([crest,stock,shown,pencil])=>{art={crest,stock,shown,pencil}},e=>{failed=e??Error('dawn')})
       while(!art){if(failed)throw failed;yield 'wait'}
       page=new Page(art as unknown as Paints)
       const {crest,shown}=art
+      pencil=art.pencil
       screen=upright=>today.shows==='waiting'?card(crest,shown,upright):paper(crest,shown,today,upright)
       uniforms.glass.value=keep(yield* kit.send(tube(),plain))
       // A canvas nobody has sized yet is 300 by 150.
@@ -153,7 +170,7 @@ export const make:Make=(kit:Kit):Station=>{
       const way=share(t),at=way*8,i=Math.min(7,Math.floor(at)),f=at-i,of=(v:Vector3,k:number,x:number)=>{v.set(+(k%3===0),+(k%3===1),+(k%3===2)).multiplyScalar(x)}
       if(set){u.lightA.value=set.light[Math.floor(i/3)];u.lightB.value=set.light[Math.floor((i+1)/3)]}
       of(u.ofA.value,i,1-f);of(u.ofB.value,i+1,f)
-      const C=mix(cot[0],cot[1],way);u.ray.value.set(C,Math.sqrt(1+C*C)*Math.tan(mix(sunHigh[0],sunHigh[1],way)*Math.PI/180))
+      const [across,height]=sunAt(way,kind==='tall');u.ray.value.set(Math.tan(across),Math.tan(height)/Math.cos(across))
       // Dust in the sun: each mote on a way of its own, back where it was after a round.
       u.mote.value.forEach((v,i)=>{
         const z=rand(i*7.3+3),sparkle=.35+.65*(.5+.5*Math.sin(T*(2+Math.floor(z*4))+i*3))**3

@@ -1,0 +1,10 @@
+{
+  "prompt": "Use: finished upright background painting for a hand-inked 2D animated film. Reference 1 is the painting itself. Everything in it is finished and stays exactly as it is, line for line, same place, same size, same camera, same colours: the sleeping skunk with his face, hair, ears, paws, tail and red bandana, the stool, brass desk lamp, monitor, keyboard, cable, desk with its wood grain and legs, back wall, floor, and also the lower and middle part of the window with the snowy city behind it.\n\nOnly the upper part of the picture is still a flat placeholder: the top of the window in the right hand side wall and the strip of that wall beside and above it. Paint only that, as the continuation of what is painted below it, in the same ink and gouache brushwork. Frame, posts, bars and reveal go up exactly where the placeholder shows them, in the same perspective, same panes, same thickness: slim dark blue black steel frame and bars, pale painted plaster reveal. Behind these upper panes only sky, the same clean gradient going on from soft rose to clear pale blue, no clouds. A thin line of snow lies on the bars.\n\nAround the skunk there is a narrow pale blue rim left over from cutting him out, between his outline and the window. Remove it: the city, the sky and the frame go right up to his ink outline, behind his ear, his hair, his cheek, his bandana and his tail. His own outline and his fur stay exactly as they are.\n\nThe light is the quiet blue hour just before sunrise: even, soft and cool. No sun disc, no sunbeam, no light patch, no cast shadow of the window. No diagonal reflections on the glass, no bokeh. The lamp is OFF. The monitor is OFF: plain dark empty glass. No text, no border, no new objects.",
+  "refs": [
+    "working/ending/build/dawn3/guides/tall.jpg",
+    "working/ending/build/dawn/masters/room-shade-2.png"
+  ],
+  "ratio": "9:16",
+  "resolution": "4K",
+  "transparent": false
+}

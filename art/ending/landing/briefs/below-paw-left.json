@@ -1,0 +1,9 @@
+{
+ "prompt": "Use: one cut-out cel of a hand-inked 2D animated film. Reference 1 is the finished cel: a cartoon skunk's LEFT arm seen from straight above, lying level, the paw at the left holding a red pencil.\nGive back reference 1 LINE FOR LINE, at the same place and size to the pixel, with ONE change: THE PENCIL IS GONE, all of it. The fingers stay exactly where they are, still curved as if they held it: the long bent index finger at the left, the thumb crossing in front of it, the two curled finger tips behind the thumb. Where the pencil lay over the back of the paw there is now plain dark fur, shaded like the fur beside it, with the outline of the paw closed at its lower edge. Between the index finger and the thumb the inner side of the index finger and dark fur are seen, no hole and no red.\n\nBackground: true transparent alpha everywhere, also in every gap between fingers. No desk, no paper, no cast shadow, no glow, no border, no text, no second arm.",
+ "refs": [
+  "working/ending/build/landing/guides/below-whole-left.png"
+ ],
+ "ratio": "21:9",
+ "resolution": "4K",
+ "transparent": true
+}

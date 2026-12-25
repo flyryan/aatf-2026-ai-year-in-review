@@ -1,0 +1,10 @@
+{
+  "note": "Where the paintings of the landing lie. panes: left, top, width, height in room units. figure, in room units: rect, the place of the drawing as it was cut out; square, that of the whole painting, by which its joints are named; seat, the point he sits on; night: true, by the lamp and at night; only, never by the lamp; Y, how far from the desk his stool stood when he was drawn, if not in its place. arms: size in px, the point it is held by, the angle of the forearm, how far its axis lies below that point, px for a unit of the page.",
+  "panes": [700, -350, 860, 800],
+  "figure": {
+    "k-keys": {"rect": [463.1125, 70.2125, 718.75, 929.6875], "square": [330.3, -0.1, 1000.0, 1000.0], "seat": [820.8, 672.7], "night": "only"}
+  },
+  "arms": {
+    "arm-pencil": {"size": [944, 176], "tip": [16.0, 84.4], "along": 0, "scale": 3.614}
+  }
+}

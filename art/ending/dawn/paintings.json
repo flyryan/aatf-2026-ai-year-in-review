@@ -1,10 +1,76 @@
 {
- "note": "The paintings behind public/ending/dawn. The masters are kept outside the repository. paint.mjs makes one from its brief; compose.py puts the room and Skunky together and adds the light that bake.py takes from the model. Skunky and everything named dawn-* is the approved painting, unchanged.",
+ "note": "The paintings behind public/ending/dawn. The masters are kept outside the repository. paint.mjs makes one from its brief, and guide.py draws the brief's first reference from the model. finish.py evens window-shade out into the empty room that the landing and its night use as well. compose.py makes the empty room and Skunky in front of it, and adds the light that bake.py takes from the model. Skunky and everything named dawn-* is the approved painting, unchanged.",
  "paintings": [
+  {
+   "name": "window-shade-2",
+   "brief": "briefs/window-shade.json",
+   "makes": "wide-blue.webp, town.webp, and the empty room of the landing",
+   "model": "google/gemini-nano-banana-3",
+   "size": [
+    5440,
+    3060
+   ],
+   "sha256": "29524beebd7ac12e9a5202ad56d344960362ebd72d3a69172386cd60d038fcac"
+  },
+  {
+   "name": "window-sun-1",
+   "brief": "briefs/window-sun.json",
+   "makes": "wide.webp",
+   "model": "google/gemini-nano-banana-3",
+   "size": [
+    5440,
+    3060
+   ],
+   "sha256": "20339351259d5605285c8f10053bc3a9f0850c31ca473c7ae21bc01648cc6051"
+  },
+  {
+   "name": "window-tall-shade-1",
+   "brief": "briefs/window-tall-shade.json",
+   "makes": "tall-blue.webp",
+   "model": "google/gemini-nano-banana-3",
+   "size": [
+    3060,
+    5440
+   ],
+   "sha256": "51fb955b3be224aacc38c155104f9d63c90b9850c196f5d9d8826ca11fb2db24"
+  },
+  {
+   "name": "window-tall-sun-1",
+   "brief": "briefs/window-tall-sun.json",
+   "makes": "tall.webp",
+   "model": "google/gemini-nano-banana-3",
+   "size": [
+    3060,
+    5440
+   ],
+   "sha256": "531c29ed5fe8f26117f628bd394c30e77ae80647a235396db8404f46deaf52ae"
+  },
+  {
+   "name": "window-top-shade-1",
+   "brief": "briefs/window-top-shade.json",
+   "makes": "the upper part of tall-blue.webp",
+   "model": "google/gemini-nano-banana-3",
+   "size": [
+    3060,
+    5440
+   ],
+   "sha256": "6d541d197892f18ed8179b37e54347cf025aa147340e13a18ea39de5b3a12443"
+  },
+  {
+   "name": "window-top-sun-1",
+   "brief": "briefs/window-top-sun.json",
+   "makes": "the upper part of tall.webp",
+   "model": "google/gemini-nano-banana-3",
+   "size": [
+    3060,
+    5440
+   ],
+   "sha256": "481ed318c7274e8d9b3a960ddbaa1ab0564f83ca343d1109f6226337380afc73"
+  },
   {
    "name": "room-shade-2",
    "brief": "briefs/room-shade.json",
-   "makes": "wide-blue.webp, town.webp",
+   "makes": "reference for window-shade and window-tall-shade",
    "model": "google/gemini-nano-banana-3",
    "size": [
     5440,
@@ -15,7 +81,7 @@
   {
    "name": "room-sun-2",
    "brief": "briefs/room-sun.json",
-   "makes": "wide.webp",
+   "makes": "reference for window-sun",
    "model": "google/gemini-nano-banana-3",
    "size": [
     5440,
@@ -26,7 +92,7 @@
   {
    "name": "tall-shade-1",
    "brief": "briefs/tall-shade.json",
-   "makes": "tall-blue.webp",
+   "makes": "reference for window-tall-shade",
    "model": "google/gemini-nano-banana-3",
    "size": [
     3060,
@@ -35,20 +101,9 @@
    "sha256": "86158098abdea31b45a2e74185056dad00e5225d2434deb065a5d3c163a6bab0"
   },
   {
-   "name": "tall-sun-2",
-   "brief": "briefs/tall-sun.json",
-   "makes": "tall.webp",
-   "model": "google/gemini-nano-banana-3",
-   "size": [
-    3060,
-    5440
-   ],
-   "sha256": "d6c270d2ed976557459560b52084793d6d2a586c8c6f229332fc71a249e431d8"
-  },
-  {
    "name": "dawn-wide-shade-1",
    "brief": "briefs/dawn-wide-shade.json",
-   "makes": "Skunky in wide-blue.webp",
+   "makes": "Skunky in wide-him.webp",
    "model": "google/gemini-nano-banana-3",
    "size": [
     5440,
@@ -59,7 +114,7 @@
   {
    "name": "dawn-wide-sun-2",
    "brief": "briefs/dawn-wide-sun.json",
-   "makes": "Skunky in wide.webp",
+   "makes": "Skunky in wide-him.webp",
    "model": "google/gemini-nano-banana-3",
    "size": [
     5440,
@@ -70,7 +125,7 @@
   {
    "name": "dawn-phone-shade-1",
    "brief": "briefs/dawn-phone-shade.json",
-   "makes": "Skunky in tall-blue.webp",
+   "makes": "Skunky in tall-him.webp",
    "model": "google/gemini-nano-banana-3",
    "size": [
     3060,
@@ -81,7 +136,7 @@
   {
    "name": "dawn-phone-sun-2",
    "brief": "briefs/dawn-phone-sun.json",
-   "makes": "Skunky in tall.webp",
+   "makes": "Skunky in tall-him.webp",
    "model": "google/gemini-nano-banana-3",
    "size": [
     3060,

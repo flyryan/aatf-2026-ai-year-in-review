@@ -44,8 +44,8 @@ One word in [src/ending/release.json](../src/ending/release.json) decides it. Th
 | `ends` | The film runs to | Its sound |
 | --- | --- | --- |
 | `december` | 31:41 | `public/december/review.m4a` |
-| `landing` | 32:40, the page with the three dots | `public/ending/landing.m4a` |
-| `credits` | 37:28, the morning after the credits | `public/ending/review.m4a` |
+| `landing` | 32:34, the page with the three dots | `public/ending/landing.m4a` |
+| `credits` | 37:12, the morning after the credits | `public/ending/review.m4a` |
 
 Change the word and run `npm run peek -- 1800`. When the landing’s or December’s music changed, make the sound again: `print.py`, `join.py` and `alone.py` in [tools/ending/audio](../tools/ending/audio), in this order. When a station’s description changed, run `node tools/ending/says.mjs`. To try another end without changing the file, put `FILM_ENDS=credits` in front of any of these commands.
 
