@@ -2,6 +2,8 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {BoxGeometry,Mesh,PerspectiveCamera,Scene,ShaderMaterial} from 'three'
 import {Airborne,Crossing} from '../src/riemann/city.ts'
+import {Riemann} from '../src/riemann/feature.ts'
+import {Tavern} from '../src/riemann/tavern.ts'
 
 test('The Riemann city hands over the shaders of all three passes, one a step',()=>{
   const log=[],programs=[],known=new Set(),world=new Scene(),solid=new Mesh(new BoxGeometry(),new ShaderMaterial())
@@ -41,4 +43,52 @@ test('While a shader is compiling the city takes one look a frame, and a jump do
   const jump=making();jump.c.init()
   assert.equal(jump.looks(),1)
   assert.equal(jump.c.construction,undefined)
+})
+
+test('The pub is prepared one step a picture while the film plays, and a jump gets it at once',async()=>{
+  globalThis.HTMLImageElement??=class{}
+  const making=()=>{
+    const log=[],image=name=>Object.assign(new HTMLImageElement,{decode:async()=>{log.push('unpack '+name);if(name==='dial')throw Error('gone')}})
+    const film=Object.assign(Object.create(Riemann.prototype),{
+      art:Object.fromEntries(['oak','snug','dial','pints'].map(name=>[name,image(name)])),
+      pub:{*prepare(){log.push('table');yield;log.push('coaster');yield;log.push('pencil')}},
+      plates:{retain:(until,...names)=>log.push('keep '+names)},
+      lights:{trace:()=>log.push('lights'),prepare:()=>log.push('letters')}
+    })
+    return {film,log}
+  }
+  const whole=['table','coaster','pencil','keep snug','keep dial','keep pints','lights','letters']
+  const jump=making();jump.film.prepare()
+  // Not even a promise in between.
+  assert.deepEqual(jump.log,whole)
+  const play=making(),pictures=[]
+  let done=false,next
+  play.film.prepare(()=>new Promise(resolve=>{next=resolve})).then(()=>{done=true})
+  while(!done){
+    const n=play.log.length;next();await new Promise(setImmediate);pictures.push(play.log.slice(n))
+  }
+  // The painting is unpacked first, and one that fails does not stop the rest.
+  assert.deepEqual(pictures,[['unpack oak','table'],['coaster'],['pencil'],['unpack snug','keep snug'],['unpack dial','keep dial'],['unpack pints','keep pints'],['lights'],['letters']])
+})
+
+test('The table top comes out the same in steps, and a jump does not wait for them',()=>{
+  const sheets=[]
+  globalThis.Path2D??=class{constructor(){return new Proxy(this,{get:()=>()=>{}})}}
+  globalThis.document={createElement(){
+    const log=[],canvas={log};sheets.push(log)
+    const c=new Proxy({canvas},{
+      get:(o,name)=>name in o?o[name]:(...v)=>{log.push([name,...v.map(x=>typeof x==='object'?'object':x)]);return {addColorStop:(...v)=>log.push(['stop',...v])}},
+      set:(o,name,value)=>{log.push([name,typeof value==='object'?'object':value]);return true}
+    })
+    canvas.getContext=()=>c
+    return canvas
+  }}
+  const steps=new Tavern(),jump=new Tavern(),work=steps.prepare({oak:{}})
+  let n=0
+  while(!work.next().done){n++;if(n===1)jump.board({oak:{}})}
+  assert.equal(n,2);assert.equal(sheets.length,2)
+  assert.ok(sheets[0].length>6800);assert.deepEqual(sheets[0],sheets[1])
+  // Once it is there, nothing is painted again.
+  assert.equal(steps.prepare({oak:{}}).next().done,true)
+  assert.equal(steps.board({oak:{}}).log,sheets[0]);assert.equal(sheets.length,2)
 })

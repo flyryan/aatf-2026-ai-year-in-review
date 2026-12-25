@@ -3,7 +3,7 @@
 import {excerpt as source,filmTime} from '../riemann/interview.ts'
 import {cuts,cues} from '../riemann/story.ts'
 import {Riemann} from '../riemann/feature.ts'
-import {scene,streaming} from '../overture/stream.ts'
+import {scene,streaming,type PaintBreak} from '../overture/stream.ts'
 import {start,at} from './timing.ts'
 import type {Art} from './art.ts'
 
@@ -20,12 +20,12 @@ export const city=['alba','sidereal','travertine','olympus','keys','grove','part
 // overlaps name both sets so a jump here needs no preceding playback.
 export function bookFeature(canvas:HTMLCanvasElement,a:Art){
   const film=new Riemann(canvas,a,true)
-  const register=(t:number,ids:string[],prepare?:()=>void|Promise<void>,lead=14,still=t)=>{
+  const register=(t:number,ids:string[],prepare?:(pause?:PaintBreak)=>void|Promise<void>,lead=14,still=t)=>{
     const cells=ids.map(name=>a[name])
     if(cells.some(el=>!el))throw Error('Unknown Riemann plate at '+t)
     scene(launch+t,cells,prepare,launch+t-lead,launch+still)
   }
-  register(0,pub,()=>film.prepare(),12)
+  register(0,pub,pause=>film.prepare(pause),12)
   register(11.95,[...pub,...observatory],()=>source.clip.prepare(),10)
   register(15.66,observatory,()=>source.clip.prepare(),9)
   register(cuts.black,[])

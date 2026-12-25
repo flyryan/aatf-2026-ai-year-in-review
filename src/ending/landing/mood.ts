@@ -4,7 +4,7 @@ import {cues,flicker,lamp} from './times.ts'
 import {size} from './page.ts'
 import {places,seat} from './seat.ts'
 import {soften} from './relief.ts'
-import {flat,now} from './slice.ts'
+import {flat,now,pixels,rest} from './slice.ts'
 import type {Step} from '../../overture/shaders.ts'
 
 // What nobody draws in a room at night, and what one would miss: the shadow of
@@ -33,13 +33,14 @@ export function *turnHead(him:HTMLImageElement):Generator<Step,HTMLCanvasElement
   c.globalCompositeOperation='destination-out';c.fillStyle='#000'
   c.fill(new Path2D(`M${n*.80} 0 L${n*.83} ${n*.42} L${n*.72} ${n*.80} L${n} ${n} V0Z`))
   c.globalCompositeOperation='destination-over';c.fillRect(0,0,n,n)
-  const w=n,data=c.getImageData(0,0,n,n),v=new Float32Array(n*n)
-  for(let i=0;i<v.length;i++)v[i]=data.data[i*4]/255
+  const w=n,from=yield* pixels(c),data=c.createImageData(n,n),v=new Float32Array(n*n)
+  for(let i=0;i<v.length;i++){if((i&8191)===0)yield* rest();v[i]=from[i*4]/255}
   // Close to the paper it would be sharp. A head is not: a soft core in a
   // softer edge.
   yield 'work'
   const near=(yield* soften({w,h:n,v},4)).v,far=(yield* soften({w,h:n,v},12)).v
   for(let i=0;i<v.length;i++){
+    if(i%(n*8)===0)yield* rest()
     data.data[i*4]=74;data.data[i*4+1]=33;data.data[i*4+2]=20
     const y=Math.floor(i/n)/n,foot=1-ease(.66,.98,y),x=(i%n)/n,side=ease(0,.09,x)*(1-ease(.91,1,x))
     data.data[i*4+3]=255*(.42*near[i]+.58*far[i])*Math.max(foot,.0)*side

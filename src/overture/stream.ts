@@ -1,3 +1,7 @@
+import {type C,safari,sheet} from './paint.ts'
+import {held} from './plates.ts'
+import late from './late.json' with {type:'json'}
+
 // The hosted build carries the URL of a seekable soundtrack. Standalone
 // files, dev previews and frame exports still have the whole film up front.
 export const soundtrack=typeof document==='undefined'?null:document.querySelector<HTMLMetaElement>('meta[name="film-audio"]')?.content
@@ -79,9 +83,10 @@ export async function loadCels<T extends string>(chapter:string,names:readonly T
 export type PaintBreak=()=>Promise<void>
 type Prepare=(pause?:PaintBreak)=>void|Promise<void>
 type Progress=(loaded:number,total:number)=>void
-type Scene={
-  start:number,stillAt:number,warmAt:number,images:HTMLImageElement[],prepare?:Prepare,pending?:Promise<void>,
-  ready?:boolean,prefetched?:boolean,progress?:Progress,loaded:number
+type Moment={start:number,images:HTMLImageElement[],ready?:boolean,fresh?:HTMLImageElement[]}
+type Scene=Moment&{
+  stillAt:number,warmAt:number,prepare?:Prepare,pending?:Promise<void>,
+  prefetched?:boolean,progress?:Progress,loaded:number
   // A scene that is built while the film plays, and cleared away after it, says
   // for itself whether it is there.
   stands?:(time:number)=>boolean
@@ -101,7 +106,9 @@ export function scene(start:number,images:readonly (HTMLImageElement|ImageBitmap
 
 // The chapters are authored on the original score clock. Move their
 // stream deadlines together before registering the prologue's own shots.
+let offset=0
 export function prependScenes(seconds:number){
+  offset+=seconds
   for(let i=scenes.length-1;i>=0;i--){
     const shot=scenes[i]
     if(shot.start<0){scenes.splice(i,1);continue} // replace the old cover
@@ -255,10 +262,49 @@ async function buffered(time:number,progress:Progress,buffer:HTMLImageElement[],
   }
 }
 
+// A picture that is not on the screen loses its unpacked pixels again after a
+// few seconds, and Safari would unpack it in the middle of the frame that draws
+// it first, up to 40 ms for a painting. Have that done just before its scene,
+// off the page's own thread and one picture after the other. Safari counts such
+// a picture as unused, though, and drops it for the next one unless it was drawn
+// within the last second, so each goes into a single dot until its scene begins.
+// Nothing is held: the pixels are still the browser's own. Pictures that a chapter
+// has as bitmaps just then (plates.ts) are left out, and so is a scene with more
+// than 45 million pixels, 180 MB unpacked. Those are in Claude's film, where the
+// page needs the most memory and hands its paintings over before they are seen.
+const early=1.6,most=45e6
+const pixels=(shot:Moment)=>shot.images.reduce((sum,image)=>sum+image.naturalWidth*image.naturalHeight,0)
+let dot:C|undefined,last=0
+async function unpack(shot:Moment,fresh:HTMLImageElement[]){
+  for(const image of shot.images){
+    if(shot.fresh!==fresh)return
+    if(image.complete&&image.naturalWidth&&!held(image))await image.decode().then(()=>{fresh.push(image)},()=>{})
+  }
+}
+// Some paintings are first seen in the middle of their scene, ten seconds after
+// its start, and Safari has dropped their pixels again by then. late.json has
+// these moments, on the clock of the score. tools/late-pictures.mjs finds them.
+let moments:Moment[]|undefined
+const midway=()=>(late as (number|string)[][]).map(([start,...names])=>({
+  start:start as number+offset,ready:true,images:names.map(name=>shared.get(name+'.webp')!).filter(Boolean)
+}))
+function refresh(time:number){
+  // After a pause the pixels may be gone, and the dots would have to unpack them.
+  const now=performance.now(),rested=now-last>800
+  last=now
+  moments??=midway()
+  for(const list of [scenes,moments])for(const shot of list){
+    if(rested||shot.start<=time||shot.start>time+early)shot.fresh=undefined
+    if(shot.fresh)for(const image of shot.fresh)(dot??=sheet(1,1)).drawImage(image,0,0,1,1)
+    else if(shot.ready&&shot.start>time&&shot.start<=time+early&&pixels(shot)<=most)void unpack(shot,shot.fresh=[])
+  }
+}
+
 // Warm one set at a time in playback order. A distant scene may use
 // spare bandwidth, but can't race the next transition. Leave its full
 // decode and any canvas construction until the scene's normal warm time.
 export function prefetch(time:number,lead=0){
+  if(safari)refresh(time)
   for(const shot of scenes){
     if(shot.start<=time||shot.ready)continue
     if(shot.pending)return

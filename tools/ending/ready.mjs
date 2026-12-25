@@ -4,10 +4,11 @@
 //   node tools/ending/ready.mjs [step or part …]
 // Four parts can run side by side, each in a copy of its own:
 //   draw     types, all tests, descriptions, scrubber pictures     10 minutes
-//   visit    the site, the release's own check, every way through the join   10
-//   whole    the site, and the film from its first second to its last   40
+//   visit    the site, the release's own check, every way through the join   5
+//   whole    the site, and the film from its first second to its last   45
 //   github   the release's steps on two cores without a graphics card, timed:
 //            taskset -c 0,1 node tools/ending/ready.mjs github   8
+// `whole` listens for every halt, so it runs when the machine has nothing else to do.
 // What `draw` had to write again stays in the copy: src/ending/says.json,
 // public/peek and art/peek.
 import {spawn,execFileSync} from 'node:child_process'
@@ -127,20 +128,23 @@ const steps={
     const at=[joins-80,joins-.5,joins,joins+.4,joins+30,joins+landing-.5,joins+landing,joins+landing+60,joins+landing+130,joins+landing+220,length-6,length-.5].map(t=>t.toFixed(1))
     for(const s of ['1280x720','390x844'])await does('a new visitor at twelve places '+s,node('tools/ending/join/jumps.mjs',out+'/jumps-'+s,s,...at),{say:t=>/WRONG/.test(t)?t.split('\n').filter(l=>/WRONG/.test(l)).join(' | '):t.trim().split('\n').length+' places stand'})
   },
+  async back(){for(const s of ['1280x720','390x844'])await does('jumps back, and leaves before a place stands '+s,node('tools/ending/join/back.mjs',out+'/back-'+s,s),{say:wrong})},
   end:()=>does('end screen in sixteen sizes',node('tools/ending/join/end.mjs',out+'/end'),{say:wrong}),
   hop:()=>does('ninety jumps, then two rounds through the ending',node('tools/ending/join/hop.mjs'),{say:wrong}),
 }
-const parts={draw:['types','tests','says','peek','sound','again'],visit:['sound','site','offline','hosted','upright','still','use','jumps','end','hop'],whole:['sound','site','play']}
+// Lists inside a part run side by side.
+const parts={draw:['types','tests','says','peek','sound','again'],visit:['sound','site',['offline','hosted','upright'],['use'],['jumps','end'],['back','hop']],whole:['sound','site','still','play']}
+const known=s=>{if(!steps[s])throw Error('Parts: '+Object.keys(parts).join(' ')+' github. Steps: '+Object.keys(steps).join(' '));return steps[s]}
 if(asked[0]==='github'){
   // The steps of .github/workflows/film.yml in their order. The publisher ends its
   // check after ten minutes, and each of the two jobs after twenty.
   await steps.says();steps.sound()
   await does('GitHub: npm test',['npm','test'],{say:t=>t.split('\n').filter(l=>/^(#|ℹ) (pass|fail) /.test(l)).join(' ')})
   for(const s of ['site','offline','hosted'])await steps[s]()
-}else for(const name of asked.length?asked:Object.keys(parts))for(const s of parts[name]??[name]){
-  if(!steps[s])throw Error('Parts: '+Object.keys(parts).join(' ')+' github. Steps: '+Object.keys(steps).join(' '))
-  await steps[s]()
-  if(s==='site'&&rows.at(-1)[0]==='RED')break
+}else for(const name of asked.length?asked:Object.keys(parts)){
+  const list=parts[name]??[name],alone=list.filter(s=>!Array.isArray(s)),beside=list.filter(Array.isArray)
+  for(const s of alone){await known(s)();if(s==='site'&&rows.at(-1)[0]==='RED'){beside.length=0;break}}
+  await Promise.all(beside.map(async some=>{for(const s of some)await known(s)()}))
 }
 const bad=rows.filter(r=>r[0]==='RED')
 console.log('\n'+rows.map(r=>r.join('  ')).join('\n')+'\n\n'+(bad.length?bad.length+' RED':'Ready to go out')+', '+Math.round((Date.now()-began)/60000)+' min')

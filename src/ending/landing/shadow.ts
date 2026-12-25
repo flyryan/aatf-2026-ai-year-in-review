@@ -1,14 +1,17 @@
 import {type C,sheet} from '../../overture/paint.ts'
 import type {Step} from '../../overture/shaders.ts'
 import {soften} from './relief.ts'
-import {rest} from './slice.ts'
+import {pixels,rest} from './slice.ts'
 
 // A white shape on a clear sheet becomes a soft shadow of one colour. Blurred
 // once here, because a canvas shadow is blurred anew in every frame and ends
 // in a hairline on some graphics cards.
 export function *shadow(shape:C,blur:number,color:string,strength:number):Generator<Step,HTMLCanvasElement>{
-  const {width:w,height:h}=shape.canvas,from=shape.getImageData(0,0,w,h).data,v=new Float32Array(w*h)
-  for(let i=0;i<v.length;i++)v[i]=from[i*4+3]/255
+  const {width:w,height:h}=shape.canvas,from=yield* pixels(shape),v=new Float32Array(w*h)
+  for(let i=0;i<v.length;i++){
+    if((i&8191)===0)yield* rest()
+    v[i]=from[i*4+3]/255
+  }
   const soft=blur>0?(yield* soften({w,h,v},blur)).v:v,out=sheet(w,h),d=out.createImageData(w,h)
   const rgb=[1,3,5].map(i=>parseInt(color.slice(i,i+2),16))
   for(let i=0;i<v.length;i++){

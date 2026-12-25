@@ -61,3 +61,44 @@
   body[data-state=poster] #theater #poster:has(#chapters>button:nth-child(12)) .brand,
   body[data-state=poster]:has(#chapters>button:nth-child(12)) #modes{top:22px}
 }
+
+/* What comes after December adds a thirteenth: 572px in one row. Below that, two rows
+   of seven columns, which leave a phone's picture where it was. */
+@media(max-aspect-ratio:28/25){
+  body[data-state=poster] #theater #poster:has(#chapters>button:nth-child(13)):has(.cover){
+    --margin:clamp(1px,50vw - 286px,var(--pad))
+  }
+}
+@media(max-width:575px){
+  body[data-state=poster] #theater #poster:has(#chapters>button:nth-child(13)):has(.cover){
+    --links:88px;--margin:clamp(1px,50vw - 154px,var(--pad))
+  }
+  #theater #poster #chapters:has(>button:nth-child(13)){display:grid;grid-template-columns:repeat(7,minmax(44px,1fr));gap:0}
+  @media(aspect-ratio>28/25){
+    body[data-state=poster]:has(#chapters>button:nth-child(13)){--mid:calc(50% - 22px)}
+    body:has(#chapters>button:nth-child(13)) #still img{width:min(100vw - 136px,(100vh - 132px)*1.79167)}
+  }
+}
+@container months (max-width:1200px){
+  #theater #poster #chapters:has(>button:nth-child(13)) .suffix{display:none}
+  #theater #poster #chapters:has(>button:nth-child(13)) button{font:600 clamp(13px,3cqw,15px)/1.22 Jet,monospace;padding:0}
+}
+@media(aspect-ratio>28/25){
+  body[data-state=poster] #theater #poster:has(#chapters>button:nth-child(13)){--rail:clamp(2vw,50vw - 446px,var(--gutter))}
+  @media(max-width:975px){
+    body[data-state=poster] #theater #poster:has(#chapters>button:nth-child(13)){--wordmark:77px}
+    body[data-state=poster] #theater #poster:has(#chapters>button:nth-child(13)) #start time{display:none}
+  }
+  @media(640px < width <= 750px){
+    body[data-state=poster] #theater #poster:has(#chapters>button:nth-child(13)){--wordmark:62px}
+    body[data-state=poster] #theater #poster:has(#chapters>button:nth-child(13)) .cover{display:block;padding:0}
+    body[data-state=poster] #theater #poster:has(#chapters>button:nth-child(13)) #start{
+      position:absolute;top:50%;left:2vw;bottom:auto;transform:translateY(-50%);justify-content:center
+    }
+    body[data-state=poster] #theater #poster:has(#chapters>button:nth-child(13)) .credit{
+      top:50%;right:1vw;bottom:auto;transform:translateY(-50%)
+    }
+    #theater #poster #chapters:has(>button:nth-child(13)){position:absolute;inset:auto 2px 0;margin:0}
+    body:has(#chapters>button:nth-child(13)) #still img{width:min(100vw - 136px,(100vh - 88px)*1.79167)}
+  }
+}

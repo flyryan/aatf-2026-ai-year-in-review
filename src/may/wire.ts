@@ -1,4 +1,4 @@
-import {type C,TAU,ease,oval,paint,pulse,sheet,spot,tint,type} from '../overture/paint.ts'
+import {type C,TAU,ease,oval,paint,pulse,sheet,spot,tint,type,within} from '../overture/paint.ts'
 import {rand} from '../stage/math.ts'
 import type {Art} from './art.ts'
 
@@ -112,7 +112,7 @@ function print(c:C,stock:HTMLImageElement,length:number,origin:number){
     const skew=(q.skew+p.skew)*.5
     const dy=(q.y-p.y+width*.5*(q.skew-p.skew))/section
     c.transform(1,skew,(q.x-p.x)/section,dy,p.x,p.y+width*.5*(p.skew-skew))
-    c.drawImage(strip,0,(s-origin)*3,690,3*(section+.6),0,0,width,section+.6)
+    within(c,strip,0,(s-origin)*3,690,3*(section+.6),0,0,width,section+.6)
     c.restore()
   }
   c.fillStyle=tint(c,250,291,230,523,'#764d2f38','#fff8e503','#ffffff0f','#f0b43400','#85420b13','#61341324','#ffecc00c')

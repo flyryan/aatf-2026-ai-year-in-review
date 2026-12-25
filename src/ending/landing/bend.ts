@@ -43,6 +43,8 @@ export function plan(t:number,w:number,h:number,held?:Shown,drawn?:Shown){
   // The clock is never quite even. The next picture is drawn before its turn
   // comes, as long as the one on the tube isn't older than a picture lasts.
   const slot=held&&held.slot===due-1&&!is(drawn,due)&&t*rate-held.slot<.9?due-1:due
+  // The tube was flat until now, and what is on the film's canvas goes out first.
+  if(!held&&drawn&&drawn.w===w&&drawn.h===h&&Math.abs(due-drawn.slot)<2)return {slot:drawn.slot,draw:undefined,send:true}
   // One that was drawn in the old size goes out as it is: its own size follows.
   if(held?.slot!==slot)return {slot,draw:is(drawn,slot)||held&&drawn?.slot===slot?undefined:slot,send:true}
   // In the new size comes the next one, or the last one once more.
@@ -68,9 +70,11 @@ export class Bend{
   // following one sends it to the card. A jump, a pause and a render do both at
   // once, for exactly their own second. Camera, room and light know nothing of it.
   live=false
+  // Whether a flat tube may take the film's own canvas. A render wants the shader's.
+  direct=false
   // What stands on the tube, and where: the film's frame in room units. Without
   // it the film's own passes do the work.
-  private showing?:{at:Rect,x:number,y:number,w:number,h:number,on:Texture,near?:number}
+  private showing?:{at:Rect,x:number,y:number,w:number,h:number,on:Texture,near?:number,straight?:HTMLCanvasElement}
   // A painted picture, and what it shows. It goes to the card when that changes.
   private photo?:Texture
   private painted=''
@@ -83,8 +87,15 @@ export class Bend{
     const own=tube as unknown as {project:Project},before=own.project
     own.project=(doc,bounds,zoom,bow,focus,w,h)=>this.showing?this.project(bounds,zoom,bow,w,h):this.night?dark(this.night):before.call(tube,doc,bounds,zoom,bow,focus,w,h)
   }
-  show(film:Draw,t:number,w:number,h:number,at:Rect,x:number,y:number){
+  // `whole`: the tube is still flat and its picture fills the frame.
+  show(film:Draw,t:number,w:number,h:number,at:Rect,x:number,y:number,whole=false){
     const on=this.film??=this.texture()
+    if(whole&&this.direct){
+      // It goes onto the glass as it is. To draw it and to send it at once would hold
+      // up the pictures in which the film becomes a tube.
+      this.frame=film(second(t),w,h);this.drawn={slot:Math.round(t*rate),w,h};this.held=undefined
+      this.showing={at,x,y,w,h,on,straight:this.frame};return
+    }
     // Somebody else may have used the film's canvas in between.
     if(this.frame?.width!==this.drawn?.w||this.frame?.height!==this.drawn?.h)this.drawn=undefined
     const now=Math.min(resting,Math.round(t*rate)),{draw,send}=this.live?plan(t,w,h,this.held,this.drawn):{draw:now,send:true}
@@ -118,11 +129,21 @@ export class Bend{
     gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,from)
   }
   hide(){this.showing=this.night=undefined}
+  // Once with an empty picture as large as the film's, before anybody looks.
+  proof(w:number,h:number){
+    const {gl}=this.glass,on=this.film??=this.texture()
+    gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,on.texture)
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null)
+    this.held=undefined
+    this.showing={at:{x:299,y:140,w:200,h:160},x:0,y:0,w,h,on}
+    this.project({left:256,top:92,right:544,bottom:348},w/200,0,w,h);this.hide()
+  }
   // A tube that is off shows one colour. Bent, it is the same colour: the film's own
   // passes took 25 ms for that in Safari while the camera is close.
   sleep(color:string){this.hide();this.night=color}
   private project(bounds:Bounds,zoom:number,bow:number,w:number,h:number){
-    const {at,x,y,w:fw,h:fh,on,near=0}=this.showing!,{gl}=this.glass
+    const {at,x,y,w:fw,h:fh,on,near=0,straight}=this.showing!,{gl}=this.glass
+    if(straight)return {image:straight,W:fw,H:fh,left:at.x,top:at.y,scale:fw/at.w}
     // The whole tube has to fit, on a phone too.
     const GW=near?Math.max(w+96,Math.ceil(288*fine)+6):w+96,GH=near?Math.max(h+96,Math.ceil(256*fine)+6):h+96
     if(near)zoom=Math.min(Math.max(fine,near*1.15),(GW-6)/(Math.min(544,bounds.right)-Math.max(256,bounds.left)),(GH-6)/(Math.min(348,bounds.bottom)-Math.max(92,bounds.top)))

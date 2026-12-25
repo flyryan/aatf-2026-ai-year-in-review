@@ -1,4 +1,4 @@
-import {type C,type Paints,type Point,ease,mix,windowed,keys,pulse,spot,paint,tint,oval,sheet} from './paint.ts'
+import {type C,type Paints,type Point,ease,mix,windowed,keys,pulse,spot,paint,tint,oval,sheet,within} from './paint.ts'
 import type {Paper} from './paper.ts'
 import {head,eyeCamera,type Reflection} from './face.ts'
 import {chest,writingArm} from './arms.ts'
@@ -173,7 +173,7 @@ export class Studio {
     c.translate(gx,gy)
     const r=this.reflection
     r.clearRect(0,0,r.canvas.width,r.canvas.height)
-    r.drawImage(c.canvas,left+scale*(gx-100),top+scale*(gy-30),200*scale,240*scale,0,0,320,384)
+    within(r,c.canvas,left+scale*(gx-100),top+scale*(gy-30),200*scale,240*scale,0,0,320,384)
     drawTumbler(c,t,r.canvas,reduced,city,!detail)
     detail?.surface(c)
     c.restore()

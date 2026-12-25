@@ -86,7 +86,9 @@ export function drawNight(c:C,w:number,h:number,s:number,low:boolean,p:Paints,wi
     c.globalCompositeOperation='screen'
     spot(c,734,201,650,488,'#ffcb6d83','#ffab535b','#dd643000')
     spot(c,501,486,455,76,'#fc9b494d','#e47a2f00')
-    paint(c,'M614 107L130 462H357L782 156Z',tint(c,669,91,272,465,'#ffcb6f26','#ffd37a00'))
+    // The low sun comes in slantwise. It has no edge that could be seen on the set.
+    c.translate(606,200);c.rotate(-.63)
+    spot(c,0,0,480,132,'#ffcb6f30','#ffcd721a','#ffd37a00')
     c.restore()
   }
   c.save();c.globalAlpha*=ease(5.3,8.3,t)

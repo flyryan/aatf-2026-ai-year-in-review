@@ -1,4 +1,4 @@
-import {type C,type Ink,type Point,sheet,spot,paint,scaled,TAU,mix} from '../overture/paint.ts'
+import {type C,type Ink,type Point,sheet,spot,paint,safari,scaled,TAU,mix} from '../overture/paint.ts'
 import {sat} from '../stage/math.ts'
 
 export type View={w:number,h:number,q:number,portrait:boolean}
@@ -61,11 +61,26 @@ export function halo(c:C,x:number,y:number,rx:number,ry:number,kind='gold'){
   scaled(c,lamp,0,0,256,256,x-rx,y-ry,2*rx,2*ry)
 }
 let glint:Path2D
-function jewel(){return glint??=new Path2D('M0 -1 C.074 -.22 .11 -.071 .82 0 C.11 .071 .074 .22 0 1 C-.074 .22 -.11 .071 -.82 0 C-.11 -.071 -.074 -.22 0 -1Z')}
+const jewel='M0 -1 C.074 -.22 .11 -.071 .82 0 C.11 .071 .074 .22 0 1 C-.074 .22 -.11 .071 -.82 0 C-.11 -.071 -.074 -.22 0 -1Z'
+const corners=jewel.match(/-?[\d.]+/g)!.map(Number)
 export function sparkle(c:C,x:number,y:number,r:number,angle=0,color='#fffcda'){
   if(r<.01)return
   c.save();c.translate(x,y);c.rotate(angle%TAU);c.scale(r,r)
-  c.fillStyle=color;c.fill(jewel());c.restore()
+  c.fillStyle=color
+  if(safari)placed(c)
+  else c.fill(glint??=new Path2D(jewel))
+  c.restore()
+}
+// Under some turned transforms Safari leaves an upright bar beside the star, as
+// tall as the star. Not when its corners are already in the picture's own pixels.
+function placed(c:C){
+  const m=c.getTransform(),p=new Path2D(),n=corners
+  const at=(i:number):Point=>[m.a*n[i]+m.c*n[i+1]+m.e,m.b*n[i]+m.d*n[i+1]+m.f]
+  p.moveTo(...at(0))
+  for(let i=2;i<n.length;i+=6)p.bezierCurveTo(...at(i),...at(i+2),...at(i+4))
+  p.closePath()
+  c.setTransform(1,0,0,1,0,0)
+  c.fill(p)
 }
 export function flash(c:C,v:View,a:number,color='#fff9da'){
   dissolve(c,a,()=>{c.fillStyle=color;c.fillRect(0,0,v.w,v.h)})

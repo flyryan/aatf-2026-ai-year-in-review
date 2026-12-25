@@ -1,4 +1,4 @@
-import {type C,type Point,ease,mix,oval,spot,sheet,tint,pulse} from '../overture/paint.ts'
+import {type C,type Point,ease,mix,oval,spot,sheet,tint,pulse,within} from '../overture/paint.ts'
 import {source} from '../overture/plates.ts'
 import {fract,rand,sat} from '../stage/math.ts'
 import {type View,halo,line,track} from './light.ts'
@@ -204,7 +204,7 @@ export class River{
     const dy=Math.max(1.46,1.5/v.q)
     for(let y=shore-1;y<=h+80;y+=dy){
       const {x,sh}=rippleAt(g,y,h,t)
-      c.drawImage(b.canvas,100-56*k+x*k,(y+sh)*k,(w+112)*k,dy*k,-56,y,w+112,dy+.65)
+      within(c,b.canvas,100-56*k+x*k,(y+sh)*k,(w+112)*k,dy*k,-56,y,w+112,dy+.65)
     }
     c.globalAlpha=.68
     c.fillStyle=tint(c,0,shore,0,h+78,'#07152873','#19416661','#102035cc')

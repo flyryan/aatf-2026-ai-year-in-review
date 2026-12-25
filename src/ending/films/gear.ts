@@ -4,6 +4,7 @@ import {FilmSet} from '../../breakdown/set.ts'
 import {Sheets,stock} from '../../opus/kit.ts'
 import {gold,red,type Inks} from '../../opus/town.ts'
 import type {Paper} from '../../opus/paper.ts'
+import type {Step} from '../../overture/shaders.ts'
 import {scene} from './clock.ts'
 import {along,floor,go,shot} from './marks.ts'
 
@@ -18,31 +19,32 @@ export const lampAt={wide:new Vector3(-8,9.4,5),tall:new Vector3(-2.9,8.7,4)},li
 // sheet with a cross for every mark, and the lamp.
 export class Gear{
   readonly root=new Group()
-  private readonly camera:Group
-  private readonly turning:Group[]
-  private readonly crank:Group
-  private readonly frames:Mesh[]
-  private readonly cords:Mesh[]
-  private readonly threads:Mesh[]
-  private readonly ways:{mesh:Mesh,starts:number[]}[]
+  private camera!:Group
+  private turning!:Group[]
+  private crank!:Group
+  private frames!:Mesh[]
+  private cords!:Mesh[]
+  private threads!:Mesh[]
+  private ways!:{mesh:Mesh,starts:number[]}[]
   private readonly lamp=new Group()
-  private readonly hook:Mesh
+  private hook!:Mesh
   // The light of the town's lamp reaches over the sheet and no further. This hangs
   // before it and is lit evenly.
   readonly even={value:new Vector4(0,0,14,0)}
   // Its dark paint needs more of the room's light than the town does.
   private readonly sky={value:new Vector3()}
   private readonly bounce={value:new Vector3()}
-  private readonly field:Mesh<BufferGeometry,ShaderMaterial>
+  private field!:Mesh<BufferGeometry,ShaderMaterial>
   private readonly own:{dispose():void}[]=[]
-  private readonly papers:Paper[]=[]
-  constructor(ink:Inks){
+  private readonly papers:Paper[]=[];
+  *build(ink:Inks):Generator<Step>{
     const set=new FilmSet(ink,new Texture()),{machine}=set as unknown as {machine:{root:Group,turn:Group[],crank:Group}}
     this.camera=machine.root;this.turning=machine.turn;this.crank=machine.crank
     set.root.remove(machine.root)
     set.root.traverse(o=>{if(o instanceof Mesh){o.geometry.dispose();(o.material as Paper).dispose()}})
     // It throws no shadow either: one would lie in its own picture, and nobody films that.
     machine.root.traverse(o=>{o.layers.disable(1);if(o instanceof Mesh&&!this.papers.includes(o.material as Paper))this.paper(o.material as Paper)})
+    yield 'work'
     const plain=this.paper(ink.plain()),bright=this.paper(ink.plain()),taped=this.paper(ink.plain());bright.uniforms.power.value=taped.uniforms.power.value=.42
     const mesh=(s:Sheets,m=plain,shade=true)=>{const o=new Mesh(this.keep(s.geometry()),m);o.frustumCulled=false;if(shade)o.layers.enable(1);return o}
     // An empty frame, as high as one unit, for a wide picture and for a phone.
@@ -54,6 +56,7 @@ export class Gear{
       // picture without anything there that throws it.
       return mesh(s,plain,false)
     })
+    yield 'work'
     // What it can see, as a breath of light between the cords.
     const sight=new BufferGeometry();sight.setAttribute('position',new BufferAttribute(new Float32Array([0,0,0,-.5,-.5,-1,.5,-.5,-1,.5,.5,-1,-.5,.5,-1]),3));sight.setIndex([0,1,2,0,2,3,0,3,4,0,4,1])
     const breath=new ShaderMaterial({transparent:true,depthWrite:false,side:DoubleSide,blending:AdditiveBlending,uniforms:{k:{value:0}},
@@ -63,8 +66,9 @@ export class Gear{
     const line=new Sheets();line.tube([0,0,0],[0,1,0],1,1,5,pale,0,false)
     const cord=()=>{const m=mesh(line,bright,false);return m}
     this.cords=[0,1,2,3].map(cord);this.threads=[0,1].map(cord);this.hook=cord()
+    yield 'work'
     // Its way, in strips of tape, and a cross on every mark.
-    this.ways=[false,true].map(high=>{
+    this.ways=[];for(const high of [false,true]){
       const s=new Sheets(),starts:number[]=[0],n=30
       const strip=(a:Vector3,b:Vector3,w:number)=>{
         const d=b.clone().sub(a).setY(0).normalize().multiplyScalar(w),l=(p:Vector3,k:number):[number,number,number]=>{const x=p.x-d.z*k,z=p.z+d.x*k;return [x,floor(x,z)+.05,z]}
@@ -77,8 +81,8 @@ export class Gear{
         cross(i+1);starts.push(s.count)
       }
       // It is laid out strip by strip, so it is drawn in part.
-      const way=mesh(s,taped,false);way.geometry.setDrawRange(0,0);return {mesh:way,starts}
-    })
+      const way=mesh(s,taped,false);way.geometry.setDrawRange(0,0);this.ways.push({mesh:way,starts});yield 'work'
+    }
     // The lamp: a folded shade with a light in it, on one thread.
     const shade=new Sheets(),bulb=new Sheets()
     shade.tube([0,.9,0],[0,-.9,0],.42,1.75,12,red,0,false);shade.tube([0,-.9,0],[0,.88,0],1.70,.38,12,stock(0xffe3a4,0xffe3a4,0,.9),0,false)

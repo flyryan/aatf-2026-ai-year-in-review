@@ -40,15 +40,20 @@ export class Ending{
   private h=size[1]
   // Where the film stood when somebody went for a visit. The page may ask for
   // that same frame again, after a change of size for example: the visit goes on.
+  // Every visit has a mark of its own. Whoever leaves early and goes again has two of
+  // them for a moment, and only the later one may bring the morning back.
   private last=0
-  private away?:number
+  private away?:{at:number}
   private hurrying=false
+  // The dark hall is drawn, and the morning is still on its way.
+  private dark=false
   // The size the film below was last set to.
   private small=''
   // `cues` is the player's own list for screen readers, on its own clock, `ahead` of
   // the film's. Each scene brings its lines along when it is built.
   static async load(screen:HTMLCanvasElement,cues:[number,string][]=[],ahead=0){
     const film=new Ending(screen,await December.load(screen),'credits',cues,ahead)
+    film.small=''
     if(master)await film.everything()
     return film
   }
@@ -59,6 +64,9 @@ export class Ending{
   private readonly broken=new Set<string>()
   constructor(private readonly screen:HTMLCanvasElement,private readonly december:December,private readonly until:'landing'|'credits'='credits',private readonly cues:[number,string][]=[],private readonly ahead=0){
     this.page=sheet(screen,'landing')
+    // Whoever is already watching has the film in its size. To set it again would wipe the
+    // picture that he still sees while the ending comes.
+    this.small=screen.width+'x'+screen.height
     this.over=ends[until];this.lands=until==='credits'?landing:Infinity
   }
   get playset(){return this.december.playset}
@@ -119,12 +127,13 @@ export class Ending{
     if(t<-begin){this.release();return}
     void this.open()
     if(this.warming)some(()=>{const next=this.warming!.next();if(!next.done)return next.value;this.warming=undefined},-t)
-    // The film's own last scenes come first. The landing has time to spare.
-    else if(t>1&&this.until==='credits')some(()=>this.reel.step(t-landing),this.reel.left(t-landing))
+    // The credits begin once the film has shrunk into the monitor and no longer needs
+    // the graphics card for itself. The landing has time to spare.
+    else if(t>3.4&&this.until==='credits')some(()=>this.reel.step(t-landing),this.reel.left(t-landing))
   }
   frameAt(time:number,low=false){
-    if(this.away===time)return
-    this.away=undefined;this.last=time
+    if(this.away?.at===time)return
+    this.away=undefined;this.last=time;this.dark=false
     if(!this.there())void this.hurry()
     const t=time-start
     this.page.hidden=!(t>=0&&t<this.lands)
@@ -141,10 +150,10 @@ export class Ending{
     return t<this.lands?!!this.first&&!this.warming:!!this.credits?.whole(Math.min(t,duration)-landing)
   }
   private there(){return this.stands(this.last)}
-  // The player holds the film until a moment stands.
-  async arrive(when:()=>number){
-    while(!this.stands(when())){
-      this.last=when();await this.hurry()
+  // The player holds the film until a moment stands, or until nobody wants it any more.
+  async arrive(when:()=>number|undefined){
+    for(let t=when();t!==undefined&&!this.stands(t);t=when()){
+      this.last=t;await this.hurry()
       await new Promise(go=>setTimeout(go,4))
     }
   }
@@ -174,8 +183,15 @@ export class Ending{
     if(!this.credits)return false
     const there=this.there()
     if(!there)void this.hurry()
+    // The hall itself comes first, and tries out its lens on this same canvas. Nobody sees
+    // that: the picture from before the jump stays until then.
+    const hall=there||this.credits.whole(-begin)
+    if(!hall&&this.stage!.hidden)return false
     this.page.hidden=true;this.stage!.hidden=false
-    this.credits.frameAt(duration-landing+Math.max(0,seconds))
+    // Then it is dark until the morning, and nothing in it moves. Once is enough: without a
+    // graphics card every further picture would hold up the morning for most of a second.
+    if(there||!hall||!this.dark)this.credits.frameAt(duration-landing+Math.max(0,seconds))
+    this.dark=hall&&!there
     return there
   }
   // A station of its own in the hall that is already there. Afterwards the
@@ -183,12 +199,18 @@ export class Ending{
   // the film ends the visit by itself.
   async visit(make:Make,onStep?:(done:number)=>void):Promise<Visit&{leave():Promise<void>}>{
     this.page.hidden=true;this.reel;this.stage!.hidden=false
-    this.away=this.last
-    const v=await this.reel.visit(make,onStep)
+    const mine=this.away={at:this.last}
+    const v=await this.reel.visit(make,onStep).catch(e=>{
+      // Left before the hall was open, or it can't be built: the morning has to come back.
+      if(this.away===mine){this.away=undefined;this.frameAt(this.last)}
+      throw e
+    })
     return {draw:v.draw,leave:async()=>{
       v.leave()
-      if(this.away===undefined)return
-      this.away=undefined;await this.credits?.ready(duration-landing)
+      if(this.away!==mine)return
+      // Only until somebody jumps somewhere else.
+      this.away=undefined
+      await this.arrive(()=>this.last===mine.at?mine.at:undefined)
     }}
   }
   // Which canvas holds the picture now.

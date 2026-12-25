@@ -22,6 +22,9 @@ function page(t,{poster=false}={}){
     append(){}
     remove(){}
     focus(){}
+    getBoundingClientRect(){return {left:0,width:this.clientWidth}}
+    get parentElement(){return this.owner??=new Node()}
+    get lastElementChild(){return this.inner??=new Node()}
   }
   const get=key=>elements.get(key)??elements.set(key,new Node()).get(key)
   class Track extends Node{
@@ -31,7 +34,8 @@ function page(t,{poster=false}={}){
     error=null
     readyState=4
     currentTime=0
-    async play(){this.paused=false}
+    volume=1
+    async play(){this.paused=false;this.dispatchEvent(new Event('playing'))}
     pause(){this.paused=true}
   }
   const audio=new Track()
@@ -141,4 +145,100 @@ test('the cover keeps moving after a bad frame',async t=>{
   const view=await start(t,{frameAt(){if(++count===3)throw Error('no cover')}},{poster:true})
   for(let i=0;i<30;i++)assert.equal(view.turn(.04).ran,1)
   assert.ok(count>20)
+})
+
+// A finger on the picture, `at` a share of its width.
+const touch=(view,at)=>{
+  view.canvas.dispatchEvent(Object.assign(new Event('pointerdown'),{pointerType:'touch'}))
+  const click=Object.assign(new Event('click'),{clientX:640*at})
+  Object.defineProperty(click,'timeStamp',{value:performance.now()})
+  view.canvas.dispatchEvent(click)
+}
+const quick=async t=>{
+  t.mock.timers.enable({apis:['setTimeout']})
+  const drawn=[],view=await start(t,{frameAt(time){drawn.push(time)}})
+  const go=seconds=>{for(let i=0;i<Math.round(seconds*60);i++){view.turn();t.mock.timers.tick(1000/60)}}
+  return {view,drawn,go}
+}
+
+test('two taps on a side jump while the film plays, without a pause, and the sound fades out and in',async t=>{
+  const {view,drawn,go}=await quick(t)
+  view.press('play');go(1)
+  const before=drawn.at(-1)
+  touch(view,.9);const count=drawn.length
+  go(.2)
+  assert.equal(drawn.length,count,'the picture goes on after the first tap')
+  assert.equal(view.audio.volume,0);assert.equal(view.audio.paused,false);assert.equal(view.status(),'playing')
+  touch(view,.9)
+  assert.ok(Math.abs(view.audio.currentTime-before-10)<1e-9);assert.equal(view.status(),'playing')
+  go(.5)
+  assert.equal(view.audio.volume,1);assert.ok(Math.abs(drawn.at(-1)-view.audio.currentTime)<1e-9)
+  assert.ok(drawn.at(-1)>before+10.4)
+  assert.equal(view.frames.size,1)
+})
+test('one tap on a side is a pause where the picture stopped, and Play brings the sound back in full',async t=>{
+  const {view,drawn,go}=await quick(t)
+  view.press('play');go(1)
+  const before=drawn.at(-1)
+  touch(view,.1);go(.25);assert.equal(view.status(),'playing')
+  go(.1);assert.equal(view.status(),'paused');assert.equal(view.audio.paused,true);assert.equal(drawn.at(-1),before)
+  assert.equal(view.frames.size,0)
+  touch(view,.5);assert.equal(view.audio.paused,false);assert.ok(Math.abs(view.audio.currentTime-before)<1e-9)
+  go(.3);assert.equal(view.audio.volume,1)
+  touch(view,.5);assert.equal(view.status(),'paused');assert.equal(view.audio.paused,true)
+})
+test('a jump over the end stops there, and one back from the end plays on',async t=>{
+  const {view,go}=await quick(t)
+  view.press('play');go(.5)
+  for(let i=0;i<3;i++){touch(view,.9);go(.1)}
+  assert.equal(view.status(),'end');assert.equal(view.audio.paused,true);assert.equal(view.audio.currentTime,20)
+  go(1)
+  touch(view,.1);go(.1);assert.equal(view.status(),'end')
+  touch(view,.1);assert.equal(view.status(),'playing');assert.ok(Math.abs(view.audio.currentTime-10)<1e-9)
+  go(1);touch(view,.1);go(.1);touch(view,.1);go(.1);touch(view,.1)
+  assert.ok(view.audio.currentTime<.05);assert.equal(view.status(),'playing')
+})
+test('a mouse and a screen reader keep the plain click',async t=>{
+  const {view}=await quick(t)
+  view.press('play')
+  view.canvas.dispatchEvent(Object.assign(new Event('click'),{clientX:10}))
+  assert.equal(view.status(),'paused')
+  view.canvas.dispatchEvent(Object.assign(new Event('pointerdown'),{pointerType:'mouse'}))
+  view.canvas.dispatchEvent(Object.assign(new Event('click'),{clientX:10}))
+  assert.equal(view.status(),'playing')
+  // A finger that was taken away for a scroll leaves nothing behind.
+  const at=view.audio.currentTime
+  view.canvas.dispatchEvent(Object.assign(new Event('pointerdown'),{pointerType:'touch'}))
+  view.canvas.dispatchEvent(new Event('pointercancel'))
+  for(const status of ['paused','playing']){
+    view.canvas.dispatchEvent(Object.assign(new Event('click'),{clientX:10}))
+    assert.equal(view.status(),status)
+  }
+  assert.equal(view.audio.currentTime,at)
+})
+test('Pause between the taps is a real pause: no jump and no waiting tap starts the film again',async t=>{
+  const {view,go}=await quick(t),at=()=>view.audio.currentTime
+  const stopped=what=>{assert.equal(view.status(),'paused',what);assert.equal(view.audio.paused,true,what)}
+  // Neither the picture nor the fading sound asks for another frame.
+  const still=what=>{stopped(what);assert.equal(view.frames.size,0,what)}
+  // One tap on a side, then the button while it is still open what the tap was.
+  view.press('play');go(1)
+  touch(view,.9);go(.1);view.press('play');stopped('at once');go(.4);still('after the time for a second tap')
+  // The same, and then the second tap after all.
+  view.press('play');go(.5)
+  const from=at()
+  touch(view,.9);go(.1);view.press('play');go(.1);touch(view,.9)
+  stopped('after the jump');assert.ok(Math.abs(at()-from-10)<.02);go(1);still('later')
+  // Two taps, the button, and a third.
+  touch(view,.1);go(.1);touch(view,.1);go(1);view.press('play');go(.5)
+  touch(view,.1);go(.1);touch(view,.1);go(.2);assert.equal(view.status(),'playing')
+  view.press('play');go(.2);touch(view,.1);stopped('with the third tap');go(1);still('later')
+})
+test('three taps back from the end play on',async t=>{
+  const {view,go}=await quick(t)
+  view.press('play');go(.5)
+  for(let i=0;i<3;i++){touch(view,.9);go(.1)}
+  assert.equal(view.status(),'end');go(1)
+  for(let i=0;i<3;i++){touch(view,.1);go(.1)}
+  assert.equal(view.status(),'playing');assert.equal(view.audio.paused,false)
 })

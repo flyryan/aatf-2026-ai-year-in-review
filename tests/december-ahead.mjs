@@ -112,6 +112,13 @@ for(const [name,from,to,keys,draw] of scenes)for(const [when,moment] of [['while
     }
     assert.ok(back);update(to+30);assert.equal(open.size,0)
   })
+// Painted once and kept: the lamps' beams on the dance floor, and his shadow on the desk.
+for(const [name,moment,width] of [['lyria',at.lyria+8.9,64],['oversight',at.resignation+1.5,201]])test('the soft light of '+name+' is painted again after such a stop',()=>{
+  const draw=scenes.find(s=>s[0]===name)[4],art=painting(),c=paper(1920,1080).getContext('2d')
+  const look=t=>{drawn.clear();draw(stage(c,1920,1080,t,art));return [...drawn].filter(im=>'card' in im&&im.width===width)}
+  assert.ok(look(moment).length);card++;tell('webglcontextlost');tell('webglcontextrestored')
+  const after=look(moment+.05);assert.ok(after.length);assert.ok(!after.some(empty))
+})
 test('Skunky is cut once, and his layers are let go after the desktop',()=>{
   const art=painting(),c=paper(1920,1080).getContext('2d'),update=unpack(art);let cuts=0
   const make=document.createElement;document.createElement=()=>{const el=make();return Object.defineProperty(el,'width',{get:()=>el.w,set(v){el.w=v;if(v===1450)cuts++}})}

@@ -188,11 +188,12 @@ export class Article {
     const regular=Math.min(w,h*1.3688,small?h*1.23:w)
     // At 200% zoom in a short landscape window, leave space for the
     // month links. Return to the film aperture before the digit turns.
-    // Eleven months need that up to 640px, twelve up to 696px, see
-    // november.css and december.css.
+    // Eleven months need that up to 640px, twelve up to 696px, and the ending
+    // behind them up to 750px, see november.css and december.css. In two rows
+    // the links take 44px more.
     const months=document.getElementById('chapters')?.childElementCount??0
-    const compact=innerWidth<=(months>11?696:months>10?640:550)&&w/h>1.12&&t<.45
-    const extra=innerWidth<=(months>8?400:355)?44:0
+    const compact=innerWidth<=(months>12?750:months>11?696:months>10?640:550)&&w/h>1.12&&t<.45
+    const extra=innerWidth<=(months>12?575:months>11?549:months>10?495:months>8?400:355)?44:0
     const scale=w/innerWidth
     const settle=compact?(low?+(t<0):1-ease(0,.45,t)):0
     const frame=mix(regular,Math.max(1,Math.min(w-136*scale,(h-(88+extra)*scale)*ratio)),settle)

@@ -4,7 +4,7 @@ import {rand} from '../stage/math.ts'
 import {type View,dissolve,halo,line,pen,sparkle,track} from './light.ts'
 import {metal,ring,armillary} from './brass.ts'
 import {filmTime,stageTime} from './interview.ts'
-import {ports,release,filled,weave,burst,strike} from './partners.ts'
+import {ports,release,filled,weave,burst,glare,strike} from './partners.ts'
 import type {Art} from './art.ts'
 
 // The front counts the years. On the back the clasp sparks travel in
@@ -268,7 +268,8 @@ export function clock(c:C,v:View,t:number,art:Art){
     around.rect(-4000,-4000,8000,8000)
     c.save();c.clip(hole(front,around),'evenodd');draw();c.restore()
   }
-  solid(()=>burst(c,s))
+  solid(()=>glare(c,s))
+  burst(c,s)
   const spin=ease(43.6,49.3,t)*Math.PI
   const rings=(front:boolean)=>{
     armillary(c,435,(.355+Math.sin(phase)*.169),.55+.169*phase+spin,front,6.2,-.137*phase,cross)

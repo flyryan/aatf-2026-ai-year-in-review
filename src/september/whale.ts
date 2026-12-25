@@ -1,4 +1,4 @@
-import {type C,paint,tint,spot,oval,ease,windowed,sheet} from '../overture/paint.ts'
+import {type C,paint,tint,spot,oval,ease,windowed,within,sheet} from '../overture/paint.ts'
 import {rand,star,edge,source,rem,type Frame} from './stage.ts'
 import {waterline,reflection,crest,swim,type Stroke} from './swimming.ts'
 
@@ -80,7 +80,7 @@ function reflected(c:C,t:number,im:HTMLImageElement,p:Stroke,frame:Frame){
     if(sample<0||sample>=level)continue
     const shift=1.84*chop+1.75*Math.sin(d*1.34+t*3)
     c.globalAlpha=strength*(.66+.105*long+.086*short)*(1-ease(96,167,d))
-    c.drawImage(m.canvas,0,sample,768,2.8,(260+shift-frame.left)*scale,y,768*scale,step)
+    within(c,m.canvas,0,sample,768,2.8,(260+shift-frame.left)*scale,y,768*scale,step)
   }
   c.restore()
 }

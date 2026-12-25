@@ -62,7 +62,8 @@ type Stone={ground:HTMLCanvasElement,step:HTMLCanvasElement,risers:HTMLCanvasEle
 type Quarry={day:Stone,night:Stone,glow:Record<'red'|'white'|'warm',HTMLCanvasElement>,ball:Record<'red'|'white',HTMLCanvasElement>}
 let quarry:Partial<Quarry>&{key?:Art}={}
 const slab={x:131,y:128,w:768,h:768}
-function cutStone(a:Art,tone?:string[]):Stone{
+// One slab at a time: Safari takes about 4 ms over each.
+function* cutStone(a:Art,tone?:string[]):Generator<void,Stone>{
   const make=(w:number,h:number,draw:(c:C)=>void)=>{
     const c=sheet(w,h);c.imageSmoothingQuality='high';draw(c)
     if(tone){c.globalCompositeOperation='multiply';c.fillStyle=tint(c,0,0,0,h,...tone);c.fillRect(0,0,w,h)}
@@ -70,16 +71,20 @@ function cutStone(a:Art,tone?:string[]):Stone{
   }
   // Already as flat as it will be seen, or the joints flicker on the way.
   const {x,y,w,h}=slab
-  const flat=make(1536,192,c=>{for(const i of [0,1])c.drawImage(source(a.paving),x,y,w,h,i*768,0,768,192)})
-  const step=make(1200,40,c=>{for(let i=0;i<4;i++)c.drawImage(source(a.paving),x+(i%3)*90,y+130*(i%2)+3,512,120,i*330-60,0,332,40)})
-  const risers=Array.from({length:steps},(_,i)=>make(1200,48,c=>{
-    const row=1+i%3,W=451
-    for(let j=-1;j<3;j++){
-      c.save();const flip=(i+j)%2!==0;c.translate(j*W+(i*173)%W+(flip?W:0),0);c.scale(flip?-1:1,1)
-      c.drawImage(source(a.riser),0,160*row+1,1493,158,0,0,W+.6,48);c.restore()
-    }
-  }))
+  const flat=make(1536,192,c=>{for(const i of [0,1])c.drawImage(source(a.paving),x,y,w,h,i*768,0,768,192)});yield
+  const step=make(1200,40,c=>{for(let i=0;i<4;i++)c.drawImage(source(a.paving),x+(i%3)*90,y+130*(i%2)+3,512,120,i*330-60,0,332,40)});yield
   const wall=make(1200,480,c=>{for(const i of [0,1])c.drawImage(source(a.paving),x,y,w,h*.8,i*600,0,600,480)})
+  const risers:HTMLCanvasElement[]=[]
+  for(let i=0;i<steps;i++){
+    yield
+    risers.push(make(1200,48,c=>{
+      const row=1+i%3,W=451
+      for(let j=-1;j<3;j++){
+        c.save();const flip=(i+j)%2!==0;c.translate(j*W+(i*173)%W+(flip?W:0),0);c.scale(flip?-1:1,1)
+        c.drawImage(source(a.riser),0,160*row+1,1493,158,0,0,W+.6,48);c.restore()
+      }
+    }))
+  }
   return {ground:flat,step,risers,wall}
 }
 function lampOf(...colors:[number,string][]){
@@ -106,10 +111,17 @@ function glassOf(rim:string,body:string,core:string){
 }
 // Cut and ground before the scene begins, one piece at a call. A jump cuts
 // the rest on the spot.
+let slabs:Generator<void,Stone>|undefined
+function cut(a:Art,tone?:string[]){
+  const {done,value}=(slabs??=cutStone(a,tone)).next()
+  if(!done)return
+  slabs=undefined
+  return value
+}
 export function build(a:Art){
-  if(quarry.key!==a)quarry={key:a}
-  if(!quarry.day)quarry.day=cutStone(a)
-  else if(!quarry.night)quarry.night=cutStone(a,['#1d3049','#243a55','#1b2d45'])
+  if(quarry.key!==a){quarry={key:a};slabs=undefined}
+  if(!quarry.day)quarry.day=cut(a)
+  else if(!quarry.night)quarry.night=cut(a,['#1d3049','#243a55','#1b2d45'])
   else if(!quarry.glow)quarry.glow={
     red:lampOf([0,'#ff9468'],[.07,'#e5573a'],[.17,'#9c2a1a'],[.33,'#4a110c'],[.6,'#160403'],[1,'#000000']),
     white:lampOf([0,'#fff6e6'],[.07,'#d8c8b0'],[.17,'#8b7f70'],[.33,'#403a35'],[.6,'#131110'],[1,'#000000']),
@@ -123,7 +135,7 @@ function prepare(a:Art){while(!build(a));return quarry as Quarry}
 export function strike(){
   if(!quarry.key&&!layers.sum)return
   for(const c of Object.values(layers))c.canvas.width=c.canvas.height=0
-  quarry={};layers={};still=''
+  quarry={};slabs=undefined;layers={};still=''
 }
 
 const cap=level+.36

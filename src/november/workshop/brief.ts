@@ -266,14 +266,6 @@ export const brief:Shot=(c,w,h,t,a)=>{
   c.translate(...desk)
   board(c)
   for(let i=0;i<3;i++)leaf(c,t,i)
-  const shift=travel(t,[[47,-360],[48.66,-157],[51.52,181],[52.81,411]])
-  alpha(c,.23,()=>{
-    c.globalCompositeOperation='screen'
-    for(const x of [shift,shift+184]){
-      poly(c,[[x,-283],[x+61,-283],[x+209,208],[x+148,208]],
-        tint(c,x,-241,x+123,178,'#ffc95a00','#ffca65ab','#ffdb9100'))
-    }
-  })
   dust(c,t,-63,0,684,524,45)
   c.restore()
 }

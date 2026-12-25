@@ -24,6 +24,7 @@ import {universe,sunburst,sparks} from './space.ts'
 import {observatory,focus} from './observatory.ts'
 import {letter,preparePaper,releasePaper} from './letter.ts'
 import {captions,stillTime,cuts} from './story.ts'
+import type {PaintBreak} from '../overture/stream.ts'
 
 export class Riemann{
   private city:Crossing
@@ -35,10 +36,14 @@ export class Riemann{
   private next=0
   private plates:Plates
   private art:Art
+  private frame:HTMLCanvasElement
+  private fromBell:boolean
   static async load(frame:HTMLCanvasElement){
     return new Riemann(frame,await loadArt())
   }
-  constructor(private frame:HTMLCanvasElement,art:Art,private fromBell=false){
+  constructor(frame:HTMLCanvasElement,art:Art,fromBell=false){
+    this.frame=frame
+    this.fromBell=fromBell
     this.city=new Crossing(art)
     this.plates=new Plates(art)
     this.art=this.plates.art
@@ -49,10 +54,25 @@ export class Riemann{
     if(this.frame.height!==h)this.frame.height=h
     this.still=undefined
   }
-  prepare(){
-    this.pub.prepare(this.art)
-    this.plates.retain(16,'snug','dial','pints')
-    this.lights.prepare()
+  // Before each step, the painting it is about to draw for the first time.
+  private *steps():Generator<Art[string]|void>{
+    yield this.art.oak
+    yield* this.pub.prepare(this.art)
+    for(const name of ['snug','dial','pints']){
+      yield this.art[name]
+      this.plates.retain(16,name)
+    }
+    yield;this.lights.trace()
+    yield;this.lights.prepare()
+  }
+  // While the film plays another scene, one step a picture, and each painting is
+  // unpacked outside the page's own thread first. A jump gets it all at once.
+  async prepare(pause?:PaintBreak){
+    for(const painting of this.steps()){
+      if(!pause)continue
+      await pause()
+      if(painting instanceof HTMLImageElement)await painting.decode().catch(()=>{})
+    }
   }
   prepareCity(){this.city.prepare(true)}
   // The blackout is two seconds on the audio clock. Use its otherwise

@@ -156,7 +156,7 @@ export class Room{
       else if(film){
         const r=this.news(w,h,t,{left,top,right,bottom},u),share=r.w*zoom/w,s=share>.52?1:.5
         const W=Math.round(w*s),H=Math.round(h*s)
-        if(this.bend){const m=c.getTransform();this.bend.show(film,t,W,H,r,m.e,m.f)}
+        if(this.bend){const m=c.getTransform();this.bend.show(film,t,W,H,r,m.e,m.f,u===0&&r.x<left+3.5&&r.y<top+3.5&&r.x+r.w>right-3.5&&r.y+r.h>bottom-3.5)}
         else{const frame=film(t,W,H);this.doc.show=(g,put)=>{put(r);g.drawImage(frame,0,0,1,1)}}
       }
       // A hair of focus keeps the tube from holding one frame for good.

@@ -3,6 +3,7 @@
 // straight edge stays straight from the low view to directly overhead.
 import {type C,type Set,type Point,type Ink,ease,mix,sat,dissolve,text,rect,oval,brass,bolt,line,pen,paint,
   tint,sheet,halo,edge,TAU,windowed} from './stage.ts'
+import {within} from '../overture/paint.ts'
 
 type Vec=[number,number,number]
 type Eye={x:number,y:number,z:number,pitch:number,cx:number,cy:number,f:number}
@@ -77,7 +78,7 @@ function sweep(c:C,w:number,h:number,{x,y,z,pitch,cx,cy,f}:Eye,{levels,x:left,k}
     const n=Math.min(levels.length-1,Math.max(0,Math.log2(v/m))),i=Math.floor(n),o=c.globalAlpha
     const row=(j:number,alpha:number)=>{
       c.globalAlpha=alpha
-      c.drawImage(levels[j],(x-cx*s/f-left)*k,u*2**-j,w*s/f*k,v*2**-j,0,r,w,m)
+      within(c,levels[j],(x-cx*s/f-left)*k,u*2**-j,w*s/f*k,v*2**-j,0,r,w,m)
     }
     row(i,o)
     if(n>i)row(i+1,o*(n-i))

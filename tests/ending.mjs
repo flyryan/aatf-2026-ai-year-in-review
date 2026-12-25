@@ -15,7 +15,7 @@ const canvas=()=>{
   return c
 }
 Object.assign(globalThis,{innerWidth:1280,innerHeight:720,location:{search:''},Path2D:class{ellipse(){} moveTo(){} lineTo(){} bezierCurveTo(){} quadraticCurveTo(){} closePath(){} arc(){} arcTo(){} rect(){} roundRect(){} addPath(){}},HTMLCanvasElement:class{},
-  document:{baseURI:'http://film/',createElement:canvas,querySelector:()=>null,querySelectorAll:()=>[],fonts:{load:async()=>[]}},
+  document:{baseURI:'http://film/',createElement:canvas,querySelector:()=>null,getElementById:()=>null,querySelectorAll:()=>[],fonts:{load:async()=>[]}},
   Image:class{naturalWidth=64;naturalHeight=32;decode(){return Promise.resolve()}},
   createImageBitmap:async(image,x,y,w,h)=>{const b={y,h,open:true,close(){this.open=false}};cuts.push(b);return b}})
 const server=await createServer({server:{middlewareMode:true,hmr:false,watch:null},appType:'custom',optimizeDeps:{noDiscovery:true,include:[]},logLevel:'error'})
@@ -25,7 +25,9 @@ const T=await load('three'),{air}=await load('/src/ending/world/air.ts'),{Lights
 // All of them before the first test: the server closes after the last one that is known.
 const {make}=await load('/src/ending/open/index.ts')
 const {line}=await load('/src/ending/world/line.ts'),{script,scripting}=await load('/src/ending/world/hand.ts'),{send}=await load('/src/ending/world/send.ts')
-const {Credits}=await load('/src/ending/credits.ts'),{Ending}=await load('/src/ending/reel.ts')
+const {Credits}=await load('/src/ending/credits.ts'),{Ending}=await load('/src/ending/reel.ts'),{wants}=await load('/src/ending/join.ts')
+// The rewind before the film, by which the player's clock is ahead. This page has none.
+const ahead=start-wants(start,0)
 const {moment}=await load('/src/ending/world/moment.ts')
 const {fibres}=await load('/src/ending/open/fibres.ts'),{last}=await load('/src/ending/landing/macro.ts'),{dots,size:paper}=await load('/src/ending/landing/page.ts')
 const pause=(ms=0)=>new Promise(go=>setTimeout(go,ms))
@@ -273,6 +275,103 @@ test('a jump builds what is seen first, by itself, and says when it is there',as
   assert.equal(film.linger(2),true)
   // One that can't be built holds nobody up, and the next one is built all the same.
   const lost=player();lost.build=function*(){yield 'work'};film.credits=lost;film.last=start+landing+20;assert.ok(!film.there());await film.hurry();assert.ok(film.there()&&!film.stands(start+landing+at.names+5))
+})
+test('whoever jumps to the end sees the dark hall once until the morning is there',{timeout:20000},async t=>{
+  const c=player({set:false}),build=c.build;c.build=function(p){return build.call(this,p,fake({}))}
+  let built=false;c.opening=(function*(){while(!built)yield 'wait';c.set=true})();t.after(()=>{c.lost=true})
+  const film=Object.assign(Object.create(Ending.prototype),{credits:c,hurrying:false,lands:landing,broken:new Set(),last:start+duration,screen:{dispatchEvent(){}},page:{},stage:{hidden:true}}),drawn=[]
+  c.frameAt=t=>drawn.push(t)
+  // The hall itself is still being built: the picture from before stays.
+  assert.equal(film.linger(0),false);assert.ok(!drawn.length&&film.stage.hidden)
+  // After a loss its canvas is there already, and gets a picture as often as anybody looks.
+  film.stage.hidden=false;film.linger(0);film.linger(0);assert.equal(drawn.length,2);film.stage.hidden=true;drawn.length=0
+  built=true;while(!c.set)await pause(1)
+  for(let i=0;i<4;i++)assert.equal(film.linger(0),false)
+  // Every picture more would take the time that the morning is built in.
+  assert.deepEqual(drawn,[duration-landing]);assert.ok(film.page.hidden&&!film.stage.hidden)
+  // Back, and to the end again: another picture has been there since.
+  film.frameAt(start+landing+at.names+5);film.last=start+duration;drawn.length=0;film.linger(0);film.linger(0);assert.equal(drawn.length,1)
+  for(let i=0;i<400&&!film.there();i++)await pause(1)
+  drawn.length=0;for(const s of [0,.1,.2])assert.equal(film.linger(s),true)
+  assert.deepEqual(drawn,[0,.1,.2].map(s=>duration-landing+s))
+})
+test('jumping back while the first place is still on its way leaves only the second one',{timeout:20000},async t=>{
+  // The player's clock counts in hundredths.
+  for(const quick of [[at.names+8,at.films+6],[at.films+6,at.snow+2],[at.dawn+7,at.names+8,at.films+6,at.snow+2]]){
+    const c=player(),build=c.build,built=[],waits=[];c.build=function(p){built.push(p.id);return build.call(this,p,fake({}))};t.after(()=>{c.lost=true})
+    const film=Object.assign(Object.create(Ending.prototype),{credits:c,hurrying:false,lands:landing,broken:new Set(),last:0,screen:{dispatchEvent(){}},page:{},stage:{}})
+    let rail=0
+    for(const t of quick){
+      rail=Math.round((ahead+start+landing+t)*100)/100
+      const from=start+landing+at[stations.findLast(([id])=>at[id]<=t)[0]]
+      waits.push(film.arrive(()=>wants(rail,from)));await pause(6)
+    }
+    await waits.at(-1);built.length=0
+    const here=rail-ahead;assert.ok(film.stands(here))
+    for(let i=0;i<40;i++){await pause(2);assert.ok(film.stands(here),'cleared away again after '+quick)}
+    assert.deepEqual(built,[]);await Promise.all(waits)
+  }
+})
+test('a jump to the very start of the film ends every wait in the ending',{timeout:20000},async t=>{
+  // A place takes longer to build than two who wait for different ones leave each other.
+  const c=player(),build=c.build,built=[];c.build=function(p){built.push(p.id);return build.call(this,p,fake({},{*prepare(){for(let i=0;i<30;i++)yield 'wait'}}))};t.after(()=>{c.lost=true})
+  const film=Object.assign(Object.create(Ending.prototype),{credits:c,hurrying:false,lands:landing,broken:new Set(),last:0,screen:{dispatchEvent(){}},page:{},stage:{}})
+  let rail=0,waits=0
+  for(const id of ['names','films']){
+    const from=start+landing+at[id];rail=ahead+from+3;waits++
+    film.arrive(()=>wants(rail,from)).then(()=>waits--)
+  }
+  assert.equal(waits,2);rail=0;for(let i=0;i<200&&waits;i++)await pause(2)
+  assert.equal(waits,0,'somebody still waits');built.length=0;await pause(40);assert.deepEqual(built,[],'and builds on')
+})
+test('back from Look around the morning is built again, and a jump meanwhile has the hall to itself',{timeout:20000},async t=>{
+  const end=start+duration
+  for(const jump of [false,true]){
+    const c=player(),build=c.build,built=[];c.build=function(p,make){built.push(p.id);return build.call(this,p,make??fake({}))};t.after(()=>{c.lost=true})
+    const film=Object.assign(Object.create(Ending.prototype),{credits:c,hurrying:false,lands:landing,broken:new Set(),last:end,screen:{dispatchEvent(){}},page:{},stage:{}})
+    const v=await film.visit(fake({})),back=v.leave()
+    if(!jump){await back;assert.ok(film.stands(end)&&c.places.at(-1).ready);assert.deepEqual(built,['visit','dawn']);continue}
+    const from=start+landing+at.names,here=from+5;await pause(6);await film.arrive(()=>here);built.length=0
+    for(let i=0;i<40;i++){await pause(2);assert.ok(film.stands(here),'the way back cleared it away')}
+    assert.deepEqual(built,[]);await back
+  }
+})
+test('the morning comes back when Look around is left before it opens, and when it can’t open',{timeout:20000},async t=>{
+  // Without motion nobody asks for another picture by himself.
+  const c=player(),build=c.build;c.build=function(p,make){return build.call(this,p,make??fake({}))};t.after(()=>{c.lost=true})
+  const film=Object.assign(Object.create(Ending.prototype),{credits:c,hurrying:false,lands:landing,broken:new Set(),last:start+duration,screen:{dispatchEvent(){}},page:{},stage:{}})
+  const back=async()=>{for(let i=0;i<300&&!c.places.at(-1).ready;i++)await pause(1);assert.ok(c.places.at(-1).ready&&film.there(),'the hall stays dark')}
+  const left=film.visit(fake({}));film.linger(0);await assert.rejects(left,{name:'AbortError'});await back()
+  // Whoever asked still hears that it failed.
+  const said=await quietly(()=>assert.rejects(film.visit(()=>{throw Error('no')}),/could not be built/));assert.equal(said.length,1);await back()
+  // Somebody who has jumped on in the meantime is left alone.
+  const away=film.visit(fake({})),here=start+landing+at.names+5;film.frameAt(here);await assert.rejects(away,{name:'AbortError'});assert.equal(film.last,here)
+})
+test('Look around left early and opened again belongs to the second visit alone',{timeout:20000},async t=>{
+  const end=start+duration
+  for(const open of [false,true]){
+    const c=player(),build=c.build;c.build=function(p,make){return build.call(this,p,make??fake({}))};t.after(()=>{c.lost=true})
+    const film=Object.assign(Object.create(Ending.prototype),{credits:c,hurrying:false,lands:landing,broken:new Set(),last:end,screen:{dispatchEvent(){}},page:{},stage:{}}),log={}
+    // Left before it was open, or as somebody opens the next one.
+    const one=film.visit(fake({})),first=open?await one:undefined
+    if(!open)film.linger(0)
+    const second=film.visit(fake(log));second.catch(()=>{})
+    if(open)await first.leave();else await assert.rejects(one,{name:'AbortError'})
+    const v=await second;assert.ok(c.guest&&!log.gone,'the first visit has ended the second one')
+    // The page may ask for the same frame again, and the way back is still the second one's.
+    film.frameAt(end);assert.ok(c.guest);await v.leave();assert.ok(!c.guest&&log.gone===1&&c.places.at(-1).ready&&film.there(),'the hall stays dark')
+  }
+})
+test('a part of the ending waits for the player’s clock, and no longer once it is before that part',()=>{
+  for(const from of [start,...stations.map(([id])=>start+landing+at[id])]){
+    // Exactly there, as the rail says it, and as a link might.
+    const there=ahead+from
+    for(const now of [there,Math.round(there*100)/100,Math.floor(there*100)/100,Number(there.toFixed(1))])assert.ok(Math.abs(wants(now,from)-from)<.011,from+' at '+now)
+    assert.ok(Math.abs(wants(there+5,from)-from-5)<1e-6)
+    assert.equal(wants(there-1,from),undefined);assert.equal(wants(40,from),undefined)
+    // While the page opens its clock says 0. Afterwards 0 is a place like any other.
+    assert.equal(wants(0,from,true),from);assert.equal(wants(0,from),undefined)
+  }
 })
 test('a tablet turned while the film stands still gets the other art, and the page is told',async()=>{
   const c=player(),log={},said=[],build=c.build;let shape='',work=0

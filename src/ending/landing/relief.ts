@@ -2,7 +2,7 @@ import {type C,type Point,spot} from '../../overture/paint.ts'
 import type {Step} from '../../overture/shaders.ts'
 import {rand,sat} from '../../stage/math.ts'
 import {dotSize,dots,pressed,size} from './page.ts'
-import {flat,rest} from './slice.ts'
+import {flat,pixels,rest} from './slice.ts'
 
 // The paper as a landscape. Last year's pencil went through and left the word
 // in it: every letter of the opening's own type, filled stroke by stroke along
@@ -20,9 +20,12 @@ const strokes:Point[][][]=[
 // Texels for one unit of the page.
 export const fine=2
 type Field={w:number,h:number,v:Float32Array}
-function read(c:C):Field{
-  const {width:w,height:h}=c.canvas,{data}=c.getImageData(0,0,w,h),v=new Float32Array(w*h)
-  for(let i=0;i<v.length;i++)v[i]=data[i*4]/255
+function *read(c:C):Generator<Step,Field>{
+  const {width:w,height:h}=c.canvas,data=yield* pixels(c),v=new Float32Array(w*h)
+  for(let i=0;i<v.length;i++){
+    if((i&8191)===0)yield* rest()
+    v[i]=data[i*4]/255
+  }
   return {w,h,v}
 }
 // Three box blurs are as good as a bell curve, and the same in every browser.
@@ -98,14 +101,17 @@ export function *word(phone:boolean):Generator<Step,ImageData>{
     }
   }
   furrows.setLineDash([]);furrows.globalCompositeOperation='multiply';furrows.setTransform(1,0,0,1,0,0)
-  furrows.drawImage(solid.canvas,0,0)
-  yield 'work'
-  const edge=yield* soften(read(round),.42*q),lines=yield* soften(read(furrows),.55*q)
-  const bed=yield* soften(read(solid),3.4*q)
+  yield 'wait'
+  for(let y=0;y<H;y+=32){furrows.drawImage(solid.canvas,0,y,W,Math.min(32,H-y),0,y,W,Math.min(32,H-y));yield* rest()}
+  const edge=yield* soften(yield* read(round),.42*q),lines=yield* soften(yield* read(furrows),.55*q)
+  const bed=yield* soften(yield* read(solid),3.4*q)
   const total=new Float32Array(W*H)
   // A pencil never repeats a printed letter to the hair: the whole trace sways.
   const whole=new Float32Array(W*H)
-  for(let i=0;i<whole.length;i++)whole[i]=1.1*edge.v[i]+.24*lines.v[i]*(1-.6*edge.v[i])+.09*bed.v[i]
+  for(let i=0;i<whole.length;i++){
+    if((i&8191)===0)yield* rest()
+    whole[i]=1.1*edge.v[i]+.24*lines.v[i]*(1-.6*edge.v[i])+.09*bed.v[i]
+  }
   yield 'work'
   for(let j=0;j<H;j++)for(let i=0;i<W;i++){
     const a=i/q,b=j/q
@@ -145,8 +151,9 @@ export function *fibres():Generator<Step,ImageData>{
       c.quadraticCurveTo(x+ox+l*.5*Math.cos(a),y+oy+l*.5*Math.sin(a),x+ox+l*Math.cos(a+b),y+oy+l*Math.sin(a+b));c.stroke()
     }
   }
-  const f=yield* soften(read(c),1),out=new ImageData(n,n),d=out.data,at=(x:number,y:number)=>f.v[((y+n)%n)*n+(x+n)%n]
+  const f=yield* soften(yield* read(c),1),out=new ImageData(n,n),d=out.data,at=(x:number,y:number)=>f.v[((y+n)%n)*n+(x+n)%n]
   for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+    if(!x&&(y&7)===0)yield* rest()
     const i=(y*n+x)*4
     d[i]=255*sat(.5+2.2*(at(x+1,y)-at(x-1,y)));d[i+1]=255*sat(.5+2.2*(at(x,y+1)-at(x,y-1)));d[i+2]=255*at(x,y);d[i+3]=255
   }

@@ -59,11 +59,21 @@ export function type(c:C,txt:string,x:number,y:number,size:number,color:string,f
   else c.fillText(txt,x,y)
   c.restore()
 }
+type Picture=HTMLImageElement|HTMLCanvasElement
+export const safari=typeof navigator!=='undefined'&&/^Apple/.test(navigator.vendor)
+// Draw a cut of a picture that may reach past the picture's edge. A browser has to
+// shorten the place it goes to by as much as the cut. Safari on an iPad left the
+// place as it was, and all of October's meadow stood twice as tall. So Safari is
+// never asked for more than there is (tests/pieces.mjs plays the film to see to it).
+export function within(c:C,im:Picture|ImageBitmap,sx:number,sy:number,sw:number,sh:number,x:number,y:number,w:number,h:number){
+  const wide='naturalWidth' in im?im.naturalWidth:im.width,high='naturalHeight' in im?im.naturalHeight:im.height
+  if(!safari||sx>=0&&sy>=0&&sx+sw<=wide&&sy+sh<=high){c.drawImage(im,sx,sy,sw,sh,x,y,w,h);return}
+  const l=Math.max(0,sx),t=Math.max(0,sy),r=Math.min(wide,sx+sw)-l,b=Math.min(high,sy+sh)-t
+  if(r>0&&b>0)c.drawImage(im,l,t,r,b,x+(l-sx)*w/sw,y+(t-sy)*h/sh,r*w/sw,b*h/sh)
+}
 // Asked for the finer scaling, Safari makes a new smaller copy for every call,
 // a fifth of a millisecond each. Halve a picture that is drawn many times a
 // frame once, and draw plainly from the copy nearest to the size shown.
-type Picture=HTMLImageElement|HTMLCanvasElement
-const safari=typeof navigator!=='undefined'&&/^Apple/.test(navigator.vendor)
 const copies=new WeakMap<Picture,Picture[]>()
 function halved(im:Picture,times:number){
   const list=copies.get(im)??[im]
@@ -75,13 +85,31 @@ function halved(im:Picture,times:number){
   copies.set(im,list)
   return list[times]
 }
+function copy(c:C,im:Picture,from:number,to:number){
+  const m=c.getTransform(),shrinks=from/Math.abs(to*(m.a*m.d-m.b*m.c))
+  return halved(im,Math.max(0,Math.min(8,Math.round(Math.log2(shrinks)/2))))
+}
 export function scaled(c:C,im:Picture,sx:number,sy:number,sw:number,sh:number,x:number,y:number,w:number,h:number){
-  if(!safari||c.imageSmoothingQuality!=='medium'){c.drawImage(im,sx,sy,sw,sh,x,y,w,h);return}
-  const m=c.getTransform(),shrinks=sw*sh/Math.abs(w*h*(m.a*m.d-m.b*m.c))
-  const small=halved(im,Math.max(0,Math.min(8,Math.round(Math.log2(shrinks)/2)))),k=small.width/im.width
+  if(!safari||c.imageSmoothingQuality!=='medium'){within(c,im,sx,sy,sw,sh,x,y,w,h);return}
+  const small=copy(c,im,sw*sh,w*h),k=small.width/im.width
   c.imageSmoothingQuality='low'
-  c.drawImage(small,sx*k,sy*k,sw*k,sh*k,x,y,w,h)
+  within(c,small,sx*k,sy*k,sw*k,sh*k,x,y,w,h)
   c.imageSmoothingQuality='medium'
+}
+// One of many pieces of a picture. Safari takes thirty times as long over a cut
+// between two pixels as over one along them. So take in the whole pixels around
+// the piece and draw it that much larger, and nothing in it moves.
+export function piece(c:C,im:Picture,sx:number,sy:number,sw:number,sh:number,x:number,y:number,w:number,h:number){
+  if(!safari||c.imageSmoothingQuality!=='medium'){within(c,im,sx,sy,sw,sh,x,y,w,h);return}
+  const small=copy(c,im,sw*sh,w*h),k=small.width/im.width
+  const [u,wide]=whole(sx*k,sw*k,small.width),[v,high]=whole(sy*k,sh*k,small.height),p=w/(sw*k),q=h/(sh*k)
+  c.imageSmoothingQuality='low'
+  c.drawImage(small,u,v,wide,high,x+(u-sx*k)*p,y+(v-sy*k)*q,wide*p,high*q)
+  c.imageSmoothingQuality='medium'
+}
+export function whole(from:number,size:number,limit:number):[number,number]{
+  const start=Math.max(0,Math.floor(from+1e-6))
+  return [start,Math.max(1,Math.min(limit,Math.ceil(from+size-1e-6))-start)]
 }
 // Where light is added, multiplied or laid on softly, Safari takes up to forty
 // times as long over a gradient as over a picture of it. Paint each glow once.

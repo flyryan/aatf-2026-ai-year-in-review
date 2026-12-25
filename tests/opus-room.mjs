@@ -37,7 +37,7 @@ test('Nothing of the room is fetched until somebody asks for it',()=>{
   const doors=Object.fromEntries(files.map(f=>[f,[...read(join('src',f)).matchAll(/['"][^'"]*breakdown\/([^'"]*)['"]/g)].map(m=>m[1])]).filter(([,all])=>all.length))
   // The credits show the room at work, so they borrow its paper camera and its folding. Both
   // are plain geometry: no panel, no picture and no text of the room comes along with them.
-  assert.deepEqual(doors,{'december/player.ts':['enter.ts'],'ending/after/index.ts':['enter.ts'],'ending/films/gear.ts':['set.ts'],'ending/films/town.ts':['sheets/fold.ts']})
+  assert.deepEqual(doors,{'december/player.ts':['enter.ts'],'ending/after/index.ts':['enter.ts'],'ending/films/gear.ts':['set.ts'],'ending/films/town.ts':['sheets/fold.ts','sheets/skin.ts']})
   for(const f of ['set.ts','sheets/fold.ts','sheets/net.ts','sheets/skin.ts','sheets/page.ts'])
     assert.doesNotMatch(read('src/breakdown/'+f),/opus\/room|panel\.|open\.ts|import\(|fetch\(/,f)
 })

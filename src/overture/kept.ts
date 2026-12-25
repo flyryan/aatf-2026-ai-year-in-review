@@ -14,3 +14,14 @@ export function guard(lost:()=>void,back:()=>void){
   ear.addEventListener('webglcontextlost',lost)
   ear.addEventListener('webglcontextrestored',back)
 }
+// Small pictures that are painted once and kept, each under its name. After such
+// a stop they are painted again.
+export function painted(make:(name:string)=>HTMLCanvasElement){
+  const all=new Map<string,HTMLCanvasElement>();let listening=false
+  return (name='')=>{
+    if(!listening){listening=true;guard(()=>{},()=>all.clear())}
+    let el=all.get(name)
+    if(!el)all.set(name,el=make(name))
+    return el
+  }
+}

@@ -4,6 +4,7 @@ import {guard} from './kept.ts'
 // Unprepared frames, seeks and offline exports always have the original.
 let prepared=new WeakMap<HTMLImageElement,ImageBitmap>()
 export const source=(image:HTMLImageElement)=>prepared.get(image)??image
+export const held=(image:HTMLImageElement)=>prepared.has(image)
 
 type Span=readonly [start:number,end:number,...images:HTMLImageElement[]]
 // Chrome 159 can lose what is in a bitmap made from an <img>, mostly after some

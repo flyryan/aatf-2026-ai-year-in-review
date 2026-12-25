@@ -176,15 +176,46 @@ test('nothing stays on the graphics card',async()=>{
   s.dispose()
   assert.deepEqual([...held.values()],[]);assert.equal(s.group.children.length,0)
 })
-test('his paintings are unpacked before he appears, one use a picture, and given back',async()=>{
-  const s=await build(),before=globalThis.createImageBitmap,open=new Set(),size=shapes[0],{flight}=s
-  globalThis.createImageBitmap=async()=>{const b={width:64,height:32,close(){open.delete(b)}};open.add(b);return b}
+test('his paintings come over before he is seen, a little in every picture, and are given back',async()=>{
+  const s=await build(),before=globalThis.createImageBitmap,open=new Set(),size=shapes[0],{flight}=s,{figure}=flight
+  let cuts=0,uses=0,late=0,broken=false
+  globalThis.createImageBitmap=async(from,x,y,width=64,height=from.src?.includes('coat')?2772:from.src?.includes('portrait')?2376:32)=>{
+    if(broken&&x!==undefined)throw Error('no row')
+    if(x!==undefined)cuts++
+    const b={width,height,close(){open.delete(b)}}
+    if(late)await new Promise(go=>setTimeout(go,late))
+    open.add(b);return b
+  }
+  const paint=figure.paint;figure.paint=function(...a){uses++;return paint.apply(this,a)}
+  const init=flight.r.initTexture;flight.r.initTexture=function(...a){uses++;return init?.apply(this,a)}
+  const rest=()=>new Promise(go=>setTimeout(go,30))
   try{
-    const play=async(from,to)=>{for(let t=from;t<to;t+=.05){const was=flight.warmed;s.update(frame(t,size));assert.ok(flight.warmed-was<=1,'one a picture');await new Promise(go=>setTimeout(go,0))}}
-    await play(9.8,14.2);assert.equal(open.size,4);assert.equal(flight.warmed,6)
+    const play=async(from,to)=>{for(let t=from;t<to;t+=.04){cuts=uses=0;s.update(frame(t,size));assert.ok(cuts+uses<=1,`${cuts} rows and ${uses} uses at ${t.toFixed(2)}`);await new Promise(go=>setTimeout(go,0))}}
+    // His tail and his paws whole, eleven rows of his coat and nine of his head.
+    await play(9.8,14.6);assert.equal(open.size,22);assert.ok(flight.rehearsal.next().done)
     await play(27.8,28.6);assert.equal(open.size,0)
-    await play(12.8,13.8);assert.equal(open.size,4);s.update(frame(1.8,size));assert.equal(open.size,0)
-    await play(12.8,13.8);s.dispose();assert.equal(open.size,0)
+    await play(12.8,15.4);assert.equal(open.size,22);s.update(frame(1.8,size));assert.equal(open.size,0)
+    // Somebody jumps on while a row is on its way.
+    late=10;for(const to of [12.9,13.2,13.6]){await play(12.8,to);s.update(frame(1.8,size));await rest();assert.equal(open.size,0,`left at ${to}`)}
+    late=0;broken=true;await play(12.8,15.4);assert.equal(open.size,2);broken=false;s.update(frame(1.8,size))
+    await play(12.8,14);s.dispose();await rest();assert.equal(open.size,0)
+  }finally{globalThis.createImageBitmap=before;delete flight.r.initTexture;if(init)flight.r.initTexture=init}
+})
+test('every angle of him is taken from its own row',async()=>{
+  const {Rows}=await load('/src/ending/pool/rows.ts'),{coatSheet,portraitSheet}=await load('/src/september/pose.ts'),{viewAt}=await load('/src/september/turn.ts'),before=globalThis.createImageBitmap
+  globalThis.createImageBitmap=async(from,x,y,w,h)=>({from,y:y??0,width:w??3000,height:h??from.tall,close(){this.gone=true}})
+  try{
+    for(const sheet of [coatSheet,portraitSheet]){
+      const image=Object.assign(new Image(),{src:'x',tall:sheet.rows*sheet.tile}),drawn=[],c={drawImage(...a){drawn.push(a)}},rows=new Rows(),last=sheet.cols*sheet.rows-1
+      rows.serve(c)
+      const all=()=>{drawn.length=0;for(let i=0;i<=last;i++)viewAt(c,image,sheet,i/last,7,9);return drawn.map(([p,x,y,...at])=>[p===image?0:p.y,x,y,...at])}
+      const plain=all();assert.ok(plain.every(a=>a[0]===0))
+      const used=[];for(const _ of rows.cut(image,sheet.tile,r=>used.push(r)))await new Promise(go=>setTimeout(go,0))
+      assert.equal(used.length,sheet.rows)
+      const cut=all();assert.ok(drawn.every(a=>a[0]!==image))
+      assert.deepEqual(cut.map(([from,x,y,...at])=>[x,from+y,...at]),plain.map(([,...a])=>a))
+      rows.drop();assert.ok(used.every(r=>r.gone));all();assert.ok(drawn.every(a=>a[0]===image))
+    }
   }finally{globalThis.createImageBitmap=before}
 })
 test('whoever jumps on while it is being built gets everything back',async()=>{

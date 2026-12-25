@@ -11,6 +11,8 @@ import {December} from './reel.ts'
 import {descriptions} from './copy.ts'
 
 const review=!!document.getElementById('chapters')
+// Where the film ends with December, nothing leads to what comes after it.
+if(!extra)for(const el of document.querySelectorAll('[data-ending]'))el.remove()
 const notes=chapterNotes()
 listeningRoom()
 peek()

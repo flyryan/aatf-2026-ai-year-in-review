@@ -1,8 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
+import {execFileSync} from 'node:child_process'
 import {filmCover,lead,pages,releasePage} from '../tools/previously-film.mjs'
 import {withRewind} from '../src/previously/timeline.ts'
+import {landing,start} from '../src/ending/timing.ts'
 import october from '../art/october/cues.json' with {type:'json'}
 import article from '../src/previously/article.json' with {type:'json'}
 
@@ -39,4 +41,26 @@ test('All public playback controls and accessible cues use the joined score cloc
   }
   const cues=withRewind([[0,'The book'],[6.78,'January 2'],[12.15,'The five']])
   assert.deepEqual(cues.slice(-4).map(([time])=>time),[32,38.78,43.34,44.15])
+})
+
+test('After December there is one place for the ending, on the cover and in Sources',()=>{
+  const months=['january','february','march','april','may','june','july','august','september','october','november','december']
+  const code="import('./tools/previously-film.mjs').then(async m=>{const {readFileSync}=await import('node:fs');console.log(JSON.stringify(m.filmCover(m.releasePage(readFileSync('december.html','utf8')),"+JSON.stringify(months)+")))})"
+  const cover=ends=>JSON.parse(execFileSync(process.execPath,['--experimental-strip-types','--no-warnings','-e',code],{env:{...process.env,FILM_ENDS:ends}}))
+  // Read from the ending's own clock, wherever its parts begin.
+  const at=+(start+lead).toFixed(3),names=+(start+landing+lead).toFixed(3)
+  for(const [ends,places] of [['december',[]],['landing',[at]],['credits',[at,names]]]){
+    const html=cover(ends),nav=html.match(/<nav id="chapters"[^]*?<\/nav>/)[0],menu=html.match(/<select id="month">.*?<\/select>/)[0]
+    assert.equal(nav.match(/<button/g).length,places.length?13:12)
+    assert.equal(menu.match(/<option/g).length,places.length?14:13)
+    assert.equal((html.match(/data-ending/g)??[]).length,places.length?3:0)
+    if(!places.length)continue
+    assert.match(nav,new RegExp('<button data-jump="'+at+'" data-ending aria-label="Play the ending" disabled><span>End<span class="suffix">ing</span></span></button></nav>$'))
+    assert.match(menu,new RegExp('December</option><option value="'+at+'" data-ending>Ending</option></select>$'))
+    // It is the last section of all, so the ending counts as its own place while it plays.
+    const sections=html.split('<div data-sources="').slice(1)
+    assert.equal(sections.length,14);assert.equal(parseFloat(sections.at(-1)),at)
+    assert.deepEqual([...sections.at(-1).matchAll(/data-jump="([\d.]+)" aria-label="Play (\d+):(\d+) · (\w+)"/g)].map(([,t,m,s,name])=>[+t,m*60+ +s,name]),
+      places.map((t,i)=>[t,Math.floor(t),['Ending','Credits'][i]]))
+  }
 })

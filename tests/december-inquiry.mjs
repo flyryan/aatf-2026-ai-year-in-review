@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
+import {readFile} from 'node:fs/promises'
 globalThis.Path2D??=class{moveTo(){}lineTo(){}ellipse(){}roundRect(){}rect(){}}
 const {focus}=await import('../src/december/stage.ts')
 const {arrival,landing,drop,order,job,dropped,square}=await import('../src/december/inquiry.ts')
-const {tiles,falls,cards,lands,lit,basket,pencil,arm,shot,climb,along,gapAt,down}=await import('../src/december/oversight.ts')
+const {tiles,falls,cards,lands,lit,basket,pencil,arm,shot,climb,along,gapAt,down,steps,gone}=await import('../src/december/oversight.ts')
 const {drawn}=await import('../src/december/genome.ts')
 const {at}=await import('../src/december/timing.ts')
 const frames=[[1920,1080],[1440,1080],[1280,800],[1080,1920]]
@@ -67,6 +68,11 @@ test('the camera is over the letter where it has always been, and the cards have
       assert.ok(right<.058*w,[w,h,t,right].join())
     }
   }
+})
+test('his shadow walks in time with the footsteps and has left before the next story',async()=>{
+  const [,first,every]=(await readFile('tools/december-audio/places.py','utf8')).match(/s\.put\(([\d.]+)\+j\*([\d.]+),part\('steps'/)
+  assert.deepEqual([+first,+every],[...steps])
+  assert.ok(steps[0]+4*steps[1]<gone&&gone<at.bsd-at.resignation-.3)
 })
 test('the way down from the laboratory is over before the first picture falls',()=>{
   assert.ok(down[0]>-.5&&down[1]<job.scan[0])

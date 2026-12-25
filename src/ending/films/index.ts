@@ -9,7 +9,7 @@ import type {Panel} from '../world/light.ts'
 import {Town,writing} from './town.ts'
 import {Answer,pictures} from './film.ts'
 import {camera} from './view.ts'
-import {calm,heard,lasts,scene,taps,town as when,windows} from './clock.ts'
+import {heard,lasts,scene,taps,town as when,windows} from './clock.ts'
 import {arrives,desk,facing,glass,inTown,pane as at,unit,water} from './place.ts'
 import {Opening} from './opening.ts'
 import {landings} from '../year/city.ts'
@@ -88,7 +88,7 @@ class Films implements Station{
     let art:Awaited<ReturnType<typeof writing>>|undefined,plates:Awaited<ReturnType<typeof pictures>>|undefined,failed:unknown
     writing().then(a=>{art=a},e=>{failed=e??Error('writing')});pictures().then(a=>{plates=a},e=>{failed=e??Error('pictures')})
     while(!plates){if(failed)throw failed;yield 'wait'}
-    yield* this.answer.prepare(kit.renderer,plates,()=>calm(kit.air.now))
+    yield* this.answer.prepare(kit.renderer,plates)
     this.screen=pane(kit,{picture:this.answer.at(kit.renderer,0,480,270),raw:true,w:at.w,h:at.h,height:at.at[1]})
     this.screen.root.position.set(...at.at);this.screen.root.rotation.y=at.turn;group.add(this.screen.root);this.opening=new Opening(this.screen);yield 'work'
     // The person's line comes to the glass. The first tap answers it.
@@ -102,7 +102,7 @@ class Films implements Station{
     this.lines=say(this.said[1],['Two AIs each','got six hours','to make a film','of their own.'],.66);group.add(...this.said);yield 'work'
     const c=kit.renderer.domElement
     yield* this.load(c.width===300&&c.height===150?innerHeight>innerWidth:c.height>c.width)
-    this.whale=new Whale();group.add(this.whale.mesh);yield 'work'
+    this.whale=new Whale(this.answer.body);group.add(this.whale.mesh);yield 'work'
     while(!art){if(failed)throw failed;yield 'wait'}
     yield* this.town.build(kit.renderer,art)
     this.leaving=new Leaving(this.town.hearths(),landings().map(([x,y,z,at])=>[x+leads.films[0],y,z+leads.films[1],at]),when.rise,lasts);group.add(this.leaving.root);yield 'work'
