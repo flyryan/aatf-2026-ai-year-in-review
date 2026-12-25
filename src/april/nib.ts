@@ -37,6 +37,9 @@ export function point(stroke:Stroke,t:number):Point{
   return [mix(x,u,k),mix(y,v,k)]
 }
 export const gone=5.12
+// What stands still with reduced motion: the last number is written, and his
+// paw has just cleared it.
+export const held=4.5
 // He writes with his left paw, so the pencil comes in and goes out on the
 // left. It is below the page before the first line joins two numbers.
 export function pencilAt(t:number){

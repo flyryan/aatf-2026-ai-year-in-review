@@ -6,7 +6,7 @@ import {panToPaper,sketchStart} from './track.ts'
 import {glassCamera,scene} from './glass.ts'
 import {deskEnd} from './glassMotion.ts'
 import {type Specimen} from './specimen.ts'
-import {pen,penAt,gone,strokes,point,factors} from './nib.ts'
+import {pen,penAt,gone,held,strokes,point,factors} from './nib.ts'
 import {drawFlight} from './flight.ts'
 
 function paper(stock:HTMLImageElement){
@@ -108,7 +108,7 @@ export function proofView(w:number,h:number,t:number){
   return {...panToPaper(glassCamera(w,h,deskEnd),view(zoom),view(0),t),zoom}
 }
 export function drawProof(c:C,w:number,h:number,age:number,low:boolean,p:Proof,sky:HTMLImageElement,room:Night,s:Specimen){
-  const t=low?(age<4.28?4.2:7.82):age
+  const t=low?(age<4.28?held:7.82):age
   const hole=ease(8.61,9.995,t)
   const {camera,paper,zoom}=proofView(w,h,t)
   if(t<sketchStart)scene(c,w,h,t+deskEnd,room,s,camera)

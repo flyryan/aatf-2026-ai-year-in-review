@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs'
 import sharp from 'sharp'
 import {sentence} from '../src/february/copy.ts'
 import {shots,descriptions} from '../src/april/copy.ts'
-import {strokes,factors,point,pencilAt,penAt,pen,gone} from '../src/april/nib.ts'
+import {strokes,factors,point,pencilAt,penAt,pen,gone,held} from '../src/april/nib.ts'
 import {proofView} from '../src/april/proof.ts'
 import {april as cut,comparisonOpacity,roomFade} from '../src/april/timing.ts'
 import {after,before,frame,speed,turn} from '../src/april/whip.ts'
@@ -153,6 +153,14 @@ test('he writes the three numbers with his left paw, like everywhere else, and i
     const from=strokes[i].end,gap=s.start-from,lift=pencilAt((from+s.start)/2).lift
     assert.ok(gap<.1?lift<.15:lift>.9,'lift of '+lift.toFixed(2)+' in '+gap.toFixed(3)+' s')
   })
+  // With reduced motion one frame stands: every number is written and in sight.
+  assert.ok(held>strokes.at(-1).end&&held<factors[0].at-.608)
+  const still=penAt(held),cos=Math.cos(still.turn),sin=Math.sin(still.turn)
+  for(const s of strokes)for(const [x,y] of s.points)for(const [i,j] of [[0,0],[-5,0],[5,0],[0,-5],[0,5]]){
+    const u=(x+i-still.x)/still.size,v=(y+j-still.y)/still.size
+    const X=Math.round(pen.tip[0]+cos*u+sin*v),Y=Math.round(pen.tip[1]-sin*u+cos*v)
+    assert.ok(X<0||X>=info.width||Y<0||Y>=info.height||data[(Y*info.width+X)*4+3]<30,'the paw hides a number while it stands')
+  }
   // By the time the first line sets out, the paw is below it, and it is gone
   // before the line arrives at the 10.
   const [first]=factors
