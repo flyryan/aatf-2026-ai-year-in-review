@@ -1,12 +1,14 @@
 import * as T from 'three'
 import {type C,type as text,TAU,tint,sheet,oval,ease} from '../overture/paint.ts'
 import {compile,proof,type Step} from '../overture/shaders.ts'
-import {type View,view,line} from './light.ts'
+import {type View,view,line,vignette} from './light.ts'
 import {type Art} from './art.ts'
 import {type Flight,flyby,tiles} from './causeway.ts'
 import {bridgeGeometry,bridgeSections} from './viaduct.ts'
 import {shadowVertex,shadowFragment,landscapeVertex,landscape,heavensVertex,heavens} from './dawnlight.ts'
 import {paperCity} from './paperCity.ts'
+import {bank,clouds,misty} from './mist.ts'
+import {Weather} from './weather.ts'
 
 export function numerals(){
   const N=216,c=sheet(N*5,N*4)
@@ -69,6 +71,7 @@ export class Airborne{
   private camera=new T.PerspectiveCamera(63,1.77,.2,3400)
   private solid:T.Mesh<T.BufferGeometry,T.ShaderMaterial>
   private sky:T.Mesh<T.PlaneGeometry,T.ShaderMaterial>
+  private weather:Weather
   private textures:T.Texture[]
   private clock={value:105}
   private sun={value:new T.Vector3()}
@@ -79,10 +82,14 @@ export class Airborne{
   constructor(a:Art,gl:WebGL2RenderingContext,canvas:HTMLCanvasElement,labels:HTMLCanvasElement,geometry:T.BufferGeometry){
     this.canvas=canvas
     const renderer=this.renderer=new T.WebGLRenderer({canvas,context:gl,antialias:true})
-    const textures=this.textures=[page(a.alba),page(a.sidereal),page(a.travertine,true),page(a.olympus),page(a.keys),page(labels),page(a.grove),page(a.parterre)]
+    const textures=this.textures=[page(a.alba),page(a.sidereal),page(a.travertine,true),page(a.olympus),page(a.keys),page(labels),page(a.grove),page(a.parterre),page(a.highcloud)]
+    // Colour and transparency stay together where a cloud ends, so no dark rim.
+    textures[8].premultiplyAlpha=true
     const common={t:this.clock,mirrored:this.inverted,solar:this.sun,penumbra:{value:this.sundial.depthTexture}}
+    const skins={islands:{value:textures[4]},trees:{value:textures[6]},rock:{value:textures[7]}}
+    this.weather=new Weather(textures[8],this.camera,this.clock,skins)
     this.shade=new T.ShaderMaterial({
-      uniforms:{islands:{value:textures[4]},trees:{value:textures[6]},rock:{value:textures[7]}},
+      uniforms:skins,
       vertexShader:shadowVertex,fragmentShader:shadowFragment,side:T.DoubleSide
     })
     canvas.addEventListener('webglcontextrestored',()=>{this.shadeReady=false})
@@ -103,18 +110,24 @@ export class Airborne{
       console.error(gl.getProgramInfoLog(prog),gl.getShaderInfoLog(vs),gl.getShaderInfoLog(fs))
     }
   }
-  compile(){this.renderer.compile(this.world,this.camera)}
+  compile(){
+    this.renderer.compile(this.world,this.camera)
+    this.renderer.compile(this.weather.scene,this.camera)
+  }
   *upload():Generator<Step>{
     for(const mat of this.textures){
       yield 'work'
       this.renderer.initTexture(mat)
     }
   }
-  // The city, its reflection and its shadow each have shaders of their own.
+  // The city, its reflection, its shadow, its depth and the clouds in it each
+  // have shaders of their own.
   *warm():Generator<Step>{
-    const shadow=new T.Scene()
+    const shadow=new T.Scene(),contour=new T.Scene()
     shadow.add(new T.Mesh(this.solid.geometry,this.shade))
-    const views=[[this.world,this.camera],[this.world,this.camera,this.mirror],[shadow,this.camera,this.sundial]] as const
+    contour.add(new T.Mesh(this.solid.geometry,this.weather.contour))
+    const views=[[this.world,this.camera],[this.world,this.camera,this.mirror],[shadow,this.camera,this.sundial],
+      [contour,this.camera,this.weather.depths],[this.weather.scene,this.camera]] as const
     yield* compile(this.renderer,views)
     yield* proof(this.renderer,views)
   }
@@ -130,14 +143,22 @@ export class Airborne{
     this.clock.value=t
     this.sun.value.set(.114,.08+.116*ease(121,144,t),-1).normalize()
     align(this.camera,v,pose)
-    if(!this.shadeReady){
+    const outline=(material:T.Material,target:T.WebGLRenderTarget)=>{
       this.sky.visible=false
-      this.world.overrideMaterial=this.shade
-      r.setRenderTarget(this.sundial)
+      this.world.overrideMaterial=material
+      r.setRenderTarget(target)
       r.render(this.world,this.camera)
       this.world.overrideMaterial=null
       this.sky.visible=true
+    }
+    if(!this.shadeReady){
+      outline(this.shade,this.sundial)
       this.shadeReady=true
+    }
+    const cloudy=t>=misty
+    if(cloudy){
+      this.weather.frame(v,pose,width,height)
+      outline(this.weather.contour,this.weather.depths)
     }
     // Reflection first. The piers, islands and their lights keep the
     // same geographic coordinates as the film camera dives and banks.
@@ -149,14 +170,21 @@ export class Airborne{
     this.inverted.value=0;this.returned.value=this.mirror.texture
     r.setRenderTarget(null)
     r.render(this.world,this.camera)
+    if(cloudy){
+      r.autoClear=false
+      r.render(this.weather.scene,this.camera)
+      r.autoClear=true
+    }
     if(this.bad)return false
     c.drawImage(this.canvas,0,0,w,h)
+    if(!cloudy)vignette(c,v,.41)
     return true
   }
   dispose(){
     for(const m of [this.solid,this.sky]){m.geometry.dispose();m.material.dispose()}
     for(const t of this.textures)t.dispose()
     this.shade.dispose();this.sundial.dispose()
+    this.weather.dispose()
     this.mirror.dispose()
     this.renderer.setSize(1,1,false)
     this.renderer.dispose()
@@ -181,7 +209,8 @@ export class Crossing{
       this.city=new Airborne(this.art,gl,canvas,this.plates,geometry)
       if(!inSteps)this.city.compile()
       yield* this.city.upload()
-      if(inSteps){yield 'work';yield* this.city.warm()}
+      for(const id of [0,1]){bank(this.art,id,true);if(inSteps)yield 'work'}
+      if(inSteps)yield* this.city.warm()
     }catch(e){
       this.city?.dispose()
       this.city=undefined
@@ -213,9 +242,13 @@ export class Crossing{
     }
     this.warmed=true
   }
+  // With the lens on it and the clouds that are farther off than the birds.
   draw(c:C,v:View,t:number,g:Flight){
     this.init()
-    if(!this.city?.render(c,v,t,g))paperCity(c,v,t,g,this.art,this.plates!)
+    if(this.city?.render(c,v,t,g))return
+    paperCity(c,v,t,g,this.art,this.plates!)
+    vignette(c,v,.41)
+    clouds(c,v,t,g,this.art,false)
   }
   dispose(){
     this.city?.dispose()

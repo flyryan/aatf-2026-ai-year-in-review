@@ -61,6 +61,17 @@ const point=(g:Flight,x:Vec):Point=>[g.x+g.f*x[0]/x[2],g.y+g.f*x[1]/x[2]]
 
 // The gliding shadow is cast onto the *inclined* deck in the direction
 // of the morning sun. The balcony edge clips it as a bird banks out.
+// It thins before the road passes under the lens, and whatever lies
+// nearer than `close` is cut away: a point beside or behind the camera
+// would land in the sky.
+const close=1.1
+export function clipped(points:readonly Vec[]):Vec[]{
+  return points.flatMap((b,i)=>{
+    const a=points[(i+points.length-1)%points.length],crossing=(a[2]<close)!==(b[2]<close)
+    const k=(close-a[2])/(b[2]-a[2])
+    return [...crossing?[[mix(a[0],b[0],k),mix(a[1],b[1],k),close] as Vec]:[],...b[2]<close?[]:[b]]
+  })
+}
 function shadow(c:C,g:Flight,pose:Pose,phase:number,beat:number){
   const body=bird(pose,phase,beat)
   const north=-g.camera[2]+g.dir[2]*-pose.at[2]
@@ -68,31 +79,34 @@ function shadow(c:C,g:Flight,pose:Pose,phase:number,beat:number){
   const [x,y,z]=linear(pose.at)
   const k=(y-level(-z))/.649
   if(Math.abs(x-.337*k-bend(-z-.82*k))>6.71)return
-  const project=(v:Vec):Point=>{
+  const seen=(v:Vec)=>vector(g,delta(v,g.camera))
+  const project=(v:Vec)=>{
     const [x,y,z]=linear(v)
     let m=k
     for(let i=0;i<2;i++)m=(y-level(-z-.82*m))/.649
-    return g.pixel([x-m*.337,y-.649*m+.069,z+m*.82])
+    return seen([x-m*.337,y-.649*m+.069,z+m*.82])
   }
   const center=-z-.82*k
   const ny=level(center)
   const toEdge=Math.min(1,...[248,355,447].map(q=>ease(2.8,6.2,Math.abs(q-center-(level(q)+24-ny)*.82/.649))))
-  if(toEdge<=0||north<195||g.world([x-.337*k,ny,-center]).z<4.41)return
+  const under=ease(4.41,6,g.world([x-.337*k,ny,-center]).z)
+  if(toEdge<=0||north<195||under<=0)return
   c.save()
   c.beginPath()
-  for(const side of [-1,1]){
-    for(let j=-4;j<=4;j++)c.lineTo(...g.pixel(road(center-side*j,side*4.31,.052)))
-  }
+  const strip=[-1,1].flatMap(side=>Array.from({length:9},(_,j)=>seen(road(center-side*(j-4),side*4.31,.052))))
+  for(const q of clipped(strip))c.lineTo(...point(g,q))
   c.closePath();c.clip()
   const path=new Path2D()
   for(const {a,b,d} of body.facets){
-    const [x,y]=project(a),[u,v]=project(b),[q,h]=project(d)
-    if((u-x)*(h-y)<(v-y)*(q-x)){
-      path.moveTo(x,y);path.lineTo(q,h);path.lineTo(u,v)
-    }else{path.moveTo(x,y);path.lineTo(u,v);path.lineTo(q,h)}
+    const facet=clipped([project(a),project(b),project(d)]).map(q=>point(g,q))
+    if(facet.length<3)continue
+    // One direction for all facets, so that overlaps don't cancel out.
+    const [[x,y],[u,v],[q,h]]=facet
+    if((u-x)*(h-y)<(v-y)*(q-x))facet.reverse()
+    facet.forEach((q,i)=>i?path.lineTo(...q):path.moveTo(...q))
     path.closePath()
   }
-  c.globalAlpha*=toEdge
+  c.globalAlpha*=toEdge*under
   c.fillStyle='#26243469'
   c.fill(path)
   c.restore()

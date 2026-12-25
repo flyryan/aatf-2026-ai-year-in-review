@@ -1,4 +1,4 @@
-import {type C,type Point,ease,mix,sheet,tint,windowed} from '../overture/paint.ts'
+import {type C,type Point,TAU,ease,mix,sheet,tint} from '../overture/paint.ts'
 import {mobile,skylights,axle,catchLight} from './orrery.ts'
 import {stage,position} from './choreography.ts'
 import {project} from './origami.ts'
@@ -119,10 +119,19 @@ function carry(c:C,v:View,t:number){
   c.restore()
 }
 
+// A solid body from the first moment to the last. It comes up out of the haze
+// on the horizon while the last of the night sky is still changing behind it.
+export function moon(v:View,t:number){
+  const {horizon,s,bank,pan,pull,focus}=skyCamera(v,t)
+  const height=mix(-.2,.372+.048*pull-(v.portrait?v.h*.12/s:0),ease(50.6,53.4,t))
+  const x=focus-s*.143-pan*s*.132,y=horizon-s*height
+  const a=Math.cos(bank),b=Math.sin(bank)
+  return {x,y,r:s*(.143+.015*pull),at:[v.w/2+a*x-b*y,v.h/2+b*x+a*y] as Point}
+}
 export function highair(c:C,v:View,t:number,art:Art){
   const p=ease(50.63,53.19,t)
   if(p<=0)return
-  const {w,h,portrait}=v
+  const {w,h}=v
   const sky=skyCamera(v,t)
   const {horizon,s,bank,pan,pull,focus,dawn}=sky
   c.save()
@@ -136,7 +145,6 @@ export function highair(c:C,v:View,t:number,art:Art){
     c.drawImage(horizonPlate(art),-width*.5+ox,horizon-h0*.429,width,h0)
     c.fillStyle=tint(c,0,horizon-s*.67,0,horizon+s*.45,'#061531fb','#0c1c4dc0','#26377443','#13091c29')
     c.fillRect(-w,-h,2*w,2*h)
-    const moonX=focus-s*.143-pan*s*.132,moonY=horizon-s*(.372+.048*pull)+(portrait?h*.12:0)
     for(let i=1;i<402;i++){
       const x=(rand(i*57)-.5)*w*1.89-pan*57
       const y=horizon+(.031-rand(i*141)*1.64)*h
@@ -147,15 +155,20 @@ export function highair(c:C,v:View,t:number,art:Art){
         else{halo(c,x,y,r*3.21,r*3.42,'white');sparkle(c,x,y,r)}
       })
     }
-    const mr=s*(.143+.015*pull)
-    const lit=windowed(t,51.72,53.64,61.29,63.18)
-    dissolve(c,lit*.99,()=>{
-      c.save();c.globalCompositeOperation='screen'
-      halo(c,moonX,moonY,mr*2.63,mr*2.63,'cyan')
-      halo(c,moonX,moonY,mr*2.26,mr*2.26,'white')
-      c.restore()
-      c.drawImage(art.luna,moonX-mr,moonY-mr,2*mr,2*mr)
-    })
+  })
+  const {x:moonX,y:moonY,r:mr}=moon(v,t)
+  c.save();c.globalCompositeOperation='screen'
+  halo(c,moonX,moonY,mr*2.63,mr*2.63,'cyan')
+  halo(c,moonX,moonY,mr*2.26,mr*2.26,'white')
+  c.restore()
+  c.drawImage(art.luna,moonX-mr,moonY-mr,2*mr,2*mr)
+  const deep=horizon-s*.27
+  if(moonY+mr>deep){
+    c.beginPath();c.arc(moonX,moonY,mr*.995,0,TAU)
+    c.fillStyle=tint(c,0,deep,0,horizon,'#8d6f8e00','#a07b8c5c','#c0958fc0','#c99c90fa')
+    c.fill()
+  }
+  dissolve(c,p,()=>{
     const cloud=(dist:number,ox:number,y:number,width:number,bright:number)=>{
       const mid=(ox-pan*dist)*s
       const wide=Math.max(1.76*w,s*width),tall=wide*864/2016

@@ -186,9 +186,7 @@ export class Riemann{
       const g=flyby(t,v)
       passThrough(c,v,t,g,()=>{
         this.city.draw(c,v,t,g)
-        vignette(c,v,.41)
         illumination(c,v,t,g)
-        clouds(c,v,t,g,this.art,false)
         flotilla(c,v,t,g)
         riders(c,g,t)
         passenger(c,v,t,g,this.art)
