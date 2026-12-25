@@ -21,10 +21,33 @@ uniform vec2 frame;uniform float lampOn,level,seeing;uniform vec3 shine;
 vec2 px(){return vec2(uv.x*frame.x,(1.-uv.y)*frame.y);}
 `
 const side=2
+// What stands before the desk's back edge as it is painted, along the middle of its ink line and
+// from above that edge down: the television with its feet, and the lamp's hinge. The light on
+// them is the light on the wall behind them, not the light on the desk.
+export const before=[
+  [[172,325],[174,350],[177,358.5],[188.5,366],[190.5,380],[194,384.7],[210,393.4],[240,409],[260,418.7],[272,423.6],[284,426.2],[309,423],[309.4,418.2],[345,411.7],
+    [390,403.2],[435,394.4],[470,386.8],[481,384.6],[487,386.7],[510.6,382.6],[511.6,377.8],[519.4,376],[522.5,364.5],[532.5,361.4],[542,358.4],[549.5,353.5],[552.6,346],[552.5,290]],
+  [[92.5,355],[92.7,373],[93.6,380],[95.7,384.3],[95.9,398.2],[104.3,399.6],[118.6,401.8],[125,400.7],[126.4,398.2],[132.9,397.5],[136.8,393.9],[137.1,389.3],[131.6,380.3],[131.9,375.5],[134.2,369.8],[137.9,355]]
+]
+// Whether p lies in such an outline. Its edge is soft by a pixel of the painting.
+const outline=(at:number[][],i:number)=>{
+  const [xs,ys]=[0,1].map(k=>at.map(p=>p[k])),ends=[Math.min(...xs)-1,Math.min(...ys)-1,Math.max(...xs)+1,Math.max(...ys)+1].map(v=>v.toFixed(1)),n=at.length
+  return `float outline${i}(vec2 p){
+  if(p.x<${ends[0]}||p.y<${ends[1]}||p.x>${ends[2]}||p.y>${ends[3]})return 0.;
+  const vec2 at[${n}]=vec2[](${at.map(p=>`vec2(${p.map(v=>v.toFixed(1)).join()})`).join()});
+  float near=1e6,out1=1.;
+  for(int i=0,j=${n-1};i<${n};j=i++){
+    vec2 e=at[j]-at[i],w=p-at[i],b=w-e*clamp(dot(w,e)/dot(e,e),0.,1.);near=min(near,dot(b,b));
+    bvec3 c=bvec3(p.y>=at[i].y,p.y<at[j].y,e.x*w.y>e.y*w.x);if(all(c)||all(not(c)))out1=-out1;
+  }
+  return 1.-smoothstep(-.8,.8,out1*sqrt(near));
+}
+`}
 const plate=head+through+falls+breath+leverHead+/* glsl */`
 uniform sampler2D lit,night,panes,tube,above,floor1;uniform vec3 stool,byNight,byLamp;uniform float stoolDeep,bare;uniform vec4 upper;uniform vec4 world,pane,tubeBox;uniform vec4 burst[2];uniform vec4 hue[2];uniform float calm;uniform vec4 shows,halo[4];uniform mat3 under;uniform vec3 screen,outside;uniform vec2 snow;
 float hash(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
 float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}
+${before.map(outline).join('')}float standing(vec2 p){return max(${before.map((_,i)=>`outline${i}(p)`).join()});}
 float within(vec2 g){vec2 i=step(vec2(0.),g)*step(g,vec2(1.));return i.x*i.y;}
 // What stands in the room gets the colour where it looks towards the window.
 vec3 coloured(vec3 n,float how){
@@ -86,7 +109,9 @@ void main(){
     c=coloured(N,1.-glass);
     // The desk. Its own wood under the light, not the blue of the night.
     vec2 d=onDesk(p);float on=step(-.79,d.y)*step(d.y,-.004)*step(d.x,1.62)*step(44.6,p.y);
-    float patch1=on>0.?glassy(d)*on:0.,lies=smoothstep(-.93,-.64,d.y)*step(d.y,-.004)*step(d.x,1.62)*step(44.6,p.y);
+    float lies=smoothstep(-.93,-.64,d.y)*step(d.y,-.004)*step(d.x,1.62)*step(44.6,p.y);
+    if(on>0.){float desk=1.-standing(p);on*=desk;lies*=desk;}
+    float patch1=on>0.?glassy(d)*on:0.;
     vec3 wood=max(N-vec3(0.,.012,.035),0.)*vec3(1.55,1.20,.98)+ink*vec3(.42,.33,.26);
     vec3 more=wood*patch1*(.62+.38*exp(min(d.x-1.62,0.)*.8))*(shine*1.75+vec3(.26,.37,.66)*calm)+wood*lies*screen*min(2.4,1.15*tubelit(d));c=1.-(1.-c)*exp(-more*1.25);
     // What stands round the tube: its own frame, the wall, the lamp's arm.
@@ -97,7 +122,8 @@ void main(){
   // the night's own picture knows that, for its light comes from there.
   if(lampOn>.001&&max(outside.r,max(outside.g,outside.b))>.002){
     vec2 d=onDesk(p);float on=step(-.79,d.y)*step(d.y,-.004)*step(d.x,1.62)*step(44.6,p.y);
-    float there=on>0.?(.10+.90*glassy(d)*past(vec3(d,0.)))*lampless(d):1.2*smoothstep(.04,.30,moon)*(1.-open.g);
+    float there=1.2*smoothstep(.04,.30,moon)*(1.-open.g);
+    if(on>0.)there=mix((.10+.90*glassy(d)*past(vec3(d,0.)))*lampless(d),there,standing(p));
     L=L*takes(outside,there,dot(L,vec3(.3,.59,.11)))+far;
   }
   c=mix(c,L,lampOn);

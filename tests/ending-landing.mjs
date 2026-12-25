@@ -239,6 +239,20 @@ test('by the lamp a burst arrives on the page as light and not as a cut',()=>{
   const grows=steps.findIndex(v=>v>.95*most);assert(grows>=4&&grows<=6,grows+' pictures')
   for(let i=1;i<steps.length;i++)assert(steps[i]-steps[i-1]<.36*most,'picture '+i)
 })
+test('television and lamp stand before the desk: the light on them ends on their painted outline, and never within them',async()=>{
+  const {before,long}=await load('/src/ending/landing/long.ts'),{first}=await load('/src/ending/landing/space.ts')
+  // The desk's back edge in the painting. Over it nothing is taken for the desk anyway.
+  const rad=first.heading,[S,K]=[Math.sin(rad),Math.cos(rad)],deep=(x,y)=>first.at[1]+first.f*first.at[2]/(y-first.y)*(K-(x-first.x)/first.f*S)
+  for(const name of ['room','room-night']){
+    const {data,info}=await sharp('public/ending/landing/'+name+'.webp').greyscale().raw().toBuffer({resolveWithObject:true}),k=info.width/long.w
+    const at=(x,y)=>data[Math.round((y-long.y)*k)*info.width+Math.round((x-long.x)*k)]
+    for(const [i,line] of before.entries()){
+      assert(deep(...line[0])>0&&deep(...line.at(-1))>0,'it begins and ends over the edge');let all=0,ink=0
+      line.slice(1).forEach(([x,y],j)=>{const [a,b]=line[j],n=Math.ceil(Math.hypot(x-a,y-b));for(let s=0;s<n;s++){const X=a+(x-a)*s/n,Y=b+(y-b)*s/n;if(deep(X,Y)<-.01){all++;if(at(X,Y)<30)ink++}}})
+      assert(all>60&&ink/all>.95,`${name}, outline ${i}: ${ink} of ${all} on the ink`)
+    }
+  }
+})
 test('light comes with the bang, rises at once, falls slowly, and never flickers',()=>{
   for(const f of flashes){
     const most=Math.max(...Array.from({length:240},(_,i)=>brightness(f,f.at+i/120)))
