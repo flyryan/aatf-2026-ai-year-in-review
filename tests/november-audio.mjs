@@ -45,10 +45,11 @@ test('The pickup, river and spire keep moving in stereo and on one speaker',()=>
     assert.ok(level(section,true)>level(section)-4.6,shots[i].id)
   }
   // The last chord decays under the solo. The quieter measures still
-  // carry through the glint and the entrance of the full orchestra.
+  // carry through the glint and the entrance of the full orchestra. The last
+  // 53 ms are the fade of this file. The film goes on in December's.
   const chord=times.unforced-cityInsert.seconds
   for(const [a,b,floor] of [[-2,1,-31],[times.riemann-1,times.riemann+1,-33],
-    [chord-.9,chord+1,-20],[chord+1,times.unforced+1,-25.5],[duration-.5,duration,-23]]) {
+    [chord-.9,chord+1,-20],[chord+1,times.unforced+1,-25.5],[duration-.5,duration-.05,-23]]) {
     for(let t=a;t+.05<=b+1e-6;t+=.05) {
       assert.ok(level(slice(whole,t+2,t+2.05))>floor,'Dip at '+t)
     }

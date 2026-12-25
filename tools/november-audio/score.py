@@ -73,6 +73,8 @@ arcs = [
 
 
 class Movement:
+    loudness = None                         # of the raw take in LUFS. Measured, unless a movement gives it.
+
     def __init__(self, second):
         self.second = second
         self.name, bpm, length = ("NoPush", 140, 46) if second else ("Answer", 150, 62)
@@ -361,6 +363,12 @@ class Movement:
             self.play("flute",q-.037,n,g-2.1,.52,attack=.052,tail=.12,room=.89)
             self.play("harp",q-.014,n-12,g-.81,.82,tail=.41,room=.76)
 
+    def parts(self):
+        """Every part with its own seed. A later change to one leaves the rest alone."""
+        return [(20261100+10*self.second+i,fn) for i,fn in enumerate((
+            self.pickup, self.line, self.long_bows, self.motion, self.replies, self.pulse, self.run, october.stage
+        ))]
+
     def perform(self):
         # Play long enough for December to pick up the performance.
         # April's release envelope then lies outside the picture.
@@ -372,15 +380,15 @@ class Movement:
                 fn()
             return (seed, play)
 
-        schedule = [part(fn, 20261100+10*self.second+i) for i, fn in enumerate((
-            self.pickup, self.line, self.long_bows, self.motion, self.replies, self.pulse, self.run, october.stage
-        ))]
+        schedule = [part(fn, seed) for seed, fn in self.parts()]
         bars = list(arcs[self.second])
         width = np.interp(list(arcs[self.second].values()), [.3,1.11], [.81,1.25])
         x = s.a.perform(-2, end, schedule, [self.at(4*b) for b in bars], width)
         o.mix = o.room = o.hall = None
         center_bass(x)
-        lufs, _, _ = o.meter(october.raw, x.astype("<f4").tobytes())
+        lufs = self.loudness
+        if lufs is None:
+            lufs, _, _ = o.meter(october.raw, x.astype("<f4").tobytes())
         trim = 3.18
         stem = october.july.limited(x, -18.75+trim-lufs)*s.amp(-trim)
         if self.second:
@@ -390,6 +398,174 @@ class Movement:
         target = out/f"{self.name}.wav"
         orch.parts.save(target, stem)
         print(self.name, o.meter(["-i", str(target)]), flush=True)
+
+
+class Crossing(Movement):
+    """No Push, played on into December without a seam.
+
+    November's beat is .2 seconds behind December's when the picture changes.
+    From the fifth drop in the lab the orchestra pushes a little for twenty
+    beats and comes down on December's downbeat at `orbit`, 6.4 seconds into
+    the month. arrive.py has December's players, who join on the way.
+
+    The written parts stop after bar 41. The violins hold their A over the cut.
+    Bars 42 to 45 are here: the five notes a fourth lower and then on D in horn
+    and cellos, over a bass that walks from A to F sharp and back to A.
+    """
+    first = 42                              # the first bar of the crossing
+    push, arrive, gain = 164, 184, .2       # quarter beats, and the seconds made up between them
+    # The level of the first print. Everything before bar 38 stays as it was.
+    loudness = -24.8
+    # Bow pressure from bar 38. A long rise needs a lower start.
+    levels = {38:.92, 39:.90, 40:.91, 41:.92, 42:.86, 43:1.17, 44:.98, 45:.92, 46:1.0}
+    runs = -2.2                             # dB on the running notes, reached by bar 40
+    chords = [(33,45,52,57,61,64,69), (31,43,50,59,62,67,71), (30,42,50,57,62,69,74), (33,45,55,59,62,67,76)]
+    kettle = (45, 43, 42, 45)
+    violins = [(172,83,4), (176,86,4), (180,85,2), (182,88,2.05)]
+    strides = [(45,52,57,61,52,57,61,64), (43,50,55,59,50,55,59,62), (42,50,57,62,54,57,62,66), (45,52,55,59,52,55,57,61)]
+    climb = [81,76,73,76,73,76,78,81, 79,74,71,74,74,79,81,83, 81,78,74,78,78,81,83,86, 83,79,76,79,81,83,85,88]
+
+    def __init__(self):
+        super().__init__(True)
+        before, after = self.energy, PchipInterpolator(list(self.levels), list(self.levels.values()))
+        self.energy = lambda bar: before(bar) if bar < 38 else after(bar)
+        q = 4*self.first
+        self.bars = self.bars[:self.first]
+        self.answer = [n for n in self.tune if n[0] >= q]
+        self.tune = [n for n in self.tune if n[0] < q]
+        at, note, _ = self.tune[-1]
+        self.tune[-1] = (at, note, 6)       # one bow, two beats into the new bar
+        self.rise = tuple(b for b in self.rise if b < self.first)
+        self.part = None
+
+    def at(self, q):
+        t = super().at(q)
+        u = np.clip((q-self.push)/(self.arrive-self.push), 0, 1)
+        return t-self.gain*float(u-np.sin(2*np.pi*u)/(2*np.pi))
+
+    def play(self, voice, q, key, level, length=1, **kwargs):
+        # The older parts run past bar 42. They count on in silence, a long way
+        # off, so every take before it is the one they have always played.
+        silent = self.part != "crossing" and q >= 4*self.first-.1
+        if self.part == "replies":
+            silent = q >= 175               # the horns finish their line over the cut
+        if self.part == "run":
+            level += self.runs*min(1, (q-152)/8)
+        begin = self.at(q)
+        orch.voice(voice, begin+500*silent, key, level, self.at(q+length)-begin,
+                   clock=float, beat=1, **kwargs)
+
+    def parts(self):
+        def named(name, fn):
+            def play():
+                self.part = name
+                fn()
+                self.part = None
+            return play
+        seeds = super().parts()
+        *written, (last, stage) = [(seed, named(fn.__name__, fn)) for seed, fn in seeds]
+        return [*written, (last+1, named("crossing", self.cross)), (last, stage)]
+
+    def cross(self):
+        self.stand()
+        self.drive()
+        self.sing()
+        self.land()
+
+    def stand(self):
+        # The harmony, one bow to a bar.
+        for i, (low, root, fifth, tenor, inner, top, high) in enumerate(self.chords):
+            q = 4*(self.first+i)
+            e, after = float(self.energy(q/4)), float(self.energy(q/4+1))
+            base, grow = -32.72+6.12*e, 8.1*(after-e)+2.4
+            for j, (name, n, level, attack, room) in enumerate([
+                    ("contrabass", low, .97, .16, .48), ("cellos", root, -.1, .15, .63),
+                    ("cellos-soft", fifth, -1.52, .27, .72), ("violas-soft", tenor, -1.47, .22, .74),
+                    ("violins-soft", top, -2.07, .23, .91)]):
+                self.play(name, q-.12+.045*j, n, base+level, 4.07, attack=attack, room=room, tail=.34, shape=grow)
+            if i == 3:
+                # The fourth above A falls to the third for the last two beats.
+                self.play("violas", q+.1, 62, base-2.9, 2.0, attack=.3, room=.8, tail=.2, shape=2.5)
+                self.play("violas", q+2-.03, 61, base-1.9, 2.02, attack=.13, room=.8, tail=.26, shape=3)
+                self.play("horn", q+.05, 57, base-3.4, 4, attack=.3, room=.89, tail=.3, shape=4)
+            else:
+                self.play("violas", q+.13, inner, base-3.47, 3.94, attack=.36, room=.8, shape=3.4)
+                self.play("horn", q+.08, fifth, base-4.17, 3.97, attack=.34, room=.89, shape=2.41)
+            self.play("violins-soft", q+.2, high, base-3.9, 3.76, attack=.40, pan=.34, room=.91, shape=3.8)
+            self.play("trombone", q-.04, root, base-3.4+.25*i, 4.02, attack=.2, room=.93, shape=3)
+            self.play("tuba", q-.12, low, base-4.2+.2*i, 4.04, attack=.21, room=.67, shape=2)
+            self.play("piano-soft", q, low, base-.26, 3.06, room=.49)
+
+    def drive(self):
+        # Low strings, bass drum and kettles. The kettles speak more often in each bar.
+        strokes = [((0,-1),(3,-4)), ((0,-1),(2,-4),(3.5,-5)), ((0,-1),(1.5,-4),(3,-3)),
+                   ((0,-.5),(1,-3.5),(2,-2.2),(2.5,-4),(3,-1.8),(3.5,-1.2))]
+        for i, (low, root, fifth, tenor, a, b, c) in enumerate(self.chords):
+            q = 4*(self.first+i)
+            cello = (root, fifth, root, tenor-12, root, fifth, tenor-12, fifth)
+            descant = (b, tenor, fifth, a, c, b, a, tenor) if i%2 else (tenor, fifth, a, b, fifth, a, c, b)
+            for k, (n, upper) in enumerate(zip(cello, descant)):
+                t = q+.5*k
+                g = -32.24+6.82*float(self.energy(t/4))+(.93,-1.92,-.74,.61,-1.49,-1.09,.39,-1.73)[k]
+                if i == 3 and k >= 4 and upper == 62:
+                    upper = 61
+                self.play("short-cellos", t-.022, n, g+.4, .34, tail=.098, room=.44)
+                self.play("short-violas", t+.018, upper, g-1.6, .34, tail=.09, room=.57)
+                if k%3 == 0:
+                    self.play("harp", t+.019, upper, g-2.42, .84, tail=.32, room=.72)
+                self.play("short-violins", t+.252, upper+12, g-5.0, .24, tail=.073, room=.55, pan=-.41 if k%2 else .29)
+            g = -30.32+7.21*float(self.energy(q/4))
+            for k, trim in ((0,-.4), (2,-2.43), (3.5,-6)):
+                if k == 3.5 and i%2 == 0:
+                    continue
+                pl.drum(f"BDrumNewhit_v6_rr{1+(i+int(k>0))%2}_Sum", self.at(q+k), g+trim-(1.2 if i==0 else 0),
+                        .05, .36, .65, -2.4, .51)
+            for k, trim in strokes[i]:
+                pl.kettles(self.at(q+k), self.kettle[i], g-5+trim, k>0)
+
+    def sing(self):
+        def base(q):
+            return -25.04+3.73*float(self.energy(q/4))+(.65 if q%4 == 0 else -.25)
+        # The five notes, from the lead sheet.
+        for q, n, d in self.answer:
+            g = base(q)
+            if q+d == self.arrive:
+                d += .05                    # lean on the arrival
+            self.play("horn-forte", q-.063, n, g-1.2, d, tail=.25, room=.85, shape=1.86)
+            self.play("cellos", q-.05, n if n<62 else n-12, g-1.4, d, tail=.22, room=.75, shape=1.8)
+            self.play("violas", q-.024, n, g-2.6, d+.024, tail=.22, room=.72, shape=2.31)
+            self.play("piano", q+.01, n, g-3.0, d+.25, room=.65)
+        # The violins leave their A and climb to the E above December's F sharp.
+        for i, (q, n, d) in enumerate(self.violins):
+            g = base(q)
+            self.play("violins", q-.07, n, g-(.6 if i else 1.2), d+.04, tail=min(.27,.174*d),
+                      attack=min(.125,.083*d), room=.82, shape=1.93)
+            self.play("violins-soft", q-.08, n, g-4.55, d+.13, tail=.31, pan=.33, attack=.16, room=.93, shape=2.44)
+            if q >= 176:
+                self.play("violas", q-.03, n-12, g-2.8, d+.02, tail=.2, room=.8, shape=2)
+                pl.play_note("trumpet", self.at(q), n-12, g-7.6, self.at(q+d)-self.at(q), room=.96)
+        # The running notes of the last bars go on through the cut.
+        for i, notes in enumerate(self.strides):
+            for k, note in enumerate(notes):
+                t = 4*(self.first+i)+.5*k
+                g = -22.5+self.runs+.3*i+(1.47 if k in (0,3,6) else 0)
+                self.play("short-cellos", t+.215, note, g, .32, tail=.081, pan=.19)
+                self.play("short-violas", t+.228, note+12, g-1.51, .27, tail=.081, pan=-.22)
+                self.play("piano", t+.251, note, g-2.04, .63, tail=.21, room=.54)
+        for j, n in enumerate(self.climb):
+            q = 4*self.first+.5*j
+            g = -22.4+2*j/len(self.climb)+(.9 if j%8 == 0 else 0)
+            self.play("violins-soft", q-.062, n, g, .56, attack=.061, tail=.154, room=.82, pan=.19)
+            self.play("flute", q-.037, n, g-2.1, .52, attack=.052, tail=.12, room=.89)
+            self.play("harp", q-.014, n-12, g-.81, .82, tail=.41, room=.76)
+
+    def land(self):
+        # The last bows come down on D with December's orchestra and ring under it.
+        for name, n, g, d in [("contrabass",38,-26.2,2.2), ("cellos",50,-26.6,2.6), ("cellos-soft",57,-28.4,2.8),
+                              ("violas-soft",62,-28.6,3), ("violins-soft",66,-29,3.2), ("violins-soft",90,-29.5,1.7),
+                              ("horn",57,-29.8,2.4)]:
+            self.play(name, self.arrive-.09, n, g, d, attack=.12, tail=.9, room=.95, shape=-3.5)
+        self.play("harp", self.arrive-.01, 86, -27, 1.6, tail=.6, room=.9)
 
 
 def center_bass(x):
@@ -403,8 +579,8 @@ def center_bass(x):
 
 
 def record():
-    for second in [False, True]:
-        Movement(second).perform()
+    Movement(False).perform()
+    Crossing().perform()
 
 
 if __name__ == "__main__":

@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {Group,Mesh,Scene,ShaderMaterial,PlaneGeometry} from 'three'
+import {readFileSync} from 'node:fs'
+import {Group,Mesh,PerspectiveCamera,Scene,ShaderMaterial,PlaneGeometry,Vector3} from 'three'
 import {compile,proof,slowly} from '../src/overture/shaders.ts'
 import {Optics} from '../src/september/optics.ts'
 import {Riverside} from '../src/september/riverside.ts'
@@ -110,4 +111,27 @@ test('The opening’s city is prepared one thing at a time',()=>{
   assert.ok(all.every(s=>s.length<2))
   assert.deepEqual(log.slice(-5),['picture skyline','render sky','render walls','render trails','render panes'])
   assert.equal(log.length,13)
+})
+
+test('Only in an upright picture, and only close by, the Thames glints less',()=>{
+  // The lines of the shader that turn the swell into light, as sums of luminance.
+  const lines=readFileSync(new URL('../src/september/riverside.ts',import.meta.url),'utf8')
+    .match(/^  (float near=|h=mix\(h,|float crests=|river[+-]=vec3).*$/gm)
+  assert.equal(lines.length,7)
+  const light=Function('upright','down','h','c','amber',`
+    const sat=x=>Math.min(1,Math.max(0,x)),smoothstep=(a,b,x)=>{const u=sat((x-a)/(b-a));return u*u*(3-2*u)},mix=(a,b,k)=>a+(b-a)*k
+    const d={y:-down},depthFade=1;let river=0
+    `+lines.join('\n').replaceAll('float ','let ').replace(/vec3\(([.\d]+),([.\d]+),([.\d]+)\)/g,'(.2126*$1+.7152*$2+.0722*$3)')+';return river')
+  // From a trough to a crest, in the sun's path and beside it.
+  for(const amber of [0,1]){
+    const glint=(upright,down)=>light(upright,down,.72,.7,amber)-light(upright,down,.4,.4,amber)
+    assert.equal(glint(1,.15),glint(0,.15))
+    assert.equal(glint(0,.6),glint(0,.15))
+    assert.ok(glint(1,.6)<.65*glint(0,.6),amber+': '+glint(1,.6)/glint(0,.6))
+  }
+  const said=[],river={renderer:{domElement:{},setSize(){},setRenderTarget(){},render(){said.push(river.values.upright.value)}},
+    camera:new PerspectiveCamera(),mirror:{setSize(){}},bridge:new Group(),paper:new Group(),
+    values:Object.fromEntries(['elapsed','upright','reflection','reversed'].map(n=>[n,{value:0}]).concat([['paper',{value:new Vector3()}]]))}
+  for(const [w,h] of [[720,1280],[1280,720]])Riverside.prototype.render.call(river,w,h,40)
+  assert.deepEqual(said,[1,1,0,0])
 })

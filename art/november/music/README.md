@@ -10,7 +10,7 @@ From 0:37.5 each of the five demonstrations gets one note of the theme, D, E, F�
 
 At 5:33.6 the last glint on the record opens [Link](Link.abc). The harp follows the signal as it divides. Viola and flute trace the three changes of direction in the two virtual sticks. Twelve lights advance across the screen, one per beat. The second bank plays D, E, F♯, A, D and climbs one step higher to E. The cello holds A underneath the last two lights.
 
-The cellos follow Ben’s switches. Clarinet and oboe answer across the green. Nine pizzicati mark one open box and eight closed cartons. As the sample tray slides in, the orchestra plays the five notes once more. The first drop meets the high D. The chapter ends on a tied A, half a beat before bar 42. A second group of strings runs up to the B above it. That B falls on December’s first downbeat, 0.20 seconds into the month.
+The cellos follow Ben’s switches. Clarinet and oboe answer across the green. Nine pizzicati mark one open box and eight closed cartons. As the sample tray slides in, the orchestra plays the five notes once more. The first drop meets the high D. The chapter ends on an A in the violins, half a beat before bar 42, and they hold it over the cut.
 
 ## Perform the score
 
@@ -23,7 +23,7 @@ python3 -B tools/october-samples.py
 uv run --python 3.10 tools/november-audio/score.py
 ```
 
-The [conductor](../../../tools/november-audio/score.py) counts bars from zero, with four quarter notes per bar. It checks every measure and the timing of the five-note statements. Both 48 kHz stereo recordings in `working/november/audio/` include two seconds of lead-in. In `Answer.wav`, November starts at 0:02. In `NoPush.wav`, 0:02 corresponds to 4:44 in November. The latter includes four complete bars for December.
+The [conductor](../../../tools/november-audio/score.py) counts bars from zero, with four quarter notes per bar. It checks every measure and the timing of the five-note statements. Both 48 kHz stereo recordings in `working/november/audio/` include two seconds of lead-in. In `Answer.wav`, November starts at 0:02. In `NoPush.wav`, 0:02 corresponds to 4:44 in November. The latter includes the four bars that lead into December.
 
 The mixer performs the [two desk passages](../../../tools/november-audio/office.py) separately. The first enters partway through bar 39 of Answer on G major seventh. The second enters partway through bar 7 of No Push on A major seventh. Each adds 19 quarter notes over eight seconds, with a single bar of three. The quarter note returns to its original length at the end of each passage. Both crossfades fall inside the added time.
 
@@ -58,4 +58,8 @@ The [rewind](../../../tools/previously-score.py) writes an 84-second audition an
 
 ## Continue into December
 
-Use `working/november/audio/December-Pickup.wav` from November 6:06, replacing the last two seconds of the authoring cut. The file includes the full swing of the arm and eight more seconds of music. December starts at 0:02 in this recording. Its first downbeat is at 0:02.20. Take the next phrase over the running eighth notes at 150 bpm.
+Use `working/november/audio/December-Pickup.wav` from November 6:06, replacing the last two seconds of the authoring cut. The file includes the full swing of the arm and eight more seconds of music. December starts at 0:02 in this recording.
+
+One orchestra plays through the cut. November’s beat is 0.20 seconds behind December’s there, so `Crossing` in the [conductor](../../../tools/november-audio/score.py) pushes for twenty beats, from the last drop in the lab to `orbit` at 6.4 seconds into December. The beat goes from 150 to 158 per minute and back. Horn and cellos play the five notes on A and on D while the violins hold their A and then climb. The bass walks from A to G and F♯ and returns to A for the last bar. Both months come down on D together.
+
+[December’s players](../../../tools/december-audio/arrive.py) join in bar 43 on November’s clock. Print them again after any change to it. `Crossing` keeps the loudness of the first recording as a fixed number, so everything before bar 38 stays the same sample for sample.

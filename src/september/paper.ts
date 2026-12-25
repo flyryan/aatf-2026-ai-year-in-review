@@ -79,7 +79,8 @@ function ream(c:C,t:number){
       c.lineTo(half,top);c.lineTo(half,bottom-1.2*curl)
       c.bezierCurveTo(84,bottom+curl*.62,-117,bottom-.19*curl,-half,bottom)
       c.closePath()
-      c.fillStyle=i%2?'#ebd4a3':'#ffeac0';c.fill()
+      // 77 pages land in a second. Two tones further apart would flicker.
+      c.fillStyle=i%2?'#f8e4b8':'#ffeac0';c.fill()
       c.strokeStyle='#7b552f';c.lineWidth=.81;c.stroke()
       if(u<.989){
         c.beginPath()

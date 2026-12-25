@@ -2,8 +2,9 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import {execFileSync} from 'node:child_process'
 import {existsSync,readFileSync} from 'node:fs'
-import {at,end,length} from '../src/december/timing.ts'
+import {at,end,length,start} from '../src/december/timing.ts'
 import {duration} from '../src/astra/cues.ts'
+import {decode,level,slice} from './lib/audio.mjs'
 
 const guide=JSON.parse(execFileSync(process.execPath,['--experimental-strip-types','tools/december-audio/cues.mjs']))
 const near=(a,b)=>assert.ok(Math.abs(a-b)<.000001,a+' ≠ '+b)
@@ -97,4 +98,11 @@ test('December carries the November recording, both performance credits and an e
   for(const t of [3,758,1250,length-end-1.2]){
     assert.equal(Buffer.compare(samples('november',t,.8),samples('december',t,.8)),0)
   }
+})
+
+test('one orchestra plays through the cut from November',()=>{
+  // November's own file fades at the cut, so the film's level is measured here.
+  // Two orchestras a fifth of a second apart left holes three seconds later.
+  const crossing=decode('public/december/review.m4a',start-1,9)
+  for(let t=.5;t<8.9;t+=.05)assert.ok(level(slice(crossing,t,t+.05))>-20,'a hole '+(t-1).toFixed(2)+' s after the cut')
 })

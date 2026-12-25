@@ -27,5 +27,7 @@ export function posing(cel:Cel,b:number,low:boolean):Partial<Pose>{
   if(cel==='awe')return {lids,x:2*Math.sin(t*.8)*still,y:10*(1-ramp(49.6,53,b)),turn:.05-.075*ramp(49.6,53.4,b)+.004*Math.sin(t*1.3)*still}
   // His arm gives a little as he lets the thread out.
   if(cel==='string')return {lids,x:-4+3*Math.sin(t*.6)*still,y:9*ramp(56.6,60.6,b)+1.6*Math.sin(b*2.6)*bump(58.6,1.4,b)*still,turn:.035-.055*ramp(56.4,60.8,b)}
-  return {lids,x:0,y:16*(1-ramp(124,127.5,b)),turn:.02*(1-ramp(126,130.4,b))-.02*ramp(129.4,131,b)+.004*Math.sin(t*1.2)*still}
+  // The reach begins in his shoulder: a little back, then forward with the arm.
+  const lean=(bump(128.55,.72,b)-.6*bump(127.1,.45,b))*still
+  return {lids,x:0,y:16*(1-ramp(124,127.5,b))+2.6*lean,turn:.02*(1-ramp(126,130.4,b))-.02*ramp(129.4,131,b)+.007*lean+.004*Math.sin(t*1.2)*still}
 }

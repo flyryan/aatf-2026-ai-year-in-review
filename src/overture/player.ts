@@ -1,5 +1,6 @@
 import {resource,soundtrack,streaming,need,openAt,prefetch} from './stream.ts'
 import {afresh,onceMore,shown} from './kept.ts'
+import {safari} from './paint.ts'
 import type {Footage} from './footage.ts'
 import {screenKeeper} from './awake.ts'
 import {wholePage} from './whole-page.ts'
@@ -102,8 +103,12 @@ export function player(options:Options){
     audio.preload=soundtrack?'metadata':'auto'
     audio.src=soundtrack||resource(options.score)
   }
+  // A play() that comes while the sound is still on its way back from its very end can be lost
+  // in WebKit: it says that it plays, and stays at 0. There the sound goes back as soon as the
+  // film has ended, while it stands. Chrome would fetch three megabytes for that, for nobody.
+  const back=()=>safari&&time===length
   audio.addEventListener('loadedmetadata',()=>{
-    if(time>0)audio.currentTime=time
+    if(time>0&&!back())audio.currentTime=time
   })
   function clearAudio(){
     clearTimeout(waitingAudio)
@@ -353,6 +358,7 @@ export function player(options:Options){
   }
   function pause(){
     playing=held=false;audio.pause();clearAudio()
+    if(back()&&audio.readyState>0&&audio.currentTime)audio.currentTime=0
     since=tries=retry=0;speed=unknown;asked++
     insert()?.clip.pause()
     cancelAnimationFrame(frame)
@@ -365,7 +371,7 @@ export function player(options:Options){
     time=Math.max(0,Math.min(t,length))
     epoch=alive=performance.now();epoch-=time*1000
     retry=0
-    if(audio.readyState>0&&Math.abs(audio.currentTime-time)>.001)audio.currentTime=time
+    if(!back()&&audio.readyState>0&&Math.abs(audio.currentTime-time)>.001)audio.currentTime=time
     if(time===length)pause()
     else if(atEnd)state()
     const interrupted=buffering

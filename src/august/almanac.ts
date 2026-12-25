@@ -65,6 +65,8 @@ export function releasePaper(){cache.clear()}
 // comes out of the flat sheet. The back is blank and covers the ink.
 // On an upright picture the words stand right above the calendar. There a leaf
 // curls only halfway and tears off to the right, below them.
+// A new leaf goes every .28 s. Seen flat, its back would light up the dark hall above
+// the calendar as often. So it soon turns its edge to us, and its shadow is a light one.
 export function leafAt(turn:number,aside=false){
   const radius=.13
   const arc=Math.PI*radius,fold=1-(aside?.62*ease(0,.7,turn):(1+arc)*ease(0,.85,turn))
@@ -75,10 +77,10 @@ export function leafAt(turn:number,aside=false){
     return [Math.min(v,fold)+radius*Math.sin(a)-Math.max(0,v-fold-arc),
       radius*(1-Math.cos(a))]
   }
-  const [top,z0]=bend(0)
+  const [top,z0]=bend(0),flat=1-(aside?.3:.8)*ease(.2,.75,turn)
   const map:Surface=(u,v)=>{
     const [d,z]=bend(v)
-    const [x,y]=stock(u,d-top)
+    const [x,y]=stock(u,(d-top)*flat)
     if(aside)return [x-(z-z0)*171+release*(245+v*26),y-(z-z0)*63+release*(8+u*22)]
     return [x-(z-z0)*171-release*(121+v*71),y-(z-z0)*63-release*(72+u*103)]
   }
@@ -107,7 +109,7 @@ function sheetAt(c:C,index:number,turn:number,aside=false){
     for(const {path,color} of imprint(index,map))paint(c,path,color)
     if(turn){
       const [x,y]=map(.5,edge)
-      c.fillStyle=tint(c,x,y-40,x,y,'#60351a00','#8a573b23','#5a2b1655')
+      c.fillStyle=tint(c,x,y-40,x,y,'#60351a00','#8a573b12','#5a2b1628')
       c.fillRect(380,-280,820,800)
     }
     c.restore()
@@ -115,7 +117,7 @@ function sheetAt(c:C,index:number,turn:number,aside=false){
   if(edge<1){
     const [x,y]=map(.5,edge)
     paint(c,section(edge,1),tint(c,x,y-114,x+11,y,
-      '#ffedca','#f6dbad','#fffbee','#bc8658'),.85,'#966844')
+      '#ffedca','#f6dbad','#fffbee','#cb9a6e'),.85,'#966844')
   }
 }
 

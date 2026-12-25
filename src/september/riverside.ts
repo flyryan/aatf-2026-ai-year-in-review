@@ -96,6 +96,7 @@ uniform mat4 unproject;
 uniform vec3 paper;
 uniform float elapsed;
 uniform float reflection;
+uniform float upright;
 varying vec2 pixel;
 
 vec3 distanceView(vec3 dir) {
@@ -145,6 +146,10 @@ void main(){
   float b=noise(uv*tex*1.65+vec2(-.23,1.10)*t+a*.48);
   float c=noise(uv*tex*.19+vec2(.21,-.61)*t);
   float h=mix(.51,.59*a+.23*b+.18*c,1.-.71*smoothstep(.8,5.,filterWidth));
+  // An upright picture looks further down, at water that passes close by. Its swell is
+  // lower there and its light softer, or the glints blink ten times a second.
+  float near=upright*smoothstep(.2,.45,-d.y);
+  h=mix(h,.51,.2*near);c=mix(c,.5,.2*near);
   float depthFade=smoothstep(0.,.146,-d.y);
   vec2 distort=vec2(h-.5,a*.57+b*.1+c*.33-.5)*vec2(.023,.065);
   vec2 wave=pixel+distort*(.52+.48*depth)*depthFade;
@@ -159,9 +164,9 @@ void main(){
   river=mix(river,paint,.23*tilt);
   river=mix(river,vec3(.975,.611,.313),amber*.185);
   river+=vec3(.16,.135,.084)*(c-.37);
-  float crests=smoothstep(.545,.602,h);
+  float crests=mix(smoothstep(.545,.602,h),.7*smoothstep(.48,.72,h),near);
   river+=vec3(.106,.076,.066)*crests*depthFade;
-  river+=vec3(.67,.612,.371)*smoothstep(.678,.81,h)*(.094+.94*amber);
+  river+=vec3(.67,.612,.371)*smoothstep(.678,.81,h)*(.094+.94*amber)*(1.-.25*near);
   river-=vec3(.086,.061,.026)*(1.-smoothstep(.22,.29,h));
   river*=mix(vec3(1.),vec3(.42,.556,.737),shade);
   // Diffuse red where a low-flying paper dart shadows the sunlit water.
@@ -192,7 +197,7 @@ export class Riverside{
   private images:T.Texture[]
   private values={
     unproject:{value:this.camera.projectionMatrixInverse},toWorld:{value:this.camera.matrixWorld},
-    reflection:{value:0},elapsed:{value:0},paper:{value:new T.Vector3()},
+    reflection:{value:0},upright:{value:0},elapsed:{value:0},paper:{value:new T.Vector3()},
     shore:{value:new T.Texture()},reversed:{value:null as T.Texture|null},
   }
   constructor(canvas:HTMLCanvasElement,gl:WebGL2RenderingContext,a:Art){
@@ -233,7 +238,7 @@ export class Riverside{
     const flight=dart(t),{position:{x,y,z},rotation,span}=reflected(this.camera.position,flight)
     // The parent is turned upside down for the mirror pass.
     this.paper.position.set(x,-y,z);this.paper.quaternion.copy(rotation);this.paper.scale.setScalar(span)
-    this.values.elapsed.value=t
+    this.values.elapsed.value=t;this.values.upright.value=w<h?1:0
     this.values.paper.value.copy(flight.position)
     this.values.reflection.value=1;this.values.reversed.value=null
     this.paper.visible=true

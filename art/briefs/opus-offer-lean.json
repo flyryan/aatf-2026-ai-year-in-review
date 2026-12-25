@@ -1,0 +1,10 @@
+{
+ "prompt": "Use: one cel of a hand-inked 2D animated film. Reference 1 is a ROUGH PASTE-UP: everything in it is finished except his left upper arm on the RIGHT half of the picture, which is glued together from two pieces with a flat dark patch at its lower end. Give back the same drawing at the same size, in the same place, line for line, and FINISH only that upper arm.\n\nKeep exactly from reference 1 the OUTER outline of that upper arm: from the shoulder under the bandana's knot it leans outwards to the right, down to the far right end of the flat patch at the straight lower edge of his body, in front of the lower part of the tail. Do not pull the arm in, do not make it narrower.\n\nFinish it like this: ONE smooth upper arm, dark charcoal fur with soft gouache shading as on his other arm, one even dark ink outline, the silver circuit traces with their little ring ends running down it without breaks, no flat patch, no seams, no doubled lines. It ends cut off cleanly by the straight horizontal lower edge of his body. There is NO forearm, NO paw and NO pencil on that side.\n\nEverything else exactly as in reference 1: head, tilt, both eyes and where they look, eyebrows, lashes, nose, closed smile, white quiff, both ears, red bandana with its front point and the knot with two tails, the tail with white stripes and circuit traces, the chest, and his RIGHT arm with its resting paw on the LEFT side of the picture. The drawing is NOT mirrored.\n\nBackground: true transparent alpha everywhere around him. No desk, no cast shadow, no glow, no text, no border.",
+ "refs": [
+  "reference/opus-offer-lean.png"
+ ],
+ "ratio": "1:1",
+ "resolution": "2K",
+ "transparent": true,
+ "width": 1600
+}

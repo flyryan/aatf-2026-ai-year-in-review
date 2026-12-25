@@ -3,11 +3,12 @@ import {type C,ease,paint,oval,tint,type,pulse,spot} from '../overture/paint.ts'
 const contour='#4e2b1b',ink='#252028',scarlet='#af2b20',jade='#106454'
 const page='M-218 5Q-217 -1 -207 0L209 2Q216 2 217 10L218 247Q51 253 -213 250Q-219 248 -219 240Z'
 
-function binding(c:C,x:number){
+// `lean` is the cosine of the front leaf's angle. Its holes rise with it.
+function binding(c:C,x:number,lean=1){
   c.save();c.translate(x,0)
-  oval(c,1,14,7,5.96,'#6f5134',0,1.41,'#271812')
-  oval(c,.63,14,4.2,3.2,'#1e0f09')
-  const path='M-6 -4C-19 -25 -6 -39 4 -28C13 -16 7 1 1 14'
+  oval(c,1,14*lean,7,5.96*lean,'#6f5134',0,1.41,'#271812')
+  oval(c,.63,14*lean,4.2,3.2*lean,'#1e0f09')
+  const path=`M-6 -4C-19 -25 -6 -39 4 -28C13 -16 7 ${lean} 1 ${14*lean}`
   paint(c,path,null,9.51,'#492616')
   paint(c,path,null,6.36,tint(c,-13,-10,9,1,'#ad793c','#ffdc82','#9b6829','#fee18d','#915324'))
   paint(c,'M-5 -31Q1 -33 5 -25 M7 -17Q8 -8 4 1',null,1.52,'#ffecad')
@@ -118,6 +119,6 @@ export function scorecard(c:C,stock:HTMLImageElement,t:number){
     }
     c.restore()
   }
-  for(let i=0;i<8;i++)binding(c,-175+50*i)
+  for(let i=0;i<8;i++)binding(c,-175+50*i,turn<.5?Math.cos(rot):1)
   c.restore()
 }

@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {chamber,solution} from '../src/september/chamber.ts'
 import {count,mote} from '../src/september/particles.ts'
+import {lastLight} from '../src/september/paper.ts'
 import {agents,station,dispatch,libraryCamera,travel,radius,levels,ceiling} from '../src/september/camera.ts'
 
 test('ten levels hold a thousand distinct lamps each and every depicted signal has a sender',()=>{
@@ -78,4 +79,25 @@ test('the lights accelerate through a shrinking core and stop before the singula
     assert.ok(a.tau>b.tau&&b.tau>0)
   }
   assert.equal(solution(46.5).power,0)
+})
+
+test('the 166 pages land in tones too close to flicker',()=>{
+  const luminance=hex=>[1,3,5].reduce((sum,i,k)=>{
+    const v=parseInt(hex.slice(i,i+2),16)/255
+    return sum+[.2126,.7152,.0722][k]*(v<=.04045?v/12.92:((v+.055)/1.055)**2.4)
+  },0)
+  const before=globalThis.Path2D
+  globalThis.Path2D=class{constructor(){return new Proxy({},{get:()=>()=>{}})}}
+  try{
+    for(const [w,h] of [[1280,720],[720,1280]])for(const t of [53.2,54,54.6]){
+      const sheets=new Set(),c=new Proxy({globalAlpha:1},{
+        get:(o,k)=>k in o?o[k]:k==='measureText'?()=>({width:1}):k==='bezierCurveTo'?()=>{o.sheet=true}:k==='beginPath'?()=>{o.sheet=false}:
+          k==='fill'?()=>{if(o.sheet&&/^#.{6}$/.test(o.fillStyle))sheets.add(o.fillStyle)}:k.startsWith('create')?()=>({addColorStop(){}}):()=>{}})
+      lastLight(c,w,h,t)
+      const tones=[...sheets].map(luminance)
+      assert.equal(tones.length,2)
+      // From a tenth on, a change of light counts as a flash.
+      assert.ok(Math.abs(tones[0]-tones[1])<.06,tones.join())
+    }
+  }finally{globalThis.Path2D=before}
 })

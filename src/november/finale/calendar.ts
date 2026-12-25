@@ -10,15 +10,16 @@ export function monthGrid(i:number){
   const days=new Date(Date.UTC(2026,11+i,0)).getUTCDate()
   return {year:first.getUTCFullYear(),month:months[i],weekday:first.getUTCDay(),days}
 }
-const paperW=686,paperH=556
+const paperW=686,paperH=556,headH=144
+const heads=['#812825','#335063','#16635a']
 function calendar(i:number){
   const {year,month,weekday,days}=monthGrid(i)
   const c=sheet(paperW*2,paperH*2)
   c.scale(2,2)
-  const tone=i===0?'#812825':i===1?'#335063':'#16635a'
+  const tone=heads[i]
   const cream=tint(c,41,110,558,515,'#e9c182','#fff0c6','#ffedc1','#f8dbab','#fff3c9')
   rect(c,0,0,paperW,paperH,4,cream,6,'#422722')
-  rect(c,2,3,paperW-4,141,3,tint(c,0,0,0,123,'#4a2021',tone,tone,tone))
+  rect(c,2,3,paperW-4,headH-3,3,tint(c,0,0,0,123,'#4a2021',tone,tone,tone))
   for(let j=1;j<3636;j++){
     const x=rand(j*26.62)*paperW,y=rand(j*53)*paperH
     c.fillStyle=j%2?'#7e533d14':'#fffcce1c'
@@ -55,6 +56,9 @@ export function turnAt(t:number){
   const u=selected===2?0:ease(foley.months[selected]-.584,foley.months[selected],t)
   return {selected,u}
 }
+// The angle of the leaf at `f` of its height: 0 hangs down, half a turn stands
+// straight up, and past that it falls away behind the board.
+const tilt=(u:number,f:number)=>1.5*Math.PI*u+1.12*Math.sin(Math.PI*u)*(f-.42)
 // Integrate the changing tilt of a strip of paper. Its top stays in the
 // ten brass loops while the free bottom edge curls over the binding.
 export function turnRows(u:number,count=144){
@@ -62,13 +66,24 @@ export function turnRows(u:number,count=144){
   let y=0,z=0
   const result=[{y,z,scale:1}]
   for(let i=1;i<=count;i++){
-    const a=1.5*Math.PI*u+1.12*Math.sin(Math.PI*u)*(i/count-.42)
+    const a=tilt(u,i/count)
     y+=step*Math.cos(a)
     z+=step*Math.sin(a)
     const scale=1740/(1740-z)
     result.push({y:y*scale,z,scale})
   }
   return result
+}
+// The back of a leaf, `f` of its height down. The month's head shows through the
+// paper over the whole width, like the rules below it, and ends softly.
+const back=['#b28555','#ffe1a1','#f3ce97','#ffeabc']
+export function backAt(month:number,f:number){
+  const a=.24*(1-ease(-.03,.03,f-headH/paperH))
+  if(!a)return back
+  return back.map(paper=>'rgb('+[1,3,5].map(i=>{
+    const [from,to]=[paper,heads[month]].map(s=>parseInt(s.slice(i,i+2),16))
+    return Math.round(mix(from,to,a))
+  })+')')
 }
 function days(c:C,t:number){
   prepareCalendar()
@@ -87,21 +102,36 @@ function days(c:C,t:number){
       c.drawImage(image,0,i*height,image.width,height,-w/2,a.y,w,h+.86)
     }else{
       const u=i/(rows.length-1)
-      c.fillStyle=tint(c,-w/2,b.y,w/2,b.y,'#b28555',u<.21?'#bf8c68':'#ffe1a1','#f3ce97','#ffeabc')
+      c.fillStyle=tint(c,-w/2,b.y,w/2,b.y,...backAt(selected,u))
       c.fillRect(-w/2,b.y,w,.61-h)
       if(u>.22&&i%13===0)line(c,[-.452*w,b.y],[.452*w,b.y],1,'#a3795366')
     }
   }
 }
-function binding(c:C){
+// The loops start in the holes of the leaf that hangs in front, 18 down.
+function loops(c:C,foot=18){
   for(let i=0;i<10;i++){
     const x=66+61.5*i-paperW/2
     const loop=new Path2D()
-    loop.moveTo(x,18);loop.bezierCurveTo(x-10,-7,x-3,-37,x+6,-17)
+    loop.moveTo(x,foot);loop.bezierCurveTo(x-10,-7,x-3,-37,x+6,-17)
     paint(c,loop,null,13,'#22131a')
     paint(c,loop,null,9,brass(c,-24,21))
     paint(c,loop,null,1.6,'#fff6bd')
   }
+}
+// A leaf on its way up lies over the loops, save what comes through its holes.
+// Once it leans back it is behind them.
+function binding(c:C,t:number){
+  const {u}=turnAt(t),angle=tilt(u,9/paperH),lean=Math.cos(angle)
+  if(lean<0)for(let i=0;i<10;i++)oval(c,66+61.5*i-paperW/2,18*lean,8.7,-8.1*lean,'#281e22')
+  if(!u||angle>Math.PI){loops(c);return}
+  const beyond=turnRows(u).slice(7).map(row=>row.y)
+  const within=(top:number,end:number,foot?:number)=>{
+    if(end<=top)return
+    c.save();c.beginPath();c.rect(-paperW/2,top,paperW,end-top);c.clip();loops(c,foot);c.restore()
+  }
+  within(-50,Math.min(...beyond),18*Math.max(0,lean))
+  within(Math.max(...beyond),30)
 }
 
 function diary(c:C,t:number){
@@ -110,7 +140,7 @@ function diary(c:C,t:number){
   rect(c,-351,-19,702,596,17,'#602a23',6,'#28171f')
   for(let i=7;i>=1;i--)rect(c,-343+1.3*i,5*i,686,540,5,'#ddaf71',1.86,frame)
   days(c,t)
-  binding(c)
+  binding(c,t)
 }
 export function dates(c:C,w:number,h:number,t:number,a:Art){
   const {x,y,k}=focus(w,h)

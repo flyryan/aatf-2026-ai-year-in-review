@@ -2,6 +2,7 @@ import {type C,ease,sheet,spot,tint} from '../overture/paint.ts'
 import {glass} from '../may/winter.ts'
 import type {Article} from './article.ts'
 import {emptied} from '../overture/kept.ts'
+import {whole} from '../stage/whole.ts'
 
 // The crown of the tube sits above the center of its bezel. The top and
 // bottom bows have different slopes because the viewer is to its right.
@@ -103,6 +104,9 @@ export class Tube{
     c.restore()
     c.save();c.globalAlpha=light
     c.lineWidth=1.56;c.strokeStyle='#0e1725d8';c.stroke(glass)
+    // A graphics card gives this rim a pass of its own, a little larger than the glass. Its
+    // edge would stay on the set as a thin line.
+    whole(c)
     c.restore()
   }
 }

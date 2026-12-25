@@ -1,6 +1,7 @@
 // Skunky holds the pencil out in his left paw, the one he writes with. Only the
 // arms come from the newer painting; face, scarf and tail stay the drawing his
-// closed eyes were painted for (blink.mjs). node tools/opus/offer.mjs
+// closed eyes were painted for (blink.mjs). reach.py then gives him the arm that
+// reaches. node tools/opus/offer.mjs
 import sharp from 'sharp'
 const N=1500,read=name=>sharp(`working/masters/${name}.png`).resize(N,N).ensureAlpha().raw().toBuffer()
 const [body,arms]=await Promise.all(['opus-offer-b','opus-offer-c'].map(read)),map=Buffer.alloc(N*N)
@@ -27,5 +28,5 @@ for(let i=0;i<N*N;i++){
   if(a)for(let j=0;j<3;j++)out[i*4+j]=Math.round((body[i*4+j]*p+arms[i*4+j]*q)/a)
   out[i*4+3]=Math.round(a*255)
 }
-await sharp(out,{raw:{width:N,height:N,channels:4}}).webp({quality:91,alphaQuality:100,effort:5}).toFile(process.argv[2]??'public/opus/offer.webp')
+await sharp(out,{raw:{width:N,height:N,channels:4}}).png().toFile('working/masters/opus-offer.png')
 console.log((100*mask.filter(v=>v).length/N/N).toFixed(1)+'% of the drawing is new')
