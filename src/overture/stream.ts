@@ -17,7 +17,8 @@ export const address=(path:string)=>resource(path)+(manifest[path]?'?v='+manifes
 
 // An edge release pins each image to its immutable URL. Local site builds
 // and existing standalone cuts continue to use the two-field entries.
-const manifest:Record<string,[string,number,string?]>=streaming?
+// Whoever takes single pictures of a release needs these addresses too.
+const manifest:Record<string,[string,number,string?]>=soundtrack?
   JSON.parse(document.querySelector<HTMLMetaElement>('meta[name="film-cels"]')?.content||'{}'):{}
 const sizes=new WeakMap<HTMLImageElement,number>()
 const sources=new WeakMap<HTMLImageElement,string>()
@@ -70,7 +71,8 @@ export async function loadCels<T extends string>(chapter:string,names:readonly T
     // check (tools/check-film.mjs) stops at any such line.
     if(streaming&&!manifest[original]&&!original.startsWith('brand/'))console.error('Not in this release: '+original)
     const alternate=chapter+'/'+name+'.avif'
-    const path=manifest[alternate]?alternate:original
+    // Single pictures are taken from the masters.
+    const path=streaming&&manifest[alternate]?alternate:original
     const entry=manifest[path]
     if(path!==original)alternatives.set(image,resource(original)+'?v='+manifest[original][0])
     sources.set(image,resource(path)+(entry?'?v='+entry[0]:''))

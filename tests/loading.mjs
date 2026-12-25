@@ -287,6 +287,25 @@ test('A cold visit reserves the next large layer and can use WebP after a failed
     './august/cyclone.avif?v=cloud','./august/earth.webp?v=land'])
 })
 
+test('single pictures of a release come from its own pinned files, and from the masters',async t=>{
+  // On a released address the page has a folder of its own: './may/desk.webp' is not there.
+  const pin=name=>'/film/'+name+'/may-desk',manifest={'may/desk.avif':['av',9,pin('a')],'may/desk.webp':['orig',12,pin('w')]},urls=[]
+  globalThis.window={}
+  globalThis.document={querySelector:key=>({content:key.includes('film-audio')?'/film/s/score.m4a':JSON.stringify(manifest)})}
+  globalThis.location={search:''}
+  globalThis.Image=globalThis.HTMLImageElement=class {async decode(){urls.push(this.src)}}
+  t.after(()=>{for(const key of ['window','document','location','Image','HTMLImageElement'])delete globalThis[key]})
+  const live=await import('../src/overture/stream.ts?pinned')
+  const {desk}=await live.loadCels('may',['desk'])
+  assert.deepEqual(urls,[]);await live.decode(desk)
+  globalThis.location.search='?capture'
+  const capture=await import('../src/overture/stream.ts?pinned-capture')
+  assert.equal(capture.streaming,false)
+  await capture.loadCels('may',['desk'])
+  assert.deepEqual(urls,[pin('a')+'?v=av',pin('w')+'?v=orig'])
+  assert.equal(capture.resource('may/desk.webp'),pin('w'))
+})
+
 test('The opening accounts for the first audio range and the selected room size',async t=>{
   const manifest=Object.fromEntries(Object.entries({desk:448000,head:94000,tail:63000,torso:79000,room:488000})
     .map(([name,bytes])=>['overture/'+name+'.webp',['hash',bytes]]))
