@@ -1,4 +1,4 @@
-import {type C,ease,oval,paint,pulse,sheet,spot,tint} from '../overture/paint.ts'
+import {type C,ease,oval,paint,pulse,sheet,spot,tint,within} from '../overture/paint.ts'
 import {alpha,edge,rand,source,sky} from '../september/stage.ts'
 import {enter,polygon} from './studio.ts'
 import {type Art} from './art.ts'
@@ -139,7 +139,7 @@ export function panel(c:C,im:HTMLCanvasElement,a:Mark,b:Mark,d:Mark,e:Mark,
     if(flipped)c.transform(-1,0,0,-1,1,1)
     if(crop){
       const [x,y,w,h]=crop
-      c.drawImage(im,x-px*w,y-py*h,w*(1+2*px),h*(1+2*py),-px,-py,1+2*px,1+2*py)
+      within(c,im,x-px*w,y-py*h,w*(1+2*px),h*(1+2*py),-px,-py,1+2*px,1+2*py)
     }else c.drawImage(cut?.[+flipped]??im,-px,-py,1+2*px,1+2*py)
     c.restore()
   }

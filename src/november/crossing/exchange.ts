@@ -1,4 +1,4 @@
-import {type C,type Point,type as text,ease,mix,oval,paint,pulse,sheet,spot,tint,windowed} from '../../overture/paint.ts'
+import {type C,type Point,type as text,ease,mix,oval,paint,pulse,sheet,spot,tint,windowed,within} from '../../overture/paint.ts'
 import {room,enter} from '../../october/studio.ts'
 import {at} from '../../august/stage.ts'
 import {lens} from '../../march/camera.ts'
@@ -286,7 +286,7 @@ function ripple(c:C,w:number,h:number,t:number){
     const dx=-wave*surface.x
     const j=wave*surface.sh*532/length
     c.globalAlpha=strength*(.72-.31*u)*(.94+.06*Math.sin(261*u+19*t))
-    c.drawImage(image.canvas,0,(1-u)*531-j,760,Math.max(1,531*dy/length),
+    within(c,image.canvas,0,(1-u)*531-j,760,Math.max(1,531*dy/length),
       x+dx-190*k,y+v,k*380,dy+.65)
   }
   c.globalAlpha=strength
