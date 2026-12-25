@@ -548,6 +548,8 @@ export function player(options:Options){
   let sung=false,finger=false
   audio.addEventListener('playing',()=>{sung=true})
   el.addEventListener('pointerdown',e=>{finger=e.pointerType==='touch'})
+  // A finger that turns into a scroll or a system gesture never becomes a click.
+  el.addEventListener('pointercancel',()=>{finger=false})
   el.addEventListener('click',e=>{
     if(poster)return
     if(!finger){toggle();return}

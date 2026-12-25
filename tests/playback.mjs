@@ -206,6 +206,15 @@ test('a mouse and a screen reader keep the plain click',async t=>{
   view.canvas.dispatchEvent(Object.assign(new Event('pointerdown'),{pointerType:'mouse'}))
   view.canvas.dispatchEvent(Object.assign(new Event('click'),{clientX:10}))
   assert.equal(view.status(),'playing')
+  // A finger that was taken away for a scroll leaves nothing behind.
+  const at=view.audio.currentTime
+  view.canvas.dispatchEvent(Object.assign(new Event('pointerdown'),{pointerType:'touch'}))
+  view.canvas.dispatchEvent(new Event('pointercancel'))
+  for(const status of ['paused','playing']){
+    view.canvas.dispatchEvent(Object.assign(new Event('click'),{clientX:10}))
+    assert.equal(view.status(),status)
+  }
+  assert.equal(view.audio.currentTime,at)
 })
 test('Pause between the taps is a real pause: no jump and no waiting tap starts the film again',async t=>{
   const {view,go}=await quick(t),at=()=>view.audio.currentTime
