@@ -77,18 +77,21 @@ type Node=ReturnType<typeof backbone>
 // Taper each half turn with the lens, then add its ink, glass and highlight.
 // The first and last node lie past its ends and only give the direction there.
 function strand(c:C,nodes:Node[],front:boolean){
-  const last=nodes.length-2,edge=(grow:number,shift=0,short=0)=>{
-    const path=new Path2D(),back:Point[]=[]
-    for(let i=1+short;i<=last-short;i++){
-      const n=nodes[i],a=nodes[i-1],b=nodes[i+1]
-      const d=Math.hypot(b.x-a.x,b.y-a.y)||1,nx=-(b.y-a.y)/d,ny=(b.x-a.x)/d
-      // Inside a tight bend the edge stops at its middle and can't fold over.
-      const bend=2*((n.x-a.x)*(b.y-n.y)-(n.y-a.y)*(b.x-n.x))/(Math.hypot(n.x-a.x,n.y-a.y)*Math.hypot(b.x-n.x,b.y-n.y)*d||1)
-      const off=(v:number)=>v*bend>.98?.98/bend:v
-      const u=off(8.1*n.q*(shift+grow)),v=off(8.1*n.q*(shift-grow))
-      path.lineTo(n.x+nx*u,n.y+ny*u);back.push([n.x+nx*v,n.y+ny*v])
+  const last=nodes.length-2,across=nodes.slice(1,-1).map((n,k)=>{
+    const a=nodes[k],b=nodes[k+2],ax=n.x-a.x,ay=n.y-a.y,bx=b.x-n.x,by=b.y-n.y
+    const d=Math.hypot(ax+bx,ay+by)||1,bend=2*(ax*by-ay*bx)/(Math.sqrt((ax*ax+ay*ay)*(bx*bx+by*by))*d||1)
+    return {x:n.x,y:n.y,nx:-(ay+by)/d,ny:(ax+bx)/d,r:8.1*n.q,bend}
+  })
+  const edge=(grow:number,shift=0,short=0)=>{
+    const path=new Path2D(),end=across.length-1-short
+    // Inside a tight bend the edge stops at its middle and can't fold over.
+    const add=(i:number,wide:number)=>{
+      const {x,y,nx,ny,r,bend}=across[i],v=r*wide*bend>.98?.98/bend:r*wide
+      path.lineTo(x+nx*v,y+ny*v)
     }
-    back.reverse().forEach(q=>path.lineTo(...q));path.closePath()
+    for(let i=short;i<=end;i++)add(i,shift+grow)
+    for(let i=end;i>=short;i--)add(i,shift-grow)
+    path.closePath()
     return path
   }
   // The half behind reaches one step under the one in front and outlines that
