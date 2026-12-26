@@ -223,22 +223,31 @@ export class Credits{
       const {width:w,height:h}=this.canvas,left=p.station!.turn!(w,h)
       if(left)return left
       p.fits=w+'x'+h
+      // Now it can say what else it needs.
+      if(p.station!.step)return 'work'
+    }else{
+      const [now,next]=this.low?this.stills(time):[time,time],more=p.station!.step?.(now-at[p.id],next-at[p.id],!!this.master)
+      if(more)return more
     }
   }
   private fits(p:Place){return !p.station?.turn||p.fits===this.canvas.width+'x'+this.canvas.height}
+  private stands(p:Place,time:number){return p.ready&&this.fits(p)&&(p.station!.whole?.(time-at[p.id])??true)}
   // Whether everything stands that this moment shows. Nothing helps a lost card. While the
   // film plays on, it is held up only for a place that is already seen. After a jump the
   // first picture has to be all it will be: nothing may turn up in it later.
   whole(time:number,low=false){
+    this.low=low
     if(this.lost||this.guest)return true
     const on=time>=this.stood&&time-this.stood<1,shown=low?this.still(time):time
     const seen=(p:Place)=>{const [a,b]=this.span(p);return time>=a&&time<b}
-    const all=this.set&&this.wanted(time).every(p=>p.ready&&this.fits(p)||!this.only&&!seen(p)&&(on||!this.needs(shown,p)))
+    const all=this.set&&this.wanted(time).every(p=>this.stands(p,shown)||!this.only&&!seen(p)&&(on||!this.needs(shown,p)))
     if(all)this.stood=time;else if(!on)this.stood=NaN
     return all
   }
   // The last moment that stood. None yet, or somebody has jumped since.
   private stood=NaN
+  // Without motion something else is seen than what the clock says.
+  private low=false
   // Whether a place has a part in the picture of second `t`: it is seen itself, the camera is
   // still on its way from it or already on its way to it, or the red line runs between the two.
   private needs(t:number,p:Place){
@@ -331,10 +340,13 @@ export class Credits{
     this.draw(time,low)
   }
   // Without motion: each station shows a few finished pictures.
-  private still(time:number){
-    const p=this.places.findLast(p=>time>=at[p.id]&&(!this.only||p.id===this.only))??this.places[0],t=time-at[p.id],long=lasts[p.id]
-    const list=p.station?.stills??[[0,long*.42],[long*.5,long*.9]]
-    return at[p.id]+(list.findLast(([from])=>t>=from)??list[0])[1]
+  private still(time:number){return this.stills(time)[0]}
+  // The one that is shown now, and the one after it.
+  private stills(time:number){
+    const p=this.places.findLast(p=>time>=at[p.id]&&(!this.only||p.id===this.only))??this.places[0],t=time-at[p.id],follows=this.only?undefined:this.places[this.places.indexOf(p)+1]
+    const list=(p:Place)=>p.station?.stills??[[0,lasts[p.id]*.42],[lasts[p.id]*.5,lasts[p.id]*.9]] as const
+    const mine=list(p),i=Math.max(0,mine.findLastIndex(([from])=>t>=from)),now=at[p.id]+mine[i][1]
+    return [now,mine[i+1]?at[p.id]+mine[i+1][1]:follows?at[follows.id]+list(follows)[0][1]:now] as const
   }
   private draw(time:number,low:boolean){
     const {camera:c,renderer:r,lights,air:a,hall,scene}=this

@@ -40,6 +40,12 @@ export interface Station{
   // Somebody turned the tablet, and this shape needs other art: one small piece of
   // work for each call, and undefined once it is there. Goes on while paused, too.
   turn?(w:number,h:number):Step|undefined
+  // For a station that keeps on the graphics card only what is seen soon. Is there what
+  // this second shows? And one small step towards it, undefined once nothing is left to do.
+  // Without motion the picture jumps from second `t` to second `next`. With `all` nothing is
+  // given back: for a render job, which only waits before it starts.
+  whole?(t:number):boolean
+  step?(t:number,next:number,all:boolean):Step|undefined
   // The camera in this station's own space, for any t.
   view(f:Frame):View
   update(f:Frame):void
