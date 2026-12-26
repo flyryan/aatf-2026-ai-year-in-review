@@ -20,8 +20,8 @@ async function months(){
 
 // So are the controls beside Play and the scrubber.
 const apart=document.querySelector<HTMLMetaElement>('meta[name="film-controls"]')?.content
-const fetchControls=(failed:number)=>import.meta.env.VITE_TOWN_APART
-  ?import(/* @vite-ignore */ new URL(apart!,location.href).href+(failed?'?retry='+failed:'')) as Promise<typeof import('./controls.ts')>
+const fetchControls=(before:number)=>import.meta.env.VITE_TOWN_APART
+  ?import(/* @vite-ignore */ new URL(apart!,location.href).href+(before?'?retry='+before:'')) as Promise<typeof import('./controls.ts')>
   :import('./controls.ts')
 
 function open(){
@@ -29,7 +29,10 @@ function open(){
   // Where the film ends with December, nothing leads to what comes after it.
   if(!extra)for(const el of document.querySelectorAll('[data-ending]'))el.remove()
   const notes=chapterNotes()
-  const more=later(async failed=>(await fetchControls(failed)).open([rewind?times.lead:0,extra,pieces,{astra:start+at.astra,opus:start+at.opus}],{small,emptied}))
+  const more=later(async before=>{
+    const {open}=await fetchControls(before)
+    return ()=>open([rewind?times.lead:0,extra,pieces,{astra:start+at.astra,opus:start+at.opus}],{small,emptied})
+  })
   peek(more.at)
   paperTown()
   player({

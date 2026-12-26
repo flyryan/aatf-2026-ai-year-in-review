@@ -10,7 +10,7 @@ const lower='M133 715H469L476 455L473 425L468 398L465 378Q393 363 267 379L204 40
 type Pin={x:number,y:number,at:number}
 export type Plate={im:HTMLCanvasElement,gloss:HTMLCanvasElement,x:number,y:number,w:number,h:number}
 export type Wing=Plate&{sign:number,hind:boolean,pins:Pin[]}
-export type Specimen={wings:Wing[],prepare:()=>Generator<void>,dot:HTMLCanvasElement,flare:HTMLCanvasElement}
+export type Specimen={wings:Wing[],ready:boolean,prepare:()=>Generator<void>,dot:HTMLCanvasElement,flare:HTMLCanvasElement}
 
 // Choose only clear panes. A point on a brass rim would look like a rivet.
 // Each pass of the harp crosses the image in the opposite direction.
@@ -77,7 +77,7 @@ export function prepareSpecimen(im:HTMLImageElement):Specimen{
     const cut=yield* cutWings(im)
     wings??=cut
   }
-  return {get wings(){for(const _ of prepare());return wings!},prepare,get dot(){return dot},get flare(){return flare}}
+  return {get wings(){for(const _ of prepare());return wings!},get ready(){return !!wings},prepare,get dot(){return dot},get flare(){return flare}}
 }
 
 // How much of a pane is glass, by its blue and its green.

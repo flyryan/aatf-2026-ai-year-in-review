@@ -4,6 +4,8 @@
   display:grid;justify-items:start;gap:5px;font:500 14px/1 Jet,monospace;font-variant-numeric:tabular-nums
 }
 /* Until a picture arrives its place stays clear, and the time where it is. */
+/* Its headline comes with the other controls (controls.css). */
+#peek p:empty{display:none}
 #peek canvas{display:block;width:clamp(176px,17vw,256px);height:auto;aspect-ratio:16/9}
 #peek span{padding:4px 7px 5px;background:var(--dusk);transform:translateX(var(--time))}
 /* The film behind can be as dark as either of them, or as bright. */

@@ -300,3 +300,12 @@ test('All of it holds without a graphics card, too',{skip:none},()=>{
   const {status,stdout}=spawnSync(process.execPath,[...process.execArgv.filter(a=>a!=='--test'),import.meta.filename],{env:{...process.env,NO_CARD:'1',NODE_TEST_CONTEXT:''},encoding:'utf8'})
   assert.equal(status,0,stdout)
 })
+test('A pattern gets half of the file, made as Chrome makes it, or the file',async()=>{
+  const {createImageBitmap:make,fetch:get}=globalThis;let asked
+  globalThis.createImageBitmap=async(...a)=>{asked=a;return {half:true}}
+  assert.deepEqual(await near.halved(art.paw),{half:true})
+  assert.deepEqual(asked[1],{resizeWidth:art.paw.naturalWidth/2,resizeHeight:art.paw.naturalHeight/2,resizeQuality:'medium'})
+  globalThis.createImageBitmap=async()=>{throw Error('no')};assert.equal(await near.halved(art.paw),art.paw)
+  globalThis.fetch=async()=>({ok:false});assert.equal(await near.halved(art.paw),art.paw)
+  Object.assign(globalThis,{createImageBitmap:make,fetch:get})
+})

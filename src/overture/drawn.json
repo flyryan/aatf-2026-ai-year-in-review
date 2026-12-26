@@ -247,6 +247,7 @@
     "september/cab":[[775.5,783.7]],
     "september/cage":[[788.9,797.3]],
     "september/city":[[853.7,875]],
+    "september/coat":[[739.8,757.2]],
     "september/council":[[823.9,833.7]],
     "september/dome":[[743,757.2]],
     "september/emissary":[[718.8,725.5]],
@@ -256,6 +257,8 @@
     "september/magnetic":[[769.7,777.1]],
     "september/monitor":[[769.7,777.1]],
     "september/nightwatch":[[865.2,875]],
+    "september/paw":[[739.8,757.2]],
+    "september/portrait":[[739.8,757.2]],
     "september/registry":[[832.3,842.3]],
     "september/saloon":[[769.7,777.1]],
     "september/school":[[795.4,818.9]],
@@ -265,7 +268,8 @@
     "september/updraft":[[681.3,693.8]],
     "september/vellum":[[847.2,855.6]],
     "september/ward":[[863.6,875]],
-    "september/whale":[[679,686.1]]
+    "september/whale":[[679,686.1]],
+    "september/witness":[[739.8,757.2]]
   },
   "fine":["december/metr/riser","december/robotaxi","december/robotaxi-nose","december/robotaxi-wheel","june/chip","may/cheek","november/finale/switchboard","november/workshop/auto-line","november/workshop/diode-mat","october/people-apollo","october/sky-sentry","overture/torso"]
 }

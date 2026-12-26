@@ -2,6 +2,7 @@
 // way back and the place a device keeps. Needs `npm run review:site` first.
 //   node tools/check-controls.mjs [name of one part]
 import {chromium} from 'playwright'
+import sharp from 'sharp'
 import assert from 'node:assert/strict'
 import {writeFileSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
@@ -68,7 +69,7 @@ const tests={
     // A month in the index brings its first story to the top.
     await p.keyboard.press('c');await p.waitForSelector('#guide:not([hidden])');await p.click('#guide .index button:nth-child(4)');await p.waitForTimeout(100)
     const d=await p.evaluate(()=>{const l=document.querySelector('#guide .list'),h=[...l.querySelectorAll('h3')].find(x=>x.textContent==='March');return h.getBoundingClientRect().top-l.getBoundingClientRect().top});near(d,0,2)
-    if(!alone)await p.click('#guide .foot button');if(!alone)assert.match(await p.evaluate(()=>navigator.clipboard.readText()),/^http:\/\/127\.0\.0\.1:\d+\/#t=13\d\d$/)
+    if(!alone)await p.click('#guide .foot button');if(!alone){const [copied,here]=await p.evaluate(async()=>[await navigator.clipboard.readText(),location.origin+location.pathname+'#t=']);assert.ok(copied.startsWith(here)&&/^13\d\d$/.test(copied.slice(here.length)),copied)}
     await p.keyboard.press('s');await p.waitForSelector('#notes[open]');assert.equal(await p.locator('#guide').isHidden(),true);await p.keyboard.press('Escape')
     await p.keyboard.press('?');await p.waitForSelector('#keys[open]');await p.keyboard.press('?');await p.waitForSelector('#keys',{state:'detached'})
     return p
@@ -190,16 +191,71 @@ const tests={
     await p.context().close()
     asked=[];p=await open('#t=1318',{},hold);await p.keyboard.press('k');await p.runs()
     assert.equal(asked.length,1);assert.equal(await p.locator('#now').count(),0)
+    await p.evaluate(()=>{location.hash='#t=905'});await p.waitForFunction(()=>+document.querySelector('#position').value<1000);await p.runs();await p.evaluate(()=>{location.hash='#t=1318'});await p.waitForFunction(()=>+document.querySelector('#position').value>=1318);await p.runs()
     for(const key of ['>','>','n','c'])await p.keyboard.press(key)
     assert.equal(await p.locator('#guide').count(),0);answer(true)
     await p.waitForSelector('#guide:not([hidden])');await p.runs();const at=await p.t();assert.ok(at>=1488&&at<1492,'at '+at)
     assert.equal(await p.evaluate(()=>track.playbackRate),1.5);await p.context().close()
+    // The first request falls silent, and the next press after a while makes another. Whichever is
+    // answered first, everything is there once.
+    for(const order of [[0,1],[1,0]]){
+      const go=[];p=await open('#t=1318',{},p=>p.route(script,async r=>{await new Promise(a=>go.push(a));await r.continue()}))
+      await p.keyboard.press('c');await p.waitForTimeout(8200);assert.equal(go.length,1);await p.keyboard.press('n');await p.waitForTimeout(200);assert.equal(go.length,2)
+      for(const i of order){go[i]();await p.waitForSelector('#now');await p.waitForTimeout(500);assert.deepEqual(await p.evaluate(()=>['#now','#speed','#speeds','#way'].map(q=>document.querySelectorAll(q).length)),[1,1,1,1])}
+      await p.still();near(await p.t(),1488);assert.equal(await p.locator('#guide').count(),0,'what was pressed long ago is forgotten');assert.deepEqual(p.errors,[]);await p.context().close()
+    }
     // The line fails once. Whoever asked hears of it, and the next press fetches them again.
     asked=[];p=await open('#t=1318',{},hold);await p.keyboard.press('?');answer(false)
     await p.waitForFunction(()=>/controls couldn’t load/.test(document.querySelector('#status').textContent))
     await p.keyboard.press('n');await p.waitForTimeout(200);assert.equal(asked.length,2);assert.notEqual(asked[0],asked[1]);answer(true)
     await p.waitForFunction(()=>+document.querySelector('#position').value>=1488);assert.equal(p.errors.length>0,true);p.errors.length=0
     return p
+  },
+  async old(){
+    // Safari before 16.4 can't make a style sheet. Everything looks the same there: the controls, the
+    // first months, both rooms, the Windmill game and "How this film was made".
+    const shots=[],kept=process.env.PICTURES
+    for(const old of [false,true]){
+      const p=await open('#t=20',{reducedMotion:'reduce'},p=>old&&p.addInitScript(()=>{window.CSSStyleSheet=class{constructor(){throw TypeError('Illegal constructor')}}})),set=[]
+      const shot=async(name,ms=700)=>{await p.waitForTimeout(ms);set.push([name,await p.screenshot()])}
+      const seek=async t=>{await p.evaluate(t=>{const r=document.querySelector('#position');r.value=String(t);r.dispatchEvent(new Event('input',{bubbles:true}));r.dispatchEvent(new Event('change',{bubbles:true}))},t);await p.still()}
+      const bare=()=>p.waitForFunction(()=>![...document.querySelectorAll('dialog [data-room],#puzzle')].some(e=>e.style.opacity==='0'))
+      await p.keyboard.press('ArrowRight');await p.still();await shot('look back',1200)
+      await p.keyboard.press('c');await p.waitForSelector('#guide:not([hidden])');await shot('list',2500);await p.keyboard.press('Escape')
+      await p.click('#speed');await shot('speeds');await p.keyboard.press('Escape')
+      await p.keyboard.press('?');await shot('keys');await p.keyboard.press('Escape')
+      // On into the first months.
+      await seek(82);await p.keyboard.press('k');await p.runs();await p.waitForFunction(()=>+document.querySelector('#position').value>=90,null,{timeout:60000});await p.keyboard.press('k')
+      for(const t of [100,190]){await seek(t);await shot('at '+t,1500)}
+      const lead=await p.evaluate(()=>+document.querySelector('#month [data-ending]').value)
+      for(const t of [lead+60,lead+150]){await seek(t);await shot('at '+Math.round(t),2500)}
+      await p.keyboard.press('End');await p.still();await shot('end',2500)
+      for(const [name,button,box] of [['listening room','[data-listen]','#making'],['paper town','[data-town]','#town'],['game','#challenge','#playroom']]){
+        await p.evaluate(q=>[...document.querySelectorAll(q)].find(b=>!b.disabled).click(),button);await p.waitForSelector(box+'[open]')
+        await p.waitForTimeout(1500);await bare();await shot(name,1500);await p.evaluate(q=>document.querySelector(q).close(),box);await p.waitForTimeout(300)
+        if(name==='listening room'){await p.evaluate(q=>[...document.querySelectorAll(q)].find(b=>!b.disabled).click(),button);await p.waitForTimeout(1500);await bare();await shot('listening room again',1500);await p.evaluate(q=>document.querySelector(q).close(),box)}
+      }
+      assert.deepEqual(p.errors,[])
+      if(old&&!alone){
+        // Without its styles the room is plain, and nothing in it grows. It can be left at any time.
+        await p.route(/\.css/,r=>r.abort());const listen=()=>p.evaluate(()=>[...document.querySelectorAll('[data-listen]')].find(b=>!b.disabled).click()),leave=async()=>{await p.evaluate(()=>document.querySelector('#making').close());await p.waitForTimeout(150)}
+        await listen();await leave();await listen();await p.waitForTimeout(8000)
+        const [wide,across,seen]=await p.evaluate(()=>{const e=document.querySelector('#making [data-room]'),c=e.shadowRoot.querySelector('#staves');return [c.width,innerWidth,e.style.opacity]});assert.ok(wide<=across*2,wide+' wide');assert.equal(seen,'')
+        p.errors.length=0;await p.unroute(/\.css/);await leave();await listen();await leave();await p.waitForTimeout(500);assert.deepEqual(p.errors,[])
+      }
+      shots.push(set);await p.context().close()
+    }
+    // The town and the game draw themselves a little differently each time: soft steps of light, and a
+    // seam of single dots beside the windmill. So they may differ in one value of a thousand, no more.
+    const dots=png=>sharp(png).removeAlpha().raw().toBuffer(),other=[]
+    for(const [i,[name,one]] of shots[0].entries()){
+      const two=shots[1][i][1]
+      if(kept){writeFileSync(`${kept}/old-${name}-a.png`,one);writeFileSync(`${kept}/old-${name}-b.png`,two)}
+      if(one.equals(two))continue
+      const [a,b]=await Promise.all([one,two].map(dots)),far=a.reduce((n,v,k)=>n+(Math.abs(v-b[k])>8),0)
+      if(!['paper town','game'].includes(name)||far>a.length/1000)other.push(name+' '+far)
+    }
+    assert.deepEqual(other,[],'these pictures differ')
   },
   async links(){
     // A link to a moment, opened where the film already is. Going back and forth moves nothing.

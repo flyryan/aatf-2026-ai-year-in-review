@@ -5,12 +5,14 @@ import {rig} from '../april/glassMotion.ts'
 import {airborne} from '../april/butterfly.ts'
 import {lens,shot} from '../march/camera.ts'
 import {banks,contact,panel,progress,target,traversal} from './racks.ts'
+import {finish} from '../overture/steps.ts'
 import {emptied} from '../overture/kept.ts'
 
 // Project 5 × 10 × 25 indicators into each of eight banks of cabinets.
 let layer:HTMLCanvasElement|undefined
 emptied(()=>{layer=undefined})
-export function lamps(a:Art){
+// Twenty thousand strokes are too many for the graphics card between two pictures: a bank a step.
+export function* light(a:Art){
   if(layer)return layer
   const c=sheet(2400,1350)
   c.scale(2.4,2.4)
@@ -31,10 +33,12 @@ export function lamps(a:Art){
       c.globalAlpha*=.75
       c.drawImage(id%33===1?a.specimen.flare:a.specimen.dot,x-rad,y-rad,rad*2,rad*2)
     }
+    yield
   }
-  layer=c.canvas
+  layer??=c.canvas
   return layer
 }
+export const lamps=(a:Art)=>layer??finish(light(a))
 
 // Fly away from the lens down the aisle, with the dorsal side visible.
 // The camera follows the banks. The hindwings lag their leading edges.

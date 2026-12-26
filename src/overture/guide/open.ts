@@ -1,13 +1,11 @@
 // The film as a list: every month and every story in it, each with its own small picture.
 import style from './guide.css?inline'
+import {wear} from '../wear.ts'
 import type {Host} from '../controls.ts'
 import type {Story} from '../places.ts'
 
-const dress=()=>{
-  if(document.adoptedStyleSheets.includes(sheet))return
-  document.adoptedStyleSheets=[...document.adoptedStyleSheets,sheet]
-}
-const sheet=new CSSStyleSheet();sheet.replaceSync(style)
+let dressed=false
+const dress=()=>{if(!dressed){dressed=true;wear(style)}}
 const cross='<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19 M5 19L19 5" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"/></svg>'
 // Escapes nothing: every text goes in as text.
 function node<K extends keyof HTMLElementTagNameMap>(tag:K,name='',text=''){

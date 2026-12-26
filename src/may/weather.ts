@@ -45,7 +45,7 @@ function* landscape(grass:HTMLImageElement,snow:boolean){
   // depth of each surface strip. The winter surface keeps the same relief.
   if(!snow){
     for(let y=497;y<704;y+=2){
-      if(y%16===1)yield
+      if(y%8===1)yield
       const z=f*height/(y-hy)
       const k=size(z)*10
       const sy=mod(z,10)*.097*grass.height
@@ -129,7 +129,7 @@ function* poppies(){
   const c=sheet(w,202)
   c.translate(0,-498)
   for(let i=0;i<1840;i++){
-    if(i%184===0)yield
+    if(i%92===0)yield
     const z=40-i/55+4*rand(i+.31),x=cliff(z)+rand(i+.381)*21
     if(Math.abs(x-pathX(z))<widthAt(z)*.993||z>26.4&&Math.abs(x)<3.5)continue
     const [u,v]=ground(x,z)

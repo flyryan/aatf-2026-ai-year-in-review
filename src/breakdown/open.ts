@@ -3,6 +3,7 @@ import style from './panel.css?inline'
 import {resource} from '../overture/stream.ts'
 import {beat as length} from '../opus/cues.ts'
 import {beats,buildings,lead,poem,reply,said,tools,words} from './copy.ts'
+import {outfit} from '../overture/wear.ts'
 import {still} from './still.ts'
 import {story} from './story.ts'
 import type {BuildingId,Known,PaperSize,Picked,Tool,Town,WordId} from './api.ts'
@@ -10,13 +11,13 @@ import type {RoomSound} from './sound.ts'
 import type {Written} from './who.ts'
 export type {Town} from './api.ts'
 
-const sheet=new CSSStyleSheet();sheet.replaceSync(style)
+const dress=outfit(style)
 const icon=(name:string)=>'<svg aria-hidden="true"><use href="#i-'+name+'"/></svg>'
 const reduce=matchMedia('(prefers-reduced-motion:reduce)')
 
 export function mount(root:ShadowRoot,leave:()=>void){
-  root.adoptedStyleSheets=[sheet]
   root.innerHTML=markup
+  dress(root)
   const stop=new AbortController(),{signal}=stop
   const find=<T extends HTMLElement>(id:string)=>root.getElementById(id) as T
   const button=(id:string)=>find<HTMLButtonElement>(id)

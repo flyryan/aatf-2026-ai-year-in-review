@@ -17,6 +17,13 @@ test('The list of when each picture is drawn belongs to this film',()=>{
   }
 })
 
+test('What September shows beside the pool is on the list, or Chrome would make it smaller in the first picture there',()=>{
+  const shore=673+66.79-.12
+  for(const name of ['portrait','coat','paw','witness'])assert.ok(list.drawn['september/'+name]?.some(([from,to])=>from>shore&&from<=shore+.5&&to>shore+15),name+'. '+again)
+  // While the film plays, Chrome gets no bitmaps of their own.
+  assert.match(readFileSync(new URL('../src/september/feature.ts',import.meta.url),'utf8'),/plates\.witness\]\],google&&streaming\?undefined:turnBitmap\)/)
+})
+
 // Chrome, on the hosted page.
 const files={'month/room.webp':1,'april/writing.webp':1,'april/stock.webp':1},made=[],later=[]
 Object.defineProperty(globalThis,'navigator',{value:{vendor:'Google Inc.'},configurable:true})

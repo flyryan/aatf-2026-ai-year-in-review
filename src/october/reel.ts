@@ -112,7 +112,7 @@ export class October{
     const entries=ids.map(id=>artwork[id].map(k=>a[k]))
     entries.forEach((images,i)=>{
       const cut=start+cuts[i],v=overlap[i]
-      const prepare=streaming&&ids[i]==='genie'?()=>{prepareWeather(a)}:['colors','witness','moonrise'].includes(ids[i])?async(pause?:PaintBreak)=>{
+      const prepare=streaming&&ids[i]==='genie'?(pause?:PaintBreak)=>prepareWeather(a,pause):['colors','witness','moonrise'].includes(ids[i])?async(pause?:PaintBreak)=>{
         prepareGallery(a.shelf);await pause?.();await typefaces();prepareDesks(a)
       }:undefined
       if(v){
@@ -128,7 +128,7 @@ export class October{
   prepareNext(time:number){
     this.previous.prepareNext(time)
     this.warm(time-start)
-    if(!streaming&&time>start+at.genie-8&&time<start+at.genie-1)prepareWeather(this.a)
+    if(!streaming&&time>start+at.genie-8&&time<start+at.genie-1)void prepareWeather(this.a)
   }
   private render(c:C,w:number,h:number,t:number,low:boolean){
     const i=current(t)

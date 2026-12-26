@@ -4,6 +4,7 @@ import credits from '../../../art/astra/credit.txt?raw'
 import markup from './panel.html?raw'
 import style from '../../../tools/astra/score.css?raw'
 import {openScore} from './view.ts'
+import {outfit} from '../../overture/wear.ts'
 
 // Keep this stage separate from the film. They share art and typefaces
 // but have different clocks, keyboard shortcuts and fullscreen controls.
@@ -11,8 +12,7 @@ export function listeningRoom(){
   const dialog=document.getElementById('making') as HTMLDialogElement
   const host=dialog.querySelector<HTMLElement>('[data-room]')!
   const root=host.attachShadow({mode:'open'})
-  const sheet=new CSSStyleSheet()
-  sheet.replaceSync(style.slice(style.indexOf(':root')).replaceAll(':root',':host').replace('body{',':host{')+`
+  const dress=outfit(style.slice(style.indexOf(':root')).replaceAll(':root',':host').replace('body{',':host{')+`
     #back{min-width:44px;border-radius:50%;font:400 32px/1 Work;color:var(--milk)}
     #back:hover{color:var(--day)}
     @media(max-width:760px),(max-height:510px){
@@ -26,7 +26,6 @@ export function listeningRoom(){
       #back{min-width:24px}
     }
   `)
-  root.adoptedStyleSheets=[sheet]
   let release:(()=>void)|undefined
   function open(){
     if(dialog.open)return
@@ -34,6 +33,9 @@ export function listeningRoom(){
       '<a target="_blank" rel="noreferrer" href="'+url+'">'+url+'</a>')
     root.innerHTML=markup.replace('<!-- recording -->',()=>credit)
       .replace('</header>','<button id="back" aria-label="Close listening room" title="Back to the film">×</button></header>')
+    dress(root)
+    // Score.css says the same. Where the styles come late, the canvas would grow with every look at its size.
+    Object.assign(root.getElementById('staves')!.style,{width:'100%',height:'100%'})
     const close=root.getElementById('back')!
     close.onclick=()=>dialog.close()
     dialog.showModal()

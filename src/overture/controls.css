@@ -32,7 +32,6 @@ body{--clear:calc(110px + max(12px,env(safe-area-inset-bottom)))}
 
 /* The headline of what stands there, above the scrubber's picture. */
 #peek p{position:absolute;bottom:calc(100% + 5px);left:0;width:max-content;max-width:min(320px,100vw - 32px);margin:0;padding:7px 10px 8px;border-radius:4px;background:var(--dusk);outline:1px solid #fff7e34d;outline-offset:-1px;box-shadow:0 2px 14px #05131d99;font:600 14px/1.32 Work,sans-serif;transform:translateX(var(--title,0px))}
-#peek p:empty{display:none}
 body:has(#peek:not([hidden]),#speeds:not([hidden])) #way{visibility:hidden}
 /* What the player has to say stands above it. */
 body:has(#way:not([hidden])):not(:has(#peek:not([hidden]))) #status{bottom:max(21%,calc(var(--clear) + var(--lift,0px) + 55px))}
