@@ -124,8 +124,8 @@ export class Coast {
   }
   async prepaint(w:number,h:number,pause:PaintBreak){
     const tiles=this.ground?undefined:await Promise.all([halved(this.plates.meadow),halved(this.plates.trail)]),layers=this.layers(w,h,tiles)
-    while(!layers.next().done)await pause()
-    for(const tile of tiles??[])if('close' in tile)tile.close()
+    try{while(!layers.next().done)await pause()}
+    finally{for(const tile of tiles??[])if('close' in tile)tile.close()}
   }
   postcard(w:number,h:number){
     if(this.sketch&&this.dimensions===w+'x'+h)return this.sketch

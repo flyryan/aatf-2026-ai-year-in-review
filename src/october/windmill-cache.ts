@@ -14,28 +14,39 @@ function whole(image:HTMLImageElement){sheet(4,4).drawImage(image,0,0)}
 // first, then it is laid out a piece at a time. The first frame of a direct seek
 // gets its postcard at once.
 export function postcard(build:(a:Art)=>Generator<unknown,Postcard>){
-  let ready:Postcard|undefined,meadow:HTMLImageElement|undefined
-  emptied(()=>{ready=meadow=undefined})
+  let ready:Postcard|undefined,meadow:HTMLImageElement|undefined,pending:{a:Art,done?:Promise<void>}|undefined
+  emptied(()=>{ready=meadow=pending=undefined})
   function read(a:Art){
     if(!ready||meadow!==a.meadow){
+      pending=undefined
       ready=finish(build(a))
       meadow=a.meadow
     }
     return ready
   }
-  async function prepare(a:Art,pause?:PaintBreak){
+  async function prepare(a:Art,pause?:PaintBreak):Promise<void>{
     const plates=[a.meadow,a.coast,a.plaster]
     if(meadow===a.meadow)return
     if(!pause){for(const image of plates)whole(image);read(a);return}
+    if(pending?.a===a)return pending.done
+    const mine:{a:Art,done?:Promise<void>}=pending={a}
+    return mine.done=ahead(mine,plates,pause)
+  }
+  // Ends at its next step once somebody has jumped to the village, or needs another one.
+  async function ahead(mine:{a:Art},plates:HTMLImageElement[],pause:PaintBreak){
     const done=await lay(plates)
     try{
       await spread(function*(){
-        for(const image of plates){whole(image);yield}
-        const village=yield* build(a)
-        // Somebody may have jumped to it meanwhile.
-        if(meadow!==a.meadow){ready=village;meadow=a.meadow}
+        for(const image of plates){if(pending!==mine)return;whole(image);yield}
+        const steps=build(mine.a)
+        for(;;){
+          if(pending!==mine)return
+          const step=steps.next()
+          if(step.done){ready=step.value;meadow=mine.a.meadow;return}
+          yield
+        }
       }(),pause)
-    }finally{done()}
+    }finally{done();if(pending===mine)pending=undefined}
   }
   return {read,prepare}
 }
