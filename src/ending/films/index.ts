@@ -12,7 +12,6 @@ import {camera} from './view.ts'
 import {heard,lasts,scene,taps,town as when,windows} from './clock.ts'
 import {arrives,desk,facing,glass,inTown,pane as at,unit,water} from './place.ts'
 import {Opening} from './opening.ts'
-import {landings} from '../year/city.ts'
 import {leads} from '../path.ts'
 import {Leaving,Score} from './glow.ts'
 import {Whale} from './whale.ts'
@@ -25,6 +24,8 @@ import {moment} from '../world/moment.ts'
 import {upright} from '../shape.ts'
 
 const films=[{name:['The City','That Answered'],by:'GPT-6.3 Astra',at:moment(22,127)},{name:['Fourteen Lines'],by:'Claude Opus 5.6',at:moment(23,62)}] as const
+// The first leaf of the lamp's station, wide and upright, in the hall's own measure.
+const lit=[[-3.15,2.35,-6.1],[4.48,5.84,-5.95]] as const
 // A film's name, who made it and when its six hours began, as one plate of light.
 // `wide` is how long its rows are: behind them the lit windows of the city go dark.
 function plate(kit:Kit,{name,by,at}:typeof films[number],size:number,one=false,wide=0){
@@ -68,7 +69,7 @@ class Films implements Station{
   private readonly probe=new PerspectiveCamera()
   private readonly eye=new Vector3()
   private whale?:Whale
-  private leaving?:Leaving
+  private leaving:Leaving[]=[]
   private screen!:Pane
   private opening!:Opening
   private stroke!:Line
@@ -106,7 +107,8 @@ class Films implements Station{
     this.whale=new Whale(this.answer.body);group.add(this.whale.mesh);yield 'work'
     while(!art){if(failed)throw failed;yield 'wait'}
     yield* this.town.build(kit.renderer,art)
-    this.leaving=new Leaving(this.town.hearths(),landings().map(([x,y,z,at])=>[x+leads.films[0],y,z+leads.films[1],at]),when.rise,lasts);group.add(this.leaving.root);yield 'work'
+    // The lights go to the first leaf of glass, one place for each shape of screen.
+    this.leaving=lit.map(([x,y,z])=>new Leaving(this.town.hearths(),[.15,.35,.55,.75,.95,1.15].map(at=>[x+leads.films[0],y,z+leads.films[1],at]),when.rise,lasts));for(const l of this.leaving)group.add(l.root);yield 'work'
     this.white.needsUpdate=true
     this.page.matrixAutoUpdate=false;this.page.matrix.copy(desk).multiply(new Object3D().matrix.makeRotationX(-Math.PI/2)).scale(new Vector3(1/unit,1/unit,1/unit))
     this.shine={object:this.page,w:36*unit,h:23*unit,power:0,picture:this.white}
@@ -234,7 +236,7 @@ class Films implements Station{
     town.shade(kit.renderer)
     this.inset.pose(t,f.phone);if(own)this.inset.caption(own.map,f.phone)
     if(this.inset.root.visible){this.inset.size(f.phone?f.w*.8:f.h*.55,f.phone);town.look(kit.renderer,t,f.phone,this.inset.to)}
-    this.leaving?.update(t,f.h)
+    this.leaving.forEach((l,i)=>{l.update(t,f.h);if(i!==+upright(f.w,f.h))l.root.visible=false})
     if(t>34.4&&t<39.2)kit.lights.spark(group.localToWorld(inTown([7,6,1])),[.7*smooth(34.5,35,t),.34*smooth(34.5,35,t),.10*smooth(34.5,35,t)],.7)
   }
   dispose(){
@@ -242,7 +244,7 @@ class Films implements Station{
     this.screen?.dispose();this.stroke?.dispose();for(const l of [...this.words,...this.lines])l.dispose()
     for(const p of Object.values(this.pages)){p.scored.dispose();p.built.dispose();for(const l of p.plates)l.dispose()}
     this.turning?.return(undefined)
-    this.whale?.dispose();this.leaving?.dispose();this.score.dispose();this.town.dispose();this.inset.dispose()
+    this.whale?.dispose();for(const l of this.leaving)l.dispose();this.score.dispose();this.town.dispose();this.inset.dispose()
   }
 }
 export const make:Make=kit=>new Films(kit)

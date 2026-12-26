@@ -73,7 +73,7 @@ test('a page whose graphics come back in a moment still gets the ending',async()
   // The page is opened anew each time, and its graphics are missing for the first `gone` questions.
   const visit=async(hash,gone)=>{
     let asked=0
-    const rail={value:'0',max:'2249'},gl={getExtension:()=>null}
+    const rail={value:'0',max:'2310'},gl={getExtension:()=>null}
     globalThis.location={search:'',hash}
     globalThis.document={...was.document,createElement:()=>({getContext:()=>asked++<gone?null:gl}),getElementById:()=>rail,querySelector:s=>s.includes('film-ends')?{content:'credits'}:null}
     server.moduleGraph.invalidateAll()
@@ -84,14 +84,14 @@ test('a page whose graphics come back in a moment still gets the ending',async()
   try{
     const now=await visit('',0);assert.ok(!now.waited&&now.whole);assert.equal(now.sound,'ending/review.m4a')
     const link='#t='+(start+landing+200),[late,never,plain]=[await visit(link,7),await visit('',Infinity),await visit('',2)]
-    assert.ok(late.waited&&late.whole,'a link into the credits waits');assert.equal(late.rail.max,'2249')
+    assert.ok(late.waited&&late.whole,'a link into the credits waits');assert.equal(late.rail.max,'2310')
     assert.ok(plain.whole,'and so does the start, for a moment')
     // Without graphics the film ends with December, and nobody waits long to see it.
-    assert.equal(never.extra,0);assert.equal(never.sound,'december/review.m4a');assert.ok(Number(never.rail.max)<2249);assert.ok(never.time<2500)
+    assert.equal(never.extra,0);assert.equal(never.sound,'december/review.m4a');assert.ok(Number(never.rail.max)<2310);assert.ok(never.time<2500)
   }finally{Object.assign(globalThis,was);server.moduleGraph.invalidateAll()}
 })
 test('with reduced motion the ending knows from the first jump on that it shows finished pictures',async()=>{
-  const was={document:globalThis.document,location:globalThis.location},rail={value:'0',max:'2249'},built=[]
+  const was={document:globalThis.document,location:globalThis.location},rail={value:'0',max:'2310'},built=[]
   const film={low:false,up:false,resize(){},stands:()=>film.up,arrive:async()=>{built.push(film.low);film.up=true}}
   globalThis.attached=async()=>film
   globalThis.location={search:'',hash:''}

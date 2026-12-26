@@ -31,6 +31,8 @@ export function* scripting(text:string,{width,rows,align='left',px=150}:How):Gen
     else list.push(word)
   }
   const pad=Math.round(px*.35),lead=px*.92,widths=list.map(r=>c.measureText(r).width),wide=Math.max(...widths)
+  // Some graphics cards take no picture wider than this. A longer row is written a little smaller.
+  if(wide+pad*2>4096)return yield* scripting(text,{width,rows:list,align,px:Math.floor(px*4090/(wide+pad*2))})
   canvas.width=Math.ceil(wide+pad*2);canvas.height=Math.ceil(lead*(list.length-1)+px*1.35+pad)
   c.font=face(px);c.fillStyle='#f00';c.textBaseline='alphabetic'
   const base=pad*.5+px*.92,dots:Dot[]=[]

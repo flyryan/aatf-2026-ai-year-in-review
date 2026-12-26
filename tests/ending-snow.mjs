@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {at,tap,command,deep,drawn,fur,hands,minutes,quiet,swung,wrote} from '../src/ending/snow/times.ts'
+import {at,tap,command,deep,drawn,fur,hands,inner,minutes,more,quiet,swung,wished,wrote} from '../src/ending/snow/times.ts'
 import {strikes,enter} from '../src/may/timing.ts'
 import {position} from '../src/may/keyboard.ts'
 import {Space,wide,tall,limb,pose,capsHigh,ground as plane} from '../src/ending/snow/space.ts'
@@ -54,10 +54,22 @@ test('hands move forward through each pass and rest while the fur grows',()=>{
     for(const k in a.fingers)near(Math.hypot(a.fingers[k].x-b.fingers[k].x,a.fingers[k].y-b.fingers[k].y),0,.8,hand+' '+k)
   }
 })
-test('the clock runs from the note to the finished shot',()=>{
-  assert.equal(Math.floor(minutes(0)),29);assert.equal(Math.floor(minutes(at.circled)),29)
+test('the clock runs from his second note to the finished shot',()=>{
+  // The first note has its own time, 7:29 PM. An hour later comes the second.
+  assert.equal(Math.floor(minutes(0)),89);assert.equal(Math.floor(minutes(at.circled)),89)
   assert.equal(Math.floor(minutes(at.enter)),119);assert.equal(Math.floor(minutes(at.end)),119)
   for(let t=0;t<at.end;t+=.05)assert.ok(minutes(t+.05)>=minutes(t))
+})
+test('the scene waits two bars for his second note, without a jolt, and is on the beat again after it',()=>{
+  near(at.end+more,lasts.snow,1e-9,'the end');near(more/3.2,2,1e-9,'bars')
+  for(let t=-1.6;t<=2.4;t+=.1)near(inner(t),t,1e-9,'before')
+  for(let t=3.4+more;t<=lasts.snow+3.4;t+=.1)near(inner(t),t-more,1e-9,'after')
+  let pace=1;for(let t=2;t<10.5;t+=1/60){const now=(inner(t+1/60)-inner(t))*60;assert.ok(now>0&&now<=1+1e-9,'pace at '+t);assert.ok(Math.abs(now-pace)<.09,'jolt at '+t);pace=now}
+  // One note goes before the other comes, and the second stands long enough: twelve words.
+  assert.ok(wished.gone<wished.over&&Math.abs(wished.over-wished.from)<.06&&wished.from<wished.done)
+  let gone=wished.done;while(inner(gone)<4.6)gone+=1/60
+  assert.ok(gone-wished.from>=1.5+12/2.5,'it stands '+(gone-wished.from).toFixed(2)+' s')
+  assert.ok(inner(wished.done)<at.line,'the line leaves its last word only when it is written')
 })
 // Bones and painting share one rig. Seen from the painter's place, each joint
 // lies where the drawn paw has it.

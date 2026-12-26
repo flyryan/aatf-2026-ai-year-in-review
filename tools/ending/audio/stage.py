@@ -65,7 +65,11 @@ def scene(name):
     """The times of a station, in its own seconds, from the files that draw it."""
     if name == "landing":
         return json.loads((root/"art/ending/landing/cues.json").read_text())
-    if name == "dawn":
+    if name == "snow":
+        # Its table is the first cut's. `more` seconds stand in it now, and all from `line` on is that much later.
+        own, more, wished = ask(*(("snow/times.ts", t) for t in ("at", "more", "wished")))
+        own |= dict(more=more, wished=wished)
+    elif name == "dawn":
         own = json.loads((root/"art/ending/dawn/dawn.json").read_text())
     elif name == "open":
         table = re.search(r"const when=\{([^}]*)\}", (root/"src/ending/open/index.ts").read_text())[1]
@@ -80,7 +84,7 @@ def scene(name):
         # When the spark of the pool reaches the glass of the first picture.
         own["arrives"] = float(re.search(r"arrives=\{wide:(-?[\d.]+)", (root/"src/ending/films/place.ts").read_text())[1])
     else:
-        own, = ask({"snow": ("snow/times.ts", "at"), "pool": ("pool/clock.ts", "beats"), "swirl": ("swirl/place.ts", "cues"), "year": ("year/time.ts", "cue")}[name])
+        own, = ask({"lamp": ("lamp/cues.ts", "cues"), "pool": ("pool/clock.ts", "beats"), "swirl": ("swirl/place.ts", "cues"), "year": ("year/time.ts", "cue")}[name])
     return {k: v for k, v in own.items() if v is not None}
 
 
@@ -120,6 +124,7 @@ class Stage(Pit):
         self.rng = np.random.default_rng(seed)
         self.last = {}
         self.narrow = None
+        self.later = None                                   # (q, d): from beat q on everybody plays the same, d beats later
         self.log = []
 
     def play(self, q, sound, db, x=0., space=.63, start=0.):
@@ -128,9 +133,13 @@ class Stage(Pit):
         if self.narrow is not None:
             centre = sound.mean(axis=1, keepdims=True) if sound.ndim == 2 else sound[:, None]
             sound = centre+self.narrow*(sound-centre)
+        q = self.moved(q)
         t = self.before+beat*q-start
         put(self.dry, t, sound, gain(db), x)
         put(self.room, t, sound, space*gain(db), .63*np.asarray(x))
+
+    def moved(self, q):
+        return q+self.later[1] if self.later and q >= self.later[0]-.25 else q
 
     def sway(self, q):
         """Everybody follows one conductor, who isn't a clock: a few milliseconds,

@@ -9,7 +9,7 @@
 //   2. node tools/ending/says.mjs          the new headline for the screen reader
 //   3. node tools/ending/shoot.mjs --only dawn --at 14 --size 1920x1080 --out working/dawn
 //      and once with --size 590x1280: does the headline stand well on the glass?
-//   4. npm run peek -- 2220                the small pictures over the slider, from the credits' end on
+//   4. npm run peek -- 2290                the small pictures over the slider, from the credits' end on
 //   5. npm test, then a pull request into main as in docs/releases.md
 import {existsSync,readFileSync,rmSync,writeFileSync} from 'node:fs'
 import sharp from 'sharp'

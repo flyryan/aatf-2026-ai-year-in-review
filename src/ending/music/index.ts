@@ -31,11 +31,19 @@ export const make:Make=kit=>{
     {wide:'Recorded instruments, from July to the end',tall:['Recorded instruments,','from July to the end'],at:[-.90,-.84,.036],atTall:[-.86,-.84,.052],from:third+1.6,until:third+6,soft:.5,bright:1.15},
     // What the note is about
     {wide:'About July’s first score',tall:'About July’s first score',at:[-.60,-.68,.036],atTall:[-.84,-.655,.048],from:2.3,until:cues.unfold+.3,seen:first-1,soft:.3}
-  ],{text:'The music is very MIDI-like. The drums sound like a video game.',
+  ],[{text:'The music is very MIDI-like. The drums sound like a video game.',
     rows:['The music is very MIDI-like.','The drums sound like a video game.'],rowsTall:['The music is very','MIDI-like.','The drums sound','like a video game.'],
-    at:[-.62,-.26,.112],atTall:[-.86,-.27,.105],from:.1,done:first-1.6,gone:cues.unfold+.05,over:cues.unfold+.5,seen:first-1},[
+    at:[-.62,-.26,.112],atTall:[-.86,-.27,.105],from:.1,done:first-1.6,gone:cues.unfold+.05,over:cues.unfold+.5,seen:first-1},
+    // What the third one had to become
+    {text:'It should feel like driving forward to an epic future.',
+    rows:['It should feel like driving forward to an epic future.'],rowsTall:['It should feel like','driving forward to','an epic future.'],
+    at:[-.88,-.045,.088],atTall:[-.86,.655,.105],from:second+1.3,done:second+3,gone:third-.35,over:third-.03}],[
+    {at:[-.875,.155,.034],atTall:[-.84,.755,.045],text:()=>moment(18,14*60+40),show:t=>sat((t-second-1.2)/.3)*sat((third-.05-t)/.25)},
     {at:[-.60,.03,.036],atTall:[-.84,-.15,.048],seen:first-1,text:()=>moment(18,12*60+51),show:t=>sat((t-.1)/.4)*sat((cues.unfold+.3-t)/.3)},
-    {at:[.90,-.84,.036],atTall:[.86,.885,.048],align:'right',text:t=>moment(18,12*60+(t<second?51:59)),show:t=>sat((t-first-.3)/.2)*(t<third?1:0)}
+    {at:[.90,-.84,.036],atTall:[.86,.885,.048],align:'right',text:t=>moment(18,12*60+(t<second?51:59)),show:t=>sat((t-first-.3)/.2)*sat((second+1.2-t)/.3)}
+  ],[
+    // The town behind it is all fine lines.
+    {at:[-.05,0],half:[1.05,.30],atTall:[0,.66],halfTall:[1.3,.26],deep:.8,show:t=>ease(second+.9,second+1.5,t)*(1-ease(third-.3,third-.02,t))}
   ])
   const u:Record<string,T.IUniform>={time:{value:0},cols:{value:125},rows:{value:80},middle:{value:1.75},nose:{value:4.7},travel:{value:0},
     drumA:{value:0},drumB:{value:0},pixels:{value:null},show:{value:0},final:{value:0},power:{value:1},sun:{value:0},rise:{value:0},down:{value:0},gone:{value:0},leave:{value:1},haste:{value:1},away:{value:-70},spread:{value:5.6},row:{value:new Float32Array(50)},start:{value:0},dusk:{value:1},zoom:{value:1}}
@@ -149,9 +157,9 @@ export const make:Make=kit=>{
   }
   const station:Station={group:root,prepare,view,update,
     hall:f=>1-ease(cues.unfold-.9,cues.unfold+.1,f.t),early:4,late:0,
-    stills:[[-1.6,3.25],[first,first+1.02],[second,second+1.95],[third,third+1.55],[third+1.6,summit+1.5],[cues.thin,27.2]],
+    stills:[[-1.6,3.25],[first,first+1.02],[second,second+4.5],[third,third+1.55],[third+1.6,summit+1.5],[cues.thin,27.2]],
     says:[[.4,'It snows in the hall, and the flakes become notes on five strings. December 18, 12:51 PM. A note about July’s first score: “The music is very MIDI-like. The drums sound like a video game.”'],[cues.first,'July’s first score, synthesized.'],
-      [cues.second,'Recorded instruments, eight minutes later. December 18, 12:59 PM.'],[cues.third,'In the film. Recorded instruments, from July to the end.']],
+      [cues.second,'Recorded instruments, eight minutes later. December 18, 12:59 PM.'],[second+1.3,'Ryan’s note, December 18, 2:40 PM: It should feel like driving forward to an epic future.'],[cues.third,'In the film. Recorded instruments, from July to the end.']],
     dispose(){
       said.dispose();trace.dispose();red?.dispose()
       group.traverse(o=>{if(o instanceof T.Mesh){o.geometry.dispose();(o.material as T.Material).dispose()}})

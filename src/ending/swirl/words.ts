@@ -37,7 +37,8 @@ export interface Wrote{
   text:string,rows:readonly string[],rowsTall:readonly string[]
   at:Spot,atTall:Spot
   from:number,done:number,gone:number,over:number
-  seen:number,seenTall?:number
+  // Without it, it goes with the camera, like the type.
+  seen?:number,seenTall?:number
 }
 export interface Counts{at:Spot,atTall:Spot,align?:'left'|'right',color?:readonly [number,number,number],seen?:number,seenTall?:number,
   // What it counts, one and many, smaller and on the same line
@@ -55,12 +56,12 @@ function shadow(){
   return {mesh,u}
 }
 const share=.46
-export function words(kit:Kit,group:Group,view:(f:Frame)=>View,far:number,said:readonly Said[],wrote:Wrote,counts:readonly Counts[],shades:readonly Shade[]=[]){
-  const root=new Group();group.add(root)
-  let tall:boolean|undefined,shape=0,labels:ReturnType<typeof label>[]=[],clocks:ReturnType<typeof clock>[]=[],units:(ReturnType<typeof label>[]|undefined)[]=[],hand:Note|undefined
+export function words(kit:Kit,group:Group,view:(f:Frame)=>View,far:number,said:readonly Said[],wrote:Wrote|readonly Wrote[],counts:readonly Counts[],shades:readonly Shade[]=[]){
+  const root=new Group(),notes:readonly Wrote[]=Array.isArray(wrote)?wrote:[wrote as Wrote];group.add(root)
+  let tall:boolean|undefined,shape=0,labels:ReturnType<typeof label>[]=[],clocks:ReturnType<typeof clock>[]=[],units:(ReturnType<typeof label>[]|undefined)[]=[],hands:Note[]=[]
   const dark=shades.map(()=>shadow())
   for(const d of dark)group.add(d.mesh)
-  const clear=()=>{for(const x of [...labels,...clocks,...units.flatMap(x=>x??[]),...(hand?[hand]:[])])x.dispose();labels=[];clocks=[];units=[];hand=undefined;root.clear()}
+  const clear=()=>{for(const x of [...labels,...clocks,...units.flatMap(x=>x??[]),...hands])x.dispose();labels=[];clocks=[];units=[];hands=[];root.clear()}
   // Type belongs after the lens, also when it is made anew for a turned tablet.
   const front=(o:Object3D)=>{o.traverse(x=>x.layers.set(x.userData.over?3:1));root.add(o)}
   const ahead=(o:Object3D)=>o.traverse(x=>{const u=((x as Mesh).material as ShaderMaterial|undefined)?.uniforms;if(u?.map)kit.renderer.initTexture(u.map.value)})
@@ -78,14 +79,13 @@ export function words(kit:Kit,group:Group,view:(f:Frame)=>View,far:number,said:r
       for(const c of counts){const x=clock(kit,{size:.2,align:c.align,color:c.color});clocks.push(x);front(x.root);if(!now)ahead(x.root);yield 'work'
         const pair:ReturnType<typeof label>[]=[];units.push(c.unit&&pair)
         for(const text of c.unit??[]){const o={text,size:.2*share,color:c.color},x=now?label(kit,o):yield* lettering(kit,o);pair.push(x);front(x.root);yield 'work'}}
-      const o={text:wrote.text,width:40,size:.3,rows:high?wrote.rowsTall:wrote.rows}
-      hand=now?note(kit,o):yield* writing(kit,o);front(hand.root)
+      for(const s of notes){const o={text:s.text,width:40,size:.3,rows:high?s.rowsTall:s.rows},x=now?note(kit,o):yield* writing(kit,o);hands.push(x);front(x.root);yield 'work'}
       tall=high;yield 'work'
     },
     build(f:Pick<Frame,'w'|'h'>){for(const _ of all.making(f,true));},
-    get note(){return hand!},
-    // Where the note's last letter ends, and where its first one begins
-    end(u=1){hand!.root.updateMatrix();return hand!.tip(u).at.applyMatrix4(hand!.root.matrix)},
+    get note(){return hands[0]},
+    // Where the first note's last letter ends, and where its first one begins
+    end(u=1){const [hand]=hands;hand.root.updateMatrix();return hand.tip(u).at.applyMatrix4(hand.root.matrix)},
     place(f:Frame){
       all.build(f)
       // Fewer pixels of the same shape change nothing.
@@ -93,7 +93,7 @@ export function words(kit:Kit,group:Group,view:(f:Frame)=>View,far:number,said:r
       const as=(t:number)=>view({...f,t}),deep=(v:View,fixed:boolean)=>fixed?far:Math.min(far,(v.focus??far)*.88)
       said.forEach((s,i)=>{const seen=tall?s.seenTall??s.seen:s.seen;if(seen===undefined?f.t>s.from-.5&&f.t<s.until+.5:fresh){const v=as(seen??f.t);pin(labels[i].root,v,f,tall?s.atTall:s.at,.2,deep(v,seen!==undefined))}})
       counts.forEach((c,i)=>{const seen=tall?c.seenTall??c.seen:c.seen;if(seen===undefined?c.show(f.t)>0:fresh){const v=as(seen??f.t);pin(clocks[i].root,v,f,tall?c.atTall:c.at,.2,deep(v,seen!==undefined))}})
-      if(fresh)pin(hand!.root,as(tall?wrote.seenTall??wrote.seen:wrote.seen),f,tall?wrote.atTall:wrote.at,.3,far)
+      notes.forEach((s,i)=>{const seen=tall?s.seenTall??s.seen:s.seen;if(seen===undefined?f.t>s.from-.1&&f.t<s.over+.1:fresh){const v=as(seen??f.t);pin(hands[i].root,v,f,tall?s.atTall:s.at,.3,deep(v,seen!==undefined))}})
       return fresh
     },
     update(f:Frame){
@@ -115,7 +115,7 @@ export function words(kit:Kit,group:Group,view:(f:Frame)=>View,far:number,said:r
         u.at.value.set(...tall?s.atTall:s.at);u.half1.value.set(...tall?s.halfTall:s.half)
       })
       // A little beyond the end, so that the last full stop is there as well.
-      hand!.set(f.low?1.02*+(t>=wrote.from):t>=wrote.done?1.02:sat((t-wrote.from)/(wrote.done-wrote.from)),f.low?+(t>wrote.over):sat((t-wrote.gone)/(wrote.over-wrote.gone)))
+      notes.forEach((s,i)=>hands[i].set(f.low?1.02*+(t>=s.from):t>=s.done?1.02:sat((t-s.from)/(s.done-s.from)),f.low?+(t>s.over):sat((t-s.gone)/(s.over-s.gone))))
       return fresh
     },
     dispose(){clear();root.removeFromParent();for(const {mesh} of dark){mesh.geometry.dispose();mesh.material.dispose();mesh.removeFromParent()}}

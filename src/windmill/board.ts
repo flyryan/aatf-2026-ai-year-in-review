@@ -78,7 +78,10 @@ export function render(c: C, f: View, art: Art, frame: Frame, aids = false,
     c.save()
     options.surface()
     c.restore()
-  } else desktop(c,art.board,f)
+  } else {
+    desktop(c,art.board,f)
+    whole(c)
+  }
   ripples(c,time)
   posts(c,frame)
   gears(c,frame,aids,options.track)

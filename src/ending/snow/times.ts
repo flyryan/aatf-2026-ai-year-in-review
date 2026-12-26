@@ -1,4 +1,5 @@
 import {strikes,enter} from '../../may/timing.ts'
+import {linger} from '../linger.ts'
 
 // Seconds of this station. The score counts bars of 3.2 s from its first
 // moment, and a beat is .4 s.
@@ -25,6 +26,11 @@ export const swung=(t:number)=>Math.max(ramp(5.2,5.6,t)*(1-ramp(6.4,7.1,t)),ramp
 // Upright, one print fills the picture: the walk itself is a little calmer there.
 // The second swing takes two prints past one spot, so it is calmer than the first.
 export const quiet=(t:number,phone:boolean)=>Math.max(swung(t)*(t>9?1.2:1),phone?.4:0)
+// Two bars more, for the second note. The first paws type on through them, two whole
+// rounds, and the camera hardly moves. `note` and `first` times are the station's own.
+export const more=6.4
+export const inner=linger(2.4,3.4,more)
+export const wished={from:4.45,done:6.9,gone:4.15,over:4.5} as const
 export const command='Make it snow.'
 // One key every fifth of a second, on the grid of the music.
 export const tap=.2
@@ -67,7 +73,7 @@ export const hands=(t:number)=>{
 export const deep=333
 export const fur=(t:number,from:number)=>t<at.paint?0:t>=at.furred?2000:-18+(from+450)*Math.pow((t-at.paint+.05)/(at.furred-at.paint+.05),1.06)
 // Real clock beside it, in minutes after 7 PM.
-export const clock:readonly (readonly [number,number])[]=[[0,29],[at.circled,29],[at.prints+.2,58],[at.prints+1.6,90],[at.last,93],[at.type,100],[at.paint,108],[at.play,116],[at.enter-.1,119]]
+export const clock:readonly (readonly [number,number])[]=[[0,89],[at.prints+.2,89],[at.prints+1.6,90],[at.last,93],[at.type,100],[at.paint,108],[at.play,116],[at.enter-.1,119]]
 export function minutes(t:number){
   let i=0;while(i<clock.length-2&&clock[i+1][0]<t)i++
   const [a,x]=clock[i],[b,y]=clock[i+1],u=Math.min(1,Math.max(0,(t-a)/(b-a)))

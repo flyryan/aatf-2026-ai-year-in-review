@@ -1,9 +1,11 @@
 import {segments} from '../../september/flow-map.ts'
-import {K,city,film,whirl} from './place.ts'
+import {K,city,cues,film,reel,whirl} from './place.ts'
 import {dent,eye} from '../pool/whirl.ts'
 
 // A number as GLSL reads it; a negative one in brackets, so that it can follow a minus.
 const f=(x:number)=>{const s=Number.isInteger(x)?x+'.':String(x);return x<0?'('+s+')':s}
+// How fast the whirl turns, in radians a second
+const pace=[.45,1.5,.977] as const
 const v=(p:readonly number[])=>`vec3(${p.map(f).join()})`
 // How long the red line takes through the model
 export const stroke={time:.34}
@@ -131,7 +133,10 @@ vec3 first(float t,out float r,out float u){
 }
 // ---- In the film: nothing but the lights
 float liftOff(){return ${f(film.whirl)}+max(0.,flight.y-26.)*.27;}
-float turning(float t){float s=t-${f(film.whirl)};return .52*s+.022*s*s;}
+// At first, after the note, and where the next station begins.
+// gained() is how far one gets while a speed grows smoothly from 0 to 1, and after that.
+float gained(float s,float over){float x=clamp(s/over,0.,1.);return over*(x*x*x-.5*x*x*x*x)+max(0.,s-over);}
+float turning(float t){return ${pace[0]}*(t-${f(film.whirl)})${[cues.quicker,cues.calmer].map(([a,b],i)=>`+${f(+(pace[i+1]-pace[i]).toFixed(3))}*gained(t-${f(+reel(a).toFixed(3))},${f(+(b-a).toFixed(3))})`).join('')};}
 // At the very end it sinks onto the water of the next station, along its own axis, and
 // lies down on it. That station's numbers, in its seconds.
 ${dent}
