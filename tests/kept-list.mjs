@@ -47,6 +47,7 @@ const reasons={
   'The paper workshop closes itself when its graphics stop.':`
     breakdown/glass.ts Glass.picture · breakdown/line.ts EmptyLine.verse · breakdown/open.ts mount.canvas
     breakdown/view.ts Room.plate Room.paint Room.film Room.studio Room.canvas Room.options`,
+  'The list of the film hears of the stop from the player that opened it, and asks for its pictures again.':`overture/guide/open.ts guide.rows`,
   'Not in the film: an old page for looking at one thing.':`stage/director.ts Director.canvas Director.movie Director.space Director.ctx Director.world`
 }
 const listed=new Map

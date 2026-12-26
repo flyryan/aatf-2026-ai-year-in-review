@@ -200,13 +200,14 @@ try{
     }
     await page.setViewportSize({width:wide,height:high})
   }
+  // The speed isn't offered on the cover.
   for(const [width,height] of sizes){
     await page.setViewportSize({width,height})
     if(december)assert.deepEqual(await notice(),[],width+'x'+height+' on the cover')
     const bad=await page.evaluate(()=>{
       const nav=document.querySelector('#chapters')
       if(nav.childElementCount>11&&nav.scrollWidth-nav.clientWidth>1)return ['Month row overflow']
-      const elements=[...document.querySelectorAll('#poster button,#modes button,#poster h1,.brand,.credit')]
+      const elements=[...document.querySelectorAll('#poster button,#modes button:not(#speed),#poster h1,.brand,.credit')]
       return elements.flatMap((el,i)=>{
         const a=el.getBoundingClientRect()
         if(el.tagName==='BUTTON'&&(a.width<43.98||a.height<43.98||!el.contains(document.elementFromPoint(a.x+a.width/2,a.y+a.height/2))))return [el.id||el.textContent]
@@ -457,7 +458,7 @@ try{
       await page.waitForFunction(()=>!document.querySelector('#peek canvas').style.visibility)
       const card=await page.evaluate(()=>{
         const {left,right,bottom}=document.getElementById('peek').getBoundingClientRect()
-        return {said:document.querySelector('#peek span').textContent,left,right,bottom}
+        return {said:document.querySelector('#peek span').textContent.split(' · ')[0],left,right,bottom}
       })
       assert.ok(card.left>=0&&card.right<=wide&&card.bottom<=rail.y,'Scrubber picture at '+JSON.stringify(card))
       await page.mouse.down()

@@ -13,7 +13,7 @@ const refuse=name=>Promise.reject(new DOMException('no',name))
 // As the standard has it: one with an error refuses to play, and a load
 // clears the error, stops it and starts from nothing.
 class Sound extends Node{
-  paused=true;ended=false;seeking=false;error=null;readyState=4;currentTime=0;muted=false;loads=0;online=true;whole=true;stands=false;allowed=true;arrives=.2;breaks=Infinity
+  paused=true;ended=false;seeking=false;error=null;readyState=4;currentTime=0;muted=false;loads=0;online=true;whole=true;stands=false;allowed=true;arrives=.2;breaks=Infinity;playbackRate=1;defaultPlaybackRate=1
   play(){
     if(this.error)return refuse('NotSupportedError')
     if(!this.allowed)return refuse('NotAllowedError')
@@ -21,7 +21,7 @@ class Sound extends Node{
     return Promise.resolve()
   }
   pause(){if(!this.paused){this.paused=true;this.tell('pause')}}
-  load(){this.loads++;this.error=null;this.paused=true;this.readyState=0;this.currentTime=0;this.stands=false;this.due=this.arrives;this.tell('waiting')}
+  load(){this.loads++;this.error=null;this.paused=true;this.readyState=0;this.currentTime=0;this.playbackRate=this.defaultPlaybackRate;this.stands=false;this.due=this.arrives;this.tell('waiting')}
   tell(name){queueMicrotask(()=>this.dispatchEvent(new Event(name)))}
   fail(){this.error={code:2,message:'network'};this.due=undefined;this.tell('error')}
   pass(seconds){
@@ -32,7 +32,7 @@ class Sound extends Node{
       return
     }
     if(this.paused||this.error||this.readyState<2||this.stands)return
-    this.currentTime+=seconds
+    this.currentTime+=seconds*this.playbackRate
     if(this.currentTime>=this.breaks)this.fail()
   }
 }
@@ -60,13 +60,13 @@ const body=()=>{
 }
 globalThis.fetch=async()=>{asked++;if(!sound.online)throw new TypeError('no connection');return {ok:true,body:body()}}
 
-async function start(t){
+async function start(t,options){
   speed=Infinity;sound=new Sound();frames=new Map();timers=new Map();elements.clear();page.body=new Node();awake=0
   globalThis.window=Object.assign(new Node(),{document:page,navigator:{maxTouchPoints:0},setTimeout:(f,ms=0)=>{timers.set(++ids,[now+ms,f]);return ids},clearTimeout:id=>timers.delete(id)})
   globalThis.clearTimeout=globalThis.window.clearTimeout
   const {player}=await import((process.env.PLAYER??'../src/overture/player.ts')+'?'+encodeURIComponent(t.name))
   const drawn=[]
-  player({length:200,cues:[[0,'First']],playLabel:'Play',score:'',load:async()=>({resize(){},prepare(){},frameAt(time){drawn.push(time)}})})
+  player({length:200,cues:[[0,'First']],playLabel:'Play',score:'',load:async()=>({resize(){},prepare(){},frameAt(time){drawn.push(time)}}),...options})
   const settle=async()=>{for(let i=0;i<4;i++)await new Promise(r=>setImmediate(r))}
   await settle()
   const view={said:new Set(),drawn,press:async id=>{get(id).onclick();await settle()},says:()=>get('status').textContent,state:()=>page.body.dataset.state,at:()=>drawn.at(-1),
@@ -247,4 +247,38 @@ test('a scene that still loads holds sound and picture, and is not taken for a s
   assert.equal(sound.paused,true);assert.equal(view.state(),'playing');assert.ok(view.at()<5);assert.equal(awake,1)
   ready();await view.run(1,together(view))
   assert.equal(view.state(),'playing');assert.equal(sound.paused,false);assert.ok(view.at()>160.8&&view.at()<161.1);assert.equal(awake,1)
+})
+
+test('at another speed picture, interview and a lost sound keep to it',async t=>{
+  let film;const rates=new Set(),clip={sync:(_t,_on,_draw,rate)=>rates.add(rate),pause(){},visible:()=>true}
+  const view=await start(t,{excerpt:{at:0,clip},controls:remote=>{film=remote;return {second(){},moved(){}}}})
+  await view.press('play');film.speed(2);rates.clear();let from=view.at();await view.run(2,together(view))
+  assert.ok(Math.abs(view.at()-from-4)<.1,'it played '+(view.at()-from));assert.deepEqual([...rates],[2])
+  // In silence the film has a clock of its own.
+  sound.whole=false;from=view.at();sound.fail();await view.run(8);assert.equal(sound.muted,true)
+  assert.ok(view.at()-from<=16.1,'it goes on from where it was, and played '+(view.at()-from))
+  from=view.at();await view.run(4);assert.ok(Math.abs(view.at()-from-8)<.1,'in silence it played '+(view.at()-from))
+  film.speed(.75);from=view.at();await view.run(4);assert.ok(Math.abs(view.at()-from-3)<.1,'then '+(view.at()-from))
+  // A sound that is loaded afresh still has the speed.
+  sound.whole=true;globalThis.window.dispatchEvent(new Event('online'));await view.run(4)
+  assert.equal(sound.muted,false);assert.equal(sound.playbackRate,.75);assert.ok(Math.abs(view.at()-sound.currentTime)<.05)
+})
+test('the other controls hear of every jump, and what they show keeps the bar',async t=>{
+  let film;const jumps=[],body=new Set()
+  const view=await start(t,{controls:remote=>{film=remote;return {second(){},moved:(from,to)=>jumps.push([Math.round(from),Math.round(to)])}}})
+  page.body.classList={add:c=>body.add(c),remove:c=>body.delete(c),toggle(){}}
+  await view.press('play');await view.run(1);film.seek(90);await view.run(1)
+  assert.deepEqual(jumps.at(-1),[4,90]);await view.run(2);assert.ok(body.has('away'),'the picture is clean again')
+  film.stay(true);await view.press('again');assert.deepEqual(jumps.at(-1),[93,0])
+  await view.run(4);assert.equal(body.has('away'),false,'something hangs on the bar')
+  film.stay(false);await view.run(2);assert.ok(body.has('away'))
+})
+test('a faster film asks for its pictures as many seconds ahead',async t=>{
+  // One that never arrives.
+  globalThis.Image=globalThis.HTMLImageElement=class{complete=false;naturalWidth=0;decode(){return new Promise(()=>{})}}
+  const {scene,loadCels}=await import('../src/overture/stream.ts'),{image}=await loadCels('brand',['image'])
+  scene(83,[image])
+  let film;const view=await start(t,{controls:remote=>{film=remote;return {second(){},moved(){}}}})
+  await view.press('play');await view.run(1);assert.equal(image.src,undefined,'80 seconds are far away')
+  film.speed(2);await view.run(.1);assert.ok(image.src,'at twice the speed they are 40')
 })

@@ -113,7 +113,11 @@ export function excerpt(text:string,word:string,before=28,after=62){
 
 // A way back leads to the last place where the film really played, for `enough` seconds in one
 // piece. Whatever somebody only passed on a search is none. The film's opening and its end are no
-// place that anybody has to find again.
+// place that anybody has to find again: the last of its parts, or, in a release that ends with
+// the year, whatever comes after `end`.
+export const losable=(parts:readonly Part[],end:number)=>Math.max(end,parts.at(-1)?.at??0)
+// A month's name says enough. What follows the year has names of its own in the list.
+export const called=(list:readonly Story[],t:number,end:number,month:(t:number)=>string)=>t<end?month(t):list[indexAt(list,t)].title
 export const far=60,enough=3
 export function wayBack(from:number,until:number){
   let origin:number|undefined

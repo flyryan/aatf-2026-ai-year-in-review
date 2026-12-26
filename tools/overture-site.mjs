@@ -61,6 +61,9 @@ if(bundled.length!==2 || !bundled.every(f=>f.startsWith('assets/'+cut+'-')) ||
 // The companion to Claude's film waits in a script of its own.
 const town=included.includes('december')?readdirSync(join(bundle,'assets')).filter(f=>/^town-[\w-]+\.js$/.test(f)):[]
 if(included.includes('december')&&town.length!==1)throw Error('Expected one script for the companion')
+// And the list of the film's stories.
+const guide=included.includes('december')?readdirSync(join(bundle,'assets')).filter(f=>/^guide-[\w-]+\.js$/.test(f)):[]
+if(included.includes('december')&&guide.length!==1)throw Error('Expected one script for the list of stories')
 // So does the ending, with its own stylesheet.
 const rest=runsOn?pieces(join(bundle,'assets'),bundled.find(f=>f.endsWith('.js'))):undefined
 if(film&&bundled.some(f=>readFileSync(join(bundle,f),'utf8').includes('Look around')))throw Error('The film’s own script should have nothing of the ending in it')
@@ -70,7 +73,7 @@ if(film){
   if(!html.includes('name="film-rewind"')||names.join()!==included.join())throw Error('Check full release controls')
 }
 rmSync(site,{recursive:true,force:true})
-for(const file of [...bundled,...town.map(f=>'assets/'+f),...rest?Object.values(rest):[]])copy(bundle,file)
+for(const file of [...bundled,...[...town,...guide].map(f=>'assets/'+f),...rest?Object.values(rest):[]])copy(bundle,file)
 if(film)for(const file of pages)copy('public',file)
 for(const file of [
   'brand/aatf.webp','brand/favicon.png','brand/icon.png','brand/trendai.svg',
@@ -215,7 +218,8 @@ const manifest=JSON.stringify(cels)
 if(!/^[a-z0-9_./,"{}[\]:-]+$/i.test(manifest))throw Error('Unexpected film asset path')
 const page=html.replace('<script type="module"', `<meta name="film-cels" content='${manifest}'>
   <meta name="film-audio" content="./${scoreFile}">${town.map(f=>`
-  <meta name="film-town" content="./assets/${f}">`).join('')}${rest?`
+  <meta name="film-town" content="./assets/${f}">`).join('')}${guide.map(f=>`
+  <meta name="film-guide" content="./assets/${f}">`).join('')}${rest?`
   <meta name="film-months" content="./${rest.months}">
   <meta name="film-ending" content="./${rest.script}">
   <meta name="film-ending-style" content="./${rest.style}">`:''}

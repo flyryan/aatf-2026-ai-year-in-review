@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {clock,spoken,indexAt,months,stories,withParts,lasting,neighbour,notches,dots,place,speeds,faster,find,plain,wayBack} from '../src/overture/places.ts'
+import {called,losable,clock,spoken,indexAt,months,stories,withParts,lasting,neighbour,notches,dots,place,speeds,faster,find,plain,wayBack} from '../src/overture/places.ts'
 import {parts} from '../src/december/parts.ts'
 import {start,at} from '../src/december/timing.ts'
 import {duration,start as ending,landing,length as whole,at as station,stations} from '../src/ending/timing.ts'
@@ -61,6 +61,13 @@ test('another length moves everything, and a kept place stays inside the film',(
   assert.equal(place('1950',84,1901.6),undefined)
 })
 
+test('nothing in the controls knows a length, a month or a second by heart',()=>{
+  for(const file of ['src/overture/controls.ts','src/overture/guide/open.ts','src/overture/places.ts','src/december/parts.ts']){
+    const code=readFileSync(file,'utf8').replace(/\/\/.*$/gm,'')
+    assert.doesNotMatch(code,/2232|2309|37:12|1901|1951|1572|\b(37|38|50) min/,file)
+  }
+})
+
 test('the next story, and the one before',()=>{
   const list=[{at:0},{at:84},{at:95},{at:104}]
   assert.equal(neighbour(list,84,1).at,95)
@@ -98,6 +105,21 @@ test('one way back for a whole search',()=>{
   assert.equal(lost.after(1500),1230,'a new search')
   lost.played(10);assert.equal(lost.after(900),undefined,'nobody has lost the opening')
   lost.played(1950);assert.equal(lost.after(900),undefined)
+})
+
+test('a place in the closing or the making-of can be found again, by the name in the list',()=>{
+  const list=parts(0,duration,end),last=ending,until=losable(list,last),told=withParts(all,list),lost=wayBack(84,until)
+  const names=t=>called(told,t,last,()=>'December')
+  assert.equal(names(last-1),'December')
+  assert.equal(names(last+1),'The year turns to 2027')
+  for(const [id] of stations.slice(0,-1)){
+    const t=last+landing+station[id]+4
+    lost.played(t);assert.equal(lost.after(500),t,id);assert.equal(names(t),list.find(p=>Math.abs(p.at-t+4)<1e-6).name)
+  }
+  // The film's last seconds, and its end screen.
+  for(const t of [last+landing+station.dawn,whole]){lost.played(t);assert.equal(lost.after(500),undefined)}
+  // A release that ends with the year.
+  assert.equal(losable(parts(84,0,end),last-5),last-5)
 })
 
 test('speeds and times in words',()=>{

@@ -46,6 +46,10 @@ export const place=(x:number,size:number,from:number,to:number)=>
 // fetch again, because the browser keeps the files.
 const kept=new Map<number,ImageBitmap>()
 let wanted=-1,loading=false,rest=0
+// While somebody drags along the rail the film stands still, and they look at this picture. Then it
+// doesn't wait for the scenes that the film fetches meanwhile.
+let held=false
+const late=()=>busy()&&!held
 const pause=(ms:number)=>new Promise(go=>setTimeout(go,ms))
 // Decode away from the thread that draws the film. WebKit only does that for
 // an image element, and the others only for a file. The wrong one of the two
@@ -57,22 +61,22 @@ async function load(url:string,signal:AbortSignal){
     const stopped=new Promise<never>((_,end)=>{
       signal.onabort=()=>{image.removeAttribute('src');end(signal.reason)}
     })
-    image.fetchPriority='low'
+    image.fetchPriority=held?'high':'low'
     image.src=url
     await Promise.race([image.decode(),stopped])
     // The element may forget its pixels before the first draw. A bitmap won't.
     return createImageBitmap(image)
   }
-  const reply=await fetch(url,{signal,priority:'low'})
+  const reply=await fetch(url,{signal,priority:held?'high':'low'})
   if(!reply.ok)throw Error(url.slice(0,80)+' '+reply.status)
   return createImageBitmap(await reply.blob())
 }
-async function open(sheet:number){
+async function open(sheet:number,late:()=>boolean=busy){
   // Never compete with the film for the connection. If it needs a scene
   // while a sheet is on its way, the sheet lets go and asks again later.
   // Safari still finishes that one file, and then has it in its cache.
   const stop=new AbortController()
-  const watch=window.setInterval(()=>{if(busy())stop.abort()},80)
+  const watch=window.setInterval(()=>{if(late())stop.abort()},80)
   try{
     return await load(address(file(sheet)),stop.signal)
   }catch(error){
@@ -86,7 +90,7 @@ async function fetchWanted(arrived:()=>void){
   while(wanted>=0&&!kept.has(wanted)){
     const sheet=wanted
     try{
-      const picture=busy()?undefined:await open(sheet)
+      const picture=late()?undefined:await open(sheet,late)
       if(!picture){await pause(120);continue}
       kept.set(sheet,picture)
       const [oldest]=kept.keys()
@@ -101,14 +105,62 @@ async function fetchWanted(arrived:()=>void){
   loading=false
 }
 
-export function peek(){
+// The same pictures for a list of stories. One sheet after the other, each for all that lie on it,
+// and always after the film's own files. A sheet that isn't kept for the scrubber goes at once.
+type Wish={at:number,canvas:HTMLCanvasElement}
+const wishes=new Map<number,Wish[]>()
+let filling=false
+// After a stop of the graphics the list asks again for what it shows.
+emptied(()=>wishes.clear())
+// The last that were asked for come first: somebody has just scrolled there. After a leap to
+// another month (`leap`) a sheet from where they were lets go of the line at once.
+let leapt=0
+export function small(list:readonly Wish[],leap=false){
+  if(leap)leapt++
+  const lead=rewind?0:times.lead
+  // From the bottom up, so that the top row's sheet is the very first.
+  for(const wish of [...list].reverse()){
+    const {sheet}=pictureAt(wish.at+lead),all=[...wishes.get(sheet)??[],wish]
+    wishes.delete(sheet);wishes.set(sheet,all)
+  }
+  if(!filling)void fill(lead)
+}
+async function fill(lead:number){
+  filling=true
+  while(wishes.size){
+    const [sheet,list]=[...wishes].at(-1)!,then=leapt
+    try{
+      const here=kept.get(sheet),picture=here??(busy()?undefined:await open(sheet,()=>busy()||leapt!==then))
+      if(!picture){if(leapt===then)await pause(120);continue}
+      // More rows may have asked for it meanwhile.
+      const rows=wishes.get(sheet)??list
+      wishes.delete(sheet)
+      for(const {at,canvas} of rows){
+        // One in a picture of the film, so that none of them comes late.
+        await new Promise(requestAnimationFrame)
+        if(here&&!kept.has(sheet)){small([{at,canvas}]);continue}
+        const {cell}=pictureAt(at+lead),c=canvas.getContext('2d',{alpha:false,willReadFrequently:true})!
+        c.imageSmoothingQuality='high'
+        c.drawImage(picture,...corner(cell),width,height,0,0,canvas.width,canvas.height)
+        canvas.classList.add('there')
+      }
+      if(!here)picture.close()
+    }catch{
+      // The list works without them. Whoever scrolls on asks again.
+      wishes.delete(sheet)
+    }
+  }
+  filling=false
+}
+
+export function peek(what?:(t:number)=>{when:string,title:string}){
   const rail=document.getElementById('position') as HTMLInputElement
   const bar=document.getElementById('bar')!
-  const card=document.createElement('div'),canvas=document.createElement('canvas'),time=document.createElement('span')
+  const card=document.createElement('div'),canvas=document.createElement('canvas'),time=document.createElement('span'),title=document.createElement('p')
   card.id='peek';card.hidden=true
   card.setAttribute('aria-hidden','true')
   canvas.width=width;canvas.height=height
-  card.append(canvas,time)
+  card.append(title,canvas,time)
   bar.append(card)
   // Copied on the processor. The graphics card never has to hold a whole sheet.
   const c=canvas.getContext('2d',{alpha:false,willReadFrequently:true})!
@@ -133,15 +185,19 @@ export function peek(){
       }
     }else fetchWanted(()=>{if(!card.hidden)show(at,raised)})
     canvas.style.visibility=picture?'':'hidden'
-    if(time.textContent!==label(t))time.textContent=label(t)
+    const story=what?.(t),says=label(t)+(story?' · '+story.when:''),head=story?.title??''
+    if(time.textContent!==says)time.textContent=says
+    if(title.textContent!==head)title.textContent=head
     card.hidden=false
     card.classList.toggle('raised',raised)
     const line=box(),frame=bar.getBoundingClientRect(),edge=getComputedStyle(bar)
     const middle=centre(t,line),size=card.offsetWidth
-    const x=place(middle,size,frame.left+parseFloat(edge.paddingLeft),frame.right-parseFloat(edge.paddingRight))
+    const from=frame.left+parseFloat(edge.paddingLeft),to=frame.right-parseFloat(edge.paddingRight),x=place(middle,size,from,to)
     card.style.setProperty('--x',x-frame.left+'px')
     // Where the picture has to stop, the time goes on to the corner under it.
     card.style.setProperty('--time',place(middle,time.offsetWidth,x,x+size)-x+'px')
+    // A headline may be wider than the picture.
+    if(head)card.style.setProperty('--title',place(middle,title.offsetWidth,from,to)-x+'px')
     card.style.setProperty('--rail',frame.bottom-line.top+'px')
   }
   function hide(){card.hidden=true;wanted=-1}
@@ -154,7 +210,7 @@ export function peek(){
 
   rail.addEventListener('pointermove',e=>{
     // A menu can swallow the end of a press.
-    if(press&&!e.buttons)press=undefined
+    if(press&&!e.buttons){press=undefined;held=false}
     if(!press){if(e.pointerType!=='touch')hover(e);return}
     if(press.moved||Math.abs(e.clientX-press.x)<4)return
     // A tap only seeks. Once a finger drags, the picture rises clear of it.
@@ -165,6 +221,7 @@ export function peek(){
   rail.addEventListener('pointerdown',e=>{
     if(!e.isPrimary||e.button)return
     press={type:e.pointerType,x:e.clientX,moved:false}
+    held=true
     if(e.pointerType!=='mouse')hide()
   })
   rail.addEventListener('input',()=>{
@@ -172,7 +229,7 @@ export function peek(){
   })
   function lift(e:PointerEvent){
     if(!press||!e.isPrimary)return
-    press=undefined
+    press=undefined;held=false
     if(e.type==='pointerup'&&e.pointerType==='mouse'&&document.elementFromPoint(e.clientX,e.clientY)===rail)hover(e)
     else hide()
   }

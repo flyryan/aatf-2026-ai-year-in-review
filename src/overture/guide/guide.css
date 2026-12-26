@@ -1,0 +1,77 @@
+/* The list of the film. It grows out of the month's name in the bar and stands above it. */
+#guide{
+  --line:#fff7e326;
+  position:absolute;z-index:3;right:max(4vw,env(safe-area-inset-right));bottom:var(--clear);width:min(430px,100% - 8vw);
+  max-height:min(760px,100% - var(--clear) - var(--head,max(16px,env(safe-area-inset-top))));
+  display:flex;flex-direction:column;overflow:hidden;contain:content;overscroll-behavior:contain;
+  color:var(--ivory);background:var(--dusk);border-radius:6px;box-shadow:0 14px 48px #05131dbf,inset 0 0 0 1px var(--line);
+  scrollbar-color:#6d6a5e transparent;scrollbar-width:thin;outline:0;
+  animation:guide .22s cubic-bezier(.2,.7,.2,1)
+}
+@keyframes guide{from{opacity:0;transform:translateY(10px)}}
+#guide .head{display:flex;flex:none;align-items:center;gap:4px;padding:10px 8px 6px 14px;background:var(--dusk)}
+#guide input{flex:1;min-width:0;height:44px;padding:0 14px;border:1px solid #fff7e34d;border-radius:4px;color:inherit;background:#0f2733;font:500 16px/1 Work,sans-serif;cursor:text;caret-color:var(--honey);appearance:none;-webkit-appearance:none}
+#guide input::placeholder{color:#c3bca9;opacity:1}
+#guide input::-webkit-search-cancel-button{display:none}
+#guide :focus-visible{outline:3px solid var(--honey);outline-offset:-2px}
+#guide .index{display:grid;flex:none;grid-template-columns:repeat(7,1fr);padding:0 8px 6px;border-bottom:1px solid var(--line)}
+#guide .index button{border-radius:3px;font:600 14px/1 Jet,monospace}
+/* The longest word keeps off the edge on the narrowest phones. */
+@media(max-width:350px){#guide .index button:first-child{padding:0 0 0 6px;letter-spacing:-.04em;text-align:left}}
+#guide .index [aria-current]{color:var(--honey)}
+#guide .count:empty{display:none}
+#guide .count{flex:none;margin:0;padding:2px 16px 10px;border-bottom:1px solid var(--line);color:#d8cfbb;font:500 14px/1.4 Work,sans-serif}
+#guide.sifted .index{display:none}
+#guide .list{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 8px 8px;position:relative}
+#guide h3{margin:0;padding:18px 8px 6px;font:700 19px/1.2 Gotham,sans-serif}
+#guide .story{display:grid;grid-template-columns:112px 1fr;align-items:start;justify-items:stretch;gap:14px;width:100%;padding:8px;border-radius:4px;text-align:left}
+#guide .shot{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;border-radius:3px;background:#12303f}
+#guide canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity .2s}
+#guide canvas.there{opacity:1}
+#guide i{position:absolute;inset:auto 0 0;height:3px;background:var(--honey);transform:scaleX(0);transform-origin:0 0}
+#guide .words{display:grid;gap:4px;min-width:0}
+#guide .when{color:#d8cfbb;font:500 13px/1.3 Jet,monospace;font-variant-numeric:tabular-nums}
+#guide .long{white-space:nowrap}
+#guide .title{font:600 15px/1.34 Work,sans-serif;text-wrap:pretty}
+#guide .extra{color:#c3bca9;font:500 14px/1.4 Work,sans-serif}
+#guide .extra:empty{display:none}
+#guide .film{color:var(--honey)}
+#guide .story[aria-current]{background:#fff7e314}
+#guide .story[aria-current] .when{color:var(--honey)}
+#guide .story:not([aria-current]) i{display:none}
+#guide .none{padding:22px 8px;margin:0;font:500 16px/1.5 Work,sans-serif}
+#guide .foot{display:flex;flex:none;justify-content:space-between;gap:0 12px;padding:4px 16px;border-top:1px solid var(--line)}
+#guide .foot button{font:600 14px/1.3 Work,sans-serif;text-decoration:underline 1px;text-underline-offset:.3em;white-space:nowrap}
+@media(hover:hover){
+  #guide .story:hover{background:#fff7e31f}
+  #guide :is(.index,.foot,.head) button:hover{color:var(--honey)}
+}
+/* Without a mouse there is most likely no keyboard to speak of. "?" still opens the keys. */
+@media(hover:none){#guide .keyboard{display:none}}
+@media(max-width:699px) and (max-aspect-ratio:28/25){
+  #guide{right:8px;width:calc(100% - 16px);max-height:min(66dvh,100% - var(--clear) - max(12px,env(safe-area-inset-top)))}
+}
+/* Seven targets of 44px in a row on the smallest phones. */
+@media(max-width:345px){
+  #guide{right:4px;width:calc(100% - 8px)}
+  #guide .index{padding-inline:0}
+}
+/* On a phone held sideways all of it scrolls, and only the field stays. */
+@media(max-height:520px){
+  #guide{display:block;overflow:auto;contain:layout paint}
+  #guide .head{position:sticky;top:0;z-index:1;padding-block:8px}
+  #guide .list{overflow:visible}
+}
+#keys{width:min(94%,470px);max-height:90dvh;padding:26px 28px 20px;border:0;border-radius:6px;color:var(--ivory);background:var(--dusk);box-shadow:0 14px 48px #05131dbf,inset 0 0 0 1px #fff7e326;overflow:auto;overscroll-behavior:contain}
+#keys::backdrop{background:#071520a6}
+#keys h2{margin:0 50px 14px 0;font:700 22px/1.2 Gotham,sans-serif}
+#keys .shut{position:absolute;top:14px;right:14px}
+#keys dl{margin:0}
+#keys dl>div{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:38px}
+#keys dt{font:500 16px/1.35 Work,sans-serif}
+#keys dd{display:flex;flex:none;gap:4px 10px;margin:0}
+#keys dd span{display:flex;gap:4px}
+#keys kbd{min-width:30px;padding:6px 8px;border-radius:4px;background:#17394a;text-align:center;font:600 13px/1.2 Jet,monospace}
+@media(max-width:480px){#keys{padding-inline:20px}#keys dl>div{padding-block:4px}#keys dd:has(kbd+kbd){flex-direction:column}}
+#keys :focus-visible{outline:3px solid var(--honey);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){#guide{animation:none}}
