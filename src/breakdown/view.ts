@@ -6,7 +6,7 @@ import {decode} from '../overture/stream.ts'
 import {at,duration} from '../opus/cues.ts'
 import {ramp} from '../opus/clock.ts'
 import {Stage,onPage,type Parts,type View} from '../opus/stage.ts'
-import {Lens,type Look} from '../opus/lens.ts'
+import {Lens,range,type Look} from '../opus/lens.ts'
 import {type Paper} from '../opus/paper.ts'
 import {lots} from '../opus/town.ts'
 import {card,studio} from '../opus/film.ts'
@@ -336,7 +336,9 @@ class Room implements Town{
     this.mark(under)
     const look:Look={focus:mix(far,this.sharp,Math.min(1,up*5)),aperture:mix(.011,.05,up),widest:mix(.0026,.011,up),near:1.1,
       bloom:.55+.5*dark,colour:1.04,edge:.32,open,tint:new Vector3(1,1,1),reach:.42}
-    const v:View={eye,at,fov,roll:0,look,plate:95,wood:true,piece,dim:1-.93*dark,again:film}
+    const v:View={eye,at,fov,roll:0,look,plate:95,wood:true,piece,dim:1-.93*dark,again:film,
+      // On a phone the whole set only fits from very far away.
+      range:Math.max(range,far+130)}
     stage.render(v,count)
     if(this.set)this.set.root.visible=false
     this.read(v,dt,count)
@@ -440,7 +442,7 @@ class Room implements Town{
     const [,,x0,y0]=this.eyes.window(1),k=Math.tan(fov*Math.PI/360)
     const ahead=at.clone().sub(eye).normalize(),right=ahead.clone().cross(new Vector3(0,1,0)).normalize(),up=right.clone().cross(ahead)
     const X=(x+x0)/w*2-1,Y=1-(y+y0)/h*2
-    return new Raycaster(eye,ahead.addScaledVector(right,X*k*w/h).addScaledVector(up,Y*k).normalize(),.1,260)
+    return new Raycaster(eye,ahead.addScaledVector(right,X*k*w/h).addScaledVector(up,Y*k).normalize(),.1,Math.max(range,eye.distanceTo(at)+130))
   }
   // And the other way: where a place in the town is on the screen.
   private onscreen(p:Vector3):[number,number]{

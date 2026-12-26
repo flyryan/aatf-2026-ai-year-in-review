@@ -14,7 +14,7 @@ import {pencil,long} from './pencil.ts'
 import {nib,rows} from './words.ts'
 import {Downpour,Line,Someone} from './written.ts'
 import {running,writing} from './gait.ts'
-import {Lens,type Look} from './lens.ts'
+import {Lens,range,type Look} from './lens.ts'
 import {away,bump,ramp,snap,track} from './clock.ts'
 import {depot,leaves,poem,railAt,ride} from './berth.ts'
 import {Arrival,type Next} from './arrival.ts'
@@ -25,7 +25,9 @@ export type View={eye:Vector3,at:Vector3,fov:number,roll:number,look:Look,plate:
   arm?:{b:number,seat:Seat},
   // For the room. A piece of a larger picture: its size, then where the piece
   // is. Nothing but the paper. A second look at a moment already drawn.
-  piece?:[number,number,number,number,number,number],bare?:boolean,again?:boolean,dim?:number}
+  piece?:[number,number,number,number,number,number],bare?:boolean,again?:boolean,dim?:number,
+  // How far it sees, where that has to be further than in the film.
+  range?:number}
 // Every word of the poem can have a clock of its own, in the poem's beats, so
 // that it folds away and back up by itself. The film leaves them all out.
 export type Parts={
@@ -58,7 +60,7 @@ export const onPage=(row:number,x:number)=>new Vector3(verseAt.x+x*verseAt.z,.02
 export class Stage{
   readonly renderer:WebGLRenderer
   readonly scene=new Scene()
-  readonly camera=new PerspectiveCamera(30,1,.12,260)
+  readonly camera=new PerspectiveCamera(30,1,.12,range)
   readonly u:World
   readonly lens:Lens
   readonly plate:CanvasTexture
@@ -512,7 +514,7 @@ export class Stage{
     const {camera:c,renderer:r,scene}=this
     if(v.piece)c.setViewOffset(...v.piece)
     else{if(c.view)c.clearViewOffset();c.aspect=lens.stage.width/lens.stage.height}
-    c.fov=v.fov
+    c.fov=v.fov;c.far=lens.range=v.range??range
     c.position.copy(v.eye);c.up.set(Math.sin(v.roll),Math.cos(v.roll),0);c.lookAt(v.at)
     c.updateProjectionMatrix();c.updateMatrixWorld();if(!v.again)this.hang(v)
     // They run to the left and then away from us, always seen from the side.

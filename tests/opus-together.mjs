@@ -53,7 +53,7 @@ let taken=[]
 Stage.prototype.warm=function*(){}
 Stage.prototype.render=function(v){
   const {glider:{root:g}}=this,corner=v.arm&&[v.arm.b,...[[0,0],[1,0],[0,1]].flatMap(([x,y])=>v.arm.seat(x,y))]
-  taken.push({eye:[...v.eye],at:[...v.at],fov:v.fov,roll:v.roll,plate:v.plate,pencil:v.pencil,thread:v.thread,beat:v.beat,arm:corner,
+  taken.push({range:v.range,eye:[...v.eye],at:[...v.at],fov:v.fov,roll:v.roll,plate:v.plate,pencil:v.pencil,thread:v.thread,beat:v.beat,arm:corner,
     focus:v.look.focus,aperture:v.look.aperture,plane:g.visible&&[...g.position,...g.quaternion]})
   return this.canvas
 }
@@ -66,7 +66,7 @@ async function both(reduced=false){
   room.resize(w,h,1,{left:0,top:0,width:w,height:h});room.tool('set')
   const film=new Opus(new Canvas,art);film.resize(w,h);assert.ok(film.stage)
   let ms=performance.now()
-  const see=(stage,draw)=>{const {notes}=stage.plate.image;notes.length=0;taken=[];draw();return {painted:JSON.stringify(notes),view:taken[0]}}
+  const see=(stage,draw)=>{const {notes}=stage.plate.image;notes.length=0;taken=[];draw();const {range,...view}=taken[0];return {painted:JSON.stringify(notes),view}}
   return {
     room,
     film:b=>see(film.stage,()=>film.frameAt(b*.4,reduced)),
@@ -83,6 +83,19 @@ const same=({film,corner},beats)=>{
     assert.equal(c.painted,a.painted,'Skunky and his room at beat '+b)
   }
 }
+
+test('on an upright phone the whole set is within sight at any time',async()=>{
+  // Without motion the view is there at once.
+  const {room}=await both(true);let most=0,ms=performance.now()
+  room.resize(390,844,1,{left:0,top:0,width:390,height:844})
+  for(const b of span(0,140,10)){
+    room.play(()=>b);taken=[];room.draw(ms+=100)
+    const {range=260,eye,at}=taken[1],far=Math.hypot(...eye.map((v,i)=>v-at[i]));most=Math.max(most,far)
+    assert.ok(range>=far+100,'from '+far.toFixed()+' away only '+range+' are seen at beat '+b)
+  }
+  // Which is further than the film ever looks.
+  assert.ok(most>260,String(most))
+})
 
 test('in the making-of his eyes and his head follow the tree as in the film',async()=>{
   const pair=await both()
