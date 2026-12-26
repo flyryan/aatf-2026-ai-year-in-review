@@ -44,7 +44,8 @@ export function player(options:Options){
     play:'M6 4L20 12L6 20Z', pause:'M8 5V19 M16 5V19',
     sound:'M3 9H7L12 5V19L7 15H3Z M15.5 8.5Q19 12 15.5 15.5 M18 5Q25 12 18 19',
     mute:'M3 9H7L12 5V19L7 15H3Z M16 9L22 15 M16 15L22 9',
-    reduce:'M2 6H11 M4 12H8 M1 18H6 M22 12A6 6 0 1 1 10 12A6 6 0 1 1 22 12 M16 9V12L18 13',
+    // A ball that hops: what moves.
+    reduce:'M2 20C3 11 8.5 11 10 20C10.8 14.5 12.6 12.4 14.6 11.6 M21.5 8A3.5 3.5 0 1 1 14.5 8A3.5 3.5 0 1 1 21.5 8',
     expand:'M4 9V4H9 M15 4H20V9 M20 15V20H15 M9 20H4V15',
     shrink:'M9 4V9H4 M20 9H15V4 M15 20V15H20 M4 15H9V20',
     close:'M5 5L19 19 M5 19L19 5',
