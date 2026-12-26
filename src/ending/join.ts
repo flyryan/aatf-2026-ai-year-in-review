@@ -1,5 +1,5 @@
 import {start,landing,at,stations,ends,type Ends} from './timing.ts'
-import {scene,settle,streaming} from '../overture/stream.ts'
+import {fetched,scene,settle,streaming} from '../overture/stream.ts'
 import {rewind} from '../previously/timeline.ts'
 import times from '../previously/times.json' with {type:'json'}
 import {length as december} from '../december/timing.ts'
@@ -61,13 +61,17 @@ const sheet=(href:string)=>new Promise<void>((done,failed)=>{
   link.href=href;document.head.append(link)
 })
 let dressed:Promise<void>|undefined
+// The script and its styles come first and count afterwards, so that whoever presses while the film
+// waits can have them asked for again.
+const waiting=()=>document.getElementById('screen')?.getAttribute('aria-busy')==='true'
+const apart=(url:string)=>fetched(url,waiting).then(()=>import(/* @vite-ignore */ url) as Promise<Attach>)
 function fetchRest(){
   const style=tag('film-ending-style')
-  if(style)dressed??=sheet(style).catch(e=>{dressed=undefined;throw e})
+  if(style)dressed??=fetched(style,waiting).then(()=>sheet(style)).catch(e=>{dressed=undefined;throw e})
   // A module that failed stays failed at its address. A new visit asks anew.
   const script=tries?'?retry='+tries:''
   return attached??=Promise.all([import.meta.env.VITE_ENDING_LEFT_OUT?Promise.reject(Error('This film ends with December')):import.meta.env.VITE_ENDING_APART
-    ?import(/* @vite-ignore */ new URL(tag('film-ending')!,location.href).href+script) as Promise<Attach>
+    ?apart(new URL(tag('film-ending')!,location.href).href+script)
     :import('./attach.ts'),dressed]).then(([rest])=>rest).catch(e=>{attached=undefined;tries++;throw e})
 }
 

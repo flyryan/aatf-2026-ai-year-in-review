@@ -16,9 +16,9 @@ import {type Line,line} from '../world/line.ts'
 import {address} from '../../overture/stream.ts'
 import {upright} from '../shape.ts'
 
-const load=(path:string)=>{const im=new Image();im.src=address(path);return im.decode().then(()=>im)}
 const sat=(x:number)=>Math.max(0,Math.min(1,x))
 export const make:Make=kit=>{
+  const load=(path:string)=>kit.surely.picture(address(path))
   // Everything stands on a stage of its own, which has its place in the space that
   // `music` shares with the next two stations.
   const root=new T.Group(),group=new T.Group();root.add(group)
@@ -65,7 +65,7 @@ export const make:Make=kit=>{
   let list:number[][]|undefined,l:Layout|undefined,game:Game|undefined,screen:T.DataTexture|undefined,last=-9999,shape=0
   let dots:T.Mesh|undefined,wires:ReturnType<typeof strings>|undefined,bars:T.Mesh|undefined,scene:ReturnType<typeof world>|undefined,puffs:T.Mesh|undefined
   const lamps:T.Mesh[]=[],sent:T.Texture[]=[]
-  const art=Promise.all([load('june/engine.webp'),load('june/coach.webp'),load('july/waterfront.webp'),load('ending/music/skyline.webp'),strokes()])
+  const art=Promise.all([load('june/engine.webp'),load('june/coach.webp'),load('july/waterfront.webp'),load('ending/music/skyline.webp'),strokes(kit)])
   let pictures:Awaited<typeof art>|undefined,missing:unknown
   art.then(a=>{pictures=a},e=>{missing=e??Error('The pictures of the train are missing')})
   const drums=notes.filter(isDrum),tunes=notes.filter(n=>!isDrum(n)&&n.version===3)

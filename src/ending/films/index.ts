@@ -88,7 +88,7 @@ class Films implements Station{
   *prepare():Generator<Step>{
     const {kit,group}=this
     let art:Awaited<ReturnType<typeof writing>>|undefined,plates:Awaited<ReturnType<typeof pictures>>|undefined,failed:unknown
-    writing().then(a=>{art=a},e=>{failed=e??Error('writing')});pictures().then(a=>{plates=a},e=>{failed=e??Error('pictures')})
+    writing(kit).then(a=>{art=a},e=>{failed=e??Error('writing')});pictures(kit).then(a=>{plates=a},e=>{failed=e??Error('pictures')})
     while(!plates){if(failed)throw failed;yield 'wait'}
     yield* this.answer.prepare(kit.renderer,plates)
     this.screen=pane(kit,{picture:this.answer.at(kit.renderer,0,480,270),raw:true,w:at.w,h:at.h,height:at.at[1]})

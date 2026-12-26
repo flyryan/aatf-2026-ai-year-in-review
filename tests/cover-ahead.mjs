@@ -14,7 +14,7 @@ class Node extends EventTarget{
   async play(){this.paused=false}
 }
 const get=id=>elements.get(id)??elements.set(id,new Node()).get(id)
-const page=Object.assign(new Node(),{body:new Node(),hidden:false,fullscreenEnabled:false,getElementById:get,createElement:()=>new Node(),querySelectorAll:()=>[],
+const page=Object.assign(new Node(),{fonts:[],styleSheets:[],body:new Node(),hidden:false,fullscreenEnabled:false,getElementById:get,createElement:()=>new Node(),querySelectorAll:()=>[],
   querySelector:s=>s.includes('film-audio')?{content:'score.m4a'}:s.includes('film-cels')?{content:JSON.stringify(manifest)}:s==='.invitation'?get(s):null})
 Object.assign(globalThis,{document:page,location:{search:'',hash:''},devicePixelRatio:1,matchMedia:()=>Object.assign(new Node(),{matches:false}),
   window:Object.assign(new Node(),{document:page,navigator:{maxTouchPoints:0},setTimeout:f=>timers.push(f),clearTimeout(){}}),Audio:Node,HTMLButtonElement:Node,
@@ -53,4 +53,19 @@ test('the cover holds still while a later place is on its way, and is drawn agai
   for(let i=0;i<5;i++){get('screen').dispatchEvent(new Event('backdropready'));await turn()}
   assert.equal(drawn,0)
   come();await settled();await turn();assert.ok(drawn>0)
+})
+
+// The answer has fallen silent, without an error (tests/insist.mjs).
+test('Play or a jump during a wait asks a second time, a first jump or a pause does not',async()=>{
+  const asked=[],was=globalThis.fetch
+  globalThis.fetch=async url=>{asked.push(url);return new Promise(()=>{})}
+  try{
+    const {night}=await loadCels('month',['night']);night.decode=()=>new Promise(()=>{})
+    scene(50,[night])
+    const rail=get('position'),go=t=>{rail.value=String(t);rail.dispatchEvent(new Event('input'))}
+    // Play, a jump into the scene, and Pause.
+    get('play').onclick();go(51);get('play').onclick();await settled();assert.ok(night.src);assert.deepEqual(asked,[])
+    get('play').onclick();await settled();assert.equal(asked.length,1);assert.match(asked[0],/month\/night\.webp/)
+    for(let i=0;i<10;i++)get('play').onclick();go(52);await settled();assert.equal(asked.length,1)
+  }finally{globalThis.fetch=was}
 })

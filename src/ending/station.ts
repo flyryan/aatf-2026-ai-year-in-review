@@ -1,3 +1,4 @@
+import type {Surely} from './surely.ts'
 import type {Group,Texture,WebGLRenderer,PerspectiveCamera,Matrix4} from 'three'
 import type {Step} from '../overture/shaders.ts'
 import type {StationId} from './timing.ts'
@@ -68,6 +69,8 @@ export interface Station{
   dispose():void
 }
 export interface Kit{
+  // For whatever a place loads by itself. Lost on its way, it is asked for again.
+  readonly surely:Surely
   readonly renderer:WebGLRenderer
   readonly camera:PerspectiveCamera
   // A picture under public/ending/<lane>/, decoded and ready.

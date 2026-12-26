@@ -4,7 +4,8 @@ import {Night} from '../../astra/night.ts'
 import {Listening} from '../../astra/listen.ts'
 import {titles} from '../../astra/titles.ts'
 import {assets,safari,sheet,type Paints} from '../../overture/paint.ts'
-import {decode,loadCels} from '../../overture/stream.ts'
+import {loadCels} from '../../overture/stream.ts'
+import type {Kit} from '../station.ts'
 import {compile,proof,type Step,type View} from '../../overture/shaders.ts'
 import {Loan} from './light.ts'
 import {fill} from './fill.ts'
@@ -13,9 +14,9 @@ import {raise} from '../../december/raise.ts'
 const plates=['winter','facades','ornament'] as const
 type Plates=Record<typeof plates[number],HTMLImageElement>
 export interface Art{desk:Paints,city:Plates}
-export async function pictures():Promise<Art>{
+export async function pictures({surely}:Pick<Kit,'surely'>):Promise<Art>{
   const [desk,city]=await Promise.all([loadCels('overture',assets),loadCels('astra',plates)])
-  await Promise.all([...Object.values(desk),...Object.values(city)].map(decode))
+  await Promise.all([...Object.values(desk),...Object.values(city)].map(i=>surely.decode(i)))
   return {desk,city}
 }
 // Astra's film leaves the desk here. Its own code does the same.

@@ -3,6 +3,7 @@ import {tone} from '../world/glsl.ts'
 import {base,f} from '../swirl/glsl.ts'
 import {glowing} from '../swirl/lights.ts'
 import {address} from '../../overture/stream.ts'
+import type {Kit} from '../station.ts'
 import {swing} from './arrive.ts'
 import {type Layout,S,cues,drift,far,noseAt,pace,pitch,rail,staff,summit,track,water} from './place.ts'
 
@@ -141,8 +142,8 @@ void main(){
 }`
 
 export const kinds={stride:4}
-export async function strokes(){
-  const raw=new Int16Array(await (await fetch(address('ending/music/lines.bin'))).arrayBuffer())
+export async function strokes({surely}:Pick<Kit,'surely'>){
+  const raw=new Int16Array(await (await surely.file(address('ending/music/lines.bin'))).arrayBuffer())
   const list:number[][]=[]
   for(let i=0;i<raw.length;i+=6){
     const k=raw[i]/1000,row=[raw[i+1]/16,raw[i+2]/16,raw[i+3]/8000,raw[i+4]/256,raw[i+5]/255]

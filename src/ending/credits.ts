@@ -1,7 +1,8 @@
 import {WebGLRenderer,PerspectiveCamera,Scene,type Texture,CanvasTexture,Vector3,Matrix4,LinearFilter,Color,
   type Object3D,type Mesh,type Material,type BufferGeometry} from 'three'
 import {compile,proof,type Step} from '../overture/shaders.ts'
-import {loadCels,decode,lettered} from '../overture/stream.ts'
+import {loadCels,lettered} from '../overture/stream.ts'
+import {Surely} from './surely.ts'
 import {mix,sat} from '../stage/math.ts'
 import {Pace} from '../opus/pace.ts'
 import {stations,at,lasts,credits as end,type StationId} from './timing.ts'
@@ -32,6 +33,8 @@ interface Place{
   station?:Station
   steps?:Generator<Step>
   ready:boolean
+  // What it loads, for as long as it is there.
+  surely?:Surely
   // The size its art was last known to fit.
   fits?:string
   // How long it is seen before and after its own time. It says so when it is
@@ -96,8 +99,7 @@ export class Credits{
     this.hall=new Hall(this.lights,this.air);this.dust=new Dust(this.lights,this.air)
     this.scene.add(this.hall.group,this.dust.points)
     this.camera.layers.enable(1);this.probe.layers.enableAll()
-    this.kit={renderer:r,camera:this.camera,lights:this.lights,air:this.air,
-      picture:path=>this.picture(path),texture:(path,o)=>this.texture(path,o),send:(image,o)=>send(r,image,o),
+    this.kit={renderer:r,camera:this.camera,lights:this.lights,air:this.air,...this.loads(new Surely()),send:(image,o)=>send(r,image,o),
       mirror:{picture:this.hall.target.texture,depth:this.hall.target.depthTexture!,from:this.hall.from,wanted:false},film:(s,w,h)=>this.film(s,w,h)}
     const m=new Matrix4()
     this.places=[...ids,...only&&!ids.includes(only)?[only]:[]].map(id=>{
@@ -107,15 +109,18 @@ export class Credits{
     })
     this.opening=this.hang()
   }
-  private async picture(path:string){
+  private loads(surely:Surely):Pick<Kit,'surely'|'picture'|'texture'>{
+    return {surely,picture:path=>this.picture(path,surely),texture:(path,o)=>this.texture(path,surely,o)}
+  }
+  private async picture(path:string,surely:Surely){
     const cut=path.lastIndexOf('/'),dot=path.lastIndexOf('.'),name=path.slice(cut+1,dot)
     const found=await loadCels(path.slice(0,cut),[name],path.slice(dot+1) as 'webp')
-    await decode(found[name])
+    await surely.decode(found[name])
     return found[name]
   }
-  private *texture(path:string,o?:SendOptions):Generator<Step,Texture>{
+  private *texture(path:string,surely:Surely,o?:SendOptions):Generator<Step,Texture>{
     let image:HTMLImageElement|undefined,failed:unknown
-    this.picture(path).then(i=>{image=i},e=>{failed=e??Error(path)})
+    this.picture(path,surely).then(i=>{image=i},e=>{failed=e??Error(path)})
     while(!image){if(failed)throw failed;yield 'wait'}
     return yield* send(this.renderer,image,o)
   }
@@ -166,11 +171,13 @@ export class Credits{
       load().then(m=>{make=m.make;over=true},e=>{console.error('Station '+p.id,e);over=true})
       while(!over)yield 'wait'
     }
+    p.surely?.close()
+    const kit={...this.kit,...this.loads(p.surely=new Surely())}
     for(const one of p===this.guest?[make]:[make,standin(p.id)]){
       if(!one)continue
       let s:Station|undefined
       try{
-        s=one(this.kit);p.early=s.early;p.late=s.late;yield 'work'
+        s=one(kit);p.early=s.early;p.late=s.late;yield 'work'
         yield* s.prepare()
         s.group.matrixAutoUpdate=false;s.group.matrix.copy(p.matrix)
         lift(s.group)
@@ -195,7 +202,8 @@ export class Credits{
     return this.places.filter(p=>{const [a,b]=this.span(p);return time>a-lead&&time<b+2}).sort((a,b)=>now(a)-now(b))
   }
   private drop(p:Place){
-    p.steps?.return(undefined as never);p.steps=p.fits=undefined;p.ready=false
+    p.surely?.close()
+    p.steps?.return(undefined as never);p.steps=p.fits=p.surely=undefined;p.ready=false
     if(!p.station)return
     this.scene.remove(p.station.group);p.station.dispose();p.station=undefined
     for(const [id,l] of this.links)if(id===p.id||ids[ids.indexOf(id)+1]===p.id){this.scene.remove(l.root);l.dispose();this.links.delete(id)}
@@ -215,21 +223,29 @@ export class Credits{
     const wanted=this.wanted(time)
     // One that turns out to be seen a little later than expected is kept.
     if(!this.master)for(const p of this.places)if((p.station||p.steps)&&!wanted.includes(p)&&!(time<at[p.id]&&time>at[p.id]-over-lead))this.drop(p)
-    for(const p of wanted)if(!p.ready){
-      // Built, but does its art fit this shape? That is the step after the last one.
-      const next=this.next(p)
-      if(next)return next
-    }else if(!this.fits(p)){
+    for(const p of wanted){
+      const step=this.further(this.asks=p,time)
+      if(step)return step
+    }
+  }
+  private further(p:Place,time:number):Step|undefined{
+    // Built, but does its art fit this shape? That is the step after the last one.
+    if(!p.ready)return this.next(p)
+    if(!this.fits(p)){
       const {width:w,height:h}=this.canvas,left=p.station!.turn!(w,h)
       if(left)return left
       p.fits=w+'x'+h
       // Now it can say what else it needs.
-      if(p.station!.step)return 'work'
-    }else{
-      const [now,next]=this.low?this.stills(time):[time,time],more=p.station!.step?.(now-at[p.id],next-at[p.id],!!this.master)
-      if(more)return more
+      return p.station!.step&&'work'
     }
+    const [now,next]=this.low?this.stills(time):[time,time]
+    return p.station!.step?.(now-at[p.id],next-at[p.id],!!this.master)
   }
+  // The place that the last step was for. It may have been built long ago and only now need more.
+  private asks?:Place
+  // Was something for it lost on its way?
+  get missing(){return !!this.asks?.surely?.missing}
+  again(time:number){for(const p of this.wanted(time))p.surely?.again()}
   private fits(p:Place){return !p.station?.turn||p.fits===this.canvas.width+'x'+this.canvas.height}
   private stands(p:Place,time:number){return p.ready&&this.fits(p)&&(p.station!.whole?.(time-at[p.id])??true)}
   // Whether everything stands that this moment shows. Nothing helps a lost card. While the

@@ -15,13 +15,13 @@ const canvas=()=>{
 }
 Object.assign(globalThis,{window:globalThis,innerWidth:1280,innerHeight:720,
   Path2D:class{ellipse(){} moveTo(){} lineTo(){} bezierCurveTo(){} quadraticCurveTo(){} closePath(){} arc(){} rect(){} addPath(){}},
-  createImageBitmap:async()=>({close(){}}),document:{baseURI:'http://film/',createElement:canvas,querySelector:()=>null,fonts:{load:async()=>[]}},
+  createImageBitmap:async()=>({close(){}}),document:{getElementById:()=>null,baseURI:'http://film/',createElement:canvas,querySelector:()=>null,fonts:{load:async()=>[]}},
   Image:class{naturalWidth=64;naturalHeight=32;decode(){return Promise.resolve()}},
-  fetch:async()=>({arrayBuffer:async()=>lines.buffer.slice(lines.byteOffset,lines.byteOffset+lines.byteLength)})})
+  fetch:async()=>new Response(lines)})
 const server=await createServer({server:{middlewareMode:true,hmr:false,watch:{ignored:['**']}},appType:'custom',optimizeDeps:{noDiscovery:true,include:[]},logLevel:'error'})
 test.after(()=>server.close())
 const load=p=>server.ssrLoadModule(p)
-const T=await load('three'),{air}=await load('/src/ending/world/air.ts'),{openingFlow}=await load('/src/september/flow-map.ts'),{flowTable}=await load('/src/ending/year/swirl.ts')
+const T=await load('three'),{air}=await load('/src/ending/world/air.ts'),{openingFlow}=await load('/src/september/flow-map.ts'),{flowTable}=await load('/src/ending/year/swirl.ts'),{Surely}=await load('/src/ending/surely.ts')
 const made=[]
 const kit=()=>{
   const nothing=new Proxy({},{get:()=>()=>0})
@@ -36,7 +36,7 @@ const kit=()=>{
     }finally{if(!sent)t.dispose()}
   }
   return {renderer:{initTexture(){},domElement:{width:1753,height:1315},state:{bindTexture(){}},properties:{get:()=>({})},getContext:()=>nothing,capabilities:{getMaxAnisotropy:()=>8}},camera:new T.PerspectiveCamera(),
-    air:air(),lights:{uniforms:{},spark(){},add(){},pane(){}},mirror:{picture:null,depth:null,from:new T.Matrix4(),wanted:false},
+    air:air(),surely:new Surely(),lights:{uniforms:{},spark(){},add(){},pane(){}},mirror:{picture:null,depth:null,from:new T.Matrix4(),wanted:false},
     send,texture:send}
 }
 const {lasts}=await load('/src/ending/timing.ts'),shapes=[[1753,1315],[2560,1080],[603,1311],[1032,1376]]

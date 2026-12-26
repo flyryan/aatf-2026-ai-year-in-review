@@ -37,15 +37,8 @@ vec3 coverInk(float i,vec2 q,float lod){
 // for a file. Then the card gets it in pieces, one a step.
 type Whole=HTMLImageElement|ImageBitmap
 const how={premultiplyAlpha:'none',colorSpaceConversion:'none'} as const
-async function open(url:string):Promise<Whole>{
-  if(navigator.vendor.startsWith('Apple')){
-    const image=new Image();image.src=url
-    await image.decode()
-    return image
-  }
-  const reply=await fetch(url)
-  if(!reply.ok)throw Error(url.slice(0,80)+' '+reply.status)
-  return createImageBitmap(await reply.blob(),how)
+async function open({surely}:Kit,url:string):Promise<Whole>{
+  return navigator.vendor.startsWith('Apple')?surely.picture(url):createImageBitmap(await surely.file(url),how)
 }
 function* pieces(whole:Whole,w:number,h:number,rows:number,put:(piece:ImageBitmap,y:number,n:number)=>void):Generator<Step>{
   try{
@@ -92,7 +85,7 @@ export class Pages{
     }
     // Two on their way, so that decoding never waits for the line.
     const coming=files.map(()=>undefined as Promise<Whole>|undefined)
-    const ask=(i:number)=>{if(i<files.length)coming[i]??=open(address(files[i]))}
+    const ask=(i:number)=>{if(i<files.length)coming[i]??=open(kit,address(files[i]))}
     for(let i=0;i<files.length;i++){
       ask(i);ask(i+1)
       let image:Whole|undefined,failed:unknown
@@ -106,10 +99,10 @@ export class Pages{
       })
     }
     for(const one of own){r.state.bindTexture(flat,one);gl.generateMipmap(flat);yield 'work'}
-    yield* this.loadNear(r,gl)
+    yield* this.loadNear(kit,r,gl)
   }
   // The six covers one stands in front of, in colour and larger.
-  private *loadNear(r:WebGLRenderer,gl:WebGL2RenderingContext):Generator<Step>{
+  private *loadNear(kit:Kit,r:WebGLRenderer,gl:WebGL2RenderingContext):Generator<Step>{
     const own=gl.createTexture()!,t=this.close
     this.mine.push(()=>gl.deleteTexture(own))
     ;(r.properties.get(t) as {__webglTexture:WebGLTexture}).__webglTexture=own
@@ -118,7 +111,7 @@ export class Pages{
     bind()
     gl.texStorage3D(gl.TEXTURE_2D_ARRAY,6,gl.RGBA8,near.w,near.h,near.count)
     for(const [k,v] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D_ARRAY,k,v)
-    const coming=Array.from({length:near.count},(_,i)=>open(address('ending/year/near'+i+'.avif')))
+    const coming=Array.from({length:near.count},(_,i)=>open(kit,address('ending/year/near'+i+'.avif')))
     for(const [i,one] of coming.entries()){
       let image:Whole|undefined,failed:unknown
       one.then(p=>{image=p},e=>{failed=e??Error('near'+i)})

@@ -3,9 +3,10 @@ import times from '../previously/times.json' with {type:'json'}
 import cues from '../../art/ending/landing/cues.json' with {type:'json'}
 import {start,landing,duration,ends,at,stations,type StationId} from './timing.ts'
 import type {LandingFilm,LandingKit,Make,MakeLanding,Station,Step} from './station.ts'
-import {loadCels,decode} from '../overture/stream.ts'
+import {loadCels} from '../overture/stream.ts'
 import {Credits,type Visit} from './credits.ts'
 import {begin,some} from './steps.ts'
+import {Surely} from './surely.ts'
 import {afresh,again,emptied,redraw,waiting} from '../overture/kept.ts'
 import './sheet.css'
 
@@ -13,10 +14,10 @@ import './sheet.css'
 const shrunk='small' in cues?Number(cues.small):3.4
 const master=typeof location!=='undefined'&&new URLSearchParams(location.search).has('capture')
 const found=import.meta.glob<{make:MakeLanding}>('./landing/index.ts')
-const picture=async(path:string)=>{
+const picture=(surely:Surely)=>async(path:string)=>{
   const cut=path.lastIndexOf('/'),dot=path.lastIndexOf('.'),name=path.slice(cut+1,dot)
   const cel=await loadCels(path.slice(0,cut),[name],path.slice(dot+1) as 'webp')
-  await decode(cel[name])
+  await surely.decode(cel[name])
   return cel[name]
 }
 // A canvas of the ending lies exactly on the film's own, and lets every touch
@@ -38,6 +39,8 @@ export class Ending{
   private first?:LandingFilm
   private warming?:Generator<Step>
   private making=false
+  // What the landing loads.
+  private surely?:Surely
   private opening?:Promise<void>
   private credits?:Credits
   // They got no graphics, and will ask again.
@@ -117,7 +120,7 @@ export class Ending{
     const load=found['./landing/index.ts']
     if(load)return this.opening=load().then(({make})=>{
       this.page.width=this.w;this.page.height=this.h
-      const kit:LandingKit={canvas:this.page,picture,film:this.film,alone:this.until==='landing'}
+      const kit:LandingKit={canvas:this.page,picture:picture(this.surely=new Surely()),film:this.film,alone:this.until==='landing'}
       this.first=make(kit);this.first.resize(this.w,this.h);this.warming=this.first.prepare(Math.max(0,this.last-start))
       this.tell(0,this.first.says)
     },e=>console.error('Landing',e))
@@ -175,6 +178,9 @@ export class Ending{
   private there(){return this.stands(this.last)}
   // The player holds the film until a moment stands, or until nobody wants it any more.
   async arrive(when:()=>number|undefined){
+    // What was lost on its way is asked for again now.
+    const from=when()
+    if(from!==undefined)if(from-start<this.lands)this.surely?.again();else this.credits?.again(from-start-landing)
     for(let t=when();t!==undefined&&!this.stands(t);t=when()){
       this.last=t;await this.hurry()
       await new Promise(go=>setTimeout(go,4))
@@ -193,6 +199,8 @@ export class Ending{
         else if(!this.first)await this.open(),step=this.first&&'work'
         else if(this.warming){const next=this.warming.next();if(next.done)this.warming=undefined;step=next.done?'work':next.value}
         else step=this.first.step?.(Math.min(t,this.over))
+        // Lost once more. The player says so, and the next press asks again.
+        if(step==='wait'&&(t<this.lands?this.surely?.missing:this.credits?.missing))throw Error('Not all of the ending has come')
         // It can't be built. Somebody has been told already.
         if(!step&&!this.there()){this.broken.add(this.part(t));again(()=>this.broken.clear());return}
         if(step==='wait'||performance.now()-since>8){await new Promise(go=>setTimeout(go,step==='wait'?4:0));since=performance.now()}
@@ -249,7 +257,7 @@ export class Ending{
     redraw()
   }
   private release(){
-    this.close()
+    this.close();this.surely?.close();this.surely=undefined
     this.first?.dispose();this.first=this.warming=this.opening=undefined;this.making=false
   }
   // Played again from the very start: the opening needs neither the ending's

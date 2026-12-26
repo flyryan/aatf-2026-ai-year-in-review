@@ -28,6 +28,8 @@ const sources=new WeakMap<HTMLImageElement,string>()
 const alternatives=new WeakMap<HTMLImageElement,string>()
 const requests=new WeakMap<HTMLImageElement,Promise<void>>()
 const failed=new WeakSet<HTMLImageElement>()
+// The pictures that a scene is waiting for at this moment.
+const missing=new Set<HTMLImageElement>()
 let retry=0
 const anew=(src:string)=>src+(src.includes('?')?'&':'?')+'retry='+ ++retry
 // Chrome throws away what decode() unpacks before a canvas can draw it. There the art only
@@ -36,6 +38,11 @@ const arrived=(image:HTMLImageElement)=>google&&streaming?new Promise<void>((go,
   if(image.complete)return image.naturalWidth?go():stop()
   image.addEventListener('load',()=>go(),{once:true});image.addEventListener('error',stop,{once:true})
 }):image.decode()
+// Another address in the meantime means that a second request was faster (insist).
+function either(image:HTMLImageElement):Promise<void>{
+  const from=image.src
+  return arrived(image).catch(e=>{if(image.src===from)throw e;return either(image)})
+}
 export function decode(image:HTMLImageElement){
   let task=requests.get(image)
   if(!task){
@@ -45,19 +52,111 @@ export function decode(image:HTMLImageElement){
     if(!image.src)image.src=src
     else if(streaming&&(failed.has(image)||(image.complete&&!image.naturalWidth)))image.src=anew(src)
     const fallback=alternatives.get(image)
-    task=arrived(image)
+    missing.add(image)
+    task=either(image)
     if(fallback)task=task.catch(()=>{
       // A browser without an AVIF decoder can still use the WebP master.
       // Any later retry should target the compatible encoding directly.
       alternatives.delete(image)
       sources.set(image,fallback)
       image.src=fallback
-      return arrived(image)
+      return either(image)
     })
     requests.set(image,task)
-    task.catch(()=>{failed.add(image);requests.delete(image)})
+    task.then(()=>{missing.delete(image)},()=>{missing.delete(image);failed.add(image);requests.delete(image)})
   }
   return task
+}
+// A picture of nobody else's, from its own address. decode() asks for it.
+export function single(url:string){const image=new Image();sources.set(image,url);return image}
+
+// An answer can fall silent without an error, and then the film would wait for good. How long
+// is too long nobody can say, but whoever presses Play or jumps meanwhile has waited enough
+// (player.ts). On a slow line that is only impatience, and everything twice would make it slower
+// still. So a short question goes out first. If that is answered and what is missing has not moved,
+// its request has fallen silent, and it is asked for once more. The question waits its turn like a
+// picture, or it would overtake those that are only slow. It has an address of its own, or Chrome
+// would throw away what it has kept of the file.
+// Whoever presses again has it asked anew, one at a time: only a new request makes Chrome look
+// whether a connection is still alive. If it isn't, Chrome opens another one and repeats everything.
+const presses=new Set<()=>void>()
+// Chrome only looks after ten seconds of silence, so a question that is younger is left alone.
+async function there(url:string,signal:AbortSignal){
+  for(;;){
+    const ask=new AbortController(),end=()=>ask.abort(),from=performance.now()
+    let renewed=false
+    const renew=()=>{if(performance.now()-from>=10000){renewed=true;end()}}
+    presses.add(renew);signal.addEventListener('abort',end)
+    try{return await fetch(url+(url.includes('?')?'&':'?')+'there',{method:'HEAD',cache:'no-store',priority:'low',signal:ask.signal})}
+    catch(e){if(!renewed||signal.aborted)throw e}
+    finally{presses.delete(renew);signal.removeEventListener('abort',end)}
+  }
+}
+// The second request for a picture goes behind everything else on the line, so it only gets what
+// is left over. Safari doesn't know that way and asks for no picture twice.
+const spare=(url:string,signal:AbortSignal)=>new Promise<unknown>((done,fail)=>{
+  const link=document.createElement('link')
+  if(!link.relList.supports('prefetch'))return fail()
+  link.rel='prefetch';link.as='image';link.href=url
+  link.onload=done;link.onerror=fail
+  signal.addEventListener('abort',()=>{link.remove();fail()})
+  document.head.append(link)
+})
+let asking=false
+// Whoever presses while the film waits: scripts, typefaces and pictures.
+export function insist(){
+  for(const tell of [...presses])tell()
+  void typefaces();void pictures()
+}
+async function pictures(){
+  if(asking)return
+  asking=true
+  // One picture after the other, however often somebody presses. A picture tells its size as soon
+  // as it begins to come.
+  for(const image of missing){
+    const from=image.src,src=sources.get(image)!,stop=new AbortController()
+    requests.get(image)!.catch(()=>{}).then(()=>stop.abort())
+    try{
+      await there(src,stop.signal)
+      if(image.naturalWidth)continue
+      const again=anew(src)
+      await spare(again,stop.signal)
+      // The answer that is there first counts. This one is in the browser's store now.
+      if(missing.has(image)&&image.src===from)image.src=again
+    }catch{/* The first request goes on, and the next press asks again. */}
+  }
+  asking=false
+}
+// A script that runs later from its own address, and is only fetched here. Piece by piece, because
+// taking three megabytes at once would hold up a picture, and to see whether it still moves.
+// Whoever needs the file itself gets the pieces, and hears what kind it is.
+export async function fetched(url:string,waiting:()=>boolean,into?:Uint8Array[]){
+  for(let fresh=false;;){
+    const stop=new AbortController()
+    let alive=false,silent=false,asking=false
+    const press=()=>{
+      if(!waiting()||asking)return
+      asking=true;alive=false
+      there(url,stop.signal).then(()=>{
+        asking=false
+        if(!alive&&!fresh){silent=true;stop.abort()}
+      },()=>{asking=false})
+    }
+    presses.add(press)
+    try{
+      const reply=await fetch(url,{priority:waiting()?'high':'low',cache:fresh?'reload':'default',signal:stop.signal})
+      if(!reply.ok)throw Error('Didn’t come: '+url)
+      const pieces=reply.body!.getReader()
+      if(into)into.length=0
+      for(let next;!(next=await pieces.read()).done;){alive=true;fresh=false;into?.push(next.value)}
+      return reply.headers.get('content-type')??''
+    }catch(e){
+      if(!silent)throw e
+      fresh=true
+      // The old request has to be gone from the browser's store before the new one writes there.
+      await new Promise(go=>setTimeout(go,60))
+    }finally{presses.delete(press)}
+  }
 }
 
 // Register stable image objects. Later shots often reuse a plate from a
@@ -222,7 +321,7 @@ export function retype(away:()=>boolean){
 // The question has an address of its own, or Chrome would throw away what it has kept of the file.
 const overdue=new Set<string>()
 let question:AbortController|undefined,asked=0,fetching=false
-export async function insist(){
+async function typefaces(){
   const missing=rules('loading')
   if([...overdue].some(url=>!missing.some(r=>r.url===url)))overdue.clear()
   const again=missing.filter(r=>overdue.has(r.url))
