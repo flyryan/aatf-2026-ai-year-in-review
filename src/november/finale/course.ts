@@ -43,7 +43,12 @@ export function viewOfCourse(t:number){
     const p:Point=[(u-x)*s,(near*co-away*si)*s]
     return {p,s}
   }
-  const pt=(u:number,v:number,d:number)=>project(u,v,d).p
+  // The same without the scale. Thousands of corners a picture ask for nothing else.
+  function pt(u:number,v:number,d:number):Point{
+    const near=height-v,away=d-z
+    const s=f/Math.max(.116,away*co+near*si)
+    return [(u-x)*s,(near*co-away*si)*s]
+  }
   return {x,height,z,pt,project,b,f,pitch}
 }
 type View=ReturnType<typeof viewOfCourse>
@@ -295,34 +300,49 @@ export function neck(z:number,side:number){
   const rough=.15*Math.sin(z*1.9+side*1.7)+.08*Math.sin(z*4.7+side*2.9)+.045*Math.sin(z*10.3-side)
   return side*(2.27+3.3*(1-ease(-1.4,2.7,z))+rough)
 }
-function blades(c:C,v:View,x:number,z:number,h:number,seed:number,t:number,lean=0){
+// Grass, stones and the edge of the neck stay the same all through the shot. Only the camera
+// moves, and the wind. So whatever comes from `rand` or `neck` is worked out once.
+type Tuft={x:number,z:number,h:number,seed:number,blades:{bend:number,high:number,low:number,ink:string}[]}
+const tuft=(z:number,x:number,h:number,seed:number,lean:number):Tuft=>({x,z,h,seed,blades:Array.from({length:5},(_,j)=>({
+  bend:(j-2)*.4+(rand(seed+j)-.5)*.5+lean,high:.62+.5*rand(seed*3+j),low:.02+.12*rand(seed*5+j),
+  ink:['#2f4a24','#56712f','#7f9438','#a9ad4c','#4a6429'][(j+Math.floor(rand(seed)*5))%5]}))})
+function blades(c:C,v:View,{x,z,h,blades}:Tuft,t:number){
   const {p:[u,y],s}=v.project(x,0,z)
   if(h*s<1.2)return
-  const top=v.pt(x,h,z)[1]-y,n=5
-  for(let j=0;j<n;j++){
-    const a=(j-(n-1)/2)*.4+(rand(seed+j)-.5)*.5+lean+.09*Math.sin(t*1.7+x*2+z+j)
-    const g=(.62+.5*rand(seed*3+j)),r=h*s,low=y+r*(.02+.12*rand(seed*5+j))
+  const top=v.pt(x,h,z)[1]-y,r=h*s
+  for(let j=0;j<5;j++){
+    const {bend,high:g,low:foot,ink}=blades[j],a=bend+.09*Math.sin(t*1.7+x*2+z+j),low=y+r*foot
     c.beginPath();c.moveTo(u+(j-2)*r*.1-r*.045,low)
     c.quadraticCurveTo(u+(j-2)*r*.12+a*r*.2,y+top*g*.6,u+(j-2)*r*.12+a*r*.72,y+top*g)
     c.quadraticCurveTo(u+(j-2)*r*.12+a*r*.3+r*.06,y+top*g*.5,u+(j-2)*r*.1+r*.05,low)
-    c.fillStyle=['#2f4a24','#56712f','#7f9438','#a9ad4c','#4a6429'][(j+Math.floor(rand(seed)*5))%5]
+    c.fillStyle=ink
     c.fill()
   }
 }
+// The edge of the neck at one place: how far out, and how its shadow wavers there.
+const brink=(z:number,d:number)=>({z,x:neck(z,d),out:1+.17*Math.sin(z*3.7+d),low:1+.25*Math.sin(z*7.9)})
+type Brink=ReturnType<typeof brink>
+const brinks:Record<number,Map<number,Brink>>={[-1]:new Map(),1:new Map()}
 function outline(v:View,near:number,last:number,left=0,right=0,y=0,ahead=0){
   const side=(d:number,out:number)=>{
-    const p:Point[]=[]
+    const p:Point[]=[],known=brinks[d]
     // Keep every bend on the same ground as the near end moves up.
-    for(let z=near-ahead,i=Math.floor(z/.09)+1;z<last;z=.09*i++)p.push(v.pt(neck(z,d)+d*out*(1+.17*Math.sin(z*3.7+d)),y*(1+.25*Math.sin(z*7.9)),z+ahead))
+    let e=brink(near-ahead,d)
+    for(let i=Math.floor(e.z/.09)+1;e.z<last;i++){
+      p.push(v.pt(e.x+d*out*e.out,y*e.low,e.z+ahead))
+      let next=known.get(i)
+      if(!next)known.set(i,next=brink(.09*i,d))
+      e=next
+    }
     return p
   }
   return [...side(-1,left),...side(1,right).reverse()]
 }
 const ends=(v:View)=>{
-  const near=Math.max(-3.2,v.z-(v.height*Math.sin(v.pitch)-.13)/Math.max(.002,Math.cos(v.pitch)))
+  const near=Math.max(nearby,v.z-(v.height*Math.sin(v.pitch)-.13)/Math.max(.002,Math.cos(v.pitch)))
   // The line where the neck climbs on to the painted top.
   const rim=v.z+(millZ-v.z)*v.height/(v.height+.86)
-  return {near,rim,last:11}
+  return {near,rim,last:distant}
 }
 function shade(c:C,v:View){
   // The land darkens the water beside it, furthest away from the sun.
@@ -342,18 +362,40 @@ export function layer(old:C|undefined,c:C){
 }
 // Kept from frame to frame, and only while the course is on the screen.
 export const sheets:{meadow?:C,tube?:C}={}
+const step=.11,stones=new Map<number,ReturnType<typeof carved>>()
+function carved(i:number,d:number,j:number){
+  const n=Math.floor(i/3)*7+j*5+d,u=(i%3+3)%3/3,m=i*5+j*3+d
+  const jut=mix(rand(n),rand(n+7),u*u),drop=mix(rand(n+2),rand(n+9),u)
+  return {x:neck(i*step,d)+d*j*(.09+.09*jut),y:-j*(.08+.07*drop),z:i*step,crack:rand(m)>.52,lit:rand(m+2)>.4}
+}
+function stone(i:number,d:number,j:number){
+  const key=i*6+j*2+(d>0?1:0)
+  let s=stones.get(key)
+  if(!s)stones.set(key,s=carved(i,d,j))
+  return s
+}
+// Turf overhangs the edge, and creeps up to the foot of the boards. The furthest comes first.
+const tufts:{i:number,tuft:Tuft}[]=[],nearby=-3.2,distant=11
+function turf(){
+  if(tufts.length)return tufts
+  for(const d of [-1,1])for(let i=Math.ceil(nearby/.085);i*.085<distant-.3;i++){
+    const z=i*.085,seed=i*7+d*3
+    tufts.push({i,tuft:tuft(z,neck(z,d)-d*(.02+.1*rand(seed)),.11+.12*rand(seed+1),seed,d*.45)})
+    if(i%2===0){
+      const w=Math.abs(neck(z,d))
+      tufts.push({i,tuft:tuft(z,d*mix(1.75,w,rand(seed+4)**1.3),.085+.09*rand(seed+2),seed+5,0)})
+    }
+  }
+  return tufts.sort((a,b)=>b.tuft.z-a.tuft.z)
+}
 function land(c:C,v:View,b:Frame,t:number,p:Shore){
   const {near,rim,last}=ends(v)
   // One meadow becomes the other beyond the rim.
   const fade=(z:number)=>1-ease(Math.min(rim+.05,last-.5),last,z)
   const top=outline(v,near,last)
   // Broken ledges of the same stone show under the turf.
-  const step=.11,first=Math.floor(near/step)-2,stop=Math.min(rim,last)
-  const ledge=(i:number,d:number,j:number):Point=>{
-    const n=Math.floor(i/3)*7+j*5+d,u=(i%3+3)%3/3
-    const jut=mix(rand(n),rand(n+7),u*u),drop=mix(rand(n+2),rand(n+9),u)
-    return v.pt(neck(i*step,d)+d*j*(.09+.09*jut),-j*(.08+.07*drop),i*step)
-  }
+  const first=Math.floor(near/step)-2,stop=Math.min(rim,last)
+  const ledge=(i:number,d:number,j:number):Point=>{const l=stone(i,d,j);return v.pt(l.x,l.y,l.z)}
   for(const d of [-1,1])for(const j of [1,0]){
     const inner:Point[]=[],outer:Point[]=[]
     for(let i=first;i*step<stop;i++){inner.push(ledge(i,d,j));outer.push(ledge(i,d,j+1))}
@@ -361,9 +403,9 @@ function land(c:C,v:View,b:Frame,t:number,p:Shore){
     pen(c,q,tint(c,0,Math.min(...ys),0,Math.min(b.base,Math.max(...ys)),
       ...d<0?['#9c866c','#b39a78','#8f7b66']:['#746a66',['#8b7b6b','#6f625a'][j],'#5d5250']),1.8,'#2b2321')
     for(let k=0;k<inner.length;k++){
-      const n=(first+k)*5+j*3+d,s=v.project(0,0,(first+k)*step).s
-      if(rand(n)>.52)line(c,inner[k],outer[Math.min(k+1,outer.length-1)],Math.min(1.8,s*.006),'#2b232199')
-      if(rand(n+2)>.4&&k)line(c,outer[k-1],outer[k],Math.min(2.4,s*.008),d<0?'#ecd6aab0':'#cdbba590')
+      const {crack,lit}=stone(first+k,d,j),s=v.project(0,0,(first+k)*step).s
+      if(crack)line(c,inner[k],outer[Math.min(k+1,outer.length-1)],Math.min(1.8,s*.006),'#2b232199')
+      if(lit&&k)line(c,outer[k-1],outer[k],Math.min(2.4,s*.008),d<0?'#ecd6aab0':'#cdbba590')
     }
   }
   const shape=new Path2D()
@@ -393,21 +435,10 @@ function land(c:C,v:View,b:Frame,t:number,p:Shore){
   for(const d of [-1,1])for(let w=.12;w<.62;w+=.04)
     dissolve(c,.055,()=>pen(c,[v.pt(d*1.6,0,10.4),v.pt(d*(1.647+w),0,10.4),v.pt(d*(1.647+w),0,near),v.pt(d*1.6,0,near)],'#12301f'))
   c.restore()
-  // Turf overhangs the edge, and creeps up to the foot of the boards.
-  const order:[number,number,number,number,number][]=[]
-  for(const d of [-1,1]){
-    for(let i=Math.ceil(near/.085);i*.085<last-.3;i++){
-      const z=i*.085,seed=i*7+d*3
-      order.push([z,neck(z,d)-d*(.02+.1*rand(seed)),.11+.12*rand(seed+1),seed,d*.45])
-      if(i%2===0){
-        const w=Math.abs(neck(z,d))
-        order.push([z,d*mix(1.75,w,rand(seed+4)**1.3),.085+.09*rand(seed+2),seed+5,0])
-      }
-    }
-  }
-  order.sort((a,b)=>b[0]-a[0])
-  for(const [z,x,h,seed,lean] of order)dissolve(c,fade(z),()=>{
-    blades(c,v,x,z,h,seed,t,lean)
+  const nearest=Math.ceil(near/.085)
+  for(const {i,tuft} of turf())if(i>=nearest)dissolve(c,fade(tuft.z),()=>{
+    const {x,z,h,seed}=tuft
+    blades(c,v,tuft,t)
     if(seed%9===0&&Math.abs(x)>1.85){
       const {p:[u,y],s}=v.project(x,h*.95,z),r=Math.min(9,.026*s)
       if(r>.6)for(let j=0;j<5;j++)oval(c,u+Math.cos(j*1.257)*r*.8,y+Math.sin(j*1.257)*r*.62,r*.55,r*.48,seed%2?'#fff4e2':'#f6b48f',0,.5,'#6a4a3e')
@@ -478,6 +509,7 @@ function border(c:C,v:View,side:number,d:number,n:number,color:string){
   line(c,inner[2],inner[3],1.78,'#ffe397')
   if(side===-1)pen(c,[inner[0],inner[1],p(1.21,0,n),p(1.21,0,d)],'#082e2d55')
 }
+const flecks:{x:number,z:number,wide:number}[]=[]
 function green(c:C,v:View){
   // Once the camera looks down, the bottom of frame is *behind* it.
   const clipped=v.z-(v.height*Math.sin(v.pitch)-.13)/Math.max(.002,Math.cos(v.pitch))
@@ -494,12 +526,12 @@ function green(c:C,v:View){
   // Flecks, chalk and boards all use the same perspective, so the grass
   // under the ball supplies a fixed visual reference as we travel.
   for(const s of [-1,1])pen(c,block(s*1.354,near,s*1.367,far),'#ddf2919c')
+  if(!flecks.length)for(let i=0;i<3851;i++)flecks.push({x:(rand(i*32)-.5)*2.99,z:rand(i*41)*12.22-1.91,wide:.002+.003*rand(i*11)})
   for(let i=1;i<3851;i++){
-    const z=rand(i*41)*12.22-1.91
+    const {x,z,wide}=flecks[i]
     if(z<near)continue
-    const x=(rand(i*32)-.5)*2.99
     const {s,p:[a,b]}=v.project(x,0,z)
-    const r=Math.max(.42,Math.min(6,s*(.002+.003*rand(i*11))))
+    const r=Math.max(.42,Math.min(6,s*wide))
     c.fillStyle=i%2?'#00282536':'#fffdb538'
     c.fillRect(a,b,r*1.41,r)
   }

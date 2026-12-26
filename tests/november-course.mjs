@@ -48,3 +48,24 @@ test('The course is cut to the television only while a corner of the screen is i
     assert.ok(flags.at(-1),w+'x'+h+' is still cut when the camera is through the screen')
   }
 })
+
+// Grass, stones and the edge of the neck are worked out once and kept. The first picture that
+// needs them may be any: after a jump, or with the camera nearer or further away.
+test('The course looks the same whichever of its pictures was drawn first',async t=>{
+  const before={Path2D:globalThis.Path2D,document:globalThis.document}
+  t.after(()=>{for(const [k,v] of Object.entries(before))if(v===undefined)delete globalThis[k];else globalThis[k]=v})
+  let calls
+  const pen=(canvas={width:1280,height:720})=>new Proxy({canvas},{
+    get:(o,k)=>k in o?o[k]:typeof k==='symbol'?undefined:k==='globalAlpha'?1:k==='getTransform'?()=>({}):(...a)=>{calls?.push(k+' '+a.map(x=>typeof x==='object'?'':x).join(' '));return {addColorStop(){}}},
+    set:(o,k,v)=>{if(k!=='globalAlpha')calls?.push(k+' '+(typeof v==='object'?'':v));return true}})
+  globalThis.Path2D=class{constructor(){return pen()}}
+  globalThis.document={createElement(){const e={width:0,height:0,getContext:()=>e.pen??=pen(e)};return e}}
+  const art={headland:{},links:{},'mill-house':{}},drawn=(course,at)=>{calls=undefined;course(pen(),316,art,-600,-300,1200,600);calls=[];course(pen(),at,art,-600,-300,1200,600);return calls}
+  const load=n=>import('../src/november/finale/course.ts?'+n).then(m=>m.course)
+  const [one,other]=[await load(1),await load(2)]
+  for(const at of [323.2,321,318.9])other(pen(),at,art,-600,-300,1200,600)
+  for(const at of [314.2,319.5,322.4]){
+    const a=drawn(one,at),b=drawn(other,at)
+    assert.ok(a.length>9000);assert.deepEqual(a,b)
+  }
+})
