@@ -11,11 +11,11 @@ import {Page} from './live.ts'
 type Key=readonly [index:number,x:number,y:number]
 export const left:readonly Key[]=[[1,295,1103],[3,390,1077],[4,444,1156],[6,487,1077],[7,431,1156],[8,346,1103],[11,342,1077]]
 export const right:readonly Key[]=[[0,625,1128],[2,646,1103],[5,633,1077],[9,574,1128],[10,681,1077],[12,725,1128],[13,858,1103]]
-// He types it three times: enough to feel what the note says.
+// He types it five times, as long as the two notes stand.
 export const begin=1.2,again=3.2
 const strike=(index:number,round:number)=>begin+round*again+(index===13?14:index)*tap
-export const strikes=[0,1,2].flatMap(r=>[...left,...right].map(([i])=>strike(i,r))).sort((a,b)=>a-b)
-const rounds=(keys:readonly Key[])=>[0,1,2].flatMap(r=>keys.map(([i,x,y])=>({i,x,y,at:strike(i,r)})))
+export const strikes=[0,1,2,3,4].flatMap(r=>[...left,...right].map(([i])=>strike(i,r))).sort((a,b)=>a-b)
+const rounds=(keys:readonly Key[])=>[0,1,2,3,4].flatMap(r=>keys.map(([i,x,y])=>({i,x,y,at:strike(i,r)})))
 const hands=[rounds(left),rounds(right)]
 const k=1.03*.000743*1080,wide=1300,high=731
 
@@ -67,7 +67,7 @@ export class First{
     // As stiff as it was: the sticks are drawn at the film's own pace.
     const key=t.toFixed(3);if(key===this.last)return
     this.last=key
-    const round=Math.max(0,Math.min(2,Math.floor((t-begin)/again)))
+    const round=Math.max(0,Math.min(4,Math.floor((t-begin)/again)))
     const typed=t<begin||t>strike(13,round)+.12?0:[...command].filter((_,i)=>t>=strike(i,round)).length
     const end=650-.5*this.long+typed*this.long/command.length
     this.u.typed.value=end;this.u.cursor.value.set(end+4,.7+.27*Math.cos(t*7))

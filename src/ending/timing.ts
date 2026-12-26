@@ -7,7 +7,7 @@ export const beat=.4,bar=3.2
 export const landing=49.6
 // In the order in which it all happened.
 export const stations=[
-  ['open',5],['snow',10],
+  ['open',5],['snow',12],
   ['music',9],
   ['swirl',11],
   // Down the whirlpool

@@ -17,13 +17,15 @@ import {Sheets,shot} from './layers.ts'
 import {Live} from './live.ts'
 import {Flakes} from './flakes.ts'
 import {Space,pose,tall,wide} from './space.ts'
-import {at,command,fur,hands,minutes,quiet,tap,wrote} from './times.ts'
+import {at,command,fur,hands,inner,minutes,more,quiet,tap,wished,wrote} from './times.ts'
 import {moment} from '../world/moment.ts'
 import {upright} from '../shape.ts'
 
 // A movement to learn. The note, the first paws, ten pictures of a study, the
 // bones, and then the shot itself, until it snows.
 const said='His hands look weird, and it’s like two awkward sticks typing.'
+// The one that led to the study: the clip was ordered a minute later.
+const asked='You might want to do another video ... and ask for some typing.'
 type Key=readonly [t:number,at:Point,to:Point,fov:number,set?:boolean]
 const lead=.34
 
@@ -40,6 +42,7 @@ class Shape{
   private glass!:Pane
   private first!:Pane
   private note!:Note
+  private ask!:Note
   private labels!:Label[]
   private clock!:Clock
   private readonly letters:{label:Label,at:Vector3,when:number}[]=[]
@@ -84,6 +87,10 @@ class Shape{
     this.note=mine(now?note(kit,words):yield* writing(kit,words))
     this.note.root.position.set(phone?-.74:-2.16,phone?2.62:2.10,phone?-3.55:-3.55);this.note.root.rotation.y=phone?0:.12;this.room.add(this.note.root)
     this.note.root.updateMatrixWorld()
+    const wish={text:asked,width:1.72,size:words.size,rows:['You might want to','do another video ...','and ask for some','typing.']}
+    this.ask=mine(now?note(kit,wish):yield* writing(kit,wish))
+    this.ask.root.position.copy(this.note.root.position);this.ask.root.rotation.copy(this.note.root.rotation);this.room.add(this.ask.root)
+    this.ask.root.updateMatrixWorld()
     const small=phone?.074:.068
     this.labels=[]
     for(const o of [{text:'First paws',size:small},
@@ -102,7 +109,7 @@ class Shape{
     under.position.set(...f.root.localToWorld(new Vector3(-size/2,-size*731/2600-.13,.03)).toArray());under.rotation.y=f.root.rotation.y
     // Red: from the last word to the wrists, round them, and on to become the
     // line that the prints hang from.
-    const end=this.note.root.localToWorld(this.note.tip(1).at.clone()),to:Vector3[]=[end.clone()]
+    const end=this.ask.root.localToWorld(this.ask.tip(1).at.clone()),to:Vector3[]=[end.clone()]
     const spot=(x:number,y:number,z=.05)=>f.root.localToWorld(new Vector3(x*size,y*size,z))
     const [[ax,ay],[bx,by]]=First.wrists,b=spot(ax-.13,ay+.10,.08)
     to.push(end.clone().lerp(b,.35).add(new Vector3(0,phone?.02:-.16,.10)),end.clone().lerp(b,.75).add(new Vector3(0,.02,.08)))
@@ -186,17 +193,19 @@ class Shape{
     const [i,a]=[[-2,.4],[5.4,.45],[6.6,.7],[12.4,.7],[14.5,.55],[16.4,.5],[17.4,.26],[20.9,.26],[22.4,.35],[25,.22],[28,.25],[31,.5],[34,.5]].reduce((p,q,j,all)=>q[0]<=t?[j,mix(q[1],all[Math.min(all.length-1,j+1)][1],sat((t-q[0])/((all[j+1]?.[0]??q[0]+1)-q[0])))]:p,[0,.4])
     void i;return a
   }
-  update(f:Frame){
+  // `o` is the station's own clock, `f` counts without the time that the second note took.
+  update(f:Frame,o:number){
     const {t,low}=f,{kit,space,red,labels}=this
     this.place(t)
     // The note, the circle and the line.
     const dim=smooth(5.6,6.4,t)
     // It is gone before the camera goes in past it, and the line follows.
     const away=this.phone?[4.35,4.85]:[4.6,5.2]
-    this.note.root.visible=t<away[1]+.1;if(t<away[1]+.1)this.note.set(wrote(t),smooth(away[0],away[1],t))
+    this.note.root.visible=o<wished.over;if(o<wished.over)this.note.set(wrote(o),smooth(wished.gone,wished.over,o))
+    const wish=o>=wished.from&&t<away[1]+.1;this.ask.root.visible=wish;if(wish)this.ask.set(low?1:sat((o-wished.from)/(wished.done-wished.from)),smooth(away[0],away[1],t))
     const [c0,c1,c2]=this.circle
     // A still shows both circles, with the note.
-    const drawn=low&&t<5?c1:t<at.line?0:t<4.0?c0*smooth(at.line,4.0,t):t<at.circled?mix(c0,c1,sat((t-4.0)/1.45)):mix(c1,c2,smooth(at.circled,6.25,t))
+    const drawn=low&&t<5&&o>wished.over?c1:t<at.line?0:t<4.0?c0*smooth(at.line,4.0,t):t<at.circled?mix(c0,c1,sat((t-4.0)/1.45)):mix(c1,c2,smooth(at.circled,6.25,t))
     red[0].set(drawn,c0*.93*smooth(away[1]-.25,away[1]+.45,t),0,1);red[0].root.visible=drawn>0&&t<9.5
     const u=sat((t-hung(0)+.12)/(hung(count-1)-hung(0)));red[1].set(red[1].length*u,0,0,.9);red[1].root.visible=u>0&&t<17
     // It waits beside him, and runs on over the floor when the picture stands.
@@ -207,7 +216,7 @@ class Shape{
     const left=1-.55*smooth(5.3,5.7,t)
     this.first.set({lit:.92*warm*(1-.9*dim)*left,edge:.25+.35*warm*(1-dim)*left,show:1});this.first.root.visible=t<9
     // One thing after the other: first the note is read, then what it is about.
-    labels[0].set(sat((t-at.noted-.15)/.6)*(1-(this.phone?smooth(4.4,4.75,t):smooth(5.1,5.5,t))))
+    labels[0].set(sat((o-at.noted-.15)/.6)*(1-(this.phone?smooth(4.4,4.75,t):smooth(5.1,5.5,t))))
     // The strands go on to the joints and end in them.
     this.flight.set(t,mix(at.last-1.2,at.type+.2,smooth(at.bones-.1,at.type-.3,t)),t>at.last-lead?1-smooth(at.type-.9,at.type,t):0,.45,1-.62*quiet(t,this.phone))
     // Fur: one wave from the fingertips to the shoulders, and on over all of him.
@@ -261,8 +270,8 @@ class Shape{
     caption(labels[2],cx,phone?.62:.74);labels[2].set(sat((t-13.6)/.7)*(1-smooth(18.8,19.4,t)))
     const {w:pw,h:ph,scale}=space.window,foot=-ph*scale/2-(phone?.10:.115)
     labels[3].root.position.copy(this.middle).add(new Vector3(-pw*scale/2,foot,.05));labels[3].set(sat((t-23.6)/.8)*(1-smooth(28.0,28.9,t)))
-    const m=Math.floor(minutes(t)),text=moment(17,19*60+m),c=this.clock.root
-    if(t<at.prints-.2){c.position.copy(this.note.root.position).add(new Vector3(0,phone?.30:.30,0));c.scale.setScalar(1);c.rotation.set(0,this.note.root.rotation.y,0);this.clock.set(text,sat((t-.7)/.6)*(1-(this.phone?smooth(4.2,4.6,t):smooth(4.4,4.9,t))))}
+    const m=o<wished.gone+.3?29:Math.floor(minutes(t)),text=moment(17,19*60+m),c=this.clock.root
+    if(t<at.prints-.2){c.position.copy(this.note.root.position).add(new Vector3(0,phone?.30:.30,0));c.scale.setScalar(1);c.rotation.set(0,this.note.root.rotation.y,0);this.clock.set(text,o<wished.gone+.3?sat((o-.7)/.6)*(1-smooth(wished.gone,wished.gone+.3,o)):sat((o-wished.gone-.3)/.4)*(1-(this.phone?smooth(4.2,4.6,t):smooth(4.4,4.9,t))))}
     else if(t<at.paint+.6){const late=t>12.9;caption(this.clock,cx,late?(phone?.685:.85):phone?-.525:-.62);this.clock.set(text,late?sat((t-13.3)/.5)*(1-smooth(18.8,19.4,t)):sat((t-6.5)/.5)*(1-smooth(12.2,12.7,t)))}
     else{c.scale.setScalar(1);c.quaternion.identity();c.position.copy(labels[3].root.position).add(new Vector3(phone?0:pw*scale-.09-.0388*text.length,phone?-.11:0,0));c.rotation.y=0;this.clock.set(text,sat((t-23.4)/.5)*(1-smooth(28.0,28.9,t)))}
     for(const l of this.letters){
@@ -303,10 +312,11 @@ export const make:Make=kit=>{
   const station:Station={
     group,
     says:[[.4,'December 17, 7:29 PM. A note: “'+said+'” Beside it the first paws type, stiff as sticks.'],
-      [6.4,'Study clip, Seedance 2.5. Watched to learn the movement. Ten single pictures hang on a line, and a gold curve follows his wrists and fingertips.'],
-      [14,'Bones and joints. Hands of light type “Make it snow.” on a keyboard of lines. Around them Skunky is drawn in gold, then the fur grows over him from his paws to his tail.'],
-      [23.6,'In the film, 90 minutes later. December 17, 8:59 PM. Skunky presses Enter, and it snows on his monitor and into the hall.']],
-    stills:[[-1.6,4.2],[at.prints,9.55],[at.bones,18.75],[at.paint,25.5],[at.out,30]],
+      [wished.from,'Ryan’s note, December 17, 8:29 PM: “'+asked+'”'],
+      [6.4+more,'Study clip, Seedance 2.5. Watched to learn the movement. Ten single pictures hang on a line, and a gold curve follows his wrists and fingertips.'],
+      [14+more,'Bones and joints. Hands of light type “Make it snow.” on a keyboard of lines. Around them Skunky is drawn in gold, then the fur grows over him from his paws to his tail.'],
+      [23.6+more,'In the film, 90 minutes later. December 17, 8:59 PM. Skunky presses Enter, and it snows on his monitor and into the hall.']],
+    stills:[[-1.6,4],[wished.from,10.6],...([[at.prints,9.55],[at.bones,18.75],[at.paint,25.5],[at.out,30]] as const).map(([a,b])=>[a+more,b+more] as const)],
     red:{enter:[-2.42,2.1,-3.65],until:.2},
     late:3.4,
     *prepare(){
@@ -329,16 +339,16 @@ export const make:Make=kit=>{
     },
     view(f){
       if(!shape)return {position:[0,1.6,1],target:[0,1.6,-4],fov:38}
-      return shape.view(f.t,f.w/f.h)
+      return shape.view(inner(f.t),f.w/f.h)
     },
     update(f){
       if(!shape||!art)return
       if(shape.phone!==f.phone)turned(f.phone)
-      const {t}=f
-      if(t<9)art.first.frame(Math.max(0,Math.min(t,6.4)))
+      const t=inner(f.t)
+      if(t<9)art.first.frame(Math.max(0,Math.min(f.t,6.4+more)))
       prints!.update(t,kit.air.now.value,t>1.5&&t<21,f.phone)
       gold!.set(t,-99,t>at.prints-1&&t<20?1-.85*smooth(at.bones+.4,at.bones+3,t):0,.42,1-.62*quiet(t,f.phone))
-      shape.update(f)
+      shape.update({...f,t},f.t)
     },
     dispose(){
       for(const i of open.splice(0))i.close()
