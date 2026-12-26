@@ -153,7 +153,7 @@ async function fill(lead:number){
   filling=false
 }
 
-export function peek(what?:(t:number)=>{when:string,title:string}){
+export function peek(what?:(t:number)=>{when:string,title:string}|undefined){
   const rail=document.getElementById('position') as HTMLInputElement
   const bar=document.getElementById('bar')!
   const card=document.createElement('div'),canvas=document.createElement('canvas'),time=document.createElement('span'),title=document.createElement('p')

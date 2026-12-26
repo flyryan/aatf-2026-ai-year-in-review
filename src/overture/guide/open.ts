@@ -1,5 +1,4 @@
 // The film as a list: every month and every story in it, each with its own small picture.
-// controls.ts fetches this script when somebody reaches for the list or for the keys.
 import style from './guide.css?inline'
 import type {Host} from '../controls.ts'
 import type {Story} from '../places.ts'

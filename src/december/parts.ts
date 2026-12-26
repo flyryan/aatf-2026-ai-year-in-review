@@ -2,7 +2,6 @@
 // December, the turn of the year, and the pieces of "How this film was made". Their seconds
 // come from the timing that draws them, so they move with the film. A new station has to be
 // named here, or the page won't build.
-import {at,start} from './timing.ts'
 import type {StationId} from '../ending/timing.ts'
 import type {Part} from '../overture/places.ts'
 
@@ -18,12 +17,13 @@ const pieces:Record<StationId,string>={
   names:'Credits',
   dawn:'New Year’s morning'
 }
+export interface Guests{astra:number,opus:number}
 interface Ending{ending:number,landing:number,whole:number,station:Record<StationId,number>}
 // `lead` is the rewind before the opening, `extra` what follows December in this release.
-export function parts(lead:number,extra:number,{ending,landing,whole,station}:Ending):Part[]{
+export function parts(lead:number,extra:number,{ending,landing,whole,station}:Ending,guests:Guests):Part[]{
   const list:Part[]=[
-    {at:lead+start+at.astra,film:'Astra’s film, “The City That Answered”'},
-    {at:lead+start+at.opus,film:'Claude’s film, “Fourteen Lines”'}
+    {at:lead+guests.astra,film:'Astra’s film, “The City That Answered”'},
+    {at:lead+guests.opus,film:'Claude’s film, “Fourteen Lines”'}
   ]
   if(lead)list.push({at:0,name:'Previously: AATF’s 2025 review'},{at:lead,name:'2026 begins'})
   if(extra)list.push({at:lead+ending,name:'The year turns to 2027'})

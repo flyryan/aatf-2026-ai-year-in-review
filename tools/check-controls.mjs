@@ -3,6 +3,7 @@
 //   node tools/check-controls.mjs [name of one part]
 import {chromium} from 'playwright'
 import assert from 'node:assert/strict'
+import {writeFileSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
 import {hosted} from './ending/hosted.mjs'
 // The staged site by default, or the page or file named with FILM_URL.
@@ -10,11 +11,12 @@ const site=process.env.FILM_URL?{url:process.env.FILM_URL,close(){}}:await hoste
 const only=process.argv[2],alone=site.url.startsWith('file:')
 const browser=await chromium.launch({channel:'chrome'})
 let bad=0
-async function open(hash='',o={}){
+async function open(hash='',o={},early){
   const c=await browser.newContext({viewport:{width:1280,height:800},permissions:['clipboard-read','clipboard-write'],...o}),p=await c.newPage()
   // The single file makes the film's sound itself. The hosted page brings it along.
   await p.addInitScript(()=>{const Audio=window.Audio;window.Audio=class extends Audio{constructor(...a){super(...a);window.track??=this}};document.addEventListener('loadstart',e=>{if(e.target.id==='soundtrack')window.track=e.target},true)})
   p.errors=[];p.on('pageerror',e=>p.errors.push(e.message));p.on('console',m=>m.type()==='error'&&p.errors.push(m.text()))
+  await early?.(p)
   await p.goto(site.url+hash);await p.waitForFunction(()=>!document.body.classList.contains('loading')&&!document.querySelector('#screen').hasAttribute('aria-busy')&&window.track?.readyState>0,null,{timeout:90000})
   p.t=()=>p.evaluate(()=>+document.querySelector('#position').value)
   p.state=()=>p.evaluate(()=>document.body.dataset.state)
@@ -170,6 +172,33 @@ const tests={
     assert.equal(await p.locator('#now').innerText(),'December')
     assert.match(await p.locator('#way').innerText(),/^Back to 2[12]:\d\d · November$/)
     await p.waitForTimeout(3000);assert.ok(await p.t()>at+2)
+    return p
+  },
+  async late(){
+    // The page brings the controls after its cover. The film can start without them, and what is
+    // pressed before they are there happens a moment later.
+    if(alone){const p=await open('');assert.equal(await p.locator('#now').count(),1);return p}
+    const script=/\/assets\/controls-[\w-]+\.js/;let asked=[],answer=()=>{}
+    const hold=p=>p.route(script,async r=>{asked.push(r.request().url());const go=await new Promise(a=>{answer=a});return go?r.continue():r.abort()})
+    let p=await open('',{reducedMotion:'reduce'},async p=>{await hold(p);await p.addInitScript(()=>new MutationObserver((_,o)=>{if(document.body&&!document.body.classList.contains('loading')&&document.querySelector('#screen')){window.stood=performance.now();o.disconnect()}}).observe(document,{subtree:true,childList:true,attributes:true}))})
+    await p.waitForTimeout(1500);assert.equal(asked.length,1)
+    const cover=await p.screenshot();await p.waitForTimeout(400);assert.ok(cover.equals(await p.screenshot()),'the cover moves by itself')
+    answer(true);await p.waitForSelector('#now',{state:'attached'});await p.waitForTimeout(300)
+    const after=await p.screenshot();if(process.env.PICTURES){writeFileSync(process.env.PICTURES+'/cover-before.png',cover);writeFileSync(process.env.PICTURES+'/cover-after.png',after)}
+    assert.ok(cover.equals(after),'the cover changes when the controls arrive')
+    const [stood,came]=await p.evaluate(()=>[window.stood,performance.getEntriesByType('resource').find(e=>/controls-/.test(e.name)).startTime]);assert.ok(came>=stood,came+' before '+stood)
+    await p.context().close()
+    asked=[];p=await open('#t=1318',{},hold);await p.keyboard.press('k');await p.runs()
+    assert.equal(asked.length,1);assert.equal(await p.locator('#now').count(),0)
+    for(const key of ['>','>','n','c'])await p.keyboard.press(key)
+    assert.equal(await p.locator('#guide').count(),0);answer(true)
+    await p.waitForSelector('#guide:not([hidden])');await p.runs();const at=await p.t();assert.ok(at>=1488&&at<1492,'at '+at)
+    assert.equal(await p.evaluate(()=>track.playbackRate),1.5);await p.context().close()
+    // The line fails once. Whoever asked hears of it, and the next press fetches them again.
+    asked=[];p=await open('#t=1318',{},hold);await p.keyboard.press('?');answer(false)
+    await p.waitForFunction(()=>/controls couldn’t load/.test(document.querySelector('#status').textContent))
+    await p.keyboard.press('n');await p.waitForTimeout(200);assert.equal(asked.length,2);assert.notEqual(asked[0],asked[1]);answer(true)
+    await p.waitForFunction(()=>+document.querySelector('#position').value>=1488);assert.equal(p.errors.length>0,true);p.errors.length=0
     return p
   },
   async links(){

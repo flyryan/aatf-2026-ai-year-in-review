@@ -14,7 +14,7 @@ function reader(page){
     return {dataset:{jump},textContent:text(label),closest:()=>({querySelector:()=>h&&{textContent:text(h[1])},querySelectorAll:()=>p.map(x=>({textContent:text(x[1])}))})}
   })}
 }
-const end={ending,landing,whole,station}
+const end={ending,landing,whole,station},guests={astra:start+at.astra,opus:start+at.opus}
 const html=readFileSync('december.html','utf8')
 const menu=page=>({options:[...page.match(/<select id="month">(.*?)<\/select>/s)[1].matchAll(/<option value="([\d.]+)"[^>]*>([^<]+)/g)].map(([,value,textContent])=>({value,textContent}))})
 const year=months(menu(html)),all=stories(reader(html)),month=t=>year[indexAt(year,t)].name
@@ -28,17 +28,17 @@ test('months and stories come from Sources, each in its place',()=>{
 
 test('the films and the pieces of the ending stand among the stories',()=>{
   const lead=32,moved=all.map(s=>({...s,at:s.at+lead*(s.at>0)}))
-  const list=withParts(moved,parts(lead,duration,end))
+  const list=withParts(moved,parts(lead,duration,end,guests))
   assert.equal(list.find(s=>Math.abs(s.at-lead-start-at.astra)<1e-3).film,'Astra’s film, “The City That Answered”')
   assert.equal(list.find(s=>Math.abs(s.at-lead-start-at.opus)<1e-3).film,'Claude’s film, “Fourteen Lines”')
   // Both begin with a story, so neither is there twice.
-  const own=parts(lead,duration,end).filter(p=>!p.film&&!moved.some(s=>Math.abs(s.at-p.at)<1e-3))
+  const own=parts(lead,duration,end,guests).filter(p=>!p.film&&!moved.some(s=>Math.abs(s.at-p.at)<1e-3))
   assert.equal(list.length,moved.length+own.length)
   assert.equal(new Set(list.map(s=>s.at)).size,list.length)
   assert.equal(list.find(s=>Math.abs(s.at-lead-ending-landing-station.names)<1e-3).title,'Credits')
   // A release that ends earlier leads nowhere behind its end.
-  assert.ok(parts(lead,0,end).every(p=>p.at<lead+ending))
-  assert.equal(parts(lead,52.8,end).filter(p=>p.at>=lead+ending).length,1)
+  assert.ok(parts(lead,0,end,guests).every(p=>p.at<lead+ending))
+  assert.equal(parts(lead,52.8,end,guests).filter(p=>p.at>=lead+ending).length,1)
 })
 
 test('another length moves everything, and a kept place stays inside the film',()=>{
@@ -108,7 +108,7 @@ test('one way back for a whole search',()=>{
 })
 
 test('a place in the closing or the making-of can be found again, by the name in the list',()=>{
-  const list=parts(0,duration,end),last=ending,until=losable(list,last),told=withParts(all,list),lost=wayBack(84,until)
+  const list=parts(0,duration,end,guests),last=ending,until=losable(list,last),told=withParts(all,list),lost=wayBack(84,until)
   const names=t=>called(told,t,last,()=>'December')
   assert.equal(names(last-1),'December')
   assert.equal(names(last+1),'The year turns to 2027')
@@ -119,7 +119,7 @@ test('a place in the closing or the making-of can be found again, by the name in
   // The film's last seconds, and its end screen.
   for(const t of [last+landing+station.dawn,whole]){lost.played(t);assert.equal(lost.after(500),undefined)}
   // A release that ends with the year.
-  assert.equal(losable(parts(84,0,end),last-5),last-5)
+  assert.equal(losable(parts(84,0,end,guests),last-5),last-5)
 })
 
 test('speeds and times in words',()=>{

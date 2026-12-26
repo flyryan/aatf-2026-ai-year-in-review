@@ -97,7 +97,7 @@ if(latest==='december'){
   await bundle({'import.meta.env.VITE_TOWN_APART':'true'},runsOn?apart(entry):undefined)
   await build({build:{outDir,emptyOutDir:false,copyPublicDir:false,rollupOptions:{input:'src/breakdown/open.ts',
     preserveEntrySignatures:'strict',output:{entryFileNames:'assets/town-[hash].js'}}}})
-  // So is the list of the film's stories (src/overture/controls.ts).
-  await build({build:{outDir,emptyOutDir:false,copyPublicDir:false,rollupOptions:{input:'src/overture/guide/open.ts',
-    preserveEntrySignatures:'strict',output:{entryFileNames:'assets/guide-[hash].js'}}}})
+  // So are the controls beside Play and the scrubber (src/overture/later.ts).
+  await build({build:{outDir,emptyOutDir:false,copyPublicDir:false,rollupOptions:{input:'src/december/controls.ts',
+    preserveEntrySignatures:'strict',output:{entryFileNames:'assets/controls-[hash].js'}}}})
 }

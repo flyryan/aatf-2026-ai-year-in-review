@@ -1,12 +1,13 @@
 // What the player offers beside Play and its scrubber: the months on the rail, the name of the
 // one that plays, a list of every story, the speed, more keys, and a way back after a jump.
-// Whatever is only wanted by some waits in a script of its own (guide/open.ts).
+// The site fetches all of it once the cover stands (later.ts).
+import style from './controls.css?inline'
+import {guide as make,keys} from './guide/open.ts'
 import {called,clock,dots,enough,far,faster,find,indexAt,lasting,losable,months,neighbour,notches,place,plain,rated,speeds,spoken,stories,wayBack,withParts,type Part,type Story} from './places.ts'
 import type {Remote,Controls} from './player.ts'
-import {small} from './peek.ts'
-import {emptied} from './kept.ts'
+import type {small} from './peek.ts'
+import type {emptied} from './kept.ts'
 
-type Guide=ReturnType<typeof import('./guide/open.ts').guide>
 export interface Host{
   months:ReturnType<typeof months>,stories:Story[]
   time():number
@@ -19,20 +20,17 @@ export interface Host{
   lasting:typeof lasting,clock:typeof clock,indexAt:typeof indexAt,find:typeof find,plain:typeof plain
 }
 
-// The site keeps the list in a file of its own and names it in the page. Everywhere else it is
-// already part of the script.
-const apart=typeof document==='undefined'?undefined:document.querySelector<HTMLMetaElement>('meta[name="film-guide"]')?.content
-let coming:Promise<typeof import('./guide/open.ts')>|undefined,tries=0
-const fetchGuide=()=>coming??=(import.meta.env.VITE_TOWN_APART
-  ?import(/* @vite-ignore */ new URL(apart!,location.href).href+(tries?'?retry='+tries:'')) as Promise<typeof import('./guide/open.ts')>
-  :import('./guide/open.ts')).catch(e=>{coming=undefined;tries++;throw e})
+// What the film's own script lends it, so that nothing comes twice.
+export interface Own{small:typeof small,emptied:typeof emptied}
 
+const sheet=new CSSStyleSheet();sheet.replaceSync(style)
 // Where somebody left the film, for the next visit on the same device. A browser may keep nothing.
 const key='aatf-2026-place'
 const recall=()=>{try{return localStorage.getItem(key)}catch{return null}}
 const remember=(t:number)=>{try{if(t)localStorage.setItem(key,t.toFixed(2));else localStorage.removeItem(key)}catch{/* Then it begins at the beginning. */}}
 
-export function controls(parts:readonly Part[]=[]){
+export function controls(parts:readonly Part[],{small,emptied}:Own){
+  document.adoptedStyleSheets=[...document.adoptedStyleSheets,sheet]
   const by=<T extends HTMLElement>(id:string)=>document.getElementById(id) as T
   const page=document.body,theater=by('theater'),screen=by('screen'),bar=by('bar'),rail=by<HTMLInputElement>('position')
   const year=months(by<HTMLSelectElement>('month')),length=Number(rail.max)
@@ -104,32 +102,22 @@ export function controls(parts:readonly Part[]=[]){
   const rest=(left:HTMLElement)=>{if(left.contains(document.activeElement))theater.focus({preventScroll:true})}
 
   // ---- the list of the film
-  let guide:Guide|undefined,visit=0
-  async function chapters(search=false){
+  let guide:ReturnType<typeof make>|undefined
+  function chapters(search=false){
     if(!film||page.dataset.state==='poster')return
     if(over&&over.el===guide?.el){
       if(search)guide.search()
       else shut()
       return
     }
-    const id=++visit
-    try{
-      const {guide:make}=await fetchGuide()
-      if(id!==visit||document.querySelector('dialog[open]'))return
-      if(!guide){
-        guide=make({months:year,stories:told(),length,lasting,time:film.time,emptied,play(t){rest(guide!.el);shut(false);jump!(t)},close:shut,picture:small,clock,indexAt,find,plain})
-        theater.append(guide.el)
-      }
-      cover(guide.el,now,guide.close)
-      guide.open(search)
-    }catch(e){
-      console.error(e)
-      if(id===visit)film.message('The chapters couldn’t load. Try again.')
+    if(!guide){
+      guide=make({months:year,stories:told(),length,lasting,time:film.time,emptied,play(t){rest(guide!.el);shut(false);jump!(t)},close:shut,picture:small,clock,indexAt,find,plain})
+      theater.append(guide.el)
     }
+    cover(guide.el,now,guide.close)
+    guide.open(search)
   }
-  now.onclick=()=>void chapters()
-  // A head start while the pointer or the finger is on its way.
-  for(const event of ['pointerenter','pointerdown','focus'])now.addEventListener(event,()=>{fetchGuide().catch(()=>{})},{once:true})
+  now.onclick=()=>chapters()
   by('info').addEventListener('click',()=>shut(false),true)
 
   // ---- the speed
@@ -141,8 +129,7 @@ export function controls(parts:readonly Part[]=[]){
   menu.setAttribute('role','menu');menu.setAttribute('aria-label','Speed')
   // The pitch stays, so what changes is how long the film takes. That stands beside each.
   menu.innerHTML=speeds.map(s=>`<button role="menuitemradio" tabindex="-1" data-speed="${s}">${rated(s)}<span>${Math.round(length/s/60)} min</span></button>`).join('')
-  // Speed and motion are two things, so the sound stands between them.
-  by('sound').before(by('reduce'))
+  // Speed and motion are two things, so the sound stands between them (december.html).
   by('sound').after(pace)
   theater.append(menu)
   const choices=[...menu.children] as HTMLButtonElement[]
@@ -215,17 +202,15 @@ export function controls(parts:readonly Part[]=[]){
   document.addEventListener('visibilitychange',()=>{if(document.hidden)leave()})
 
   // ---- keys that the player itself leaves alone
-  window.addEventListener('keydown',e=>{
+  function key(e:KeyboardEvent){
     if(!film||e.defaultPrevented||page.dataset.state==='poster'||document.querySelector('dialog[open]')||e.altKey||e.metaKey||e.ctrlKey)return
     // Held down, these would open and close over and over.
     if(e.repeat&&['c','/','?'].includes(e.key.toLowerCase())){e.preventDefault();return}
     const at=film.time(),step=(list:readonly {at:number}[],way:1|-1)=>{const to=neighbour(list,at,way);if(to)film!.seek(to.at);film!.show()}
     switch(e.key.toLowerCase()){
-      case 'c':void chapters();break
-      case '/':void chapters(true);break
-      case '?':fetchGuide().then(({keys})=>{if(!document.querySelector('dialog[open]'))keys(theater)},error=>{
-        console.error(error);film!.message('The keyboard shortcuts couldn’t load. Try again.')
-      });break
+      case 'c':chapters();break
+      case '/':chapters(true);break
+      case '?':keys(theater);break
       case 'n':step(e.shiftKey?year:told(),1);break
       case 'p':step(e.shiftKey?year:told(),-1);break
       case 'j':film.seek(at-10);film.show();break
@@ -240,22 +225,22 @@ export function controls(parts:readonly Part[]=[]){
       default:return
     }
     e.preventDefault()
-  })
+  }
 
   // ---- a link to a moment that is opened where the film already is
   // Going back and forth in the browser never moved the film, and a page has no other way to tell
-  // the two apart: an entry of its history that was here before carries a mark.
+  // the two apart: an entry of its history that was here before carries a mark. The one that the
+  // page was opened with has it from later.ts.
   const mark=()=>{try{history.replaceState({...history.state,film:true},'')}catch{/* Then a step back is taken for a link. */}}
-  if(location.hash)mark()
-  window.addEventListener('hashchange',()=>{
-    const link=new URLSearchParams(location.hash.slice(1)),t=link.get('t'),known=history.state?.film
+  function link(){
+    const to=new URLSearchParams(location.hash.slice(1)),t=to.get('t'),known=history.state?.film
     mark()
-    if(known||!t?.trim()||!Number.isFinite(Number(t))||link.has('town'))return
+    if(known||!t?.trim()||!Number.isFinite(Number(t))||to.has('town'))return
     // On the cover, or before the film is there: just what the link does in a new tab.
     if(!film||page.dataset.state==='poster'){location.reload();return}
     for(const box of document.querySelectorAll<HTMLDialogElement>('dialog[open]'))box.close()
     shut(false);film.seek(Number(t));film.show()
-  })
+  }
 
   return {
     // What stands at a second of the film, for the picture above the scrubber.
@@ -263,6 +248,8 @@ export function controls(parts:readonly Part[]=[]){
       const list=told(),story=list[indexAt(list,t)]
       return {when:story.when||month(t),title:story.film??(story.when||story.part?story.title:'')}
     },
+    // later.ts listens for both, from the start of the page.
+    key,link,
     ready(play:(t:number)=>void){jump=play},
     join(remote:Remote):Controls{
       film=remote

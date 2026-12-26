@@ -1,7 +1,6 @@
 @import "../november/november.css";
 @import "../astra/score/credits.css";
 @import "../overture/peek.css";
-@import "../overture/controls.css";
 
 #notes .making h4{margin:1.1rem 0 .3rem 1.25em;font:700 .95rem/1.42 Work,sans-serif}
 #notes .writers{margin:0;padding:0 .4em .5rem 2.3em;font-size:.95em}

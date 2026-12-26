@@ -285,7 +285,10 @@ if(february){
     .replace('./src/january/player.ts','./src/'+slug+'/player.ts')
   if(!result.includes(all[active]))throw Error('Missing '+months[active])
   if(slug==='december'){
-    result=result.replace('    <div id="reader">',`    <button data-listen aria-haspopup="dialog" disabled>
+    // The speed comes beside the sound (src/overture/controls.ts), and the motion stands before both.
+    const settings=/( *<button id="sound".*\n)( *<button id="reduce".*\n)/
+    if(!settings.test(result))throw Error('Missing film settings')
+    result=result.replace(settings,'$2$1').replace('    <div id="reader">',`    <button data-listen aria-haspopup="dialog" disabled>
       <svg viewBox="0 0 48 32" aria-hidden="true" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M3 14v4m7-8v12m7-17v22m7-16v10m7-18v26m7-19v12m7-8v4"/></svg>
       <span><strong>How Astra scored its film</strong>Hear each part on its own</span>
     </button>

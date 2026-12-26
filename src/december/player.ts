@@ -1,14 +1,14 @@
 import {script,unseen} from '../previously/ahead.ts'
 import {player} from '../previously/player.ts'
 import {chapterNotes} from '../overture/chapters.ts'
-import {peek} from '../overture/peek.ts'
-import {controls} from '../overture/controls.ts'
+import {peek,small} from '../overture/peek.ts'
+import {emptied} from '../overture/kept.ts'
+import {later} from '../overture/later.ts'
 import {rewind} from '../previously/timeline.ts'
 import times from '../previously/times.json' with {type:'json'}
-import {parts} from './parts.ts'
 import {paperTown} from '../breakdown/enter.ts'
 import {deciding,extra,listen,part,pieces,sound} from '../ending/join.ts'
-import {length,start} from './timing.ts'
+import {at,length,start} from './timing.ts'
 
 type Months=typeof import('./months.ts')
 // The site has them in a script of their own. Everywhere else they are part of this one.
@@ -18,12 +18,18 @@ async function months(){
   return import(/* @vite-ignore */ script!) as Promise<Months>
 }
 
+// So are the controls beside Play and the scrubber.
+const apart=document.querySelector<HTMLMetaElement>('meta[name="film-controls"]')?.content
+const fetchControls=(failed:number)=>import.meta.env.VITE_TOWN_APART
+  ?import(/* @vite-ignore */ new URL(apart!,location.href).href+(failed?'?retry='+failed:'')) as Promise<typeof import('./controls.ts')>
+  :import('./controls.ts')
+
 function open(){
   const review=!!document.getElementById('chapters')
   // Where the film ends with December, nothing leads to what comes after it.
   if(!extra)for(const el of document.querySelectorAll('[data-ending]'))el.remove()
   const notes=chapterNotes()
-  const more=controls(parts(rewind?times.lead:0,extra,pieces))
+  const more=later(async failed=>(await fetchControls(failed)).open([rewind?times.lead:0,extra,pieces,{astra:start+at.astra,opus:start+at.opus}],{small,emptied}))
   peek(more.at)
   paperTown()
   player({
