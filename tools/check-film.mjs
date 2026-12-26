@@ -119,7 +119,13 @@ try{
     // Real fingers: one in the middle pauses, two on a side of a film that stands still leave it still.
     await page.touchscreen.tap(195,380);assert.equal(await page.evaluate(()=>document.body.dataset.state),'paused')
     const stood=await page.evaluate(()=>Number(document.querySelector('#position').value))
-    await Promise.all([page.touchscreen.tap(40,380),page.touchscreen.tap(40,380)]);await stands()
+    // One after the other, as fingers are, and each with the time it stands for: a busy
+    // machine can take longer to pass two taps on than the film lets lie between them.
+    await stands()
+    const hand=await phone.newCDPSession(page),now=Date.now()/1000
+    for(const [type,after] of [['touchStart',0],['touchEnd',.04],['touchStart',.14],['touchEnd',.18]])
+      await hand.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchStart'?[{x:40,y:380}]:[],timestamp:now+after})
+    await stands()
     const [time,state,zoom]=await page.evaluate(()=>[Number(document.querySelector('#position').value),document.body.dataset.state,visualViewport.scale])
     assert.ok(Math.abs(stood-10-time)<.02,'Ten seconds back from '+stood+' is '+time);assert.equal(state,'paused');assert.equal(zoom,1)
     await phone.close()
