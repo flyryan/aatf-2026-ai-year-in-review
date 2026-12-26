@@ -4,6 +4,7 @@ import {spread} from '../src/overture/stream.ts'
 import {prepareSpecimen} from '../src/april/specimen.ts'
 import {Coast} from '../src/january/coast.ts'
 import {course,prepareCourse} from '../src/november/finale/course.ts'
+import {lamps,light} from '../src/may/hall.ts'
 import {foley} from '../src/november/finale/stage.ts'
 
 // Every sheet writes down what is drawn on it. What it is asked for by the pixel
@@ -15,6 +16,7 @@ const context=canvas=>{
     get:(o,name)=>name in o?o[name]:(...v)=>{
       log.push([name,...v.map(x=>typeof x!=='object'?x:x?.log?['a sheet',x.log.length]:x?.data?['pixels',x.data.reduce((a,b)=>(a*31+b)|0,7)]:'object')])
       if(name==='getImageData')return {data:Uint8ClampedArray.from({length:v[2]*v[3]*4},(_,i)=>255-(i>>2)%45)}
+      if(name==='createImageData')return {data:new Uint8ClampedArray(v[0]*v[1]*4)}
       if(name==='measureText')return {width:9}
       return {addColorStop:(...v)=>log.push(['stop',...v]),setTransform(){}}
     },
@@ -82,7 +84,7 @@ test('The pencil sketch of the coast is drawn in steps, and comes out the same',
   const play=new Coast(art());taken()
   let n=0;await play.prepaint(1366,1024,async()=>{n++})
   assert.ok(n>=9);assert.deepEqual(taken(),whole)
-  assert.equal(JSON.stringify(play.postcard(1366,1024).log),whole.at(-1))
+  assert.equal(JSON.stringify(play.postcard(1366,1024).log),whole.find(log=>log.includes('"putImageData"')))
 })
 
 test('The music box and the tea are printed in steps, and come out the same',async()=>{
@@ -98,4 +100,14 @@ test('The music box and the tea are printed in steps, and come out the same',asy
   assert.ok(postcard.length>1000)
   await prepareTea(image(),image(),image());taken()
   assert.equal((await both((a,pause)=>prepareTea(...a,pause),()=>[image(),image(),image()],3)).length,3)
+})
+
+test('The lamps of the server hall are lit a bank a step, and come out the same',()=>{
+  taken()
+  const a={specimen:{dot:made(),flare:made()}},strokes=()=>sheets.at(-1).filter(([name])=>name==='drawImage'||name==='fillRect').length
+  const steps=light(a);let most=0,seen=0,n=0
+  for(let step=steps.next();!step.done;step=steps.next()){most=Math.max(most,strokes()-seen);seen=strokes();n++}
+  assert.equal(n,8);assert.equal(most,2500);assert.equal(seen,20000)
+  // The second time it is there already.
+  sheets.length=0;assert.ok(lamps(a));assert.equal(sheets.length,0)
 })

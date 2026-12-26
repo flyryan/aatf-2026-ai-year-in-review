@@ -1,5 +1,6 @@
 import {type C,ease,sheet} from '../overture/paint.ts'
-import {scene,streaming} from '../overture/stream.ts'
+import {type PaintBreak,scene,spread,streaming} from '../overture/stream.ts'
+import {lay} from '../overture/near.ts'
 import {falloff} from '../february/desk.ts'
 import {April,length as start} from '../april/reel.ts'
 import {caption as previousCaption} from '../april/captions.ts'
@@ -11,7 +12,7 @@ import {prepareWinter,winter} from './winter.ts'
 import {firstPixel} from './boot.ts'
 import {compass,compassCounts} from './compass.ts'
 import {prepareRosette} from './rosette.ts'
-import {hall,lamps} from './hall.ts'
+import {hall,lamps,light} from './hall.ts'
 import {workflows} from './workflows.ts'
 import {caption} from './captions.ts'
 import {instrument} from './instrument.ts'
@@ -46,7 +47,17 @@ export class May{
       const terminal=[a['typing-room'],a['empty-keys']]
       const monitor=[...terminal,a.plaster,a.meadow,a.coast]
       const drawing=[p.head,p.tail,p.torso,study,a.cheek,a.grasp,walnut,a.board]
-      const wings=()=>{void a.specimen.wings}
+      // April has cut the wings out by now, but not for somebody who came in after it.
+      const wings=async(pause?:PaintBreak)=>{
+        if(!pause){void a.specimen.wings;return}
+        if(a.specimen.ready)return
+        const done=await lay([wingPlate])
+        try{await spread(a.specimen.prepare(),pause)}finally{done()}
+      }
+      const banks=(pause?:PaintBreak)=>{
+        if(!pause){void a.specimen.wings;lamps(a);return}
+        return wings(pause).then(()=>spread(light(a),pause))
+      }
       // Include both sides of every moving cut. A direct link to the
       // middle of a dissolve renders the same pixels as continuous play.
       scene(start,[stock,walnut])
@@ -69,9 +80,9 @@ export class May{
       scene(start+may.compass+5.62,[walnut,a.board],prepareRosette)
       scene(start+may.compass+15.17,[],prepareRosette) // The lattice is entirely procedural.
       scene(start+may.nexus,[a.astronomy])
-      scene(start+may.hall-cuts[9],[a.astronomy,wingPlate,a.hall],()=>{wings();lamps(a)})
-      scene(start+may.hall+cuts[9],[wingPlate,a.hall],()=>{wings();lamps(a)})
-      scene(start+may.funding-cuts[10],[a.hall,wingPlate,stock,walnut,a.print],()=>{wings();lamps(a)})
+      scene(start+may.hall-cuts[9],[a.astronomy,wingPlate,a.hall],banks)
+      scene(start+may.hall+cuts[9],[wingPlate,a.hall],banks)
+      scene(start+may.funding-cuts[10],[a.hall,wingPlate,stock,walnut,a.print],banks)
       scene(start+may.book-cuts[11],[stock,walnut,a.print,study,p.head,p.tail,a.rest])
     }
   }
