@@ -14,7 +14,7 @@ function measure(c:C,s:string,font:string){
   if(!n){
     c.font=font.replace(' ',' 100px ')+',Jet,sans-serif'
     n=c.measureText(s).width/100
-    if(document.fonts.status==='loaded')widths.set(id,n)
+    if(document.fonts.check(c.font))widths.set(id,n)
   }
   return n
 }

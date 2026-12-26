@@ -1,4 +1,4 @@
-import {resource,soundtrack,streaming,need,openAt,prefetch} from './stream.ts'
+import {resource,soundtrack,streaming,need,openAt,prefetch,insist} from './stream.ts'
 import {afresh,onceMore,shown} from './kept.ts'
 import {safari} from './paint.ts'
 import type {Footage} from './footage.ts'
@@ -441,7 +441,7 @@ export function player(options:Options){
   function waitForArt(gesture=false,launch=false){
     if(!streaming)return false
     const id=++request
-    const task=(launch?openAt:need)(time,(done,total)=>{if(id===request)meter(done,total)},reduced)
+    const waited=buffering,task=(launch?openAt:need)(time,(done,total)=>{if(id===request)meter(done,total)},reduced)
     if(buffering)clearLoad()
     if(!task)return false
     buffering=true;drawn=false
@@ -459,6 +459,8 @@ export function player(options:Options){
     insert()?.clip.pause()
     el.setAttribute('aria-busy','true')
     render()
+    // Whoever comes back while the film still waits has waited enough.
+    if(waited)void insist()
     notice=window.setTimeout(()=>{
       clearTimeout(toast)
       const what=options.part?.(time)||[...document.querySelectorAll<HTMLButtonElement>('#chapters button')]

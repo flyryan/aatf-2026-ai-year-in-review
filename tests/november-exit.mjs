@@ -9,7 +9,7 @@ const canvas=()=>{
   return c
 }
 Object.assign(globalThis,{location:{search:''},HTMLImageElement:class{},DOMMatrix:class{},Path2D:class{moveTo(){} lineTo(){} bezierCurveTo(){} quadraticCurveTo(){} arc(){} ellipse(){} rect(){} roundRect(){} addPath(){} closePath(){}},
-  document:{baseURI:'http://film/',createElement:canvas,querySelector:()=>null,fonts:{load:async()=>[],status:'loaded'}}})
+  document:{baseURI:'http://film/',createElement:canvas,querySelector:()=>null,fonts:{load:async()=>[],check:()=>true}}})
 const server=await createServer({server:{middlewareMode:true,hmr:false,watch:{ignored:['**']}},appType:'custom',optimizeDeps:{noDiscovery:true,include:[]},logLevel:'error'})
 test.after(()=>server.close())
 const load=path=>server.ssrLoadModule('/src/'+path)

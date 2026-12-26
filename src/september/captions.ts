@@ -14,7 +14,7 @@ function measure(c:C,text:string,font:string){
   if(!size){
     c.font=font.replace(' ',' 100px ')+',Jet,sans-serif'
     size=c.measureText(text).width/100
-    if(document.fonts.status==='loaded')metric.set(key,size)
+    if(document.fonts.check(c.font))metric.set(key,size)
   }
   return size
 }

@@ -32,7 +32,7 @@ const {thousands}=await import('../src/december/thousands.ts')
 const {slowdown}=await import('../src/december/slowdown.ts')
 const {stage}=await import('../src/december/stage.ts')
 const {source}=await import('../src/overture/plates.ts')
-globalThis.document={createElement:()=>paper(1,1),fonts:{status:'loaded'}}
+globalThis.document={createElement:()=>paper(1,1),fonts:{check:()=>true}}
 
 class Bitmap{constructor(of){this.of=of;this.card=away?-1:card;this.width=of.width;this.height=of.height;open.add(this)}close(){open.delete(this)}}
 const open=new Set()

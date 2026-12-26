@@ -27,6 +27,7 @@ const alternatives=new WeakMap<HTMLImageElement,string>()
 const requests=new WeakMap<HTMLImageElement,Promise<void>>()
 const failed=new WeakSet<HTMLImageElement>()
 let retry=0
+const anew=(src:string)=>src+(src.includes('?')?'&':'?')+'retry='+ ++retry
 export function decode(image:HTMLImageElement){
   let task=requests.get(image)
   if(!task){
@@ -34,7 +35,7 @@ export function decode(image:HTMLImageElement){
     // WebKit can reuse the failed response if we assign exactly the same
     // URL. Only a rejected request gets a fresh URL on the next visit.
     if(!image.src)image.src=src
-    else if(streaming&&(failed.has(image)||(image.complete&&!image.naturalWidth)))image.src=src+(src.includes('?')?'&':'?')+'retry='+ ++retry
+    else if(streaming&&(failed.has(image)||(image.complete&&!image.naturalWidth)))image.src=anew(src)
     const fallback=alternatives.get(image)
     task=image.decode()
     if(fallback)task=task.catch(()=>{
@@ -101,8 +102,105 @@ type Scene=Moment&{
   stands?:(time:number,reduced:boolean)=>boolean
 }
 const scenes:Scene[]=[]
-let fonts:Promise<unknown>
-export function lettering(loading:Promise<unknown>){fonts=loading}
+// Chrome lets go of all the page's typefaces when one rule changes. Asked for at once, the others are
+// back before anything is painted, and one on its way isn't fetched twice.
+const named=(f:{family:string,weight:string})=>f.family.replace(/["']/g,'')+' '+f.weight
+function exchange(change:()=>void){
+  const had=[...document.fonts].filter(f=>/^load/.test(f.status)).map(named)
+  change()
+  for(const f of document.fonts)if(f.status==='unloaded'&&had.includes(named(f)))f.load().catch(()=>{})
+  for(const tell of [...swaps])tell()
+}
+// The rules that the page's typefaces come from, of all that stand like this at the moment.
+function rules(status:FontFaceLoadStatus){
+  const all:{name:string,url:string,face():FontFace|undefined,put(url:string):void}[]=[]
+  const names=[...document.fonts].filter(f=>f.status===status).map(named)
+  // An extension may have put in a sheet that nobody else can read.
+  const own=[...document.styleSheets].filter(sheet=>{try{return sheet.cssRules}catch{return false}})
+  if(names.length)for(const sheet of own)for(const rule of sheet.cssRules){
+    if(!(rule instanceof CSSFontFaceRule))continue
+    const name=named({family:rule.style.getPropertyValue('font-family'),weight:rule.style.getPropertyValue('font-weight')})
+    const text=rule.cssText,file=/url\(["']?([^"')]+)["']?\)/.exec(text)
+    if(names.includes(name)&&file)all.push({name,url:new URL(file[1],sheet.href??document.baseURI).href,face:()=>[...document.fonts].find(f=>named(f)===name),
+      put(url){exchange(()=>{
+        const i=[...sheet.cssRules].indexOf(rule)
+        sheet.deleteRule(i);sheet.insertRule(text.replace(file[0],`url("${url}")`),i)
+      })}})
+  }
+  return all
+}
+// All of them have to be there before anything is painted with them. One that was lost on its way
+// stays broken for as long as the page is open: the browser never asks for it again. So its rule is
+// put in anew, under another address: once at once, and then whenever somebody comes back for it.
+// A line that breaks loses several, one after the other, and each of them has its second try.
+const swaps=new Set<()=>void>()
+export async function lettered(faces:readonly string[]){
+  const tried=new Set<string>()
+  for(;;){
+    let tell=()=>{}
+    const swapped=new Promise<boolean>(go=>{tell=()=>go(true)})
+    swaps.add(tell)
+    try{
+      if(!await Promise.race([swapped,Promise.all(faces.map(f=>document.fonts.load(f))).then(()=>false)]))return
+    }catch(e){
+      if(!streaming)throw e
+      const broken=rules('error'),fresh=broken.filter(r=>!tried.has(r.name))
+      for(const {name,url,put} of fresh){tried.add(name);put(anew(url))}
+      // Unless somebody else has asked for it again meanwhile, that was all.
+      if(!fresh.length&&(broken.length||!rules('loading').length))throw e
+    }finally{swaps.delete(tell)}
+  }
+}
+// An answer can fall silent without an error, and then the film would wait for good. How long is
+// too long nobody can say, and the browser doesn't tell whether a typeface is still arriving. So
+// somebody has to press Play or jump twice while the film waits (player.ts). The first time only a
+// short question goes out, behind everything else. If the line has answered that, and no typeface
+// has come since, the second time fetches the missing ones once more, and whichever is there first
+// counts. One that does come shows that the others are on their way as well.
+// The question has an address of its own, or Chrome would throw away what it has kept of the file.
+const overdue=new Set<string>()
+let question:AbortController|undefined,asked=0,fetching=false
+export async function insist(){
+  const missing=rules('loading')
+  if([...overdue].some(url=>!missing.some(r=>r.url===url)))overdue.clear()
+  const again=missing.filter(r=>overdue.has(r.url))
+  if(again.length&&!fetching){
+    fetching=true
+    for(const {url,face,put} of again){
+      const stop=new AbortController()
+      face()?.loaded.catch(()=>{}).then(()=>stop.abort())
+      try{
+        const next=anew(url),reply=await fetch(next,{priority:'low',signal:stop.signal})
+        await reply.arrayBuffer()
+        // It is in the browser's store now.
+        if(reply.ok&&face()?.status==='loading')put(next)
+      }catch{/* The first request goes on, and the next press tries again. */}
+      if(stop.signal.aborted)break
+    }
+    fetching=false
+    return
+  }
+  // One question at a time. After ten seconds a new one makes sense: only then does Chrome look
+  // whether a connection that says nothing is still alive.
+  if(!missing.length||(question||fetching)&&performance.now()-asked<10000)return
+  question?.abort()
+  const mine=question=new AbortController(),[{url}]=missing
+  asked=performance.now()
+  try{
+    await fetch(url+(url.includes('?')?'&':'?')+'there',{method:'HEAD',cache:'no-store',priority:'low',signal:mine.signal})
+    for(const r of missing)overdue.add(r.url)
+  }catch{/* No answer. The next press asks again. */}
+  if(question===mine)question=undefined
+}
+// The ones that every scene waits for.
+let faces:readonly string[]=[],type:Promise<unknown>|undefined
+const typed=()=>type??=lettered(faces).catch(e=>{type=undefined;throw e})
+export function lettering(names:readonly string[]){
+  faces=names;type=undefined
+  const loading=typed()
+  loading.catch(()=>{})
+  return loading
+}
 
 // Start at the first frame of an overlap, listing both shots' art. A scene
 // can share its preparation step with other scenes (e.g. April's butterfly).
@@ -159,7 +257,7 @@ function load(shot:Scene,progress?:Progress){
     // Only speculative work can wait. Once the playhead requests this
     // shot, finish the remaining layers without adding time to the seek.
     const pause=()=>shot.progress?Promise.resolve():new Promise<void>(resume=>setTimeout(resume,16))
-    const pending=shot.pending=Promise.all([...tasks,fonts]).then(()=>shot.prepare?.(shot.progress?undefined:pause)).then(()=>{
+    const pending=shot.pending=Promise.all([...tasks,typed()]).then(()=>shot.prepare?.(shot.progress?undefined:pause)).then(()=>{
       // The graphics have stopped meanwhile: see below.
       if(shot.pending!==pending)return
       shot.ready=true

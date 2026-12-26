@@ -14,7 +14,7 @@ function glyph(n:number,bright:boolean){
     const q=sheet(96,96)
     if(bright){q.shadowColor='#ffca62';q.shadowBlur=17}
     text(q,letters[n],48,72,68,bright?'#fff3c9':inks[n],'700 Jet','center')
-    if(document.fonts.status!=='loaded')return q.canvas
+    if(!document.fonts.check('700 68px Jet'))return q.canvas
     el=q.canvas;glyphs.set(id,el)
   }
   return el
