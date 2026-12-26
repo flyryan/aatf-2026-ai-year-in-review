@@ -3,7 +3,7 @@
   position:absolute;left:0;bottom:calc(var(--rail) + 3px);transform:translateX(var(--x));pointer-events:none;
   display:grid;justify-items:start;gap:5px;font:500 14px/1 Jet,monospace;font-variant-numeric:tabular-nums
 }
-/* Until a picture arrives its place stays clear, and the time where it is. */
+/* Until a picture arrives a plain card keeps its place between the headline and the time. */
 /* Its headline comes with the other controls (controls.css). */
 #peek p:empty{display:none}
 #peek canvas{display:block;width:clamp(176px,17vw,256px);height:auto;aspect-ratio:16/9}

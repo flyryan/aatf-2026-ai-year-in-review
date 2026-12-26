@@ -48,8 +48,10 @@ body:has(#way:not([hidden])):not(:has(#peek:not([hidden]))) #status{bottom:max(2
   #now{order:2;margin-left:0;padding:0 6px}
 }
 @media(max-width:700px) and (min-aspect-ratio:28/25) and (max-height:689px){#now .suffix{display:none}/* This rail is too short to tell the months apart. */#position{--months:none!important;--films:none!important}}
-/* The list leaves the settings free where they stand above it. */
-@media(min-aspect-ratio:28/25) and (min-height:521px){body{--head:calc(74px + env(safe-area-inset-top))}}
+/* The list leaves the settings free where they stand above it. On a phone held sideways it needs
+   all of the height, and they wait until it closes. */
+@media(min-aspect-ratio:28/25) and (min-height:521px){body{--head:calc(max(env(safe-area-inset-top),var(--edge)) + 60px)}}
+@media(min-aspect-ratio:28/25) and (max-height:520px){body:has(#guide:not([hidden])) #modes{visibility:hidden}}
 /* Upright the settings share the foot of the page, and there is one more of them. */
 @media(min-width:530px) and (max-aspect-ratio:28/25){
   body:not([data-state=end]) #bar .buttons{padding-right:193px}

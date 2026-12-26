@@ -166,7 +166,8 @@ export function peek(what?:(t:number)=>{when:string,title:string}|undefined){
   const c=canvas.getContext('2d',{alpha:false,willReadFrequently:true})!
   const lead=rewind?0:times.lead
   emptied(()=>{for(const picture of kept.values())picture.close();kept.clear();drawn=''})
-  let at=0,drawn='',press:{type:string,x:number,moved:boolean}|undefined
+  // Where the mouse let go of the rail. From there on the film shows the place itself.
+  let at=0,drawn='',left:number|undefined,press:{type:string,x:number,moved:boolean}|undefined
 
   function box(){
     const {left,top,width,height}=rail.getBoundingClientRect()
@@ -183,8 +184,10 @@ export function peek(what?:(t:number)=>{when:string,title:string}|undefined){
         c.drawImage(picture,...corner(cell),width,height,0,0,width,height)
         drawn=sheet+'.'+cell
       }
-    }else fetchWanted(()=>{if(!card.hidden)show(at,raised)})
-    canvas.style.visibility=picture?'':'hidden'
+    }else{
+      if(drawn!=='none'){c.fillStyle='#12303f';c.fillRect(0,0,width,height);drawn='none'}
+      fetchWanted(()=>{if(!card.hidden)show(at,raised)})
+    }
     const story=what?.(t),says=label(t)+(story?' · '+story.when:''),head=story?.title??''
     if(time.textContent!==says)time.textContent=says
     if(title.textContent!==head)title.textContent=head
@@ -211,13 +214,17 @@ export function peek(what?:(t:number)=>{when:string,title:string}|undefined){
   rail.addEventListener('pointermove',e=>{
     // A menu can swallow the end of a press.
     if(press&&!e.buttons){press=undefined;held=false}
-    if(!press){if(e.pointerType!=='touch')hover(e);return}
+    if(!press){
+      if(e.pointerType==='touch'||left!==undefined&&Math.abs(e.clientX-left)<8)return
+      left=undefined;hover(e)
+      return
+    }
     if(press.moved||Math.abs(e.clientX-press.x)<4)return
     // A tap only seeks. Once a finger drags, the picture rises clear of it.
     press.moved=true
     show(rail.valueAsNumber,press.type!=='mouse')
   })
-  rail.addEventListener('pointerleave',()=>{if(!press)hide()})
+  rail.addEventListener('pointerleave',()=>{left=undefined;if(!press)hide()})
   rail.addEventListener('pointerdown',e=>{
     if(!e.isPrimary||e.button)return
     press={type:e.pointerType,x:e.clientX,moved:false}
@@ -230,8 +237,10 @@ export function peek(what?:(t:number)=>{when:string,title:string}|undefined){
   function lift(e:PointerEvent){
     if(!press||!e.isPrimary)return
     press=undefined;held=false
-    if(e.type==='pointerup'&&e.pointerType==='mouse'&&document.elementFromPoint(e.clientX,e.clientY)===rail)hover(e)
-    else hide()
+    // A resting mouse leaves the place free for the way back (controls.ts). Once it moves on along
+    // the rail, the picture is there again.
+    left=e.pointerType==='mouse'?e.clientX:undefined
+    hide()
   }
   window.addEventListener('pointerup',lift)
   window.addEventListener('pointercancel',lift)

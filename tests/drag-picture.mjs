@@ -5,7 +5,7 @@ test('the picture over the scrubber waits for the film, except under a finger',a
   const fetched=[]
   class Node extends EventTarget{
     style={setProperty(){}};classList={toggle(){}};textContent='';hidden=false;max='2309.6';valueAsNumber=900
-    append(){}setAttribute(){}getContext(){return {drawImage(){}}}
+    append(){}setAttribute(){}getContext(){return {drawImage(){},fillRect(){}}}
     getBoundingClientRect(){return {left:0,top:700,right:1000,bottom:730,width:1000,height:30}}
   }
   const rail=new Node(),bar=new Node()

@@ -335,6 +335,41 @@ const tests={
     }
     return last
   },
+  async apart(){
+    // What opens over the film never lies on something else. First a click on the rail: the picture
+    // goes, and the way back is there while the mouse still rests. It moves on, and they change over.
+    let p=await open('#t=1318');await p.keyboard.press('k');await p.runs();await p.waitForTimeout(4200)
+    const seen=()=>p.evaluate(()=>['#peek','#way'].map(q=>{const e=document.querySelector(q),s=getComputedStyle(e);return !e.hidden&&s.visibility==='visible'&&+s.opacity>0}))
+    const rail=await p.locator('#position').boundingBox(),x=rail.x+200,y=rail.y+rail.height/2
+    await p.mouse.move(x,y-200);await p.waitForTimeout(300)
+    await p.mouse.move(x,y);assert.deepEqual(await seen(),[true,false]);await p.mouse.down();await p.mouse.up();await p.waitForTimeout(300)
+    assert.deepEqual(await seen(),[false,true],'after the click');await p.mouse.move(x+3,y);assert.deepEqual(await seen(),[false,true],'a hand that rests')
+    await p.mouse.move(x+40,y);assert.deepEqual(await seen(),[true,false],'along the rail');await p.mouse.move(x,y-200);await p.waitForTimeout(300);assert.deepEqual(await seen(),[false,true],'beside it')
+    await p.context().close()
+    // The scrubber's picture is one card before its sheet is there, and nothing moves when it comes.
+    if(!alone){
+      const held=[];p=await open('#t=1318',{},p=>p.route(/peek\/\d+/,async r=>{await new Promise(a=>held.push(a));await r.continue()}))
+      await p.mouse.move(x,y);await p.waitForTimeout(300)
+      const card=()=>p.evaluate(()=>{const c=document.querySelector('#peek canvas'),d=c.getContext('2d').getImageData(0,0,c.width,c.height).data,all=new Set();for(let i=0;i<d.length;i+=4)all.add(d[i]<<16|d[i+1]<<8|d[i+2]);return {boxes:['p','canvas','span'].map(q=>{const b=document.querySelector('#peek '+q).getBoundingClientRect();return [b.left,b.top,b.right,b.bottom]}),shown:getComputedStyle(c).visibility,colours:all.size}})
+      const bare=await card(),[head,shot,time]=bare.boxes;assert.equal(bare.colours,1);assert.equal(bare.shown,'visible');assert.ok(held.length)
+      assert.ok(shot[1]-head[3]>=0&&shot[1]-head[3]<8&&time[1]-shot[3]>=0&&time[1]-shot[3]<8,JSON.stringify(bare.boxes))
+      if(process.env.PICTURES)await p.screenshot({path:process.env.PICTURES+'/card.png'})
+      for(const go of held)go();await p.waitForFunction(()=>{const c=document.querySelector('#peek canvas'),d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;return d.some((v,i)=>i>3&&v!==d[i%4])})
+      assert.deepEqual((await card()).boxes,bare.boxes);await p.context().close()
+    }
+    // The list and the settings.
+    p=await open('#t=1318');await p.keyboard.press('c')
+    for(const [width,height] of [[1280,720],[1280,800],[1440,900],[1920,1080],[2560,1440],[950,760],[844,390],[932,430],[667,375]]){
+      await p.setViewportSize({width,height});await p.waitForTimeout(150)
+      const [top,settings,tall]=await p.evaluate(()=>{const g=document.querySelector('#guide').getBoundingClientRect(),m=document.querySelector('#modes');return [g.top,getComputedStyle(m).visibility==='visible'?m.getBoundingClientRect().bottom:-1,g.height]})
+      console.log('apart',width+'x'+height,'list',Math.round(top),'settings',Math.round(settings),'height',Math.round(tall))
+      if(height>520)assert.ok(settings>0&&top-settings>=12,width+'x'+height+' '+(top-settings))
+      else assert.equal(settings,-1,width+'x'+height)
+      if(process.env.PICTURES)await p.screenshot({path:process.env.PICTURES+`/list-${width}.png`})
+    }
+    await p.keyboard.press('Escape');assert.equal(await p.evaluate(()=>getComputedStyle(document.querySelector('#modes')).visibility),'visible')
+    return p
+  },
   async guests(){
     // Beside a guest film the way into its page and the way back stand apart, and both can be tapped.
     let last
