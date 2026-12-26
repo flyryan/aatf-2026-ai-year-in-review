@@ -28,7 +28,7 @@ test('the hill rests until it rises, and rests again',async()=>{
 })
 test('both films stand on the same clock as the score',async()=>{
   const {lasts,at}=await load('/src/ending/timing.ts'),{heard,taps,town,whale}=await load('/src/ending/films/clock.ts'),{camera}=await load('/src/ending/films/view.ts')
-  assert.equal(at.films,140.8);assert.ok(Math.abs(lasts.films-38.4)<1e-9)
+  assert.ok(Math.abs(at.films-150.4)<1e-9);assert.ok(Math.abs(lasts.films-38.4)<1e-9)
   assert.equal(taps.length,5)
   const {arrives}=await load('/src/ending/films/place.ts');assert.ok(arrives.wide+1<taps[0].at&&arrives.tall+1<taps[0].at,'the picture is lit before he taps')
   assert(whale.dive<=town.write[0]&&town.rise<lasts.films)

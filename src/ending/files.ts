@@ -17,6 +17,8 @@ export const files={
   pool:[...many('pool',['plan'],'bin'),...many('pool',['first','study-2','study-3','study-4'])],
   music:[...many('music',['lines'],'bin'),...many('music',['skyline'])],
   films:many('films',['score','town'].flatMap(n=>['wide','phone'].map(k=>n+'-'+k))),
+  lamp:many('lamp',['study','figure','figure-moves','hook','hook-moves','hook-near','film','film-moves','lever','lever-moves',
+    ...['wide','phone'].flatMap(k=>['push-'+k,'push-moves-'+k,'light-'+k,'window-'+k])],'avif'),
   year:many('year',[...[0,1,2].flatMap(p=>[0,1,2,3].map(s=>'w'+p+s)),...[0,1,2,3,4,5].map(n=>'near'+n)],'avif'),
   // The company's mark and those of the two makers, each with a size of its own. Some browsers paint a drawing without one as nothing.
   names:many('names',['trendai','openai','anthropic'],'svg'),
@@ -29,7 +31,7 @@ export const later=many('films',([['butterfly',5],['dial',3],['firstcut',2],['pe
 export const carried=(ends:'december'|'landing'|'credits')=>ends==='december'?[]:ends==='landing'?[...files.landing]:[...Object.values(files).flat(),...later]
 // A picture for another shape of screen can wait until somebody turns the phone.
 export function fits(name:string,aspect:number){
-  const kind=/\/(?:open\/(wide|tall)|dawn\/(wide|tall)|films\/(?:score|town)-(wide|phone))-?/.exec(name)
+  const kind=/\/(?:open\/(wide|tall)|dawn\/(wide|tall)|(?:films\/(?:score|town)|lamp\/(?:push|push-moves|light|window))-(wide|phone))-?/.exec(name)
   if(!kind)return true
   if(kind[3])return kind[3]===(upright(aspect)?'phone':'wide')
   return (kind[1]??kind[2])===(upright(aspect)?'tall':'wide')
