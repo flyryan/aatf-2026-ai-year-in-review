@@ -7,7 +7,12 @@ export const beat=.4,bar=3.2
 export const landing=49.6
 // In the order in which it all happened.
 export const stations=[
-  ['open',5],['snow',10],['music',9],['swirl',11],['pool',9],['films',12],['year',11],['names',16],['dawn',5]
+  ['open',5],['snow',10],
+  ['music',9],
+  ['swirl',11],
+  // Down the whirlpool
+  ['pool',9],
+  ['films',12],['year',11],['names',16],['dawn',5]
 ] as const
 export type StationId=typeof stations[number][0]
 export const at={} as Record<StationId,number>
