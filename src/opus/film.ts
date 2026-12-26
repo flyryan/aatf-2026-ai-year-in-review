@@ -31,20 +31,21 @@ export const card=(b:number)=>cards.findLast(([from])=>b>=from)![1]
 
 // His parts from the opening, and the drawings made for this film.
 const cels=['head','tail','torso','awe','string','offer','blink']
-// Only the film has these: his head, loose, for the tree.
+// His head, loose, for the tree.
 const turning=['tree-body','tree-heads']
 
 // The studio, with Skunky in it, for one camera. It goes behind the paper, and
-// it fades while only the writing is left. Says how far that has gone.
-export function studio(g:C,art:Art,b:number,{view:v,frame,shot}:ReturnType<typeof view>,low:boolean,paper:boolean,full=false,t=b*at(1),shape=g.canvas.height/g.canvas.width,early=false){
+// it fades while only the writing is left. Says how far that has gone. In the
+// room the tree can be at another beat than the poem, or folded away.
+export function studio(g:C,art:Art,b:number,{view:v,frame,shot,tree=b}:ReturnType<typeof view>&{tree?:number},low:boolean,paper:boolean,full=false,t=b*at(1),shape=g.canvas.height/g.canvas.width,early=false){
   const {width:w,height:h}=g.canvas,dark=ramp(75.7,78.5,b)*(1-ramp(115.9,118.4,b))
   v.plate=mix(v.plate,v.look.focus*1.7,dark)
   if(dark<1&&!full){
     const pose=early?greet(b,acting(b,low),low):acting(b,low)
-    if(shot.who&&shot.who!=='none'&&(paper||shot.who!=='string'))Object.assign(pose,{cel:shot.who},posing(shot.who,b,low))
+    if(shot.who&&shot.who!=='none'&&(paper||shot.who!=='string'))Object.assign(pose,{cel:shot.who},posing(shot.who,b,low,tree))
     if(frame.desk){pose.x+=70;pose.y+=(frame.duck??0)-11}
-    if(early&&shot.id==='tree')watch(b,1/shape,pose)
-    if(early&&shot.id==='awe'&&loose(b))pose.head=follow(b,1/shape,pose,low)
+    if(shot.id==='tree')watch(b,1/shape,pose,tree)
+    if(shot.id==='awe'&&loose(tree))pose.head=follow(b,1/shape,pose,low,tree)
     if(shot.who==='string'){
       const [x,y]=posed(pose)
       v.beat=b;v.thread=[(x-frame.x)/frame.width*2,-(y-frame.y)/(frame.width*shape)*2]

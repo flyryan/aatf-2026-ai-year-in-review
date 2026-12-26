@@ -21,10 +21,11 @@ export function acting(b:number,low:boolean):Pose{
 }
 // The held drawings move as one piece, so they get weight instead of gestures.
 const lashes=[53.1,57.9,62.2,126.6,131.9,136.6]
-export function posing(cel:Cel,b:number,low:boolean):Partial<Pose>{
+// The one that looks up goes by the tree's clock, see follow.ts.
+export function posing(cel:Cel,b:number,low:boolean,tree=b):Partial<Pose>{
   const still=low?0:1,t=b*.4
   const lids=still*Math.max(...lashes.map(a=>Math.min(sat((b-a)/.18),1-sat((b-a-.34)/.34))))
-  if(cel==='awe')return {lids,x:2*Math.sin(t*.8)*still,y:10*(1-ramp(49.6,53,b)),turn:.05-.075*ramp(49.6,53.4,b)+.004*Math.sin(t*1.3)*still}
+  if(cel==='awe')return {lids,x:2*Math.sin(t*.8)*still,y:10*(1-ramp(49.6,53,tree)),turn:.05-.075*ramp(49.6,53.4,tree)+.004*Math.sin(t*1.3)*still}
   // His arm gives a little as he lets the thread out.
   if(cel==='string')return {lids,x:-4+3*Math.sin(t*.6)*still,y:9*ramp(56.6,60.6,b)+1.6*Math.sin(b*2.6)*bump(58.6,1.4,b)*still,turn:.035-.055*ramp(56.4,60.8,b)}
   // The reach begins in his shoulder: a little back, then forward with the arm.

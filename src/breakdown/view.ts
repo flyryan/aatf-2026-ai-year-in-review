@@ -265,7 +265,7 @@ class Room implements Town{
     stage.ready();stage.pose(b,quiet,parts,this.sway)
     this.write(b,mode==='free',text)
     this.garden.pose(b,this.time,mode==='free',quiet)
-    this.show(b,dt,ms)
+    this.show(b,dt,ms,parts.tree)
   }
   private parts(b:number,free:boolean,text:string):Parts{
     const p=this.clocks.parts(b,this.time),{garden}=this
@@ -307,11 +307,11 @@ class Room implements Town{
     if(this.dip===1)this.eyes.settle()
     if(!this.lens0.set)this.lens()
   }
-  private show(b:number,dt:number,ms:number){
+  private show(b:number,dt:number,ms:number,tree?:number){
     const {stage,quiet,eyes:orbit,using}=this,{u}=stage,count=Math.round(ms*.06)
     const open=1-ease(this.dip),dark=ramp(75.7,78.5,b)*(1-ramp(115.9,118.4,b))
     // The set first: what the paper camera sees is the film.
-    const onSet=using==='set',film=onSet&&this.roll(b,dt,open,count)
+    const onSet=using==='set',film=onSet&&this.roll(b,dt,open,count,tree)
     // Then ours.
     orbit.step(dt,quiet,!onSet)
     const idle=!quiet&&(using==='build'||onSet)&&ms-this.touched>2500
@@ -342,13 +342,13 @@ class Room implements Town{
     this.read(v,dt,count)
   }
   // The film itself, for the corner of the desk and for the painting.
-  private roll(b:number,dt:number,open:number,count:number){
+  private roll(b:number,dt:number,open:number,count:number,tree?:number){
     const {stage,quiet,film:c}=this,{canvas:to}=c,set=this.set??=this.build()
     const w=Math.min(to.width,this.canvas.width),h=Math.min(to.height,this.canvas.height,Math.round(w*9/16))
     if(w<16||h<9)return false
     const lens=this.small??=new Lens(stage.renderer,false)
     if(lens.stage.width!==w||lens.stage.height!==h)lens.resize(w,h)
-    const shown=filmed(b,16/9),v=shown.view
+    const shown={...filmed(b,16/9),tree},v=shown.view
     studio(this.paint,this.art,b,shown,quiet,true)
     stage.plate.needsUpdate=true
     const {uniforms}=stage.backdrop.material
@@ -517,8 +517,8 @@ function dim(image:HTMLImageElement){
 
 // The hosted film fetches a picture when its scene comes up. The town has no
 // scenes, so it asks for its own: all but the phone's studio, the street and
-// the loose arm and heads that only the films draw.
-const spare=['studio-phone','stock','skyline','crest','trendai','arm','tree-body','tree-heads']
+// the opening's loose arm.
+const spare=['studio-phone','stock','skyline','crest','trendai','arm']
 async function pictures(){
   const art=await load()
   await Promise.all(Object.keys(art).filter(k=>!spare.includes(k)).map(k=>decode(art[k])))

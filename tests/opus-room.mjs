@@ -94,7 +94,7 @@ test('The hosted town waits for every picture it draws',async t=>{
   // There is no graphics card here, so it stops where it would start to draw.
   await assert.rejects(open({getContext:()=>({})},{url:p=>p}))
   const names=(file,...found)=>found.flatMap(r=>[...read('src/opus/'+file).matchAll(r)].map(m=>m[1]))
-  const drawn=new Set([...names('stage.ts',/(?:own|atlas)\('([\w-]+)'\)/g,/\bart\.(\w+)/g),...names('room.ts',/\ba\.(\w+)/g,/\bart\.(\w+)/g),
+  const drawn=new Set([...names('stage.ts',/(?:own|atlas)\('([\w-]+)'\)/g,/\bart\.(\w+)/g),...names('room.ts',/\ba\.(\w+)/g,/\bart\.(\w+)/g),...names('bust.ts',/\ba\['([\w-]+)'\]/g),
     ...read('src/opus/film.ts').match(/^const cels=\[(.+)\]$/m)[1].match(/\w+/g)])
   drawn.delete('ts')
   assert.ok(drawn.size>=19,'Only found '+[...drawn])
