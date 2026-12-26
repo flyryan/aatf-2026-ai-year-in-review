@@ -714,6 +714,16 @@ export function player(options:Options){
       if(direct){
         time=Math.max(0,Math.min(length,Number(at)))
         if(audio.readyState>0&&Math.abs(audio.currentTime-time)>.001)audio.currentTime=time
+        // Without a cover the film waits here, and an answer that has fallen silent never ends that.
+        // The first press on Play waits along (early.js). Whoever presses again has waited enough.
+        const start=button('start'),first=start.onclick
+        if(first){
+          start.disabled=false
+          start.onclick=e=>{
+            if('pressed' in start.dataset)void insist()
+            else{first.call(start,e);start.disabled=false}
+          }
+        }
       }
       await openAt(time,meter,reduced)
       if(direct&&time>0)prefetch(time,lookAhead)

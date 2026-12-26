@@ -1,5 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+import {page} from './lib/page.mjs'
 
 // Rules as the opening's style sheet has them, and a browser like Chrome. It fetches an address once,
 // and a face that was lost stays broken: only a new rule makes a new one. When a rule changes, it lets
@@ -165,6 +167,27 @@ test('a held key sends one question, and another only when Chrome would look aft
   now=10100;void insist();await pause();assert.equal(sent.length,2)
   alive=true;await until('an answer',()=>{void insist();return sent.some(s=>s.startsWith('GET'))});await inTime('the scene',waits)
   assert.deepEqual(sent,['HEAD bold.otf?there','HEAD bold.otf?there','GET bold.otf?retry=1'])
+})
+// The film can't be there before its typefaces are, so Play is pressed on a page that still waits.
+test('on a link into the film, Play asks again for one that has fallen silent',async t=>{
+  const {asked,document:its}=browser(url=>url==='bold.otf'&&'silent'),sent=line(t)
+  Object.assign(globalThis,{CSSFontFaceRule:Rule,HTMLImageElement:class{}});t.after(()=>{delete globalThis.CSSFontFaceRule;delete globalThis.HTMLImageElement})
+  const view=page(t,{document:{baseURI:its.baseURI,styleSheets:its.styleSheets,fonts:its.fonts,querySelector:key=>key.includes('film-audio')?{content:'./audio/score.m4a'}:key.startsWith('.')?document.getElementById(key):null}})
+  // The hosted page's few lines, which hear the first press before the player is there.
+  const button=document.getElementById('start');button.querySelector=()=>({firstChild:{}})
+  document.getElementById('soundtrack').play=async()=>{};document.getElementById('soundtrack').pause=()=>{}
+  new Function(readFileSync('src/overture/early.js','utf8'))()
+  const {lettering,scene}=await import('../src/overture/stream.ts'),{player}=await import('../src/overture/player.ts')
+  lettering(names);scene(0,[])
+  player({length:20,cues:[[0,'First']],playLabel:'Play',score:'score.m4a',load:async()=>({resize(){},prepare(){},frameAt(){}})})
+  await left(its,1)
+  view.press('start');await pause();await pause()
+  assert.equal(button.disabled,false);assert.deepEqual(sent,[]);assert.equal(view.audio.paused,true)
+  // As often as somebody likes: one question, and one more try once it's answered.
+  await until('the film runs',()=>view.status()==='playing'||view.press('start'))
+  assert.deepEqual(asked,['black.otf','bold.otf','work.woff2','bold.otf?retry=1'])
+  // A press while the page takes it from the store may ask once more, but nothing is fetched twice.
+  assert.equal(sent[0],'HEAD bold.otf?there');assert.deepEqual(sent.filter(s=>s.startsWith('GET')),['GET bold.otf?retry=1'])
 })
 // What the scenes keep of the lettering. A request that has fallen silent leaves the page's own state
 // at "loading" for good, even when the typeface has come another way. So each place asks for its own.
