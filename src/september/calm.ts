@@ -6,6 +6,9 @@
 const turning=.5,spiral=1.6,placed=2,swing=2.6,bright=.08,drift=.25
 // How wide a line gets at most, in heights of the picture.
 const widest=.02,least=.2
+// How bright the thin lines stay ahead of us, and the white foam on the pool before we
+// are in the shaft. An upright picture is mostly foam then, and all of it races past.
+const lines=.45,foam=.6
 const f=(x:number)=>x.toFixed(4)
 export function calmer(vertex:string,fragment:string){
   let v=vertex,p=fragment
@@ -27,8 +30,11 @@ export function calmer(vertex:string,fragment:string){
   vec2 around=vec2(dot(ray,right),dot(ray,up));
   float calm=smoothstep(.12,.5,off)*smoothstep(27.5,28.5,seconds)*(1.-smoothstep(30.3,30.5,seconds));
   // The lines that rush past the edges of the picture are fainter than those ahead.
-  float race=1.-calm*(1.-.6*(1.-.8*smoothstep(.5,1.,off)));
+  float race=1.-calm*(1.-${f(lines)}*(1.-.8*smoothstep(.5,1.,off)));
+  foamy=1.-${f(1-foam)}*smoothstep(.12,.5,off)*smoothstep(26.4,27.4,seconds)*(1.-smoothstep(30.3,30.5,seconds));
   float sheen=0.,swell=crest,comb=breaker;`)
+  p=once(p,'vec3 whorl(','float foamy=1.;\nvec3 whorl(')
+  p=once(p,'float white=exp(-18.*swirl)*','float white=foamy*exp(-18.*swirl)*')
   // Inside the shaft nothing is left of the pool's own surface, so it isn't worked out.
   const pool='vec3 base=whorl(chart,now,.71+.19*spark,.09+spark*.947-.97*quiet);'
   p=once(p,pool,pool.replace('vec3 base=','vec3 base=vec3(0.);if(dive*smoothstep(.085,.493,s)<1.)base='))

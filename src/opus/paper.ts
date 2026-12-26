@@ -3,21 +3,29 @@ import {ShaderMaterial,DoubleSide,Vector2,Vector3,Vector4,Matrix4,Color,DataText
   NoBlending,type Texture,type WebGLRenderTarget} from 'three'
 import {rand} from '../stage/math.ts'
 import {rgb} from './kit.ts'
+import {finish} from '../overture/steps.ts'
 
-function fibres(){
+// The felt every sheet is made of. It is worked out once, in a few steps.
+const n=256
+let field:Uint8Array<ArrayBuffer>|undefined
+export function* fibres():Generator<void>{
+  if(field)return
   // Overlapping short strokes, which is what paper is at this distance.
-  const n=256,f=new Float32Array(n*n)
+  const f=new Float32Array(n*n)
   for(let i=0;i<n*n;i++)f[i]=(rand(i)-.5)*.35
   for(let j=0;j<2600;j++){
+    if(j%900===0)yield
     const x=rand(j*3.1)*n,y=rand(j*5.7+2)*n,a=rand(j*1.3+7)*Math.PI,k=(rand(j*9.1)-.5)*.85,l=5+rand(j*2.3)*16
     for(let s=0;s<l;s++){
       const u=(Math.floor(x+Math.cos(a+s*.02)*s)%n+n)%n,v=(Math.floor(y+Math.sin(a+s*.02)*s)%n+n)%n
       f[v*n+u]+=k*Math.sin(Math.PI*s/l)
     }
   }
-  const field=new Uint8Array(n*n)
-  for(let i=0;i<f.length;i++)field[i]=Math.max(0,Math.min(255,128+f[i]*92))
-  const t=new DataTexture(field,n,n,RedFormat)
+  field=Uint8Array.from(f,v=>Math.max(0,Math.min(255,128+v*92)))
+}
+function felt(){
+  finish(fibres())
+  const t=new DataTexture(field!,n,n,RedFormat)
   t.wrapS=t.wrapT=RepeatWrapping;t.generateMipmaps=true
   t.magFilter=LinearFilter;t.minFilter=LinearMipmapLinearFilter;t.anisotropy=4;t.needsUpdate=true
   return t
@@ -26,7 +34,7 @@ function fibres(){
 // Light and weather that every sheet in the scene shares.
 export function world(){
   return {
-    fibre:{value:fibres() as Texture},
+    fibre:{value:felt() as Texture},
     sun:{value:new Vector3(.4,.8,.45)},sunlight:{value:new Vector3(1,1,1)},
     sky:{value:new Vector3(.3,.35,.45)},bounce:{value:new Vector3(.2,.15,.1)},
     shadow:{value:null as Texture|null},shadowAt:{value:new Matrix4()},shadowTexel:{value:1/2048},softness:{value:2.4},

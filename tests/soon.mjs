@@ -43,7 +43,7 @@ Object.assign(globalThis,{
       s.includes('film-months')?{content:'./assets/months-1.js'}:s.includes('film-rewind')?{}:null},
   Image:class{complete=false;naturalWidth=900;naturalHeight=600;set src(v){this.url=v;asked.push(v)}get src(){return this.url??''}
     decode(){return this.wait??=new Promise(r=>{this.arrive=()=>{this.complete=true;r()}})}},
-  fetch:(url,o)=>new Promise((go,fail)=>replies.push({url,...o,here:()=>go({ok:true,body:{getReader:()=>({read:async()=>({done:true})})}}),fail:()=>fail(Error('offline'))}))
+  fetch:(url,o)=>new Promise((go,fail)=>replies.push({url,...o,here:()=>go({ok:true,headers:new Headers(),body:{getReader:()=>({read:async()=>({done:true})})}}),fail:()=>fail(Error('offline'))}))
 })
 globalThis.HTMLImageElement=Image
 const {later,loadCels,need,openAt,reserve,scene,prependScenes}=await import('../src/overture/stream.ts')

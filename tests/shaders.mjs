@@ -9,10 +9,10 @@ import {Film as City} from '../src/overture/vortex.ts'
 
 // A renderer that only writes down what would hold up the page.
 function card(){
-  const log=[],card={ready:false,lost:false},programs=[],known=new Set()
+  const log=[],card={ready:false,lost:false,sent:0,reached:true},programs=[],known=new Set()
   let target=null
   const renderer={
-    capabilities:{getMaxAnisotropy(){card.asked??=log.length}},info:{programs},getContext:()=>({isContextLost:()=>card.lost}),setRenderTarget(to){target=to},
+    capabilities:{getMaxAnisotropy(){card.asked??=log.length}},info:{programs},getContext:()=>({isContextLost:()=>card.lost,UNSIGNALED:1,fenceSync(){card.sent++;return {}},flush(){},getSyncParameter:()=>card.reached===null?null:card.reached?2:1}),setRenderTarget(to){target=to},
     compile(part,eye,scene){
       assert.equal(target?.for??scene.name,scene.name)
       part.traverse(({material:m})=>{
@@ -49,6 +49,25 @@ test('A shader is only used once the browser has finished it',()=>{
   c.ready=true
   assert.ok(steps(work,log).every(s=>s.length<2))
   assert.deepEqual(log.slice(2),['program 0','program 1'])
+})
+
+test('A browser that calls every shader ready is asked nothing before the card has got past them',()=>{
+  const {log,renderer,card:c}=card();c.ready=true;c.reached=false
+  const work=compile(renderer,[[set('sky'),'eye'],[set('sea'),'eye',{for:'sea'}]])
+  steps({next:()=>log.length<2?work.next():{done:true}},log)
+  for(let i=0;i<20;i++)assert.equal(work.next().value,'wait')
+  assert.deepEqual(log,['compile sky','compile sea']);assert.equal(c.sent,1)
+  c.reached=true;steps(work,log)
+  assert.deepEqual(log.slice(2),['program 0','program 1'])
+  // Nothing new, nothing to wait for.
+  c.reached=false;steps(compile(renderer,[]),log);assert.equal(c.sent,1)
+})
+
+test('A mark from before the card was lost keeps nobody waiting',()=>{
+  const {log,renderer,card:c}=card();c.ready=true;c.reached=false
+  const work=compile(renderer,[[set('sky'),'eye']])
+  assert.equal(work.next().value,'work');assert.equal(work.next().value,'wait')
+  c.reached=null;assert.ok(steps(work,log).length<9)
 })
 
 test('A graphics card that drops out does not keep the film waiting',()=>{

@@ -2,12 +2,13 @@ import {Mesh,Texture,type Scene,type ShaderMaterial} from 'three'
 import type {Astra} from '../astra/feature.ts'
 import {plates} from '../astra/plates.ts'
 import {assets} from '../overture/paint.ts'
-import {compile,proof,type Step} from '../overture/shaders.ts'
+import {compile,proof,upload,type Step} from '../overture/shaders.ts'
 import {type Set,type Art,sheet} from './stage.ts'
 import {scanning,printing,archiveStill} from './archive.ts'
 import {duration} from '../astra/cues.ts'
 import {at} from './timing.ts'
 import {again,emptied} from '../overture/kept.ts'
+import {raise} from './raise.ts'
 
 export const short=[...assets,...plates]
 type Film=Pick<Astra,'preparePrints'|'resize'|'rehearse'|'frameAt'|'advance'|'dispose'>&{
@@ -86,11 +87,12 @@ export class Insert{
   private *warm(film:Film,tall:boolean):Generator<Step>{
     const {city,reel}=film,[w,h]=tall?[27,48]:[48,27]
     if(city&&reel){
-      while(city.build())yield 'work'
+      yield* raise(city,8000)
+      yield 'work'
       const r=city.renderer,views=city.views,stock=reel.view(w,h)
       yield 'work'
       yield* compile(r,[...views,stock])
-      for(const plate of [...painted(city.scene),...reel.prints]){r.initTexture(plate);yield 'work'}
+      yield* upload(r,[...painted(city.scene),...reel.prints])
       city.resize(w,h)
       yield* proof(r,views)
     }

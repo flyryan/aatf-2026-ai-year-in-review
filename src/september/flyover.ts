@@ -71,7 +71,7 @@ function open(a:Art){
       if(world===here){releaseThames();software=new CanvasRiver()}
     },{once:true})
     return
-  }catch{world?.dispose();world=undefined}
+  }catch(e){world?.dispose();world=undefined;console.warn('Using the canvas river',e)}
   software=new CanvasRiver()
   again(releaseThames)
 }

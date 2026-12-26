@@ -26,10 +26,11 @@ Object.assign(globalThis,{document:page,location:{search:'',hash:'#t=3'},deviceP
   window:Object.assign(new Node(),{document:page,navigator:{maxTouchPoints:0},setTimeout:()=>0,clearTimeout(){}})})
 performance.now=()=>now
 const {player}=await import('../src/overture/player.ts'),{scene}=await import('../src/overture/stream.ts'),{emptied}=await import('../src/overture/kept.ts')
-let whole=true,open,plate='painted'
+let whole=true,open,plate='painted',ahead=async()=>{}
 emptied(()=>{log.push('forgotten');plate=undefined})
 player({length:60,cues:[[0,'First']],playLabel:'Play',score:'',async load(){
   scene(0,[],async()=>{if(!whole)await new Promise(go=>{open=go});plate='painted';log.push('prepared')})
+  scene(40,[],pause=>ahead(pause),5)
   return {resize(){},prepare(){},frameAt(t){log.push(plate?'picture':'empty picture');at=t}}
 }})
 let at
@@ -72,4 +73,22 @@ test('the next stop finds everything as the first one did',async()=>{
   assert.equal(log.filter(l=>l==='forgotten').length,1)
   assert.equal(log.filter(l=>l==='prepared').length,1)
   assert.equal(log.at(-1),'picture');assert.ok(!sound.paused)
+})
+test('a scene ahead that is only half painted starts over, and nothing of the first half comes after it',async()=>{
+  const pieces=[],said=[],say=console.error;let times=0
+  console.error=(...what)=>said.push(what);process.on('unhandledRejection',e=>said.push(e))
+  ahead=async pause=>{const mine=++times;for(let i=0;i<4;i++){await pause();pieces.push(mine)}}
+  const until=async there=>{for(let i=0;i<900&&!there();i++)await turn()}
+  await until(()=>pieces.length>1)
+  // The second stop comes while the scene is being prepared again.
+  for(const nth of [1,2]){
+    stop();await settle()
+    const before=pieces.length
+    assert.ok(pieces.filter(n=>n===nth).length<4,'it was interrupted')
+    await until(()=>pieces.length>before);assert.equal(pieces[before],nth+1)
+    if(nth===2){await until(()=>pieces.length>=before+4);await new Promise(go=>setTimeout(go,80));assert.deepEqual(pieces.slice(before),[3,3,3,3])}
+  }
+  await turn(30);console.error=say
+  assert.equal(times,3,'and then it is ready')
+  assert.deepEqual(said,[]);assert.equal(page.body.dataset.state,'playing')
 })

@@ -125,10 +125,11 @@ function spin(c:C,x:number,y:number,u:number,front:HTMLCanvasElement,back:HTMLCa
 }
 
 // The source is sampled from the exact postcard paint function. Precompute it
-// only once, before playback, to avoid a framebuffer readback on the beat.
+// only once, before playback, to avoid a framebuffer readback on the beat. The
+// tiles are a step of their own, and so is each column of the postcard.
 let cards=new WeakMap<HTMLImageElement,HTMLCanvasElement>()
-export function prepareCard(im:HTMLImageElement,draw:(ctx:C)=>void){
-  prepareTiles()
+export function* prepareCard(im:HTMLImageElement,draw:(ctx:C)=>void){
+  if(!faces){prepareTiles();yield}
   if(cards.has(im))return
   const el=document.createElement('canvas')
   el.width=cols*res;el.height=rows*res
@@ -145,6 +146,7 @@ export function prepareCard(im:HTMLImageElement,draw:(ctx:C)=>void){
     c.translate(-ox,-oy)
     draw(c)
     c.restore()
+    yield
   }
   cards.set(im,el)
 }

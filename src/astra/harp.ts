@@ -174,15 +174,19 @@ export class Harp{
     this.spark=new Sparks(stage,1400,true,23)
     this.cable=new Filament(stage,1320)
     stage.scene.add(this.rig)
+  }
+  *string(stage:Stage):Generator<void>{
     const girders=new Build()
     deck(girders)
     stage.part(girders,this.rig)
     for(let i=0;i<=1;i++){
+      yield
       const b=new Build(),z=station(i)
       tower(b,z,1);tower(b,z,-1);archway(b,z)
       stage.part(b,this.rig)
     }
     for(let j=0;j<4;j++){
+      yield
       const b=new Build()
       strings.slice(j*8,j*8+8).forEach((s,i)=>{
         tuner(b,s,i+j*8);wire(b,s,i+j*8)

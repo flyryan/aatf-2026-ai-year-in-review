@@ -7,6 +7,7 @@ import {Arcs} from './arcs.ts'
 import {Wake} from './wake.ts'
 import {Falls} from './fall.ts'
 import {Crown} from './crown.ts'
+import {raising} from './turrets.ts'
 import {Spray} from './spray.ts'
 import {BowWave} from './surf.ts'
 import {answer,skyCoat} from './constellation.ts'
@@ -245,7 +246,8 @@ export class Singer{
     this.spray=new Spray(stage,coat)
     yield
     this.bow=new BowWave(stage,this.mesh.geometry)
-    this.crown=new Crown(stage,this)
+    yield
+    this.crown=new Crown(stage,this,yield* raising())
     yield
     this.falls=new Falls(stage)
     this.arcs=new Arcs(stage)

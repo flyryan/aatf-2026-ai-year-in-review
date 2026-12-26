@@ -3,6 +3,7 @@ import {mix,rand} from '../stage/math.ts'
 import {parts} from '../december/fold.ts'
 import {Sheets,stock,rgb,type V2,type V3,type Stock} from './kit.ts'
 import {snap,ramp} from './clock.ts'
+import {finish} from '../overture/steps.ts'
 
 // The page is the paper plane, unfolded. Same sheet, same proportions.
 export const unit=.06
@@ -40,22 +41,31 @@ export function ground(x:number,z:number,field:ArrayLike<number>=settled){
     at(0,0)+(at(0,1)-at(0,0))*b+(at(1,1)-at(0,1))*a
 }
 
-export class Land{
-  readonly geometry:BufferGeometry
-  readonly field=new Float32Array(settled.length)
-  private corners:number[]=[]
-  private last=NaN
-  constructor(green:Stock){
-    const s=new Sheets()
-    for(let j=0;j<nz;j++)for(let i=0;i<nx;i++){
-      const p=(a:number,b:number)=>{this.corners.push((j+b)*(nx+1)+i+a);return [gx(i+a),0,gz(j+b)] as V3}
+// The sheet is folded a few rows a step.
+export function* folding(green:Stock):Generator<void,{geometry:BufferGeometry,corners:number[]}>{
+  const s=new Sheets(),corners:number[]=[]
+  for(let j=0;j<nz;j++){
+    if(j&&j%8===0)yield
+    for(let i=0;i<nx;i++){
+      const p=(a:number,b:number)=>{corners.push((j+b)*(nx+1)+i+a);return [gx(i+a),0,gz(j+b)] as V3}
       const uv=(a:number,b:number):V2=>[gx(i+a),-gz(j+b)]
       const tri=(...q:[number,number][])=>s.leaf(q.map(([a,b])=>p(a,b)),green,[],q.map(([a,b])=>uv(a,b)))
       if((i+j)%2){tri([0,1],[1,0],[0,0]);tri([0,1],[1,1],[1,0])}
       else{tri([0,1],[1,1],[0,0]);tri([1,1],[1,0],[0,0])}
     }
-    this.geometry=s.geometry()
-    this.geometry.boundingSphere!.radius=60
+  }
+  yield
+  const geometry=s.geometry()
+  geometry.boundingSphere!.radius=60
+  return {geometry,corners}
+}
+export class Land{
+  readonly geometry:BufferGeometry
+  readonly field=new Float32Array(settled.length)
+  private corners:number[]
+  private last=NaN
+  constructor(green:Stock,sheet=finish(folding(green))){
+    this.geometry=sheet.geometry;this.corners=sheet.corners
   }
   // The hill arrives on its word. The swell runs outward through the sheet.
   pose(b:number){

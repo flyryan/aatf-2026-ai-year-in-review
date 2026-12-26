@@ -1,5 +1,5 @@
 import {type C,ease} from '../overture/paint.ts'
-import {loadCels,scene} from '../overture/stream.ts'
+import {loadCels,scene,type PaintBreak} from '../overture/stream.ts'
 import {February,length as start} from '../february/reel.ts'
 import {falloff} from '../february/desk.ts'
 import {change,relay} from './relay.ts'
@@ -21,10 +21,11 @@ export class March {
     const p=earlier.character,actor=[p.head,p.tail,p.torso]
     scene(change,[...actor,plates.window,plates.crt,plates['arms-rest']],undefined,change-14,start)
     const cup=[plates.kitchen,plates.specs,plates.cup]
-    const tea=()=>prepareTea(plates.kitchen,plates.specs,plates.cup)
+    const tea=(pause?:PaintBreak)=>prepareTea(plates.kitchen,plates.specs,plates.cup,pause)
     await scene(140,[...actor,...cup],tea)
-    await scene(149,[...actor,...cup,plates.room,plates.cradle,earlier.windmillPhoto,earlier.plaster],async()=>{
-      await tea()
+    await scene(149,[...actor,...cup,plates.room,plates.cradle,earlier.windmillPhoto,earlier.plaster],async pause=>{
+      await tea(pause)
+      await pause?.()
       preparePhoto(earlier.windmillPhoto,earlier.plaster)
     })
     scene(158,[plates.board,earlier.windmillPhoto,earlier.plaster],()=>{

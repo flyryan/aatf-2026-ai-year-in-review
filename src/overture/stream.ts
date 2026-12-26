@@ -1,8 +1,9 @@
 import {type C,safari,sheet} from './paint.ts'
-import {held} from './plates.ts'
+import {google,held} from './plates.ts'
+import {type Stretch,approach,fine,lay} from './near.ts'
 import {near,local,hand} from './faces.ts'
 import late from './late.json' with {type:'json'}
-import {renewed} from './kept.ts'
+import {emptied,renewed} from './kept.ts'
 
 // The hosted build carries the URL of a seekable soundtrack. Standalone
 // files, dev previews and frame exports still have the whole film up front.
@@ -27,8 +28,21 @@ const sources=new WeakMap<HTMLImageElement,string>()
 const alternatives=new WeakMap<HTMLImageElement,string>()
 const requests=new WeakMap<HTMLImageElement,Promise<void>>()
 const failed=new WeakSet<HTMLImageElement>()
+// The pictures that a scene is waiting for at this moment.
+const missing=new Set<HTMLImageElement>()
 let retry=0
 const anew=(src:string)=>src+(src.includes('?')?'&':'?')+'retry='+ ++retry
+// Chrome throws away what decode() unpacks before a canvas can draw it. There the art only
+// has to have arrived: near.ts unpacks it.
+const arrived=(image:HTMLImageElement)=>google&&streaming?new Promise<void>((go,stop)=>{
+  if(image.complete)return image.naturalWidth?go():stop()
+  image.addEventListener('load',()=>go(),{once:true});image.addEventListener('error',stop,{once:true})
+}):image.decode()
+// Another address in the meantime means that a second request was faster (insist).
+function either(image:HTMLImageElement):Promise<void>{
+  const from=image.src
+  return arrived(image).catch(e=>{if(image.src===from)throw e;return either(image)})
+}
 export function decode(image:HTMLImageElement){
   let task=requests.get(image)
   if(!task){
@@ -38,19 +52,111 @@ export function decode(image:HTMLImageElement){
     if(!image.src)image.src=src
     else if(streaming&&(failed.has(image)||(image.complete&&!image.naturalWidth)))image.src=anew(src)
     const fallback=alternatives.get(image)
-    task=image.decode()
+    missing.add(image)
+    task=either(image)
     if(fallback)task=task.catch(()=>{
       // A browser without an AVIF decoder can still use the WebP master.
       // Any later retry should target the compatible encoding directly.
       alternatives.delete(image)
       sources.set(image,fallback)
       image.src=fallback
-      return image.decode()
+      return either(image)
     })
     requests.set(image,task)
-    task.catch(()=>{failed.add(image);requests.delete(image)})
+    task.then(()=>{missing.delete(image)},()=>{missing.delete(image);failed.add(image);requests.delete(image)})
   }
   return task
+}
+// A picture of nobody else's, from its own address. decode() asks for it.
+export function single(url:string){const image=new Image();sources.set(image,url);return image}
+
+// An answer can fall silent without an error, and then the film would wait for good. How long
+// is too long nobody can say, but whoever presses Play or jumps meanwhile has waited enough
+// (player.ts). On a slow line that is only impatience, and everything twice would make it slower
+// still. So a short question goes out first. If that is answered and what is missing has not moved,
+// its request has fallen silent, and it is asked for once more. The question waits its turn like a
+// picture, or it would overtake those that are only slow. It has an address of its own, or Chrome
+// would throw away what it has kept of the file.
+// Whoever presses again has it asked anew, one at a time: only a new request makes Chrome look
+// whether a connection is still alive. If it isn't, Chrome opens another one and repeats everything.
+const presses=new Set<()=>void>()
+// Chrome only looks after ten seconds of silence, so a question that is younger is left alone.
+async function there(url:string,signal:AbortSignal){
+  for(;;){
+    const ask=new AbortController(),end=()=>ask.abort(),from=performance.now()
+    let renewed=false
+    const renew=()=>{if(performance.now()-from>=10000){renewed=true;end()}}
+    presses.add(renew);signal.addEventListener('abort',end)
+    try{return await fetch(url+(url.includes('?')?'&':'?')+'there',{method:'HEAD',cache:'no-store',priority:'low',signal:ask.signal})}
+    catch(e){if(!renewed||signal.aborted)throw e}
+    finally{presses.delete(renew);signal.removeEventListener('abort',end)}
+  }
+}
+// The second request for a picture goes behind everything else on the line, so it only gets what
+// is left over. Safari doesn't know that way and asks for no picture twice.
+const spare=(url:string,signal:AbortSignal)=>new Promise<unknown>((done,fail)=>{
+  const link=document.createElement('link')
+  if(!link.relList.supports('prefetch'))return fail()
+  link.rel='prefetch';link.as='image';link.href=url
+  link.onload=done;link.onerror=fail
+  signal.addEventListener('abort',()=>{link.remove();fail()})
+  document.head.append(link)
+})
+let asking=false
+// Whoever presses while the film waits: scripts, typefaces and pictures.
+export function insist(){
+  for(const tell of [...presses])tell()
+  void typefaces();void pictures()
+}
+async function pictures(){
+  if(asking)return
+  asking=true
+  // One picture after the other, however often somebody presses. A picture tells its size as soon
+  // as it begins to come.
+  for(const image of missing){
+    const from=image.src,src=sources.get(image)!,stop=new AbortController()
+    requests.get(image)!.catch(()=>{}).then(()=>stop.abort())
+    try{
+      await there(src,stop.signal)
+      if(image.naturalWidth)continue
+      const again=anew(src)
+      await spare(again,stop.signal)
+      // The answer that is there first counts. This one is in the browser's store now.
+      if(missing.has(image)&&image.src===from)image.src=again
+    }catch{/* The first request goes on, and the next press asks again. */}
+  }
+  asking=false
+}
+// A script that runs later from its own address, and is only fetched here. Piece by piece, because
+// taking three megabytes at once would hold up a picture, and to see whether it still moves.
+// Whoever needs the file itself gets the pieces, and hears what kind it is.
+export async function fetched(url:string,waiting:()=>boolean,into?:Uint8Array[]){
+  for(let fresh=false;;){
+    const stop=new AbortController()
+    let alive=false,silent=false,asking=false
+    const press=()=>{
+      if(!waiting()||asking)return
+      asking=true;alive=false
+      there(url,stop.signal).then(()=>{
+        asking=false
+        if(!alive&&!fresh){silent=true;stop.abort()}
+      },()=>{asking=false})
+    }
+    presses.add(press)
+    try{
+      const reply=await fetch(url,{priority:waiting()?'high':'low',cache:fresh?'reload':'default',signal:stop.signal})
+      if(!reply.ok)throw Error('Didn’t come: '+url)
+      const pieces=reply.body!.getReader()
+      if(into)into.length=0
+      for(let next;!(next=await pieces.read()).done;){alive=true;fresh=false;into?.push(next.value)}
+      return reply.headers.get('content-type')??''
+    }catch(e){
+      if(!silent)throw e
+      fresh=true
+      // The old request has to be gone from the browser's store before the new one writes there.
+      await new Promise(go=>setTimeout(go,60))
+    }finally{presses.delete(press)}
+  }
 }
 
 // Register stable image objects. Later shots often reuse a plate from a
@@ -215,7 +321,7 @@ export function retype(away:()=>boolean){
 // The question has an address of its own, or Chrome would throw away what it has kept of the file.
 const overdue=new Set<string>()
 let question:AbortController|undefined,asked=0,fetching=false
-export async function insist(){
+async function typefaces(){
   const missing=rules('loading')
   if([...overdue].some(url=>!missing.some(r=>r.url===url)))overdue.clear()
   const again=missing.filter(r=>overdue.has(r.url))
@@ -275,6 +381,7 @@ export function scene(start:number,images:readonly (HTMLImageElement|ImageBitmap
 let offset=0
 export function prependScenes(seconds:number){
   offset+=seconds
+  known=0
   for(let i=scenes.length-1;i>=0;i--){
     const shot=scenes[i]
     if(shot.start<0){scenes.splice(i,1);continue} // replace the old cover
@@ -298,7 +405,40 @@ export function finale(images:HTMLImageElement[]){
   if(last)last.images=[...new Set([...last.images,...images])]
 }
 
-function load(shot:Scene,progress?:Progress){
+// When each picture is drawn, on the clock of the score, wide or upright. The lists of the
+// scenes also name what a scene only has to wait for: Claude's pages, textures, the other
+// shape's desk. tools/drawn-pictures.mjs finds the moments, and the list comes with the
+// months. Until then every picture is drawn from its file. `fine` are those that a scene draws
+// small with better smoothing, without having drawn them large before (near.ts).
+type Spans=Record<string,number[][]>
+let whole:{ahead:Spans,drawn:Spans,fine:string[]}={ahead:{},drawn:{},fine:[]}
+let drawn:Stretch[]=[],printed:Stretch[]=[],known=0
+export function drawnWhen(list:typeof whole){whole=list;known=0}
+function stretches(){
+  // A chapter that comes later brings its pictures with it.
+  if(known!==shared.size){
+    known=shared.size
+    const named=(name:string)=>shared.get(name+'.webp')??shared.get(name)
+    const list=(all:Spans)=>Object.entries(all).flatMap(([name,spans])=>{
+      const image=named(name)
+      return image?spans.map(([from,to])=>({image,from:from+offset,to:to+offset})):[]
+    })
+    drawn=list(whole.drawn);printed=list(whole.ahead)
+    for(const image of whole.fine.map(named))if(image)fine.add(image)
+  }
+  return drawn
+}
+// What a scene draws before it can be seen, and after a jump also what its first frame shows.
+// A scene can list art whose prints were made for an earlier one. Only a jump makes them again.
+function wanted(shot:Scene,time?:number){
+  const art:HTMLImageElement[]=[],film=stretches()
+  if(shot.prepare)for(const {image,from,to} of printed)
+    if(shot.images.includes(image)&&(time!==undefined||to>=shot.warmAt-.5&&from<=shot.start))art.push(image)
+  if(time!==undefined)for(const {image,from,to} of film)if(from<=time+.1&&time-.1<=to)art.push(image)
+  return [...new Set(art)]
+}
+
+function load(shot:Scene,progress?:Progress,time?:number){
   if(progress)shot.progress=progress
   const total=shot.images.length+1
   if(!shot.pending){
@@ -311,8 +451,16 @@ function load(shot:Scene,progress?:Progress){
     }))
     // Only speculative work can wait. Once the playhead requests this
     // shot, finish the remaining layers without adding time to the seek.
-    const pause=()=>shot.progress?Promise.resolve():new Promise<void>(resume=>setTimeout(resume,16))
-    const pending=shot.pending=Promise.all([...tasks,typed()]).then(()=>shot.prepare?.(shot.progress?undefined:pause)).then(()=>{
+    // After a stop of the graphics (see below) the pieces painted so far are empty. The scene
+    // prepares again, and the rest of the old pieces would end up in its place.
+    const pause=(began=stops)=>async()=>{
+      if(!shot.progress)await new Promise<void>(resume=>setTimeout(resume,16))
+      if(stops!==began)throw Error('The graphics have stopped')
+    }
+    const pending:Promise<void>=shot.pending=Promise.all([...tasks,typed()]).then(async()=>{
+      const done=google?await lay(wanted(shot,shot.progress&&time),!!shot.progress):undefined
+      try{if(shot.pending===pending)await shot.prepare?.(shot.progress?undefined:pause())}finally{done?.()}
+    }).then(()=>{
       // The graphics have stopped meanwhile: see below.
       if(shot.pending!==pending)return
       shot.ready=true
@@ -320,8 +468,8 @@ function load(shot:Scene,progress?:Progress){
       shot.progress=undefined
     }).catch(error=>{
       failed=true
-      if(shot.pending===pending)shot.pending=undefined
-      shot.progress=undefined
+      if(shot.pending!==pending)return
+      shot.pending=shot.progress=undefined
       throw error
     })
   }
@@ -338,6 +486,8 @@ function unprepare(){
     shot.prefetched=false
   }
 }
+let stops=0
+emptied(()=>{stops++;dot=undefined})
 renewed(unprepare)
 
 // Everything a moment needs, for whoever draws it without playing it.
@@ -365,7 +515,7 @@ export function need(time:number,progress:Progress,reduced=false):Promise<unknow
     if(present(shot,time,reduced))return
     if(shot.ready)shot.ready=shot.pending=undefined
   }
-  return shot.ready?undefined:load(shot,progress)
+  return shot.ready?undefined:load(shot,progress,time)
 }
 
 // A cold deep link may land a second before a major change of set.
@@ -502,6 +652,7 @@ function refresh(time:number){
 // decode and any canvas construction until the scene's normal warm time.
 export function prefetch(time:number,lead=0){
   if(safari)refresh(time)
+  else approach(time,stretches())
   for(const shot of scenes){
     if(shot.start<=time||shot.ready)continue
     if(shot.pending)return

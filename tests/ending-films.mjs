@@ -143,9 +143,9 @@ async function stage(part){
   return {scene,uniforms:{},part:(b,parent=scene)=>{const m=new Mesh();parent.add(m);part(b,m);return m}}
 }
 test('sets whose strokes are only noted at first come out as Astra’s own code draws them',async()=>{
-  const {noted,carry,whole}=await load('/src/ending/films/strokes.ts'),{Build}=await load('/src/astra/build.ts'),{town,viaduct}=await load('/src/astra/town.ts'),before=Object.getOwnPropertyDescriptors(Build.prototype)
+  const {noted,carry,whole}=await load('/src/december/strokes.ts'),{Build}=await load('/src/astra/build.ts'),{town,viaduct}=await load('/src/astra/town.ts'),before=Object.getOwnPropertyDescriptors(Build.prototype)
   const makers=[]
-  for(const [file,name] of [['mallet','Mallet'],['carillon','Carillon'],['express','Express'],['keys','Keyboard'],['harp','Harp']])makers.push([name,(await load('/src/astra/'+file+'.ts'))[name]])
+  for(const [file,name,rest] of [['mallet','Mallet'],['carillon','Carillon','cast'],['express','Express','couple'],['keys','Keyboard','lay'],['harp','Harp','string']])makers.push([name,(await load('/src/astra/'+file+'.ts'))[name],rest])
   const {harbour}=await load('/src/astra/launch.ts')
   const run=async slowly=>{
     const drawn=[],s=await stage((b,m)=>{
@@ -155,7 +155,11 @@ test('sets whose strokes are only noted at first come out as Astra’s own code 
     const does=slowly?noted:f=>f();let most=0
     const finish=()=>{for(const [b,m] of drawn.splice(0)){let had;for(const _ of carry(b)){const n=b.xyz.length/3;most=Math.max(most,n-(had??n));had=n}m.geometry}}
     for(const it of [town(),viaduct()])for(;;){const d=does(()=>it.next());if(d.done)break;s.part(d.value);finish()}
-    for(const [,Set] of makers){does(()=>new Set(s));finish()}
+    for(const [,Set,rest] of makers){
+      const set=does(()=>new Set(s));finish()
+      if(rest)for(const it=set[rest](s);!does(()=>it.next()).done;)finish()
+      finish()
+    }
     does(()=>harbour(s));finish()
     return [s.scene,most]
   }
@@ -163,7 +167,7 @@ test('sets whose strokes are only noted at first come out as Astra’s own code 
   assert(most>6000&&most<12000,'a portion of '+most+' corners');assert.deepEqual(Object.getOwnPropertyDescriptors(Build.prototype),before)
 })
 test('the whale, its stars and its spray are the ones that Astra’s own code makes in one go',async()=>{
-  const {Singer}=await load('/src/astra/singer.ts'),{dress}=await load('/src/ending/films/body.ts'),{singer}=await load('/src/astra/body.ts')
+  const {Singer}=await load('/src/astra/singer.ts'),{dress}=await load('/src/december/body.ts'),{singer}=await load('/src/astra/body.ts')
   const run=async slowly=>{
     const s=await stage(()=>{}),night={},own=function*(){night.singer=new Singer(s);yield;yield* night.singer.dress(s)}();let body
     if(slowly){const it=dress(()=>own.next(),()=>night.singer);for(;;){const n=it.next();if(n.done){body=n.value;break}}}

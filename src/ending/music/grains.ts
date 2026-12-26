@@ -3,6 +3,7 @@ import {tone} from '../world/glsl.ts'
 import {base,f} from '../swirl/glsl.ts'
 import {glowing} from '../swirl/lights.ts'
 import {address} from '../../overture/stream.ts'
+import type {Kit} from '../station.ts'
 import {swing} from './arrive.ts'
 import {type Layout,S,cues,drift,far,noseAt,pace,pitch,rail,staff,summit,track,water} from './place.ts'
 
@@ -95,7 +96,9 @@ void main(){
   vec2 size=time<${f(cues.second)}?mix(mix(vec2(max(mix(.010,.026,pow(hash(number*6.3),3.)),d*.00068)),vec2(${f((staff.right-staff.left)/4000)}*1.6,.0135),lies),vec2(half_),open):mix(vec2(half_*mix(1.,.8,go)),vec2(max(len*scale*.5,thin),thin),drawn);
   // Two of the drawing's strokes make one line: turn into its direction.
   float angle=-ang*drawn;
-  if(fly>0.){size=vec2(.02+.03*hash(number*2.3));angle=0.;}
+  // Thousands of them fly through the picture. A little larger or brighter, each of them
+  // alone would make the place it passes flash.
+  if(fly>0.){size=vec2(.017+.022*hash(number*2.3));angle=0.;}
   if(rising)size=vec2(max(d*.00105,.018)*(.7+1.5*pow(hash(number*6.1),6.)));
   vec2 u=position.xy*e*size;
   u=vec2(u.x*cos(angle)-u.y*sin(angle),u.x*sin(angle)+u.y*cos(angle));
@@ -113,7 +116,8 @@ void main(){
   if(kd>9.5&&kd<10.5)lineInk*=.6+1.2*drumB;
   vec3 col=time<${f(cues.second)}?mix(staffInk,dot_.rgb*1.04,step(.01,open)*(open<1.?.8:1.)):mix(dot_.rgb*1.04,lineInk,smoothstep(.1,.7,go));
   float shine=1.;
-  if(fly>0.)col=mix(vec3(1.,.70,.30),vec3(1.,.95,.8),seed)*2.2,shine=(1.-smoothstep(.5,2.2,fly+.7*seed))*(.45+.55*sin(time*22.*(.5+seed)+seed*50.));
+  // No spark twinkles more than three times a second.
+  if(fly>0.)col=mix(vec3(1.,.70,.30),vec3(1.,.95,.8),seed)*1.8,shine=(1.-smoothstep(.5,2.2,fly+.7*seed))*(.45+.55*sin(time*11.*(1.+.7*seed)+seed*50.));
   if(rising)col=mix(vec3(1.,.58,.18),vec3(1.,.86,.52),hash(number*3.3))*1.9,shine=glow;
   if(kd>8.5&&kd<10.5&&!rising&&time>${f(cues.second)})shine*=smoothstep(-1000.,-900.,(p.x-nose)/${f(S)});
   ink=vec4(col*max(0.,shine),1.);
@@ -138,8 +142,8 @@ void main(){
 }`
 
 export const kinds={stride:4}
-export async function strokes(){
-  const raw=new Int16Array(await (await fetch(address('ending/music/lines.bin'))).arrayBuffer())
+export async function strokes({surely}:Pick<Kit,'surely'>){
+  const raw=new Int16Array(await (await surely.file(address('ending/music/lines.bin'))).arrayBuffer())
   const list:number[][]=[]
   for(let i=0;i<raw.length;i+=6){
     const k=raw[i]/1000,row=[raw[i+1]/16,raw[i+2]/16,raw[i+3]/8000,raw[i+4]/256,raw[i+5]/255]

@@ -1,3 +1,4 @@
+import {finish} from '../overture/steps.ts'
 import {type C,ease,sheet,tint} from '../overture/paint.ts'
 import {painted} from '../overture/kept.ts'
 import {type Art} from './art.ts'
@@ -56,12 +57,13 @@ function puffs(n:number,m:number,seed:number){
   }
 }
 let billows:Uint8Array<ArrayBuffer>|undefined
-export function bodies(){
-  if(billows)return billows
+export function* gathering():Generator<void>{
+  if(billows)return
   const {w,h,most}=relief,made=new Uint8Array(w*h*4)
   for(let id=0;id<2;id++){
     const large=puffs(6,4,id*41+7),small=puffs(13,8,id*59+3)
     for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+      if(!x&&y%64===0)yield
       const u=(x+.5)/w,v=(y+.5)/h
       const out=(Math.abs(2*u-1)**2.3+Math.abs(2*v-.92)**2.3)**(1/2.3)
       const k=Math.min(1,Math.max(0,(.87-out)*1.75))
@@ -69,8 +71,9 @@ export function bodies(){
       made[4*(y*w+x)+id]=Math.round(255/most*Math.min(most,Math.max(0,k+edge*ease(.02,.3,k))))
     }
   }
-  return billows=made
+  billows=made
 }
+export function bodies(){finish(gathering());return billows!}
 // The two places in the painting the banks are cut from.
 export const cuttings=[[0,.079,.46,.665],[.493,.212,.458,.665]] as const
 export const warmth=['#ffe4a043','#ffd2976a','#f0a76328','#f3ddcf31']

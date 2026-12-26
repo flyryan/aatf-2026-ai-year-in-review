@@ -15,7 +15,9 @@ import {away,ramp} from './clock.ts'
 // the train itself. Every card carries the station's own painting, seen from the
 // last camera, so once they are flat the two pictures are the same.
 export type Next={
-  ready():boolean,decode():Promise<unknown>
+  ready():boolean
+  // Its art, ready to be drawn. What comes back lets go of it.
+  decode():Promise<()=>void>
   // The station without its trains, then the parts of the train, each with its
   // nose on the rail at the origin.
   station(c:C,w:number,h:number):void
@@ -166,6 +168,7 @@ export class Arrival{
   private materials:Record<'solid'|'track'|'engineMask'|'engine'|'coachMask'|'coach'|'lamp',ShaderMaterial>
   private berth!:Berth
   private asked=false
+  private done?:()=>void
   // How far the painted cover and the painted track have got, and how far the
   // lens and the soft shadows have let go of the picture.
   front=1e6;track=-1e6;plain=0;soft=1;full=false
@@ -192,10 +195,11 @@ export class Arrival{
     if(this.size[0]===W&&this.size[1]===H)return
     this.size=[W,H];this.made=0;this.berth=berth(w/h);this.fold()
   }
+  get wanting(){return this.made<4&&this.possible}
   // The painting, a piece at a time while nothing much is moving.
   ahead(r:WebGLRenderer){
-    if(this.made>3||!this.possible)return
-    if(!this.asked){this.asked=true;this.next.decode().then(()=>{this.made||=1},()=>{this.made||=1});return}
+    if(!this.wanting)return
+    if(!this.asked){this.asked=true;this.next.decode().then(done=>{this.done=done;this.made||=1},()=>{this.made||=1});return}
     if(this.made)this.make(r)
   }
   private make(r?:WebGLRenderer){
@@ -205,6 +209,7 @@ export class Arrival{
     if(step===2){
       this.coach.box(coachBox,k,c=>this.next.coach(c));this.light.box(lampBox,k*.5,c=>this.next.lamps(c),'#000')
       this.paint(over)
+      this.done?.()
     }
     if(step===3&&r)for(const s of [this.wall,this.coach,this.light,this.engine])r.initTexture(s.texture)
     this.made=step+1

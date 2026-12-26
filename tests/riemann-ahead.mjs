@@ -12,7 +12,7 @@ test('The Riemann city hands over the shaders of all its passes, one a step',()=
   let target=null
   const lens=new Scene();lens.add(new Mesh(new BoxGeometry(),new ShaderMaterial()))
   const city={world,solid,shutter:{scene:lens},weather:{scene:sky,contour:new ShaderMaterial(),depths:'depths'},shade:new ShaderMaterial(),camera:new PerspectiveCamera(),mirror:'mirror',sundial:'sundial',renderer:{
-    capabilities:{getMaxAnisotropy(){}},info:{programs},getContext:()=>({isContextLost:()=>false}),setRenderTarget(to){target=to},render(){log.push('draw '+(target??'picture'))},
+    capabilities:{getMaxAnisotropy(){}},info:{programs},getContext:()=>({isContextLost:()=>false,fenceSync:()=>null,flush(){}}),setRenderTarget(to){target=to},render(){log.push('draw '+(target??'picture'))},
     compile(part){
       const key=part.material.id+' '+target
       if(known.has(key))return
@@ -55,11 +55,11 @@ test('The pub is prepared one step a picture while the film plays, and a jump ge
       art:Object.fromEntries(['oak','snug','dial','pints'].map(name=>[name,image(name)])),
       pub:{*prepare(){log.push('table');yield;log.push('coaster');yield;log.push('pencil')}},
       plates:{retain:(until,...names)=>log.push('keep '+names)},
-      lights:{trace:()=>log.push('lights'),prepare:()=>log.push('letters')}
+      lights:{*steps(){log.push('lights');yield;log.push('letters');yield;log.push('flicker')}}
     })
     return {film,log}
   }
-  const whole=['table','coaster','pencil','keep snug','keep dial','keep pints','lights','letters']
+  const whole=['table','coaster','pencil','keep snug','keep dial','keep pints','lights','letters','flicker']
   const jump=making();jump.film.prepare()
   // Not even a promise in between.
   assert.deepEqual(jump.log,whole)
@@ -70,7 +70,7 @@ test('The pub is prepared one step a picture while the film plays, and a jump ge
     const n=play.log.length;next();await new Promise(setImmediate);pictures.push(play.log.slice(n))
   }
   // The painting is unpacked first, and one that fails does not stop the rest.
-  assert.deepEqual(pictures,[['unpack oak','table'],['coaster'],['pencil'],['unpack snug','keep snug'],['unpack dial','keep dial'],['unpack pints','keep pints'],['lights'],['letters']])
+  assert.deepEqual(pictures,[['unpack oak','table'],['coaster'],['pencil'],['unpack snug','keep snug'],['unpack dial','keep dial'],['unpack pints','keep pints'],['lights'],['letters'],['flicker']])
 })
 
 test('The table top comes out the same in steps, and a jump does not wait for them',()=>{

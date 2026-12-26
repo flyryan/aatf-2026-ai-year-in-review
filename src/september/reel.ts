@@ -10,6 +10,7 @@ import {type Shot,type Art,rooms} from './art.ts'
 import {Feature,cels} from './feature.ts'
 import {Library,building} from './library.ts'
 import {openingFlow} from './flow-map.ts'
+import {scattering} from './particles.ts'
 import {start,at,cuts,current,overlap,revealAt,still,end} from './timing.ts'
 import {headline} from './captions.ts'
 import {londonView,prepareThames,releaseThames} from './flyover.ts'
@@ -95,6 +96,7 @@ export class September{
   private *steps():Generator<Step>{
     openingFlow()
     yield 'work'
+    for(const _ of scattering())yield 'work'
     // A jump can ask for a frame in between. It gets a library of its own, whole.
     let shelves:Library|undefined
     const work=building(this.a.stack)

@@ -1,9 +1,11 @@
-import {type C,type Point,sheet,mix,ease,windowed,pulse} from '../overture/paint.ts'
+import {type C,type Point,sheet,mix,ease,windowed,pulse,TAU} from '../overture/paint.ts'
 import {sat} from '../stage/math.ts'
 import {type View,halo,sparkle,track,dissolve} from './light.ts'
-import {impression,rosettePan,type Impression} from './inscription.ts'
-import {type Stars,lattice,fileCount,windowRadius} from './tracery.ts'
-import {emptied} from '../overture/kept.ts'
+import {impression,impressing,rosettePan,type Impression} from './inscription.ts'
+import {type Stars,lattice,tracing,fileCount,windowRadius} from './tracery.ts'
+import {finish} from '../overture/steps.ts'
+import {again,emptied} from '../overture/kept.ts'
+import {LightCard,most,plenty,reach,square} from './lightcard.ts'
 
 export function aisle(v:View,t:number){
   const {w,h,portrait:p}=v
@@ -45,17 +47,16 @@ export function waves(t:number){
 // behind the other, and their light adds up to a white bar. Measure the light in
 // upright strips, because that is the shape it piles up in, and hold back what
 // is too much. Small bright things such as the window stay as they are.
-const square=16,reach=5
-// Up to the first level nothing changes. The second is never exceeded.
-const plenty=23,most=37
+// lightcard.ts has the numbers.
 export const restraint=(light:number)=>light<=plenty?1:(plenty+(most-plenty)*(1-Math.exp((plenty-light)/(most-plenty))))/light
-type Dots={w:number,h:number,columns:number,light:Float32Array,held:Float32Array,samples:Uint32Array,image:ImageData,pixels:Uint32Array,full:C,half:C,small:C,mist:C}
-function surface(w:number,h:number):Dots{
-  const full=sheet(w,h),half=sheet(w>>1,h>>1),small=sheet(w>>2,h>>2),mist=sheet(w>>4,h>>4)
+type Sheets={w:number,h:number,full:C,half:C,small:C,mist:C}
+type Dots={w:number,h:number,columns:number,light:Float32Array,held:Float32Array,samples:Uint32Array,image:ImageData,pixels:Uint32Array}
+const sheets=(w:number,h:number):Sheets=>({w,h,full:sheet(w,h),half:sheet(w>>1,h>>1),small:sheet(w>>2,h>>2),mist:sheet(w>>4,h>>4)})
+function surface(full:C,w:number,h:number):Dots{
   const samples=new Uint32Array(w*h),image=full.createImageData(w,h)
   const pixels=new Uint32Array(image.data.buffer)
   const columns=Math.ceil(w/square)+2,rows=Math.ceil(h/square)+2
-  return {w,h,columns,light:new Float32Array(columns*rows),held:new Float32Array(columns*rows),samples,image,pixels,full,half,small,mist}
+  return {w,h,columns,light:new Float32Array(columns*rows),held:new Float32Array(columns*rows),samples,image,pixels}
 }
 function hold({columns,light,held}:Dots){
   const rows=light.length/columns
@@ -77,32 +78,88 @@ function emit(dest:Uint32Array,index:number,amount:number,warm:number){
 }
 export class Lights{
   private stars?:Stars
+  private swing?:Float64Array
+  private sheets?:Sheets
   private dots?:Dots
+  // By the graphics card where it can, otherwise by the code below.
+  private card?:LightCard|null
+  private building?:Generator<void>
   private imprint?:Impression
-  constructor(){emptied(me=>{me.dots=undefined},this)}
+  constructor(){emptied(me=>me.clear(),this)}
+  private clear(){this.card?.dispose();this.card=this.building=this.sheets=this.dots=undefined}
   trace(){return this.stars??=lattice()}
   lettering(){return this.imprint??=impression(this.trace())}
-  prepare(){this.lettering()}
-  dispose(){this.dots=undefined;this.stars=undefined;this.imprint=undefined}
+  // Right after a stop the browser may refuse. The code below draws until it doesn't.
+  private ask(){
+    this.card=LightCard.make()??null
+    if(!this.card)again(()=>{this.card=undefined})
+  }
+  prepare(){
+    if(this.imprint&&(this.card?.ready||this.card!==undefined&&this.swing))return
+    if(this.card===undefined)this.ask()
+    if(this.card)this.card.hurry=true
+    finish(this.steps())
+  }
+  // For a film that plays another scene meanwhile. A jump in the middle has all of it at once,
+  // and that stays.
+  *steps(){
+    if(!this.stars){const stars=yield* tracing();this.stars??=stars;yield}
+    if(!this.imprint){const imprint=yield* impressing(this.trace());this.imprint??=imprint;yield}
+    if(this.card===undefined){this.ask();yield}
+    this.building??=this.card?.build(this.trace())
+    while(!this.building?.next().done&&this.building)yield
+    if(!this.card?.ready&&!this.swing){const swing=yield* this.flickering();this.swing??=swing}
+  }
+  // Every light flickers in its own time: cos(phase+t*4.32). With the cosine and sine of its
+  // phase at hand, a moment of all 175,187 takes one cosine and one sine.
+  flicker(){return this.swing??=finish(this.flickering())}
+  private *flickering(){
+    const {seed,order}=this.trace(),swing=new Float64Array(2*fileCount)
+    for(let i=0;i<fileCount;i++){
+      if(i&&i%32768===0)yield
+      const phase=seed[i]*1382+order[i]*.14
+      swing[2*i]=Math.cos(phase);swing[2*i+1]=Math.sin(phase)
+    }
+    return swing
+  }
+  dispose(){this.clear();this.stars=this.swing=this.imprint=undefined}
   draw(c:C,v:View,t:number,cam:Aisle){
     if(t<=72.22||t>98.17)return
     this.prepare()
-    const {xyz,seed,heat,order}=this.stars!
-    const {x,y,distance,focal,a,b,d,e,f,g,j,k,l}=cam
     const {reveal,outbound,inbound}=waves(t)
     const q=Math.min(Math.max(.82,v.q),1600/Math.max(v.w,v.h),960/Math.min(v.w,v.h))
     const w=Math.round(v.w*q),h=Math.round(v.h*q)
-    const layer=this.dots?.w===w&&this.dots?.h===h?this.dots:this.dots=surface(w,h)
-    const {samples,pixels,image,full,half,small,mist,columns,light}=layer
-    const bright:{x:number,y:number,r:number,power:number,warm:boolean,flicker:number}[]=[]
-    const sparkleAge=t*4.32
+    const {full,half,small,mist}=this.sheets?.w===w&&this.sheets?.h===h?this.sheets:this.sheets=sheets(w,h)
     const exposure=.87+.24*ease(77,81,t)
     const arrival=windowed(t,72.22,73.1,97.63,98.17)
     if(arrival===0)return
-    samples.fill(0);light.fill(0)
-    const centerX=q*x,centerY=q*y
     const marked=pulse(t,89.54,.49)
     const amp=sat((t-72.16)*.51)
+    if(this.card?.ready&&!this.card.lost)this.card.draw(c,full,v,q,cam,{reveal,outbound,inbound,marked,exposure,beat:t*4.32%TAU,strong:arrival*amp})
+    else this.scatter(c,full,v,t,cam,{q,exposure,marked,strong:arrival*amp})
+    half.drawImage(full.canvas,0,0,w>>1,h>>1)
+    small.drawImage(half.canvas,0,0,w>>2,h>>2)
+    mist.drawImage(small.canvas,0,0,w>>4,h>>4)
+    c.save()
+    c.globalCompositeOperation='screen'
+    dissolve(c,arrival,()=>{
+      c.drawImage(mist.canvas,0,0,v.w,v.h)
+      c.drawImage(small.canvas,0,0,v.w,v.h)
+      c.drawImage(half.canvas,0,0,v.w,v.h)
+      c.drawImage(full.canvas,0,0,v.w,v.h)
+    })
+    c.restore()
+  }
+  private scatter(c:C,full:C,v:View,t:number,cam:Aisle,{q,exposure,marked,strong}:{q:number,exposure:number,marked:number,strong:number}){
+    const {xyz,seed,heat,order}=this.trace(),{width:w,height:h}=full.canvas
+    const {x,y,distance,focal,a,b,d,e,f,g,j,k,l}=cam
+    const {reveal,outbound,inbound}=waves(t)
+    const layer=this.dots?.w===w&&this.dots?.h===h?this.dots:this.dots=surface(full,w,h)
+    const {samples,pixels,image,columns,light,held}=layer
+    const bright:{x:number,y:number,r:number,power:number,warm:boolean,flicker:number}[]=[]
+    const swing=this.flicker(),turn=Math.cos(t*4.32),rise=Math.sin(t*4.32)
+    samples.fill(0);light.fill(0)
+    const centerX=q*x,centerY=q*y
     for(let i=0;i<fileCount;i++){
       const o=order[i],s=seed[i]
       const u=reveal-o-s*17
@@ -121,7 +178,7 @@ export class Lights{
       const passed=sat((relight+7)/19),retreat=sat((replay+7)/19)
       const warmth=mix(heat[i]*.56,.89,passed*.63+retreat*.37)
       const warm=mix(warmth,.65,lag)
-      const flicker=Math.cos(s*1382+sparkleAge+o*.14)
+      const flicker=turn*swing[2*i]-rise*swing[2*i+1]
       const energy=(.37+s*s*1.22)*(.91+.43*flicker)
       const power=energy*(.63+wave*wave*3.91+1.35*lag+marked*.96)*sat(u*.33)*sat((depth-19)/58)
       const amount=Math.min(1103,69*power*Math.min(5.44,scale*q)*exposure)
@@ -142,33 +199,27 @@ export class Lights{
     c.save()
     c.globalCompositeOperation='screen'
     for(const {x,y,r,power,warm,flicker} of bright){
-      c.globalAlpha=arrival*amp*Math.min(1,.17+.35*power)*heldAt(layer,x,y)
+      c.globalAlpha=strong*Math.min(1,.17+.35*power)*heldAt(layer,x,y)
       halo(c,x/q,y/q,r*3.54,r*3.54,warm?'gold':'cyan')
       if(flicker>.42)sparkle(c,x/q,y/q,1.57*r,cam.bank)
     }
     c.restore()
-    for(let i=0;i<pixels.length;i++){
-      const pair=samples[i]
-      if(!pair){pixels[i]=0xff000000;continue}
-      const line=i/w|0,limit=heldAt(layer,i-line*w,line)
-      const cool=(pair&65535)*limit,warm=(pair>>>16)*limit
-      const r=Math.min(255,warm*1.37+cool*.32)
-      const g=Math.min(255,warm*.92+cool*.91)
-      const b=Math.min(255,warm*.31+cool*1.47)
-      pixels[i]=0xff000000|r|(g<<8)|(b<<16)
+    // Four in five of these pixels are dark. For the others this is heldAt, a line at a time.
+    pixels.fill(0xff000000)
+    for(let y=0,i=0;y<h;y++){
+      const v=y/square+.5,row=(v|0)*columns,down=v-(v|0),up=1-down
+      for(const first=i,end=i+w;i<end;i++){
+        const pair=samples[i]
+        if(!pair)continue
+        const u=(i-first)/square+.5,n=row+(u|0),right=u-(u|0),left=1-right
+        const limit=(held[n]*left+held[n+1]*right)*up+(held[n+columns]*left+held[n+columns+1]*right)*down
+        const cool=(pair&65535)*limit,warm=(pair>>>16)*limit
+        const r=Math.min(255,warm*1.37+cool*.32)
+        const g=Math.min(255,warm*.92+cool*.91)
+        const b=Math.min(255,warm*.31+cool*1.47)
+        pixels[i]=0xff000000|r|(g<<8)|(b<<16)
+      }
     }
     full.putImageData(image,0,0)
-    half.drawImage(full.canvas,0,0,w>>1,h>>1)
-    small.drawImage(half.canvas,0,0,w>>2,h>>2)
-    mist.drawImage(small.canvas,0,0,w>>4,h>>4)
-    c.save()
-    c.globalCompositeOperation='screen'
-    dissolve(c,arrival,()=>{
-      c.drawImage(mist.canvas,0,0,v.w,v.h)
-      c.drawImage(small.canvas,0,0,v.w,v.h)
-      c.drawImage(half.canvas,0,0,v.w,v.h)
-      c.drawImage(full.canvas,0,0,v.w,v.h)
-    })
-    c.restore()
   }
 }

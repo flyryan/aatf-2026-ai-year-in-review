@@ -7,7 +7,7 @@ import {decay,hits} from '../../astra/cues.ts'
 import {departures} from '../../astra/arcs.ts'
 import type {Stage} from '../../astra/night.ts'
 import {Place} from './light.ts'
-import {only} from './body.ts'
+import {only} from '../../december/body.ts'
 import {whale as when} from './clock.ts'
 import {course,facing,pane} from './place.ts'
 

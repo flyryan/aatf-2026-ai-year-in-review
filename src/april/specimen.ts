@@ -14,7 +14,7 @@ export type Specimen={wings:Wing[],prepare:()=>Generator<void>,dot:HTMLCanvasEle
 
 // Choose only clear panes. A point on a brass rim would look like a rivet.
 // Each pass of the harp crosses the image in the opposite direction.
-function pinpoints(data:Uint8ClampedArray){
+function* pinpoints(data:Uint8ClampedArray){
   const pins:Pin[]=[]
   const clear=(k:number)=>data[k+3]>209&&data[k+2]>143&&data[k+1]>145
   const ends=[0,1+Math.floor(180*(.16/3+.84/9)),1+Math.floor(180*(.32/3+.84*4/9)),total]
@@ -23,6 +23,7 @@ function pinpoints(data:Uint8ClampedArray){
     const band:Pin[]=[]
     const count=ends[pass+1]-ends[pass]
     for(let i=0;i<count;i++){
+      if(i%16===15)yield
       let pick:Pin|undefined,best=-1
       for(let j=0;j<118;j++){
         const seed=200134*pass+130*i+j+31
@@ -79,11 +80,13 @@ export function prepareSpecimen(im:HTMLImageElement):Specimen{
   return {get wings(){for(const _ of prepare());return wings!},prepare,get dot(){return dot},get flare(){return flare}}
 }
 
-// One step a wing, and one for the lights.
+// How much of a pane is glass, by its blue and its green.
+const blue=Float64Array.from({length:256},(_,v)=>ease(72,168,v)),green=Float64Array.from({length:256},(_,v)=>ease(86,174,v))
+// Two steps a wing: it is cut out, and its glass is thinned. The lights take a few more.
 function* cutWings(im:HTMLImageElement){
   const sample=sheet(1000,750)
   const scale=im.width/1000
-  function cut(x:number,y:number,w:number,h:number,path:string,sign:number):Plate{
+  function* cut(x:number,y:number,w:number,h:number,path:string,sign:number):Generator<void,Plate>{
     const c=sheet(Math.ceil(w*scale),Math.ceil(h*scale))
     c.scale(c.canvas.width/w,c.canvas.height/h);c.translate(-x,-y)
     // Sample only what survives the cut. The bright tips of the painted
@@ -98,9 +101,10 @@ function* cutWings(im:HTMLImageElement){
     }
     // Leave the brass opaque. The bluish, pale glass transmits the workshop.
     const pix=c.getImageData(0,0,c.canvas.width,c.canvas.height),a=pix.data
+    yield
     for(let i=0;i<a.length;i+=4){
       if(!a[i+3])continue
-      const glass=ease(72,168,a[i+2])*ease(86,174,a[i+1])
+      const glass=blue[a[i+2]]*green[a[i+1]]
       a[i+3]*=1-.42*glass
       a[i]*=1-.26*glass;a[i+1]*=1-.119*glass;a[i+2]*=1-.025*glass
     }
@@ -114,12 +118,12 @@ function* cutWings(im:HTMLImageElement){
   }
   const wings:Wing[]=[]
   for(const sign of [-1,1])for(const hind of [true,false]){
-    const part=hind?cut(sign===1?523:130,360,347,355,lower,sign):
+    const part=yield* hind?cut(sign===1?523:130,360,347,355,lower,sign):
       cut(sign===1?523:20,38,457,366,upper,sign)
     wings.push({...part,sign,hind,pins:[]})
     yield
   }
-  const lights=pinpoints(sample.getImageData(0,0,1000,750).data)
+  const lights=yield* pinpoints(sample.getImageData(0,0,1000,750).data)
   for(const w of wings)w.pins=lights.filter(p=>Math.sign(p.x-500)===w.sign&&(p.y>377)===w.hind)
   return wings
 }

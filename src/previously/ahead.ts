@@ -1,4 +1,4 @@
-import {address,streaming} from '../overture/stream.ts'
+import {address,fetched,streaming} from '../overture/stream.ts'
 import {still} from './timeline.ts'
 import at from './times.json' with {type:'json'}
 import article from './article.json' with {type:'json'}
@@ -40,11 +40,7 @@ async function come(script:string){
   while(!wanted()&&(before||playing()&&now()<at.endScroll-2&&!lastYear()))await rest()
   // Asked for like this, a script that didn't arrive can be asked for again. A module that
   // failed can stay failed at its address, and the ending needs the months at this very one.
-  const reply=await fetch(script,{priority:wanted()?'high':'low'})
-  if(!reply.ok)throw Error('The months didn’t come')
-  // Piece by piece, because taking three megabytes at once would hold up a picture.
-  const pieces=reply.body!.getReader()
-  while(!(await pieces.read()).done);
+  await fetched(script,wanted)
 }
 // The browser translates it, mostly beside the page, before it runs.
 async function translate(script:string){

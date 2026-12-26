@@ -1,6 +1,7 @@
 import {Color,PerspectiveCamera,Group,InstancedMesh,Matrix4,Mesh,OrthographicCamera,Scene,Vector3,Vector4,Euler,Quaternion,type Material,type Object3D,type ShaderMaterial,type Texture,type WebGLRenderTarget,type WebGLRenderer} from 'three'
 import {mix,sat,smooth} from '../../stage/math.ts'
-import {decode,lettered,loadCels} from '../../overture/stream.ts'
+import {lettered,loadCels} from '../../overture/stream.ts'
+import type {Kit} from '../station.ts'
 import {Stage,type Parts,type View} from '../../opus/stage.ts'
 import type {Art} from '../../opus/art.ts'
 import {rise} from '../../opus/town.ts'
@@ -22,9 +23,9 @@ import {shot} from './marks.ts'
 import {Bundle} from './bundle.ts'
 
 const scans=['writing-hill','writing-home','writing-roof','writing-tree','writing-water','writing-moon','writing-rain','writing-hero'] as const
-export async function writing(){
+export async function writing({surely}:Pick<Kit,'surely'>){
   const [own,table]=await Promise.all([loadCels('opus',scans),Promise.resolve({})])
-  await Promise.all([...Object.values(own).map(decode),lettered(['700 40px Caveat','500 40px Newsreader'])])
+  await Promise.all([...Object.values(own).map(i=>surely.decode(i)),surely.ask(()=>lettered(['700 40px Caveat','500 40px Newsreader']))])
   return {...own,...table} as Art
 }
 

@@ -45,17 +45,18 @@ function* drawing(source:C){
   const img=source.getImageData(0,0,w,h),rgba=img.data
   yield
   const field=new Float32Array(w*h)
-  for(let i=0;i<field.length;i++)field[i]=rgba[i*4]*.3+rgba[i*4+1]*.58+rgba[i*4+2]*.12
   const d=Math.max(1,Math.round(h/520))
+  // A line of pencil looks at the light to its left and above it, never below.
   const rows=(from:number,to:number)=>{for(let y=from;y<to;y++)for(let x=0;x<w;x++){
     const i=y*w+x
+    field[i]=rgba[i*4]*.3+rgba[i*4+1]*.58+rgba[i*4+2]*.12
     const edge=Math.abs(field[i]-field[x<d?i:i-d])+Math.abs(field[i]-field[Math.max(0,i-d*w)])
     const grain=((i*6361^(i*12463>>>6))%7)
     const tone=(255-field[i])*.217-8
     const n=Math.min(188,Math.max(0,edge*1.45+tone+grain+((x+y)%8===0?tone*.43:0)))
     rgba[i*4]=251-n;rgba[i*4+1]=234-n;rgba[i*4+2]=202-.94*n;rgba[i*4+3]=255
   }}
-  for(let y=0;y<h;y+=256){rows(y,Math.min(h,y+256));yield}
+  for(let y=0;y<h;y+=32){rows(y,Math.min(h,y+32));yield}
   c.putImageData(img,0,0)
   return c.canvas
 }

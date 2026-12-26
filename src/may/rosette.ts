@@ -3,7 +3,7 @@ import {slowly,type Step} from '../overture/shaders.ts'
 import type {PaintBreak} from '../overture/stream.ts'
 import {type C,ease,mix} from '../overture/paint.ts'
 import {rand} from '../stage/math.ts'
-import {beats,dotsAt,flight,paces,plan,released,type Shot} from './pairing.ts'
+import {beats,dotsAt,flight,paces,plan,planning,released,type Shot} from './pairing.ts'
 import {again as later} from '../overture/kept.ts'
 
 // The lattice, the 385 dots and all their pairs as light, drawn by the
@@ -148,7 +148,7 @@ class Rosette{
   }
   *steps():Generator<Step>{
     yield 'work'
-    plan()
+    for(const _ of planning())yield 'work'
     yield 'work'
     for(const name of ['wall','ray','mote']){while(!this.glass.ready(name))yield 'wait';yield 'work'}
     this.fill()
@@ -247,15 +247,19 @@ function keep(seconds:number){
 // A browser that lost its graphics process may refuse for a moment, until it
 // has a new one. One without WebGL2 always refuses, so stop asking in the end.
 function failed(){failures++;again=performance.now()+400}
+// Says once why the 2D canvas paints it.
+let told=false
+function plain(why:unknown){if(!told){told=true;console.warn('Using the canvas rosette',why)}}
 function open(){
   if(rosette||failures>12||performance.now()<again)return rosette
   try{
     const here=rosette=new Rosette()
     here.glass.canvas.addEventListener('webglcontextlost',()=>{if(rosette===here)release()},{once:true})
-  }catch{
+  }catch(e){
     failed()
     // After a stop kept.ts says when to ask again, also for a film that stands still.
     if(later(()=>{release();failures=again=0}))again=Infinity
+    else plain(e)
   }
   return rosette
 }
@@ -268,16 +272,20 @@ export function prepareRosette(pause?:PaintBreak){
 // later. Build everything once more, and leave the frame to the 2D canvas
 // when that doesn't help either.
 function picture(w:number,h:number,t:number,view:View){
+  let why:unknown
   for(let i=0;i<2;i++){
     const here=open()
     if(!here)return
     try{
       const drawn=here.draw(w,h,t,view)
       if(!here.glass.gl.isContextLost()){failures=0;return drawn}
-    }catch{/* A lost context throws as well. */}
+    }catch(e){
+      // A lost context throws as well.
+      if(!here.glass.gl.isContextLost())why=e
+    }
     release()
   }
-  failed()
+  failed();if(why)plain(why)
 }
 // False without WebGL2. The scene then draws lattice, pairs and dots by hand.
 export function light(c:C,w:number,h:number,t:number,view:View){

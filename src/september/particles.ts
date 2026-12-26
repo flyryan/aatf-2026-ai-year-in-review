@@ -25,7 +25,16 @@ export class LightField {
 }
 
 export const count=10000
-export function mote(i:number){
+// Both kinds are made of the same motes. The scenes before scatter them, a few at a time.
+const motes:ReturnType<typeof scatter>[]=[]
+export function* scattering(){
+  while(motes.length<count){
+    motes.push(scatter(motes.length))
+    if(motes.length%2000===0)yield
+  }
+}
+export function mote(i:number){return motes[i]??scatter(i)}
+function scatter(i:number){
   const map=openingFlow(),n=i%map.count
   const {speed,hue}=map.labels[n]
   const shift=(rand(i*93+41)-.5)*(.047+1.55*rand(i*17+923)**2.3)

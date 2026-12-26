@@ -66,8 +66,8 @@ export class Riemann{
       yield this.art[name]
       this.plates.retain(16,name)
     }
-    yield;this.lights.trace()
-    yield;this.lights.prepare()
+    yield
+    yield* this.lights.steps()
   }
   // While the film plays another scene, one step a picture, and each painting is
   // unpacked outside the page's own thread first. A jump gets it all at once.

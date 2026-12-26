@@ -1,5 +1,5 @@
-import {Build} from '../../astra/build.ts'
-import type {Step} from '../../overture/shaders.ts'
+import {Build} from '../astra/build.ts'
+import type {Step} from '../overture/shaders.ts'
 
 // Astra's sets are drawn up by one builder, a whole set at a time. The bells or the
 // train take as long as a frame has. While `noted` runs, that builder only writes

@@ -118,3 +118,11 @@ test('The haze in front of the moon ends at its painted edge',async()=>{
     assert.ok(Math.abs(past)<.006,'the haze ends '+(past*100).toFixed(1)+' % of the radius away from the moon at '+turn.toFixed(2))
   }
 })
+test('A light flickers in the time of its own phase',()=>{
+  const lights=new Lights,{seed,order}=lights.trace(),swing=lights.flicker()
+  assert.equal(swing.length,2*seed.length)
+  for(const t of [73,84.21,97.9])for(let i=0;i<seed.length;i+=1009){
+    const now=Math.cos(t*4.32)*swing[2*i]-Math.sin(t*4.32)*swing[2*i+1]
+    assert.ok(Math.abs(now-Math.cos(seed[i]*1382+t*4.32+order[i]*.14))<1e-9)
+  }
+})

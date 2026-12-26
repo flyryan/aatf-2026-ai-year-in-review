@@ -4,7 +4,7 @@ import {screenVertex} from '../../september/entrance.ts'
 import {meniscus} from '../../september/breach.ts'
 import {level,reach as away,surfaceTime} from '../../september/ascent.ts'
 import {ascent} from './stand.ts'
-import {decode,loadCels} from '../../overture/stream.ts'
+import {loadCels} from '../../overture/stream.ts'
 import {mix,smooth,sat} from '../../stage/math.ts'
 import {travel} from '../../september/camera.ts'
 import type {Step} from '../../overture/shaders.ts'
@@ -148,8 +148,8 @@ class Pool implements Station{
   }
   *prepare():Generator<Step>{
     let found:[Record<string,HTMLImageElement>,Blend,...HTMLImageElement[]]|undefined,failed:unknown
-    Promise.all([loadCels('september',['stack','dome','portrait','coat','paw','witness']).then(async p=>{await Promise.all(Object.values(p).map(decode));return p}),
-      readBlend(),...['study-2','study-3','study-4','first'].map(n=>this.kit.picture(`ending/pool/${n}.webp`))])
+    Promise.all([loadCels('september',['stack','dome','portrait','coat','paw','witness']).then(async p=>{await Promise.all(Object.values(p).map(i=>this.kit.surely.decode(i)));return p}),
+      readBlend(this.kit),...['study-2','study-3','study-4','first'].map(n=>this.kit.picture(`ending/pool/${n}.webp`))])
       .then(all=>{found=all as typeof found},e=>{failed=e??Error('pool')})
     while(!found){if(failed)throw failed;yield 'wait'}
     const [plates,blend,...pictures]=found

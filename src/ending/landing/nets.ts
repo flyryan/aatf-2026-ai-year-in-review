@@ -3,6 +3,7 @@ import type {Step} from '../../overture/shaders.ts'
 import type {Glass,Texture} from '../../glass/glass.ts'
 import {through} from './through.ts'
 import {levers,leverShape} from './lever.ts'
+import {whole} from '../surely.ts'
 
 // Skunky while he moves. Every part of him is painted on a net, and the nets are bent anew for
 // every picture: record.py and pack.py wrote down how. A net's ways are a few shapes that are
@@ -83,9 +84,10 @@ export class Nets{
   private again=Infinity
   constructor(private glass:Glass,private file:string){this.ask()}
   // Lost on its way, the file is asked for again, every two seconds, for as long as somebody needs him.
+  // One that falls silent without an error is asked for again when somebody presses Play or jumps.
   private ask(){
     this.again=Infinity
-    fetch(address(this.file)).then(r=>{if(!r.ok)throw Error(this.file);return unpacked(r)}).then(b=>{this.raw=b},()=>{this.again=performance.now()+2000})
+    whole(address(this.file)).then(b=>unpacked(new Response(b))).then(b=>{this.raw=b},()=>{this.again=performance.now()+2000})
   }
   get here(){return this.ready}
   *bring(sheets:readonly HTMLImageElement[]):Generator<Step>{

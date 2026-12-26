@@ -4,6 +4,7 @@ import type {Paints} from '../../overture/paint.ts'
 import {sheet} from '../../overture/paint.ts'
 import {Page,dot,dotSize,dots,prepareDots,size} from '../landing/page.ts'
 import {arrow,fibres,wordBox} from '../landing/relief.ts'
+import {rest} from '../landing/slice.ts'
 import {noise} from '../world/glsl.ts'
 import {fields,looks} from './fields.ts'
 import {windows} from './burst.ts'
@@ -26,7 +27,7 @@ export function* pages(kit:Kit,phone:boolean):Generator<Step,{root:Group,u:Recor
   const [W,H]=size(phone),{w,gap,cut}=layout(phone),k=w/W,h=H*k,root=new Group()
   const stock=yield* loaded(kit,'overture/stock.webp'),crest=yield* loaded(kit,'brand/aatf.webp'),desk=yield* loaded(kit,'ending/landing/desk.webp')
   yield* prepareDots(phone)
-  const page=new Page({stock,crest,desk} as unknown as Paints),{sheet:book}=page.cover(phone),c=sheet(book.width,book.height)
+  const page=new Page({stock,crest,desk} as unknown as Paints),{sheet:book}=yield* page.bind(phone),c=sheet(book.width,book.height)
   c.drawImage(book,0,0);c.scale(3,3);c.translate(12,12)
   for(const [i,[x,y]] of dots(phone).entries())dot(c,x,y,dotSize(phone),i,1)
   yield 'work'
@@ -40,7 +41,7 @@ export function* pages(kit:Kit,phone:boolean):Generator<Step,{root:Group,u:Recor
   const X=book.width/3*k,Y=book.height/3*k,g=new PlaneGeometry(1,1),pw=(cut[2]-cut[0])*k,ph=(cut[3]-cut[1])*k,place=(i:number)=>new Vector3(middle[0]+(i%3-1)*(pw+gap),middle[1],middle[2]+(Math.floor(i/3)-1)*(ph+gap))
   const grid:Grid={x:middle[0]+((cut[0]+cut[2])/2-W/2)*k,z:middle[2]+((cut[1]+cut[3])/2-H/2)*k,w:3*pw+2*gap,pw,ph,pitch:ph+gap},whole=[-12,-12,X/k-12,Y/k-12],open=new Vector4(...cut as [number,number,number,number]),mats:ShaderMaterial[]=[],muches=looks.map(o=>({value:o.much??1}))
   for(const [i,o] of looks.entries()){
-    const m=new ShaderMaterial({uniforms:{...u,word:{value:data(i===4?list[i]:phone?half(half(list[i])):half(list[i]))},rub:{value:o.rub??0},mine:{value:i===4?1:0},much:muches[i],cut:{value:i===4?open:new Vector4(...cut as [number,number,number,number])},row:{value:Math.floor(i/3)}},transparent:true,side:DoubleSide,
+    const m=new ShaderMaterial({uniforms:{...u,word:{value:data(i===4?list[i]:phone?yield* half(yield* half(list[i])):yield* half(list[i]))},rub:{value:o.rub??0},mine:{value:i===4?1:0},much:muches[i],cut:{value:i===4?open:new Vector4(...cut as [number,number,number,number])},row:{value:Math.floor(i/3)}},transparent:true,side:DoubleSide,
       vertexShader:`varying vec2 p;varying vec3 w;uniform vec4 cut;void main(){p=mix(cut.xy,cut.zw,vec2(uv.x,1.-uv.y));vec4 q=modelMatrix*vec4((p-vec2(${(W/2).toFixed(1)},${(H/2).toFixed(1)}))*vec2(1.,-1.)*${k.toFixed(8)},0.,1.);w=q.xyz;gl_Position=projectionMatrix*viewMatrix*q;}`,
       fragmentShader:/* glsl */`uniform sampler2D map,grain,word;uniform vec4 box;uniform vec2 page;uniform vec4 cut,lightGrid,lightAt;uniform sampler2D light;uniform vec3 nineTo,nineInk,fronts;uniform float row,strong;uniform vec3 sparkAt,sparkInk,burstTo,burstInk;uniform float mine,rest;uniform float one,reach,night,rub,much,alone;varying vec2 p;varying vec3 w;${noise}${windows}
 vec3 deep(vec2 q){vec2 st=(q-box.xy)/box.zw,e=smoothstep(vec2(0.),vec2(.02),st)*smoothstep(vec2(0.),vec2(.02),1.-st);vec3 s=texture2D(word,clamp(st,0.,1.)).xyz;return vec3((s.xy*255.-128.)/127.*mix(much,1.,alone),s.z)*e.x*e.y;}
@@ -98,9 +99,9 @@ void main(){
 }
 // Only the chosen one is ever seen from near. The others are small on the screen, on a phone
 // most of all, and need far less room on the graphics card.
-function half(d:ImageData):ImageData{
+function* half(d:ImageData):Generator<Step,ImageData>{
   const w=d.width>>1,h=d.height>>1,out=new ImageData(w,h),a=d.data,b=out.data,row=d.width*4
-  for(let y=0;y<h;y++)for(let x=0;x<w;x++)for(let c=0;c<4;c++){const i=y*2*row+x*8+c;b[(y*w+x)*4+c]=(a[i]+a[i+4]+a[i+row]+a[i+row+4])/4}
+  for(let y=0;y<h;y++){if((y&7)===0)yield* rest();for(let x=0;x<w;x++)for(let c=0;c<4;c++){const i=y*2*row+x*8+c;b[(y*w+x)*4+c]=(a[i]+a[i+4]+a[i+row]+a[i+row+4])/4}}
   return out
 }
 function* loaded(kit:Kit,path:string):Generator<Step,HTMLImageElement>{

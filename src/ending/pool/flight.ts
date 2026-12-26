@@ -16,7 +16,7 @@ import {stateUniforms,teach} from './clay.ts'
 import {blendMaterial,outline,standin,tubes,type Blend} from './blend.ts'
 import {strokeUniforms} from './lines.ts'
 import {crossing,deep,motes} from './sea.ts'
-import {ahead,source} from '../../overture/plates.ts'
+import {ahead,decode,source} from '../../overture/plates.ts'
 import {upright} from '../shape.ts'
 import {Figure} from './figure.ts'
 import {railing} from './rail.ts'
@@ -111,7 +111,7 @@ export class Flight{
     this.look={scene:{value:null as T.Texture|null},dry:{value:null as T.Texture|null},seconds:{value:0},flow:{value:0},ratio:{value:1}}
     this.filmScene=scene(quad(this.dome,dome),...this.rail.meshes,...this.figure.meshes,this.spray.mesh)
     this.crossScene=scene(quad(this.look,crossing))
-    this.unpack=ahead([[3,4,plates.witness,plates.paw]])
+    this.unpack=ahead([[3,4,plates.witness,plates.paw]],decode)
   }
   // Browsers throw away unpacked paintings. Skunky's are unpacked again well before he
   // appears, and he rehearses while we fly through the plan.
@@ -121,7 +121,8 @@ export class Flight{
     // Without the first two he hasn't begun, or a lost graphics card has emptied all of them.
     if(!near||!here){this.leave();return}
     try{(this.rehearsal??=this.figure.rehearse(this.r,w,h,plates,()=>this.now>=19.1)).next()}
-    catch{/* He is painted from the loaded pictures, as after a jump. */}
+    // He is painted from the loaded pictures then, as after a jump.
+    catch(e){console.warn('Using the loaded pictures for his flight',e)}
   }
   private leave(){this.rehearsal?.return(undefined);this.rehearsal=undefined;this.figure.leave()}
   // Everything the flight needs, one small thing for each step.

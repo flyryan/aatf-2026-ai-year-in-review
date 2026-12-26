@@ -1,6 +1,6 @@
 import * as T from 'three'
 import {type C,type as text,TAU,tint,sheet,oval,ease} from '../overture/paint.ts'
-import {compile,proof,type Step} from '../overture/shaders.ts'
+import {compile,proof,upload,type Step} from '../overture/shaders.ts'
 import {again,emptied,graphics} from '../overture/kept.ts'
 import {type View,view,line,vignette} from './light.ts'
 import {type Art} from './art.ts'
@@ -8,7 +8,8 @@ import {type Flight,flyby,tiles} from './causeway.ts'
 import {bridgeGeometry,bridgeSections} from './viaduct.ts'
 import {shadowVertex,shadowFragment,landscapeVertex,landscape,heavensVertex,heavens} from './dawnlight.ts'
 import {paperCity} from './paperCity.ts'
-import {bank,clouds,misty} from './mist.ts'
+import {bank,clouds,misty,gathering} from './mist.ts'
+import {lay} from '../overture/near.ts'
 import {Weather} from './weather.ts'
 import {Shutter,low} from './shutter.ts'
 
@@ -120,10 +121,8 @@ export class Airborne{
     this.renderer.compile(this.shutter.scene,this.camera)
   }
   *upload():Generator<Step>{
-    for(const mat of this.textures){
-      yield 'work'
-      this.renderer.initTexture(mat)
-    }
+    yield 'work'
+    yield* upload(this.renderer,this.textures)
   }
   // The city, its reflection, its shadow, its depth, the clouds in it and the
   // open shutter each have shaders of their own.
@@ -212,14 +211,23 @@ export class Crossing{
     const canvas=document.createElement('canvas')
     const gl=graphics(canvas,{alpha:false,antialias:true,preserveDrawingBuffer:true})
     if(!gl){again(()=>this.dispose());return}
+    const sky=inSteps?lay([this.art.highcloud as HTMLImageElement]):undefined,over=()=>void sky?.then(done=>done())
     try{
       const geometry=inSteps ? (yield* bridgeSections()) : bridgeGeometry()
+      if(inSteps){
+        for(const _ of gathering())yield 'work'
+        // Three.js measures it at the first draw otherwise.
+        geometry.computeBoundingSphere();yield 'work'
+      }
       this.city=new Airborne(this.art,gl,canvas,this.plates,geometry)
       if(!inSteps)this.city.compile()
-      yield* this.city.upload()
+      // A jump stops at the first picture that isn't unpacked yet, and needs the clouds by then.
       for(const id of [0,1]){bank(this.art,id,true);if(inSteps)yield 'work'}
+      over()
+      yield* this.city.upload()
       if(inSteps)yield* this.city.warm()
     }catch(e){
+      over()
       this.city?.dispose()
       this.city=undefined
       console.warn('Using the canvas crossing',e)

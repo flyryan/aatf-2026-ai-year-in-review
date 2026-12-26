@@ -144,12 +144,15 @@ export class Keyboard{
   private supports:Mesh[]=[]
   constructor(stage:Stage){
     this.accents=new Sparks(stage,128,true,29)
+  }
+  *lay(stage:Stage):Generator<void>{
     for(let i=0;i<4;i++){
       const b=new Build()
       rack(b,1.6-i*32,1.6-(i+1)*32)
       this.supports.push(stage.part(b))
     }
-    for(const k of keys){
+    for(const [i,k] of keys.entries()){
+      if(i%6===0)yield
       const m=stage.part(keyCap(k))
       m.position.set(...k.contact)
       if(m.geometry.boundingSphere)m.geometry.boundingSphere.radius+=.1

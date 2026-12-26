@@ -17,13 +17,13 @@ const canvas=()=>{
 }
 Object.assign(globalThis,{window:globalThis,location:{href:'http://film/',search:''},innerWidth:1280,innerHeight:720,
   Path2D:class{ellipse(){} moveTo(){} lineTo(){} bezierCurveTo(){} quadraticCurveTo(){} closePath(){} arc(){} rect(){} addPath(){}},
-  createImageBitmap:async()=>({close(){}}),document:{baseURI:'http://film/',createElement:canvas,querySelector:()=>null,fonts:{load:async()=>[]}},
+  createImageBitmap:async()=>({close(){}}),document:{getElementById:()=>null,baseURI:'http://film/',createElement:canvas,querySelector:()=>null,fonts:{load:async()=>[]}},
   Image:class{naturalWidth=64;naturalHeight=32;width=64;height=32;decode(){return Promise.resolve()}},
-  fetch:async()=>({ok:true,blob:async()=>({}),arrayBuffer:async()=>plan.buffer.slice(plan.byteOffset,plan.byteOffset+plan.byteLength)})})
+  fetch:async()=>new Response(plan)})
 const server=await createServer({server:{middlewareMode:true,hmr:false,watch:{ignored:['**']}},appType:'custom',optimizeDeps:{noDiscovery:true,include:[]},logLevel:'error'})
 test.after(()=>server.close())
 const load=p=>server.ssrLoadModule(p)
-const T=await load('three'),{air}=await load('/src/ending/world/air.ts'),{make}=await load('/src/ending/pool/index.ts')
+const T=await load('three'),{air}=await load('/src/ending/world/air.ts'),{make}=await load('/src/ending/pool/index.ts'),{Surely}=await load('/src/ending/surely.ts')
 const {beats,filmTime}=await load('/src/ending/pool/clock.ts'),{surfaceTime,project}=await load('/src/september/ascent.ts'),{ascent,aside,tail}=await load('/src/ending/pool/stand.ts'),{box,him}=await load('/src/ending/pool/figure.ts'),{rig}=await load('/src/september/pose.ts')
 const {lasts:all}=await load('/src/ending/timing.ts'),{departure}=await load('/src/ending/swirl/view.ts'),whirl=await load('/src/ending/pool/whirl.ts')
 
@@ -63,7 +63,7 @@ function kit(){
   }
   const world=air();world.size.value.set(1753,1315)
   return {renderer,camera:new T.PerspectiveCamera(),air:world,lights:{uniforms:{},spark(){},add:()=>()=>{},pane(){}},mirror:{picture:null,depth:null,from:new T.Matrix4(),wanted:false},
-    send,texture:send,picture:async()=>new Image}
+    send,texture:send,picture:async()=>new Image,surely:new Surely()}
 }
 const made=[],lasts=all.pool,shapes=[[1753,1315],[1920,1080],[603,1311],[1032,1376]]
 async function build(){
@@ -298,6 +298,8 @@ test('the calmer light finds its places in the water of the film, and stays off 
   for(const world of s.flight.library.views[0])world.traverse(o=>{if(o.material?.vertexShader?.includes('varying vec2 polar'))seen.add(o.material)})
   assert.ok(seen.size>0)
   for(const m of seen)assert.ok(m.vertexShader.includes('shaftward')&&m.fragmentShader.includes('float race='))
+  // An upright picture is mostly foam before the shaft begins, so that is calmer, too.
+  for(const m of seen)assert.match(m.fragmentShader,/float white=foamy\*exp/)
   // The width of a line never follows from a slope alone: that is nothing on a crest, and leaves dark dots.
   for(const m of seen)assert.match(m.fragmentShader,/max\(fwidth\(fine\+\.107\*crest\),0\.2000\*length\(pace\)\)/)
   s.dispose()
