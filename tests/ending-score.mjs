@@ -6,7 +6,8 @@ import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {credit,joinScore,lead} from '../tools/previously-film.mjs'
 import {at,lasts,credits,landing,duration,length,start} from '../src/ending/timing.ts'
-import {at as snow} from '../src/ending/snow/times.ts'
+import {at as snow,more} from '../src/ending/snow/times.ts'
+import {cues as lamp} from '../src/ending/lamp/cues.ts'
 import {cues as swirl} from '../src/ending/swirl/place.ts'
 import * as films from '../src/ending/films/clock.ts'
 import {beats as pool} from '../src/ending/pool/clock.ts'
@@ -69,8 +70,8 @@ test('the notes and sounds of the landing and the morning lie on the picture',()
 
 test('the great moments between them lie on the picture too',()=>{
   const from=id=>cards.find(c=>c.id===id).from
-  for(const [station,...times] of [['open',open.finds,open.edge,open.panes],['snow',snow.paint,snow.furred,snow.play,snow.enter],['swirl',swirl.stroke,swirl.one,swirl.ten,swirl.whirl,swirl.green],
-    ['pool',pool.under,pool.plan,pool.film,pool.out],['films',films.whale.dive,films.town.write[0],films.fold.lift,...films.scene.moves,films.town.street],['year',...year.days,year.made,year.lift,year.full],['names',from('source')]])
+  for(const [station,...times] of [['open',open.finds,open.edge,open.panes],['snow',...[snow.paint,snow.furred,snow.play,snow.enter].map(t=>t+more)],['swirl',swirl.stroke,swirl.one,swirl.ten,swirl.whirl,swirl.green],
+    ['pool',pool.under,pool.plan,pool.film,pool.out],['films',films.whale.dive,films.town.write[0],films.fold.lift,...films.scene.moves,films.town.street],['lamp',lamp.click,lamp.rocket,lamp.burst],['year',...year.days,year.made,year.lift,year.full],['names',from('source')]])
     for(const t of times)assert.ok(hit(station,t),station+' '+t)
 })
 
