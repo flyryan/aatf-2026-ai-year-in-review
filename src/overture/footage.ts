@@ -57,9 +57,10 @@ export class Footage {
     return (Math.floor(Math.max(0,Math.min(t,this.duration-1/this.fps))*this.fps+1e-6)+.5)/this.fps
   }
 
-  sync(t:number,running:boolean,redraw:()=>void){
+  sync(t:number,running:boolean,redraw:()=>void,rate=1){
     const v=this.video
     if(!v||v.error)return
+    if(v.playbackRate!==rate)v.playbackRate=rate
     if(!this.visible(t)){this.pause();this.held=undefined;return}
     // WebKit can reach the last sample a tick before the score. Play on
     // an ended element restarts the clip, so hold its final exposure instead.
@@ -71,7 +72,8 @@ export class Footage {
     if(!play&&!v.paused)v.pause()
     if(v.readyState>=1&&!v.seeking){
       const target=this.exposure(t)
-      if(Math.abs(v.currentTime-target)>(play?.075:.002)){
+      // The same time on the clock at any speed: a faster film has gone further by the end of a seek.
+      if(Math.abs(v.currentTime-target)>(play?.075*Math.max(1,rate):.002)){
         // A seek can take the decoder below HAVE_CURRENT_DATA. In particular,
         // manual playback must never interleave the poster with live frames.
         if(v.readyState>=2&&v.videoWidth&&v.videoHeight){

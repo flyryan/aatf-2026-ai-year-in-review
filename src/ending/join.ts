@@ -1,5 +1,6 @@
 import {start,landing,at,stations,ends,type Ends} from './timing.ts'
 import {fetched,scene,settle,streaming} from '../overture/stream.ts'
+import {hurry} from '../overture/rate.ts'
 import {rewind} from '../previously/timeline.ts'
 import times from '../previously/times.json' with {type:'json'}
 import {length as december} from '../december/timing.ts'
@@ -121,7 +122,7 @@ export function joined(screen:HTMLCanvasElement,first:December){
     resize(w:number,h:number){size=[w,h];(ending??first).resize(w,h)},
     prepare(){first.prepare()},
     prepareNext(t:number){
-      if(!making&&t>start-near&&performance.now()>again)open().catch(e=>{again=performance.now()+8000;console.error('The ending',e)})
+      if(!making&&t>start-near*hurry()&&performance.now()>again)open().catch(e=>{again=performance.now()+8000;console.error('The ending',e)})
       ;(ending??first).prepareNext(t)
     },
     leave(){last=0;ending?.leave()},
