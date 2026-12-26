@@ -118,7 +118,8 @@ test('the files have the film’s format and the exact length',()=>{
     assert.ok(Math.abs(s.duration-seconds)<.022,path+' '+s.duration)
     assert.ok(format.tags.comment.includes(readFileSync('art/opus/credit.txt','utf8').trim()),path)
   }
-  assert.ok(statSync('public/ending/score.m4a').size<6e6)
+  // 128 kbit/s, and no more than that.
+  assert.ok(statSync('public/ending/score.m4a').size<17000*duration)
 })
 
 test('December’s sound comes through the joint untouched',{skip:later},()=>{

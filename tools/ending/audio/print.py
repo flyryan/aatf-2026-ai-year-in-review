@@ -31,8 +31,8 @@ from stage import (art, at, keep, fetch, duration, frames, gain, halt, lasts, lo
 SECTIONS = list(at)
 # How loud each section is, in LUFS over its own length. The film sits between
 # -18 and -14.8. The landing is measured without December's bars.
-TARGET = {"landing": -27.7, "open": -25.5, "snow": -21, "pool": -19, "swirl": -18.5, "music": -19, "films": -21.5, "year": -15.8, "names": -17.2, "dawn": -30}
-POOL, YEAR = scene("pool"), scene("year")
+TARGET = {"landing": -27.7, "open": -25.5, "snow": -21.5, "pool": -19, "swirl": -17.6, "music": -19, "films": -21.5, "lamp": -22, "year": -15.8, "names": -17.2, "dawn": -28.8}
+POOL, YEAR, LAMP = scene("pool"), scene("year"), scene("lamp")
 DIVE = POOL["under"]
 GOLD = next(f["at"] for f in scene("landing")["flashes"] if "hold" in f)
 SINK = scene("landing")["sink"]
@@ -41,7 +41,10 @@ RIDE = {
     # The page is dark, and everybody waits for the gold.
     "landing": [(0, 0), (SINK[0], 0), (SINK[1], -3), (GOLD-.05, -3), (GOLD+.25, 0), (lasts["landing"], 0)],
     "open": [(0, 0), (16, 1)],
-    "snow": [(0, 0), (19, -1), (22.4, 0), (25.6, 1), (32, 0)],
+    "snow": [(0, 0), *((t+scene("snow")["more"], v) for t, v in ((19, -1), (22.4, 0), (25.6, 1), (32, 0)))],
+    # As in the closing: the page is dark, and everybody waits for the gold.
+    # Behind the click everything is small, and only the light study grows again.
+    "lamp": [(0, 0), (LAMP["click"], 0), (LAMP["click"]+.4, -4), (LAMP["page"][1], -4), (LAMP["up"][0], -.5), (LAMP["goes"][1], -.5), (LAMP["goes"][1]+1.5, -2), (LAMP["burst"]-.05, -3), (LAMP["burst"]+.25, 0), (lasts["lamp"], 0)],
     "pool": [(0, 1), (DIVE-2.5, 1.5), (DIVE-.1, 1), (DIVE+.6, -5), (DIVE+2.9, -2.5), (POOL["fly"], 0), (POOL["film"]-.2, 2.5), (POOL["line"]-.4, 1),
              (POOL["out"]-.4, .5), (POOL["out"]-.05, -.5), (lasts["pool"], 1)],
     # A little more every day, and the summit no louder than December ever was.
@@ -61,8 +64,12 @@ def play(section):
 
 def effects():
     import sounds
-    x, log = sounds.perform()
-    keep("effects", x)
+    e, log = sounds.perform()
+    keep("effects", e.finish())
+    for old in parts.glob("fx-*.npz"):
+        old.unlink()
+    for name, a, x in sounds.stems(e):
+        np.savez(parts/f"fx-{name}.npz", at=a, x=x.astype("f4"))
     (parts/"effects.json").write_text(json.dumps(log))
     return "effects"
 
@@ -224,6 +231,34 @@ def window(x, section, tail=0.):
     return x[a:a+frames(lasts[section]+tail)]
 
 
+def tracks(music, deep, g):
+    """Every scene's music and every group of effects as a file of its own, as loud as in
+    the print. All of them together are the print, so one can be taken out for another."""
+    folder, rows, rest = work/"tracks", {}, None
+    folder.mkdir(parents=True, exist_ok=True)
+    for old in folder.glob("*.flac"):
+        old.unlink()
+    fx = {"effects-"+f.stem[3:]: f for f in sorted(parts.glob("fx-*.npz"))}
+    for name in (*music, *fx):
+        if name in fx:
+            with np.load(fx[name]) as f:
+                x = np.zeros((frames(total), 2), "f4")
+                x[int(f["at"]):][:len(f["x"])] = f["x"]
+        else:
+            x = music[name]
+            if name in ("music-swirl", "music-pool", "music-films"):
+                x = deep(x)
+        x = x*g
+        rest = x.copy() if rest is None else rest+x
+        on = np.flatnonzero(np.abs(x).max(axis=1) > 1e-6)
+        a, z = int(on[0]), int(on[-1])+1
+        rows[name] = dict(file=name+".flac", starts=round(a/sr-pre, 6), seconds=round((z-a)/sr, 6))
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "f32le", "-ar", str(sr), "-ac", "2", "-i", "-", "-c:a", "flac", "-sample_fmt", "s32", "-bits_per_raw_sample", "24",
+                        str(folder/(name+".flac"))], input=x[a:z].astype("<f4").tobytes(), check=True)
+    (folder/"tracks.json").write_text(json.dumps(dict(clock="`starts` in seconds from the ending's first frame", tracks=rows), indent=1))
+    np.save(parts/"sum.npy", rest)
+
+
 def mix():
     music = np.zeros((frames(total), 2), "f4")
     trims = {}
@@ -287,6 +322,11 @@ def mix():
     whole = music+fx
     g = limiter(whole)
     print(f"limiter over 1 dB for {(g < .891).sum()/sr:.1f} s, at most {20*np.log10(g.min()):.1f} dB at {np.argmin(g)/sr-pre:.1f} s")
+    # The film's last note rings out by itself and is gone with the picture.
+    from music import close
+    g = g*close(seconds()-at["dawn"])[:, None].astype("f4")
+    if "--tracks" in sys.argv:
+        tracks({**{"music-"+k: v for k, v in under.items()}, "effects-films-astra": astra["Places"]}, lambda x: underwater(x, p+DIVE, p+POOL["line"], p+POOL["eyes"], p+POOL["out"]), g)
     return music*g, fx*g
 
 
@@ -296,7 +336,7 @@ BANDS = np.array((50, 80, 125, 200, 315, 500, 800, 1250, 2000, 3150, 5000, 8000,
 # in decibels against their own loudness (look.py --tone measures it again).
 FILM = np.array((-31.9, -21.7, -19.4, -15.2, -13.8, -14.6, -15., -19.3, -22.7, -26.3, -32.6, -39.7, -45.9))
 # Parts that are meant to be another colour: (cut at most, lift at most).
-SHADE = {"landing": (0, 0), "open": (6, 2), "snow": (4, 2.5), "pool": (5, 2.5), "swirl": (5, 3), "music": (0, 0), "films": (3, 2), "year": (6, 3.5), "names": (6, 4), "dawn": (3, 0)}
+SHADE = {"landing": (0, 0), "open": (6, 2), "snow": (4, 2.5), "pool": (5, 2.5), "swirl": (5, 3), "music": (0, 0), "films": (3, 2), "lamp": (4, 2.5), "year": (6, 3.5), "names": (6, 4), "dawn": (3, 0)}
 
 
 def colour(x):
@@ -404,6 +444,8 @@ def main():
                 print(job.result(), f"{wall.time()-started:.0f} s", flush=True)
     m, e = mix()
     whole = m+e
+    if "--tracks" in sys.argv:
+        print(f"all tracks together against the print: {20*np.log10(np.abs(np.load(parts/'sum.npy')-whole).max()+1e-9):.0f} dB")
     save("Handles", whole)
     save("Ending", cut(whole))
     save("Music", cut(m))
