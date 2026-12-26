@@ -20,7 +20,7 @@ function picture(width,height,months=12,t=-1){
 // mark. The style sheets put them beside it, and count on 68px on each side.
 const range=month=>{
   const css=readFileSync(new URL(`../src/${month}/${month}.css`,import.meta.url),'utf8')
-  return [...css.matchAll(/\((\d+)px < width <= (\d+)px\)/g)].map(m=>m.slice(1).map(Number))
+  return [...css.matchAll(/\(min-width:(\d+)\.02px\) and \(max-width:(\d+)px\)/g)].map(m=>m.slice(1).map(Number))
 }
 // December's sheet has a second one, for the ending behind the twelve months.
 const [november]=range('november'),[december,ending]=range('december')

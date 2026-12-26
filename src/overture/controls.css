@@ -56,7 +56,7 @@ body:has(#way:not([hidden])):not(:has(#peek:not([hidden]))) #status{bottom:max(2
 @media(min-width:530px) and (max-aspect-ratio:28/25){
   body:not([data-state=end]) #bar .buttons{padding-right:193px}
 }
-@media(530px <= width <= 560px) and (max-aspect-ratio:28/25){body:not([data-state=end]) #bar time{margin-left:0}}
+@media(min-width:530px) and (max-width:560px) and (max-aspect-ratio:28/25){body:not([data-state=end]) #bar time{margin-left:0}}
 /* On a phone the month stands above the rail, where the settings leave their row free. */
 @media(max-width:699px) and (max-aspect-ratio:28/25){
   body{--clear:calc(129px + max(12px,env(safe-area-inset-bottom)))}

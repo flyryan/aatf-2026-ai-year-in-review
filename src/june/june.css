@@ -4,7 +4,7 @@
    neighboring underlines farther away. Align January with the play button. */
 #chapters{gap:clamp(0px,1.75vw - 20px,18px);margin-left:-10px}
 #chapters button{padding-inline:10px;flex:none;text-shadow:0 2px 4px #04111e}
-@media(aspect-ratio > 28/25){
+@media(min-aspect-ratio:1120001/1000000){
   /* The last months cross the bright rim of the glass. */
   #chapters{position:relative;width:max-content;isolation:isolate}
   #chapters::before{
@@ -21,7 +21,7 @@
 }
 /* In short landscape windows (including 200% zoom), keep both logos
    clear of the title and chapter row. This only applies to the hosted cover. */
-@media(max-height:304px) and (aspect-ratio > 28/25){
+@media(max-height:304px) and (min-aspect-ratio:1120001/1000000){
   #still ~ #poster{--lift:max(4px,40vh - 74px)}
   #still ~ #poster .brand{top:max(env(safe-area-inset-top),4px,9vh - 14px)}
   #still ~ #poster .cover{top:auto;bottom:var(--lift);transform:none}

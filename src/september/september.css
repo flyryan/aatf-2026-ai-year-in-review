@@ -1,8 +1,8 @@
 @import "../august/august.css";
 
-@media(max-height:304px) and (aspect-ratio > 28/25){
+@media(max-height:304px) and (min-aspect-ratio:1120001/1000000){
   #still ~ #poster h1{width:max-content}
-  @media (400px <= width <= 580px){
+  @media (min-width:400px) and (max-width:580px){
     #still ~ #poster .credit{left:auto;right:var(--pad);bottom:calc(var(--lift) + 58px)}
   }
 }
@@ -13,7 +13,7 @@
 }
 /* Nine 44px targets fit on a 400px-wide phone in landscape. Give the
    title and both logos their own space when the viewport is short. */
-@media (400px <= width < 480px) and (aspect-ratio > 28/25){
+@media (min-width:400px) and (max-width:479.98px) and (min-aspect-ratio:1120001/1000000){
   #chapters{
     width:calc(100vw - 2 * var(--indent));
     --indent:clamp(2px,50vw - 198px,var(--pad) - 9px);
@@ -33,7 +33,7 @@
     justify-content:start;
   }
   #chapters button,#chapters button:last-child{font-size:.94rem;justify-items:start}
-  @media(aspect-ratio > 28/25){
+  @media(min-aspect-ratio:1120001/1000000){
     #still ~ #poster{--lift:6px}
     /* The open fifth space in the second row clears Skunky's face. */
     #still ~ #poster .credit{left:auto;right:3vw;width:min(74px,19vw);bottom:calc(var(--lift) + 14px)}

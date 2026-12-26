@@ -121,7 +121,7 @@ h1 span {color: var(--honey); display: block}
   .foot {margin-top: .18em}
   .tools, .foot, .transport {font-size: clamp(.93rem,3.9vw,1.14rem)}
 }
-@media (aspect-ratio > 6/5) and (max-width: 940px), (aspect-ratio > 6/5) and (max-height: 520px) {
+@media (min-aspect-ratio:1200001/1000000) and (max-width: 940px), (min-aspect-ratio:1200001/1000000) and (max-height: 520px) {
   #game {padding: 4svh 0 2svh max(3.2vw,env(safe-area-inset-left))}
   .goal, section {width: 34.4vw}
   h1 {font-size: clamp(1.65rem,min(4.9vw,8.1vh),3.6rem)}
