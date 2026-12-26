@@ -78,7 +78,9 @@ test('every picture of the leaves is there, belongs to one shape or both, and is
     let most=0;for(let t=-22;t<lasts.lamp;t+=.1)most=Math.max(most,plan.filter(p=>t>=p.from-p.lead&&t<p.to).reduce((n,p)=>n+size[p.file]*(p.fine?4/3:1)+(p.moves?size[p.moves]:0),0))
     // All four move at once, so all four have to be there. This is what that takes, and no more.
     assert.ok(most<190e6,own+': '+(most/1e6).toFixed(0)+' MB at once')
-    for(const p of plan)assert.ok(p.lead>=4,p.id+' has time to come')
+    for(const p of plan)assert.ok(p.lead>=2.2,p.id+' has time to come')
+    // While `films` still leaves, only the first leaf is on the card.
+    assert.deepEqual(plan.filter(p=>p.from-p.lead<4.9&&p.to>-1.6).map(p=>p.id),['study'])
   }
 })
 test('the light study says which light it had',()=>{

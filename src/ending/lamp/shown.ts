@@ -38,13 +38,14 @@ export interface Shown{
   dispose():void
 }
 // Every set of pictures is on the graphics card only while it is needed: seen from `from` until
-// `to`, fetched `lead` seconds before. `films` leaves until 4.9, and `year` comes from 27.8 on.
+// `to`, fetched `lead` seconds before. `films` leaves until 4.9, and only then the second
+// leaf comes: together they would need more than anything else in the ending. And `year` comes from 27.8 on.
 const until=27.4,past=63.6
 type Id='study'|'figure'|'push'|'film'|'lever'|'hook'|'near'|'light'|'window'
 export interface Need{id:Id,file:string,cols:number,rows:number,from:number,to:number,lead:number,moves?:string,fine?:boolean}
 export const needs=(own:string):readonly Need[]=>[
   {id:'study',file:'study',cols:4,rows:2,from:-1.6,to:until,lead:20},
-  {id:'figure',file:'figure',cols:8,rows:4,from:cues.figure-.3,to:until,lead:4,moves:'figure-moves'},
+  {id:'figure',file:'figure',cols:8,rows:4,from:cues.figure-.3,to:until,lead:2.2,moves:'figure-moves'},
   {id:'push',file:'push-'+own,cols:6,rows:4,from:cues.painting-.3,to:cues.widen[0]+.6,lead:4,moves:'push-moves-'+own},
   {id:'film',file:'film',cols:8,rows:4,from:cues.film-.3,to:until,lead:6,moves:'film-moves'},
   {id:'lever',file:'lever',cols:4,rows:5,from:cues.film-.3,to:until,lead:6,moves:'lever-moves'},
