@@ -121,7 +121,8 @@ export class Flight{
     // Without the first two he hasn't begun, or a lost graphics card has emptied all of them.
     if(!near||!here){this.leave();return}
     try{(this.rehearsal??=this.figure.rehearse(this.r,w,h,plates,()=>this.now>=19.1)).next()}
-    catch{/* He is painted from the loaded pictures, as after a jump. */}
+    // He is painted from the loaded pictures then, as after a jump.
+    catch(e){console.warn('Using the loaded pictures for his flight',e)}
   }
   private leave(){this.rehearsal?.return(undefined);this.rehearsal=undefined;this.figure.leave()}
   // Everything the flight needs, one small thing for each step.

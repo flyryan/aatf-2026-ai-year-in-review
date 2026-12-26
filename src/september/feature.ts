@@ -65,7 +65,10 @@ export class Feature {
           frame.dispatchEvent(new Event('backdropready'))
         },{once:true})
         return
-      }catch{/* The browser may offer a context but reject the renderer. */}
+      }catch(e){
+        // The browser may offer a context but reject the renderer.
+        console.warn('Using the canvas optics',e)
+      }
     }
     this.world=new CanvasOptics(plates.stack,plates.dome)
   }
