@@ -5,6 +5,7 @@ import {type C,type Set,type Point,type Ink,ease,mix,sat,dissolve,text,rect,oval
   tint,sheet,halo,edge,TAU,windowed} from './stage.ts'
 import {within} from '../overture/paint.ts'
 import {emptied} from '../overture/kept.ts'
+import {whole} from '../stage/whole.ts'
 
 type Vec=[number,number,number]
 type Eye={x:number,y:number,z:number,pitch:number,cx:number,cy:number,f:number}
@@ -517,6 +518,7 @@ export function testify(s:Set,pose:Pose,leaf:(c:C)=>void){
     sweep(c,w,h,eye,b.room,r.far,r.low.z+.496*high,0,-1,2)
   }
   sweep(c,w,h,eye,b.boards,r.far,0,1,0,3)
+  whole(c)
   if(rim[1]>-20){
     // Far off, the varnish carries a little of the window light.
     c.fillStyle=tint(c,0,rim[1],0,rim[1]+190*k,'#ffd59a4d','#ffc98a1f','#ffc98a00')
