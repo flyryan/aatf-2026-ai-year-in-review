@@ -92,6 +92,14 @@ def sheets(name,g):
                 for row in strip[...,c]:row[~free]=np.interp(u[~free],u[free],cv2.GaussianBlur(row[free][None],(0,0),3)[0])
             w=Y*0+(Y-y0)*k-edge[None];s=cv2.remap(strip,np.tile(u,(H,1)),np.clip(w+8,0,len(v)-1).astype(np.float32),cv2.INTER_LINEAR)
             soft=(np.clip((w+8)/3,0,1)*np.clip((20-w)/8,0,1)*(X<150))[...,None].astype(np.float32);back=back*(1-soft)+s*soft
+        # Under the television the shadow at its foot goes on for a few units before the light comes back:
+        # else a line of bright wood runs along its lower edge. Only what is darker than the light goes on, and
+        # nothing beside the keyboard, whose own line would come along.
+        if o=='table':
+            tube=(alpha['tube']>5).astype(np.uint8);deep=cv2.distanceTransform(cv2.dilate(tube,disc(9)),cv2.DIST_L2,5)
+            on=beyond(lit,255*(alpha[o]>250)*(1-hidden),(1.5,3,6,12,30));apart=cv2.distanceTransform((alpha['board']<=5).astype(np.uint8),cv2.DIST_L2,5)
+            keep=np.clip((30-deep)/18,0,1)*np.clip((apart-30)/16,0,1)*cv2.dilate(tube,disc(33));keep=keep*keep*(3-2*keep)
+            keep=(keep*np.clip((back-on).mean(2)/10,0,1))[...,None].astype(np.float32);back=back*(1-keep)+on*keep
         m=np.clip(cv2.GaussianBlur(hidden,(0,0),3)*1.5,0,1)[...,None];made[o]=lit*(1-m)+back*m
     him=made_of(name+'-him');made['him'],alpha['him']=him[...,:3],him[...,3];out={}
     for o in order[1:]:
