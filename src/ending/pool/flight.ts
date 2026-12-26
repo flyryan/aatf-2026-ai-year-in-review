@@ -17,6 +17,7 @@ import {blendMaterial,outline,standin,tubes,type Blend} from './blend.ts'
 import {strokeUniforms} from './lines.ts'
 import {crossing,deep,motes} from './sea.ts'
 import {ahead,source} from '../../overture/plates.ts'
+import {upright} from '../shape.ts'
 import {Figure} from './figure.ts'
 import {railing} from './rail.ts'
 import {spray} from './spray.ts'
@@ -302,7 +303,7 @@ export class Flight{
     this.room.visible=t<14.8
     this.card.visible=t>13.85&&t<16.65
     this.card.material.uniforms.show.value=smooth(13.85,14.25,t)*(1-smooth(16.35,16.62,t))
-    if(this.shape<1)this.hang(c,t)
+    if(upright(this.w,this.h))this.hang(c,t)
     this.water(c,t)
     this.seconds.seconds.value=tf;this.seconds.viewport.value.set(w,h)
     this.into(this.main,world,c)

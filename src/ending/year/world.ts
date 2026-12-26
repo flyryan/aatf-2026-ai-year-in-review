@@ -1,5 +1,6 @@
 import {Group,Vector3,Vector4,type DataTexture,type IUniform} from 'three'
 import type {Kit,Step} from '../station.ts'
+import {upright} from '../shape.ts'
 import {line,type Line} from '../world/line.ts'
 import {build,route,type City} from './city.ts'
 import {thread} from './swirl.ts'
@@ -94,7 +95,7 @@ export class World{
     yield* this.pages.load(this.kit)
     const w=this.windows=new Windows(this.city,this.shared)
     yield 'work'
-    const small=this.kit.renderer.domElement.width<this.kit.renderer.domElement.height
+    const {width,height}=this.kit.renderer.domElement,small=upright(width,height)
     this.town=new Town(this.city,this.shared);this.towers=new Towers(this.shared);this.threads=new Threads(this.shared,small?3200:6000,small?10:14)
     this.group.add(...this.town.meshes,...this.towers.meshes,...w.meshes,...this.threads.meshes)
     yield 'work'

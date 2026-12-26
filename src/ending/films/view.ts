@@ -3,6 +3,7 @@ import type {Frame,View} from '../station.ts'
 import {desk,pane,type V3} from './place.ts'
 import {front,measure,raised} from './layout.ts'
 import {smooth} from '../../stage/math.ts'
+import {upright} from '../shape.ts'
 
 // Seconds, the eye, what it looks at, field of view, roll, how soft the rest
 // may get. From the sheet of paper on, places are in the town's own units.
@@ -108,7 +109,7 @@ function flow(keys:Key[],t:number){
 // A page has to be in the picture whole, on 4:3 as well and where a tablet is held upright.
 const whole=(t:number)=>smooth(4,5.6,t)*(1-smooth(30.4,31.4,t))
 export function camera(f:Pick<Frame,'t'|'w'|'h'>):View{
-  const aspect=f.w/f.h,up=aspect<1
+  const aspect=f.w/f.h,up=upright(aspect)
   const [,ex,ey,ez,ax,ay,az,fov,roll,blur]=flow(up?tall:wide,f.t)
   // A wider screen keeps the height, a narrower one keeps the width.
   const base=up?9/19.5:16/9,lens=aspect<base||up?2*Math.atan(Math.tan(fov*Math.PI/360)*Math.min(up?1.25:1.25+.0834*whole(f.t),Math.max(up?.72+.28*whole(f.t):.72,base/aspect)))*180/Math.PI:fov

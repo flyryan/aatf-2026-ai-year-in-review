@@ -1,6 +1,7 @@
 import {type C,ease,mix} from '../../overture/paint.ts'
 import {rand,sat} from '../../stage/math.ts'
 import {Glass,type Texture} from '../../glass/glass.ts'
+import {upright} from '../shape.ts'
 import {brightness,burns,cues,flashes,seen,snowing,tones,type Flash} from './times.ts'
 import {blankOn,type Good} from './supply.ts'
 
@@ -245,7 +246,7 @@ export class Window{
   }
   // He stands on the lower edge, and the painted room has to reach the upper one.
   private shot(w:number,h:number,t:number){
-    const a=w/h,phone=a<1.01,push=1+.045*ease(-.4,1.3,(t-cues.close)/(cues.back-cues.close))
+    const a=w/h,phone=upright(a),push=1+.045*ease(-.4,1.3,(t-cues.close)/(cues.back-cues.close))
     const s=(phone?Math.max(1.10*w,h/1.6):Math.min(1.278*h,.908*w)),tall=sat((h/w-1.6)/.57)
     const x=phone?-w*mix(.08,.24,tall):a<16/9?-.058*w*(16/9-a)/.445:.077*w*Math.min(1.4,(a-16/9)/.382)
     // Closer to his eye.
@@ -281,7 +282,7 @@ export class Window{
       if(age<-.95||age>4.8+(f.hold??0))continue
       const [x,y]=this.sky(f,h,shot),size=this.reach(f,phone)
       const kind=f.color==='gold'?1:f.color==='rose'?2:0,count=age<0?1:kind===1?Math.round(58+34*f.size):Math.round(70+22*f.size)
-      glass.use('star',{frame,room:shared.room,panes:T.panes,centre:[x,y],size,kind,seed:i*3.71+1,count,hue:sparks[f.color],age:age<0?age+.95:burns(f,t)+.05,rising:age<0?1:0,thin:w<h?.58:1})
+      glass.use('star',{frame,room:shared.room,panes:T.panes,centre:[x,y],size,kind,seed:i*3.71+1,count,hue:sparks[f.color],age:age<0?age+.95:burns(f,t)+.05,rising:age<0?1:0,thin:upright(w,h)?.58:1})
       glass.many(count*parts)
     }
     glass.use('skunk',{...shared,him:T.him,key:T.key,eyes:T.eyes,lids:T.lids,eyeMap:T.eyeMap,glint:T.glint,parts:T.parts,...this.acting(t,low)});glass.fill('over')

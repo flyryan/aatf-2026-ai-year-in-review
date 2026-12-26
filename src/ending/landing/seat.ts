@@ -1,6 +1,7 @@
 import {ease,mix} from '../../overture/paint.ts'
 import paintings from '../../../art/ending/landing/layout.json' with {type:'json'}
 import track from '../../../art/ending/landing/seat.json' with {type:'json'}
+import {upright} from '../shape.ts'
 import {cues} from './times.ts'
 
 // Where he is. He never leaves his stool, and the stool has three places along
@@ -44,7 +45,7 @@ export function seat(t:number,low=false):Seat{
 export const aside=(t:number)=>t<cues.leaf.takes?ease(cues.room.leave+.4,cues.room.leave+.9,t):0
 // How far the stool goes with him, down to the page and up from it: just so far that his
 // arms stay out of the picture until the view tips.
-export const makesRoom=(shape:number,up:boolean)=>shape<1.01?up?60:120:up?120+40*wider(shape):120-20*Math.min(1,Math.max(0,(shape-1.33)/.45))+40*wider(shape)
+export const makesRoom=(shape:number,up:boolean)=>upright(shape)?up?60:120:up?120+40*wider(shape):120-20*Math.min(1,Math.max(0,(shape-1.33)/.45))+40*wider(shape)
 const wider=(shape:number)=>Math.min(1,Math.max(0,(shape-1.78)/.38))
 // Where a point of him is, as he leans back for the camera with his stool, in the room's units.
 export function leant(w:number,h:number,t:number,low:boolean){

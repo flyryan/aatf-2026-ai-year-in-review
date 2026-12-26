@@ -19,6 +19,7 @@ import {Flakes} from './flakes.ts'
 import {Space,pose,tall,wide} from './space.ts'
 import {at,command,fur,hands,minutes,quiet,tap,wrote} from './times.ts'
 import {moment} from '../world/moment.ts'
+import {upright} from '../shape.ts'
 
 // A movement to learn. The note, the first paws, ten pictures of a study, the
 // bones, and then the shot itself, until it snows.
@@ -324,7 +325,7 @@ export const make:Make=kit=>{
       for(const i of open.splice(1))i.close()
       const s=strands(lead);ends=s.ends;gold=mine(new Strands(kit,s.strands));group.add(gold.mesh);yield 'work'
       prints=mine(new Prints(kit,study));group.add(prints.group);yield 'work'
-      shape=yield* Shape.make(kit,kit.air.size.value.x<kit.air.size.value.y,art,ends);group.add(shape.room)
+      shape=yield* Shape.make(kit,upright(kit.air.size.value.x,kit.air.size.value.y),art,ends);group.add(shape.room)
     },
     view(f){
       if(!shape)return {position:[0,1.6,1],target:[0,1.6,-4],fov:38}

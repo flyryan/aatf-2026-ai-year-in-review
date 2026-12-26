@@ -14,6 +14,7 @@ import {moment} from '../world/moment.ts'
 import {arriving,hits} from './arrive.ts'
 import {type Line,line} from '../world/line.ts'
 import {address} from '../../overture/stream.ts'
+import {upright} from '../shape.ts'
 
 const load=(path:string)=>{const im=new Image();im.src=address(path);return im.decode().then(()=>im)}
 const sat=(x:number)=>Math.max(0,Math.min(1,x))
@@ -92,7 +93,7 @@ export const make:Make=kit=>{
     came=arriving(u);group.add(came.strings,came.heads);yield 'work'
     const {width:w,height:h}=kit.renderer.domElement
     yield* arranging({w,h});yield* said.making({w,h})
-    said.place({t:0,lasts:0,time:0,w,h,phone:w<h,low:false});yield 'work';lead();yield 'work'
+    said.place({t:0,lasts:0,time:0,w,h,phone:upright(w,h),low:false});yield 'work';lead();yield 'work'
   }
   function update(f:Frame){
     const {t}=f

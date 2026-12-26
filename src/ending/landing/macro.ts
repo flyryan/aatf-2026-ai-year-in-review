@@ -1,5 +1,6 @@
 import {type C,ease,spot} from '../../overture/paint.ts'
 import type {Glass} from '../../glass/glass.ts'
+import {upright} from '../shape.ts'
 import {crayon,dotSize,dots} from './page.ts'
 import {now} from './slice.ts'
 import {emptied} from '../../overture/kept.ts'
@@ -40,7 +41,7 @@ void main(){
 
 // The last frame, for whoever takes over: dot, line and scale of the page.
 export function last(w:number,h:number){
-  const phone=w/h<1.01,m=Math.min(w,h),r=m*(phone?.17:.135)
+  const phone=upright(w,h),m=Math.min(w,h),r=m*(phone?.17:.135)
   return {x:w*(phone?.40:.44),y:h*(phone?.50:.53),r,to:w*(phone?.40:.44)+2.3*r,thick:.16*r,roll:0,scale:r/dotSize(phone)}
 }
 
@@ -53,7 +54,7 @@ export class Macro{
   compile(){this.glass.compile('paper',paper)}
   // Fibres over the page, as soon as one could see them. `level`: they come up only when the camera has arrived.
   draw(c:C,w:number,h:number,toPage:DOMMatrix,scale:number,level=1){
-    const amount=level*ease(2.6,7.5,scale*1080/Math.min(w,h)*(w<h?1.35:1))
+    const amount=level*ease(2.6,7.5,scale*1080/Math.min(w,h)*(upright(w,h)?1.35:1))
     if(amount<=0)return
     const k=Math.min(1,finest/Math.max(w,h)),m=toPage
     this.glass.size(w,h)

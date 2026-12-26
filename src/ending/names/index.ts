@@ -5,6 +5,7 @@ import {cue,end,lasts as before,smooth,sat} from '../year/time.ts'
 import {december} from '../year/numbers.ts'
 import {look} from '../year/moves.ts'
 import {line,type Line} from '../world/line.ts'
+import {upright} from '../shape.ts'
 import {above,addressOnCard,board,cards,company,paintCard,promise,roll,sourceAt,title,turn,unit,type Board,type Marks} from './cards.ts'
 import {rolling,said,stops,type Rolling} from './roll.ts'
 
@@ -35,7 +36,7 @@ export const make:Make=(kit:Kit):Station=>{
       boards.push(b);group.add(...b.meshes)
       if(p.under){
         // The person's line, once, under the person's name.
-        const [a,c,y,width]=p.under,s=c-a,lift=w/h<1?.045:0,curve=[[-.02,.10],[.12,-.03],[.3,.02],[.52,-.05],[.74,0],[.9,-.06],[1.03,-.14]]
+        const [a,c,y,width]=p.under,s=c-a,lift=upright(w,h)?.045:0,curve=[[-.02,.10],[.12,-.03],[.3,.02],[.52,-.05],[.74,0],[.9,-.06],[1.03,-.14]]
         stroke=line(kit,{points:curve.map(([x,q])=>{const v3=at((a+s*x)/w,lift+(y+s*q*.16)/h);return [v3.x,v3.y,v3.z] as const}),width,unrest:.6,seed:5})
         stroke.root.renderOrder=71
         // It belongs to the type, so the lens leaves it alone too: a thin line would be all blur.
@@ -45,7 +46,7 @@ export const make:Make=(kit:Kit):Station=>{
       }
       if(card.id==='tools'){
         // The roll begins right under it.
-        const under=above(w<h)*h+p.top+p.canvas.height+(w<h?26:44)*unit(w,h)
+        const under=above(upright(w,h))*h+p.top+p.canvas.height+(upright(w,h)?26:44)*unit(w,h)
         running=yield* rolling(kit,w,h,unit(w,h),under,now);group.add(running.mesh)
       }
       yield 'work'

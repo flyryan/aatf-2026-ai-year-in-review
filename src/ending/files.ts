@@ -1,4 +1,5 @@
 import {pictures as dawn} from './dawn/edition.ts'
+import {upright} from './shape.ts'
 
 // Every picture and list that only the ending has, in the order it needs them.
 // The site and the offline film take exactly these along (tools/overture-*.mjs).
@@ -30,6 +31,6 @@ export const carried=(ends:'december'|'landing'|'credits')=>ends==='december'?[]
 export function fits(name:string,aspect:number){
   const kind=/\/(?:open\/(wide|tall)|dawn\/(wide|tall)|films\/(?:score|town)-(wide|phone))-?/.exec(name)
   if(!kind)return true
-  if(kind[3])return kind[3]===(aspect<1?'phone':'wide')
-  return kind[2]?kind[2]===(aspect<1.01?'tall':'wide'):kind[1]===(aspect<1?'tall':'wide')
+  if(kind[3])return kind[3]===(upright(aspect)?'phone':'wide')
+  return (kind[1]??kind[2])===(upright(aspect)?'tall':'wide')
 }

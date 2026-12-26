@@ -1,4 +1,5 @@
 import type {Glass,Texture} from '../../glass/glass.ts'
+import {upright} from '../shape.ts'
 import {aside,cels,far,home,jointed,makesRoom,moves,seat,seenAs,stand,type Pose,type Seat} from './seat.ts'
 import {blankOn,type Good} from './supply.ts'
 import {Nets,type Light} from './nets.ts'
@@ -116,7 +117,7 @@ export class Him{
     glass.fill('over')
   }
   private bends(nets:Nets,w:number,h:number,t:number,camera:Camera,flies:boolean,low:boolean){
-    const {glass}=this,{gl}=glass,clear=this.clear!,tall=w/h<1.01,X=glass.canvas.width,Y=glass.canvas.height,is=(l:Light)=>nets.shows(tall,l,t)
+    const {glass}=this,{gl}=glass,clear=this.clear!,tall=upright(w,h),X=glass.canvas.width,Y=glass.canvas.height,is=(l:Light)=>nets.shows(tall,l,t)
     const [x,y,scale,deep]=nets.seat(tall,is('dark')?'dark':'day',t),{day,dark,masks}=this.into(),W=X+128,H=Y+128,leans=low?0:aside(t),stool=makesRoom(w/h,t>cues.rise[0])
     // What of him is in the picture. While the camera stands, every pixel of that is one of the canvas.
     let [x0,y0,wide,high]=round as readonly number[]

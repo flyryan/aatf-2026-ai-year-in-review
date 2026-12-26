@@ -4,6 +4,7 @@ import {carry} from '../year/letters.ts'
 import {noise} from '../world/glsl.ts'
 import {lasts} from '../timing.ts'
 import {sat,smooth} from '../../stage/math.ts'
+import {upright} from '../shape.ts'
 
 // Ryan's own title and company. Change them here.
 export const title='Director of AI Strategy and Innovation, Service Ops'
@@ -67,7 +68,7 @@ export const sizes={
 // get a little smaller, so that the last line stands where it does at 16:9.
 const foot=.5985,highest=.075
 export function modelAt(w:number,h:number,rows:number,breaks:number){
-  const phone=w/h<1,size=sizes.model[phone?'phone':'wide'],lay=(u:number)=>{
+  const phone=upright(w,h),size=sizes.model[phone?'phone':'wide'],lay=(u:number)=>{
     const big=size.name*u,line=size.line*u,step=line*1.36,gap=line*(phone?.95:.85)
     // From the top of the name to the lowest letter, and from there to its base.
     const cap=big*.73,by=big*.52,first=by+big*(phone?.62:.6)
@@ -92,16 +93,16 @@ function even(c:CanvasRenderingContext2D,s:string,font:string){
 // The last card, measured once for the picture and for the link over it.
 // Upright, the longest card needs 740 units of height: less on a tablet, or on a
 // phone whose browser shows its bars.
-export const unit=(w:number,h:number)=>w/h<1?Math.min(w/390,h/740):Math.min(w/1280,h/640)
+export const unit=(w:number,h:number)=>upright(w,h)?Math.min(w/390,h/740):Math.min(w/1280,h/640)
 export const above=(phone:boolean)=>phone?.045:.0
 export function sourceAt(w:number,h:number){
-  const phone=w/h<1,u=unit(w,h),d=(phone?112:100)*u,big=(phone?50:92)*u,y=h*(phone?.18:.145)
+  const phone=upright(w,h),u=unit(w,h),d=(phone?112:100)*u,big=(phone?50:92)*u,y=h*(phone?.18:.145)
   const line=y+d/2+(phone?44:46)*u,base=line+big*1.10,next=base+(phone?40:50)*u
   return {phone,u,d,big,badge:y,line,base,next,end:above(phone)+(next+(phone?13:16)*u)/h}
 }
 // Everything in pixels of the picture, so that type is never resampled much.
 export function* paintCard(card:Card,w:number,h:number,{badge,logo}:Marks,now:boolean):Generator<Step,Painted>{
-  const phone=w/h<1,c=document.createElement('canvas').getContext('2d',{willReadFrequently:true})!
+  const phone=upright(w,h),c=document.createElement('canvas').getContext('2d',{willReadFrequently:true})!
   const u=unit(w,h),font=(f:string,px:number)=>f.replace(' ',' '+px+'px ')+', Jet, sans-serif'
   const H=Math.round(h*(phone?.61:.60)),mid=w/2
   // A little more than that, for the tail of a g in the last row.
@@ -222,10 +223,10 @@ export interface Board{
 // in the layer that the lens leaves alone. A mark keeps its colours: it only
 // comes and goes.
 export function* board(kit:Kit,painted:Painted,w:number,h:number,distance:number,now:boolean):Generator<Step,Board>{
-  const top=above(w/h<1)*h
+  const top=above(upright(w,h))*h
   const one=({canvas,left,top:up}:Painted,map:Texture,mark:boolean)=>{
     const over=up+top,box=[(left+canvas.width/2)/w*2-1,1-(over+canvas.height/2)/h*2,canvas.width/w*2,canvas.height/h*2]
-    const u:Record<string,IUniform>={map:{value:map},show:{value:0},gone:{value:0},push:{value:0},bright:{value:1},far:{value:distance},reach:kit.air.reach,size:kit.air.size,box:{value:box},lift:{value:0},fade:{value:edges(w<h).slice(0,2)}}
+    const u:Record<string,IUniform>={map:{value:map},show:{value:0},gone:{value:0},push:{value:0},bright:{value:1},far:{value:distance},reach:kit.air.reach,size:kit.air.size,box:{value:box},lift:{value:0},fade:{value:edges(upright(w,h)).slice(0,2)}}
     const material=new ShaderMaterial({uniforms:u,transparent:true,depthTest:false,depthWrite:false,
       vertexShader:`uniform float far;uniform float reach;uniform float push;uniform vec2 size;uniform vec4 box;uniform float lift;varying vec2 at;varying float wide;varying float top;
         void main(){at=uv;vec2 p=(box.xy+position.xy*box.zw)*(1.+push);wide=p.x*.5;p.y+=lift*2.;top=.5-p.y*.5;

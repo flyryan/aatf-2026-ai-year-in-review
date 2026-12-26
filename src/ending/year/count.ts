@@ -1,6 +1,7 @@
 import {Group} from 'three'
 import type {Kit,Step} from '../station.ts'
 import {moment} from '../world/moment.ts'
+import {upright} from '../shape.ts'
 import {chartOf,clockAt,heightOf,lengthAt,share,whole,type Chart} from './days.ts'
 import {days,each,long,made} from './numbers.ts'
 import {cream,gold} from './letters.ts'
@@ -25,7 +26,7 @@ export class Count{
   private clear(){this.type?.dispose();this.on?.dispose();this.root.clear();this.type=this.on=undefined}
   *make(kit:Kit,w:number,h:number,now:boolean):Generator<Step>{
     this.clear()
-    const phone=w<h,u=this.u=phone?Math.min(w/390,h/740):Math.min(w/1280,h/720);this.w=w;this.h=h
+    const phone=upright(w,h),u=this.u=phone?Math.min(w/390,h/740):Math.min(w/1280,h/720);this.w=w;this.h=h
     this.chart=chartOf(w/h)
     const column=this.chart.column*w
     const roof=Math.min((phone?14:25)*u,column/3.1),foot=phone?Math.min(21*u,column/1.5):Math.min(20*u,column/3.0)
@@ -39,7 +40,7 @@ export class Count{
     const show=smooth(cue.streets+.9,cue.days[0]-.1,t)*(1-smooth(cue.pull-.1,cue.pull+.4,t))
     this.type.set(show)
     if(show<=0)return
-    const {w,h,u,chart:c}=this,ratio=w/h,phone=ratio<1,rows:Row[]=[],{day,minutes}=clockAt(t)
+    const {w,h,u,chart:c}=this,ratio=w/h,phone=upright(ratio),rows:Row[]=[],{day,minutes}=clockAt(t)
     // The heading makes room for the sentence that it was leading to.
     const over=1-smooth(cue.made-.26,cue.made-.12,t)
     if(over>0){
