@@ -6,7 +6,7 @@ import {december} from '../year/numbers.ts'
 import {look} from '../year/moves.ts'
 import {line,type Line} from '../world/line.ts'
 import {upright} from '../shape.ts'
-import {above,addressOnCard,board,cards,company,paintCard,promise,roll,sourceAt,title,turn,unit,type Board,type Marks} from './cards.ts'
+import {above,addressOnCard,board,cards,company,makers,paintCard,promise,roll,sourceAt,title,turn,unit,type Board,type Marks} from './cards.ts'
 import {rolling,said,stops,type Rolling} from './roll.ts'
 
 const distance=9,last=end-before
@@ -62,7 +62,8 @@ export const make:Make=(kit:Kit):Station=>{
       yield* world.prepare()
       if(!world.group.parent)group.add(world.group)
       let failed:unknown
-      Promise.all([kit.picture('brand/aatf.webp'),kit.picture(company.logo)]).then(([badge,logo])=>{marks={badge,logo}},e=>{failed=e})
+      const names=Object.keys(makers)
+      Promise.all([kit.picture('brand/aatf.webp'),kit.picture(company.logo),...names.map(n=>kit.picture(makers[n].file))]).then(([badge,logo,...own])=>{marks={badge,logo,makers:Object.fromEntries(names.map((n,i)=>[n,own[i]]))}},e=>{failed=e})
       while(!marks){if(failed)throw failed;yield 'wait'}
       const c=kit.renderer.domElement;yield* hang(c.width,c.height,false)
     },

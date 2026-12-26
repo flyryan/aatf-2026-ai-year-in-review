@@ -18,8 +18,8 @@ export const files={
   music:[...many('music',['lines'],'bin'),...many('music',['skyline'])],
   films:many('films',['score','town'].flatMap(n=>['wide','phone'].map(k=>n+'-'+k))),
   year:many('year',[...[0,1,2].flatMap(p=>[0,1,2,3].map(s=>'w'+p+s)),...[0,1,2,3,4,5].map(n=>'near'+n)],'avif'),
-  // The company's mark with a size of its own. Some browsers paint a drawing without one as nothing.
-  names:many('names',['trendai'],'svg'),
+  // The company's mark and those of the two makers, each with a size of its own. Some browsers paint a drawing without one as nothing.
+  names:many('names',['trendai','openai','anthropic'],'svg'),
   dawn
 } as const
 // Only whoever stays after the film and looks around needs these.

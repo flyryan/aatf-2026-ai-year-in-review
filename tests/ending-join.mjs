@@ -100,5 +100,5 @@ test('no part of the ending asks for a file or a picture the hosted page can’t
     assert.doesNotMatch(code,/\.src\s*=\s*['"`](?!data:,)/,name)
     assert.doesNotMatch(code,/createObjectURL/,name)
   }
-  assert.ok(existsSync('public/ending/names/trendai.svg'))
+  for(const name of ['trendai','openai','anthropic'])assert.ok(existsSync('public/ending/names/'+name+'.svg'))
 })

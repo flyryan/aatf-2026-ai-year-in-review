@@ -97,7 +97,7 @@ try{
       const edge=c=>{const {width:W,height:H}=c,d=c.getContext('2d').getImageData(0,0,W,H).data;for(let y=0;y<H;y++)for(let x=0;x<W;x+=y&&y<H-1?W-1||1:1)if(d[(y*W+x)*4+3]>40)return true;return false}
       const load=async n=>{const i=new Image();i.src='/'+n;await i.decode();return i},badge=await load('brand/aatf.webp')
       if(id==='year'){const {signs}=await import('/src/ending/year/signs.ts'),{paintSign}=await import('/src/ending/year/letters.ts');return Object.entries(signs(w<h,badge)).filter(([,s])=>edge(paintSign(s,800).canvas)).map(([n])=>n)}
-      const {cards,paintCard}=await import('/src/ending/names/cards.ts'),out=[];for(const c of cards){const work=paintCard(c,w,h,{badge,logo:badge},true);let n=work.next();while(!n.done)n=work.next();if(edge(n.value.canvas))out.push(c.id)}
+      const {cards,paintCard}=await import('/src/ending/names/cards.ts'),out=[];for(const c of cards){const work=paintCard(c,w,h,{badge,logo:badge,makers:{OpenAI:badge,Anthropic:badge}},true);let n=work.next();while(!n.done)n=work.next();if(edge(n.value.canvas))out.push(c.id)}
       return out
     },{id,w,h})
     say(!cut.length,name+': nothing painted is cut off'+(cut.length?', but '+cut.join(', '):''))
