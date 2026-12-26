@@ -174,8 +174,10 @@ function filament(c:C,t:number,s:Gas,front:boolean,secondary=false){
     c.globalAlpha=light*(secondary?.33:.63)
     paint(c,path,null,q.width,primary)
     if(i%4===0){
-      c.globalAlpha=light*(secondary?.033:.074)
-      paint(c,path,null,q.width*10,primary)
+      // In front of the black, in three widths: it fades out there and shows no hard round ends.
+      const widths=front?[5,10,15]:[10]
+      c.globalAlpha=light*(secondary?.033:.074)/widths.length
+      for(const k of widths)paint(c,path,null,q.width*k,primary)
     }
   }
   c.restore()
