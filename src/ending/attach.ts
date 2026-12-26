@@ -1,6 +1,6 @@
 import {Ending} from './reel.ts'
 import {after} from './after/index.ts'
-import {files,fits} from './files.ts'
+import {files,next as following} from './files.ts'
 import {stations,at,landing} from './timing.ts'
 import {address,busy,streaming} from '../overture/stream.ts'
 import says from './says.json' with {type:'json'}
@@ -27,15 +27,15 @@ export async function attach(screen:HTMLCanvasElement,december:December,part:Par
 // the film's own. The landing's at once. The credits' when the landing begins.
 const rest=(ms:number)=>new Promise(go=>setTimeout(go,ms))
 async function ahead(part:Part,from:number,now:()=>number){
-  for(const [id,names] of Object.entries(files)){
-    if(id!=='landing'){
-      if(part!=='credits')return
-      while(now()<from-landing)await rest(500)
-    }
-    for(const name of names)if(fits(name,innerWidth/innerHeight)){
-      while(busy()||document.hidden)await rest(200)
-      // Only into the browser's own cache. Whoever needs it unpacks it.
-      await fetch(address(name),{priority:'low'}).then(r=>r.blob()).catch(()=>rest(2000))
-    }
+  // The landing also shows a picture of the prologue.
+  const left=[...Object.entries(files),['landing',['previously/happy-new-year.jpg']] as const].flatMap(([id,names]:readonly [string,readonly string[]])=>id==='landing'||part==='credits'?names.map(name=>({id,name})):[])
+  for(;;){
+    while(busy()||document.hidden)await rest(200)
+    const next=following(left,now()-from,innerWidth/innerHeight)
+    if(!next)return
+    if(next.id!=='landing'&&now()<from-landing){await rest(500);continue}
+    left.splice(left.indexOf(next),1)
+    // Only into the browser's own cache. Whoever needs it unpacks it.
+    await fetch(address(next.name),{priority:'low'}).then(r=>r.blob()).catch(()=>rest(2000))
   }
 }

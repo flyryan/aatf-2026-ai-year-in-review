@@ -33,7 +33,7 @@ export interface Shown{
   // The pages of the light study as Blender made them.
   light():Sheet|undefined
   // Is there what this second shows? And one step towards it. `next`: what comes after it without motion. `all`: nothing is given back.
-  whole(t:number):boolean
+  whole(t:number,fresh?:boolean):boolean
   step(t:number,next:number,all?:boolean):Step|undefined
   dispose():void
 }
@@ -102,8 +102,9 @@ export function* shown(kit:Kit,phone:boolean):Generator<Step,Shown>{
   const set=(o:{art:{value:unknown},moves:{value:unknown},grid:{value:Vector4}},s:Sheet)=>{o.art.value=s.art;o.moves.value=s.way??null;o.grid.value=s.grid}
   const own1:Shown={
     maps:targets.map(t=>t.texture),
-    // After a jump also what comes in the next second.
-    whole:t=>plan.every(p=>t<p.from-1||t>=p.to||have.has(p.id)),
+    // Also what comes in the next second. After a jump what comes in the next three: one wait
+    // there, and none right after it.
+    whole:(t,fresh)=>plan.every(p=>t<p.from-(fresh?Math.min(p.lead,3):1)||t>=p.to||have.has(p.id)),
     step(t,after,all){
       const due=(p:Need)=>all||after>=p.from-p.lead&&t<p.to
       for(const p of plan)if(!due(p))free(p.id)

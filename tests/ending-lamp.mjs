@@ -10,7 +10,7 @@ const server=await createServer({server:{middlewareMode:true,hmr:false,watch:{ig
 const load=path=>server.ssrLoadModule(path)
 test.after(()=>server.close())
 const {cues,second,held,pushed}=await load('/src/ending/lamp/cues.ts'),{needs}=await load('/src/ending/lamp/shown.ts'),{view,make}=await load('/src/ending/lamp/index.ts')
-const {at,lasts}=await load('/src/ending/timing.ts'),{files,fits}=await load('/src/ending/files.ts')
+const {at,lasts}=await load('/src/ending/timing.ts'),{files,fits,next}=await load('/src/ending/files.ts')
 const source=readFileSync('src/ending/lamp/index.ts','utf8'),near=(a,b,by=1e-6)=>Math.abs(a-b)<by
 const station=make({}),lines=(await import('../src/ending/says.json',{with:{type:'json'}})).default.lamp
 const shapes=[[1920,1080],[1440,1080],[390,844],[360,800],[1194,2560]]
@@ -82,6 +82,28 @@ test('every picture of the leaves is there, belongs to one shape or both, and is
     // While `films` still leaves, only the first leaf is on the card.
     assert.deepEqual(plan.filter(p=>p.from-p.lead<4.9&&p.to>-1.6).map(p=>p.id),['study'])
   }
+})
+test('after a jump the files from there on come first, and what lies before it at the end',()=>{
+  const all=Object.entries(files).flatMap(([id,names])=>names.map(name=>({id,name}))),order=t=>{const left=[...all],ids=[];while(left.length){const f=next(left,t,16/9);if(!f)break;left.splice(left.indexOf(f),1);if(ids.at(-1)!==f.id)ids.push(f.id)}return ids}
+  // Whoever watches from the start gets them as they are written down.
+  assert.deepEqual(order(-30),Object.keys(files))
+  assert.deepEqual(order(at.lamp+10).slice(0,5),['lamp','landing','year','names','dawn'])
+  // What is seen within half a minute goes before the landing.
+  assert.deepEqual(order(at.lamp+40).slice(0,3),['lamp','year','landing'])
+  assert.deepEqual(order(at.swirl+3).slice(0,2),['landing','pool']);assert.equal(order(at.pool-9)[0],'pool');assert.equal(order(at.dawn+3)[0],'dawn')
+})
+test('whoever turns the phone gets the files for the new shape from then on',()=>{
+  const left=Object.entries(files).flatMap(([id,names])=>names.map(name=>({id,name}))),wide=16/9,tall=.46,got=[]
+  const take=(n,aspect)=>{for(let f;n-->0&&(f=next(left,at.lamp+10,aspect));){left.splice(left.indexOf(f),1);assert.ok(fits(f.name,aspect),f.name);got.push(f.name)}}
+  const own=k=>files.lamp.filter(f=>f.includes('-'+k+'.')),lamp=files.lamp.filter(f=>fits(f,wide)).length
+  take(lamp-1,wide);assert.ok(!own('phone').some(f=>got.includes(f)))
+  take(own('phone').length,tall);assert.deepEqual(got.slice(-own('phone').length),own('phone'))
+  // It ends once all that this shape needs is there.
+  take(Infinity,tall);assert.ok(left.length&&left.every(f=>!fits(f.name,tall)));assert.equal(new Set(got).size,got.length)
+})
+test('after a jump the lamp waits for what the next seconds show, and for nothing that it wouldn’t fetch yet',()=>{
+  const text=readFileSync('src/ending/lamp/shown.ts','utf8');assert.match(text,/p\.from-\(fresh\?Math\.min\(p\.lead,3\):1\)/)
+  const credits=readFileSync('src/ending/credits.ts','utf8');assert.match(credits,/this\.stands\(p,shown,!on\)/)
 })
 test('the light study says which light it had',()=>{
   // Its pictures go from the firework's height to his lamp's, evenly in the length of a shadow.

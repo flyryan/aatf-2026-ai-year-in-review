@@ -1,5 +1,6 @@
 import {pictures as dawn} from './dawn/edition.ts'
 import {upright} from './shape.ts'
+import {at,stations,type StationId} from './timing.ts'
 
 // Every picture and list that only the ending has, in the order it needs them.
 // The site and the offline film take exactly these along (tools/overture-*.mjs).
@@ -29,6 +30,18 @@ export const later=many('films',([['butterfly',5],['dial',3],['firstcut',2],['pe
   .flatMap(([id,n])=>numbered(id+'-',n)))
 // What each part of the release carries.
 export const carried=(ends:'december'|'landing'|'credits')=>ends==='december'?[]:ends==='landing'?[...files.landing]:[...Object.values(files).flat(),...later]
+// Which of those that are left comes next, at second `t` of the credits: what is seen soon, then
+// the landing, for whoever goes back there after a jump, then the places further on. What lies
+// before this one comes at the end.
+const soon=30
+export function next<T extends {id:string,name:string}>(all:readonly T[],t:number,aspect:number):T|undefined{
+  // Asked anew for every file: somebody may have turned the phone.
+  const left=all.filter(f=>fits(f.name,aspect))
+  const over=(id:string)=>stations.some(([s],i)=>s===id&&i+1<stations.length&&at[stations[i+1][0]]<=t)
+  const begins=(id:string)=>at[id as StationId]??Infinity,landing=left.find(f=>f.id==='landing')
+  if(t<0&&landing)return landing
+  return left.find(f=>f.id!=='landing'&&!over(f.id)&&begins(f.id)<=t+soon)??landing??left.find(f=>!over(f.id))??left[0]
+}
 // A picture for another shape of screen can wait until somebody turns the phone.
 export function fits(name:string,aspect:number){
   const kind=/\/(?:open\/(wide|tall)|dawn\/(wide|tall)|(?:films\/(?:score|town)|lamp\/(?:push|push-moves|light|window))-(wide|phone))-?/.exec(name)

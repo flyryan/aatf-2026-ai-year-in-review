@@ -146,8 +146,11 @@ export class Ending{
     this.within=t<0
     if(master)return
     if(t<-begin){this.release();return}
-    void this.open()
-    if(this.warming)some(()=>{const next=this.warming!.next();if(!next.done)return next.value;this.warming=undefined},-t)
+    // Behind the landing it rests. Whoever has jumped there would wait again for the credits
+    // while the landing's files, twelve megabytes, take the whole line.
+    const past=t>=this.lands
+    if(!past)void this.open()
+    if(this.warming&&!past)some(()=>{const next=this.warming!.next();if(!next.done)return next.value;this.warming=undefined},-t)
     // Somebody was in the landing and went back: its first pictures may be gone by now.
     else if(t<0)some(()=>this.first?.step?.(0),-t)
     // The credits begin once the film has shrunk into the monitor and no longer needs

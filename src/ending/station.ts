@@ -45,7 +45,9 @@ export interface Station{
   // this second shows? And one small step towards it, undefined once nothing is left to do.
   // Without motion the picture jumps from second `t` to second `next`. With `all` nothing is
   // given back: for a render job, which only waits before it starts.
-  whole?(t:number):boolean
+  // `fresh` after a jump: then what follows at once has to be there as well, so that nobody
+  // waits a second time.
+  whole?(t:number,fresh?:boolean):boolean
   step?(t:number,next:number,all:boolean):Step|undefined
   // The camera in this station's own space, for any t.
   view(f:Frame):View

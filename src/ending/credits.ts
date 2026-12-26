@@ -59,6 +59,10 @@ export interface Visit{
   leave():void
 }
 
+// `year` has four megabytes of its own. Whoever jumps so many seconds before it is seen waits
+// for it there, and not a second time when it comes.
+const heavy:Partial<Record<StationId,number>>={year:7.5}
+
 export class Credits{
   readonly renderer:WebGLRenderer
   readonly camera=new PerspectiveCamera(40,1,.05,260)
@@ -247,7 +251,7 @@ export class Credits{
   get missing(){return !!this.asks?.surely?.missing}
   again(time:number){for(const p of this.wanted(time))p.surely?.again()}
   private fits(p:Place){return !p.station?.turn||p.fits===this.canvas.width+'x'+this.canvas.height}
-  private stands(p:Place,time:number){return p.ready&&this.fits(p)&&(p.station!.whole?.(time-at[p.id])??true)}
+  private stands(p:Place,time:number,fresh=false){return p.ready&&this.fits(p)&&(p.station!.whole?.(time-at[p.id],fresh)??true)}
   // Whether everything stands that this moment shows. Nothing helps a lost card. While the
   // film plays on, it is held up only for a place that is already seen. After a jump the
   // first picture has to be all it will be: nothing may turn up in it later.
@@ -256,7 +260,8 @@ export class Credits{
     if(this.lost||this.guest)return true
     const on=time>=this.stood&&time-this.stood<1,shown=low?this.still(time):time
     const seen=(p:Place)=>{const [a,b]=this.span(p);return time>=a&&time<b}
-    const all=this.set&&this.wanted(time).every(p=>this.stands(p,shown)||!this.only&&!seen(p)&&(on||!this.needs(shown,p)))
+    const soon=(p:Place)=>{const left=this.span(p)[0]-time;return left>0&&left<(heavy[p.id]??0)}
+    const all=this.set&&this.wanted(time).every(p=>this.stands(p,shown,!on)||!this.only&&!seen(p)&&(on||!this.needs(shown,p)&&!soon(p)))
     if(all)this.stood=time;else if(!on)this.stood=NaN
     return all
   }
