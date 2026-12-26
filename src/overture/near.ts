@@ -40,6 +40,9 @@ let frame=0,since=0,painted=false,blank=false,last=NaN,line=Promise.resolve(),do
 // an icon asks its first picture of that kind.
 let bare:boolean|undefined,learnt:Promise<void>|undefined
 export const fine=new WeakSet<HTMLImageElement>()
+// Whether this browser draws without a graphics card, as far as is known by now. What takes a
+// card one millisecond then takes the processor a hundred, and code of our own is quicker.
+export const cardless=()=>!!bare
 const clear=(image:HTMLImageElement)=>!(image.naturalWidth%8||image.naturalHeight%8)
 async function learn(){
   const address=document.querySelector<HTMLLinkElement>('link[rel="icon"]')?.href

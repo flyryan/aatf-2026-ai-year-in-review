@@ -280,6 +280,10 @@ test('Work far ahead of its scene has its art unpacked, one picture after the ot
   globalThis.createImageBitmap=make;away()
 })
 
+test('Once the icon has answered, everybody knows whether there is a graphics card',()=>{
+  assert.equal(near.cardless(),!!process.env.NO_CARD)
+})
+
 test('All of it holds without a graphics card, too',{skip:none},()=>{
   const {status,stdout}=spawnSync(process.execPath,[...process.execArgv.filter(a=>a!=='--test'),import.meta.filename],{env:{...process.env,NO_CARD:'1',NODE_TEST_CONTEXT:''},encoding:'utf8'})
   assert.equal(status,0,stdout)
