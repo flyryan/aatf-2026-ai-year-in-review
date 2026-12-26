@@ -132,11 +132,18 @@ test('every time on screen has its date, and the note can be read',async()=>{
     let whole=0;for(let t=0;t<cues.end;t+=.1){s.update(frame(t,size));s.group.traverseVisible(o=>{const u=o.material?.uniforms;if(u?.upto&&u.upto.value>1&&u.gone.value<=0)whole+=.1})}
     assert.ok(whole>3.3,`the note stands ${whole.toFixed(1)} s`)
     // `pool` writes there afterwards.
-    for(let t=33.7;t<cues.end+1.6;t+=.2)assert.deepEqual(at(t),[],'words at '+t)
+    // His second note stands from its first letter on long enough to be read, with its own time.
+    for(let t=cues.faster[0]+.3;t<cues.film-.4;t+=.2)assert.deepEqual(at(t).filter(x=>/M$/.test(x)),['December 19, 12:52 AM'],'at '+t)
+    for(let t=35;t<cues.end+1.6;t+=.2)assert.deepEqual(at(t),[],'words at '+t)
   }
+  assert.ok(cues.film-.35-cues.faster[0]>=1.5+8/2.5-1e-9)
   s.dispose()
 })
-test('the windows are counted and the thirteen minutes pass while the swirl is built',async()=>{
+test('once the second note has been read, the whirl gets faster, evenly, and slows down again before the next station',()=>{
+  const [a,b]=cues.quicker,[c,d]=cues.calmer
+  assert.ok(a>cues.faster[1]&&b<cues.green&&c>cues.green&&d<=cues.end)
+})
+test('the windows are counted and the clock goes on to his second note while the swirl is built',async()=>{
   const s=await build()
   assert.equal(lit(film.one-.01),0);assert.equal(lit(film.one),1);assert.equal(lit(film.ten-.01),1);assert.equal(lit(film.whirl),10_000)
   // The number says how many there are to see.
@@ -150,7 +157,7 @@ test('the windows are counted and the thirteen minutes pass while the swirl is b
     }
     // Type is drawn after the lens, also where a turned tablet had it made anew.
     s.group.traverse(o=>{if(o.userData.over)assert.ok(o.layers.isEnabled(3)&&!o.layers.isEnabled(1),size+': type before the lens')})
-    for(let t=27.8;t<31.2;t+=.2){const all=at(t);assert.ok(all.includes('In the film, 13 minutes later')&&all.includes('December 19, 12:56 AM'),t+': '+all)}
+    for(let t=cues.film+.6;t<34.4;t+=.2){const all=at(t);assert.ok(all.includes('In the film, 4 minutes later')&&all.includes('December 19, 12:56 AM'),t+': '+all)}
   }
   s.dispose()
 })
@@ -169,15 +176,17 @@ test('clock and captions change with the music that is really playing',async()=>
     // And never a caption of a version that is not playing.
     for(let t=0;t<lasts.music;t+=.05){const all=at(t),now=t<first?0:t<second?1:t<third?2:3;for(const [n,text] of Object.entries(captions))if(n!=now)assert.ok(!all.includes(text),`${text} at ${t}`)}
     for(let t=first+.5;t<second-.01;t+=.1){const all=at(t);assert.ok(all.includes(day('12:51 PM'))&&!all.includes(day('12:59 PM')),'12:51 PM at '+t)}
-    for(let t=second+.001;t<third-.001;t+=.1){const all=at(t);assert.ok(all.includes(day('12:59 PM'))&&!all.includes(day('12:51 PM')),'12:59 PM at '+t)}
+    for(let t=second+.001;t<second+1;t+=.1){const all=at(t);assert.ok(all.includes(day('12:59 PM'))&&!all.includes(day('12:51 PM')),'12:59 PM at '+t)}
+    // Then he writes what it has to become, and his note has a time of its own.
+    for(let t=second+1.6;t<third-.2;t+=.1)assert.deepEqual(at(t).filter(x=>/M$/.test(x)),[day('2:40 PM')],'2:40 PM at '+t)
     // Not one frame of the wrong time around a switch.
     assert.ok(at(second-1/240).includes(day('12:51 PM')))
-    for(let t=third;t<lasts.music;t+=.2)assert.ok(!at(t).some(x=>x.includes('12:')),'no clock at '+t)
+    for(let t=third;t<lasts.music;t+=.2)assert.ok(!at(t).some(x=>/\d:\d\d/.test(x)),'no clock at '+t)
   }
   s.dispose()
 })
 for(const id of ['swirl','music'])test(id+': a jump shows the same picture as playing there',async()=>{
-  const s=await build(id),stops=[0,.8,3.1,6.6,8.4,9.45,10.1,11.2,13.9,16.3,17.6,18.5,19.4,20.7,22.3,23.6,25.1,26.95,28.1,31.9,34.6].filter(t=>t<lasts[id])
+  const s=await build(id),stops=[0,.8,3.1,6.6,8.4,9.45,10.1,11.2,13.9,16.3,17.6,18.5,19.4,20.7,22.3,23.6,25.1,26.95,28.1,31.9,34.6,37.2].filter(t=>t<lasts[id])
   for(const size of shapes){
     const played=new Map();let i=0
     for(let k=0;i<stops.length;k++){

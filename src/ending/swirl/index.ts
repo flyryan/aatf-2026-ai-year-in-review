@@ -16,30 +16,36 @@ import {view} from './view.ts'
 import {ease,sat} from './moves.ts'
 export {view}
 
-// December 19: 12:30 AM the first version, 12:43 AM the note, 12:56 AM done.
-const minutes=(t:number)=>43+Math.round(13*ease(cues.one,cues.full,t))
+// December 19: 12:30 AM the first version, 12:43 AM the note, 12:52 AM the second one, 12:56 AM done.
+// 12:52 AM the second note, with only the lights there.
+const minutes=(t:number)=>t<cues.faster[0]?43+Math.round(9*ease(cues.one,cues.whirl+1.2,t)):56
 // How far before the eye type and pencil stand
 const near=8.6
 export const make:Make=kit=>{
   const group=new T.Group()
   const said=words(kit,group,view,near,[
     {wide:['First version, rebuilt:','the lights fly into','a model from Blender'],tall:['First version, rebuilt:','the lights fly into','a model from Blender'],at:[-.735,.42,.036],atTall:[-.74,.61,.050],from:3.2,until:9.0,soft:.5},
-    {wide:'Only the city’s own lights',tall:'Only the city’s own lights',at:[-.88,-.84,.036],atTall:[-.86,-.80,.052],from:cues.one+.8,until:26.7,soft:.25},
-    {wide:'In the film, 13 minutes later',tall:'In the film, 13 minutes later',at:[-.88,-.84,.036],atTall:[-.86,-.84,.050],from:27.0,until:31.6,soft:.25}
-  ],{text:'You did a 3D model and had the lights go into it, instead of making the swirl with the lights.',
+    {wide:'Only the city’s own lights',tall:'Only the city’s own lights',at:[-.88,-.84,.036],atTall:[-.86,-.80,.052],from:cues.one+.8,until:26.2,soft:.25},
+    {wide:'In the film, 4 minutes later',tall:'In the film, 4 minutes later',at:[-.88,-.84,.036],atTall:[-.86,-.84,.050],from:cues.film,until:34.8,soft:.25}
+  ],[{text:'You did a 3D model and had the lights go into it, instead of making the swirl with the lights.',
     rows:['You did a 3D model','and had the lights','go into it, instead','of making the swirl','with the lights.'],rowsTall:['You did a 3D model and','had the lights go into it,','instead of making the','swirl with the lights.'],
-    at:[-.735,.40,.074],atTall:[-.77,.60,.076],from:cues.note[0],done:cues.note[1],gone:18.9,over:19.6,seen:12},[
+    at:[-.735,.40,.074],atTall:[-.77,.60,.076],from:cues.note[0],done:cues.note[1],gone:18.9,over:19.6,seen:12},
+    {text:'Perfect. Maybe make the swirl a little faster?',
+    rows:['Perfect.','Maybe','make the','swirl a','little','faster?'],rowsTall:['Perfect. Maybe make','the swirl a little','faster?'],
+    at:[-.88,.40,.080],atTall:[-.86,.70,.100],from:cues.faster[0],done:cues.faster[1],gone:cues.film-.35,over:cues.film}],[
+    {at:[-.88,.59,.034],atTall:[-.84,.80,.045],text:()=>moment(19,52),show:t=>sat((t-cues.faster[0]+.05)/.3)*sat((cues.film-.05-t)/.3)},
     {at:[-.735,.60,.034],atTall:[-.74,.72,.045],text:()=>moment(19,30),show:t=>sat((t-2.9)/.5)*sat((9.0-t)/.4)},
     {at:[-.735,.60,.036],atTall:[-.77,.72,.047],seen:12,text:()=>moment(19,43),show:t=>sat((t-cues.note[0]+.3)/.3)*sat((19.4-t)/.4)},
     // One light, ten, a hundred, all of them
-    {at:[-.88,-.70,.115],atTall:[-.86,-.69,.150],color:[1,.94,.80],text:t=>Math.max(1,lit(reel(t))).toLocaleString('en-US'),unit:['window','windows'],show:t=>sat((t-cues.one-.24)/.1)*sat((26.7-t)/.25)},
-    {at:[.88,-.84,.036],atTall:[.86,.885,.048],align:'right',text:t=>moment(19,minutes(t)),show:t=>sat((t-cues.one-.24)/.3)*sat((31.6-t)/.3)}
+    {at:[-.88,-.70,.115],atTall:[-.86,-.69,.150],color:[1,.94,.80],text:t=>Math.max(1,lit(reel(t))).toLocaleString('en-US'),unit:['window','windows'],show:t=>sat((t-cues.one-.24)/.1)*sat((26.2-t)/.25)},
+    {at:[.88,-.84,.036],atTall:[.86,.885,.048],align:'right',text:t=>moment(19,minutes(t)),show:t=>t<cues.faster[0]?sat((t-cues.one-.24)/.3)*sat((26.2-t)/.25):sat((t-cues.film)/.3)*sat((34.8-t)/.3)}
   ],[
     // The rows would stand on lit windows.
     {at:[-.62,.42],half:[.62,.52],atTall:[-.1,.68],halfTall:[1.35,.30],deep:.55,show:t=>ease(2.8,3.6,t)*(1-ease(8.6,9.2,t))},
     {at:[-.50,.20],half:[.55,.62],atTall:[0,.52],halfTall:[1.25,.36],deep:.62,show:t=>ease(cues.note[0]-.5,cues.note[0]+.2,t)*(1-ease(18.9,19.6,t))},
-    {at:[-.52,-.79],half:[.86,.44],atTall:[-.08,-.75],halfTall:[1.35,.24],deep:.84,show:t=>ease(cues.one-.1,cues.one+.5,t)*(1-ease(31.2,31.8,t))},
-    {at:[.72,-.82],half:[.52,.26],atTall:[.46,.90],halfTall:[.9,.12],deep:.62,show:t=>ease(cues.one-.1,cues.one+.5,t)*(1-ease(31.2,31.8,t))}
+    {at:[-.52,-.79],half:[.86,.44],atTall:[-.08,-.75],halfTall:[1.35,.24],deep:.84,show:t=>ease(cues.one-.1,cues.one+.5,t)*(1-ease(34.4,35,t))},
+    {at:[.72,-.82],half:[.52,.26],atTall:[.46,.90],halfTall:[.9,.12],deep:.62,show:t=>ease(cues.one-.1,cues.one+.5,t)*(1-ease(34.4,35,t))},
+    {at:[-.80,.10],half:[.42,.75],atTall:[-.1,.66],halfTall:[1.35,.26],deep:.62,show:t=>ease(25.9,26.4,t)*(1-ease(cues.film-.3,cues.film+.2,t))}
   ])
   const screen=player(kit)
   group.add(screen.root)
@@ -136,7 +142,7 @@ export const make:Make=kit=>{
     u.warm.value=.4*u.flying.value
     cityPower.value=1-ease(film.green-.4,film.green+2,now)
     // The lights leave the words alone, as long as there are any.
-    const calm=(.55*ease(film.thousands-.2,film.whirl-.3,now)+.45*ease(film.whirl+1.4,film.whirl+2.2,now))*(1-ease(31.2,31.9,t));(u.calm.value as T.Vector2).set(calm,isTall(f)?calm:0)
+    const calm=(.55*ease(film.thousands-.2,film.whirl-.3,now)+.45*ease(film.whirl+1.4,film.whirl+2.2,now))*(1-ease(34.4,35.1,t));(u.calm.value as T.Vector2).set(calm,isTall(f)?calm:0)
     // They go out over the water of the next station, and by themselves.
     u.power.value=1
     const last=1-ease(cues.end,cues.end+1.6,t)
@@ -149,13 +155,13 @@ export const make:Make=kit=>{
   }
   const station:Station={group,prepare,view,update,early:1.6,late:1.6,
     hall:()=>0,
-    stills:[[0,1.7],[3.2,8.45],[cues.pause,16.4],[cues.stroke,18.8],[19.6,20.3],[cues.one,21.9],[cues.ten,23.16],[cues.hundred,23.98],[cues.thousands,24.82],[25.2,29.4],[cues.green,34.9]],
+    stills:[[0,1.7],[3.2,8.45],[cues.pause,16.4],[cues.stroke,18.8],[19.6,20.3],[cues.one,21.9],[cues.ten,23.16],[cues.hundred,23.98],[cues.thousands,24.82],[25.2,25.9],[cues.faster[0],29.4],[cues.film,33],[cues.green,38.1]],
     says:[[.4,'Evening over the city of the opening. The windows come on.'],
       [3.2,moment(19,30)+'. First version, rebuilt: the lights fly into a model from Blender.'],
       [cues.pause,'Ryan stops the film and circles the place where the lights go in.'],
       [cues.note[0],'Ryan’s note, '+moment(19,43)+': You did a 3D model and had the lights go into it, instead of making the swirl with the lights.'],
       [cues.stroke,'The model is struck through and falls apart.'],
-      [cues.one,'1 window. Only the city’s own lights.'],[24.8,'10,000 windows.'],[27,'In the film, 13 minutes later: '+moment(19,56)+'.']],
+      [cues.one,'1 window. Only the city’s own lights.'],[24.8,'10,000 windows.'],[cues.faster[0],'Ryan’s note, '+moment(19,52)+': Perfect. Maybe make the swirl a little faster?'],[cues.film,'In the film, 4 minutes later: '+moment(19,56)+'.']],
     dispose(){
       said.dispose();ring?.dispose();strike?.dispose();screen.dispose()
       for(const m of parts){m.geometry.dispose();(m.material as T.Material).dispose()}

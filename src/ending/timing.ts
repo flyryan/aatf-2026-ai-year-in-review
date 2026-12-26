@@ -9,7 +9,7 @@ export const landing=49.6
 export const stations=[
   ['open',5],['snow',12],
   ['music',9],
-  ['swirl',11],
+  ['swirl',12],
   // Down the whirlpool
   ['pool',9],
   ['films',12],['year',11],['names',16],['dawn',5]

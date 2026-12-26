@@ -22,7 +22,11 @@ export const cues={
   stroke:18.4,broken:20.4,
   // The windows are counted, and all of them make the whirl.
   one:20.8,ten:22.4,hundred:23.2,thousands:24,whirl:24.8,full:27.6,
-  green:31.2,end:35.2} as const
+  // Ryan’s second note, while the whirl turns
+  // Once it has been read, the whirl gets three times as fast. Then it slows down to the
+  // speed at which the next station takes it over.
+  faster:[26.25,27.8],quicker:[30.95,32.55],film:31.3,calmer:[36.6,38.4],
+  green:34.4,end:38.4} as const
 // The film's own time. It stands while the film is paused: everything in the
 // picture lives on it, only pointer, pencil and player do not.
 export const held=cues.play-cues.pause
