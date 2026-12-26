@@ -2,7 +2,7 @@ import {rand,sat} from '../../stage/math.ts'
 import type {Step} from '../../overture/shaders.ts'
 import {pressed,size} from '../landing/page.ts'
 import {soften,wordBox} from '../landing/relief.ts'
-import {flat} from '../landing/slice.ts'
+import {flat,pixels,rest} from '../landing/slice.ts'
 
 // The nine tries of December 25, 11:43 AM, in the order of the sheet: how much of an outline,
 // of his quick lines, and how far the whole letter gave way.
@@ -31,7 +31,9 @@ export function* fields(phone:boolean):Generator<Step,ImageData[]>{
     const wide=c.measureText('faster.”').width*k,narrow=phone?Math.min(1,(size(phone)[0]-67)/wide):1
     c.scale(q,q);c.translate(x-box.x,y-box.y);c.scale(k*narrow,k);c.lineCap=c.lineJoin='round';return c
   }
-  const read=(c:CanvasRenderingContext2D)=>{const d=c.getImageData(0,0,W,H).data,v=new Float32Array(W*H);for(let i=0;i<v.length;i++)v[i]=d[i*4]/255;return {w:W,h:H,v}}
+  // The station before is still playing, so the long sums rest now and then (slice.ts).
+  const rows=function*(row:(from:number,j:number)=>void):Generator<Step>{for(let j=0;j<H;j++){if((j&7)===0)yield* rest();row(j*W,j)}}
+  const read=function*(c:CanvasRenderingContext2D){const d=yield* pixels(c),v=new Float32Array(W*H);yield* rows(n=>{for(let i=n;i<n+W;i++)v[i]=d[i*4]/255});return {w:W,h:H,v}}
   const round=page();round.strokeStyle='#ffffffe0';round.lineWidth=1.35;round.strokeText('faster.”',0,0);round.strokeStyle='#ffffff60';round.lineWidth=.9;round.strokeText('faster.”',1.5,-1.1);yield 'work'
   const solid=page();solid.fillStyle='#fff';solid.fillText('faster.”',0,0);yield 'work'
   const draw=(c:CanvasRenderingContext2D,only:boolean,wide:number,even:number)=>{
@@ -48,24 +50,28 @@ export function* fields(phone:boolean):Generator<Step,ImageData[]>{
     }
   }
   const furrows=page();draw(furrows,false,1,1);furrows.setLineDash([]);furrows.globalCompositeOperation='multiply';furrows.setTransform(1,0,0,1,0,0);furrows.drawImage(solid.canvas,0,0);yield 'work'
-  const E=yield* soften(read(round),.42*q),L=yield* soften(read(furrows),.55*q),beds=new Map<number,Float32Array>(),out:ImageData[]=[]
+  const E=yield* soften(yield* read(round),.42*q),L=yield* soften(yield* read(furrows),.55*q),beds=new Map<number,Float32Array>(),out:ImageData[]=[]
+  // No line of the letters is quite straight. All nine bend the same way, so it is worked out once.
+  const place=new Uint32Array(W*H),right=new Float64Array(W*H),down=new Float64Array(W*H)
+  yield* rows((from,j)=>{for(let i=0;i<W;i++){
+    const a=i/q,b=j/q,sx=Math.min(W-1.001,Math.max(0,i+q*(.55*Math.sin(b*.10+a*.021+1.1)+.25*Math.sin(b*.27+a*.05)))),sy=Math.min(H-1.001,Math.max(0,j+q*(.5*Math.sin(a*.075+.4)+.25*Math.sin(a*.19+b*.04+2)))),X=Math.floor(sx),Y=Math.floor(sy)
+    place[from+i]=Y*W+X;right[from+i]=sx-X;down[from+i]=sy-Y
+  }})
   for(const o of looks){
     const v=new Float32Array(W*H)
-    if(o.pen){const c=page();draw(c,true,...o.pen);const p=yield* soften(read(c),.42*q);for(let i=0;i<v.length;i++)v[i]=.8*p.v[i]}
+    if(o.pen){const c=page();draw(c,true,...o.pen);const p=yield* soften(yield* read(c),.42*q);yield* rows(n=>{for(let i=n;i<n+W;i++)v[i]=.8*p.v[i]})}
     else{
-      const r=o.round??3.4;if(!beds.has(r))beds.set(r,(yield* soften(read(solid),r*q)).v)
+      const r=o.round??3.4;if(!beds.has(r))beds.set(r,(yield* soften(yield* read(solid),r*q)).v)
       const B=beds.get(r)!,e=o.edge??0
-      for(let i=0;i<v.length;i++)v[i]=e*E.v[i]+(o.lines??0)*L.v[i]*(1-.6*E.v[i]*Math.min(1,e))+(o.bed??0)*B[i]
+      yield* rows(n=>{for(let i=n;i<n+W;i++)v[i]=e*E.v[i]+(o.lines??0)*L.v[i]*(1-.6*E.v[i]*Math.min(1,e))+(o.bed??0)*B[i]})
     }
     yield 'work'
-    const img=new ImageData(W,H),d=img.data,put=(g:number)=>128+127*Math.max(-1,Math.min(1,g*q*gain/2)),at=(i:number,j:number)=>{
-      const a=i/q,b=j/q,sx=Math.min(W-1.001,Math.max(0,i+q*(.55*Math.sin(b*.10+a*.021+1.1)+.25*Math.sin(b*.27+a*.05)))),sy=Math.min(H-1.001,Math.max(0,j+q*(.5*Math.sin(a*.075+.4)+.25*Math.sin(a*.19+b*.04+2)))),X=Math.floor(sx),Y=Math.floor(sy),u=sx-X,w=sy-Y,n=Y*W+X
-      return (v[n]*(1-u)+v[n+1]*u)*(1-w)+(v[n+W]*(1-u)+v[n+W+1]*u)*w}
-    const total=new Float32Array(W*H);for(let j=0;j<H;j++)for(let i=0;i<W;i++)total[j*W+i]=at(i,j)
+    const img=new ImageData(W,H),d=img.data,put=(g:number)=>128+127*Math.max(-1,Math.min(1,g*q*gain/2))
+    const total=new Float32Array(W*H);yield* rows(from=>{for(let i=from;i<from+W;i++){const n=place[i],u=right[i],w=down[i];total[i]=(v[n]*(1-u)+v[n+1]*u)*(1-w)+(v[n+W]*(1-u)+v[n+W+1]*u)*w}})
     yield 'work'
-    for(let j=0;j<H;j++)for(let i=0;i<W;i++){
-      const n=j*W+i;d[n*4]=put(total[i<W-1?n+1:n]-total[i?n-1:n]);d[n*4+1]=put(total[j<H-1?n+W:n]-total[j?n-W:n]);d[n*4+2]=255*sat(total[n]/1.3);d[n*4+3]=255
-    }
+    yield* rows((from,j)=>{for(let i=0;i<W;i++){
+      const n=from+i;d[n*4]=put(total[i<W-1?n+1:n]-total[i?n-1:n]);d[n*4+1]=put(total[j<H-1?n+W:n]-total[j?n-W:n]);d[n*4+2]=255*sat(total[n]/1.3);d[n*4+3]=255
+    }})
     out.push(img);yield 'work'
   }
   return out
