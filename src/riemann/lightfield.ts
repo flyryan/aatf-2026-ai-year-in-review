@@ -1,8 +1,9 @@
 import {type C,type Point,sheet,mix,ease,windowed,pulse} from '../overture/paint.ts'
 import {sat} from '../stage/math.ts'
 import {type View,halo,sparkle,track,dissolve} from './light.ts'
-import {impression,rosettePan,type Impression} from './inscription.ts'
-import {type Stars,lattice,fileCount,windowRadius} from './tracery.ts'
+import {impression,impressing,rosettePan,type Impression} from './inscription.ts'
+import {type Stars,lattice,tracing,fileCount,windowRadius} from './tracery.ts'
+import {finish} from '../overture/steps.ts'
 import {emptied} from '../overture/kept.ts'
 
 export function aisle(v:View,t:number){
@@ -77,13 +78,33 @@ function emit(dest:Uint32Array,index:number,amount:number,warm:number){
 }
 export class Lights{
   private stars?:Stars
+  private swing?:Float64Array
   private dots?:Dots
   private imprint?:Impression
   constructor(){emptied(me=>{me.dots=undefined},this)}
   trace(){return this.stars??=lattice()}
   lettering(){return this.imprint??=impression(this.trace())}
-  prepare(){this.lettering()}
-  dispose(){this.dots=undefined;this.stars=undefined;this.imprint=undefined}
+  prepare(){if(!this.swing)finish(this.steps())}
+  // For a film that plays another scene meanwhile. A jump in the middle has all of it at once,
+  // and that stays.
+  *steps(){
+    if(!this.stars){const stars=yield* tracing();this.stars??=stars;yield}
+    if(!this.imprint){const imprint=yield* impressing(this.trace());this.imprint??=imprint;yield}
+    if(!this.swing){const swing=yield* this.flickering();this.swing??=swing}
+  }
+  // Every light flickers in its own time: cos(phase+t*4.32). With the cosine and sine of its
+  // phase at hand, a moment of all 175,187 takes one cosine and one sine.
+  flicker(){return this.swing??=finish(this.flickering())}
+  private *flickering(){
+    const {seed,order}=this.trace(),swing=new Float64Array(2*fileCount)
+    for(let i=0;i<fileCount;i++){
+      if(i&&i%32768===0)yield
+      const phase=seed[i]*1382+order[i]*.14
+      swing[2*i]=Math.cos(phase);swing[2*i+1]=Math.sin(phase)
+    }
+    return swing
+  }
+  dispose(){this.dots=undefined;this.stars=this.swing=this.imprint=undefined}
   draw(c:C,v:View,t:number,cam:Aisle){
     if(t<=72.22||t>98.17)return
     this.prepare()
@@ -93,9 +114,9 @@ export class Lights{
     const q=Math.min(Math.max(.82,v.q),1600/Math.max(v.w,v.h),960/Math.min(v.w,v.h))
     const w=Math.round(v.w*q),h=Math.round(v.h*q)
     const layer=this.dots?.w===w&&this.dots?.h===h?this.dots:this.dots=surface(w,h)
-    const {samples,pixels,image,full,half,small,mist,columns,light}=layer
+    const {samples,pixels,image,full,half,small,mist,columns,light,held}=layer
     const bright:{x:number,y:number,r:number,power:number,warm:boolean,flicker:number}[]=[]
-    const sparkleAge=t*4.32
+    const swing=this.flicker(),turn=Math.cos(t*4.32),rise=Math.sin(t*4.32)
     const exposure=.87+.24*ease(77,81,t)
     const arrival=windowed(t,72.22,73.1,97.63,98.17)
     if(arrival===0)return
@@ -121,7 +142,7 @@ export class Lights{
       const passed=sat((relight+7)/19),retreat=sat((replay+7)/19)
       const warmth=mix(heat[i]*.56,.89,passed*.63+retreat*.37)
       const warm=mix(warmth,.65,lag)
-      const flicker=Math.cos(s*1382+sparkleAge+o*.14)
+      const flicker=turn*swing[2*i]-rise*swing[2*i+1]
       const energy=(.37+s*s*1.22)*(.91+.43*flicker)
       const power=energy*(.63+wave*wave*3.91+1.35*lag+marked*.96)*sat(u*.33)*sat((depth-19)/58)
       const amount=Math.min(1103,69*power*Math.min(5.44,scale*q)*exposure)
@@ -147,15 +168,21 @@ export class Lights{
       if(flicker>.42)sparkle(c,x/q,y/q,1.57*r,cam.bank)
     }
     c.restore()
-    for(let i=0;i<pixels.length;i++){
-      const pair=samples[i]
-      if(!pair){pixels[i]=0xff000000;continue}
-      const line=i/w|0,limit=heldAt(layer,i-line*w,line)
-      const cool=(pair&65535)*limit,warm=(pair>>>16)*limit
-      const r=Math.min(255,warm*1.37+cool*.32)
-      const g=Math.min(255,warm*.92+cool*.91)
-      const b=Math.min(255,warm*.31+cool*1.47)
-      pixels[i]=0xff000000|r|(g<<8)|(b<<16)
+    // Four in five of these pixels are dark. For the others this is heldAt, a line at a time.
+    pixels.fill(0xff000000)
+    for(let y=0,i=0;y<h;y++){
+      const v=y/square+.5,row=(v|0)*columns,down=v-(v|0),up=1-down
+      for(const first=i,end=i+w;i<end;i++){
+        const pair=samples[i]
+        if(!pair)continue
+        const u=(i-first)/square+.5,n=row+(u|0),right=u-(u|0),left=1-right
+        const limit=(held[n]*left+held[n+1]*right)*up+(held[n+columns]*left+held[n+columns+1]*right)*down
+        const cool=(pair&65535)*limit,warm=(pair>>>16)*limit
+        const r=Math.min(255,warm*1.37+cool*.32)
+        const g=Math.min(255,warm*.92+cool*.91)
+        const b=Math.min(255,warm*.31+cool*1.47)
+        pixels[i]=0xff000000|r|(g<<8)|(b<<16)
+      }
     }
     full.putImageData(image,0,0)
     half.drawImage(full.canvas,0,0,w>>1,h>>1)

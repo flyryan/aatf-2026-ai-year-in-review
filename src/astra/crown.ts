@@ -130,9 +130,9 @@ export class Crown{
   private mesh:Mesh
   private flares:Sparks
   private host:Singer
-  constructor(stage:Stage,singer:Singer){
+  constructor(stage:Stage,singer:Singer,castle=palace()){
     this.host=singer
-    this.mesh=new Mesh(palace(),new ShaderMaterial({vertexShader,fragmentShader,
+    this.mesh=new Mesh(castle,new ShaderMaterial({vertexShader,fragmentShader,
       uniforms:singer.uniforms,side:DoubleSide}))
     this.mesh.frustumCulled=false
     stage.scene.add(this.mesh)

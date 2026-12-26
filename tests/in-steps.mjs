@@ -40,14 +40,15 @@ test('A preparation takes one step between two pictures, and a jump has it all a
   await ready
 })
 
-test('The glass butterfly is cut out a wing a step, and comes out the same',()=>{
+test('The glass butterfly is cut out in steps, and comes out the same',()=>{
   taken()
   const glass=()=>{const g=prepareSpecimen({width:2000});taken();return g}
   const jump=glass(),wings=jump.wings,whole=taken()
   assert.equal(wings.length,4);assert.ok(wings.every(w=>w.pins.length))
   const play=glass();let n=0
   for(const _ of play.prepare())n++
-  assert.equal(n,4);assert.deepEqual(taken(),whole)
+  // Each wing is cut out, its glass thinned, and both are kept. Its lights take a few more.
+  assert.ok(n>=12);assert.deepEqual(taken(),whole)
   assert.deepEqual(play.wings.map(w=>w.pins),wings.map(w=>w.pins));assert.equal(sheets.length,0)
   // A jump in the middle finishes it. The steps then leave that one alone.
   const both=glass(),steps=both.prepare();steps.next();steps.next()
@@ -82,4 +83,19 @@ test('The pencil sketch of the coast is drawn in steps, and comes out the same',
   let n=0;await play.prepaint(1366,1024,async()=>{n++})
   assert.ok(n>=9);assert.deepEqual(taken(),whole)
   assert.equal(JSON.stringify(play.postcard(1366,1024).log),whole.at(-1))
+})
+
+test('The music box and the tea are printed in steps, and come out the same',async()=>{
+  const {prepareMusic}=await import('../src/february/music.ts'),{prepareTea}=await import('../src/march/tea.ts')
+  // The tiles and the meadow belong to no picture. The first of the two would make them for both.
+  await prepareMusic({},{},{});taken()
+  const image=()=>({width:900,height:600}),both=async(work,pictures,most)=>{
+    await work(pictures());const whole=taken();let n=0
+    await work(pictures(),async()=>{n++})
+    assert.deepEqual(taken(),whole);assert.equal(n,most);return whole
+  }
+  const [postcard]=await both((a,pause)=>prepareMusic(...a,pause),()=>[image(),image(),image()],14)
+  assert.ok(postcard.length>1000)
+  await prepareTea(image(),image(),image());taken()
+  assert.equal((await both((a,pause)=>prepareTea(...a,pause),()=>[image(),image(),image()],3)).length,3)
 })

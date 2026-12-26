@@ -125,7 +125,10 @@ export class Express{
     stage.scene.add(this.train)
     stage.part(locomotive(),this.train)
     this.train.add(cone(stage.uniforms))
+  }
+  *couple(stage:Stage):Generator<void>{
     for(const dir of [-1,1]){
+      yield
       const set:Mesh[]=[]
       wheelBase.forEach((z,i)=>{
         const r=wheelRadius(i),part=stage.part(wheel(r,dir),this.train)
@@ -136,7 +139,7 @@ export class Express{
       this.rods.push(stage.part(link(dir),this.train))
       this.links.push(mechanism().map(part=>stage.part(part,this.train)))
     }
-    for(let i=0;i<5;i++)stage.part(carriage(i),this.train).position.z=20.476+i*sep
+    for(let i=0;i<5;i++){yield;stage.part(carriage(i),this.train).position.z=20.476+i*sep}
   }
   draw(t:number,low=false){
     const z=trackZ(t)

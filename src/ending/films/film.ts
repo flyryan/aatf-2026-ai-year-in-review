@@ -1,7 +1,6 @@
 import {unpack} from '../../overture/plates.ts'
-import {BufferGeometry,CanvasTexture,LinearFilter,Mesh,WebGLRenderTarget,type Camera,type ShaderMaterial,type Scene,type Texture,type WebGLRenderer} from 'three'
+import {CanvasTexture,LinearFilter,WebGLRenderTarget,type BufferGeometry,type Camera,type Scene,type Texture,type WebGLRenderer} from 'three'
 import {Night} from '../../astra/night.ts'
-import type {Build} from '../../astra/build.ts'
 import {Listening} from '../../astra/listen.ts'
 import {titles} from '../../astra/titles.ts'
 import {assets,safari,sheet,type Paints} from '../../overture/paint.ts'
@@ -9,10 +8,8 @@ import {decode,loadCels} from '../../overture/stream.ts'
 import {compile,proof,type Step,type View} from '../../overture/shaders.ts'
 import {Loan} from './light.ts'
 import {fill} from './fill.ts'
-import {carry,noted,whole} from './strokes.ts'
-import {dress} from './body.ts'
+import {raise} from '../../december/raise.ts'
 
-const none=new BufferGeometry()
 const plates=['winter','facades','ornament'] as const
 type Plates=Record<typeof plates[number],HTMLImageElement>
 export interface Art{desk:Paints,city:Plates}
@@ -67,25 +64,7 @@ export class Answer{
       setRenderTarget:(t:WebGLRenderTarget|null)=>r.setRenderTarget(t??to),render:(s:Scene,c:Camera)=>{if(turn===undefined||turn===pass)r.render(s,c);pass++}}
     yield 'work'
     for(const t of (night as unknown as {plates:Texture[]}).plates)if(t.image instanceof HTMLImageElement)yield* fill(r,t)
-    // Its sets are drawn up by its own code, one building at a time. That code only
-    // notes the strokes. They are drawn afterwards, a portion a step, and what the card
-    // needs of each has a step of its own, unless that code looks at it first.
-    const drawn:[Mesh,Build][]=[],open=night as unknown as {part:Night['part'],paint:ShaderMaterial,current?:unknown,singer:unknown}
-    open.part=(b:Build,parent=night.scene)=>{
-      const m=new Mesh(none,open.paint),as={configurable:true,enumerable:true}
-      Object.defineProperty(m,'geometry',{...as,get(){const value=whole(b).geometry();Object.defineProperty(m,'geometry',{...as,writable:true,value});return value}})
-      parent.add(m);drawn.push([m,b]);return m
-    }
-    const next=()=>night.build()
-    try{
-      while(!open.current){
-        noted(next);yield 'work'
-        for(let one=drawn[0];one;drawn.shift(),one=drawn[0]){yield* carry(one[1]);if(one[0].geometry.index)yield 'work'}
-      }
-    // Somebody has jumped on: what is not drawn up yet never has to be.
-    }finally{for(const [m] of drawn)Object.defineProperty(m,'geometry',{writable:true,value:none})}
-    this.body=yield* dress(next,()=>open.singer)
-    while(next())yield 'work'
+    this.body=(yield* raise(night))!
     // Its last pass goes to the screen in the film and into our texture here, which
     // takes another shader.
     const views=night.views.map(([scene,camera,at,without]):View=>[scene,camera,at??to,without])

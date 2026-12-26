@@ -3,7 +3,7 @@ import {slowly,type Step} from '../overture/shaders.ts'
 import type {PaintBreak} from '../overture/stream.ts'
 import {type C,ease,mix} from '../overture/paint.ts'
 import {rand} from '../stage/math.ts'
-import {beats,dotsAt,flight,paces,plan,released,type Shot} from './pairing.ts'
+import {beats,dotsAt,flight,paces,plan,planning,released,type Shot} from './pairing.ts'
 import {again as later} from '../overture/kept.ts'
 
 // The lattice, the 385 dots and all their pairs as light, drawn by the
@@ -148,7 +148,7 @@ class Rosette{
   }
   *steps():Generator<Step>{
     yield 'work'
-    plan()
+    for(const _ of planning())yield 'work'
     yield 'work'
     for(const name of ['wall','ray','mote']){while(!this.glass.ready(name))yield 'wait';yield 'work'}
     this.fill()

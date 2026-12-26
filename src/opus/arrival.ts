@@ -195,9 +195,10 @@ export class Arrival{
     if(this.size[0]===W&&this.size[1]===H)return
     this.size=[W,H];this.made=0;this.berth=berth(w/h);this.fold()
   }
+  get wanting(){return this.made<4&&this.possible}
   // The painting, a piece at a time while nothing much is moving.
   ahead(r:WebGLRenderer){
-    if(this.made>3||!this.possible)return
+    if(!this.wanting)return
     if(!this.asked){this.asked=true;this.next.decode().then(done=>{this.done=done;this.made||=1},()=>{this.made||=1});return}
     if(this.made)this.make(r)
   }

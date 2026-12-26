@@ -32,7 +32,7 @@ function shadow(woven:Pattern,j:number,theta:number){
 }
 // Give every dot of the grid the nearest free place there. Both patterns look
 // the same after a quarter turn, so one quarter decides for all four.
-function seats(grid:Pattern,woven:Pattern){
+function* seats(grid:Pattern,woven:Pattern){
   const turn=([x,y]:Point,n:number):Point=>n===1?[-y,x]:n===2?[-x,-y]:n===3?[y,-x]:[x,y]
   const first=(p:Point)=>{const a=Math.atan2(p[1],p[0]);return span(p)>1e-9&&a>-1e-9&&a<TAU/4-1e-9}
   const seek=(p:Pattern,at:Point)=>p.at.findIndex(q=>Math.hypot(q[0]-at[0],q[1]-at[1])<1e-6)
@@ -53,7 +53,9 @@ function seats(grid:Pattern,woven:Pattern){
     }
     return best
   }
+  yield
   const order=from.map((_,i)=>i),price=from.map((_,i)=>to.map((_,m)=>cost(i,m)))
+  yield
   // Start by distance from the centre, then swap while any swap helps.
   order.sort((p,q)=>span(from[p])-span(from[q]))
   const far=to.map((_,m)=>m).sort((p,q)=>span(spots[p])-span(spots[q]))
@@ -67,6 +69,7 @@ function seats(grid:Pattern,woven:Pattern){
       }
     }
   }
+  yield
   const list=new Array<number>(grid.at.length)
   list[seek(grid,[0,0])]=seek(woven,[0,0])
   for(const [i,m] of pick.entries())for(let q=0;q<4;q++)
@@ -74,17 +77,25 @@ function seats(grid:Pattern,woven:Pattern){
   return list
 }
 
-// Some 80 ms of arithmetic. The scene before this one asks for it.
-const make=()=>{
-  const grid=squareGrid(),woven=projected()
+// Some 80 ms of arithmetic. The scene before this one asks for it, a step at a time.
+function* make(){
+  const grid=yield* squareGrid(),woven=yield* projected()
+  yield
   const square=shots(grid,beats.grid,paces.square),window=shots(woven,beats.woven,paces.window)
   const landings=[square,window].map(set=>set.map(s=>s.at+flight).sort((a,b)=>a-b))
-  return {grid,woven,square,window,landings,places:seats(grid,woven),reach:Math.max(...woven.at.map(span)),
+  yield
+  return {grid,woven,square,window,landings,places:yield* seats(grid,woven),reach:Math.max(...woven.at.map(span)),
     // The moment the new pattern has as many pairs as the square grid ever had.
     level:landings[1][count(grid)-1],complete:landings.map(l=>l.at(-1)!)}
 }
-let made:ReturnType<typeof make>|undefined
-export const plan=()=>made??=make()
+type Plan=ReturnType<typeof make> extends Generator<void,infer T>?T:never
+let made:Plan|undefined
+export function* planning(){
+  if(made)return
+  const plan=yield* make()
+  made??=plan
+}
+export const plan=()=>{if(!made)for(const _ of planning());return made!}
 
 export function tally(t:number){
   const list=plan().landings[Number(t>=beats.turn)]

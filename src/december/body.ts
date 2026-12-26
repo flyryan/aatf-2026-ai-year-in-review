@@ -1,9 +1,9 @@
 import {BufferAttribute,BufferGeometry,type Mesh} from 'three'
-import art from '../../../art/astra/humpback.json' with {type:'json'}
-import {singer} from '../../astra/body.ts'
-import {constellations} from '../../astra/constellation.ts'
-import {release} from '../../astra/spray.ts'
-import type {Step} from '../../overture/shaders.ts'
+import art from '../../art/astra/humpback.json' with {type:'json'}
+import {singer} from '../astra/body.ts'
+import {constellations} from '../astra/constellation.ts'
+import {release} from '../astra/spray.ts'
+import type {Step} from '../overture/shaders.ts'
 
 // Astra's whale, the stars on it and the water it throws up. Its own code makes each
 // of them in one go, and the three together take longer than four frames. Here the
@@ -48,7 +48,7 @@ export function* skin():Generator<Step,BufferGeometry>{
 // Each star is drawn by lot from the number of its triangle. So a part begins at the
 // first one too, with triangles that have no area up to its own.
 const cut=(from:number,to:number,parts:number)=>Array.from({length:parts},(_,i)=>[i,i+1].map(k=>from+Math.round((to-from)*k/parts)) as [number,number])
-export function* stars(whale:BufferGeometry,parts=6):Generator<Step,BufferGeometry[]>{
+export function* stars(whale:BufferGeometry,parts=10):Generator<Step,BufferGeometry[]>{
   const {index,attributes}=whale,all=index!.array,made:BufferGeometry[]=[]
   let end=0;while(end<all.length&&attributes.guide.getX(all[end])<5)end+=3
   yield 'work'

@@ -8,7 +8,7 @@ import {type Flight,flyby,tiles} from './causeway.ts'
 import {bridgeGeometry,bridgeSections} from './viaduct.ts'
 import {shadowVertex,shadowFragment,landscapeVertex,landscape,heavensVertex,heavens} from './dawnlight.ts'
 import {paperCity} from './paperCity.ts'
-import {bank,clouds,misty} from './mist.ts'
+import {bank,clouds,misty,gathering} from './mist.ts'
 import {lay} from '../overture/near.ts'
 import {Weather} from './weather.ts'
 import {Shutter,low} from './shutter.ts'
@@ -214,6 +214,11 @@ export class Crossing{
     const sky=inSteps?lay([this.art.highcloud as HTMLImageElement]):undefined,over=()=>void sky?.then(done=>done())
     try{
       const geometry=inSteps ? (yield* bridgeSections()) : bridgeGeometry()
+      if(inSteps){
+        for(const _ of gathering())yield 'work'
+        // Three.js measures it at the first draw otherwise.
+        geometry.computeBoundingSphere();yield 'work'
+      }
       this.city=new Airborne(this.art,gl,canvas,this.plates,geometry)
       if(!inSteps)this.city.compile()
       // A jump stops at the first picture that isn't unpacked yet, and needs the clouds by then.

@@ -135,6 +135,8 @@ export class Carillon{
     this.glow=new Sparks(stage,1100,true)
     stage.scene.add(this.assembly)
     stage.part(support(),this.assembly)
+  }
+  *cast(stage:Stage):Generator<void>{
     for(const bell of bells){
       const {x,level,z,radius:r,t}=bell
       const yoke=new Group(),clapper=new Group()
@@ -146,6 +148,7 @@ export class Carillon{
       yoke.add(clapper)
       stage.part(tongue(),clapper)
       this.bells.push({bell,yoke,tongue:clapper})
+      yield
     }
   }
   draw(t:number,low=false){

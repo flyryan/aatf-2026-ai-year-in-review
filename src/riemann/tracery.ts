@@ -1,5 +1,6 @@
 import {type Vec,delta} from './origami.ts'
 import {TAU,mix} from '../overture/paint.ts'
+import {finish} from '../overture/steps.ts'
 
 // Andrew Sutherland's count of the files in the original Lean submission.
 // One sample for every file, distributed by length, never a random subset.
@@ -147,8 +148,11 @@ function architecture(){
   return spans
 }
 export type Stars={xyz:Float32Array,seed:Float32Array,heat:Float32Array,order:Float32Array}
-export function lattice():Stars{
+export const lattice=()=>finish(tracing())
+// A few thousand lights a step, for a film that plays another scene meanwhile.
+export function* tracing():Generator<void,Stars>{
   const spans=architecture()
+  yield
   const length=spans.reduce((n,s)=>n+s.length,0)
   const n=fileCount
   const xyz=new Float32Array(n*3),seed=new Float32Array(n),heat=new Float32Array(n),order=new Float32Array(n)
@@ -160,6 +164,7 @@ export function lattice():Stars{
     return (state>>>0)/4294967296
   }
   for(let i=0;i<n;i++){
+    if(i&&i%32768===0)yield
     const d=(i+.5)*length/n
     while(index<spans.length-1&&d>=first+spans[index].length){
       first+=spans[index].length;index++

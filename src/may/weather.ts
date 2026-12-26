@@ -2,6 +2,7 @@ import {type C,type Point,TAU,ease,mix,oval,paint,sheet,spot,tint} from '../over
 import {cliff,lane,widthAt} from '../january/lens.ts'
 import {front,mill} from '../january/mill.ts'
 import {mod,rand} from '../stage/math.ts'
+import {finish} from '../overture/steps.ts'
 
 // A locked camera on January's coast. The mill, trail, fence posts and the
 // snow they collect are all registered to the same ground plane.
@@ -149,10 +150,7 @@ function* poppies(){
 
 // A fixed height field allows drifts to spread through the grass and up the
 // trail. Sampling the same field on every seek keeps the snow reversible.
-function accumulation(){
-  const mask=sheet(w/2,122),surface=sheet(w,244)
-  const {width,height}=mask.canvas
-  const alpha=mask.createImageData(width,height)
+function* deposits(width:number,height:number){
   const grain=Float32Array.from({length:16384},(_,i)=>rand(2.15*i))
   function sample(x:number,y:number){
     const a=Math.floor(x),b=Math.floor(y)
@@ -160,12 +158,19 @@ function accumulation(){
     const u=ease(a,a+1,x),v=ease(b,b+1,y)
     return mix(mix(at(0,0),at(1,0),u),mix(at(0,1),at(1,1),u),v)
   }
-  const depth=Float32Array.from({length:width*height},(_,i)=>{
+  const depth=new Float32Array(width*height)
+  for(let i=0;i<depth.length;i++){
     const x=i%width,y=Math.floor(i/width)
+    if(!x&&y%24===0)yield
     const u=x/36,v=(y+.089*x)/13
     const deposit=.08+.22*y/height+.41*sample(u,v)+.23*sample(4*u,3*v)+.12*sample(11*u,11*v)+.09*grain[i&16383]
-    return .14+.84*ease(.315,.91,deposit)
-  })
+    depth[i]=.14+.84*ease(.315,.91,deposit)
+  }
+  return depth
+}
+function accumulation(depth:Float32Array){
+  const mask=sheet(w/2,122),surface=sheet(w,244)
+  const alpha=mask.createImageData(mask.canvas.width,mask.canvas.height)
   return (c:C,snow:HTMLCanvasElement,amount:number)=>{
     if(amount<=0)return
     if(amount>=1){c.drawImage(snow,0,456);return}
@@ -314,21 +319,16 @@ export function* still(art:Scenery){
   yield
   const disc=moon()
   yield
-  return {flowers,day,drifts,moon:disc,blanket:accumulation()}
+  return {flowers,day,drifts,moon:disc,blanket:accumulation(yield* deposits(w/2,122))}
 }
 type Still=ReturnType<typeof still> extends Generator<void,infer T>?T:never
-function whole<T>(work:Generator<void,T>){
-  let step=work.next()
-  while(!step.done)step=work.next()
-  return step.value
-}
 export class Postcard{
   private c=sheet(w,h)
   private tower=sheet(528,582)
   private roof=sheet(256,402)
   private art:Scenery
   private set:Still
-  constructor(art:Scenery,set=whole(still(art))){
+  constructor(art:Scenery,set=finish(still(art))){
     this.art=art;this.set=set
     this.tower.translate(264-centre,0)
     this.roof.translate(-508,-175)

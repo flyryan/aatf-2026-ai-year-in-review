@@ -55,11 +55,11 @@ test('The pub is prepared one step a picture while the film plays, and a jump ge
       art:Object.fromEntries(['oak','snug','dial','pints'].map(name=>[name,image(name)])),
       pub:{*prepare(){log.push('table');yield;log.push('coaster');yield;log.push('pencil')}},
       plates:{retain:(until,...names)=>log.push('keep '+names)},
-      lights:{trace:()=>log.push('lights'),prepare:()=>log.push('letters')}
+      lights:{*steps(){log.push('lights');yield;log.push('letters');yield;log.push('flicker')}}
     })
     return {film,log}
   }
-  const whole=['table','coaster','pencil','keep snug','keep dial','keep pints','lights','letters']
+  const whole=['table','coaster','pencil','keep snug','keep dial','keep pints','lights','letters','flicker']
   const jump=making();jump.film.prepare()
   // Not even a promise in between.
   assert.deepEqual(jump.log,whole)
@@ -70,7 +70,7 @@ test('The pub is prepared one step a picture while the film plays, and a jump ge
     const n=play.log.length;next();await new Promise(setImmediate);pictures.push(play.log.slice(n))
   }
   // The painting is unpacked first, and one that fails does not stop the rest.
-  assert.deepEqual(pictures,[['unpack oak','table'],['coaster'],['pencil'],['unpack snug','keep snug'],['unpack dial','keep dial'],['unpack pints','keep pints'],['lights'],['letters']])
+  assert.deepEqual(pictures,[['unpack oak','table'],['coaster'],['pencil'],['unpack snug','keep snug'],['unpack dial','keep dial'],['unpack pints','keep pints'],['lights'],['letters'],['flicker']])
 })
 
 test('The table top comes out the same in steps, and a jump does not wait for them',()=>{

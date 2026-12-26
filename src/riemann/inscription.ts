@@ -1,6 +1,7 @@
 import {ease,sheet,windowed} from '../overture/paint.ts'
 import type {View} from './light.ts'
 import {fileCount,type Stars} from './tracery.ts'
+import {finish} from '../overture/steps.ts'
 
 // The six capitals share a 100-unit cap height. Draw the round counters
 // a little past the baseline. The centre of the O is the optical axis
@@ -45,13 +46,19 @@ function stencil(){
 // The six capitals cover more pixels than the number of lights,
 // so every file has a distinct destination.
 export const positionInWord=(index:number)=>(index*65371)%fileCount
-export function impression(stars:Stars,mask=stencil()){
+export const impression=(stars:Stars,mask?:Pick<ImageData,'data'|'width'|'height'>)=>finish(impressing(stars,mask))
+export function* impressing(stars:Stars,mask:Pick<ImageData,'data'|'width'|'height'>=stencil()){
+  yield
   const {data:pixels,width:w,height:h}=mask,n=w/span
   const filled=new Int32Array(pixels.length/4)
   let count=0
-  for(let i=3;i<pixels.length;i+=4)if(pixels[i]>96)filled[count++]=i>>>2
+  for(let i=3;i<pixels.length;i+=4){
+    if(pixels[i]>96)filled[count++]=i>>>2
+    if((i&0x1fffff)===3)yield
+  }
   const px=new Float32Array(fileCount),py=new Float32Array(fileCount)
   for(let i=0;i<fileCount;i++){
+    if(i%65536===0)yield
     const sample=filled[Math.floor(i*count/fileCount)],j=positionInWord(i)
     px[j]=((sample%w)+.5-w/2)/(100*n)
     py[j]=(Math.floor(sample/w)+.5-h/2)/(100*n)

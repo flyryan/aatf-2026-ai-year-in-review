@@ -1,4 +1,4 @@
-import {Float32BufferAttribute} from 'three'
+import {Float32BufferAttribute,type BufferGeometry} from 'three'
 import {rand,TAU} from '../stage/math.ts'
 import {Build,type Surface} from './build.ts'
 import {jointAt} from './body.ts'
@@ -180,6 +180,10 @@ function ground(b:Build){
 }
 
 export function palace(){
+  const work=raising()
+  for(;;){const {done,value}=work.next();if(done)return value}
+}
+export function* raising():Generator<void,BufferGeometry>{
   const b=new Build(),fix:number[]=[]
   const place=(j:number,tower?:typeof towers[number],x?:number)=>{
     const n=j*3,a=b.xyz[n],y=b.xyz[n+1],z=b.xyz[n+2]
@@ -192,6 +196,7 @@ export function palace(){
   }
   ground(b)
   for(let j=0;j<b.xyz.length/3;j++)place(j)
+  yield
   const houses=[
     [-1.855,.252,.58,2.104,.421,2],[-.856,-.071,.741,2.404,.528,2],
     [-.354,.515,.561,2.194,.441,1],[.453,.222,.696,2.747,.65,3],
@@ -199,7 +204,12 @@ export function palace(){
     [2.238,.331,.47,1.96,.327,1]
   ]
   houses.forEach(([x,z,w,h,d,n],i)=>rigid(x,()=>hall(b,x,z,w,h,d,n,i)))
-  towers.forEach((tower,i)=>rigid(tower.x,()=>lighthouse(b,i),tower))
+  yield
+  for(const [i,tower] of towers.entries()){
+    if(i===towers.length>>1)yield
+    rigid(tower.x,()=>lighthouse(b,i),tower)
+  }
+  yield
   const geometry=b.geometry()
   geometry.setAttribute('fix',new Float32BufferAttribute(fix,3))
   return geometry

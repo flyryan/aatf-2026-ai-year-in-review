@@ -116,18 +116,25 @@ export class Night implements Stage{
   private *assemble():Generator<void>{
     for(const district of town()){this.part(district);yield}
     for(const section of viaduct()){this.part(section);yield}
-    lamplight(this);snowdrift(this)
+    lamplight(this)
+    yield
+    snowdrift(this)
+    yield
     this.launches=harbour(this)
     yield
     this.mallet=new Mallet(this)
     yield
     this.carillon=new Carillon(this)
     yield
+    yield* this.carillon.cast(this)
     this.express=new Express(this)
+    yield* this.express.couple(this)
     yield
     this.keys=new Keyboard(this)
+    yield* this.keys.lay(this)
     yield
     this.harp=new Harp(this)
+    yield* this.harp.string(this)
     yield
     this.splash=new Splash(this)
     this.current=new Current(this)

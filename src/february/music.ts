@@ -1,6 +1,6 @@
 import {type C, type Paints, spot, tint, paint} from '../overture/paint.ts'
 import {unpack} from '../overture/plates.ts'
-import type {PaintBreak} from '../overture/stream.ts'
+import {spread,type PaintBreak} from '../overture/stream.ts'
 import {mechanism} from './boxMechanism.ts'
 import {listen,restingPaw} from './boxListener.ts'
 import {popUp,prepareMeadow} from './boxMill.ts'
@@ -14,9 +14,12 @@ emptied(()=>{prepared=new WeakMap()})
 
 // Decode the three largest surfaces at playback resolution before the cut.
 // Keeping the texture uploads out of the first frame avoids a visible hitch.
+function* prints(box:HTMLImageElement,card:HTMLImageElement){
+  prepareMeadow();yield
+  yield* prepareCard(card,c=>{c.drawImage(box,0,0,820,820);lid(c,card)})
+}
 export async function prepareMusic(stage:HTMLImageElement,box:HTMLImageElement,card:HTMLImageElement,pause?:PaintBreak){
-  prepareMeadow()
-  prepareCard(card,c=>{c.drawImage(box,0,0,820,820);lid(c,card)})
+  await spread(prints(box,card),pause)
   if(typeof createImageBitmap!=='function')return
   const surfaces:[HTMLImageElement,number][]=[[stage,1920],[box,1440],[card,880]]
   // Some browsers do the resize on the caller's thread even though

@@ -1,6 +1,7 @@
 import {type C,ease} from '../overture/paint.ts'
 import {duration,prelude,at} from './cues.ts'
 import {type Art,bitmap} from './art.ts'
+import {fibres} from './paper.ts'
 import {Stage} from './stage.ts'
 import {view} from './shots.ts'
 import {acting,posing} from './acting.ts'
@@ -130,6 +131,8 @@ export class Opus{
   get tail(){return this.made?.arrival?.possible&&!this.lost?tail:0}
   private *warm():Generator<void>{
     yield
+    if(!this.made)yield* fibres()
+    yield
     const {stage}=this
     if(!stage)return
     yield
@@ -145,7 +148,9 @@ export class Opus{
       yield
     }
     for(const b of [2,10,13,20,28,37,43,50,58,70,86,99,107,122,132,138]){
-      for(let i=0;i<7;i++)yield
+      for(let i=0;i<5;i++)yield
+      // The last of them shows the station. Its painting comes in pieces, too, once its art is there.
+      if(b===138)for(let i=0;i<60&&stage.arrival?.wanting;i++){stage.arrival.ahead(stage.renderer);yield}
       this.draw(at(b),false)
     }
   }

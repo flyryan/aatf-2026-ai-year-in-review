@@ -3,6 +3,7 @@ import {rand} from '../stage/math.ts'
 import {unpack} from '../overture/plates.ts'
 import {brew,prepareBrew} from './teaBrew.ts'
 import {emptied} from '../overture/kept.ts'
+import {spread,type PaintBreak} from '../overture/stream.ts'
 
 type Surface=HTMLImageElement|ImageBitmap|HTMLCanvasElement
 let textures=new WeakMap<HTMLImageElement,ImageBitmap>()
@@ -21,10 +22,10 @@ function defocus(image:HTMLImageElement,width:number){
   distant.set(image,surface)
 }
 
-export async function prepareTea(kitchen:HTMLImageElement,specs:HTMLImageElement,cup:HTMLImageElement){
-  prepareBrew()
-  defocus(kitchen,620)
-  defocus(cup,204)
+function* prints(kitchen:HTMLImageElement,cup:HTMLImageElement){
+  prepareBrew();yield
+  defocus(kitchen,620);yield
+  defocus(cup,204);yield
   // Bake a separate half-size texture for the distant desk. The closeup
   // in the glasses needs the original image at its full resolution.
   if(!onDesk.has(cup)){
@@ -35,6 +36,9 @@ export async function prepareTea(kitchen:HTMLImageElement,specs:HTMLImageElement
     q.drawImage(cup,0,0,small.width,small.height)
     onDesk.set(cup,small)
   }
+}
+export async function prepareTea(kitchen:HTMLImageElement,specs:HTMLImageElement,cup:HTMLImageElement,pause?:PaintBreak){
+  await spread(prints(kitchen,cup),pause)
   if(typeof createImageBitmap==='function')await Promise.all([kitchen,specs,cup].map(async image=>{
     if(textures.has(image))return
     try{

@@ -3,10 +3,10 @@ import {type Camera,InstancedMesh,Source,RedFormat,WebGLRenderer,PerspectiveCame
   Matrix4,Vector2,Vector3,Vector4,Color,NoBlending,type BufferGeometry,type Material,type Object3D} from 'three'
 import {mix,sat,rand} from '../stage/math.ts'
 import {type Art,bitmap as picture} from './art.ts'
-import {compile,proof,type Step,type View as Part} from '../overture/shaders.ts'
+import {compile,proof,send,type Step,type View as Part} from '../overture/shaders.ts'
 import {world,paper,caster,lighting,type Paper,type World} from './paper.ts'
 import {Sheets,stock} from './kit.ts'
-import {Land,creases,drape,road,river,ribbon,ground,page,hill} from './land.ts'
+import {Land,folding,creases,drape,road,river,ribbon,ground,page,hill} from './land.ts'
 import {House,School,Bakery,Bridge,Pine,Ball,crescent,Train,railway,puff,rise,lots,cottages,shrubs,place,greens,fir,spring,teal,type Inks} from './town.ts'
 import {Weather} from './weather.ts'
 import {Glider} from './glider.ts'
@@ -154,7 +154,8 @@ export class Stage{
   ready(){while(this.grow());}
   private *build({art,aniso,scan,ink,own}:{art:Art,aniso:number,scan:Record<'hill'|'home'|'roof'|'tree'|'water'|'moon',Texture>,ink:Inks,own:(name:string)=>Texture}):Generator<void>{
     const {u}=this
-    this.land=new Land(stock(0x8fbb7c,0x2f6244))
+    const green=stock(0x8fbb7c,0x2f6244)
+    this.land=new Land(green,yield* folding(green))
     this.sheet=paper(u,{writing:scan.hill,scale:1/8.6,fold:.55,page:{verse:this.verse,at:verseAt,lines:this.verseRows}})
     this.sheets.push(new Mesh(this.land.geometry,this.sheet));this.add(this.sheets[0])
     yield
@@ -565,6 +566,8 @@ export class Stage{
     const paper=(m:Material)=>(r.properties.get(m) as {currentProgram:{id:number}}).currentProgram.id
     // The room's canvas is on the page already, so nothing is drawn on that.
     yield* proof(r,views.filter(([,,to])=>to||!room),o=>[paper(o.material),...Object.keys(o.geometry.attributes)].join())
+    yield* send(r,[this.scene,this.camera,this.lens.stage])
+    yield* send(r,[this.scene,this.sun,this.shadow],cast)
     // Draw the light's view alone first, then the picture.
     this.pose(20,false);this.backdrop.visible=this.desk.visible=false
     this.scene.overrideMaterial=cast;r.setRenderTarget(this.shadow);r.render(this.scene,this.sun)

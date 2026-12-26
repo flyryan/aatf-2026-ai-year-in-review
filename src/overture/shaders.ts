@@ -71,6 +71,21 @@ export function* proof(r:WebGLRenderer,views:readonly View[],kind:(part:Part)=>u
   }
 }
 
+// The points of a part go to the card at its first draw, too, and a town has hundreds of
+// parts. A few a step, before one picture needs them all, with the material they are
+// drawn with there.
+export function* send(r:WebGLRenderer,view:View,material?:Material,few=16):Generator<Step>{
+  const [,camera,target]=view
+  let n=0
+  for(const part of parts(view)){
+    r.setRenderTarget(target??null)
+    r.render(material?Object.create(part,{material:{value:material}}):part,camera)
+    r.setRenderTarget(null)
+    if(++n%few===0)yield 'work'
+  }
+  yield 'work'
+}
+
 // On its way to the graphics card Chrome unpacks a picture file on the page's own thread,
 // up to 50 milliseconds for a large one. So there it is made into a bitmap first, on
 // another thread and out of the same bytes. The file stays with the texture, for a lost

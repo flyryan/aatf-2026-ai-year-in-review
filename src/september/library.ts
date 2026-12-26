@@ -151,6 +151,12 @@ export function* building(book:HTMLImageElement){
   yield
   const messages=routes(uniforms)
   world.add(pillar,rails,bead,capstone,lamps,messages)
+  // Three.js measures each shape when it first draws it. None of these changes any more.
+  for(const shape of world.children as T.Mesh[]){
+    if(shape instanceof T.InstancedMesh)shape.computeBoundingSphere()
+    else shape.geometry.computeBoundingSphere()
+    yield
+  }
   return {world,portal,book:tex,uniforms}
 }
 type Building=ReturnType<typeof building> extends Generator<void,infer T>?T:never

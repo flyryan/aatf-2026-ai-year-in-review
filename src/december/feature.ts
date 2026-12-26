@@ -8,6 +8,7 @@ import {scanning,printing,archiveStill} from './archive.ts'
 import {duration} from '../astra/cues.ts'
 import {at} from './timing.ts'
 import {again,emptied} from '../overture/kept.ts'
+import {raise} from './raise.ts'
 
 export const short=[...assets,...plates]
 type Film=Pick<Astra,'preparePrints'|'resize'|'rehearse'|'frameAt'|'advance'|'dispose'>&{
@@ -86,7 +87,8 @@ export class Insert{
   private *warm(film:Film,tall:boolean):Generator<Step>{
     const {city,reel}=film,[w,h]=tall?[27,48]:[48,27]
     if(city&&reel){
-      while(city.build())yield 'work'
+      yield* raise(city,8000)
+      yield 'work'
       const r=city.renderer,views=city.views,stock=reel.view(w,h)
       yield 'work'
       yield* compile(r,[...views,stock])

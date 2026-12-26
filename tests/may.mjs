@@ -166,7 +166,8 @@ test('Both sentences about the unit distances and the last line leave time to re
 test('385 dots make 1,688 pairs in the square grid and 2,112 in the projected one',()=>{
   // Count from the drawn places alone, without the list the picture uses.
   const pairs=at=>at.reduce((n,[x,y],i)=>n+at.slice(0,i).filter(([u,v])=>Math.abs(Math.hypot(x-u,y-v)-1)<1e-9).length,0)
-  for(const [pattern,expected] of [[squareGrid(),1688],[projected(),2112]]){
+  const whole=work=>{let step;do step=work.next();while(!step.done);return step.value}
+  for(const [pattern,expected] of [[whole(squareGrid()),1688],[whole(projected()),2112]]){
     assert.equal(pattern.at.length,385)
     const places=pattern.at.map(([x,y])=>x.toFixed(6)+' '+y.toFixed(6))
     assert.equal(new Set(places).size,385,'no two dots in one place')
