@@ -272,7 +272,7 @@ export function written(width,height){
   const c=new Canvas(width,height).getContext('2d'),marks=[]
   for(const how of ['fill','stroke','fillRect','drawImage']){
     const draw=c[how]
-    c[how]=(...at)=>{marks.push({how,at,m:c.getTransform().list,color:how==='stroke'?c.strokeStyle:c.fillStyle,width:c.lineWidth,cap:c.lineCap,alpha:c.globalAlpha,mode:c.globalCompositeOperation,clipped:!!c.clipped});draw(...at)}
+    c[how]=(...at)=>{marks.push({how,at,m:c.getTransform().list,color:how==='stroke'?c.strokeStyle:c.fillStyle,width:c.lineWidth,cap:c.lineCap,alpha:c.globalAlpha,mode:c.globalCompositeOperation,clipped:!!c.clipped});draw.call(c,...at)}
   }
   return {c,marks}
 }
