@@ -80,6 +80,7 @@ class Film implements LandingFilm{
   private last=0
   private failed=false
   private mending?:ReturnType<typeof setTimeout>
+  private stumbled=0
   private seen={t:-1,at:-1e9}
   private resting?:ReturnType<typeof setTimeout>
   constructor(private kit:LandingKit){this.c=kit.canvas.getContext('2d',{alpha:false})!;here=this;listen()}
@@ -90,7 +91,7 @@ class Film implements LandingFilm{
     // Without a glass it has not begun yet, or could not: then this is another try.
     if(this.gone||!this.glass&&!this.failed)return
     this.failed=false;this.glass?.dispose();this.tubes?.dispose();this.tube=undefined;this.phone=undefined
-    this.building=this.build(Math.max(0,this.last));this.mend(0)
+    this.stumbled=0;this.building=this.build(Math.max(0,this.last));this.mend(0)
   }
   // While the film plays, its frames build everything again, a few steps in each. A
   // paused film asks for none, so it goes on by itself, for as long as somebody sees it.
@@ -99,8 +100,14 @@ class Film implements LandingFilm{
     this.mending=setTimeout(()=>{
       if(this.gone||this.failed||this.kit.canvas.hidden)return
       // It can stand before the last file is here.
-      const step=this.ready?this.next(this.last):this.some(8)
-      if(this.ready&&this.supply!.shows(this.moment(this.last)))this.frameAt(this.last,this.low);else this.mend(step==='wait'?4:0)
+      try{
+        const step=this.ready?this.next(this.last):this.some(8)
+        if(this.ready&&this.supply!.shows(this.moment(this.last)))this.frameAt(this.last,this.low);else this.mend(step==='wait'?4:0)
+      }catch(e){
+        // Nobody else asks for the paused picture. So it is tried again, a few times.
+        console.error('Landing',e)
+        if(++this.stumbled<4)this.mend(500*this.stumbled)
+      }
     },ms)
   }
   private some(ms:number){

@@ -554,3 +554,23 @@ test('while the file with his movement at '+needs+' s is missing, every other mo
     assert.equal(shown,0);lost=false;for(const end=performance.now()+20000;!shown;await rest())assert(performance.now()<end,'the paused picture never comes back')
   }finally{f.dispose();globalThis.fetch=was}
 })
+
+// Right after a stop of the graphics a browser may refuse to unpack a picture, and later do it.
+for(const [name,times,how] of [['once',1,'whole'],['for good',99,'without it']])
+test('a painting that breaks off '+name+' while it is unpacked: the paused picture still comes back by itself, '+how,async()=>{
+  const {make,picture}=await drawnScene(),{Supply}=await load('/src/ending/landing/supply.ts'),canvas=forever(new Canvas(...wide)),news=forever(new Canvas(1600,900)),said=console.error
+  const f=make({canvas,picture,film:()=>news,alone:false});f.resize(...wide)
+  let left=0,here=false,tries=0,shown=[];console.error=()=>{}
+  try{
+    for(const step of f.prepare(24))if(step==='wait')await rest()
+    const {frameAt}=f;f.frameAt=(t,low)=>{frameAt.call(f,t,low);if(f.whole(t))shown.push(here)}
+    // Its file is late too: so the landing stands before it is there, and nobody asks for a picture.
+    const {build}=f;f.build=function*(t){
+      yield* build.call(f,t)
+      let late=20;here=false;left=times;f.supply.close()
+      f.supply=new Supply([{uses:[[20,30]],*bring(){while(late-->0)yield 'wait';yield 'work';tries++;if(left-->0)throw Error('not unpacked');here=true},drop(){here=false}}])
+    }
+    stop();for(const end=performance.now()+20000;!shown.length;await rest())assert(performance.now()<end,'the paused picture never comes back')
+    assert.deepEqual(shown,[times===1]);assert.equal(tries,times===1?2:3)
+  }finally{console.error=said;f.dispose()}
+})
