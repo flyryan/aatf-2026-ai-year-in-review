@@ -15,7 +15,7 @@
    ```
 
    The pull request only plays the offline film. The publisher opens the served page for the first time after the merge, and a fault there stops the release.
-5. Push to `dev` and open a pull request into `main`. Wait for **Run the tests** and **Check the film** to pass. They run side by side. The second one also builds the newest preview if it goes beyond the approved month. Publishing is skipped on branches and pull requests.
+5. Push to `dev` and open a pull request into `main`. Wait for the four parts of **Run the tests** and for **Check the film** to pass. They run side by side. The second one also builds the newest preview if it goes beyond the approved month. Publishing is skipped on branches and pull requests.
 
 ### The pictures above the scrubber
 

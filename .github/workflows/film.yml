@@ -15,9 +15,14 @@ concurrency:
 jobs:
   # The tests and the finished film are checked side by side. Publishing waits for both.
   test:
-    name: Run the tests
+    # Without a graphics card some tests need minutes each: four parts, side by side.
+    name: Run the tests (${{ matrix.part }} of 4)
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -34,7 +39,7 @@ jobs:
             sudo apt-get -qq install -y --no-install-recommends ffmpeg
           fi
           google-chrome --version
-      - run: npm test
+      - run: node --experimental-strip-types --test --test-shard=${{ matrix.part }}/4 tests/*.mjs
 
   check:
     name: Check the film
