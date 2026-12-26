@@ -1,4 +1,4 @@
-import {start,landing,at,stations,ends,type Ends} from './timing.ts'
+import {start,landing,at,stations,ends,type Ends,length} from './timing.ts'
 import {fetched,scene,settle,streaming} from '../overture/stream.ts'
 import {hurry} from '../overture/rate.ts'
 import {rewind} from '../previously/timeline.ts'
@@ -35,6 +35,8 @@ export async function back(there=graphics,pause=250,tries=40){
   return true
 }
 const lead=rewind?times.lead:0
+// Where its pieces begin, for the list of the film.
+export const pieces={ending:start,landing,whole:length,station:at}
 // The place in the link that the page was opened with. Its clock says 0 until it is there.
 export const linked=(hash:string)=>Number(new URLSearchParams(hash.slice(1)).get('t'))||0
 export let extra=0
