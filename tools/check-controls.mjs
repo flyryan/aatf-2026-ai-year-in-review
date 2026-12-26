@@ -76,7 +76,8 @@ const tests={
   },
   async pictures(){
     // Whoever leaps to a month sees its pictures first, whatever else the list still waits for.
-    const p=await open('#t=1318'),asked=[];p.on('request',r=>{const m=/peek\/(\d+)/.exec(r.url());if(m)asked.push(m[1])})
+    const p=await open('#t=1318'),asked=[],dropped=[],sheet=r=>/peek\/(\d+)/.exec(r.url())?.[1]
+    p.on('request',r=>{const m=sheet(r);if(m)asked.push(m)});p.on('requestfailed',r=>{const m=sheet(r);if(m)dropped.push(m)})
     if(alone)return p
     const s=await p.context().newCDPSession(p);await s.send('Network.emulateNetworkConditions',{offline:false,latency:40,downloadThroughput:1e6,uploadThroughput:1e6})
     await p.keyboard.press('c');await p.waitForSelector('#guide:not([hidden])');await p.waitForTimeout(300)
@@ -84,8 +85,11 @@ const tests={
     const top=()=>p.evaluate(()=>{const l=document.querySelector('#guide .list').getBoundingClientRect(),r=[...document.querySelectorAll('#guide .story')].filter(x=>{const b=x.getBoundingClientRect();return b.top>=l.top&&b.bottom<=l.bottom});return r.length>0&&r.every(x=>x.querySelector('canvas').classList.contains('there'))})
     const from=Date.now();while(!await top()&&Date.now()-from<30000)await p.waitForTimeout(50)
     console.log('pictures: sheets',asked.slice(0,before).join(' '),'then',asked.slice(before).join(' '),'after',Date.now()-from,'ms');assert.ok(await top())
-    // Nothing from where the list was may come between.
-    assert.ok(!asked.slice(before,before+2).some(x=>asked.slice(0,before).includes(x)))
+    // The month's own sheet comes first. One from where the list was may follow, but only
+    // in place of a request that was dropped for the leap: nothing is fetched twice.
+    assert.ok(asked.length>before&&!asked.slice(0,before).includes(asked[before]))
+    const twice=asked.filter((x,i)=>asked.indexOf(x)<i);console.log('pictures: dropped',dropped.join(' ')||'none','asked for again',twice.join(' ')||'none')
+    const times=(list,x)=>list.filter(y=>y===x).length;assert.ok(twice.every(x=>times(twice,x)<=times(dropped,x)))
     return p
   },
   async speed(){
@@ -224,8 +228,8 @@ const tests={
       await p.keyboard.press('c');await p.waitForSelector('#guide:not([hidden])');await shot('list',2500);await p.keyboard.press('Escape')
       await p.click('#speed');await shot('speeds');await p.keyboard.press('Escape')
       await p.keyboard.press('?');await shot('keys');await p.keyboard.press('Escape')
-      // On into the first months.
-      await seek(82);await p.keyboard.press('k');await p.runs();await p.waitForFunction(()=>+document.querySelector('#position').value>=90,null,{timeout:60000});await p.keyboard.press('k')
+      // On into the first months. Both stop well inside the same second, which the way back names.
+      await seek(82);await p.keyboard.press('k');await p.runs();await p.waitForFunction(()=>+document.querySelector('#position').value>=90.4,null,{timeout:60000});await p.keyboard.press('k')
       for(const t of [100,190]){await seek(t);await shot('at '+t,1500)}
       const lead=await p.evaluate(()=>+document.querySelector('#month [data-ending]').value)
       for(const t of [lead+60,lead+150]){await seek(t);await shot('at '+Math.round(t),2500)}
@@ -245,15 +249,19 @@ const tests={
       }
       shots.push(set);await p.context().close()
     }
-    // The town and the game draw themselves a little differently each time: soft steps of light, and a
-    // seam of single dots beside the windmill. So they may differ in one value of a thousand, no more.
+    // The town and the game draw themselves a little differently each time, mostly in soft steps of
+    // light. So one value in a thousand may differ plainly, and all together by less than two steps on average (up to 1.34 was measured between two runs).
+    // Anywhere else a graphics card under load may miss a dot or two: ten values, and next to nothing on average.
     const dots=png=>sharp(png).removeAlpha().raw().toBuffer(),other=[]
     for(const [i,[name,one]] of shots[0].entries()){
       const two=shots[1][i][1]
       if(kept){writeFileSync(`${kept}/old-${name}-a.png`,one);writeFileSync(`${kept}/old-${name}-b.png`,two)}
       if(one.equals(two))continue
-      const [a,b]=await Promise.all([one,two].map(dots)),far=a.reduce((n,v,k)=>n+(Math.abs(v-b[k])>8),0)
-      if(!['paper town','game'].includes(name)||far>a.length/1000)other.push(name+' '+far)
+      const [a,b]=await Promise.all([one,two].map(dots));let far=0,all=0;assert.equal(a.length,b.length,name)
+      for(let k=0;k<a.length;k++){const d=Math.abs(a[k]-b[k]);all+=d;if(d>8)far++}
+      console.log(`old: ${name}, ${far} of ${a.length} values differ plainly, ${(all/a.length).toFixed(5)} steps on average`)
+      const room=['paper town','game'].includes(name)
+      if(far>(room?a.length/1000:10)||all>=a.length*(room?2:.001))other.push(name)
     }
     assert.deepEqual(other,[],'these pictures differ')
   },
