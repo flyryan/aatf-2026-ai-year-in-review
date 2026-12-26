@@ -5,7 +5,7 @@ import {registerHooks,stripTypeScriptTypes} from 'node:module'
 
 // The last roll of the marble run lights the windmill, 21:37 to 21:42. A graphics card lays the board and the lights down in
 // several passes, and their edges showed as thin lines across the mill, the grass and the frame. So the two empty points
-// that make a pass cover the picture have to come behind the board, the lit windows, the light on the axle and the one on the
+// that make a pass cover the picture have to come behind the wheels, the board, the lit windows, the light on the axle and the one on the
 // tip of the sail.
 
 // A canvas that draws nothing and writes down, in order, what lands on it and whether a clip is on.
@@ -35,7 +35,7 @@ test('Behind the board and each light on the mill, the next drawing reaches acro
     const {c,drawn}=canvas(w,h);mill(c,w,h,t,art,false)
     const pairs=drawn.flatMap((d,i)=>d.how==='fillRect'&&d.at.join()==='0,0,1,1'?[i]:[])
     // One more while the light is drawn back into the axle, and one at the very end.
-    assert.equal(pairs.length,age>4.704?6:5,'at '+after)
+    assert.equal(pairs.length,age>4.704?7:6,'at '+after)
     for(const i of pairs)covered(drawn,i-1,w,h)
     assert.ok(drawn.slice(0,pairs[0]).some(d=>d.how==='drawImage'),'the board comes first')
   }

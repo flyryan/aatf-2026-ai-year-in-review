@@ -7,6 +7,7 @@ import {type Frame} from './replay.ts'
 import {CUP, MILL, legal} from './puzzle.ts'
 import {center, marblePosition, marbleScale, tower} from './geometry.ts'
 import {roll} from './rolling.ts'
+import {whole} from '../stage/whole.ts'
 import {gears, light, mount} from './gears.ts'
 import {posts, mechanisms} from './bells.ts'
 
@@ -81,6 +82,7 @@ export function render(c: C, f: View, art: Art, frame: Frame, aids = false,
   ripples(c,time)
   posts(c,frame)
   gears(c,frame,aids,options.track)
+  whole(c)
   mechanisms(c,frame)
   const angle = atRest - 1.47 * (finish - .43 * (1 - Math.exp(-finish/.43)))
   if (!options.hideMill) model(c,art.plaster,tower.x,tower.y,tower.k,angle)
