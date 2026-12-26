@@ -2,7 +2,7 @@
 # requires-python = ">=3.10,<3.13"
 # dependencies = ["numpy==2.2.6", "scipy==1.15.3"]
 # ///
-"""The bar before the poem, for the film.
+"""The bar before the poem.
 
     uv run --python 3.10 --offline tools/opus/arrival.py
 
@@ -11,7 +11,7 @@ plane glides in under it, and three notes of the music box lead from that chord
 to beat 0, where the plane lands and the poem's own violins take over.
 The poem isn't played again. Arrival.wav is a layer over Handles.wav that takes
 the old, later landing out and puts the new one in, so everything from the first
-fold on stays as it was. The town people can walk round keeps the old landing.
+fold on stays as it was. tools/opus/room.py lays it over the companion's sound too.
 
 Arrival.wav starts at beat -8, one bar before the cut.
 """

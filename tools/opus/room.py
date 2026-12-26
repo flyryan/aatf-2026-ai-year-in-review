@@ -7,7 +7,8 @@
     uv run --python 3.10 --offline tools/opus/room.py
 
 Needs working/opus/audio from tools/opus/score.py, to check that the parts still
-add up to the film. Writes public/opus/room/{taps,bed,words}.m4a, and where each
+add up to the film, and Arrival.wav from tools/opus/arrival.py: the bar before the
+poem and the plane's landing, which the band's bed has as the film does. Writes public/opus/room/{taps,bed,words}.m4a, and where each
 sound is in them to art/opus/room.json. src/breakdown/sound.ts plays them.
 
 A word that is folded away takes its own notes and its own paper with it. The
@@ -45,6 +46,7 @@ PAPER = {"hill": ("hill",), "house": ("drop", "house", "puff"), "light": ("lamp"
          "drip": ("patter",)}       # rain that was stopped in the air lands. It needs both words.
 SAID = {"hill": "hill.", "house": "house top,", "light": "light window, window,", "rain": "rain.", "stop": "stop.", "road": "road,",
         "bridge": "bridge.", "school": "school.", "shop": "shop", "tree": "tree", "moon": "paper paper moon", "snow": "snow. snow"}
+LEAD = 4        # beats before the poem, src/breakdown/copy.ts
 OWNER = {q: k for k, qs in NOTES.items() for q in qs}
 text = {r[0]: r[3] for r in syllables()}
 for k, qs in NOTES.items():
@@ -445,8 +447,14 @@ def main():
         for a, b in stretches:
             rows.append([int(a)-origin, *reels["bed" if name == "bed" else "words"].add(x[a:b]*edges(b-a, .002, .02))])
         return rows
-    # Up to the last chord, and a little further so it can ring.
-    cues["bed"] = poem("bed", bed, [(origin, origin+frames(span+1.8))])
+    # The plane comes in on the bar before the poem and lands on its first beat. That is
+    # a layer over the finished poem, here as in the film. It starts at beat -8.
+    arrival = score.wavfile.read(out/"Arrival.wav")[1].astype(float)
+    late = frames(8*beat)-origin
+    assert late >= 0
+    bed[:len(arrival)-late] += arrival[late:]
+    # From there up to the last chord, and a little further so it can ring.
+    cues["bed"] = poem("bed", bed, [(origin-frames(LEAD*beat), origin+frames(span+1.8))])
     cues["words"] = {k: poem(k, lay(x), spans(lay(x))) for k, x in layers.items()}
     # Rain that carries on. It begins as loud as the film's was at the end.
     last = lay(layers["rain"])[frames(pre+28.5*beat):frames(pre+29.9*beat)]
