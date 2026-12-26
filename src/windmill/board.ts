@@ -87,8 +87,12 @@ export function render(c: C, f: View, art: Art, frame: Frame, aids = false,
   gears(c,frame,aids,options.track)
   whole(c)
   mechanisms(c,frame)
+  whole(c)
   const angle = atRest - 1.47 * (finish - .43 * (1 - Math.exp(-finish/.43)))
-  if (!options.hideMill) model(c,art.plaster,tower.x,tower.y,tower.k,angle)
+  if (!options.hideMill) {
+    model(c,art.plaster,tower.x,tower.y,tower.k,angle)
+    whole(c)
+  }
   if (finish > 0) {
     light(c,tower.x,tower.y-82,pulse(finish,.16,.13))
     for (let j=0; j<11; j++) {
