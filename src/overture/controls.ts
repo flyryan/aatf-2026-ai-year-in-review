@@ -2,6 +2,7 @@
 // one that plays, a list of every story, the speed, more keys, and a way back after a jump.
 // The site fetches all of it once the cover stands (later.ts).
 import style from './controls.css?inline'
+import {wear} from './wear.ts'
 import {guide as make,keys} from './guide/open.ts'
 import {called,clock,dots,enough,far,faster,find,indexAt,lasting,losable,months,neighbour,notches,place,plain,rated,speeds,spoken,stories,wayBack,withParts,type Part,type Story} from './places.ts'
 import type {Remote,Controls} from './player.ts'
@@ -23,14 +24,13 @@ export interface Host{
 // What the film's own script lends it, so that nothing comes twice.
 export interface Own{small:typeof small,emptied:typeof emptied}
 
-const sheet=new CSSStyleSheet();sheet.replaceSync(style)
 // Where somebody left the film, for the next visit on the same device. A browser may keep nothing.
 const key='aatf-2026-place'
 const recall=()=>{try{return localStorage.getItem(key)}catch{return null}}
 const remember=(t:number)=>{try{if(t)localStorage.setItem(key,t.toFixed(2));else localStorage.removeItem(key)}catch{/* Then it begins at the beginning. */}}
 
 export function controls(parts:readonly Part[],{small,emptied}:Own){
-  document.adoptedStyleSheets=[...document.adoptedStyleSheets,sheet]
+  wear(style)
   const by=<T extends HTMLElement>(id:string)=>document.getElementById(id) as T
   const page=document.body,theater=by('theater'),screen=by('screen'),bar=by('bar'),rail=by<HTMLInputElement>('position')
   const year=months(by<HTMLSelectElement>('month')),length=Number(rail.max)
@@ -227,29 +227,14 @@ export function controls(parts:readonly Part[],{small,emptied}:Own){
     e.preventDefault()
   }
 
-  // ---- a link to a moment that is opened where the film already is
-  // Going back and forth in the browser never moved the film, and a page has no other way to tell
-  // the two apart: an entry of its history that was here before carries a mark. The one that the
-  // page was opened with has it from later.ts.
-  const mark=()=>{try{history.replaceState({...history.state,film:true},'')}catch{/* Then a step back is taken for a link. */}}
-  function link(){
-    const to=new URLSearchParams(location.hash.slice(1)),t=to.get('t'),known=history.state?.film
-    mark()
-    if(known||!t?.trim()||!Number.isFinite(Number(t))||to.has('town'))return
-    // On the cover, or before the film is there: just what the link does in a new tab.
-    if(!film||page.dataset.state==='poster'){location.reload();return}
-    for(const box of document.querySelectorAll<HTMLDialogElement>('dialog[open]'))box.close()
-    shut(false);film.seek(Number(t));film.show()
-  }
-
   return {
     // What stands at a second of the film, for the picture above the scrubber.
     at(t:number){
       const list=told(),story=list[indexAt(list,t)]
       return {when:story.when||month(t),title:story.film??(story.when||story.part?story.title:'')}
     },
-    // later.ts listens for both, from the start of the page.
-    key,link,
+    // later.ts listens for keys and links from the start of the page.
+    key,shut:()=>shut(false),
     ready(play:(t:number)=>void){jump=play},
     join(remote:Remote):Controls{
       film=remote

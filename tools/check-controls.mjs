@@ -190,16 +190,41 @@ const tests={
     await p.context().close()
     asked=[];p=await open('#t=1318',{},hold);await p.keyboard.press('k');await p.runs()
     assert.equal(asked.length,1);assert.equal(await p.locator('#now').count(),0)
+    await p.evaluate(()=>{location.hash='#t=905'});await p.waitForFunction(()=>+document.querySelector('#position').value<1000);await p.runs();await p.evaluate(()=>{location.hash='#t=1318'});await p.waitForFunction(()=>+document.querySelector('#position').value>=1318);await p.runs()
     for(const key of ['>','>','n','c'])await p.keyboard.press(key)
     assert.equal(await p.locator('#guide').count(),0);answer(true)
     await p.waitForSelector('#guide:not([hidden])');await p.runs();const at=await p.t();assert.ok(at>=1488&&at<1492,'at '+at)
     assert.equal(await p.evaluate(()=>track.playbackRate),1.5);await p.context().close()
+    // The first request falls silent, and the next press after a while makes another. Whichever is
+    // answered first, everything is there once.
+    for(const order of [[0,1],[1,0]]){
+      const go=[];p=await open('#t=1318',{},p=>p.route(script,async r=>{await new Promise(a=>go.push(a));await r.continue()}))
+      await p.keyboard.press('c');await p.waitForTimeout(8200);assert.equal(go.length,1);await p.keyboard.press('n');await p.waitForTimeout(200);assert.equal(go.length,2)
+      for(const i of order){go[i]();await p.waitForSelector('#now');await p.waitForTimeout(500);assert.deepEqual(await p.evaluate(()=>['#now','#speed','#speeds','#way'].map(q=>document.querySelectorAll(q).length)),[1,1,1,1])}
+      await p.still();near(await p.t(),1488);assert.equal(await p.locator('#guide').count(),0,'what was pressed long ago is forgotten');assert.deepEqual(p.errors,[]);await p.context().close()
+    }
     // The line fails once. Whoever asked hears of it, and the next press fetches them again.
     asked=[];p=await open('#t=1318',{},hold);await p.keyboard.press('?');answer(false)
     await p.waitForFunction(()=>/controls couldn’t load/.test(document.querySelector('#status').textContent))
     await p.keyboard.press('n');await p.waitForTimeout(200);assert.equal(asked.length,2);assert.notEqual(asked[0],asked[1]);answer(true)
     await p.waitForFunction(()=>+document.querySelector('#position').value>=1488);assert.equal(p.errors.length>0,true);p.errors.length=0
     return p
+  },
+  async old(){
+    // Safari before 16.4 can't make a style sheet. The controls look the same there. Only the look
+    // back at 2025 can be compared, because the months and the offline file don't run without one.
+    if(alone)return open('')
+    const shots=[]
+    for(const old of [false,true]){
+      const p=await open('#t=20',{reducedMotion:'reduce'},p=>old&&p.addInitScript(()=>{window.CSSStyleSheet=class{constructor(){throw TypeError('Illegal constructor')}}}))
+      await p.keyboard.press('ArrowRight');await p.still();await p.waitForTimeout(1200);const set=[await p.screenshot()]
+      await p.keyboard.press('c');await p.waitForSelector('#guide:not([hidden])');await p.waitForTimeout(2500);set.push(await p.screenshot());await p.keyboard.press('Escape')
+      await p.click('#speed');await p.waitForTimeout(400);set.push(await p.screenshot());await p.keyboard.press('Escape')
+      await p.keyboard.press('?');await p.waitForTimeout(500);set.push(await p.screenshot());shots.push(set)
+      assert.equal(await p.evaluate(()=>document.adoptedStyleSheets.length),old?0:2);if(!old)assert.deepEqual(p.errors,[]);await p.context().close()
+    }
+    if(process.env.PICTURES)shots.forEach((set,k)=>set.forEach((one,i)=>writeFileSync(`${process.env.PICTURES}/old-${i}-${'ab'[k]}.png`,one)))
+    shots[0].forEach((one,i)=>assert.ok(one.equals(shots[1][i]),'picture '+i+' differs'))
   },
   async links(){
     // A link to a moment, opened where the film already is. Going back and forth moves nothing.
