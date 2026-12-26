@@ -5,6 +5,7 @@ import type {Footage} from './footage.ts'
 import {screenKeeper} from './awake.ts'
 import {wholePage} from './whole-page.ts'
 import {sideOf,taps} from './taps.ts'
+import {fewer} from './shape.ts'
 
 interface Film {
   resize(w:number,h:number):void
@@ -352,7 +353,8 @@ export function player(options:Options){
     if(!film||buffering)return
     const {clientWidth:w,clientHeight:h}=el
     const dpi=Math.min(2,devicePixelRatio,2160/Math.max(w,h),Math.sqrt(2550000/w/h))
-    const width=Math.round(w*dpi),height=Math.round(h*dpi)
+    // The canvas is upright or wide just as the page is: the files that come ahead go by the page.
+    const [width,height]=fewer(w,h,dpi)
     if(starting||el.width!==width||el.height!==height)film.resize(width,height)
     render()
   }

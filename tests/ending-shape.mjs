@@ -1,4 +1,4 @@
-// Upright or wide is decided in one place, src/ending/shape.ts. A window that is almost
+// Upright or wide is decided in one place, src/overture/shape.ts. A window that is almost
 // square once got the landing upright and the credits wide, and the film jumped.
 import test from 'node:test'
 import assert from 'node:assert/strict'
@@ -19,6 +19,12 @@ test('drawn with fewer pixels, a picture keeps its shape',()=>{
   }
   assert.ok(moved>0)
   for(const [w,h] of [[1920,1080],[1080,1920],[2560,1440],[1440,1080],[1000,1000],[390,844]])for(const k of [1,.75,.6,.5])assert.deepEqual(fewer(w,h,k),[Math.round(w*k),Math.round(h*k)])
+})
+test('the canvas is upright or wide just as its page is',()=>{
+  assert.match(readFileSync('src/overture/player.ts','utf8'),/\[width,height\]=fewer\(w,h,dpi\)/)
+  for(const [w,h,ratio] of [[812,804,2],[491,486,1.25]]){
+    const k=Math.min(2,ratio,2160/Math.max(w,h),Math.sqrt(2550000/w/h))
+    assert.notEqual(upright(Math.round(w*k),Math.round(h*k)),upright(w,h));assert.equal(upright(...fewer(w,h,k)),upright(w,h))}
 })
 test('ahead come the pictures of the shape that will be shown',()=>{
   const names=Object.values(files).flat()
