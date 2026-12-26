@@ -1,6 +1,6 @@
 import {loadArt} from '../overture/film.ts'
-import {ahead,unpack} from '../overture/plates.ts'
-import {loadCels} from '../overture/stream.ts'
+import {ahead,google,unpack} from '../overture/plates.ts'
+import {loadCels,streaming} from '../overture/stream.ts'
 import {Studio} from '../overture/studio.ts'
 import {Paper} from '../overture/paper.ts'
 import {type C,type Paints} from '../overture/paint.ts'
@@ -50,7 +50,9 @@ export class Feature {
   constructor(private frame:HTMLCanvasElement,art:Paints,private plates:Plates,library?:Library){
     // Decode the two turntables on separate frames during the dive. The
     // first draw on the far side also needs the brasswork and the water pass.
-    this.warm=ahead([[30.12,47.57,plates.portrait,plates.coat,plates.paw,plates.witness]],turnBitmap)
+    // While the film plays in Chrome, near.ts has them on the graphics card by then. As bitmaps of
+    // their own they were made smaller on the page's thread, in the middle of the first frame.
+    this.warm=ahead([[30.12,47.57,plates.portrait,plates.coat,plates.paw,plates.witness]],google&&streaming?undefined:turnBitmap)
     this.c=frame.getContext('2d',{alpha:false})!
     this.room=new Studio(art,new Paper(art))
     const target=document.createElement('canvas')
