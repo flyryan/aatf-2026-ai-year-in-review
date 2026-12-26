@@ -11,7 +11,8 @@ import {browser,Canvas,forever,stop,during,faults,era,acted} from './lib/graphic
 // step. Nothing may be drawn from an empty canvas, bitmap or texture afterwards.
 //   SIZE=390x844 VENDOR=Apple LOW=1 STEP=.5 FROM=0 TO=300    another shape, reduced motion, closer
 const {SIZE='1280x720',VENDOR='',LOW='',STEP='1.7',FROM='0',TO=''}=process.env,[w,h]=SIZE.split('x').map(Number),low=!!LOW
-const cels=Object.fromEntries(readdirSync('public',{recursive:true}).filter(f=>/\.(webp|jpg)$/.test(f)).map(f=>[f,['0',1000]]))
+// Of two pictures alike the older kind is taken here. Some are there as AVIF only.
+const own=readdirSync('public',{recursive:true}),cels=Object.fromEntries(own.filter(f=>/\.(webp|jpg)$/.test(f)||f.endsWith('.avif')&&!own.some(o=>o===f.slice(0,-4)+'webp'||o===f.slice(0,-4)+'jpg')).map(f=>[f,['0',1000]]))
 const place=url=>'public/'+url.replace(/^\.\//,'').replace(/\?.*/,'')
 console.log=(say=>(...a)=>String(a[0]).startsWith('THREE.')?undefined:say(...a))(console.log)
 // A scene that can't be built only says so, something else stands in its place, and the film goes
