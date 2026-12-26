@@ -166,6 +166,18 @@ test('What was drawn large before the scene stays large for a while, as the file
   away();early();screen.imageSmoothingQuality='high';assert.equal(await play(),100);screen.imageSmoothingQuality='low'
   away()
 })
+
+test('Chrome clears its copies every 30 seconds, so an unused one lasts between 30 and 60, and so it is here',{skip:none},async()=>{
+  // Seconds after the first picture: the paw drawn large, then small. What Chrome 159 did is measured.
+  for(const [large,small,width] of [[1,31,100],[1,59,100],[1,61,50],[29,64,50],[31,65,100],[31,89,100],[31,91,50],[22,73,50],[31,82,100],[57,90.1,50]]){
+    away();tell('webglcontextlost');tell('webglcontextrestored')
+    const began=clock;screen.drawImage(bird,0,0)
+    clock=began+large*1e3;document.createElement('canvas').getContext('2d').drawImage(art.paw,0,0,66,66);approach(3,scenes,[]);approach(3.1,scenes,[])
+    clock=began+small*1e3;approach(9.8,scenes,[]);await settle();approach(10,scenes,[])
+    assert.equal(shows(art.paw,0,0,47,47).width,width,`large at ${large} s, small at ${small} s`)
+  }
+  away()
+})
 test('One that is drawn small with better smoothing stays off the card until then, and Chrome makes its copies',async()=>{
   near.fine.add(art.paw)
   approach(9.8,scenes,[]);drawn.length=0;await settle();for(let i=1;i<6;i++)approach(9.8+i/60,scenes,[])

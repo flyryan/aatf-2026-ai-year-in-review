@@ -105,12 +105,15 @@ function size(c:C,w:number,h:number,at:number[]){
   return level(w,h,Math.abs(wide/(crop?at[2]:w))*Math.hypot(m.a,m.b),Math.abs(high/(crop?at[3]:h))*Math.hypot(m.c,m.d))
 }
 // With a graphics card Chrome goes on using the largest copy it has had to
-// make, also one from a print long before the scene. It keeps it for some 50 seconds after the
-// last time. The bitmaps on the list of a month (plates.ts) have a memory of their own.
-let largest=new WeakMap<object,{n:number,at:number}>()
+// make, also one from a print long before the scene. Every 30 seconds, from the first picture on,
+// it throws out what it hasn't drawn for 30 (measured in Chrome 159), so an unused copy lasts
+// between 30 and 60. The bitmaps on the list of a month (plates.ts) have a memory of their own.
+let largest=new WeakMap<object,{n:number,at:number}>(),began:number|undefined
+const sweep=3e4
 function before(what:object){
-  const was=largest.get(what)
-  return was&&performance.now()-was.at<5e4?was.n:Infinity
+  const was=largest.get(what),now=performance.now()
+  const swept=now-(now-(began??now))%sweep
+  return was&&swept-was.at<sweep?was.n:Infinity
 }
 function remembered(what:object,n:number){
   largest.set(what,{n:n=Math.min(n,before(what)),at:performance.now()})
@@ -148,12 +151,12 @@ function take(c:C,image:HTMLImageElement,own:Near,at:number[]){
 function install(){
   if(installed)return
   installed=true
-  guard(()=>{away=true;for(const image of [...near.keys()])drop(image);lent.clear();largest=new WeakMap();dot=undefined},()=>{away=false})
+  guard(()=>{away=true;for(const image of [...near.keys()])drop(image);lent.clear();largest=new WeakMap();began=dot=undefined},()=>{away=false})
   const own=CanvasRenderingContext2D.prototype
   draw=own.drawImage as Draw
   own.drawImage=function(this:C,image:CanvasImageSource,...at:number[]){
     if(!(image instanceof HTMLImageElement)||fileOnly(this)){draw.call(this,image,...at);return}
-    drawn.set(image,frame);painted=true
+    drawn.set(image,frame);painted=true;began??=performance.now()
     const now=near.get(image)
     if(now?.bitmap)take(this,image,now,at)
     else{
