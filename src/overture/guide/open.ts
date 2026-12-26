@@ -75,7 +75,7 @@ export function guide(host:Host){
   // ---- the place in the list when a phone is turned
   // Upright the list scrolls, turned round all of the panel does, and either begins at its top. So
   // the story that somebody has before them is noted whenever the list comes to rest.
-  let before:HTMLElement|undefined,opened:HTMLElement|undefined,resting=0
+  let before:HTMLElement|undefined,opened:HTMLElement|undefined,resting=0,placed=-1
   const view=()=>{const a=scroller().getBoundingClientRect(),top=scroller()===el?head.getBoundingClientRect().bottom:a.top;return [top,a.bottom]}
   const within=(b:HTMLElement|undefined)=>{
     if(!b||b.hidden)return false
@@ -85,11 +85,11 @@ export function guide(host:Host){
   function note(){
     clearTimeout(resting)
     if(el.hidden)return
-    // At its very top, the top is the place. Else it is the row that the keys have gone to, the
-    // current one or the one in the middle: the first of them that is in view.
-    before=undefined
-    if(!scroller().scrollTop)return
+    // The row that the keys have gone to, the current one or the one in the middle: the first of them
+    // that is in view. At the very top it is the top itself, unless the current one is there.
+    before=undefined;placed=-1
     const focused=rows.find(r=>r.button===document.activeElement)?.button,now=rows[here]?.button
+    if(!scroller().scrollTop){if(!field.value.trim()&&within(now))before=now;return}
     if(focused!==opened&&within(focused))before=focused
     else if(within(now))before=now
     else{
@@ -97,11 +97,13 @@ export function guide(host:Host){
       before=visible().reduce<HTMLElement|undefined>((a,b)=>!a||from(b)<from(a)?b:a,undefined)
     }
   }
-  el.addEventListener('scroll',()=>{clearTimeout(resting);resting=window.setTimeout(note,120)},{capture:true,passive:true})
+  el.addEventListener('scroll',()=>{clearTimeout(resting);resting=window.setTimeout(()=>{if(scroller().scrollTop!==placed)note()},120)},{capture:true,passive:true})
   new ResizeObserver(()=>{
     if(el.hidden)return
     if(before&&!within(before))bring(before)
     else if(!before)scroller().scrollTop=0
+    // Nobody has scrolled here. A size on the way of a turn must not become the place.
+    placed=scroller().scrollTop
   }).observe(el)
 
   // A story often begins with the end of the one before it, so its picture is from a little later.

@@ -417,6 +417,17 @@ const tests={
       await p.tap('#now');await p.waitForSelector('#guide:not([hidden])');await p.waitForTimeout(200)
       const first=await look();assert.ok(first.seen.includes(first.current),name+' opens elsewhere');await both('as it opens',first.current)
       await scroll(-4000);await p.waitForTimeout(250);const away=await look();assert.ok(!away.seen.includes(away.current));await both('scrolled away',away.middle)
+      // A larger page on the way shows the current story as well, which doesn't make it the place.
+      if(width===844){
+        await p.locator('#guide .story[aria-current]').evaluate(e=>e.scrollIntoView({block:'center'}));await scroll(-300);await p.waitForTimeout(250)
+        const near=await look();await p.setViewportSize({width,height:900});await p.waitForTimeout(250);const large=await look()
+        assert.ok(!near.seen.includes(near.current)&&large.seen.includes(near.current)&&large.seen.includes(near.middle),name+' close by')
+        const then=await turn();assert.ok(then.seen.includes(near.middle),`${name} close by: ${near.middle} is not among ${then.seen}`);await turn(true)
+        await scroll(-4000);await p.waitForTimeout(250);away.middle=(await look()).middle
+      }
+      // A turn may stop on the way for a moment, at a size that fits neither.
+      for(const [w,h] of [[Math.round((width+height)/2),200],[height,width]]){await p.setViewportSize({width:w,height:h});await p.waitForTimeout(250)}
+      const slow=await look();assert.ok(slow.seen.includes(away.middle),`${name} in two steps: ${away.middle} is not among ${slow.seen}`);await turn(true)
       await scroll(-1e6);await p.waitForTimeout(250);assert.equal((await turn()).scrolled,0,name+' at the top');await turn(true)
       // A search with many answers, at its top and further down.
       await p.fill('#guide input','openai');await p.waitForTimeout(200);const some=await look();assert.ok(some.found>10)
@@ -425,7 +436,14 @@ const tests={
       // By key: the story that has the focus.
       await p.fill('#guide input','');await p.locator('#guide .story[aria-current]').focus();for(let i=0;i<9;i++)await p.keyboard.press('ArrowDown')
       await p.waitForTimeout(250);const gone=await look();assert.ok(gone.focus&&gone.focus!==gone.current&&gone.seen.includes(gone.focus));now=await both('by key',gone.focus);assert.equal(now.focus,gone.focus)
-      console.log('turned',name,'ok');if(width!==1366)await p.context().close()
+      console.log('turned',name,'ok');await p.context().close()
+    }
+    // Early in the film the list stands at its top with the current story in view.
+    for(const [width,height] of [[390,844],[375,667],[844,390]]){
+      const p=last=await open('#t=40',{viewport:{width,height},isMobile:true,hasTouch:true}),seen=()=>p.evaluate(()=>{const g=document.querySelector('#guide').getBoundingClientRect(),h=document.querySelector('#guide .head').getBoundingClientRect(),r=document.querySelector('#guide .story[aria-current]').getBoundingClientRect();return r.top>=h.bottom-1.5&&r.bottom<=g.bottom+1.5})
+      await p.tap('#now');await p.waitForSelector('#guide:not([hidden])');await p.waitForTimeout(250);assert.ok(await seen(),width+' early')
+      for(const [w,h] of [[height,width],[width,height]]){await p.setViewportSize({width:w,height:h});await p.waitForTimeout(300);assert.ok(await seen(),width+'x'+height+' early, at '+w)}
+      if(width!==844)await p.context().close()
     }
     return last
   },
