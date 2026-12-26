@@ -402,6 +402,33 @@ const tests={
     await p.keyboard.press('Escape');assert.equal(await p.evaluate(()=>getComputedStyle(document.querySelector('#modes')).visibility),'visible')
     return p
   },
+  async turned(){
+    // Whoever turns the phone with the list open finds it where it was: at the story that plays, at
+    // the one they had scrolled or gone to, or with what they had searched for.
+    let last
+    for(const [width,height] of [[844,390],[390,844],[667,375],[375,667],[320,568],[820,1180],[1366,1024]]){
+      const p=last=await open('#t=1318',{viewport:{width,height},isMobile:true,hasTouch:true}),name=width+'x'+height
+      const look=()=>p.evaluate(()=>{const g=document.querySelector('#guide'),list=g.querySelector('.list'),low=getComputedStyle(list).overflowY==='visible',box=(low?g:list).getBoundingClientRect(),top=low?g.querySelector('.head').getBoundingClientRect().bottom:box.top,middle=(top+box.bottom)/2
+        const rows=[...g.querySelectorAll('.story:not([hidden])')].map(e=>[e.querySelector('.when').textContent,e.getBoundingClientRect(),e]).filter(([,r])=>r.height),far=r=>Math.abs((r.top+r.bottom)/2-middle)
+        return {middle:rows.reduce((a,b)=>far(b[1])<far(a[1])?b:a)[0],seen:rows.filter(([,r])=>r.top>=top-1.5&&r.bottom<=box.bottom+1.5).map(x=>x[0]),current:g.querySelector('[aria-current].story .when').textContent,focus:document.activeElement.querySelector?.('.when')?.textContent,scrolled:(low?g:list).scrollTop,found:rows.length,asked:g.querySelector('input').value}})
+      const scroll=y=>p.evaluate(y=>{const g=document.querySelector('#guide'),l=g.querySelector('.list');(getComputedStyle(l).overflowY==='visible'?g:l).scrollTop+=y},y)
+      const turn=async back=>{await p.setViewportSize(back?{width,height}:{width:height,height:width});await p.waitForTimeout(300);return look()}
+      const both=async(what,story)=>{for(const back of [false,true]){const now=await turn(back);assert.ok(now.seen.includes(story),`${name} ${what}, turned ${back?'back':'once'}: ${story} is not among ${now.seen}`)}return look()}
+      await p.tap('#now');await p.waitForSelector('#guide:not([hidden])');await p.waitForTimeout(200)
+      const first=await look();assert.ok(first.seen.includes(first.current),name+' opens elsewhere');await both('as it opens',first.current)
+      await scroll(-4000);await p.waitForTimeout(250);const away=await look();assert.ok(!away.seen.includes(away.current));await both('scrolled away',away.middle)
+      await scroll(-1e6);await p.waitForTimeout(250);assert.equal((await turn()).scrolled,0,name+' at the top');await turn(true)
+      // A search with many answers, at its top and further down.
+      await p.fill('#guide input','openai');await p.waitForTimeout(200);const some=await look();assert.ok(some.found>10)
+      let now=await turn();assert.deepEqual([now.asked,now.found,now.scrolled],['openai',some.found,0],name+' search');await turn(true)
+      await scroll(700);await p.waitForTimeout(250);const deep=await look();now=await both('in a search',deep.middle);assert.deepEqual([now.asked,now.found],['openai',some.found])
+      // By key: the story that has the focus.
+      await p.fill('#guide input','');await p.locator('#guide .story[aria-current]').focus();for(let i=0;i<9;i++)await p.keyboard.press('ArrowDown')
+      await p.waitForTimeout(250);const gone=await look();assert.ok(gone.focus&&gone.focus!==gone.current&&gone.seen.includes(gone.focus));now=await both('by key',gone.focus);assert.equal(now.focus,gone.focus)
+      console.log('turned',name,'ok');if(width!==1366)await p.context().close()
+    }
+    return last
+  },
   async guests(){
     // Beside a guest film the way into its page and the way back stand apart, and both can be tapped.
     let last

@@ -72,6 +72,38 @@ export function guide(host:Host){
     box.scrollTop+=top?b.top-a.top-under:b.top-a.top-under-(a.height-under-b.height)/2
   }
 
+  // ---- the place in the list when a phone is turned
+  // Upright the list scrolls, turned round all of the panel does, and either begins at its top. So
+  // the story that somebody has before them is noted whenever the list comes to rest.
+  let before:HTMLElement|undefined,opened:HTMLElement|undefined,resting=0
+  const view=()=>{const a=scroller().getBoundingClientRect(),top=scroller()===el?head.getBoundingClientRect().bottom:a.top;return [top,a.bottom]}
+  const within=(b:HTMLElement|undefined)=>{
+    if(!b||b.hidden)return false
+    const [top,bottom]=view(),r=b.getBoundingClientRect()
+    return r.top>=top-1&&r.bottom<=bottom+1
+  }
+  function note(){
+    clearTimeout(resting)
+    if(el.hidden)return
+    // At its very top, the top is the place. Else it is the row that the keys have gone to, the
+    // current one or the one in the middle: the first of them that is in view.
+    before=undefined
+    if(!scroller().scrollTop)return
+    const focused=rows.find(r=>r.button===document.activeElement)?.button,now=rows[here]?.button
+    if(focused!==opened&&within(focused))before=focused
+    else if(within(now))before=now
+    else{
+      const [top,bottom]=view(),middle=(top+bottom)/2,from=(b:HTMLElement)=>{const r=b.getBoundingClientRect();return Math.abs((r.top+r.bottom)/2-middle)}
+      before=visible().reduce<HTMLElement|undefined>((a,b)=>!a||from(b)<from(a)?b:a,undefined)
+    }
+  }
+  el.addEventListener('scroll',()=>{clearTimeout(resting);resting=window.setTimeout(note,120)},{capture:true,passive:true})
+  new ResizeObserver(()=>{
+    if(el.hidden)return
+    if(before&&!within(before))bring(before)
+    else if(!before)scroller().scrollTop=0
+  }).observe(el)
+
   // A story often begins with the end of the one before it, so its picture is from a little later.
   const inside=(story:Story)=>story.at+Math.min(3,((stories[stories.indexOf(story)+1]?.at??Infinity)-story.at)*.6)
   // Pictures come for the rows that somebody sees.
@@ -96,6 +128,7 @@ export function guide(host:Host){
       rows[here]?.button.removeAttribute('aria-current')
       row.button.setAttribute('aria-current','true')
       here=i
+      note()
     }
     if(m!==there){
       parts[there]?.to.removeAttribute('aria-current')
@@ -122,6 +155,7 @@ export function guide(host:Host){
     count.textContent=!asked||!found.length?'':found.length===1?'1 story':found.length+' stories'
     if(asked)scroller().scrollTop=0
     else if(here>=0)bring(rows[here].button)
+    note()
   }
   field.oninput=sift
   const visible=()=>rows.filter(r=>!r.button.hidden).map(r=>r.button)
@@ -169,8 +203,10 @@ export function guide(host:Host){
       second(host.time())
       bring(rows[here].button)
       // A phone would push its keyboard over the list.
+      opened=rows[here].button
       if(search)field.focus({preventScroll:true})
-      else rows[here].button.focus({preventScroll:true})
+      else opened.focus({preventScroll:true})
+      note()
     },
     search(){field.focus();field.select()},
     close(){el.hidden=true}
