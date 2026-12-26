@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {readFileSync} from 'node:fs'
-import {dirname,resolve} from 'node:path'
+import {readdirSync,readFileSync} from 'node:fs'
+import {dirname,join,resolve} from 'node:path'
 
 const tick=()=>new Promise(go=>setImmediate(go))
 // A page of the site: the cover stands, and `fetched` counts how often the script was asked for.
@@ -112,15 +112,19 @@ test('a browser that can’t run them asks less and less often',async t=>{
   assert.deepEqual(pauses,[8000,16000,32000,64000])
 })
 test('a browser that can’t make a sheet gets the styles as one rule of a sheet it has',async t=>{
-  const before=globalThis.CSSStyleSheet,rules=['a{}'],own={cssRules:rules,insertRule:(rule,at)=>rules.splice(at,0,rule)}
+  const before=globalThis.CSSStyleSheet,rules=['a{}'],own={cssRules:rules,insertRule:(rule,at)=>{rules.splice(at,0,rule);return at},deleteRule:at=>rules.splice(at,1)}
   globalThis.document={styleSheets:[own,{get cssRules(){throw Error('not there yet')},insertRule(){throw Error('not there yet')}}],adoptedStyleSheets:[1]}
   t.after(()=>{globalThis.CSSStyleSheet=before;delete globalThis.document})
   const {wear}=await import('../src/overture/wear.ts')
   globalThis.CSSStyleSheet=class{constructor(){throw TypeError('Illegal constructor')}}
-  wear('b{}');assert.deepEqual(rules,['a{}','@media all{b{}}']);assert.equal(document.adoptedStyleSheets.length,1)
+  wear('b{}');const off=wear(['@page{}','d{}']);assert.deepEqual(rules,['a{}','@media all{b{}}','@page{}','d{}']);off();assert.deepEqual(rules,['a{}','@media all{b{}}']);assert.equal(document.adoptedStyleSheets.length,1)
   globalThis.CSSStyleSheet=class{replaceSync(text){this.text=text}}
-  wear('c{}');assert.equal(document.adoptedStyleSheets[1].text,'c{}');assert.equal(rules.length,2)
-  for(const file of ['controls.css','guide/guide.css'])assert.doesNotMatch(readFileSync(new URL('../src/overture/'+file,import.meta.url),'utf8'),/@(?:import|charset)/)
+  const back=wear(['c{}','e{}']);assert.equal(document.adoptedStyleSheets[1].text,'c{}e{}');back();assert.deepEqual(document.adoptedStyleSheets,[1]);assert.equal(rules.length,2)
+  for(const file of ['controls.css','guide/guide.css','../windmill/game.css','../breakdown/panel.css','../../tools/astra/score.css'])assert.doesNotMatch(readFileSync(new URL('../src/overture/'+file,import.meta.url),'utf8'),/@(?:import|charset)/)
+})
+test('every style that a script brings goes through the same helper',()=>{
+  const files=readdirSync(new URL('../src',import.meta.url),{recursive:true}).filter(f=>f.endsWith('.ts')&&f!==join('overture','wear.ts'))
+  for(const file of files)assert.doesNotMatch(readFileSync(new URL('../src/'+file,import.meta.url),'utf8'),/new CSSStyleSheet|adoptedStyleSheets/,file)
 })
 test('the film’s own script brings none of them along',()=>{
   const seen=new Set(),todo=[resolve('src/december/player.ts')]
