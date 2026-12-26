@@ -148,6 +148,38 @@ const tests={
     }
     return p
   },
+  async cover(){
+    // Whoever comes back finds the way on beside Play, clear of everything, and it starts there.
+    // Everybody else has the cover without a trace of it.
+    const sizes=[[1920,1080],[1440,900],[1280,720],[1366,768],[1024,600],[1024,768],[980,700],[900,700],[950,760],[844,390],[932,430],[800,360],[740,360],[667,375],[640,360],[390,844],[430,932],[360,640],[375,667],[320,568],[600,960],[820,1180],[1024,1366],[568,320],[540,320],[1100,1000]]
+    const boxes=p=>p.evaluate(()=>{const box=e=>{const b=e.getBoundingClientRect();return [b.left,b.top,b.right,b.bottom]},words=e=>{const r=document.createRange();r.selectNodeContents(e);return r.getBoundingClientRect()}
+      const line=document.querySelector('#resume'),own=line?.checkVisibility()?words(line):null,still=document.querySelector('#still img')?.getBoundingClientRect()
+      const others=[...document.querySelectorAll('.seal,.invitation,#start time,#chapters button>span,#chapters button,.credit,.brand,h1,#modes button')].filter(e=>e.checkVisibility({opacityProperty:true})&&e.getBoundingClientRect().width>2).map(e=>[e.id||e.className||e.tagName+' '+e.textContent,e.matches('#chapters button')?words(e):e.getBoundingClientRect()])
+      const nav=document.querySelector('#chapters')
+      return {line:own&&[own.left,own.top,own.right,own.bottom],text:line?.innerText,play:box(document.querySelector('.seal')),months:[...document.querySelectorAll('#chapters button')].map(b=>b.getBoundingClientRect().width),over:nav.scrollWidth-nav.clientWidth,
+        lying:own?others.filter(([,b])=>own.left<b.right-.5&&b.left<own.right-.5&&own.top<b.bottom-.5&&b.top<own.bottom-.5).map(x=>x[0]):[],picture:!own||!still||own.left>=still.right||own.right<=still.left||own.top>=still.bottom||own.bottom<=still.top}})
+    for(const [width,height] of sizes){
+      const phone=Math.min(width,height)<500,view={viewport:{width,height},...phone&&{isMobile:true,hasTouch:true},reducedMotion:'reduce'}
+      let p=await open('',view);const before=await boxes(p);assert.equal(before.line,null);assert.equal(await p.evaluate(()=>document.body.classList.contains('returning')),false)
+      if(process.env.PICTURES&&[1440,844,390].includes(width))await p.screenshot({path:process.env.PICTURES+`/cover-new-${width}.png`})
+      await p.evaluate(()=>localStorage.setItem('aatf-2026-place','1405.4'));await p.reload();await p.waitForFunction(()=>!document.body.classList.contains('loading'))
+      const after=await boxes(p),name=width+'x'+height
+      console.log('cover',name,after.line?JSON.stringify(after.text)+' '+after.line.map(Math.round):'-','months '+Math.round(Math.min(...after.months)),'over',before.over,after.over)
+      if(process.env.PICTURES)await p.screenshot({path:process.env.PICTURES+`/cover-back-${name}.png`})
+      assert.deepEqual(after.play,before.play,name+' Play has moved');assert.deepEqual(after.lying,[],name);assert.ok(after.picture,name+' over the picture')
+      assert.ok(after.over<=Math.max(0,before.over),name+' months cut off');assert.ok(Math.min(...after.months)>=Math.min(44,...before.months)-.5,name)
+      if(width===844)assert.ok(Math.abs(after.line[0]-after.play[0])<1,name+' stands above Play')
+      assert.ok(after.line,name+' has none');assert.ok(after.line[0]>=0&&after.line[2]<=width&&after.line[3]<=height,name)
+      await p.context().close()
+    }
+    const back=async(kept,hash='')=>{const p=await open('',{},p=>p.addInitScript(k=>localStorage.setItem('aatf-2026-place',k),kept));if(hash){await p.goto('about:blank');await p.goto(site.url+hash);await p.waitForFunction(()=>!document.body.classList.contains('loading'))}return p}
+    for(const [kept,hash] of [['9999',''],['20',''],['rubbish',''],['1405.4','#t=20']]){const p=await back(kept,hash);assert.equal(await p.locator('#resume').count(),0,kept+hash);await p.context().close()}
+    const p=await back('1405.4');assert.equal(await p.locator('#resume').getAttribute('aria-label'),'Continue from 23:25 · November')
+    // The next stop after Play for the keyboard.
+    await p.locator('#start').focus();await p.keyboard.press('Tab');assert.equal(await p.evaluate(()=>document.activeElement.id),'resume')
+    await p.keyboard.press('Enter');await p.runs();const t=await p.t();assert.ok(t>=1405.3&&t<1409,'at '+t);await p.waitForTimeout(2500)
+    assert.equal(await p.locator('#way').isHidden(),true,'it is asked once');return p
+  },
   async touch(){
     // September is the longest name.
     const p=await open('#t=720',{viewport:{width:390,height:844},hasTouch:true,isMobile:true})

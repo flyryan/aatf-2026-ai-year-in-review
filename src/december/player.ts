@@ -4,6 +4,9 @@ import {chapterNotes} from '../overture/chapters.ts'
 import {peek,small} from '../overture/peek.ts'
 import {emptied} from '../overture/kept.ts'
 import {later} from '../overture/later.ts'
+import {again} from '../overture/again.ts'
+import {wear} from '../overture/wear.ts'
+import line from '../overture/again.css?inline'
 import {rewind} from '../previously/timeline.ts'
 import times from '../previously/times.json' with {type:'json'}
 import {paperTown} from '../breakdown/enter.ts'
@@ -34,6 +37,7 @@ function open(){
     return ()=>open([rewind?times.lead:0,extra,pieces,{astra:start+at.astra,opus:start+at.opus}],{small,emptied})
   })
   peek(more.at)
+  again(()=>wear(line))
   paperTown()
   player({
     length:length+extra,cues:[],score:sound,playLabel:review?'Play film':'Play December',startAt:review?0:start,
