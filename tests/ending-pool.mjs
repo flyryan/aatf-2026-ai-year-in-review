@@ -298,6 +298,8 @@ test('the calmer light finds its places in the water of the film, and stays off 
   for(const world of s.flight.library.views[0])world.traverse(o=>{if(o.material?.vertexShader?.includes('varying vec2 polar'))seen.add(o.material)})
   assert.ok(seen.size>0)
   for(const m of seen)assert.ok(m.vertexShader.includes('shaftward')&&m.fragmentShader.includes('float race='))
+  // An upright picture is mostly foam before the shaft begins, so that is calmer, too.
+  for(const m of seen)assert.match(m.fragmentShader,/float white=foamy\*exp/)
   // The width of a line never follows from a slope alone: that is nothing on a crest, and leaves dark dots.
   for(const m of seen)assert.match(m.fragmentShader,/max\(fwidth\(fine\+\.107\*crest\),0\.2000\*length\(pace\)\)/)
   s.dispose()
