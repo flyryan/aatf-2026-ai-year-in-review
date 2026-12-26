@@ -6,13 +6,13 @@ import {decode} from '../overture/stream.ts'
 import {at,duration} from '../opus/cues.ts'
 import {ramp} from '../opus/clock.ts'
 import {Stage,onPage,type Parts,type View} from '../opus/stage.ts'
-import {Lens,type Look} from '../opus/lens.ts'
+import {Lens,range,type Look} from '../opus/lens.ts'
 import {type Paper} from '../opus/paper.ts'
 import {lots} from '../opus/town.ts'
-import {card,studio} from '../opus/film.ts'
-import {view as filmed} from '../opus/shots.ts'
-import {caption,left,sheet} from '../opus/words.ts'
+import {card,moment,spoken,studio} from '../opus/film.ts'
+import {left,sheet} from '../opus/words.ts'
 import {Pace} from '../opus/pace.ts'
+import {lead} from './copy.ts'
 import type {BuildingId,Clear,Known,OpenTown,Options,PaperSize,Picked,Tool,Town,WordId} from './api.ts'
 import {Clocks,home} from './clocks.ts'
 import {Orbit,fov} from './orbit.ts'
@@ -237,7 +237,7 @@ class Room implements Town{
   }
 
   // ---- one frame
-  private now(){return this.mode==='play'?Math.min(beats,Math.max(0,this.beat())):this.mode==='hold'?this.goal:home}
+  private now(){return this.mode==='play'?Math.min(beats,Math.max(-lead,this.beat())):this.mode==='hold'?this.goal:home}
   private draw(ms:number){
     const {quiet,stage,mode}=this,dt=Math.min(.1,Math.max(0,(ms-this.last)/1000)),step=dt/at(1)
     this.last=ms
@@ -265,7 +265,7 @@ class Room implements Town{
     stage.ready();stage.pose(b,quiet,parts,this.sway)
     this.write(b,mode==='free',text)
     this.garden.pose(b,this.time,mode==='free',quiet)
-    this.show(b,dt,ms)
+    this.show(b,dt,ms,parts.tree)
   }
   private parts(b:number,free:boolean,text:string):Parts{
     const p=this.clocks.parts(b,this.time),{garden}=this
@@ -307,11 +307,11 @@ class Room implements Town{
     if(this.dip===1)this.eyes.settle()
     if(!this.lens0.set)this.lens()
   }
-  private show(b:number,dt:number,ms:number){
+  private show(b:number,dt:number,ms:number,tree?:number){
     const {stage,quiet,eyes:orbit,using}=this,{u}=stage,count=Math.round(ms*.06)
     const open=1-ease(this.dip),dark=ramp(75.7,78.5,b)*(1-ramp(115.9,118.4,b))
     // The set first: what the paper camera sees is the film.
-    const onSet=using==='set',film=onSet&&this.roll(b,dt,open,count)
+    const onSet=using==='set',film=onSet&&this.roll(b,dt,open,count,tree)
     // Then ours.
     orbit.step(dt,quiet,!onSet)
     const idle=!quiet&&(using==='build'||onSet)&&ms-this.touched>2500
@@ -336,19 +336,21 @@ class Room implements Town{
     this.mark(under)
     const look:Look={focus:mix(far,this.sharp,Math.min(1,up*5)),aperture:mix(.011,.05,up),widest:mix(.0026,.011,up),near:1.1,
       bloom:.55+.5*dark,colour:1.04,edge:.32,open,tint:new Vector3(1,1,1),reach:.42}
-    const v:View={eye,at,fov,roll:0,look,plate:95,wood:true,piece,dim:1-.93*dark,again:film}
+    const v:View={eye,at,fov,roll:0,look,plate:95,wood:true,piece,dim:1-.93*dark,again:film,
+      // On a phone the whole set only fits from very far away.
+      range:Math.max(range,far+130)}
     stage.render(v,count)
     if(this.set)this.set.root.visible=false
     this.read(v,dt,count)
   }
   // The film itself, for the corner of the desk and for the painting.
-  private roll(b:number,dt:number,open:number,count:number){
+  private roll(b:number,dt:number,open:number,count:number,tree?:number){
     const {stage,quiet,film:c}=this,{canvas:to}=c,set=this.set??=this.build()
     const w=Math.min(to.width,this.canvas.width),h=Math.min(to.height,this.canvas.height,Math.round(w*9/16))
     if(w<16||h<9)return false
     const lens=this.small??=new Lens(stage.renderer,false)
     if(lens.stage.width!==w||lens.stage.height!==h)lens.resize(w,h)
-    const shown=filmed(b,16/9),v=shown.view
+    const shown={...moment(b,16/9),tree},v=shown.view
     studio(this.paint,this.art,b,shown,quiet,true)
     stage.plate.needsUpdate=true
     const {uniforms}=stage.backdrop.material
@@ -359,11 +361,14 @@ class Room implements Town{
     stage.renderer.setViewport(0,0,this.canvas.width,this.canvas.height)
     c.imageSmoothingQuality='high'
     c.drawImage(this.canvas,0,this.canvas.height-h,w,h,0,0,to.width,to.height)
-    caption(c,b,()=>1,quiet)
+    spoken(c,b,quiet)
     stage.thrown.film.value.multiplyMatrices(stage.camera.projectionMatrix,stage.camera.matrixWorldInverse)
     // A cut moves the paper camera at once. We take our time.
     this.eyes.look(set.pose(v,dt,quiet,this.mode==='play',this.eyes.far),new Vector3(2,2,0),quiet||!this.arrived?1:1-Math.exp(-dt*1.6))
     this.arrived=true
+    // The arm that he holds out over the town only looks right from the film's
+    // camera. On the painting that we walk round it is painted.
+    if(v.arm){studio(this.paint,this.art,b,{...shown,flat:true},quiet,true);stage.plate.needsUpdate=true}
     set.root.visible=true
     return true
   }
@@ -440,7 +445,7 @@ class Room implements Town{
     const [,,x0,y0]=this.eyes.window(1),k=Math.tan(fov*Math.PI/360)
     const ahead=at.clone().sub(eye).normalize(),right=ahead.clone().cross(new Vector3(0,1,0)).normalize(),up=right.clone().cross(ahead)
     const X=(x+x0)/w*2-1,Y=1-(y+y0)/h*2
-    return new Raycaster(eye,ahead.addScaledVector(right,X*k*w/h).addScaledVector(up,Y*k).normalize(),.1,260)
+    return new Raycaster(eye,ahead.addScaledVector(right,X*k*w/h).addScaledVector(up,Y*k).normalize(),.1,Math.max(range,eye.distanceTo(at)+130))
   }
   // And the other way: where a place in the town is on the screen.
   private onscreen(p:Vector3):[number,number]{
@@ -517,8 +522,8 @@ function dim(image:HTMLImageElement){
 
 // The hosted film fetches a picture when its scene comes up. The town has no
 // scenes, so it asks for its own: all but the phone's studio, the street and
-// the loose arm and heads that only the films draw.
-const spare=['studio-phone','stock','skyline','crest','trendai','arm','tree-body','tree-heads']
+// the opening's loose arm.
+const spare=['studio-phone','stock','skyline','crest','trendai','arm']
 async function pictures(){
   const art=await load()
   await Promise.all(Object.keys(art).filter(k=>!spare.includes(k)).map(k=>decode(art[k])))

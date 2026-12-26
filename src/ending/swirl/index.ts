@@ -5,6 +5,7 @@ import {flowTable} from '../year/swirl.ts'
 import {segments} from '../../september/flow-map.ts'
 import {moment} from '../world/moment.ts'
 import {line,type Line} from '../world/line.ts'
+import {upright} from '../shape.ts'
 import {panes,trails} from './lights.ts'
 import {air,houses} from './city.ts'
 import {gold} from './gold.ts'
@@ -79,7 +80,7 @@ export const make:Make=kit=>{
     lines=add(trails(u));yield 'work'
     lamps=add(panes(u));yield 'work'
     yield* screen.prepare()
-    const {width:w,height:h}=kit.renderer.domElement,f={t:0,lasts:cues.end,time:0,w,h,phone:w<h,low:false}
+    const {width:w,height:h}=kit.renderer.domElement,f={t:0,lasts:cues.end,time:0,w,h,phone:upright(w,h),low:false}
     yield* said.making(f);said.place(f);yield 'work'
     pencil(f);yield 'work'
   }

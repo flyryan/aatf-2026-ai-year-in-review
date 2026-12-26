@@ -11,6 +11,8 @@ const rate=48000,beat=60/sonnet.bpm*rate,ids=['hill','house','light','rain','sto
 globalThis.document=Object.assign(new EventTarget,{hidden:false})
 setMaxListeners(0,document)
 const {RoomSound}=await import('../src/breakdown/sound.ts')
+// The plane comes in on the bar before the poem.
+const lead=sonnet.prelude*rate/beat
 
 const param=()=>{const p={value:1,set:[]};for(const k of ['setValueAtTime','linearRampToValueAtTime','setTargetAtTime'])p[k]=(v,t)=>{p.set.push([k,v,t]);p.value=v;return p};p.cancelScheduledValues=()=>p;return p}
 class Clock{
@@ -37,20 +39,20 @@ test('every word has two taps and a part that covers its own notes',()=>{
   assert.deepEqual(Object.keys(sheet.words).sort(),[...ids,'drip','ring'].sort())
   assert.deepEqual(Object.keys(sheet.cues).sort(),['away','back','drip','flat','lens','lift','pencil','pop','pour'])
 })
-test('nothing on a reel overlaps, and the bed is there from the first beat to past the last',()=>{
+test('nothing on a reel overlaps, and the bed is there from the bar before the poem to past the last beat',()=>{
   const reels=[sheet.bed.map(c=>c.slice(1)),[...Object.values(sheet.words).flat().map(c=>c.slice(1)),sheet.pour],[...Object.values(sheet.taps),...Object.values(sheet.cues)].flat()]
   for(const reel of reels){
     let end=9600
     for(const [where,long] of reel.sort((a,b)=>a[0]-b[0])){assert(long>0&&where>=end,`${where} ${end}`);end=where+long+3000}
   }
-  assert.equal(sheet.bed[0][0],0);assert(sheet.bed[0][2]>=sonnet.syllables*beat+rate)
+  assert.equal(sheet.bed[0][0],-lead*beat);assert(sheet.bed[0][2]>=(lead+sonnet.syllables)*beat+rate)
 })
 test('the files are small',()=>{
   const size=['taps','bed','words'].reduce((n,f)=>n+statSync(`public/opus/room/${f}.m4a`).size,0)
   assert(size>5e5&&size<2.5e6,String(size))
 })
 test('from any beat, every part starts at the same place in the poem',async()=>{
-  for(const from of [0,7,30,31,53.5,64,139]){
+  for(const from of [-lead,0,7,30,31,53.5,64,139]){
     const {clock,room}=await desk();room.play(new Set(ids),from)
     const clips=[...sheet.bed,...Object.values(sheet.words).flat()],zero=1+.08-from*beat/rate
     assert(clock.played.length>0)

@@ -208,7 +208,9 @@ function shadow(c:C,p:Project,x:number,z:number,rx:number,rz:number,ink:number,y
   spot(c,u,v,k,k*rz/rx*.52,`rgba(6,10,24,${ink})`,`rgba(6,10,24,${ink*.65})`,'rgba(6,10,24,0)')
 }
 const R=520
-const disc=(p:Project,r:number,y:number)=>Array.from({length:60},(_,i)=>p(r*Math.cos(i*TAU/60),y,r*Math.sin(i*TAU/60)))
+// Close up, a rim of 60 pieces shows its corners.
+const rim=240
+const disc=(p:Project,r:number,y:number)=>Array.from({length:rim},(_,i)=>p(r*Math.cos(i*TAU/rim),y,r*Math.sin(i*TAU/rim)))
 function island(c:C,p:Project,t:number){
   for(const [r,y,ink] of [[150,262,'#0a1526'],[300,196,'#0f2135'],[430,118,'#15304a'],[508,58,'#1d4058']] as const)
     pen(c,disc(p,r,y),ink,2,'#0a1222')

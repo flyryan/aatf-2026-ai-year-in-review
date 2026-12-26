@@ -1,5 +1,5 @@
 import {type C,type Art,stage} from './stage.ts'
-import {loadCels,scene,streaming} from '../overture/stream.ts'
+import {lettered,loadCels,scene,streaming} from '../overture/stream.ts'
 import type {Paints} from '../overture/paint.ts'
 import {November} from '../november/reel.ts'
 import {start,at,cutAt,land,fade} from './timing.ts'
@@ -26,7 +26,7 @@ import {thousands,furnish,clearOut} from './thousands.ts'
 import {slowdown} from './slowdown.ts'
 
 type Stills=ConstructorParameters<typeof Astra>[2]
-const lettering=async()=>{await Promise.all(faces.map(f=>document.fonts.load(f)))}
+const lettering=async()=>{await lettered(faces)}
 export async function plates():Promise<Art>{
   const images=await Promise.all(Object.entries(groups).map(([path,keys])=>loadCels(path,keys)))
   if(!streaming)await lettering()

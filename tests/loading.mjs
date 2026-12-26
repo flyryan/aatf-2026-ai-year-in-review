@@ -142,7 +142,7 @@ test('Hosted player downloads only the desired shot and prepares upcoming transi
   const {first,shared,retry,board,last}=await loadCels('july',['first','shared','retry','board','last'])
   const {skyline}=await loadCels('overture',['skyline'])
   const prepared=[],progress=[]
-  lettering(Promise.resolve())
+  lettering([])
   scene(0,[first,first],()=>prepared.push(0))
   scene(14,[first,shared],()=>prepared.push(14))
   scene(15,[shared,retry],()=>prepared.push(15))
@@ -201,7 +201,7 @@ test('Warm in order, keep original cache keys and budget for a cold link near a 
   const {coast}=await loadCels('january',['coast'])
   const {field}=await loadCels('july',['field'])
   const prepared=[]
-  lettering(Promise.resolve())
+  lettering([])
   scene(238,[desk])
   scene(240,[press,desk],()=>{prepared.push('press')})
   scene(250,[press,room],()=>{prepared.push('room')})

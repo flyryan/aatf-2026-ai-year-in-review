@@ -71,8 +71,9 @@ float behind(vec2 d,vec2 at,vec2 turn,vec2 wide,vec2 high,float open){
   vec2 a=(-wide-p)/r,b=(wide-p)/r,n=min(a,b),m=max(a,b);
   float enter=max(n.x,n.y),leave=min(m.x,m.y),go=max(enter,0.),s=.003+.0135*go,far=length(r);
   float side=abs(r.x*p.y-r.y*p.x)/far,half1=(wide.x*abs(r.y)+wide.y*abs(r.x))/far,top=mix(high.x,high.y,clamp((p.y+r.y*go)/wide.y*.5+.5,0.,1.));
-  // On its top the light lies as it does beside it.
-  float there=open>.5?smoothstep(0.,.004,enter):step(0.,leave);
+  // On its top the light lies as it does beside it. Under a box that stands on feet it runs in
+  // and dies away over six centimetres: the desk shows there beside the foot, without an edge.
+  float there=open>.5?smoothstep(0.,.004,enter):smoothstep(0.,.06,leave);
   return there*(1.-smoothstep(half1-s,half1+s,side))*(1.-smoothstep(top-s,top+s,${f(toLight[2])}*go));
 }
 float glassy(vec2 d){

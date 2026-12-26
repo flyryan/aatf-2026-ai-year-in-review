@@ -2,7 +2,7 @@ import markup from './panel.html?raw'
 import style from './panel.css?inline'
 import {resource} from '../overture/stream.ts'
 import {beat as length} from '../opus/cues.ts'
-import {beats,buildings,poem,reply,said,tools,words} from './copy.ts'
+import {beats,buildings,lead,poem,reply,said,tools,words} from './copy.ts'
 import {still} from './still.ts'
 import {story} from './story.ts'
 import type {BuildingId,Known,PaperSize,Picked,Tool,Town,WordId} from './api.ts'
@@ -159,9 +159,10 @@ export function mount(root:ShadowRoot,leave:()=>void){
     playing=true;parked=false
     // The poem is over at the last beat, so Play starts it again.
     if(from>=beats)from=0
+    const b=from||-lead
     let clock:()=>number
-    if(sound&&loaded){sound.play(kept,from);clock=()=>sound!.beat()}
-    else{const t=performance.now(),b=from;clock=()=>b+(performance.now()-t)/1000/length}
+    if(sound&&loaded){sound.play(kept,b);clock=()=>sound!.beat()}
+    else{const t=performance.now();clock=()=>b+(performance.now()-t)/1000/length}
     town.play(clock)
     starting=0
     controls()

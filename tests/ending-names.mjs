@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync,readdirSync} from 'node:fs'
 import {registerHooks} from 'node:module'
-import {above,cards,edges,modelAt,paintCard,plan,roll,sizes,sourceAt,turn,title,company,promise,unit} from '../src/ending/names/cards.ts'
+import {above,cards,edges,makers,markAt,modelAt,paintCard,plan,roll,sizes,sourceAt,turn,title,company,promise,unit} from '../src/ending/names/cards.ts'
 import {closing,course,onCards,parse,parts,place,said,stops} from '../src/ending/names/roll.ts'
 import {credits,field,rows,writers} from '../src/ending/after/sources.ts'
 import {all,apart,december,each,ending,long,made,minutes,pictures,seconds,span} from '../src/ending/year/numbers.ts'
@@ -184,7 +184,7 @@ test('In every shape all lines of every card are there, and clear of the hill of
   for(const [w,h] of shapes){
     const top=above(w<h)*h,sizesHere=[]
     for(const card of cards){
-      const lines=[],p=drawnOn(l=>lines.push(l),paintCard(card,w,h,{badge:image,logo:image},true)),here=`${card.id} at ${w}x${h}: `
+      const lines=[],p=drawnOn(l=>lines.push(l),paintCard(card,w,h,{badge:image,logo:image,makers:{OpenAI:image,Anthropic:image}},true)),here=`${card.id} at ${w}x${h}: `
       assert.ok(lines.length,here+'nothing painted')
       for(const {s,left,right,top:a,foot,canvas} of lines)assert.ok(left>=w*.02&&right<=w*.98&&a>=0&&foot<=canvas.height&&foot+top<=h*.665,here+`“${s}” from ${Math.round(a)} to ${Math.round(foot)} of ${canvas.height}, ${Math.round(left)} to ${Math.round(right)} of ${w}`)
       if(p.logo)assert.ok(p.logo.top+p.logo.canvas.height+top<h*.665,here+'the mark')
@@ -195,6 +195,38 @@ test('In every shape all lines of every card are there, and clear of the hill of
   // At 16:9 and in a narrower picture nothing about them has changed.
   for(const [w,h] of [[1280,720],[1024,768]])assert.ok(Math.abs(modelAt(w,h,5,2).top-(Math.round(h*.6)*.16+64*w/1280))<.5&&Math.abs(modelAt(w,h,5,2).big-80*w/1280)<.01)
   assert.ok(modelAt(1728,720,5,2).line/720>25/640*.93,'never much smaller')
+})
+
+test('The wordmarks are the makers’ own files, as makers says they are',()=>{
+  for(const [by,{file,size,caps}] of Object.entries(makers)){
+    const svg=readFileSync(new URL('../public/'+file,import.meta.url),'utf8')
+    // Shapes in the one light colour the maker gives them, and nothing else.
+    assert.deepEqual([...svg.matchAll(/<(\w+)/g)].map(m=>m[1]).filter(n=>n!=='svg'&&n!=='path'),[],by)
+    assert.deepEqual([...new Set([...svg.matchAll(/fill="([^"]+)"/g)].map(m=>m[1].toLowerCase()).filter(c=>c!=='none'))],[{OpenAI:'#fff',Anthropic:'#faf9f5'}[by]],by+': the maker’s colour')
+    assert.ok(svg.length<2200,by+': as small as it was')
+    const root=/<svg[^>]*>/.exec(svg)[0],box=/viewBox="([^"]+)"/.exec(root)?.[1].trim().split(/[\s,]+/).map(Number).slice(2)??['width','height'].map(n=>parseFloat(new RegExp(' '+n+'="([^"]+)').exec(root)[1]))
+    assert.ok(Math.abs(box[0]/box[1]-size[0]/size[1])<.001,by+': the proportions of its file')
+    assert.ok(caps[0]>=0&&caps[1]<=1&&caps[1]>caps[0])
+  }
+})
+
+test('Both models carry their maker’s own wordmark, whole and with air around it, in every shape',()=>{
+  const image={width:4,height:4},models=cards.filter(c=>c.lines)
+  assert.deepEqual(models.map(c=>c.head.by),Object.keys(makers))
+  for(const [w,h] of shapes){
+    const seen=models.map(card=>{
+      const lines=[],by=card.head.by,mark=makers[by],p=drawnOn(l=>lines.push(l),paintCard(card,w,h,{badge:image,logo:image,makers:{OpenAI:image,Anthropic:image}},true)),here=`${by} at ${w}x${h}: `
+      assert.ok(!lines.some(l=>l.s===by),here+'no type in its place')
+      const rows=modelAt(w,h,5,2),name=lines[0],k=name.px/rows.big,y=name.foot-.22*name.px,at=markAt(mark,w/2,y,name.px,rows.by*k),[top,foot]=mark.caps.map(c=>at.top+c*at.high)
+      assert.ok(Math.abs(at.wide/at.high-mark.size[0]/mark.size[1])<1e-9,here+'its proportions')
+      assert.ok(p.logo.left<=at.left&&p.logo.top<=at.top&&p.logo.left+p.logo.canvas.width>=at.left+at.wide&&p.logo.top+p.logo.canvas.height>=at.top+at.high,here+'the whole file')
+      // The file's own air stays free: nothing but the name above, the first line below.
+      assert.ok(at.top>=y-.01*name.px,here+'free of the name');assert.ok(top>=y+.2*name.px+.5*(foot-top),here+'free of the tail of a p');assert.ok(at.top+at.high<=lines[1].top,here+'free of the first line')
+      assert.ok(at.left>=0&&at.left+at.wide<=w,here+'inside the picture')
+      return [top,foot]
+    })
+    for(const i of [0,1])assert.ok(Math.abs(seen[0][i]-seen[1][i])<.01,`one height and one base at ${w}x${h}`)
+  }
 })
 
 test('The name of a licence never breaks, on any shape',()=>{
@@ -219,7 +251,7 @@ test('Without motion every credit of the roll is whole on one of its pages, in e
   assert.ok(stops.every(([from,shows],i)=>from>=roll.from&&from<roll.to&&shows>roll.from+1.8&&shows<roll.to-.5&&(!i||shows>stops[i-1][1])))
   for(const [w,h] of shapes){
     const phone=w<h,u=unit(w,h),[,top,foot]=edges(phone),lines=[]
-    drawnOn(l=>lines.push(l),paintCard(tools,w,h,{badge:image,logo:image},true))
+    drawnOn(l=>lines.push(l),paintCard(tools,w,h,{badge:image,logo:image,makers:{OpenAI:image,Anthropic:image}},true))
     const below=above(phone)*h+Math.max(...lines.map(l=>l.foot))+(10+(phone?26:44))*u,{rows,high}=drawnOn(()=>{},place(phone)),{up}=course(below,high,u,h)
     const blocks=[];for(const r of rows)if(r.style==='role')blocks.push([r]);else blocks.at(-1).push(r)
     assert.equal(blocks.length,parts.length)

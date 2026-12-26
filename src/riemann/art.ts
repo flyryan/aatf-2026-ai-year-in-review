@@ -41,8 +41,7 @@ export class Plates{
   }
 }
 export async function loadArt(){
-  const fonts=Promise.all(['900 36px Gotham','700 20px Gotham','600 16px Jet','500 16px Work'].map(s=>document.fonts.load(s)))
-  lettering(fonts)
+  const fonts=lettering(['900 36px Gotham','700 20px Gotham','600 16px Jet','500 16px Work'])
   const [plates,dome]=await Promise.all([loadCels('riemann',[...images,'numberphile']),loadCels('october',['vault']),excerpt.clip.prepare()])
   if(!streaming)await fonts
   return {...plates,...dome}

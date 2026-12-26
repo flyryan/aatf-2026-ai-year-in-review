@@ -1,10 +1,11 @@
 import {WebGLRenderer,PerspectiveCamera,Scene,type Texture,CanvasTexture,Vector3,Matrix4,LinearFilter,Color,
   type Object3D,type Mesh,type Material,type BufferGeometry} from 'three'
 import {compile,proof,type Step} from '../overture/shaders.ts'
-import {loadCels,decode} from '../overture/stream.ts'
+import {loadCels,decode,lettered} from '../overture/stream.ts'
 import {mix,sat} from '../stage/math.ts'
 import {Pace} from '../opus/pace.ts'
 import {stations,at,lasts,credits as end,type StationId} from './timing.ts'
+import {fewer,upright} from './shape.ts'
 import type {Kit,Station,Frame,Make} from './station.ts'
 import {finder} from './places.ts'
 import {standin} from './standin.ts'
@@ -133,7 +134,7 @@ export class Credits{
   resize(w:number,h:number){
     this.wide=w;this.tall=h
     const k=this.master?1:Math.min(1,Math.sqrt(limit/(w*h)))*this.pace.scale
-    const W=Math.round(w*k),H=Math.round(h*k)
+    const [W,H]=fewer(w,h,k)
     this.canvas.width=W;this.canvas.height=H
     this.renderer.setViewport(0,0,W,H)
     this.lens.resize(W,H);this.hall.resize(W,H,this.light?.4:.5)
@@ -152,7 +153,7 @@ export class Credits{
   private *hang():Generator<Step>{
     // Type on a canvas is painted once: its typefaces have to be here before.
     let typed=false
-    Promise.all(['900 40px Gotham','700 40px Gotham','600 40px Jet','500 40px Work','700 40px Caveat','500 40px Newsreader'].map(f=>document.fonts.load(f))).finally(()=>{typed=true})
+    lettered(['900 40px Gotham','700 40px Gotham','600 40px Jet','500 40px Work','700 40px Caveat','500 40px Newsreader']).finally(()=>{typed=true})
     while(!typed)yield 'wait'
     const r=this.renderer,views=[[this.scene,this.probe,this.lens.stage],this.lights.view,...this.lens.views] as const
     yield* compile(r,views);yield* proof(r,views)
@@ -264,7 +265,7 @@ export class Credits{
   async everything(){for(const id of this.only?[this.only]:ids)await this.ready(at[id]+.01)}
   private frame(p:Place,time:number,low:boolean):Frame{
     const w=this.canvas.width,h=this.canvas.height,{id}=p
-    return {...p===this.guest?{t:time,lasts:Infinity}:{t:time-at[id],lasts:lasts[id]},time,w,h,phone:w/h<1,low}
+    return {...p===this.guest?{t:time,lasts:Infinity}:{t:time-at[id],lasts:lasts[id]},time,w,h,phone:upright(w,h),low}
   }
   // The camera of one station, in the world.
   private seen(p:Place,f:Frame){

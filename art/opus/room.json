@@ -1,7 +1,7 @@
 {
  "about":"Made by tools/opus/room.py. All numbers are samples at 48 kHz: in the poem, when, where on the reel and how long. For the rest, where and how long.",
  "slate":2400,
- "bed":[[0, 9600, 2774400]],
+ "bed":[[-76800, 9600, 2851200]],
  "pour":[1994400, 230400],
  "words":{
   "hill":[[173280, 9600, 111360]],

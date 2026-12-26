@@ -22,6 +22,7 @@ import {Scored} from './scored.ts'
 import {Built} from './built.ts'
 import {measure,raised,townPage} from './layout.ts'
 import {moment} from '../world/moment.ts'
+import {upright} from '../shape.ts'
 
 const films=[{name:['The City','That Answered'],by:'GPT-6.3 Astra',at:moment(22,127)},{name:['Fourteen Lines'],by:'Claude Opus 5.6',at:moment(23,62)}] as const
 // A film's name, who made it and when its six hours began, as one plate of light.
@@ -101,7 +102,7 @@ class Films implements Station{
     this.words=say(this.said[0],['Two AIs each got six hours','to make a film of their own.'],.44)
     this.lines=say(this.said[1],['Two AIs each','got six hours','to make a film','of their own.'],.66);group.add(...this.said);yield 'work'
     const c=kit.renderer.domElement
-    yield* this.load(c.width===300&&c.height===150?innerHeight>innerWidth:c.height>c.width)
+    yield* this.load(c.width===300&&c.height===150?upright(innerWidth,innerHeight):upright(c.width,c.height))
     this.whale=new Whale(this.answer.body);group.add(this.whale.mesh);yield 'work'
     while(!art){if(failed)throw failed;yield 'wait'}
     yield* this.town.build(kit.renderer,art)
@@ -135,8 +136,8 @@ class Films implements Station{
   }
   // Somebody turned the tablet: the pages of the other shape, a piece at a time.
   turn(w:number,h:number):Step|undefined{
-    if(this.pages[h>w?'tall':'wide'])return
-    const next=(this.turning??=this.load(h>w)).next()
+    if(this.pages[upright(w,h)?'tall':'wide'])return
+    const next=(this.turning??=this.load(upright(w,h))).next()
     if(!next.done)return next.value
     this.turning=undefined;return 'work'
   }

@@ -1,5 +1,6 @@
 import {Group} from 'three'
 import type {Frame,Kit,Make,Station,Step,View} from '../station.ts'
+import {upright} from '../shape.ts'
 import {long,made as film} from './numbers.ts'
 import {Count} from './count.ts'
 import {World} from './world.ts'
@@ -13,7 +14,7 @@ export const make:Make=(kit:Kit):Station=>{
   let signsOn:Record<string,Letters>={},made='',badge:HTMLImageElement|undefined
   const clear=()=>{for(const l of Object.values(signsOn)){group.remove(l.root);l.dispose()}signsOn={}}
   function *hang(w:number,h:number,now:boolean):Generator<Step>{
-    const phone=w/h<1,key=w+'x'+h
+    const phone=upright(w,h),key=w+'x'+h
     if(made===key||!badge)return
     clear();made=key
     yield* count.make(kit,w,h,now)

@@ -1,6 +1,7 @@
 import {Group,Matrix4,NoColorSpace,Object3D,Vector3,type BufferGeometry,type Mesh,type ShaderMaterial,type Texture} from 'three'
 import type {Frame,Make,Point,Step,View} from '../station.ts'
 import {mix,sat,smooth} from '../../stage/math.ts'
+import {upright} from '../shape.ts'
 import {last} from '../landing/macro.ts'
 import {label,lettering,gold,type Label,type LabelOptions} from '../world/label.ts'
 import {line,type Line} from '../world/line.ts'
@@ -19,7 +20,7 @@ const names=['wall','table','lamp','tube','board','him'] as const
 // the lamp is the last thing we pass.
 const apart={wall:[3.5,-3.1],table:[2.4,-2.1],lamp:[.95,-.75],tube:[1.0,.35],board:[.95,1.2],him:[.9,2.1]}
 // Upright the words stand above the glass, so it need not go far aside.
-const upright={wall:1.9,table:1.25,lamp:.2,tube:.2,board:.18,him:.15}
+const apartTall={wall:1.9,table:1.25,lamp:.2,tube:.2,board:.18,him:.15}
 // The dot glows, its wax melts and bleeds, veins run out of it, and one of them finds its way.
 export const when={glows:0,melts:.55,bleeds:1.05,veins:1.35,finds:1.95,edge:3.6,panes:4.7,title:5.95,titled:7.85,open:7.9,opened:10.4,text:7.85,told:12.1,live:12.4,pass:12.5,over:16.2}
 // We stay with the ink for a moment. All that comes after it runs on a clock of its
@@ -207,7 +208,7 @@ class Room{
     }
     // Glass.
     const open=smooth(when.open,when.opened,t),thick=mix(.004,.027,smooth(3.6,5.6,early)),edge=mix(.0,.55,smooth(2.6,5,early))+.35*open
-    names.forEach((n,i)=>{const z=(i-(i<2?2:1))*thick,r=sheets[n]!.root.position,[ax,az]=apart[n];r.x=(phone?upright[n]:ax)*open;r.z=mix(z,az*(phone?.8:1),open);sheets[n]!.set(1,edge,smooth(2.4,5,early))})
+    names.forEach((n,i)=>{const z=(i-(i<2?2:1))*thick,r=sheets[n]!.root.position,[ax,az]=apart[n];r.x=(phone?apartTall[n]:ax)*open;r.z=mix(z,az*(phone?.8:1),open);sheets[n]!.set(1,edge,smooth(2.4,5,early))})
     this.panel.power=smooth(1.2,4,early)*1.1
     const words=(set:Label[],a:number,b:number,gap:number,bright=1)=>set.forEach((x,i)=>x.set(smooth(a+i*gap,a+i*gap+.6,t),bright*(1-smooth(b,b+.28,t))))
     const deep=this.deep(t);labels.live.forEach((l,i)=>l.root.position.copy(deep).setY(deep.y-this.rows[i]))
@@ -225,7 +226,7 @@ export const make:Make=kit=>{
   const {lampAt,lampInk}=kit.lights.uniforms,mirrored={value:lampInk.value},none=new Vector3()
   let room:Room|undefined,months=new Group()
   // Which of the two pictures of the room is needed. A turned phone gets the other.
-  const kinds=()=>kit.air.size.value.x<kit.air.size.value.y
+  const kinds=()=>upright(kit.air.size.value.x,kit.air.size.value.y)
   const art:Partial<Record<'wide'|'tall',Art>>={}
   function* load(phone:boolean):Generator<Step>{
     const name=phone?'tall':'wide'
@@ -259,7 +260,7 @@ export const make:Make=kit=>{
       group.add(months);yield* build(phone,true)
     },
     turn(w,h){
-      const phone=w<h
+      const phone=upright(w,h)
       if(room!.phone===phone||art[phone?'tall':'wide'])return
       const next=(turning??=load(phone)).next()
       if(!next.done)return next.value

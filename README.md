@@ -48,6 +48,8 @@ To work on a chapter, switch to `dev` and run `npm run dev`. Open `/august.html`
 
 Run `npm run november:guide` with the November landscape export to build the [private scene guide](tools/scene-guide/README.md). Press **N** to pause and leave a note at the current time.
 
+Run `node art/ending/landing/seams.mjs 1920x1080` after a change to a movement, a drawing or the camera in the closing. It finds pictures that leap although their neighbours move calmly. Run it as `1080x1920` too.
+
 ## Release a cut
 
 Work on [dev](https://github.com/flyryan/2026-ai-year-in-review/tree/dev). The [release script](tools/review.mjs) selects the last approved month. Run `node tools/review.mjs --check-preview` to build and check a newer cut when one is available. Change the selected month only when that cut is ready for the site.

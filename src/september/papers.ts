@@ -43,7 +43,7 @@ function flight(c:C,t:number){
     cubic(origin,[625,226],[259,314],[325,218],2*p):
     cubic([325,218],[352,183],[430,196],arch,2*p-1)
   const head=Math.min(1,until*1.03)
-  filament(c,point,.02,head,'#ffa73f',1.03,68)
+  filament(c,point,.02,head,'#ffa73f',1.03,272)
   for(let i=102;i>=0;i--){
     const born=122.65+i*.0487
     const p=(t-born)/(2.08+.19*rand(i*9+1))

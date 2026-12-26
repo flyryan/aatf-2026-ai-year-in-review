@@ -1,10 +1,11 @@
-import {resource,soundtrack,streaming,need,openAt,prefetch} from './stream.ts'
+import {resource,soundtrack,streaming,need,openAt,prefetch,insist,makeDo,retype} from './stream.ts'
 import {afresh,onceMore,shown} from './kept.ts'
 import {safari} from './paint.ts'
 import type {Footage} from './footage.ts'
 import {screenKeeper} from './awake.ts'
 import {wholePage} from './whole-page.ts'
 import {sideOf,taps} from './taps.ts'
+import {fewer} from './shape.ts'
 
 interface Film {
   resize(w:number,h:number):void
@@ -334,6 +335,7 @@ export function player(options:Options){
         if(reduced)excerpt.clip.pause()
         else excerpt.clip.sync(time-excerpt.at,playing,render)
       }
+      retype(()=>document.body.classList.contains('away'))
       draw(time)
     })
     drawn=true
@@ -352,7 +354,8 @@ export function player(options:Options){
     if(!film||buffering)return
     const {clientWidth:w,clientHeight:h}=el
     const dpi=Math.min(2,devicePixelRatio,2160/Math.max(w,h),Math.sqrt(2550000/w/h))
-    const width=Math.round(w*dpi),height=Math.round(h*dpi)
+    // The canvas is upright or wide just as the page is: the files that come ahead go by the page.
+    const [width,height]=fewer(w,h,dpi)
     if(starting||el.width!==width||el.height!==height)film.resize(width,height)
     render()
   }
@@ -439,7 +442,7 @@ export function player(options:Options){
   function waitForArt(gesture=false,launch=false){
     if(!streaming)return false
     const id=++request
-    const task=(launch?openAt:need)(time,(done,total)=>{if(id===request)meter(done,total)},reduced)
+    const waited=buffering,task=(launch?openAt:need)(time,(done,total)=>{if(id===request)meter(done,total)},reduced)
     if(buffering)clearLoad()
     if(!task)return false
     buffering=true;drawn=false
@@ -457,6 +460,8 @@ export function player(options:Options){
     insert()?.clip.pause()
     el.setAttribute('aria-busy','true')
     render()
+    // Whoever comes back while the film still waits has waited enough.
+    if(waited)void insist()
     notice=window.setTimeout(()=>{
       clearTimeout(toast)
       const what=options.part?.(time)||[...document.querySelectorAll<HTMLButtonElement>('#chapters button')]
@@ -473,6 +478,7 @@ export function player(options:Options){
     },()=>{
       if(id!==request)return
       clearLoad()
+      if(gesture&&makeDo()&&waitForArt(false,launch))return
       if(game)game.disabled=true
       pause()
       message('Couldn’t load this scene. Press Play to retry.')
@@ -710,8 +716,19 @@ export function player(options:Options){
       if(direct){
         time=Math.max(0,Math.min(length,Number(at)))
         if(audio.readyState>0&&Math.abs(audio.currentTime-time)>.001)audio.currentTime=time
+        // Without a cover the film waits here, and an answer that has fallen silent never ends that.
+        // The first press on Play waits along (early.js). Whoever presses again has waited enough.
+        const start=button('start'),first=start.onclick
+        if(first){
+          start.disabled=false
+          start.onclick=e=>{
+            if('pressed' in start.dataset)void insist()
+            else{first.call(start,e);start.disabled=false}
+          }
+        }
       }
-      await openAt(time,meter,reduced)
+      // What a link misses, Play asks for once more.
+      await Promise.resolve(openAt(time,meter,reduced)).catch(e=>{if(!direct)throw e})
       if(direct&&time>0)prefetch(time,lookAhead)
       if(!direct)await need(-1,()=>{})
     }else film.prepare()

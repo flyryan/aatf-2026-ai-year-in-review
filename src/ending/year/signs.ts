@@ -1,6 +1,7 @@
 import {cue,lasts} from './time.ts'
 import {look,spot} from './moves.ts'
 import {gold,paintSign,type Sign} from './letters.ts'
+import {upright} from '../shape.ts'
 
 // The words over the city, and where they stand in the picture.
 const statement='900 Gotham',plain='700 Gotham'
@@ -32,8 +33,8 @@ export const signs=(phone:boolean,badge?:HTMLImageElement):Record<Name,Sign>=>ph
 export const times:Record<Name,readonly [number,number,number,number]>={source:[cue.sentence,cue.address,cue.clear,cue.clear+.9],made:[cue.made-.35,cue.made+.75,cue.madeEnd-.2,cue.madeEnd+.5]}
 // Beyond 16:9, and upright on a tablet, a sign keeps its height: there is no
 // more room above it.
-export const widthOf=(name:Name,ratio:number)=>places(ratio<1)[name].wide*Math.min(1,(ratio<1?.5:16/9)/ratio)
-export const stand=(name:Name,ratio:number)=>{const p=places(ratio<1)[name];return spot(p.when,ratio,p.at,p.depth,widthOf(name,ratio))}
+export const widthOf=(name:Name,ratio:number)=>places(upright(ratio))[name].wide*Math.min(1,(upright(ratio)?.5:16/9)/ratio)
+export const stand=(name:Name,ratio:number)=>{const p=places(upright(ratio))[name];return spot(p.when,ratio,p.at,p.depth,widthOf(name,ratio))}
 
 export interface Box{x:number,y:number,width:number,height:number}
 const measured=new Map<boolean,{x0:number,x1:number,y0:number,y1:number}>()
@@ -41,7 +42,7 @@ const measured=new Map<boolean,{x0:number,x1:number,y0:number,y1:number}>()
 // size, as parts of the picture. For the link that lies over it.
 export function addressOver(t:number,w:number,h:number):Box|undefined{
   if(t<cue.address||t>cue.clear+.2||t>=lasts)return
-  const phone=w/h<1
+  const phone=upright(w,h)
   let m=measured.get(phone)
   if(!m)measured.set(phone,m=paintSign(signs(phone).source,600).where(address))
   const s=stand('source',w/h),{position:p,target:q,fov}=look(t,w/h)

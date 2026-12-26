@@ -1,6 +1,7 @@
 import {type C,type Set,type Point,cover,rect,line,oval,spot,sheet,pen,rand,dissolve,mix,tint,ease,
   sat,pulse,halo,track,sparkle,windowed,brass,focus,edge} from './stage.ts'
 import {emptied} from '../overture/kept.ts'
+import {whole} from '../stage/whole.ts'
 
 // Forty-three towers, twenty windows across and fifty floors. In the
 // close shot a room is individually furnished. Farther back we print
@@ -309,6 +310,7 @@ export function agents(s:Set){
     c.save();c.translate(dx,dy);c.scale(factor,factor)
     skyline(c,r,t,factor,list)
     c.restore()
+    whole(c)
   }
   dissolve(c,ease(3.1,6.62,t),()=>{
     rect(c,0,0,w,h,0,tint(c,0,h*.5,0,h,'#05183000','#06172aa5'))

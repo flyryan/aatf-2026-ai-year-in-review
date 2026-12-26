@@ -3,6 +3,7 @@ import {type C,ease,mix,sheet,stops} from '../../overture/paint.ts'
 import {Tube,onGlass} from '../../previously/tube.ts'
 import {Calendar} from '../../previously/calendar.ts'
 import type {Article} from '../../previously/article.ts'
+import {upright} from '../shape.ts'
 import {cues,lamp,golden} from './times.ts'
 import {type Bend,fine} from './bend.ts'
 
@@ -23,11 +24,11 @@ export const placement=(phone:boolean)=>new DOMMatrix(phone?[.4304,-.14,.2312,.1
 // Close enough that the frame lies inside the glass.
 export const inside=(w:number,h:number):Eye=>({k:Math.max(w/200,h/164),...middle})
 export function wide(w:number,h:number):Eye{
-  const phone=w/h<1.01,k=phone?w/838:Math.min(w/1000,h/606)
+  const phone=upright(w,h),k=phone?w/838:Math.min(w/1000,h/606)
   return {k,x:Math.min(phone?440:484,1000-w/(2*k)),y:phone?318:314}
 }
 export function resting(w:number,h:number):Eye{
-  if(w/h<1.01)return {k:w/840,x:438,y:372}
+  if(upright(w,h))return {k:w/840,x:438,y:372}
   const k=Math.min(w/1106,h/622)
   return {k,x:474,y:334}
 }
@@ -42,7 +43,7 @@ const frames={
   year:[[10,60,940,592,0,0],[70,60,850,640,0,.02]]
 } as const
 export function framed(name:keyof typeof frames,w:number,h:number,closer=1):Eye{
-  const [x0,y0,x1,y1,sx,sy]=frames[name][w/h<1.01?1:0],a=w/h,W=Math.max(x1-x0,(y1-y0)*a),H=W/a
+  const [x0,y0,x1,y1,sx,sy]=frames[name][upright(w,h)?1:0],a=w/h,W=Math.max(x1-x0,(y1-y0)*a),H=W/a
   return {k:w/W*closer,x:(x0+x1)/2+sx*(W-(x1-x0)),y:(y0+y1)/2+sy*(H-(y1-y0))}
 }
 // From one place to the other at an even speed: `starts` and `stops` say which part of the
@@ -122,7 +123,7 @@ export class Room{
   // The film's last picture fills the frame, then the frame turns out to be a tube.
   // As long as nothing is bent it lies on the screen pixel for pixel.
   private news(w:number,h:number,t:number,view:{left:number,top:number,right:number,bottom:number},bow:number){
-    if(w/h<1.01){
+    if(upright(w,h)){
       // Upright, the glass takes a piece from the middle, below the headline.
       const top=Math.max(100,view.top+3-26*bow),bottom=Math.min(340,view.bottom-3+26*bow)
       const left=most(261,view.left+3,16),width=-most(-276,view.left-view.right+6,40),height=width*h/w

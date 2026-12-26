@@ -1,4 +1,5 @@
 import {pictures as dawn} from './dawn/edition.ts'
+import {upright} from './shape.ts'
 
 // Every picture and list that only the ending has, in the order it needs them.
 // The site and the offline film take exactly these along (tools/overture-*.mjs).
@@ -17,8 +18,8 @@ export const files={
   music:[...many('music',['lines'],'bin'),...many('music',['skyline'])],
   films:many('films',['score','town'].flatMap(n=>['wide','phone'].map(k=>n+'-'+k))),
   year:many('year',[...[0,1,2].flatMap(p=>[0,1,2,3].map(s=>'w'+p+s)),...[0,1,2,3,4,5].map(n=>'near'+n)],'avif'),
-  // The company's mark with a size of its own. Some browsers paint a drawing without one as nothing.
-  names:many('names',['trendai'],'svg'),
+  // The company's mark and those of the two makers, each with a size of its own. Some browsers paint a drawing without one as nothing.
+  names:many('names',['trendai','openai','anthropic'],'svg'),
   dawn
 } as const
 // Only whoever stays after the film and looks around needs these.
@@ -30,6 +31,6 @@ export const carried=(ends:'december'|'landing'|'credits')=>ends==='december'?[]
 export function fits(name:string,aspect:number){
   const kind=/\/(?:open\/(wide|tall)|dawn\/(wide|tall)|films\/(?:score|town)-(wide|phone))-?/.exec(name)
   if(!kind)return true
-  if(kind[3])return kind[3]===(aspect<1?'phone':'wide')
-  return kind[2]?kind[2]===(aspect<1.01?'tall':'wide'):kind[1]===(aspect<1?'tall':'wide')
+  if(kind[3])return kind[3]===(upright(aspect)?'phone':'wide')
+  return (kind[1]??kind[2])===(upright(aspect)?'tall':'wide')
 }

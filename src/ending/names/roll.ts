@@ -3,6 +3,7 @@ import {field,rows as sources} from '../after/sources.ts'
 import {print,sheet,widthOf,type Print,type Row,type Sheet,type Styles} from '../year/glyphs.ts'
 import {cream,gold} from '../year/letters.ts'
 import {sat,smooth} from '../../stage/math.ts'
+import {upright} from '../shape.ts'
 import {edges,roll} from './cards.ts'
 
 // The roll of credits. It has every row that the page has under Sources, and is made
@@ -130,7 +131,7 @@ export interface Rolling{
 }
 // What is still there at the end goes as the next card comes.
 export function* rolling(kit:Kit,w:number,h:number,u:number,below:number,now:boolean):Generator<Step,Rolling>{
-  const phone=w<h,styles=stylesFor(phone),{rows,high}=yield* place(phone,now)
+  const phone=upright(w,h),styles=stylesFor(phone),{rows,high}=yield* place(phone,now)
   const letters:Record<string,Set<string>>={}
   for(const r of rows)for(const c of r.text)(letters[r.style]??=new Set()).add(c)
   const on:Sheet=yield* sheet(kit,styles,letters,u,now)

@@ -7,6 +7,7 @@ import {rand} from '../../stage/math.ts'
 import type {Frame,Kit,Make,Station,Step,View} from '../station.ts'
 import {Page,dotSize,dots,size} from '../landing/page.ts'
 import {lying} from '../landing/hand.ts'
+import {upright} from '../shape.ts'
 import {type Box,onDesk,onSheet,sheetBox} from './paint.ts'
 import {desk,pane,through} from './place.ts'
 import {today} from './edition.ts'
@@ -17,13 +18,13 @@ import {fragmentShader,motes,vertexShader} from './light.ts'
 // ends: from `still` on, everything comes back after `round` seconds, so this
 // is also the picture behind the end screen for as long as anyone wants.
 type Kind='wide'|'tall'
-const kindOf=(aspect:number):Kind=>aspect>=1.01?'wide':'tall'
+const kindOf=(aspect:number):Kind=>upright(aspect)?'tall':'wide'
 const art:Record<Kind,Box>={wide:[-420,-219.7,1600,900],tall:[0,-742,1000,2040]}
 const lit:Record<Kind,Box>={wide:art.wide,tall:[0,-120,1000,900]}
 // He on his own, in each of the two.
 const his:Record<Kind,Box>={wide:[500,130,680,550],tall:[490,130,510,690]}
 // How much of the painting there is to see: on a tablet that stands, less of the floor.
-const room=(aspect:number):Box=>aspect>=1.01?art.wide:aspect>.74?[0,-258,1000,1333.3]:art.tall
+const room=(aspect:number):Box=>!upright(aspect)?art.wide:aspect>.74?[0,-258,1000,1333.3]:art.tall
 // Where the page lies, all around.
 const around=(kind:Kind)=>{const c=place.pad[kind].corners,[x,y]=[0,1].map(i=>c.map(p=>p[i]));return {left:Math.min(...x),top:Math.min(...y),low:Math.max(...y)}}
 
@@ -62,11 +63,11 @@ const turn=(t:number)=>(t-cues.still)/cues.round
 // phone on its side what lies left of the monitor's picture and of the page.
 export interface Free{x:number,y:number,width:number,height:number,only?:'tight'|'side'}
 export function free(w:number,h:number):Free[]{
-  const [x,y,W,H]=framed(cues.still+cues.round,w,h),wide=w/h>=1.01,in1=.035
+  const [x,y,W,H]=framed(cues.still+cues.round,w,h),wide=!upright(w,h),in1=.035
   const {left,top}=around('wide'),places:(readonly [toX:number,toY:number,only?:Free['only'],fromX?:number])[]=wide?
     [[74,112],[30,368],[665,72,,325],[262,top-8,'side'],[left-8,1e4,'side']]:[[716,-72],[1e4,-72,'tight']]
   return places.map(([u,v,only,a=-1e4])=>{
-    const l=Math.max(in1,(a-x)/W),t=in1*w/h*(only?w<h?1:.4:w<h?1.6:1),r=Math.min(1-in1,(u-x)/W),d=Math.min(1-in1,(v-y)/H)
+    const l=Math.max(in1,(a-x)/W),t=in1*w/h*(only?wide?.4:1:wide?1:1.6),r=Math.min(1-in1,(u-x)/W),d=Math.min(1-in1,(v-y)/H)
     return {x:l,y:t,width:r-l,height:d-t,...only&&{only}}
   }).filter(b=>b.width>0&&b.height>0).sort((a,b)=>b.width*b.height-a.width*a.height)
 }
@@ -149,7 +150,7 @@ export const make:Make=(kit:Kit):Station=>{
       more=undefined;wanted=undefined;return 'work'
     },
     view({t,w,h}:Frame):View{
-      const phone=w/h<1,position:[number,number,number]=[0,phone?3.9:3.3,5.6],fov=phone?58:42,g=Math.tan(fov*Math.PI/360)
+      const phone=upright(w,h),position:[number,number,number]=[0,phone?3.9:3.3,5.6],fov=phone?58:42,g=Math.tan(fov*Math.PI/360)
       const [x,y]=third(Math.min(t,2.4),w,h),X=(x*2-1)*g*w/h,Y=(1-2*y)*g
       // Which way to look, so that `enter` is seen in the direction (X,Y).
       const dx=enter[0]-position[0],dy=enter[1]-position[1],dz=enter[2]-position[2],far=Math.hypot(dx,dy,dz)

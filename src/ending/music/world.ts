@@ -2,6 +2,7 @@ import * as T from 'three'
 import type {C} from '../../overture/paint.ts'
 import type {Kit,Step} from '../station.ts'
 import {oval,paint,spot,tint,type} from '../../overture/paint.ts'
+import {lettered} from '../../overture/stream.ts'
 import {rail as rails} from '../../june/train.ts'
 import {tone} from '../world/glsl.ts'
 import {base,f} from '../swirl/glsl.ts'
@@ -19,7 +20,7 @@ export interface Art{engine:T.Texture,coach:T.Texture,town:T.Texture,sky:T.Textu
 // there so far: whoever stops in the middle can give it back.
 export function* paintings(kit:Kit,sent:T.Texture[],engine:HTMLImageElement,coach:HTMLImageElement,town:HTMLImageElement,sky:HTMLImageElement):Generator<Step,Art>{
   const o={color:T.NoColorSpace},r=kit.renderer,g=r.getContext() as WebGL2RenderingContext
-  let typed=false;document.fonts.load('bold 25px Newsreader').finally(()=>{typed=true})
+  let typed=false;lettered(['bold 25px Newsreader']).finally(()=>{typed=true})
   while(!typed)yield 'wait'
   const bind=(t:T.Texture)=>r.state.bindTexture(g.TEXTURE_2D,(r.properties.get(t) as {__webglTexture:WebGLTexture}).__webglTexture)
   // The bridge and the track go on for ever.

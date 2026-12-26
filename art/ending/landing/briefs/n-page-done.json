@@ -1,0 +1,9 @@
+{
+ "prompt": "Use: the final clean-up of one cut-out cel of a hand-inked 2D animated feature film. Reference 1 is the cel on plain grey. Give back EXACTLY this drawing, line for line, at the same place and size: same head, same open eye and its look to the lower left, same smile, quiff, scarf, back, traces, legs, tail, stool, colours and light. ONLY THIS CHANGES: (1) The far paw, the one at the far left behind the pencil, no longer hovers like a claw: it rests FLAT on a table top at the same height, palm down, seen from the side, the three fingers straight, relaxed and close together, pointing to the left, the thumb hidden. (2) The lead of the pencil, its sharp point at the lower left, is RED like the lacquer, not black. (3) The corner of the mouth is one clean ink line with a small dimple, without any second faint line beside it. Every other line stays where it is. Paws have THREE fingers and a thumb. Background: true transparent alpha everywhere around him, between arms and body and between the stool's legs. No desk, no paper, no keyboard, no monitor, no lamp, no window, no room, no floor, no shadow, no motion lines, no text, no border. Quiff, tail, paws, feet and all four feet of the stool inside the frame. No open mouth, no teeth, no whiskers.",
+ "refs": [
+  "working/ending/build/landing/guides/n-page-mix-grey.png"
+ ],
+ "ratio": "1:1",
+ "resolution": "2K",
+ "transparent": true
+}

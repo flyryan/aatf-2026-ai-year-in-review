@@ -15,6 +15,11 @@ const due=({uses}:Good,t:number,after=0)=>Math.min(Infinity,...uses.filter(([,to
 export class Supply{
   private there=new Set<Good>()
   private work?:{good:Good,steps:Generator<Step>}
+  // Those that have done nothing but wait so far: their file isn't here. They hold no memory
+  // yet, so the others go first. Whoever has begun to unpack gets through before the next one.
+  private waits=new Map<Good,Generator<Step>>()
+  // Those that broke off while they were unpacked: how often, and when they get another try.
+  private broke=new Map<Good,{often:number,next:number}>()
   // `all`: nothing goes again. Whoever takes single pictures wants no waiting.
   constructor(private goods:readonly Good[],private all=false){}
   // Everything that this second and the next one show is there.
@@ -27,25 +32,42 @@ export class Supply{
     const wanted=(g:Good,after=0)=>Math.min(due(g,t,after),due(g,soon,after))
     if(!this.work){
       if(!this.all)for(const g of this.there)if(wanted(g,.5)>(g.lead??lead)+.5){g.drop();this.there.delete(g)}
-      let good:Good|undefined,soon=Infinity
-      for(const g of this.goods){
-        const d=wanted(g),comes=this.all?0:d<=(g.lead??lead)?d:Infinity
-        if(comes<soon&&!this.there.has(g)){soon=comes;good=g}
+      const next=this.goods.filter(g=>!this.there.has(g)&&(this.all||wanted(g)<=(g.lead??lead)))
+      if(!this.all)next.sort((a,b)=>wanted(a)-wanted(b))
+      for(const good of next){
+        if(performance.now()<(this.broke.get(good)?.next??0))continue
+        const steps=this.waits.get(good)??good.bring(),{done,value}=this.one(good,steps)
+        if(value==='wait'){if(!done)this.waits.set(good,steps);continue}
+        this.waits.delete(good)
+        if(done){this.broke.delete(good);this.there.add(good)}else this.work={good,steps}
+        return 'work'
       }
-      if(!good)return
-      this.work={good,steps:good.bring()}
+      return next.length?'wait':undefined
     }
-    const {good,steps}=this.work,{done,value}=steps.next()
-    if(!done)return value
-    this.there.add(good);this.work=undefined;return 'work'
+    const {good,steps}=this.work,{done,value}=this.one(good,steps)
+    if(!done||value)return value as Step
+    this.broke.delete(good);this.there.add(good);this.work=undefined;return 'work'
   }
-  // What nobody can do without at t. What comes after it is brought while the film plays.
+  // Right after a stop of the graphics a browser may refuse to unpack a picture. What has come of
+  // it goes, and it is brought anew after a moment. After the third time the film goes on without it.
+  private one(good:Good,steps:Generator<Step>):IteratorResult<Step,Step|void>{
+    try{return steps.next()}catch(e){
+      this.waits.delete(good);this.work=undefined;good.drop()
+      const often=(this.broke.get(good)?.often??0)+1
+      if(often>2){this.broke.delete(good);this.there.add(good);throw e}
+      this.broke.set(good,{often,next:performance.now()+250*often});return {done:true,value:'wait'}
+    }
+  }
+  // What nobody can do without at t. What comes after it is brought while the film plays,
+  // and so is what only waits for its file: somebody may want another moment meanwhile.
   *open(t:number):Generator<Step>{
-    for(let s:Step|undefined='work';s&&(this.all||!this.whole(t));){s=this.step(t);if(s)yield s}
+    for(let s:Step|undefined='work';s&&(this.all||!this.whole(t)&&(s==='work'||this.work));){s=this.step(t);if(s)yield s}
   }
   // Somebody else needs the memory.
   close(){
     if(this.work){this.work.steps.return(undefined);this.work.good.drop();this.work=undefined}
+    for(const s of this.waits.values())s.return(undefined)
+    this.waits.clear();this.broke.clear()
     for(const g of this.there)g.drop()
     this.there.clear()
   }

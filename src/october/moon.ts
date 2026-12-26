@@ -90,17 +90,24 @@ function necklace(c:C,front:boolean,t:number){
       })
     }
     if(close===1)continue
+    // A trail that turns from behind the Moon to in front of it lies on both sides of it. The piece
+    // where it turns is in open sky and belongs to the back. In light, two round ends would shine
+    // twice where the halves meet, so there they end flat.
     const path=new Path2D()
-    let same=false
-    for(let j=0;j<=19;j++){
-      const p=j?flight(i,t-j*.031):{u,b,near}
-      if(p.near!==front){same=false;continue}
-      if(same)path.lineTo(p.u,p.b)
-      else path.moveTo(p.u,p.b)
-      same=true
+    let last={u,b,near},drawn=false,parted=false
+    for(let j=1;j<=19;j++){
+      const p=flight(i,t-j*.031)
+      if((p.near&&last.near)===front){
+        if(!drawn)path.moveTo(last.u,last.b)
+        path.lineTo(p.u,p.b)
+        drawn=true
+      }else{drawn=false;parted=true}
+      last=p
     }
-    paint(c,path,null,k*.97,'#f7a03013')
-    paint(c,path,null,k*.251,i%3===1?'#9be9ffb3':'#ffda86b3')
+    c.lineCap=parted?'butt':'round';c.lineJoin='round'
+    for(const [width,color] of [[k*.97,'#f7a03013'],[k*.251,i%3===1?'#9be9ffb3':'#ffda86b3']] as const){
+      c.lineWidth=width;c.strokeStyle=color;c.stroke(path)
+    }
   }
   c.restore()
 }

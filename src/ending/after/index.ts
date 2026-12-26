@@ -9,6 +9,7 @@ import {credits as names,news,writers} from './sources.ts'
 import {lookAround} from './look.ts'
 import type {Make} from '../station.ts'
 import type {Visit} from '../credits.ts'
+import {upright} from '../shape.ts'
 
 // What the page itself lays over the credits: the address as a real link, the
 // way into both companions while their films stand, and the end of the film.
@@ -106,7 +107,7 @@ export function after(film:Film,{length,credits,part='credits'}:{length:number,c
     const from=screen.getBoundingClientRect(),places:Room[]=(part==='credits'?morning:paper)(w,h)
     const [today,...rows]=[...end.children] as HTMLElement[],icons=()=>document.getElementById('modes')?.getBoundingClientRect()
     today.style.left=today.style.top=''
-    end.dataset.on=part==='landing'&&w<h*1.01?'desk':'wall';end.dataset.part=part
+    end.dataset.on=part==='landing'&&upright(w,h)?'desk':'wall';end.dataset.part=part
     // The first line, left of the icons if they stand above.
     const first=()=>{
       const at=icons(),beside=at?.height&&at.bottom-from.top<h/2?at:undefined,right=beside?beside.left-from.left-14:w-24,middle=beside?(beside.top+beside.bottom)/2-from.top:h*.1
@@ -132,12 +133,12 @@ export function after(film:Film,{length,credits,part='credits'}:{length:number,c
       const across=side?Math.max(...rows.map(r=>r.scrollWidth)):end.scrollWidth
       return end.offsetHeight<=foot-top+1&&across<=wide+1&&(broken||whole)
     })
-    const all=part==='credits',upright=w<h*1.01
+    const all=part==='credits',high=upright(w,h)
     for(const size of [1,.92,.85])if(fits(size,false))return
-    for(const size of [1,.92,.85,.8])if(size>.8&&fits(size,true)||all&&(size>.8&&fits(size,true,'column')||upright&&fits(size,true,'tight')))return
+    for(const size of [1,.92,.85,.8])if(size>.8&&fits(size,true)||all&&(size>.8&&fits(size,true,'column')||high&&fits(size,true,'tight')))return
     if(!all)for(const size of [1,.92,.85])if(fits(size,true,'least'))return
-    if(all&&!upright)for(const size of [1,.92,.85])if(fits(size,true,'tight'))return
-    if(all&&!upright)for(const size of [1,.92,.85])if(fits(size,true,'side')||fits(size,true,'side low'))return first()
+    if(all&&!high)for(const size of [1,.92,.85])if(fits(size,true,'tight'))return
+    if(all&&!high)for(const size of [1,.92,.85])if(fits(size,true,'side')||fits(size,true,'side low'))return first()
     end.className='foot';end.style.setProperty('--size',w<1000?'.85':'1')
     const {edge,floor}=bar()
     end.style.setProperty('--edge',edge+'px');end.style.setProperty('--floor',floor+'px')

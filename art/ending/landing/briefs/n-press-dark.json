@@ -1,0 +1,10 @@
+{
+ "prompt": "Use: a relit cel of a hand-inked 2D animated feature film. Reference 1 is the skunk's finished cel in warm lamp light. The lamp has just been switched off.\n\nGive back EXACTLY the drawing of reference 1, line for line, at the same place and size: the same pose, face, eye, smile, both paws, the stretched finger, traces, tail and stool. ONLY THE LIGHT CHANGES, to that of reference 2: no warm light anywhere; dark, quiet blue-grey night shade on everything; the only light is a cool pale blue one from a big window at the RIGHT: a soft edge along his right-hand contour, on quiff, ear, bandana, back, tail and on the stool's right side. A second, much thinner pale blue edge runs along the upper contour of forehead, muzzle and nose and along the tips of the quiff, inside the ink line, so that his profile can be read against a dark wall. White fur is a pale blue-grey, the bandana a deep dark red, the stool a dark red-brown, the silver traces a dull blue-grey. The highlight in the eye stays. Every line stays readable.\n\nBackground: true transparent alpha everywhere, as in reference 1. No room, no floor, no shadow, no glow, no halo, no text, no border. Mouth closed. No teeth.",
+ "refs": [
+  "working/ending/build/landing/masters/n-press-set.png",
+  "working/ending/build/landing/masters/p-look-dark-1.png"
+ ],
+ "ratio": "1:1",
+ "resolution": "2K",
+ "transparent": true
+}

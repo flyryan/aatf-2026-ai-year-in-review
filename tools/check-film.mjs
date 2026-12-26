@@ -135,6 +135,8 @@ try{
   // Chrome only warns about a picture that never loaded and went to the card empty.
   page.on('console',m=>{if(m.type()==='error'||/WebGL.*INVALID/.test(m.text()))errors.push(m.text().slice(0,160))})
   page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+new URL(r.url()).pathname)})
+  // The browser remembers 250 files and then stops, just before the ending's are counted.
+  await page.addInitScript(()=>performance.setResourceTimingBufferSize(5000))
   await page.addInitScript(hear)
   await page.addInitScript(checkVideo=>{
     const create=document.createElement

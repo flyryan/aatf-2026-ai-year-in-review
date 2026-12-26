@@ -1,6 +1,9 @@
 import {WebGLRenderer,DepthTexture,UnsignedIntType,WebGLRenderTarget,HalfFloatType,UnsignedByteType,PlaneGeometry,Scene,Mesh,
   OrthographicCamera,ShaderMaterial,Vector2,Vector3,Vector4} from 'three'
 
+// How far the film's camera sees.
+export const range=260
+
 const vertexShader=/* glsl */`
 varying vec2 at;
 void main(){at=uv;gl_Position=vec4(position.xy*2.,0.,1.);}`
@@ -172,7 +175,7 @@ export class Lens{
       uniforms:{scene:{value:this.stage.texture},texel:{value:new Vector2()},...uniforms}})
     const focus={value:new Vector4()},folds={value:this.folds.texture}
     this.passes={
-      shade:make(shade,{reach:{value:.4},depth:{value:this.stage.depthTexture},near:{value:new Vector2(.12,260)}}),
+      shade:make(shade,{reach:{value:.4},depth:{value:this.stage.depthTexture},near:{value:new Vector2(.12,range)}}),
       down:make(down,{bright:{value:1}}),
       halve:make(halve,{folds}),
       blur:make(blur,{focus,scene:{value:this.half.texture}}),
@@ -184,6 +187,8 @@ export class Lens{
     this.pass.frustumCulled=false
     this.scene.add(this.pass)
   }
+  // It reads distances from the depth of a camera that sees this far.
+  set range(far:number){this.passes.shade.uniforms.near.value.y=far}
   resize(w:number,h:number){
     this.stage.setSize(w,h)
     this.folds.setSize(Math.ceil(w/2),Math.ceil(h/2))

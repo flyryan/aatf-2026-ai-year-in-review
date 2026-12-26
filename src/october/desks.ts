@@ -6,6 +6,7 @@ import {polygon} from './studio.ts'
 import {type Camera,type Mark,bays,eaves,level,radius,step,point} from './cupola.ts'
 import {recognize} from './witness.ts'
 import {emptied} from '../overture/kept.ts'
+import {lettered} from '../overture/stream.ts'
 
 // Around the galleries people work at desks like Skunky's, each under a green
 // lamp. In every notebook the last line is unfinished when the printed proof
@@ -174,7 +175,7 @@ function sizes(im:HTMLCanvasElement,n:number){
 const hands=['700 40px Caveat','500 40px Newsreader']
 let typeset=false
 const ready=()=>typeset||=hands.every(f=>document.fonts.check(f))
-export const typefaces=()=>Promise.all(hands.map(f=>document.fonts.load(f))).catch(()=>{})
+export const typefaces=()=>lettered(hands).catch(()=>{})
 export function prepareDesks(a:Art){
   const im=a.worktop
   let entry=made.get(im)

@@ -30,7 +30,7 @@ const art=new Proxy({},{get:(_,name)=>({name,width:880,height:320,naturalWidth:8
 const shapes=[[1920,1080],[1080,1920],[360,800]],beats=[123.7,127,128.5,130.5,131.6,132.3,136.9]
 function shown(b,[w,h],town){
   const drawn=[],within=[],shot=view(b,w/h)
-  studio(canvas(w,h,drawn,within).getContext(),art,b,shot,false,town,false,undefined,h/w,true)
+  studio(canvas(w,h,drawn,within).getContext(),art,b,shot,false,town,false,undefined,h/w)
   return {drawn,within,view:shot.view}
 }
 

@@ -22,8 +22,6 @@ function point(f:Leaf,uv:readonly number[],progress:number[]):V3{
 // The red plane from the shot before, on the same creases, unfolding.
 export class Glider{
   readonly root=new Group()
-  // In the film it has a whole bar more to come in.
-  early:false|'wide'|'upright'=false
   private geometry=new BufferGeometry()
   private xyz:Float32Array;private norm:Float32Array
   private index:[number,number][]=[]
@@ -39,16 +37,18 @@ export class Glider{
     g.setAttribute('place',new BufferAttribute(place,2));g.setAttribute('rim',new BufferAttribute(rim,4))
     const m=new Mesh(g,paint);m.frustumCulled=false;m.layers.enable(1);this.root.add(m)
   }
+  // The hall in the ending has a landing of its own.
+  placed=false
   // Fold order: corner, corner, keel and wings. It opens the other way round.
   fold(b:number){
     const open=(a:number,c:number)=>1-ramp(a,c,b)
     return [open(5.75,6.9),open(4.95,6.1),open(3.55,4.9),open(3.4,4.6)]
   }
-  pose(b:number){
+  pose(b:number,upright:boolean){
     this.root.visible=b<7.4
     if(!this.root.visible)return
     const f=this.fold(b),p=this.xyz,n=this.norm
-    if(this.early)f[2]-=flex(b)
+    if(!this.placed)f[2]-=flex(b)
     let floor=0
     const pts=this.index.map(([i,k]):V3=>{
       const q=point(parts[i],parts[i].uv[k],f)
@@ -63,12 +63,6 @@ export class Glider{
       for(let k=0;k<3;k++){n[(v+k)*3]=c.x;n[(v+k)*3+1]=c.y;n[(v+k)*3+2]=c.z}
     }
     this.geometry.getAttribute('position').needsUpdate=true;this.geometry.getAttribute('normal').needsUpdate=true
-    if(this.early){fly(this.root,b,this.early==='upright');return}
-    // In over the reader's shoulder, one lazy bank, down onto the desk.
-    const u=sat((b+.6)/3.6),e=1-(1-u)**2.1,r=this.root
-    const x=-34+34*e+7*Math.sin(Math.PI*u)*0,z=30*(1-e)**1.25-9*Math.sin(Math.PI*u)*(1-u)
-    r.position.set(x,Math.max(.03,16*(1-e)**1.5+1.4*Math.sin(Math.PI*Math.min(1,u*1.0))*(1-u)),z)
-    const land=1-sat((b-1.6)/1.5)
-    r.quaternion.copy(new Quaternion().setFromEuler(new Euler(-.55*Math.sin(u*Math.PI*1.35)*land,.78*(1-e)-.0,-.32*land*(1-u*.4)+.12*Math.exp(-(((b-2.45)/.35)**2)),'YZX')))
+    if(!this.placed)fly(this.root,b,upright)
   }
 }

@@ -6,6 +6,7 @@ import {track,captionAt,type Card} from './cards.ts'
 import {end,stageTime,ids} from './timing.ts'
 import {fullStage} from './cupola.ts'
 import {replies,verse} from './sky/aurora.ts'
+import {ours} from '../overture/stream.ts'
 
 const widths=new Map<string,number>()
 function measure(c:C,s:string,font:string){
@@ -14,7 +15,7 @@ function measure(c:C,s:string,font:string){
   if(!n){
     c.font=font.replace(' ',' 100px ')+',Jet,sans-serif'
     n=c.measureText(s).width/100
-    if(document.fonts.status==='loaded')widths.set(id,n)
+    if(ours(c.font))widths.set(id,n)
   }
   return n
 }

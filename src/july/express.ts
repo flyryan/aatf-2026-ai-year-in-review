@@ -36,16 +36,17 @@ function river(c:C,w:number,h:number,t:number,a:JulyArt,dx:number,dy:number){
 function bridge(c:C,l:number,r:number,d:number){
   c.save()
   const edge='#101727'
-  for(let x=mod(-d,372)+Math.floor(l/372)*372-372;x<r+372;x+=372){
-    c.save();c.translate(x,0)
-    paint(c,'M-22 50H394V101Q372 92 347 101Q201 111 200 320V2000H169V320Q169 95 0 96H-22Z',
-      tint(c,0,56,0,283,'#422e31','#453436','#18192c'),3,edge)
-    paint(c,'M0 96Q168 94 169 298M200 298Q201 91 372 97',null,9,'#191e30')
-    paint(c,'M0 92Q173 90 173 290M196 291Q196 87 372 93',null,2.7,'#977663')
+  // All the stone, then all the dark bands, then the light edges: painted piece by piece, each would
+  // cover the end of the last one's edge. Both halves of an arch come to its crown level, at one height.
+  const pieces=(draw:()=>void)=>{for(let x=mod(-d,372)+Math.floor(l/372)*372-372;x<r+372;x+=372){c.save();c.translate(x,0);draw();c.restore()}}
+  pieces(()=>paint(c,'M-22 50H394V96H372C278.3 96 196.4 154.9 200 320V2000H169V320Q169 95 0 96H-22Z',
+    tint(c,0,56,0,283,'#422e31','#453436','#18192c'),3,edge))
+  pieces(()=>paint(c,'M0 96C112 96 168.4 160.7 169 298M200 298C203.6 160.3 251.7 96 372 96',null,9,'#191e30'))
+  pieces(()=>{
+    paint(c,'M0 92C115.3 92 172.9 155.3 173 290M196 291C198.9 155.3 248.4 92 372 92',null,2.7,'#977663')
     paint(c,'M157 203H212L206 218H161Z','#302630',2,edge)
     for(let k=0;k<7;k++)oval(c,33+49*k,71,3,3,'#978368',0,1.6,edge)
-    c.restore()
-  }
+  })
   c.fillStyle=tint(c,0,45,0,60,'#171729','#685353','#896c5e','#31293a')
   c.fillRect(l,44,r-l,17)
   c.restore()

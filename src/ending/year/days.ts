@@ -1,5 +1,6 @@
 import {BoxGeometry,InstancedBufferAttribute,InstancedBufferGeometry,Mesh,ShaderMaterial,Vector4,type IUniform} from 'three'
 import {tone} from '../world/glsl.ts'
+import {upright} from '../shape.ts'
 import {cells} from './pages.ts'
 import {look,onWater,seen} from './moves.ts'
 import {all,apart,days,each,made,replaced,seconds,span} from './numbers.ts'
@@ -20,7 +21,7 @@ const until=(day:number)=>day<0?0:Math.ceil(made.lengths[day]/each)
 export interface Chart{first:number,step:number,wide:number,column:number,columns:number,z:number,foot:number,high:number,under:number}
 const z=-62
 export function chartOf(ratio:number):Chart{
-  const {position:p,fov}=look(cue.made,ratio),g=Math.tan(fov*Math.PI/360)*(p[2]-z)*2,tall=ratio<1
+  const {position:p,fov}=look(cue.made,ratio),g=Math.tan(fov*Math.PI/360)*(p[2]-z)*2,tall=upright(ratio)
   // Eight of them fill the width. On a very wide screen the row stays as wide as
   // on 16:9: the houses of the city stand to the left and right of it.
   const step=Math.min(g*ratio*(tall?.92:.885)/days,g*.2),wide=step*(tall?.86:.78)
@@ -137,7 +138,7 @@ export class Towers{
 // title stands, the bend lies beside the first tower and inside the picture, so
 // that it is seen to be one line.
 export function pass(c:Chart,ratio:number){
-  const from=c.first-c.step*.5,to=c.first+c.step*(days-.5),near=c.z+1.3,tall=ratio<1,t=cue.madeEnd,own=Math.min(ratio,1.78)/ratio
+  const from=c.first-c.step*.5,to=c.first+c.step*(days-.5),near=c.z+1.3,tall=upright(ratio),t=cue.madeEnd,own=Math.min(ratio,1.78)/ratio
   const edge=seen(t,ratio,[c.first-c.wide/2,0,c.z])[0]-(tall?.032:.058*own)
   const bend=(tall?[[.37,1.10],[.305,.97],[.185,.855],[.065,.775],[0,.728],[.004,.698]]:[[.28,1.16],[.214,1.0],[.114,.915],[.037,.865],[0,.828],[.003,.803]])
     .map(([x,y])=>onWater(t,ratio,[edge+x*(tall?1:own),y]))

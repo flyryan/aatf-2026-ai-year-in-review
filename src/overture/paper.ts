@@ -319,6 +319,7 @@ export class Paper {
     c.shadowBlur=23*z;c.shadowColor='#231306c4'
     c.fillStyle='#57231a';c.fillRect(-7,-5,W+19,H+24)
     c.restore()
+    whole(c)
     for(let i=5;i>=0;i--){
       c.fillStyle=i%2===0?'#ffe7b4':'#cda97e'
       c.fillRect(i*.85,i*2.56,W+2,H+1.5)
@@ -332,6 +333,7 @@ export class Paper {
     }else c.drawImage(plate(intro?'quote':writing?'notes':'title'),0,0,W,H)
     // The spine shade falls on the bound paper, never on the airborne leaf.
     shadeLeaf(c,W,H)
+    whole(c)
     const progress=reduced?+(t>45.82):ease(45.08,46.74,t)
     if(nextLeaf)nextLeaf(c,W,H,plate('title'))
     else if(title)turn(c,plate('written'),this.p.stock,W,H,progress)

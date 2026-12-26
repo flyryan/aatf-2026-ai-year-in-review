@@ -3,6 +3,7 @@ import {Paper,shadeLeaf} from '../../overture/paper.ts'
 import {source} from '../../overture/plates.ts'
 import {rand} from '../../stage/math.ts'
 import {whole as all} from '../../stage/whole.ts'
+import {upright} from '../shape.ts'
 import {taps} from './times.ts'
 import {shadow} from './shadow.ts'
 import {flat,now} from './slice.ts'
@@ -50,7 +51,7 @@ function print(p:Paints,phone:boolean){
 
 // The opening's view from above the book.
 export function above(w:number,h:number){
-  const phone=w/h<1.01,[W,H]=size(phone),zoom=phone?1.071:1.159,fit=Math.min(w/(W*(phone?1.16:1.25)),h/(H*1.27))
+  const phone=upright(w,h),[W,H]=size(phone),zoom=phone?1.071:1.159,fit=Math.min(w/(W*(phone?1.16:1.25)),h/(H*1.27))
   return new DOMMatrix().translate(w*.515,h*(phone?.467:.496)).rotate((-.064+(phone?-.010:-.044))*180/Math.PI).scale(fit*zoom).translate(-W/2,-H/2)
 }
 // The point of the page in the middle of the frame, when the page lies there.

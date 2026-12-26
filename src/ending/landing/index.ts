@@ -5,6 +5,7 @@ import type {Step} from '../../overture/shaders.ts'
 import type {MakeLanding,LandingFilm,LandingKit} from '../station.ts'
 import times from '../../previously/times.json' with {type:'json'}
 import {alone,landing as lasts,start} from '../timing.ts'
+import {upright} from '../shape.ts'
 import {asleep,cues,lamp,says} from './times.ts'
 import {Page,above,dot,dotSize,dots,pageAt,prepareDots,size} from './page.ts'
 import {Leaf,goes,high} from './leaf.ts'
@@ -79,6 +80,7 @@ class Film implements LandingFilm{
   private last=0
   private failed=false
   private mending?:ReturnType<typeof setTimeout>
+  private stumbled=0
   private seen={t:-1,at:-1e9}
   private resting?:ReturnType<typeof setTimeout>
   constructor(private kit:LandingKit){this.c=kit.canvas.getContext('2d',{alpha:false})!;here=this;listen()}
@@ -89,7 +91,7 @@ class Film implements LandingFilm{
     // Without a glass it has not begun yet, or could not: then this is another try.
     if(this.gone||!this.glass&&!this.failed)return
     this.failed=false;this.glass?.dispose();this.tubes?.dispose();this.tube=undefined;this.phone=undefined
-    this.building=this.build(Math.max(0,this.last));this.mend(0)
+    this.stumbled=0;this.building=this.build(Math.max(0,this.last));this.mend(0)
   }
   // While the film plays, its frames build everything again, a few steps in each. A
   // paused film asks for none, so it goes on by itself, for as long as somebody sees it.
@@ -97,8 +99,15 @@ class Film implements LandingFilm{
     clearTimeout(this.mending)
     this.mending=setTimeout(()=>{
       if(this.gone||this.failed||this.kit.canvas.hidden)return
-      const step=this.some(8)
-      if(this.ready)this.frameAt(this.last,this.low);else this.mend(step==='wait'?4:0)
+      // It can stand before the last file is here.
+      try{
+        const step=this.ready?this.next(this.last):this.some(8)
+        if(this.ready&&this.supply!.shows(this.moment(this.last)))this.frameAt(this.last,this.low);else this.mend(step==='wait'?4:0)
+      }catch(e){
+        // Nobody else asks for the paused picture. So it is tried again, a few times.
+        console.error('Landing',e)
+        if(++this.stumbled<4)this.mend(500*this.stumbled)
+      }
     },ms)
   }
   private some(ms:number){
@@ -207,7 +216,7 @@ class Film implements LandingFilm{
   // Every shader draws once where nobody sees it. The first time takes longest, and
   // whoever asks the card for anything meanwhile waits: so a picture lies between two.
   private *proof():Generator<Step>{
-    const {width:w,height:h}=this.kit.canvas,g=sheet(8,8),phone=w/h<1.01,m=new DOMMatrix(),at=standing(resting(w,h),w,h)
+    const {width:w,height:h}=this.kit.canvas,g=sheet(8,8),phone=upright(w,h),m=new DOMMatrix(),at=standing(resting(w,h),w,h)
     this.rake.draw(g,w,h,28.4,flat(m),phone,Math.min(1,1700/Math.max(w,h)));yield 'wait'
     this.rake.over(g,w,h,cues.flashes[0].at+.1,flat(m),phone,Math.min(1,1700/Math.max(w,h)));yield 'wait'
     this.macro.draw(g,w,h,m,40);yield 'wait'
@@ -236,7 +245,7 @@ class Film implements LandingFilm{
       yield* this.lying.bind(this.page,phone,c=>this.left(c,phone))
     }
   }
-  private get upright(){return this.kit.canvas.width/this.kit.canvas.height<1.01}
+  private get upright(){return upright(this.kit.canvas.width,this.kit.canvas.height)}
   resize(w:number,h:number){
     if(this.kit.canvas.width!==w)this.kit.canvas.width=w
     if(this.kit.canvas.height!==h)this.kit.canvas.height=h
@@ -284,7 +293,7 @@ class Film implements LandingFilm{
   // and only the frame moves over what it sees; to the page and back it flies; above the
   // page it hangs, and there the page is drawn as sharp as it was a year ago.
   private desk(c:C,w:number,h:number,t:number,low:boolean){
-    const phone=w/h<1.01,back=t>=cues.back,base=above(w,h),
+    const phone=upright(w,h),back=t>=cues.back,base=above(w,h),
       // A picture that stands still shows the page from further up: all three dots are on it, upright too.
       {paper,close}=hangs(low&&t<cues.page.dot?Math.min(t,cues.page.over-.8):t,w,h,this.kit.alone)
     // Down to the page, up again for the lamp, down along the willow's light.
@@ -370,7 +379,7 @@ class Film implements LandingFilm{
   // For the credits. The last picture is: page, three dots, and what is red.
   // Only the red: the dot and its line on a clear canvas.
   red(c:C,w:number,h:number){
-    const phone=w/h<1.01,{x,y,scale}=last(w,h),d=dots(phone)[2]
+    const phone=upright(w,h),{x,y,scale}=last(w,h),d=dots(phone)[2]
     c.save();c.translate(x,y);c.scale(scale,scale);c.translate(-d[0],-d[1])
     wax(c,phone,1,true)
     c.restore()
@@ -444,7 +453,7 @@ class Film implements LandingFilm{
 const part=.99
 // Where the page lies in the frame, from straight above, and how large one unit of it is.
 export function hangs(t:number,w:number,h:number,alone=false){
-  const phone=w/h<1.01,[W,H]=size(phone),whole=Math.min(w/(W*(phone?1.16:1.25)),h/(H*1.27))*(phone?1.071:1.159),degrees=180/Math.PI
+  const phone=upright(w,h),[W,H]=size(phone),whole=Math.min(w/(W*(phone?1.16:1.25)),h/(H*1.27))*(phone?1.071:1.159),degrees=180/Math.PI
   if(t>=cues.back){
     // His eyes go down to the page, and on to the last dot he made.
     const v=beyond(t,w,h,phone,whole,alone)

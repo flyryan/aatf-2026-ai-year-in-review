@@ -128,12 +128,13 @@ const steps={
     const at=[joins-80,joins-.5,joins,joins+.4,joins+30,joins+landing-.5,joins+landing,joins+landing+60,joins+landing+130,joins+landing+220,length-6,length-.5].map(t=>t.toFixed(1))
     for(const s of ['1280x720','390x844'])await does('a new visitor at twelve places '+s,node('tools/ending/join/jumps.mjs',out+'/jumps-'+s,s,...at),{say:t=>/WRONG/.test(t)?t.split('\n').filter(l=>/WRONG/.test(l)).join(' | '):t.trim().split('\n').length+' places stand'})
   },
+  over:()=>does('from the landing into the credits, upright, wide and turned',node('tools/ending/join/over.mjs',out+'/over'),{say:wrong}),
   async back(){for(const s of ['1280x720','390x844'])await does('jumps back, and leaves before a place stands '+s,node('tools/ending/join/back.mjs',out+'/back-'+s,s),{say:wrong})},
   end:()=>does('end screen in sixteen sizes',node('tools/ending/join/end.mjs',out+'/end'),{say:wrong}),
   hop:()=>does('ninety jumps, then two rounds through the ending',node('tools/ending/join/hop.mjs'),{say:wrong}),
 }
 // Lists inside a part run side by side.
-const parts={draw:['types','tests','says','peek','sound','again'],visit:['sound','site',['offline','hosted','upright'],['use'],['jumps','end'],['back','hop']],whole:['sound','site','still','play']}
+const parts={draw:['types','tests','says','peek','sound','again'],visit:['sound','site',['offline','hosted','upright'],['use'],['jumps','end'],['over','back','hop']],whole:['sound','site','still','play']}
 const known=s=>{if(!steps[s])throw Error('Parts: '+Object.keys(parts).join(' ')+' github. Steps: '+Object.keys(steps).join(' '));return steps[s]}
 if(asked[0]==='github'){
   // The steps of .github/workflows/film.yml. There the tests and the film are checked side

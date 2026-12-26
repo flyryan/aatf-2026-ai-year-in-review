@@ -5,6 +5,7 @@ import {at,cuts,current,end} from './timing.ts'
 import {caption as augustCaption,shade} from '../august/captions.ts'
 import {titles,type Title} from './copy.ts'
 import {beat,headlines,shadeDepth} from './headline.ts'
+import {ours} from '../overture/stream.ts'
 
 const titlesByStart=new Map(titles.map(s=>[at[s.id],s]))
 const metric=new Map<string,number>()
@@ -14,7 +15,7 @@ function measure(c:C,text:string,font:string){
   if(!size){
     c.font=font.replace(' ',' 100px ')+',Jet,sans-serif'
     size=c.measureText(text).width/100
-    if(document.fonts.status==='loaded')metric.set(key,size)
+    if(ours(c.font))metric.set(key,size)
   }
   return size
 }

@@ -1,0 +1,313 @@
+{
+ "note": "The paintings his key drawings were cut from. The masters and the cut layers are kept outside the repository. ../landing/paint.mjs makes one from its brief. A drawing named by a number belongs to that second of the film.",
+ "paintings": [
+  {
+   "name": "k-tap-1",
+   "brief": "../landing/briefs/k-tap.json",
+   "makes": "k-tap: his head at the keyboard, with the open mouth",
+   "model": "google/gemini-nano-banana-3",
+   "size": [
+    2048,
+    2048
+   ],
+   "sha256": "9ed4d89efa01a998c5fbc99f1720330920ac0cff01140252cf11f1d3f098ff31"
+  },
+  {
+   "name": "k-over-2",
+   "brief": "../landing/briefs/k-over.json",
+   "makes": "k-over, and most of 5.72",
+   "model": "google/gemini-nano-banana-3",
+   "size": [
+    2048,
+    2048
+   ],
+   "sha256": "61d3f9c141d83bd5404ec653b734a5130a51e1503602ee4d614538eb247f03dd"
+  },
+  {
+   "name": "n-page-done-1",
+   "brief": "../landing/briefs/n-page-done.json",
+   "makes": "sit-page; trunk and scarf of 5.72",
+   "model": "google/gemini-nano-banana-3",
+   "size": [
+    2048,
+    2048
+   ],
+   "sha256": "cb237a7a5dc2ae6286959c0afc2ebeb2e33e69fc957ca46bc01acb164103dce8"
+  },
+  {
+   "name": "d-pair-2",
+   "brief": "../landing/briefs/d-pair.json",
+   "makes": "5.72: near arm, fingers and pencil; 6.15",
+   "model": "google/gemini-nano-banana-3",
+   "size": [
+    6122,
+    2624
+   ],
+   "sha256": "f54eeaa1d2aee998480355208bfee510154c5a77db1e6767cc83d17716f86d82"
+  },
+  {
+   "name": "d-pair-3",
+   "brief": "../landing/briefs/d-pair.json",
+   "makes": "5.72: far arm and its grip on the desk",
+   "model": "google/gemini-nano-banana-3",
+   "size": [
+    6122,
+    2624
+   ],
+   "sha256": "0f715e63bdde51315fa9ac73dae6e00af3201eea079f9e7c0b1732f4e7f0f08f"
+  },
+  {
+   "name": "n-press-2",
+   "brief": "../landing/briefs/n-press.json",
+   "makes": "press by the lamp: body, head and scarf",
+   "model": "google/gemini-nano-banana-3",
+   "size": [
+    2048,
+    2048
+   ],
+   "sha256": "c65ca04442128aedec0c38cc27721b7f8ab3219955d339a73afcfdb7ac2e9d17"
+  },
+  {
+   "name": "n-press-dark-2",
+   "brief": "../landing/briefs/n-press-dark.json",
+   "makes": "press by night: body, head and scarf",
+   "model": "google/gemini-nano-banana-3",
+   "size": [
+    2048,
+    2048
+   ],
+   "sha256": "493d1b2c7a518b4092f98e8967e4bfacaa7f233825d28d2bc68862390e440eb8"
+  },
+  {
+   "name": "n-arms-3",
+   "brief": "../landing/briefs/n-arms.json",
+   "makes": "press by the lamp: right arm",
+   "model": "google/gemini-nano-banana-3",
+   "size": [
+    2048,
+    2048
+   ],
+   "sha256": "3a9d88fd21448939b8f2794be62ce041cd154949bb60cce8648339ecc440fec9"
+  },
+  {
+   "name": "n-arms-dark-3",
+   "brief": "../landing/briefs/n-arms-dark.json",
+   "makes": "press by night: right arm",
+   "model": "google/gemini-nano-banana-3",
+   "size": [
+    2048,
+    2048
+   ],
+   "sha256": "744109b9cf9ab2a366fdb03b3081e80bcbbd5efaf3c64648b49dfd81b125098c"
+  },
+  {
+   "name": "t-reach-1",
+   "brief": "../landing/briefs/t-reach.json",
+   "makes": "21.30: right arm with the hanging paw",
+   "model": "google/gemini-nano-banana-3",
+   "size": [
+    2048,
+    2048
+   ],
+   "sha256": "e867b868d8ae417141d1fd895590cfb52b506d13fbd68e6ea6de9608c06a36ed"
+  },
+  {
+   "name": "n-flip-1",
+   "brief": "../landing/briefs/n-flip.json",
+   "makes": "press: the relaxed paw, loose",
+   "model": "google/gemini-nano-banana-3",
+   "size": [
+    2720,
+    1530
+   ],
+   "sha256": "97621928be6466ee3f631776370fc03f02f504dc9b86a60e721e12164fc056f3"
+  },
+  {
+   "name": "n-hook-2",
+   "brief": "../landing/briefs/n-hook.json",
+   "makes": "press: the paw with the hooked finger, hook",
+   "model": "google/gemini-nano-banana-3",
+   "size": [
+    2720,
+    1530
+   ],
+   "sha256": "4f3f917e680a91d6a09e3e7699b8f78d165671ef98023b328231ec40c06de8ed"
+  },
+  {
+   "name": "t-pair-3",
+   "brief": "../landing/briefs/t-pair.json",
+   "makes": "22.95 and 23.22",
+   "model": "google/gemini-nano-banana-3",
+   "size": [
+    6122,
+    2624
+   ],
+   "sha256": "3d19342198682947ca8588dbb1183cfb39683a3f548ee5ec0f08b689a1f5698d"
+  },
+  {
+   "name": "t-parts-3",
+   "brief": "../landing/briefs/t-parts.json",
+   "makes": "press, 22.95 and 23.22: what lies hidden",
+   "model": "google/gemini-nano-banana-3",
+   "size": [
+    6122,
+    2624
+   ],
+   "sha256": "653e4cd74c10c33e03b089ba8d0f4737e442c32851c3bf3cc730ded22a6b9c3d"
+  },
+  {
+   "name": "t-bare-2",
+   "brief": "../landing/briefs/t-bare.json",
+   "makes": "press, 22.95 and 23.22: what lies hidden",
+   "model": "google/gemini-nano-banana-3",
+   "size": [
+    6122,
+    2624
+   ],
+   "sha256": "a713f4fafe8fc6a6c2a1fca88f3c5dbcc07e4a5397ba11db95f24fa963f49897"
+  },
+  {
+   "name": "t-bits-1",
+   "brief": "../landing/briefs/t-bits.json",
+   "makes": "press, 22.95 and 23.22: what lies hidden",
+   "model": "google/gemini-nano-banana-3",
+   "size": [
+    6122,
+    2624
+   ],
+   "sha256": "65a34dd96255c97a817846b5c7d9cc886048c54a0abca2e1e5769a228fd4140c"
+  },
+  {
+   "name": "t-trio-2",
+   "brief": "../landing/briefs/t-trio.json",
+   "makes": "23.40, 23.58 and 23.73",
+   "model": "google/gemini-nano-banana-3",
+   "size": [
+    6122,
+    2624
+   ],
+   "sha256": "ad30737c63c4810e1ff4fd2d927094dd56c89a1323c9053669e752858e294deb"
+  },
+  {
+   "name": "t-parts3-1",
+   "brief": "../landing/briefs/t-parts3.json",
+   "makes": "23.40, 23.58 and 23.73: what lies hidden",
+   "model": "google/gemini-nano-banana-3",
+   "size": [
+    6122,
+    2624
+   ],
+   "sha256": "e29e64693a4d389c4a0610d23d7ef27df596e96848b58e09e9a672ade2bf839c"
+  },
+  {
+   "name": "t-parts3-2",
+   "brief": "../landing/briefs/t-parts3.json",
+   "makes": "23.40, 23.58 and 23.73: the trunks",
+   "model": "google/gemini-nano-banana-3",
+   "size": [
+    6122,
+    2624
+   ],
+   "sha256": "80a32973abd2546fa6d00671cb9c92bf7b34efa99a8706aa7d25ff363cea13f0"
+  },
+  {
+   "name": "t-bare3-1",
+   "brief": "../landing/briefs/t-bare3.json",
+   "makes": "23.40, 23.58 and 23.73: what lies hidden",
+   "model": "google/gemini-nano-banana-3",
+   "size": [
+    6122,
+    2624
+   ],
+   "sha256": "d17e470edd5257e5398466b9a71b0b363262a139dc7a3bafd1ca380d8d2a0a35"
+  },
+  {
+   "name": "t-bits3-1",
+   "brief": "../landing/briefs/t-bits3.json",
+   "makes": "23.40, 23.58 and 23.73: what lies hidden",
+   "model": "google/gemini-nano-banana-3",
+   "size": [
+    6122,
+    2624
+   ],
+   "sha256": "2820423953af8d62e915fcf87329cdde81ba8bb82cfef9c7d20f1803a55d3123"
+  },
+  {
+   "name": "t-bits3-2",
+   "brief": "../landing/briefs/t-bits3.json",
+   "makes": "23.58: near ear; 23.73: trunk",
+   "model": "google/gemini-nano-banana-3",
+   "size": [
+    6122,
+    2624
+   ],
+   "sha256": "09a5296083ea77338414b99e14b11f5e45f1b188ec8bd0e1b80a91d9f4a63dba"
+  },
+  {
+   "name": "window-arms-1",
+   "brief": "../landing/briefs/window-arms.json",
+   "makes": "24.36",
+   "model": "google/gemini-nano-banana-3",
+   "size": [
+    2048,
+    2048
+   ],
+   "sha256": "037c7ff359b8bce51518f73d9b2e8babc3951df3d1c0e34fbc4bc2a2eb2591b9"
+  },
+  {
+   "name": "w-parts-1",
+   "brief": "../landing/briefs/w-parts.json",
+   "makes": "24.36: what lies hidden",
+   "model": "google/gemini-nano-banana-3",
+   "size": [
+    6122,
+    2624
+   ],
+   "sha256": "2baaec3c4d08c891e9b3dc2c02613230b5e718c33a6c4242df5d63c7d5274023"
+  },
+  {
+   "name": "w-parts-2",
+   "brief": "../landing/briefs/w-parts.json",
+   "makes": "24.36: trunk, far arm and quiff, where they lie hidden",
+   "model": "google/gemini-nano-banana-3",
+   "size": [
+    6122,
+    2624
+   ],
+   "sha256": "63e241cd2d5d8d11fcd4ccfd98b1ccdc702d8991662c256529cc358a591adfb5"
+  },
+  {
+   "name": "k-keys-dark-1",
+   "brief": "../landing/briefs/k-keys-dark.json",
+   "makes": "k-keys",
+   "model": "google/gemini-nano-banana-3",
+   "size": [
+    2048,
+    2048
+   ],
+   "sha256": "8efb4e3b355b8a6b46b9bee4817ef656734f61e385cffc889adac413e54bc376"
+  },
+  {
+   "name": "n-pull-lever-2",
+   "brief": "../landing/briefs/n-pull-lever.json",
+   "makes": "the lamp's lever, which ../landing/lever.py cuts for the film",
+   "model": "google/gemini-nano-banana-3",
+   "size": [
+    2720,
+    1530
+   ],
+   "sha256": "2df6de109a809049ac5e91c64172fa6e3fbafade9528defb08ea73d759d7489c"
+  },
+  {
+   "name": "n-lever-2",
+   "brief": "../landing/briefs/n-lever.json",
+   "makes": "the collar round the lever's foot",
+   "model": "google/gemini-nano-banana-3",
+   "size": [
+    2720,
+    1530
+   ],
+   "sha256": "e0798cf1bd2544dc61a3eab93f22d1540e92ccfd915c1f12cf136af71498718b"
+  }
+ ]
+}

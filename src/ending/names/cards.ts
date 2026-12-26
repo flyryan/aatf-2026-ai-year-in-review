@@ -4,10 +4,21 @@ import {carry} from '../year/letters.ts'
 import {noise} from '../world/glsl.ts'
 import {lasts} from '../timing.ts'
 import {sat,smooth} from '../../stage/math.ts'
+import {upright} from '../shape.ts'
 
 // Ryan's own title and company. Change them here.
 export const title='Director of AI Strategy and Innovation, Service Ops'
 export const company={name:'TrendAI',logo:'ending/names/trendai.svg'}
+// The makers' own wordmarks, from the light files they hand out, with fewer digits.
+// Their rules: the whole file with the air it has around it, no other colour, no other
+// shape, no effect, and OpenAI's never together with its symbol.
+// `size` is the file's own, `caps` says where in it the capitals begin and stand,
+// in parts of its height. Both are set by their capitals.
+export interface Mark{file:string,size:readonly [number,number],caps:readonly [number,number]}
+export const makers:Record<string,Mark>={
+  OpenAI:{file:'ending/names/openai.svg',size:[1212,542],caps:[.3393,.6621]},
+  Anthropic:{file:'ending/names/anthropic.svg',size:[590,68],caps:[.0294,.9706]}
+}
 
 // The names, set like the titles of a film: one thing at a time, much air,
 // nothing that moves for its own sake.
@@ -61,17 +72,26 @@ export const sizes={
   ryan:{wide:{name:68,role:17,title:20,red:.032},phone:{name:36,role:14.5,title:16.5,red:.023}},
   model:{wide:{name:80,by:21,line:25},phone:{name:42,by:16,line:18}}
 }
+// Capitals of a maker's wordmark, in parts of `by`. In type they would be .73, and
+// they are hardly larger. Between them and the tail of a p in the name there is more
+// than half their height of air.
+const caps=.76,tail=.2,air=.6
+// The whole file of a wordmark in the picture, under a name of size `big` on the line `base`.
+export function markAt({size:[a,b],caps:[top,foot]}:Mark,mid:number,base:number,big:number,by:number){
+  const high=by*caps/(foot-top),wide=high*a/b
+  return {left:mid-wide/2,top:base+big*tail+by*caps*air-top*high,wide,high}
+}
 // How the cards of both models are set, in pixels: they begin at the same height
 // and are of one size. In a very wide picture the longest of them needs more
 // height than there is above the hill of covers. There both move up a little and
 // get a little smaller, so that the last line stands where it does at 16:9.
 const foot=.5985,highest=.075
 export function modelAt(w:number,h:number,rows:number,breaks:number){
-  const phone=w/h<1,size=sizes.model[phone?'phone':'wide'],lay=(u:number)=>{
+  const phone=upright(w,h),size=sizes.model[phone?'phone':'wide'],lay=(u:number)=>{
     const big=size.name*u,line=size.line*u,step=line*1.36,gap=line*(phone?.95:.85)
     // From the top of the name to the lowest letter, and from there to its base.
     const cap=big*.73,by=big*.52,first=by+big*(phone?.62:.6)
-    return {big,by:size.by*u,line,step,gap,cap,byAt:by,first,tall:cap+first+rows*step-step*.3+breaks*gap+line*.22}
+    return {big,by:size.by*u,line,step,gap,cap,first,tall:cap+first+rows*step-step*.3+breaks*gap+line*.22}
   }
   const u=unit(w,h),H=Math.round(h*(phone?.61:.60)),k=Math.min(1,(foot-highest)*h/lay(u).tall),q=lay(u*k)
   return {...q,top:phone?H*.235+q.big*.8:Math.min(H*.16+q.big*.8,foot*h-q.tall+q.cap)}
@@ -79,8 +99,8 @@ export function modelAt(w:number,h:number,rows:number,breaks:number){
 const site='news.aatf.ai'
 export const promise='2027, one day at a time.'
 const cream='#fff8e4',gold='#ffd176',quiet='#c9c7bd'
-export interface Painted{canvas:HTMLCanvasElement,left:number,top:number,under?:[number,number,number,number],logo?:Painted}
-export interface Marks{badge:HTMLImageElement,logo:HTMLImageElement}
+export interface Painted{canvas:HTMLCanvasElement,left:number,top:number,under?:[number,number,number,number],logo?:Painted,light?:number}
+export interface Marks{badge:HTMLImageElement,logo:HTMLImageElement,makers:Record<string,HTMLImageElement>}
 // Two lines as even as they come, never one that ends in a small word.
 function even(c:CanvasRenderingContext2D,s:string,font:string){
   c.font=font;const words=s.split(' '),cuts=words.slice(1).map((_,i)=>{
@@ -92,16 +112,16 @@ function even(c:CanvasRenderingContext2D,s:string,font:string){
 // The last card, measured once for the picture and for the link over it.
 // Upright, the longest card needs 740 units of height: less on a tablet, or on a
 // phone whose browser shows its bars.
-export const unit=(w:number,h:number)=>w/h<1?Math.min(w/390,h/740):Math.min(w/1280,h/640)
+export const unit=(w:number,h:number)=>upright(w,h)?Math.min(w/390,h/740):Math.min(w/1280,h/640)
 export const above=(phone:boolean)=>phone?.045:.0
 export function sourceAt(w:number,h:number){
-  const phone=w/h<1,u=unit(w,h),d=(phone?112:100)*u,big=(phone?50:92)*u,y=h*(phone?.18:.145)
+  const phone=upright(w,h),u=unit(w,h),d=(phone?112:100)*u,big=(phone?50:92)*u,y=h*(phone?.18:.145)
   const line=y+d/2+(phone?44:46)*u,base=line+big*1.10,next=base+(phone?40:50)*u
   return {phone,u,d,big,badge:y,line,base,next,end:above(phone)+(next+(phone?13:16)*u)/h}
 }
 // Everything in pixels of the picture, so that type is never resampled much.
-export function* paintCard(card:Card,w:number,h:number,{badge,logo}:Marks,now:boolean):Generator<Step,Painted>{
-  const phone=w/h<1,c=document.createElement('canvas').getContext('2d',{willReadFrequently:true})!
+export function* paintCard(card:Card,w:number,h:number,{badge,logo,makers:wordmarks}:Marks,now:boolean):Generator<Step,Painted>{
+  const phone=upright(w,h),c=document.createElement('canvas').getContext('2d',{willReadFrequently:true})!
   const u=unit(w,h),font=(f:string,px:number)=>f.replace(' ',' '+px+'px ')+', Jet, sans-serif'
   const H=Math.round(h*(phone?.61:.60)),mid=w/2
   // A little more than that, for the tail of a g in the last row.
@@ -140,7 +160,11 @@ export function* paintCard(card:Card,w:number,h:number,{badge,logo}:Marks,now:bo
     const most=all.reduce((a,b)=>count(b)>count(a)?b:a),q=modelAt(w,h,most.flat().length,most.length-1)
     let y=q.top
     put(card.head.name,mid,y,'900 Gotham',q.big,cream,'center',-.015)
-    put(card.head.by!,mid,y+q.byAt,'600 Jet',q.by,gold)
+    const by=card.head.by!,at=markAt(makers[by],mid,y,q.big,q.by),left=Math.floor(at.left)-1,over=Math.floor(at.top)-1,m=document.createElement('canvas')
+    m.width=Math.ceil(at.left+at.wide)+1-left;m.height=Math.ceil(at.top+at.high)+1-over
+    const d=m.getContext('2d')!;d.imageSmoothingQuality='high'
+    d.drawImage(wordmarks[by],at.left-left,at.top-over,at.wide,at.high)
+    mark={canvas:m,left,top:over,light:1}
     y+=q.first
     for(const r of rowsOf(card.lines!)){for(const s of r){y+=q.step;put(s,mid,y-q.step*.3,'500 Work',q.line,cream)}y+=q.gap}
   }else{
@@ -222,16 +246,16 @@ export interface Board{
 // in the layer that the lens leaves alone. A mark keeps its colours: it only
 // comes and goes.
 export function* board(kit:Kit,painted:Painted,w:number,h:number,distance:number,now:boolean):Generator<Step,Board>{
-  const top=above(w/h<1)*h
-  const one=({canvas,left,top:up}:Painted,map:Texture,mark:boolean)=>{
+  const top=above(upright(w,h))*h
+  const one=({canvas,left,top:up,light=.9}:Painted,map:Texture,mark:boolean)=>{
     const over=up+top,box=[(left+canvas.width/2)/w*2-1,1-(over+canvas.height/2)/h*2,canvas.width/w*2,canvas.height/h*2]
-    const u:Record<string,IUniform>={map:{value:map},show:{value:0},gone:{value:0},push:{value:0},bright:{value:1},far:{value:distance},reach:kit.air.reach,size:kit.air.size,box:{value:box},lift:{value:0},fade:{value:edges(w<h).slice(0,2)}}
+    const u:Record<string,IUniform>={map:{value:map},show:{value:0},gone:{value:0},push:{value:0},bright:{value:1},far:{value:distance},reach:kit.air.reach,size:kit.air.size,box:{value:box},lift:{value:0},light:{value:light},fade:{value:edges(upright(w,h)).slice(0,2)}}
     const material=new ShaderMaterial({uniforms:u,transparent:true,depthTest:false,depthWrite:false,
       vertexShader:`uniform float far;uniform float reach;uniform float push;uniform vec2 size;uniform vec4 box;uniform float lift;varying vec2 at;varying float wide;varying float top;
         void main(){at=uv;vec2 p=(box.xy+position.xy*box.zw)*(1.+push);wide=p.x*.5;p.y+=lift*2.;top=.5-p.y*.5;
           gl_Position=projectionMatrix*vec4(p.x*far*reach*size.x/size.y,p.y*far*reach,-far,1.);}`,
-      fragmentShader:mark?`uniform sampler2D map;uniform float show;uniform float gone;varying vec2 at;
-        void main(){vec4 s=texture2D(map,at);gl_FragColor=vec4(s.rgb*.9,s.a*smoothstep(.45,.95,show)*(1.-gone));}`
+      fragmentShader:mark?`uniform sampler2D map;uniform float show;uniform float gone;uniform float light;varying vec2 at;
+        void main(){vec4 s=texture2D(map,at);gl_FragColor=vec4(s.rgb*light,s.a*smoothstep(.45,.95,show)*(1.-gone));}`
       :`uniform sampler2D map;uniform float show;uniform float gone;uniform float bright;uniform float lift;uniform vec2 fade;varying vec2 at;varying float wide;varying float top;${noise}
         void main(){
           vec4 s=texture2D(map,at);

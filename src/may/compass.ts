@@ -10,6 +10,7 @@ import {board,dividers} from './brass.ts'
 import {spacing,mx,my,slant,yaw,placement} from './pins.ts'
 import {counts,field} from './field.ts'
 import {may} from './timing.ts'
+import {whole} from '../stage/whole.ts'
 
 const desk='M406 368L1001 467V-250H390Z'
 
@@ -96,6 +97,7 @@ export function compass(c:C,w:number,h:number,clock:number,low:boolean,a:Art,man
     if(change<1){
       studyRoom(c,a.study,frame)
       skunky(c,a,t,low)
+      whole(c)
     }
     if(change>0){
       c.save();c.globalAlpha*=change
