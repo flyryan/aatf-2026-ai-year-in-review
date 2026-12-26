@@ -1,7 +1,7 @@
 import {type C,ease,pulse,sheet,spot,TAU} from '../overture/paint.ts'
 import {falloff} from '../february/desk.ts'
 import {scene} from '../overture/stream.ts'
-import {ahead,unpack} from '../overture/plates.ts'
+import {ahead,cut,unpack} from '../overture/plates.ts'
 import {May} from '../may/reel.ts'
 import {june,onFilm,onDesk,railAt,deskAt,windowOffset,yardCues} from './timing.ts'
 import {passingPier} from './camera.ts'
@@ -63,7 +63,7 @@ export class June{
     const p=a.character
     const debug=[a.panel,a.study]
     const desk=[p.head,p.tail,p.torso,a.cheek,a.canopy,a.engine,a.coach]
-    const day=[a.yard,a['yard-iron'],a['yard-engine'],a['yard-coach'],a['yard-lamps'],a['yard-mast'],
+    const day=[a.yard,a['yard-iron'],cut(a['yard-engine']),cut(a['yard-coach']),a['yard-lamps'],a['yard-mast'],
       a['yard-bridge'],a['yard-clear'],a['yard-dawn'],a['yard-noon'],a['yard-dusk'],a['yard-steam']]
     const train=[a.engine,a.coach,a.concourse,a.river]
     scene(june.start,[...debug,p.head,p.tail,a.rest,a.stock],()=>prepareSwitch(a.panel))

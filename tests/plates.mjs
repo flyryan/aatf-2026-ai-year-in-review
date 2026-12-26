@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {ahead,source} from '../src/overture/plates.ts'
+import {ahead,cut,source} from '../src/overture/plates.ts'
 
 const ears={webglcontextlost:[],webglcontextrestored:[]},tell=k=>ears[k].forEach(f=>f({preventDefault(){}}))
 const lost=()=>tell('webglcontextlost'),back=()=>tell('webglcontextrestored')
@@ -73,6 +73,18 @@ test('A direct seek or unsupported decoder falls back to the original image with
   await jobs[1].ready()
   assert.equal(source(watch),jobs[1].bitmap)
   update(16)
+})
+
+test('Outside Safari a painting that is cut into strips is prepared like any other',async()=>{
+  const {load,jobs}=decoder(),train={}
+  assert.equal(cut(train),train)
+  const update=ahead([[7,18,train]],load)
+  update(9)
+  assert.equal(jobs.length,0);assert.equal(source(train),train)
+  update(4);await jobs[0].ready()
+  assert.equal(source(train),jobs[0].bitmap)
+  update(18)
+  assert.ok(jobs[0].bitmap.closed)
 })
 
 test('Two shots that overlap on one plate leave no copy behind',async()=>{
