@@ -197,6 +197,17 @@ function fetchNear(image:HTMLImageElement,before:Promise<unknown>=Promise.resolv
 const shown=(image:HTMLImageElement)=>drawn.get(image)!>=since
 const usable=(image:HTMLImageElement)=>!held(image)&&image.complete&&image.naturalWidth>0
 
+// For a pattern at a scale from a quarter to a half, which doesn't go through drawImage. Chrome 159
+// unpacks the file and halves it when the pattern is painted, on the page's own thread. This is
+// the same half, made beside it, or the file if that can't be had. Whoever asks closes it.
+export async function halved(image:HTMLImageElement):Promise<HTMLImageElement|ImageBitmap>{
+  if(!google||!usable(image))return image
+  try{
+    const reply=await fetch(image.currentSrc||image.src)
+    return reply.ok?await createImageBitmap(await reply.blob(),{resizeWidth:image.naturalWidth/2,resizeHeight:image.naturalHeight/2,resizeQuality:'medium'}):image
+  }catch{return image}
+}
+
 // For what draws before its scene is there: a drawer printed seconds ahead, or the first
 // frame after a jump. Its art is unpacked and kept until the work calls what it gets here.
 // After a jump that happens side by side, because the viewer is waiting.

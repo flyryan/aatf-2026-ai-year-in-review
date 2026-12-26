@@ -1,19 +1,25 @@
 import {type C,sheet,tint,ease,mix,spot,oval,paint,TAU} from '../overture/paint.ts'
 import {type Lens,lane,widthAt,cliff} from './lens.ts'
+import {google} from '../overture/plates.ts'
+import {level} from '../overture/near.ts'
 import {rand} from '../stage/math.ts'
 
 const floorScale=56, depth=46, fieldLeft=-17
 const posts=Array.from({length:15},(_,i)=>26.8-1.65*i)
+type Tile=HTMLImageElement|ImageBitmap
 function fence(z:number,side:number){
   return lane(z)+side*(1.33+.03*Math.sin(z*42+side))
 }
-export function* meadow(grass:HTMLImageElement,trail:HTMLImageElement){
-  const q=sheet(44*floorScale,depth*floorScale)
+export function* meadow(grass:Tile,trail:Tile){
+  // Chrome paints this fill in main memory, and would first fetch the whole sheet back from the
+  // graphics card. So there the sheet is in main memory from the start; it looks just the same.
+  const el=document.createElement('canvas');el.width=44*floorScale;el.height=depth*floorScale
+  const q=el.getContext('2d',google?{willReadFrequently:true}:undefined)!
   q.save()
   // The atlas is a true plan view. Map one end of every fence shadow
   // to the same world point that its upright uses in projection.
   q.translate(0,q.canvas.height);q.scale(floorScale,-floorScale);q.translate(-fieldLeft,0)
-  function repeat(im:HTMLImageElement,meters:number){
+  function repeat(im:Tile,meters:number){
     const mat=q.createPattern(im,'repeat')!
     mat.setTransform(new DOMMatrix().scale(meters/im.width))
     return mat
@@ -25,11 +31,10 @@ export function* meadow(grass:HTMLImageElement,trail:HTMLImageElement){
   }
   bank.lineTo(28,depth);bank.lineTo(28,0);bank.closePath()
   q.clip(bank)
-  q.fillStyle=repeat(grass,9);q.fillRect(fieldLeft,0,44,depth)
-  yield
-  q.fillStyle=tint(q,-7,6,11,31,'#ffba495c','#ffce5535','#fcc1641f','#ffe9a449')
-  q.fillRect(fieldLeft,0,44,depth)
-  yield
+  // A quarter of the sheet a step, cut between two rows of dots.
+  const quarters=function*(){for(let i=0;i<4;i++){q.fillRect(fieldLeft,depth/4*i,44,depth/4);yield}}
+  q.fillStyle=repeat(grass,9);yield* quarters()
+  q.fillStyle=tint(q,-7,6,11,31,'#ffba495c','#ffce5535','#fcc1641f','#ffe9a449');yield* quarters()
   for(let i=0;i<148;i++){
     const x=rand(i+.17)*25-12,z=rand(i*1.83)*depth
     oval(q,x,z,.4+rand(i+.4)*2,.23+rand(i+.84)*1.21,i%2?'#fcb94233':'#66432f1f',rand(i)*Math.PI)
@@ -39,16 +44,18 @@ export function* meadow(grass:HTMLImageElement,trail:HTMLImageElement){
     const z=29*(side===-1?i:512-i)/512
     path.lineTo(lane(z)+side*(widthAt(z)+rand(i+side*.6)*.091),z)
   }
-  path.closePath()
-  paint(q,path,'#dfb663',.195,'#e3b76096')
+  path.closePath();yield
+  paint(q,path,'#dfb663',.195,'#e3b76096');yield
   paint(q,path,repeat(trail,4.7),.04,'#87653d76')
   yield
   for(let i=0;i<1200;i++){
+    if(i%300===0)yield
     const z=rand(i)*29,s=i%2?1:-1
     const x=lane(z)+s*widthAt(z)*(.51+.81*rand(i*3.746))
     const a=.02+rand(i+5.34)**5*.156
     oval(q,x,z,a,.52*a,i%3?'#55403466':'#fff1c88c',TAU*rand(i+1.3))
   }
+  yield
   for(const z of posts)for(const s of [-1,1]){
     const x=fence(z,s)
     paint(q,'M'+x+' '+z+'l.68 .28',null,.135,'#49382b58')
@@ -64,7 +71,10 @@ export function* meadow(grass:HTMLImageElement,trail:HTMLImageElement){
 
 // Reproject the ground by horizontal scanline, sampling a continuous range
 // in z for each output row. Near stones move much faster than distant grass.
-function terrain(c:C,v:Lens,img:HTMLCanvasElement){
+// Chrome makes a copy of the sheet in every size it needs here, one after the other from the far
+// rows to the near ones. Each begins a step of its own.
+function* terrain(c:C,v:Lens,img:HTMLCanvasElement){
+  let size=-1
   const {w,h,x,y,z,f,hy,front}=v
   const top=hy+y*v.size(depth)
   const band=Math.max(1,Math.round(h/691))
@@ -76,6 +86,9 @@ function terrain(c:C,v:Lens,img:HTMLCanvasElement){
     const su=Math.max(0,(x-front/k-fieldLeft)*floorScale-2)
     const sw=Math.min(img.width-su,w/k*floorScale+5)
     const sy=(depth-far-z)*floorScale,sh=Math.max(.2,(far-near)*floorScale)
+    const next=level(img.width,img.height,k/floorScale,(band+.07)/sh)
+    if(size>=0&&next!==size)yield
+    size=next
     c.drawImage(img,su,sy,sw,sh,front+(su/floorScale+fieldLeft-x)*k,py,sw*k/floorScale,band+.07)
   }
 }
@@ -210,9 +223,10 @@ export class Meadow{
   private blades=field()
   private atlas:HTMLCanvasElement
   constructor(atlas:HTMLCanvasElement){this.atlas=atlas}
-  floor(c:C,v:Lens,angle:number){
+  *floor(c:C,v:Lens,angle:number){
     headland(c,v)
-    terrain(c,v,this.atlas)
+    yield
+    yield* terrain(c,v,this.atlas)
     shadow(c,v,angle)
   }
   plants(c:C,v:Lens,t:number){

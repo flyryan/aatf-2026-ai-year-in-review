@@ -5,6 +5,8 @@ import {type Lens,camera} from './lens.ts'
 import {type Meadow,meadow} from './meadow.ts'
 import {mill} from './mill.ts'
 import type {Plates} from './reel.ts'
+import {halved} from '../overture/near.ts'
+import {finish} from '../overture/steps.ts'
 import {emptied} from '../overture/kept.ts'
 
 function horizon(c:C,v:Lens,plate:HTMLImageElement,t:number){
@@ -42,8 +44,18 @@ function gull(c:C,x:number,y:number,k:number,phase:number){
 // this frame keeps every fence rail and sail registered through the bloom.
 function* drawing(source:C){
   const {width:w,height:h}=source.canvas,c=sheet(w,h)
-  const img=source.getImageData(0,0,w,h),rgba=img.data
-  yield
+  // The page waits for what it reads back, and for all that the graphics card still has to paint
+  // before it. So the picture is cut into strips first, one a step, and read when the card is done
+  // with them. Each is read once: Chrome moves a sheet that is read again and again to main memory.
+  const img=c.createImageData(w,h),rgba=img.data,strips:C[]=[]
+  for(let y=0;y<h;y+=128){
+    const strip=sheet(w,Math.min(128,h-y))
+    strip.drawImage(source.canvas,0,-y);strips.push(strip);yield
+  }
+  for(const [i,strip] of strips.entries()){
+    rgba.set(strip.getImageData(0,0,w,strip.canvas.height).data,i*128*w*4)
+    yield
+  }
   const field=new Float32Array(w*h)
   const d=Math.max(1,Math.round(h/520))
   // A line of pencil looks at the light to its left and above it, never below.
@@ -70,14 +82,17 @@ export class Coast {
     this.plates=plates
     emptied(me=>{me.ground=me.sketch=undefined},this)
   }
-  private scene(c:C,w:number,h:number,t:number){
+  // In parts for the seconds before it, all at once for a picture of the film.
+  private *parts(c:C,w:number,h:number,t:number){
     const lens=camera(w,h,t)
     // The wash reaches the sails before they turn. Hold the far side of
     // the sketch until the color reaches it, so no contour doubles up.
     const theta=-.805-Math.max(0,t-2.36)**1.16*.726
     const wind=Math.max(0,t-3.12)
     horizon(c,lens,this.plates.coast,wind)
-    this.ground!.floor(c,lens,theta)
+    yield
+    yield* this.ground!.floor(c,lens,theta)
+    yield
     const flight=wind*.063
     for(let i=0;i<3;i++){
       const x=w*(.091+flight-.066*i)
@@ -85,20 +100,22 @@ export class Coast {
       gull(c,x,y,(i===0?.038:.022)*h/27,wind*3.52+i)
     }
     mill(c,lens,this.plates.plaster,theta)
+    yield
     this.ground!.plants(c,lens,wind)
   }
+  private scene(c:C,w:number,h:number,t:number){finish(this.parts(c,w,h,t))}
   // The six-megapixel field, camera exposure and pencil conversion can
   // each take a frame. Publish the sketch only after all three finish.
-  private *layers(w:number,h:number){
+  private *layers(w:number,h:number,[grass,trail]:(HTMLImageElement|ImageBitmap)[]=[this.plates.meadow,this.plates.trail]){
     if(!this.ground){
-      this.ground=yield* meadow(this.plates.meadow,this.plates.trail)
+      this.ground=yield* meadow(grass,trail)
       yield
     }
     const key=w+'x'+h
     if(!this.sketch||this.dimensions!==key){
       const factor=Math.min(1,1600/Math.max(w,h))
       const c=sheet(Math.round(w*factor),Math.round(h*factor))
-      this.scene(c,c.canvas.width,c.canvas.height,0)
+      yield* this.parts(c,c.canvas.width,c.canvas.height,0)
       yield
       const sketch=yield* drawing(c)
       this.sketch=sketch;this.wash=c;this.dimensions=key
@@ -106,8 +123,9 @@ export class Coast {
     return this.sketch
   }
   async prepaint(w:number,h:number,pause:PaintBreak){
-    const layers=this.layers(w,h)
+    const tiles=this.ground?undefined:await Promise.all([halved(this.plates.meadow),halved(this.plates.trail)]),layers=this.layers(w,h,tiles)
     while(!layers.next().done)await pause()
+    for(const tile of tiles??[])if('close' in tile)tile.close()
   }
   postcard(w:number,h:number){
     if(this.sketch&&this.dimensions===w+'x'+h)return this.sketch

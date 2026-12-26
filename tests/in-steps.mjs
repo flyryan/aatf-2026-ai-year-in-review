@@ -111,3 +111,12 @@ test('The lamps of the server hall are lit a bank a step, and come out the same'
   // The second time it is there already.
   sheets.length=0;assert.ok(lamps(a));assert.equal(sheets.length,0)
 })
+
+test('January reads its first picture back in strips, each from a sheet that is read once',()=>{
+  taken()
+  const im=()=>({width:1024,height:1024,naturalWidth:1024,naturalHeight:1024})
+  new Coast({meadow:im(),trail:im(),coast:im(),plaster:im()}).postcard(1440,900)
+  const reads=sheets.map(log=>log.filter(([name])=>name==='getImageData')).filter(l=>l.length)
+  assert.ok(reads.length>5);assert.ok(reads.every(l=>l.length===1&&l[0][4]<=128))
+  assert.equal(reads.reduce((sum,[r])=>sum+r[4],0),900);taken()
+})
