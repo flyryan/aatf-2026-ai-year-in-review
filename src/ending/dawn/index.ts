@@ -144,7 +144,7 @@ export const make:Make=(kit:Kit):Station=>{
     turn(w,h){
       const kind=kindOf(w/h)
       if(sets.has(kind)||!page||gone)return
-      if(wanted!==kind){wanted=kind;more=load(kind)}
+      if(wanted!==kind){wanted=kind;more?.return(undefined);more=load(kind)}
       const next=more!.next()
       if(!next.done)return next.value
       more=undefined;wanted=undefined;return 'work'
@@ -160,7 +160,7 @@ export const make:Make=(kit:Kit):Station=>{
     },
     update({t,w,h,low}:Frame){
       const u=uniforms,kind=kindOf(w/h)
-      if(!sets.has(kind)&&page&&wanted!==kind){wanted=kind;more=load(kind)}
+      if(!sets.has(kind)&&page&&wanted!==kind){wanted=kind;more?.return(undefined);more=load(kind)}
       if(more&&!gone&&more.next().done){more=undefined;wanted=undefined}
       if(sets.has(kind)&&u.sun.value!==sets.get(kind)!.sun)show(kind)
       const T=Math.PI*2*turn(t),[a,b,c]=cues.dots,live=low?0:1,seen=framed(t,w,h),set=sets.get(kind)
@@ -191,6 +191,6 @@ export const make:Make=(kit:Kit):Station=>{
       const flick=(x:number)=>x<0||x>.6?0:Math.sin(x*21)*Math.exp(-x*6)
       u.ear.value=live*.16*(flick(t-wake-.12)+(t>cues.still?flick((turn(t)-Math.floor(turn(t)))*cues.round-14.6):0))
     },
-    dispose(){gone=true;more=undefined;for(const t of own)t.dispose();picture.geometry.dispose();picture.material.dispose()}
+    dispose(){gone=true;more?.return(undefined);more=undefined;for(const t of own)t.dispose();picture.geometry.dispose();picture.material.dispose()}
   }
 }

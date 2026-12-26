@@ -270,13 +270,13 @@ test('what is read aloud and the pictures without motion follow the same times',
 test('strips stand in their place whether a browser counts them from the top or from the bottom, and a loaded picture is unpacked once',async()=>{
   const {send,strip}=await load('/src/ending/world/send.ts'),before=globalThis.createImageBitmap,rest=n=>new Promise(go=>setTimeout(go,n)),range=h=>Array.from({length:h},(_,y)=>y)
   const image=Object.assign(new Image(),{naturalWidth:1000,naturalHeight:907}),painted=Object.assign(canvas(),{width:1000,height:907})
-  let open=0,whole=0,strips=0,refuse=false,decoded=0,fromBelow=false,card=[]
+  let open=0,busy=0,most=0,whole=0,strips=0,refuse=false,decoded=0,fromBelow=false,card=[]
   image.decode=async()=>{decoded++}
   // Every bitmap knows which rows of the picture it holds, from the top.
   globalThis.createImageBitmap=async(from,...a)=>{
     const o=a.length%4?a.at(-1):{},turned=o.imageOrientation==='flipY',all=from.rows??range(907);let rows=[...all]
     if(a.length<2){if(from===image){if(refuse)throw Error('no room');assert.ok(decoded);whole++}if(turned)rows.reverse()}
-    else{const [,y,,n]=a;if(from===image)assert.ok(refuse,'a strip comes from the unpacked picture');strips++;rows=turned&&fromBelow?rows.reverse().slice(y,y+n):turned?rows.slice(y,y+n).reverse():rows.slice(y,y+n)}
+    else{const [,y,,n]=a;if(from===image)assert.ok(refuse,'a strip comes from the unpacked picture');strips++;most=Math.max(most,++busy);setTimeout(()=>{busy--});rows=turned&&fromBelow?rows.reverse().slice(y,y+n):turned?rows.slice(y,y+n).reverse():rows.slice(y,y+n)}
     open++;return {rows,closed:false,close(){assert.ok(!this.closed);this.closed=true;open--}}
   }
   const g=new Proxy({texSubImage2D:(...a)=>{assert.equal(a[8].rows.length,a[5]);a[8].rows.forEach((y,i)=>{assert.equal(card[a[3]+i],undefined);card[a[3]+i]=y})}},{get:(o,k)=>o[k]??(()=>0)}),r=()=>({...kit().renderer,initTexture(){},getContext:()=>g})
@@ -287,7 +287,7 @@ test('strips stand in their place whether a browser counts them from the top or 
       const why='counted from '+(fromBelow?'below':'above')
       await goes(painted,'canvas, '+why);whole=0;await goes(image,'picture, '+why);assert.equal(whole,1)
       // Where the whole picture cannot be had, strip by strip from the <img>
-      refuse=true;await goes(image,'picture without room, '+why);refuse=false
+      refuse=true;most=0;await goes(image,'picture without room, '+why);refuse=false;assert.equal(most,1,'each cut may unpack the whole file')
       for(const [turned,rows] of [[true,[13,12,11,10]],[false,[10,11,12,13]]]){const b=await strip(painted,10,1000,4,turned);assert.deepEqual(b.rows,rows);b.close()}
     }
     // Stopped after every step, also while the browser is still unpacking

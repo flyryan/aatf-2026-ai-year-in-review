@@ -1,5 +1,6 @@
-import {start,landing,at,stations,ends,type Ends} from './timing.ts'
+import {start,landing,at,stations,ends,type Ends,length} from './timing.ts'
 import {fetched,scene,settle,streaming} from '../overture/stream.ts'
+import {hurry} from '../overture/rate.ts'
 import {rewind} from '../previously/timeline.ts'
 import times from '../previously/times.json' with {type:'json'}
 import {length as december} from '../december/timing.ts'
@@ -34,6 +35,8 @@ export async function back(there=graphics,pause=250,tries=40){
   return true
 }
 const lead=rewind?times.lead:0
+// Where its pieces begin, for the list of the film.
+export const pieces={ending:start,landing,whole:length,station:at}
 // The place in the link that the page was opened with. Its clock says 0 until it is there.
 export const linked=(hash:string)=>Number(new URLSearchParams(hash.slice(1)).get('t'))||0
 export let extra=0
@@ -121,7 +124,7 @@ export function joined(screen:HTMLCanvasElement,first:December){
     resize(w:number,h:number){size=[w,h];(ending??first).resize(w,h)},
     prepare(){first.prepare()},
     prepareNext(t:number){
-      if(!making&&t>start-near&&performance.now()>again)open().catch(e=>{again=performance.now()+8000;console.error('The ending',e)})
+      if(!making&&t>start-near*hurry()&&performance.now()>again)open().catch(e=>{again=performance.now()+8000;console.error('The ending',e)})
       ;(ending??first).prepareNext(t)
     },
     leave(){last=0;ending?.leave()},

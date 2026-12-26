@@ -16,7 +16,24 @@ interface Film {
   frameAt(time:number,reduced:boolean):void
   excerpt?:{at:number,clip:Footage}
 }
+// What the other controls (controls.ts) may do to the film, and what they hear from it.
+export interface Remote {
+  length:number
+  time():number
+  seek(t:number):void
+  playing():boolean
+  speed(rate:number):void
+  // The controls come back, and they stay for as long as something hangs on them.
+  show():void
+  stay(on:boolean):void
+  message(text:string):void
+}
+export interface Controls {
+  second(time:number):void
+  moved(from:number,to:number):void
+}
 interface Options {
+  controls?(film:Remote):Controls
   load(el:HTMLCanvasElement):Promise<Film>
   length:number
   cues:[number,string][]
@@ -44,7 +61,8 @@ export function player(options:Options){
     play:'M6 4L20 12L6 20Z', pause:'M8 5V19 M16 5V19',
     sound:'M3 9H7L12 5V19L7 15H3Z M15.5 8.5Q19 12 15.5 15.5 M18 5Q25 12 18 19',
     mute:'M3 9H7L12 5V19L7 15H3Z M16 9L22 15 M16 15L22 9',
-    reduce:'M2 6H11 M4 12H8 M1 18H6 M22 12A6 6 0 1 1 10 12A6 6 0 1 1 22 12 M16 9V12L18 13',
+    // A ball that hops: what moves.
+    reduce:'M2 20C3 11 8.5 11 10 20C10.8 14.5 12.6 12.4 14.6 11.6 M21.5 8A3.5 3.5 0 1 1 14.5 8A3.5 3.5 0 1 1 21.5 8',
     expand:'M4 9V4H9 M15 4H20V9 M20 15V20H15 M9 20H4V15',
     shrink:'M9 4V9H4 M20 9H15V4 M15 20V15H20 M4 15H9V20',
     close:'M5 5L19 19 M5 19L19 5',
@@ -63,6 +81,7 @@ export function player(options:Options){
   let film:Film|undefined
   let starting=true,buffering=false,request=0,notice=0,waitingAudio=0
   let dragging=false,scrub=0,preview:number|undefined
+  let controls:Controls|undefined,staying=false
   const lookAhead=48
   const still=document.getElementById('still')
   const game=document.querySelector<HTMLButtonElement>('#challenge')
@@ -133,6 +152,8 @@ export function player(options:Options){
     if(playing||!document.querySelector('dialog[open]'))toggle()
     if(!playing)audio.pause()
   })
+  // How fast the sound runs, and with it the picture.
+  const rate=()=>audio.playbackRate||1
   const keepAwake=screenKeeper()
   let fillPage:(()=>void)|undefined
   wholePage(el,{resize,able(fill){
@@ -274,15 +295,17 @@ export function player(options:Options){
     if(!ended&&focused===button('replay'))button('play').focus()
     if(!playing)showControls()
     keepAwake(playing)
+    if(ended)controls?.second(time)
   }
   const label=(t:number)=>Math.floor(t/60)+':'+String(Math.floor(t)%60).padStart(2,'0')
   function position(at:number){
     rail.value=String(at);rail.style.setProperty('--amount',at/length*100+'%')
     const sec=Math.floor(at)
     if(last!==sec){
-      rail.setAttribute('aria-valuetext',sec+' seconds of '+length)
+      if(!controls)rail.setAttribute('aria-valuetext',sec+' seconds of '+length)
       grab('elapsed').textContent=label(sec)+' / '+label(length)
       last=sec
+      controls?.second(at)
     }
   }
   // A picture that can't be drawn only costs its own frame. Close whatever
@@ -333,7 +356,7 @@ export function player(options:Options){
       const excerpt=insert()
       if(excerpt&&!last){
         if(reduced)excerpt.clip.pause()
-        else excerpt.clip.sync(time-excerpt.at,playing,render)
+        else excerpt.clip.sync(time-excerpt.at,playing,render,rate())
       }
       retype(()=>document.body.classList.contains('away'))
       draw(time)
@@ -370,13 +393,14 @@ export function player(options:Options){
   }
   function seek(t:number){
     onceMore()
-    const atEnd=time===length
+    const atEnd=time===length,was=time
     time=Math.max(0,Math.min(t,length))
-    epoch=alive=performance.now();epoch-=time*1000
+    epoch=alive=performance.now();epoch-=time*1000/rate()
     retry=0
     if(!back()&&audio.readyState>0&&Math.abs(audio.currentTime-time)>.001)audio.currentTime=time
     if(time===length)pause()
     else if(atEnd)state()
+    controls?.moved(was,time)
     const interrupted=buffering
     if(waitForArt())return
     render()
@@ -421,19 +445,19 @@ export function player(options:Options){
           if(time-audio.currentTime>1)audio.currentTime=time
           else time=Math.min(length,Math.max(time,audio.currentTime))
         }
-        epoch=now-time*1000
+        epoch=now-time*1000/rate()
       }else{
         // Continue from the last displayed frame if sound is unavailable.
-        time=Math.min(length,Math.max(time,(now-epoch)/1000))
+        time=Math.min(length,Math.max(time,(now-epoch)/1000*rate()))
       }
       if(streaming){
         if(waitForArt())return
-        prefetch(time,lookAhead)
+        prefetch(time,lookAhead*Math.max(1,rate()))
       }
       render()
       attempt(()=>film?.prepareNext?.(time))
       if(time>=length){pause();return}
-      if(now>hiddenAt)document.body.classList.add('away')
+      if(now>hiddenAt&&!staying)document.body.classList.add('away')
     }
   }
   // On a cold seek, hold the last complete frame and the music at the
@@ -488,7 +512,7 @@ export function player(options:Options){
   function run(){
     if(held)return
     sing();fade(1)
-    epoch=performance.now()-time*1000
+    epoch=performance.now()-time*1000/rate()
     cancelAnimationFrame(frame)
     frame=requestAnimationFrame(tick)
   }
@@ -497,14 +521,15 @@ export function player(options:Options){
     if(!film||starting||notes.open)return
     onceMore()
     cancelAnimationFrame(frame)
-    const launch=poster
+    const launch=poster,was=time
     poster=held=false
     if(fromStart)replayAt=offset>0?(options.startAt??0):0
     if(time>=length||fromStart)time=offset
     if(audio.readyState>0&&(audio.ended||Math.abs(audio.currentTime-time)>.04))audio.currentTime=time
     playing=true
     state()
-    if(launch||fromStart)document.body.classList.add('away')
+    if(!launch&&fromStart)controls?.moved(was,time)
+    if((launch||fromStart)&&!staying)document.body.classList.add('away')
     else showControls()
     if(waitForArt(true,launch||fromStart))return
     render()
@@ -674,6 +699,14 @@ export function player(options:Options){
     e.preventDefault()
   })
 
+  controls=options.controls?.({
+    length,seek,message,show:showControls,
+    time:()=>preview??time,playing:()=>playing,
+    // A sound that is loaded afresh goes back to its default.
+    speed(rate){audio.defaultPlaybackRate=audio.playbackRate=rate;epoch=performance.now()-time*1000/rate;document.body.dataset.rate=String(rate)},
+    stay(on){staying=on;showControls()}
+  })
+
   function jump(offset:number){
     resumeAfter=false
     if(notes.open)notes.close()
@@ -746,7 +779,8 @@ export function player(options:Options){
     // finds it ready when they come back.
     const pressed='pressed' in button('start').dataset&&!document.hidden
     if(direct){
-      poster=false;seek(Number(at));state()
+      // To open a link is no jump: there is no way back from it.
+      poster=false;time=Math.max(0,Math.min(length,Number(at)));seek(time);state()
       if(pressed)play()
     }else if(pressed)play(true,options.startAt)
     else frame=requestAnimationFrame(tick)

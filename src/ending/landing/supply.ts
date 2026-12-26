@@ -1,5 +1,6 @@
 import type {Step} from '../../overture/shaders.ts'
 import type {Glass,Texture} from '../../glass/glass.ts'
+import {hurry} from '../../overture/rate.ts'
 
 // Unpacked, his drawings and the paintings at the window are forty times as large as
 // their files, and each is on for a moment. So they come shortly before they are seen
@@ -10,6 +11,10 @@ export type Good={
   bring():Generator<Step>,drop():void
 }
 const lead=7
+// Unpacking takes as long at every speed, so a faster film begins with it earlier: two
+// seconds more at twice the speed. His longest movement needs that. Much more would let it
+// begin before a small one that is due sooner and only waits for its file.
+const ahead=(g:Good)=>(g.lead??lead)+2*(hurry()-1)
 // In how many seconds somebody sees it. It may stay for as long as `after`.
 const due=({uses}:Good,t:number,after=0)=>Math.min(Infinity,...uses.filter(([,to])=>t<=to+after).map(([from])=>Math.max(0,from-t)))
 export class Supply{
@@ -31,8 +36,8 @@ export class Supply{
   step(t:number,soon=t):Step|undefined{
     const wanted=(g:Good,after=0)=>Math.min(due(g,t,after),due(g,soon,after))
     if(!this.work){
-      if(!this.all)for(const g of this.there)if(wanted(g,.5)>(g.lead??lead)+.5){g.drop();this.there.delete(g)}
-      const next=this.goods.filter(g=>!this.there.has(g)&&(this.all||wanted(g)<=(g.lead??lead)))
+      if(!this.all)for(const g of this.there)if(wanted(g,.5)>ahead(g)+.5){g.drop();this.there.delete(g)}
+      const next=this.goods.filter(g=>!this.there.has(g)&&(this.all||wanted(g)<=ahead(g)))
       if(!this.all)next.sort((a,b)=>wanted(a)-wanted(b))
       for(const good of next){
         if(performance.now()<(this.broke.get(good)?.next??0))continue

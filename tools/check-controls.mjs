@@ -1,0 +1,309 @@
+// Uses the player as people do: keys, mouse and touch, the list of the film, the speeds, the
+// way back and the place a device keeps. Needs `npm run review:site` first.
+//   node tools/check-controls.mjs [name of one part]
+import {chromium} from 'playwright'
+import assert from 'node:assert/strict'
+import {writeFileSync} from 'node:fs'
+import {fileURLToPath} from 'node:url'
+import {hosted} from './ending/hosted.mjs'
+// The staged site by default, or the page or file named with FILM_URL.
+const site=process.env.FILM_URL?{url:process.env.FILM_URL,close(){}}:await hosted(0,fileURLToPath(new URL('../working/overture/site',import.meta.url)))
+const only=process.argv[2],alone=site.url.startsWith('file:')
+const browser=await chromium.launch({channel:'chrome'})
+let bad=0
+async function open(hash='',o={},early){
+  const c=await browser.newContext({viewport:{width:1280,height:800},permissions:['clipboard-read','clipboard-write'],...o}),p=await c.newPage()
+  // The single file makes the film's sound itself. The hosted page brings it along.
+  await p.addInitScript(()=>{const Audio=window.Audio;window.Audio=class extends Audio{constructor(...a){super(...a);window.track??=this}};document.addEventListener('loadstart',e=>{if(e.target.id==='soundtrack')window.track=e.target},true)})
+  p.errors=[];p.on('pageerror',e=>p.errors.push(e.message));p.on('console',m=>m.type()==='error'&&p.errors.push(m.text()))
+  await early?.(p)
+  await p.goto(site.url+hash);await p.waitForFunction(()=>!document.body.classList.contains('loading')&&!document.querySelector('#screen').hasAttribute('aria-busy')&&window.track?.readyState>0,null,{timeout:90000})
+  p.t=()=>p.evaluate(()=>+document.querySelector('#position').value)
+  p.state=()=>p.evaluate(()=>document.body.dataset.state)
+  p.still=()=>p.waitForFunction(()=>!document.querySelector('#screen').hasAttribute('aria-busy')&&!track.seeking,null,{timeout:60000})
+  p.runs=()=>p.waitForFunction(()=>{const a=track;return !a.paused&&!a.seeking&&document.body.dataset.state==='playing'&&!document.querySelector('#screen').hasAttribute('aria-busy')},null,{timeout:60000})
+  return p
+}
+const near=(a,b,d=.06,m='')=>assert.ok(Math.abs(a-b)<=d,m+' '+a+' is not '+b)
+const tests={
+  async keys(){
+    const p=await open('#t=1318')
+    await p.keyboard.press('n');await p.still();near(await p.t(),1488)
+    await p.keyboard.press('p');await p.still();near(await p.t(),1318)
+    await p.keyboard.press('p');await p.still();near(await p.t(),1312)
+    await p.keyboard.press('Shift+N');await p.still();near(await p.t(),1572)
+    await p.keyboard.press('Shift+P');await p.still();near(await p.t(),1204)
+    await p.keyboard.press('l');await p.still();near(await p.t(),1214)
+    await p.keyboard.press('j');await p.still();near(await p.t(),1204)
+    await p.keyboard.press('.');await p.still();near(await p.t(),1204+1/30,.011)
+    await p.keyboard.press(',');await p.still();near(await p.t(),1204,.011)
+    await p.keyboard.press('ArrowRight');await p.still();near(await p.t(),1209)
+    assert.equal(await p.state(),'paused')
+    const whole=Math.floor(await p.evaluate(()=>+document.querySelector('#position').max)+1e-6)
+    assert.equal(await p.locator('#position').getAttribute('aria-valuetext'),`20 minutes 9 seconds of ${Math.floor(whole/60)} minutes ${whole%60} seconds, November`)
+    return p
+  },
+  async list(){
+    const p=await open('#t=1318');await p.keyboard.press('k');await p.runs()
+    await p.click('#now');await p.waitForSelector('#guide:not([hidden])')
+    assert.equal(await p.state(),'playing')
+    assert.match(await p.evaluate(()=>document.activeElement.textContent),/Riemann hypothesis/)
+    await p.waitForTimeout(2600);assert.equal(await p.evaluate(()=>document.body.classList.contains('away')),false,'the controls stay')
+    // Space still pauses: the row was reached by the mouse.
+    await p.keyboard.press('k');assert.equal(await p.state(),'paused');await p.keyboard.press('k')
+    await p.keyboard.press('ArrowDown');assert.match(await p.evaluate(()=>document.activeElement.textContent),/Buckmaster/)
+    await p.keyboard.press('Escape');assert.equal(await p.locator('#guide').isHidden(),true)
+    assert.equal(await p.evaluate(()=>document.activeElement.id),'now')
+    await p.waitForTimeout(2600);assert.equal(await p.evaluate(()=>document.body.classList.contains('away')),true,'the controls go again')
+    // A press on the film closes the list and the film plays on.
+    await p.mouse.move(400,300);await p.click('#now');await p.waitForSelector('#guide:not([hidden])');await p.mouse.click(400,300)
+    assert.equal(await p.locator('#guide').isHidden(),true);assert.equal(await p.state(),'playing')
+    await p.mouse.click(400,300);assert.equal(await p.state(),'paused')
+    // Typing belongs to the field.
+    await p.keyboard.press('/');await p.waitForSelector('#guide:not([hidden])');await p.keyboard.type('kimi weights')
+    assert.equal(await p.locator('#guide .story:visible').count(),1);await p.keyboard.press('Enter')
+    await p.runs();assert.ok(await p.t()>=580&&await p.t()<584,'at '+await p.t());assert.equal(await p.locator('#guide').isHidden(),true)
+    assert.match(await p.locator('#way').innerText(),/^Back to 2[12]:\d\d · November$/)
+    await p.click('#way button');await p.runs();assert.ok(await p.t()>1317);assert.equal(await p.locator('#way').isHidden(),true)
+    // A month in the index brings its first story to the top.
+    await p.keyboard.press('c');await p.waitForSelector('#guide:not([hidden])');await p.click('#guide .index button:nth-child(4)');await p.waitForTimeout(100)
+    const d=await p.evaluate(()=>{const l=document.querySelector('#guide .list'),h=[...l.querySelectorAll('h3')].find(x=>x.textContent==='March');return h.getBoundingClientRect().top-l.getBoundingClientRect().top});near(d,0,2)
+    if(!alone)await p.click('#guide .foot button');if(!alone)assert.match(await p.evaluate(()=>navigator.clipboard.readText()),/^http:\/\/127\.0\.0\.1:\d+\/#t=13\d\d$/)
+    await p.keyboard.press('s');await p.waitForSelector('#notes[open]');assert.equal(await p.locator('#guide').isHidden(),true);await p.keyboard.press('Escape')
+    await p.keyboard.press('?');await p.waitForSelector('#keys[open]');await p.keyboard.press('?');await p.waitForSelector('#keys',{state:'detached'})
+    return p
+  },
+  async pictures(){
+    // Whoever leaps to a month sees its pictures first, whatever else the list still waits for.
+    const p=await open('#t=1318'),asked=[];p.on('request',r=>{const m=/peek\/(\d+)/.exec(r.url());if(m)asked.push(m[1])})
+    if(alone)return p
+    const s=await p.context().newCDPSession(p);await s.send('Network.emulateNetworkConditions',{offline:false,latency:40,downloadThroughput:1e6,uploadThroughput:1e6})
+    await p.keyboard.press('c');await p.waitForSelector('#guide:not([hidden])');await p.waitForTimeout(300)
+    const before=asked.length;await p.click('#guide .index button:nth-child(4)')
+    const top=()=>p.evaluate(()=>{const l=document.querySelector('#guide .list').getBoundingClientRect(),r=[...document.querySelectorAll('#guide .story')].filter(x=>{const b=x.getBoundingClientRect();return b.top>=l.top&&b.bottom<=l.bottom});return r.length>0&&r.every(x=>x.querySelector('canvas').classList.contains('there'))})
+    const from=Date.now();while(!await top()&&Date.now()-from<30000)await p.waitForTimeout(50)
+    console.log('pictures: sheets',asked.slice(0,before).join(' '),'then',asked.slice(before).join(' '),'after',Date.now()-from,'ms');assert.ok(await top())
+    // Nothing from where the list was may come between.
+    assert.ok(!asked.slice(before,before+2).some(x=>asked.slice(0,before).includes(x)))
+    return p
+  },
+  async speed(){
+    const p=await open('#t=905');await p.keyboard.press('k');await p.runs()
+    await p.click('#speed');await p.waitForSelector('#speeds:not([hidden])')
+    assert.equal(await p.evaluate(()=>document.activeElement.dataset.speed),'1')
+    await p.keyboard.press('ArrowDown');await p.keyboard.press('ArrowDown');await p.keyboard.press(' ')
+    assert.equal(await p.locator('#speeds').isHidden(),true);assert.equal(await p.state(),'playing');assert.equal(await p.locator('#speed').innerText(),'1.5×')
+    const a=await p.t();await p.waitForTimeout(4000);near((await p.t()-a)/4,1.5,.08)
+    await p.keyboard.press('>');await p.keyboard.press('>');assert.equal(await p.evaluate(()=>track.playbackRate),2)
+    // A sound that is loaded afresh keeps the speed.
+    await p.evaluate(()=>track.load());assert.equal(await p.evaluate(()=>track.playbackRate),2)
+    assert.equal(await p.evaluate(()=>track.preservesPitch),true)
+    for(let i=0;i<6;i++)await p.keyboard.press('<');assert.equal(await p.locator('#speed').innerText(),'0.75×')
+    return p
+  },
+  async back(){
+    const p=await open('#t=990');await p.keyboard.press('k');await p.runs();await p.waitForFunction(()=>+document.querySelector('#position').value>1002);await p.keyboard.press('k');await p.keyboard.press('Shift+P');await p.still();await p.evaluate(()=>window.dispatchEvent(new Event('pagehide')))
+    await p.goto('about:blank');await p.goto(site.url);await p.waitForFunction(()=>!document.body.classList.contains('loading'),null,{timeout:60000})
+    assert.equal(await p.locator('#way').isHidden(),true);assert.equal(await p.locator('#speed').isVisible(),false)
+    await p.click('#start');await p.runs();await p.waitForSelector('#way:not([hidden])')
+    assert.equal(await p.locator('#way').innerText(),'Continue from 15:05 · October')
+    await p.waitForTimeout(3000);assert.equal(await p.evaluate(()=>getComputedStyle(document.querySelector('#way')).opacity),'1')
+    await p.click('#way button');await p.runs();assert.ok(await p.t()>=905&&await p.t()<908)
+    return p
+  },
+  async quiet(){
+    // What a screen reader would be told, by whom, while the film runs at twice its speed.
+    const p=await open('#t=700');await p.keyboard.press('k');await p.runs();for(let i=0;i<4;i++)await p.keyboard.press('>')
+    await p.focus('#position');await p.waitForTimeout(3200)
+    await p.evaluate(()=>{window.said=[];const from=performance.now();new MutationObserver(l=>{for(const m of l){const e=m.target.nodeType===3?m.target.parentElement:m.target,live=e.closest('[aria-live],[role=status]');if(live)said.push([Math.round(performance.now()-from),live.id||live.className]);else if(m.attributeName==='aria-valuetext'&&e===document.activeElement)said.push([Math.round(performance.now()-from),'rail'])}}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['aria-valuetext']})})
+    await p.keyboard.press('c');await p.waitForSelector('#guide:not([hidden])');await p.focus('#position');await p.waitForTimeout(40000)
+    const said=await p.evaluate(()=>said),own=said.filter(x=>x[1]!=='caption'),film=said.filter(x=>x[1]==='caption')
+    const gaps=film.slice(1).map((x,i)=>x[0]-film[i][0]).sort((a,b)=>a-b)
+    console.log('quiet: player',JSON.stringify(own),'captions',film.length,'shortest gaps ms',gaps.slice(0,5).join(' '),'median',gaps[gaps.length>>1])
+    assert.ok(own.length<=3)
+    const m=await p.evaluate(()=>[document.querySelector('#now').textContent,document.querySelector('#guide [aria-current=true] .when').textContent,document.querySelector('#elapsed').textContent]);console.log(m.join(' | '))
+    return p
+  },
+  async first(){
+    const gone=p=>p.evaluate(()=>window.dispatchEvent(new Event('pagehide')))
+    // Somebody who has never been here sees the opening and nothing else.
+    let p=await open();await p.click('#start');await p.runs();await p.mouse.move(5,5);await p.waitForTimeout(4000)
+    assert.equal(await p.locator('#way').isHidden(),true);assert.equal(await p.evaluate(()=>document.body.classList.contains('away')),true)
+    assert.equal(await p.evaluate(()=>getComputedStyle(document.querySelector('#bar')).opacity),'0')
+    await gone(p);assert.equal(await p.evaluate(()=>localStorage.getItem('aatf-2026-place')),null)
+    // A link that was opened and never played leaves nothing.
+    await p.goto('about:blank');await p.goto(site.url+'#t=1318');await p.waitForFunction(()=>!document.body.classList.contains('loading'));await gone(p)
+    assert.equal(await p.evaluate(()=>localStorage.getItem('aatf-2026-place')),null)
+    // A kept place says nothing to somebody who follows a link, and nothing if it isn't one.
+    for(const [kept,hash] of [['1000','#t=20'],['9999',''],['rubbish','']]){
+      await p.evaluate(k=>localStorage.setItem('aatf-2026-place',k),kept)
+      await p.goto('about:blank');await p.goto(site.url+hash);await p.waitForFunction(()=>!document.body.classList.contains('loading')&&!document.querySelector('#screen').hasAttribute('aria-busy'),null,{timeout:60000})
+      if(hash)await p.keyboard.press('k');else await p.click('#start')
+      await p.runs();await p.waitForTimeout(2500);assert.equal(await p.locator('#way').isHidden(),true,kept+hash)
+    }
+    return p
+  },
+  async touch(){
+    // September is the longest name.
+    const p=await open('#t=720',{viewport:{width:390,height:844},hasTouch:true,isMobile:true})
+    await p.tap('#now');await p.waitForSelector('#guide:not([hidden])')
+    // Turned round, everything still lies in the page.
+    for(const [width,height] of [[844,390],[320,568],[360,640],[568,320],[550,950],[950,760],[1024,1366],[390,844]]){
+      await p.setViewportSize({width,height});await p.waitForTimeout(150)
+      const out=await p.evaluate(()=>[...document.querySelectorAll('#guide,#guide .shut,#guide input,#now,#bar button,#modes button,#position')].filter(e=>e.checkVisibility()).filter(e=>{const b=e.getBoundingClientRect();return b.left<-.5||b.right>innerWidth+.5||b.top<-.5||b.bottom>innerHeight+.5}).map(e=>e.id||e.className))
+      assert.deepEqual(out,[],width+'x'+height)
+      const small=await p.evaluate(()=>[...document.querySelectorAll('#guide .shut,#guide .index button,#guide .story,#guide .foot button,#now,#modes button')].filter(e=>e.checkVisibility()).filter(e=>{const b=e.getBoundingClientRect();return b.width<43.5||b.height<43.5}).map(e=>(e.id||e.textContent)+' '+Math.round(e.getBoundingClientRect().width)))
+      assert.deepEqual(small,[],width+'x'+height)
+      const lying=await p.evaluate(()=>{const r=[...document.querySelectorAll('#bar button,#bar time,#modes button,#now')].filter(e=>e.checkVisibility()).map(e=>[e.id,e.getBoundingClientRect()]);return r.flatMap(([a,x],i)=>r.slice(i+1).filter(([,y])=>x.left<y.right-1&&y.left<x.right-1&&x.top<y.bottom-1&&y.top<x.bottom-1).map(([b])=>a+' on '+b))})
+      assert.deepEqual(lying,[],width+'x'+height)
+    }
+    // A tap on a story closes the list, and its words are free.
+    await p.tap('#guide .story[aria-current]');await p.runs();assert.equal(await p.locator('#guide').isHidden(),true)
+    // A tap beside the menu closes it, and the film plays on.
+    await p.waitForTimeout(400);await p.evaluate(()=>window.dispatchEvent(new Event('pointermove')));await p.keyboard.press('l');await p.tap('#speed');await p.waitForSelector('#speeds:not([hidden])')
+    await p.touchscreen.tap(200,200);assert.equal(await p.locator('#speeds').isHidden(),true);await p.waitForTimeout(500);assert.equal(await p.state(),'playing')
+    return p
+  },
+  async loading(){
+    // Several jumps before any of them is there. The last one counts, at the speed that was chosen.
+    const p=await open('#t=1318');await p.keyboard.press('k');await p.runs();await p.waitForTimeout(4200)
+    for(const key of ['>','>','Shift+N','Shift+N','Shift+P','n','n'])await p.keyboard.press(key)
+    await p.runs();const at=await p.t(),rate=await p.evaluate(()=>track.playbackRate);assert.equal(rate,1.5)
+    assert.equal(await p.locator('#now').innerText(),'December')
+    assert.match(await p.locator('#way').innerText(),/^Back to 2[12]:\d\d · November$/)
+    await p.waitForTimeout(3000);assert.ok(await p.t()>at+2)
+    return p
+  },
+  async late(){
+    // The page brings the controls after its cover. The film can start without them, and what is
+    // pressed before they are there happens a moment later.
+    if(alone){const p=await open('');assert.equal(await p.locator('#now').count(),1);return p}
+    const script=/\/assets\/controls-[\w-]+\.js/;let asked=[],answer=()=>{}
+    const hold=p=>p.route(script,async r=>{asked.push(r.request().url());const go=await new Promise(a=>{answer=a});return go?r.continue():r.abort()})
+    let p=await open('',{reducedMotion:'reduce'},async p=>{await hold(p);await p.addInitScript(()=>new MutationObserver((_,o)=>{if(document.body&&!document.body.classList.contains('loading')&&document.querySelector('#screen')){window.stood=performance.now();o.disconnect()}}).observe(document,{subtree:true,childList:true,attributes:true}))})
+    await p.waitForTimeout(1500);assert.equal(asked.length,1)
+    const cover=await p.screenshot();await p.waitForTimeout(400);assert.ok(cover.equals(await p.screenshot()),'the cover moves by itself')
+    answer(true);await p.waitForSelector('#now',{state:'attached'});await p.waitForTimeout(300)
+    const after=await p.screenshot();if(process.env.PICTURES){writeFileSync(process.env.PICTURES+'/cover-before.png',cover);writeFileSync(process.env.PICTURES+'/cover-after.png',after)}
+    assert.ok(cover.equals(after),'the cover changes when the controls arrive')
+    const [stood,came]=await p.evaluate(()=>[window.stood,performance.getEntriesByType('resource').find(e=>/controls-/.test(e.name)).startTime]);assert.ok(came>=stood,came+' before '+stood)
+    await p.context().close()
+    asked=[];p=await open('#t=1318',{},hold);await p.keyboard.press('k');await p.runs()
+    assert.equal(asked.length,1);assert.equal(await p.locator('#now').count(),0)
+    for(const key of ['>','>','n','c'])await p.keyboard.press(key)
+    assert.equal(await p.locator('#guide').count(),0);answer(true)
+    await p.waitForSelector('#guide:not([hidden])');await p.runs();const at=await p.t();assert.ok(at>=1488&&at<1492,'at '+at)
+    assert.equal(await p.evaluate(()=>track.playbackRate),1.5);await p.context().close()
+    // The line fails once. Whoever asked hears of it, and the next press fetches them again.
+    asked=[];p=await open('#t=1318',{},hold);await p.keyboard.press('?');answer(false)
+    await p.waitForFunction(()=>/controls couldn’t load/.test(document.querySelector('#status').textContent))
+    await p.keyboard.press('n');await p.waitForTimeout(200);assert.equal(asked.length,2);assert.notEqual(asked[0],asked[1]);answer(true)
+    await p.waitForFunction(()=>+document.querySelector('#position').value>=1488);assert.equal(p.errors.length>0,true);p.errors.length=0
+    return p
+  },
+  async links(){
+    // A link to a moment, opened where the film already is. Going back and forth moves nothing.
+    const p=await open('#t=1318');if(alone)return p
+    const go=hash=>p.evaluate(h=>{location.hash=h},hash)
+    await p.keyboard.press('k');await p.runs();await go('#t=905');await p.runs();assert.ok(await p.t()>=905&&await p.t()<908,'at '+await p.t())
+    await p.keyboard.press('k');const at=await p.t()
+    for(const way of ['back','forward']){await p.evaluate(w=>history[w](),way);await p.waitForTimeout(400);near(await p.t(),at,.01,way)}
+    for(const bad of ['#t=','#t=soon','#else']){await go(bad);await p.waitForTimeout(150);near(await p.t(),at,.01,bad)}
+    // The town's own link opens it, its door leads out, and the film stays where it was.
+    await go('#town');await p.waitForSelector('#town[open]');near(await p.t(),at,.01)
+    await p.evaluate(()=>document.querySelector('#town').close());await p.waitForTimeout(300)
+    assert.equal(await p.evaluate(()=>location.hash),'');await p.evaluate(()=>history.back());await p.waitForTimeout(400);near(await p.t(),at,.01,'back from the town')
+    await p.keyboard.press('s');await p.waitForSelector('#notes[open]');await go('#t=700');await p.still();near(await p.t(),700);assert.equal(await p.locator('#notes').getAttribute('open'),null)
+    // On the cover it does what it does in a new tab.
+    await p.goto('about:blank');await p.goto(site.url);await p.waitForFunction(()=>!document.body.classList.contains('loading'))
+    await go('#t=800');await p.waitForFunction(()=>document.body.dataset.state==='paused'&&+document.querySelector('#position').value>=800,null,{timeout:60000})
+    return p
+  },
+  async edges(){
+    const p=await open('#t=1318'),open_=()=>p.evaluate(()=>document.querySelectorAll('dialog[open],#guide:not([hidden])').length),focus=()=>p.evaluate(()=>document.activeElement.id)
+    await p.keyboard.press('k');await p.runs()
+    // Held down, a key opens once.
+    await p.keyboard.down('c');await p.waitForSelector('#guide:not([hidden])');for(let i=0;i<5;i++)await p.keyboard.down('c');assert.equal(await open_(),1);await p.keyboard.up('c')
+    // R with the list open keeps the bar.
+    await p.waitForTimeout(2200);await p.keyboard.press('r');await p.runs();assert.equal(await p.evaluate(()=>document.body.classList.contains('away')),false)
+    // Whoever chose with the keyboard goes on from the film, and the picture gets clean again.
+    await p.keyboard.press('ArrowDown');await p.keyboard.press('Enter');await p.runs();assert.equal(await focus(),'theater')
+    await p.waitForTimeout(2400);assert.equal(await p.evaluate(()=>getComputedStyle(document.querySelector('#bar')).opacity),'0')
+    await p.keyboard.press('Tab');assert.notEqual(await focus(),'theater')
+    await p.keyboard.down('?');for(let i=0;i<4;i++)await p.keyboard.down('?');await p.keyboard.up('?');await p.waitForSelector('#keys[open]');assert.equal(await p.locator('#keys').count(),1);await p.keyboard.press('Escape')
+    // The other button of the mouse closes the list, and the next click is a click.
+    await p.mouse.move(400,300);await p.click('#now');await p.waitForSelector('#guide:not([hidden])');await p.mouse.click(400,300,{button:'right'})
+    assert.equal(await p.locator('#guide').isHidden(),true);const was=await p.state();await p.mouse.click(400,300);await p.waitForFunction(w=>document.body.dataset.state!==w,was,{timeout:2000})
+    // Nothing lies over the end.
+    await p.evaluate(()=>{const r=document.querySelector('#position');r.value=String(+r.max-3);r.dispatchEvent(new Event('input'))});await p.still()
+    if(await p.state()!=='playing')await p.keyboard.press('k');await p.runs();await p.keyboard.press('c');await p.waitForSelector('#guide:not([hidden])')
+    await p.waitForFunction(()=>document.body.dataset.state==='end',null,{timeout:20000});assert.equal(await p.locator('#guide').isHidden(),true)
+    return p
+  },
+  async full(){
+    // The way back stands in fullscreen as well, and leads back.
+    const p=await open('#t=1318');await p.locator('#expand').click();await p.waitForFunction(()=>document.fullscreenElement)
+    await p.keyboard.press('k');await p.runs();await p.waitForTimeout(4200);await p.keyboard.press('Shift+N')
+    await p.waitForFunction(()=>{const e=document.querySelector('#way button'),r=e.getBoundingClientRect();return document.fullscreenElement&&r.width&&getComputedStyle(e.parentNode).opacity==='1'&&e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))},null,{timeout:8000})
+    await p.locator('#way button').click();await p.still();const t=await p.t();assert.ok(t>=1318&&t<1330,'at '+t)
+    return p
+  },
+  async after(){
+    // What follows the year is remembered as well, under its name in the list, and leads back.
+    let last
+    for(const viewport of [{width:1440,height:900},{width:390,height:844},{width:320,height:568}]){
+      const phone=viewport.width<700,p=last=await open('#t=1318',{viewport,isMobile:phone,hasTouch:phone})
+      const jump=t=>p.evaluate(t=>{const r=document.querySelector('#position');r.value=String(t);r.dispatchEvent(new Event('input'))},t)
+      const {parts,end}=await p.evaluate(()=>({end:+document.querySelector('#position').max,parts:[...document.querySelector('#month').options].map(o=>+o.value)}))
+      const closing=parts.at(-1)
+      for(const [from,name] of [[closing+5,/ · The year turns to 2027$/],[closing+90,/ · (?!December|End)\S.+/]]){
+        await jump(from);await p.still();if(await p.state()!=='playing')await p.keyboard.press('k');await p.runs();await p.waitForTimeout(4200)
+        await jump(700);await p.still();assert.match(await p.locator('#way').innerText(),name)
+        const [button,text]=await p.evaluate(()=>{const b=document.querySelector('#way button'),r=document.createRange();r.selectNodeContents(b);return [b,r].map(x=>{const q=x.getBoundingClientRect();return [q.left,q.top,q.right,q.bottom]})})
+        assert.ok(button[2]<=viewport.width&&text[0]>=button[0]&&text[1]>=button[1]&&text[2]<=button[2]&&text[3]<=button[3],JSON.stringify([button,text]))
+        if(process.env.SHOTS)await p.screenshot({path:process.env.SHOTS+'/after-'+viewport.width+'-'+Math.round(from)+'.png'})
+        await p.locator('#way button').click();await p.still();const t=await p.t();assert.ok(t>=from&&t<from+12,'at '+t)
+      }
+      // The end is no such place.
+      await jump(end-8);await p.still();if(await p.state()!=='playing')await p.keyboard.press('k');await p.runs();await p.waitForTimeout(4200)
+      await jump(700);await p.still();assert.ok(await p.locator('#way').isHidden())
+      if(viewport.width!==320)await p.context().close()
+    }
+    return last
+  },
+  async guests(){
+    // Beside a guest film the way into its page and the way back stand apart, and both can be tapped.
+    let last
+    for(const [width,height] of [[390,844],[320,568],[768,1024],[1024,1366]]){
+      const p=last=await open('#t=1318',{viewport:{width,height},isMobile:true,hasTouch:true})
+      await p.keyboard.press('k');await p.runs();await p.waitForTimeout(4200)
+      await p.evaluate(()=>{const r=document.querySelector('#position');r.value='2106.8';r.dispatchEvent(new Event('input'))});await p.waitForFunction(()=>document.querySelector('.beside.here'),null,{timeout:60000});await p.evaluate(()=>window.dispatchEvent(Object.assign(new Event('pointermove'),{pointerType:'mouse'})));await p.waitForTimeout(1000)
+      const seen=await p.evaluate(()=>['#way button','.beside.here'].map(q=>{const e=document.querySelector(q),b=e.getBoundingClientRect(),hit=document.elementFromPoint(b.x+b.width/2,b.y+b.height/2);return [b.top,b.bottom,e.contains(hit)]}))
+      if(process.env.SHOTS)await p.screenshot({path:process.env.SHOTS+'/beside-'+width+'.png'})
+      assert.ok(seen.every(x=>x[2])&&(seen[0][1]<=seen[1][0]||seen[1][1]<=seen[0][0]),width+' '+JSON.stringify(seen))
+      if(width!==1024)await p.context().close()
+    }
+    return last
+  },
+  async still(){
+    // Without motion nothing slides, and everything works.
+    const p=await open('#t=1318',{reducedMotion:'reduce'})
+    await p.keyboard.press('c');await p.waitForSelector('#guide:not([hidden])')
+    assert.equal(await p.evaluate(()=>getComputedStyle(document.querySelector('#guide')).animationName),'none')
+    await p.keyboard.press('Enter');await p.runs();return p
+  },
+  async ways(){
+    // Everything the list leads to beside the stories.
+    const p=await open('#t=100');await p.keyboard.press('/');await p.waitForSelector('#guide:not([hidden])')
+    for(const [asked,least] of [['city that answered',1],['fourteen lines',1],['how this film was made',1],['credits',1],['year turns',1]]){
+      await p.fill('#guide input',asked);assert.ok(await p.locator('#guide .story:visible').count()>=least,asked)
+    }
+    await p.fill('#guide input','year turns');await p.keyboard.press('Enter');await p.runs()
+    assert.equal(await p.locator('#now').innerText(),'Ending');return p
+  }
+}
+for(const [name,run] of Object.entries(tests)){
+  if(only&&only!==name)continue
+  try{const p=await run();if(p){assert.deepEqual(p.errors,[]);await p.context().close()}console.log('ok',name)}catch(e){bad++;console.log('NOT',name,e.stack.split('\n').slice(0,6).join('\n'))}
+}
+await browser.close();await site.close();process.exit(bad?1:0)

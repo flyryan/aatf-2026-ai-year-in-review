@@ -151,3 +151,35 @@ test('a capture waits for the picture of its seek, and for a browser that report
   show(10)
   assert.equal(looks.length,0)
 })
+
+test('A video insert runs as fast as the sound',t=>{
+  const v=Object.assign(new EventTarget(),{readyState:2,currentTime:0,playbackRate:1,paused:true,
+    play(){this.paused=false;return Promise.resolve()},pause(){this.paused=true}})
+  globalThis.document={createElement:()=>v}
+  globalThis.window={setTimeout:()=>0}
+  t.after(()=>{delete globalThis.window;delete globalThis.document})
+  const clip=new Footage('film/clip.mp4',25,218);clip.prepare()
+  clip.sync(1,true,()=>{},2);assert.equal(v.playbackRate,2)
+  clip.sync(1.1,true,()=>{},.75);assert.equal(v.playbackRate,.75)
+  clip.sync(1.2,true,()=>{});assert.equal(v.playbackRate,1)
+})
+
+test('A jump into the interview takes one seek at any speed',t=>{
+  // A decoder that needs 50 ms for a seek and is as far then as it was asked to be.
+  for(const rate of [.75,1,1.5,2]){
+    let now=0,seeks=0,due=0,at=0
+    const v=Object.assign(new EventTarget(),{readyState:4,seeking:false,playbackRate:1,paused:true,videoWidth:0,videoHeight:0,
+      play(){this.paused=false;return Promise.resolve()},pause(){this.paused=true}})
+    Object.defineProperty(v,'currentTime',{get:()=>at,set(x){at=x;seeks++;v.seeking=true;due=now+.05}})
+    globalThis.document={createElement:()=>v};globalThis.window={setTimeout:()=>0}
+    const clip=new Footage('film/clip.mp4',25,1360);clip.prepare()
+    for(let i=0;i<180;i++){
+      now=i/60
+      if(v.seeking){if(now>=due)v.seeking=false}
+      else if(!v.paused)at+=v.playbackRate/60
+      clip.sync(20+now*rate,true,()=>{},rate)
+    }
+    assert.equal(seeks,1,'at '+rate+' times the speed')
+  }
+  t.after(()=>{delete globalThis.window;delete globalThis.document})
+})

@@ -296,11 +296,21 @@ export const make:Make=kit=>{
   let art:Art|undefined,shape:Shape|undefined,prints:Prints|undefined,gold:Strands|undefined,ends:Vector3[]=[]
   // Unpacked beside the film, not in the moment a canvas first asks for it.
   const open:ImageBitmap[]=[]
-  function* load(path:string):Generator<Step,HTMLImageElement>{
-    let image:ImageBitmap|undefined,wrong:unknown
-    kit.picture(path).then(i=>unpack(i)).then(i=>{image=i},e=>{wrong=e??Error(path)})
-    while(!image){if(wrong)throw wrong;yield 'wait'}
-    open.push(image);return image as unknown as HTMLImageElement
+  const load=(path:string)=>kit.picture(path).then(i=>unpack(i))
+  // One picture after the other, but each is asked for while the one before it is still being
+  // worked on. Only one more than before is in memory that way. Whoever stops in the middle closes
+  // what has come and what still comes.
+  function* each<T extends ImageBitmap|HTMLImageElement>(paths:string[],ask:(path:string)=>Promise<T>,use:(picture:T,i:number)=>Generator<Step>):Generator<Step>{
+    const under=new Set<{got?:T,wrong?:unknown}>(),close=(x?:T)=>{if(x&&'close' in x)x.close()};let gone=false
+    const soon=(path:string)=>{const o:{got?:T,wrong?:unknown}={};under.add(o);ask(path).then(x=>{if(gone)close(x);else o.got=x},e=>{o.wrong=e??Error(path)});return o}
+    try{
+      for(let i=0,next=soon(paths[0]);i<paths.length;i++){
+        const now=next
+        if(i+1<paths.length)next=soon(paths[i+1])
+        while(!now.got){if(now.wrong)throw now.wrong;yield 'wait'}
+        under.delete(now);yield* use(now.got,i)
+      }
+    }finally{gone=true;for(const o of under)close(o.got)}
   }
   const turned=(phone:boolean)=>{
     if(shape){group.remove(shape.room);shape.dispose();shape=undefined}
@@ -320,14 +330,13 @@ export const make:Make=kit=>{
     red:{enter:[-2.42,2.1,-3.65],until:.2},
     late:3.4,
     *prepare(){
-      const room=yield* load('may/typing-room.webp'),empty=yield* load('may/empty-keys.webp')
-      const coast=yield* load('january/coast.webp'),plaster=yield* load('january/plaster.webp'),meadow=yield* load('january/meadow.webp')
+      yield* each(['may/typing-room','may/empty-keys','january/coast','january/plaster','january/meadow'].map(n=>n+'.webp'),load,function*(i){open.push(i)})
+      const [room,empty,coast,plaster,meadow]=open as unknown as HTMLImageElement[]
       const winter={'typing-room':room,'empty-keys':empty,coast,plaster,meadow} as WinterArt
-      // These hold display values, as the parts do that the film's code draws.
-      const raw={color:NoColorSpace} as const
-      const get=function*(name:string,o?:typeof raw){return mine(yield* kit.texture('ending/snow/'+name+'.webp',o))}
-      const plate=yield* get('plate',raw),monitor=yield* get('monitor',raw)
-      const keys=yield* get('keys',raw),sit=yield* get('sit',raw),gold1=yield* get('gold',raw),study=yield* get('study')
+      // These hold display values, as the parts do that the film's code draws. The study is a picture.
+      const names=['plate','monitor','keys','sit','gold','study'],maps:Texture[]=[]
+      yield* each(names.map(n=>'ending/snow/'+n+'.webp'),kit.picture,function*(image,i){maps.push(mine(yield* kit.send(image,names[i]==='study'?undefined:{color:NoColorSpace})))})
+      const [plate,monitor,keys,sit,gold1,study]=maps
       yield 'work'
       const live=mine(yield* Live.make(kit,winter)),first=mine(yield* First.make(kit))
       art={plate,monitor,keys,sit,gold:gold1,study,live,first};yield 'work'

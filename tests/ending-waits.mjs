@@ -73,6 +73,20 @@ test('after a jump out of the year its months hear once that it is over, on eith
   for(const t of [start-1,start,start+.1,start-90,start+20])f.prepareNext(t)
   assert.deepEqual(heard,[start-1,start,start-90,start+20])
 })
+test('whoever jumps to just before the year waits for it there, and whoever plays into it doesn’t',()=>{
+  const c=hall(()=>{}),lamp=c.places.find(p=>p.id==='lamp'),jump=t=>{c.stood=NaN;return c.whole(t)}
+  lamp.ready=true;lamp.station={dispose(){}}
+  assert.ok(jump(at.year-12));assert.ok(!jump(at.year-6));assert.ok(!jump(at.year-3))
+  c.stood=at.year-6.01;assert.ok(c.whole(at.year-6),'the film plays on')
+  const year=c.places.find(p=>p.id==='year');year.ready=true;year.station={dispose(){}};assert.ok(jump(at.year-6))
+})
+test('behind the landing only the credits are fetched and built, and a landing half built rests',()=>{
+  const {film:f}=film();let opened=0,landed=0;const stepped=[]
+  Object.defineProperty(f,'reel',{value:{step:t=>{stepped.push(t)},left:()=>0}})
+  f.open=()=>{opened++};f.warming=(function*(){for(;;){landed++;yield 'wait'}})()
+  f.prepareNext(start+landing+200);assert.deepEqual([opened,landed,stepped.length],[0,0,1]);near(stepped[0],200)
+  f.prepareNext(start+landing-5);assert.deepEqual([opened,landed,stepped.length],[1,1,1])
+})
 test('a landing that keeps everything is never asked, and one that can’t go on holds nobody up',async()=>{
   const {film:f}=film({whole:undefined,step:undefined});assert.ok(f.stands(start+20));f.prepareNext(start-3)
   const {film:g}=film({whole:()=>false,step:()=>undefined});assert.ok(!g.stands(start+5));await g.arrive(()=>start+5);assert.ok(g.stands(start+5))

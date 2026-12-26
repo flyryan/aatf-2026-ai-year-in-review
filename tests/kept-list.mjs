@@ -40,13 +40,14 @@ const reasons={
     ending/snow/flat.ts Flat.map · ending/snow/index.ts open · ending/snow/layers.ts Sheets.map Sheets.glow · ending/snow/live.ts Page.c Page.texture Page.side
     ending/world/label.ts set.c · ending/year/letters.ts paintSign.c`,
   'It lives for one step of the work: made, sent and closed.':`
-    overture/shaders.ts upload.bitmap · ending/films/fill.ts fromBottom.strip · ending/music/world.ts paintings.piece · ending/snow/index.ts load.image · ending/year/pages.ts pieces.piece load.image loadNear.image`,
+    overture/shaders.ts upload.bitmap · ending/films/fill.ts fromBottom.strip · ending/music/world.ts paintings.piece · ending/year/pages.ts pieces.piece load.image loadNear.image`,
   'Nobody draws from it. It only measures type.':`ending/year/glyphs.ts ruler`,
   'Nobody draws from it. It is one pixel, to listen with or to have a picture unpacked.':`overture/kept.ts ear`,
   'Another file lets go of it, and says so while the film is put together, before the first picture.':`december/layers.ts cuts`,
   'The paper workshop closes itself when its graphics stop.':`
     breakdown/glass.ts Glass.picture · breakdown/line.ts EmptyLine.verse · breakdown/open.ts mount.canvas
     breakdown/view.ts Room.plate Room.paint Room.film Room.studio Room.canvas Room.options`,
+  'The list of the film hears of the stop from the player that opened it, and asks for its pictures again.':`overture/guide/open.ts guide.rows`,
   'Not in the film: an old page for looking at one thing.':`stage/director.ts Director.canvas Director.movie Director.space Director.ctx Director.world`
 }
 const listed=new Map

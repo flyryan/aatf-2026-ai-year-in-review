@@ -221,7 +221,7 @@ export const make:Make=kit=>{
       if(!next.done)return next.value
       turning=undefined;put(next.value);return 'work'
     },
-    view,update(f){now?.update(f)},whole:t=>now?.shown.whole(t)??false,step:(t,next,all)=>now?.shown.step(t,next,all),
+    view,update(f){now?.update(f)},whole:(t,fresh)=>now?.shown.whole(t,fresh)??false,step:(t,next,all)=>now?.shown.step(t,next,all),
     dispose(){gone=true;turning?.return(undefined as never);turning=undefined;now?.dispose();now=undefined}
   }
   return station

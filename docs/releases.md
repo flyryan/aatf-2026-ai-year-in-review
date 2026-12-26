@@ -7,12 +7,15 @@
 1. If any picture or time in the film changed, redraw the small pictures above the scrubber and run `npm run drawn` (both below), and commit what they write.
 2. Check the month in [tools/review.mjs](../tools/review.mjs). Run `npm ci`, `npm test`, `npm run review:site` and `node tools/check-film.mjs` with Node 24, Chrome and FFmpeg installed.
 3. Open `AATF-2026-Film.html`. Check the handoff into the new chapter, then seek to a late scene and open Sources. When the running time changes, update the watch link and timestamps in the README.
-4. Check the page as the site serves it, wide and upright. It takes about two minutes and needs the build from step 2:
+4. Check the page as the site serves it, wide and upright. It takes about four minutes and needs the build from step 2:
 
    ```sh
    node tools/ending/join/check.mjs
    FILM_SIZE=550x950 node tools/ending/join/check.mjs
+   node tools/check-controls.mjs
    ```
+
+   The last one uses the player: the list of stories, the speeds, keys, taps and the way back. A new part of the making-of needs a name for that list in [parts.ts](../src/december/parts.ts).
 
    The pull request only plays the offline film. The publisher opens the served page for the first time after the merge, and a fault there stops the release.
 5. Push to `dev` and open a pull request into `main`. Wait for the four parts of **Run the tests** and for **Check the film** to pass. They run side by side. The second one also builds the newest preview if it goes beyond the approved month. Publishing is skipped on branches and pull requests.
