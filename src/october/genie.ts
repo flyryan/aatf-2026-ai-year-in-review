@@ -4,12 +4,15 @@ import type {Shot} from './art.ts'
 import {type C,paint,spot,oval,tint,ease,pulse,windowed,type as label} from '../overture/paint.ts'
 import {at,alpha,portrait,rand,rem,source} from '../september/stage.ts'
 import {travel} from '../september/camera.ts'
-import {Postcard} from '../may/weather.ts'
+import {Postcard,still} from '../may/weather.ts'
 import {sky} from '../august/stage.ts'
 
 // One time base for May's camera, the sail, and the snow. The fox sits on
 // the path in front of the mill. Keep its planted paw tied to that spot.
-const village=postcard(({coast,plaster,meadow})=>new Postcard({coast,plaster,meadow}))
+const village=postcard(function*({coast,plaster,meadow}){
+  const art={coast,plaster,meadow}
+  return new Postcard(art,yield* still(art))
+})
 export const prepareWeather=village.prepare
 const weather=(t:number)=>4.5+(t-175.17)*1.86
 export const snow=(w:number,h:number,t:number)=>at(lens(w,h,t),508,417)

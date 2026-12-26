@@ -2,51 +2,36 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {postcard} from '../src/october/windmill-cache.ts'
 
-const art=()=>({meadow:{},coast:{},plaster:{}})
-function studio(t){
-  const queue=[],draws=[],cards=[]
-  globalThis.document={createElement(tag){
-    assert.equal(tag,'canvas')
-    return {getContext(){
-      assert.equal(this.width,4)
-      assert.equal(this.height,4)
-      return {drawImage(...args){draws.push(args)}}
-    }}
-  }}
-  globalThis.requestAnimationFrame=cb=>queue.push(cb)
-  t.after(()=>{delete globalThis.document;delete globalThis.requestAnimationFrame})
-  const village=postcard(a=>{
+const seen=[]
+globalThis.document={createElement:()=>({getContext:()=>({drawImage:(image,...at)=>seen.push([image,...at])})})}
+const art=()=>({meadow:{},coast:{},plaster:{}}),whole=a=>[a.meadow,a.coast,a.plaster].map(image=>[image,0,0])
+function studio(){
+  const cards=[],log=[],waits=[]
+  const village=postcard(function*(a){
+    for(const part of ['flowers','day','drifts']){log.push(part);yield}
     const card={a};cards.push(card);return card
   })
-  return {village,draws,cards,queue,next(){for(const cb of queue.splice(0))cb()}}
+  return {village,cards,log,pause:()=>new Promise(go=>waits.push(go)),async next(){for(const go of waits.splice(0))go();await new Promise(setImmediate)}}
 }
 
-test('the windmill prepares one native-scale corner per frame and only builds once',t=>{
-  const {village,draws,cards,queue,next}=studio(t)
-  const a=art()
-  for(const [i,image] of [a.meadow,a.coast,a.plaster].entries()){
-    village.prepare(a)
-    assert.equal(draws.length,i+1)
-    assert.deepEqual(draws[i],[image,0,0])
-    assert.equal(draws[i][0],image)
-    assert.equal(cards.length,0)
-    assert.equal(queue.length,1)
-    next()
-  }
-  village.prepare(a)
-  assert.equal(queue.length,0)
+test('The village is laid out one piece between two pictures, and only once',async()=>{
+  const {village,cards,log,pause,next}=studio(),a=art(),ready=village.prepare(a,pause)
+  // Each plate first, in full size: Chrome shows the village from the largest copy it has made.
+  for(let i=1;i<4;i++){await next();assert.equal(log.length,0);assert.equal(seen.length,i)}
+  assert.deepEqual(seen.splice(0),whole(a))
+  for(let i=1;i<4;i++){await next();assert.equal(log.length,i);assert.equal(cards.length,0)}
+  await next();await ready
   assert.equal(village.read(a),cards[0])
+  await village.prepare(a,pause);await village.prepare(a)
   assert.equal(cards.length,1)
 })
 
-test('a direct seek paints immediately and retires the remaining prep work',t=>{
-  const {village,draws,cards,queue,next}=studio(t)
-  const a=art(),b=art()
-  village.prepare(a)
-  assert.equal(village.read(a).a,a)
-  next()
-  assert.equal(draws.length,1)
-  assert.equal(queue.length,0)
-  assert.equal(village.read(b).a,b)
-  assert.equal(cards.length,2)
+test('A jump to it gets it at once, and what was begun before does not take its place',async()=>{
+  const {village,cards,pause,next}=studio(),a=art(),b=art(),ready=village.prepare(a,pause)
+  await next()
+  const card=village.read(a);assert.equal(card,cards[0])
+  for(let i=0;i<8;i++)await next()
+  await ready;assert.equal(village.read(a),card);seen.length=0
+  village.prepare(b);assert.deepEqual(seen,whole(b));assert.equal(cards.at(-1).a,b)
+  assert.equal(village.read(b),cards.at(-1))
 })
