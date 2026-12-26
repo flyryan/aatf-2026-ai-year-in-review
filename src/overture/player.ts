@@ -1,4 +1,4 @@
-import {resource,soundtrack,streaming,need,openAt,prefetch,insist} from './stream.ts'
+import {resource,soundtrack,streaming,need,openAt,prefetch,insist,makeDo,retype} from './stream.ts'
 import {afresh,onceMore,shown} from './kept.ts'
 import {safari} from './paint.ts'
 import type {Footage} from './footage.ts'
@@ -335,6 +335,7 @@ export function player(options:Options){
         if(reduced)excerpt.clip.pause()
         else excerpt.clip.sync(time-excerpt.at,playing,render)
       }
+      retype(()=>document.body.classList.contains('away'))
       draw(time)
     })
     drawn=true
@@ -477,6 +478,7 @@ export function player(options:Options){
     },()=>{
       if(id!==request)return
       clearLoad()
+      if(gesture&&makeDo()&&waitForArt(false,launch))return
       if(game)game.disabled=true
       pause()
       message('Couldn’t load this scene. Press Play to retry.')
@@ -725,7 +727,8 @@ export function player(options:Options){
           }
         }
       }
-      await openAt(time,meter,reduced)
+      // What a link misses, Play asks for once more.
+      await Promise.resolve(openAt(time,meter,reduced)).catch(e=>{if(!direct)throw e})
       if(direct&&time>0)prefetch(time,lookAhead)
       if(!direct)await need(-1,()=>{})
     }else film.prepare()

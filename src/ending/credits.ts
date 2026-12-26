@@ -1,7 +1,7 @@
 import {WebGLRenderer,PerspectiveCamera,Scene,type Texture,CanvasTexture,Vector3,Matrix4,LinearFilter,Color,
   type Object3D,type Mesh,type Material,type BufferGeometry} from 'three'
 import {compile,proof,type Step} from '../overture/shaders.ts'
-import {loadCels,decode} from '../overture/stream.ts'
+import {loadCels,decode,lettered} from '../overture/stream.ts'
 import {mix,sat} from '../stage/math.ts'
 import {Pace} from '../opus/pace.ts'
 import {stations,at,lasts,credits as end,type StationId} from './timing.ts'
@@ -153,7 +153,7 @@ export class Credits{
   private *hang():Generator<Step>{
     // Type on a canvas is painted once: its typefaces have to be here before.
     let typed=false
-    Promise.all(['900 40px Gotham','700 40px Gotham','600 40px Jet','500 40px Work','700 40px Caveat','500 40px Newsreader'].map(f=>document.fonts.load(f))).finally(()=>{typed=true})
+    lettered(['900 40px Gotham','700 40px Gotham','600 40px Jet','500 40px Work','700 40px Caveat','500 40px Newsreader']).finally(()=>{typed=true})
     while(!typed)yield 'wait'
     const r=this.renderer,views=[[this.scene,this.probe,this.lens.stage],this.lights.view,...this.lens.views] as const
     yield* compile(r,views);yield* proof(r,views)

@@ -1,5 +1,6 @@
 import {type C,safari,sheet} from './paint.ts'
 import {held} from './plates.ts'
+import {near,local,hand} from './faces.ts'
 import late from './late.json' with {type:'json'}
 import {renewed} from './kept.ts'
 
@@ -104,7 +105,8 @@ type Scene=Moment&{
 const scenes:Scene[]=[]
 // Chrome lets go of all the page's typefaces when one rule changes. Asked for at once, the others are
 // back before anything is painted, and one on its way isn't fetched twice.
-const named=(f:{family:string,weight:string})=>f.family.replace(/["']/g,'')+' '+f.weight
+const bare=(family:string)=>family.replace(/["']/g,'')
+const named=(f:{family:string,weight:string})=>bare(f.family)+' '+f.weight
 function exchange(change:()=>void){
   const had=[...document.fonts].filter(f=>/^load/.test(f.status)).map(named)
   change()
@@ -113,19 +115,23 @@ function exchange(change:()=>void){
 }
 // The rules that the page's typefaces come from, of all that stand like this at the moment.
 function rules(status:FontFaceLoadStatus){
-  const all:{name:string,url:string,face():FontFace|undefined,put(url:string):void}[]=[]
+  const all:{name:string,family:string,weight:string,url:string,face():FontFace|undefined,put(url:string):void,stand(texts:string[]):()=>void}[]=[]
   const names=[...document.fonts].filter(f=>f.status===status).map(named)
   // An extension may have put in a sheet that nobody else can read.
   const own=[...document.styleSheets].filter(sheet=>{try{return sheet.cssRules}catch{return false}})
   if(names.length)for(const sheet of own)for(const rule of sheet.cssRules){
     if(!(rule instanceof CSSFontFaceRule))continue
-    const name=named({family:rule.style.getPropertyValue('font-family'),weight:rule.style.getPropertyValue('font-weight')})
+    const family=bare(rule.style.getPropertyValue('font-family')),weight=rule.style.getPropertyValue('font-weight'),name=named({family,weight})
     const text=rule.cssText,file=/url\(["']?([^"')]+)["']?\)/.exec(text)
-    if(names.includes(name)&&file)all.push({name,url:new URL(file[1],sheet.href??document.baseURI).href,face:()=>[...document.fonts].find(f=>named(f)===name),
-      put(url){exchange(()=>{
-        const i=[...sheet.cssRules].indexOf(rule)
-        sheet.deleteRule(i);sheet.insertRule(text.replace(file[0],`url("${url}")`),i)
-      })}})
+    // Others in its place, and a way to take those out again.
+    const stand=(texts:string[])=>{
+      const i=[...sheet.cssRules].indexOf(rule)
+      exchange(()=>{sheet.deleteRule(i);for(const text of texts)sheet.insertRule(text,i)})
+      const there=texts.map((_,n)=>sheet.cssRules[i+n])
+      return ()=>exchange(()=>{for(const one of there)sheet.deleteRule([...sheet.cssRules].indexOf(one))})
+    }
+    if(names.includes(name)&&file)all.push({name,family,weight,url:new URL(file[1],sheet.href??document.baseURI).href,face:()=>[...document.fonts].find(f=>named(f)===name),stand,
+      put(url){stand([text.replace(file[0],`url("${url}")`)])}})
   }
   return all
 }
@@ -146,10 +152,59 @@ export async function lettered(faces:readonly string[]){
       if(!streaming)throw e
       const broken=rules('error'),fresh=broken.filter(r=>!tried.has(r.name))
       for(const {name,url,put} of fresh){tried.add(name);put(anew(url))}
+      if(fresh.length)continue
+      if(plain&&broken.length)await makeshift()
       // Unless somebody else has asked for it again meanwhile, that was all.
-      if(!fresh.length&&(broken.length||!rules('loading').length))throw e
+      else if(broken.length||!rules('loading').length){if(plain)return;throw e}
     }finally{swaps.delete(tell)}
   }
+}
+// Some never come: an extension or a company's rule keeps typefaces out. When a press on Play
+// hasn't brought one either, the film plays in what the device has (faces.ts).
+let plain=false
+export const makeDo=()=>!plain&&rules('error').length>0&&(plain=true)
+interface Lost{family:string,weight:string,url:string,clear():void,asked?:boolean,ours?:FontFace}
+const lost=new Set<Lost>()
+// The size, in percent, at which no long line gets wider in the device's hand than in our own.
+async function width(family:string,weight:string){
+  const face=new FontFace('Device '+family,local(family),{weight})
+  try{await face.load()}catch{return 100}
+  document.fonts.add(face)
+  const c=document.createElement('canvas').getContext('2d')!;c.font=`${weight} 100px "Device ${family}"`
+  const most=Math.min(...Object.entries(hand[family]).map(([line,own])=>own*1e4/c.measureText(line).width))
+  document.fonts.delete(face)
+  return Math.floor(most)
+}
+async function makeshift(){
+  const most=new Map<string,number>()
+  await Promise.all(rules('error').map(async({family,weight})=>{if(hand[family])most.set(family,await width(family,weight))}))
+  for(const {weight,family,url,stand} of rules('error'))lost.add({family,weight,url,clear:stand(near(family,weight,most.get(family)))})
+  const names=[...lost].map(one=>one.family)
+  await Promise.all([...document.fonts].filter(f=>names.includes(bare(f.family))).map(f=>f.load().catch(()=>{})))
+}
+// The film's own typefaces are there, and what is measured with them holds for good.
+export const ours=(font:string)=>!lost.size&&document.fonts.check(font)
+// Each new scene asks for them again.
+let act:Scene|undefined
+function newScene(shot?:Scene){
+  act=shot
+  for(const one of lost)if(!one.asked){
+    one.asked=true
+    const face=new FontFace(one.family,`url("${anew(one.url)}")`,{weight:one.weight,display:'swap'})
+    face.load().then(()=>{one.ours=face},()=>{one.asked=false})
+  }
+}
+// The ones that have come meanwhile begin after a picture in which nobody has written a word, with
+// the controls away. So no word ever changes while it stands.
+let words=true,watched=false
+export function retype(away:()=>boolean){
+  if(!lost.size)return
+  if(!watched)for(const {prototype:p} of [CanvasRenderingContext2D,...typeof OffscreenCanvasRenderingContext2D==='undefined'?[]:[OffscreenCanvasRenderingContext2D]] as {prototype:CanvasRenderingContext2D}[]){
+    const write=p.fillText
+    p.fillText=function(...a){words=true;return write.apply(this,a)}
+  }
+  if(watched&&!words&&away())for(const one of lost)if(one.ours){one.clear();document.fonts.add(one.ours);lost.delete(one)}
+  watched=true;words=false
 }
 // An answer can fall silent without an error, and then the film would wait for good. How long is
 // too long nobody can say, and the browser doesn't tell whether a typeface is still arriving. So
@@ -304,6 +359,7 @@ const present=(shot:Scene,time:number,reduced:boolean)=>shot.stands!(time,reduce
 export function need(time:number,progress:Progress,reduced=false):Promise<unknown>|undefined{
   if(time>=behind)return fetchRest().then(()=>need(time,progress,reduced))
   const shot=currentShot(time,reduced)
+  if(lost.size&&shot!==act)newScene(shot)
   if(!shot)return
   if(shot.stands){
     if(present(shot,time,reduced))return

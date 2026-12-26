@@ -14,7 +14,7 @@ class Rule{
 }
 const site='https://film.example/film/',path=url=>url.replace(site,'').replace('../','')
 function browser(how){
-  const asked=[],files=new Map(),faces=new Map(),put=(family,weight,file)=>new Rule(`@font-face{font-family:${family};src:url("../${file}") format("woff2");font-weight:${weight};font-display:swap}`)
+  const asked=[],files=new Map(),faces=new Map(),added=[],put=(family,weight,file)=>new Rule(`@font-face{font-family:${family};src:url("../${file}") format("woff2");font-weight:${weight};font-display:swap}`)
   const sheet={href:site+'assets/film.css',cssRules:[{cssText:'body{margin:0}'},put('Gotham','900','black.otf'),put('Gotham','700','bold.otf'),put('"Work"','100 900','work.woff2')],
     deleteRule(i){this.cssRules.splice(i,1);faces.clear()},insertRule(text,i){this.cssRules.splice(i,0,new Rule(text));faces.clear()}}
   class Face{
@@ -40,19 +40,19 @@ function browser(how){
     if(!faces.has(rule))faces.set(rule,new Face(rule.style.getPropertyValue('font-family'),rule.cssText,{weight:rule.style.getPropertyValue('font-weight')}))
     return faces.get(rule)
   }
-  const all=()=>sheet.cssRules.filter(r=>r instanceof Rule).map(face)
+  const all=()=>[...sheet.cssRules.filter(r=>r instanceof Rule).map(face),...added]
   const one=font=>{
     const [,weight,family]=/^(\d+) \d+px (\w+)$/.exec(font)
     return all().find(f=>{const [low,high=low]=f.weight.split(' ').map(Number);return f.family.replaceAll('"','')===family&&low<=weight&&weight<=high})
   }
   return {asked,sheet,Face,ends:(file,ok)=>files.get(file).end(ok),document:{baseURI:'https://film.example/',styleSheets:[{get cssRules(){throw Error('An extension put me here')}},sheet],querySelector:key=>key.includes('film-audio')?{content:'./audio/score.m4a'}:null,fonts:{
-    [Symbol.iterator]:()=>all()[Symbol.iterator](),check:font=>one(font).status==='loaded',async load(font){return [await one(font).load()]}
+    [Symbol.iterator]:()=>all()[Symbol.iterator](),add:f=>{added.push(f)},delete:f=>added.splice(added.indexOf(f),1).length>0,check:font=>one(font).status==='loaded',async load(font){return [await one(font).load()]}
   }}}
 }
 const opened=async(t,name,how)=>{
   const b=browser(how)
-  Object.assign(globalThis,{window:{},document:b.document,location:{search:''},CSSFontFaceRule:Rule,HTMLImageElement:class{}})
-  t.after(()=>{for(const key of ['window','document','location','CSSFontFaceRule','HTMLImageElement'])delete globalThis[key]})
+  Object.assign(globalThis,{window:{},document:b.document,location:{search:''},CSSFontFaceRule:Rule,FontFace:b.Face,HTMLImageElement:class{}})
+  t.after(()=>{for(const key of ['window','document','location','CSSFontFaceRule','FontFace','HTMLImageElement'])delete globalThis[key]})
   return {...b,...await import('../src/overture/stream.ts?'+name)}
 }
 const names=['900 36px Gotham','700 20px Gotham','500 16px Work'],pause=()=>new Promise(go=>setTimeout(go,5))
@@ -188,6 +188,56 @@ test('on a link into the film, Play asks again for one that has fallen silent',a
   assert.deepEqual(asked,['black.otf','bold.otf','work.woff2','bold.otf?retry=1'])
   // A press while the page takes it from the store may ask once more, but nothing is fetched twice.
   assert.equal(sent[0],'HEAD bold.otf?there');assert.deepEqual(sent.filter(s=>s.startsWith('GET')),['GET bold.otf?retry=1'])
+})
+test('one that no press brings either leaves the film to what the device has, and the real one begins with a scene',async t=>{
+  let gone=true
+  const {asked,sheet,document,lettering,scene,need,makeDo,ours,retype}=await opened(t,'never',url=>url.includes('bold')&&gone&&'lost'),painted=[]
+  globalThis.CanvasRenderingContext2D=class{fillText(){}};t.after(()=>{delete globalThis.CanvasRenderingContext2D})
+  const locals=()=>sheet.cssRules.filter(r=>r.cssText.includes('local(')).length,has=weight=>[...document.fonts].find(f=>f.family==='Gotham'&&f.weight===weight),wait=async()=>{for(let i=0;i<4;i++)await pause()}
+  lettering(names);for(const at of [0,20,40])scene(at,[],()=>painted.push(at))
+  // Lost while the page opened. Before somebody presses, nothing stands in for it.
+  await assert.rejects(need(0,()=>{}),/network/);assert.equal(locals(),0)
+  assert.equal(makeDo(),true);await need(0,()=>{})
+  assert.deepEqual(painted,[0]);assert.equal(locals(),1);assert.match(sheet.cssRules.find(r=>r.cssText.includes('local(')).cssText,/font-family:Gotham;font-weight:700;size-adjust:97%;src:local\("Arial Bold"\)/)
+  // What is measured now doesn't hold for good.
+  assert.equal(document.fonts.check(names[1]),true);assert.equal(ours(names[1]),false)
+  // It is only said once that a press has failed.
+  assert.equal(makeDo(),false)
+  need(0,()=>{});const before=asked.length;await wait();need(5,()=>{});await wait();assert.equal(asked.length,before)
+  // The next scene asks once, however many pictures it has. This time it comes, and changes nothing yet.
+  gone=false;await need(20,()=>{});need(21,()=>{});await wait();assert.equal(asked.length,before+1)
+  const picture=(said,away=true)=>{retype(()=>away);if(said)new globalThis.CanvasRenderingContext2D().fillText(said);return locals()}
+  for(const said of ['A','A',''])assert.equal(picture(said),1);assert.equal(has('700').url,undefined)
+  // The last picture had no word in it, but there are some on the controls.
+  assert.equal(picture('',false),1);assert.equal(picture('B'),0)
+  assert.match(has('700').url,/bold/);assert.equal(has('700').status,'loaded');assert.equal(ours(names[1]),true)
+  need(41,()=>{});need(5,()=>{});await wait();assert.equal(asked.length,before+1)
+})
+test('where the device has none of the names either, the film still plays',async t=>{
+  const {sheet,document,lettering,scene,need,makeDo}=await opened(t,'nothing',url=>url.startsWith('local')||url.includes('bold')&&'lost'),painted=[]
+  const face=[...document.fonts][0].constructor,load=face.prototype.load
+  t.mock.method(face.prototype,'load',function(){if(this.url)return load.call(this);this.status='error';return Promise.reject(Error('No such file'))})
+  lettering(names);scene(0,[],()=>painted.push('there'))
+  await assert.rejects(need(0,()=>{}),/network/);makeDo();await need(0,()=>{})
+  assert.deepEqual(painted,['there']);assert.equal(sheet.cssRules.filter(r=>r.cssText.includes('local(')).length,1)
+})
+// Nobody knows how wide the hand is that a device has. On a phone held upright the longest lines of the
+// poem have little room beside them.
+for(const [kind,perLetter] of [['wide',64],['narrow',20]])test(`a ${kind} hand of the device never makes a line wider than our own`,async t=>{
+  const {sheet,document,lettered,makeDo}=await opened(t,'hand-'+kind,url=>url.includes('caveat')&&'lost'),{hand}=await import('../src/overture/faces.ts')
+  sheet.insertRule('@font-face{font-family:Caveat;src:url("../caveat.woff2") format("woff2");font-weight:700;font-display:swap}',1)
+  const measured=[],c={font:'',measureText(line){measured.push(line);assert.equal(c.font,'700 100px "Device Caveat"');assert.ok([...document.fonts].some(f=>f.family==='Device Caveat'&&f.status==='loaded'));return {width:line.length*perLetter}}}
+  document.createElement=()=>({getContext:()=>c})
+  await assert.rejects(lettered(['700 40px Caveat']),/network/);assert.equal(makeDo(),true);await lettered(['700 40px Caveat'])
+  assert.deepEqual(measured,Object.keys(hand.Caveat))
+  const rule=sheet.cssRules.find(r=>/font-family:Caveat/.test(r.cssText)).cssText,adjust=+/size-adjust:([\d.]+)%/.exec(rule)[1]
+  if(kind==='narrow')assert.equal(adjust,69)
+  else assert.ok(adjust>5&&adjust<69)
+  for(const [line,own] of Object.entries(hand.Caveat))assert.ok(line.length*perLetter*adjust/1e4<=own,line)
+  // What was measured with is gone again. Windows has two hands, and a slanted sans is the last way out.
+  assert.ok(![...document.fonts].some(f=>/Device/.test(f.family)))
+  const at=name=>{const i=rule.indexOf(`local("${name}")`);assert.ok(i>0,name);return i}
+  assert.ok(at('Segoe Print Bold')<at('Ink Free')&&at('Ink Free')<at('Liberation Sans Italic')&&at('Ink Free')<at('Arial Italic'));assert.doesNotMatch(rule,/Comic/)
 })
 // What the scenes keep of the lettering. A request that has fallen silent leaves the page's own state
 // at "loading" for good, even when the typeface has come another way. So each place asks for its own.
