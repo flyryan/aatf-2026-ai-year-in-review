@@ -4,7 +4,7 @@
 
 ## Before merging
 
-1. If any picture in the film changed, redraw the small pictures above the scrubber (below) and commit them.
+1. If any picture or time in the film changed, redraw the small pictures above the scrubber and run `npm run drawn` (both below), and commit what they write.
 2. Check the month in [tools/review.mjs](../tools/review.mjs). Run `npm ci`, `npm test`, `npm run review:site` and `node tools/check-film.mjs` with Node 24, Chrome and FFmpeg installed.
 3. Open `AATF-2026-Film.html`. Check the handoff into the new chapter, then seek to a late scene and open Sources. When the running time changes, update the watch link and timestamps in the README.
 4. Check the page as the site serves it, wide and upright. It takes about two minutes and needs the build from step 2:
@@ -28,6 +28,16 @@ npm run peek                # every sheet, a few minutes
 ```
 
 Look at each sheet that changed. `npm test` fails when the film’s length, or the place of a cut, no longer matches the pictures. It can’t tell when a scene looks different at the same length, so run the tool after every change to the picture.
+
+### When each picture is drawn
+
+Chrome would unpack a picture file in the middle of the frame that draws it first. The player has it done a few seconds earlier, and needs to know when that is. `src/overture/drawn.json` says so, wide and upright in one list, from the rewind to the end of December. The closing looks after its own pictures.
+
+```sh
+npm run drawn               # after every change to a picture or a time before the closing, a few minutes
+```
+
+`npm test` fails when the list belongs to an older length of the film or names a picture that no longer exists. It can’t tell when a scene moved at the same length. A picture with a wrong time is still drawn, but the film may stumble there.
 
 ### What the page loads first
 

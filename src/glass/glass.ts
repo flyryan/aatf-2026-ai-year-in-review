@@ -1,4 +1,4 @@
-import type {Step} from '../overture/shaders.ts'
+import {mark,type Step} from '../overture/shaders.ts'
 import {cut,whole} from './cut.ts'
 import {graphics} from '../overture/kept.ts'
 
@@ -6,7 +6,7 @@ import {graphics} from '../overture/kept.ts'
 // May draws with it, and the light of the landing in the ending.
 export type Uniform=number|readonly number[]|Texture|{floats:readonly number[]}
 export type Texture={readonly texture:WebGLTexture}
-type Program={program:WebGLProgram,at:Map<string,WebGLUniformLocation|null>}
+type Program={program:WebGLProgram,reached:()=>boolean,at:Map<string,WebGLUniformLocation|null>}
 const quad=`#version 300 es
 in vec2 corner;out vec2 uv;
 void main(){uv=corner*.5+.5;gl_Position=vec4(corner,0.,1.);}`
@@ -37,10 +37,11 @@ export class Glass{
     }
     gl.bindAttribLocation(program,0,'corner')
     gl.linkProgram(program)
-    this.programs.set(name,{program,at:new Map()})
+    this.programs.set(name,{program,reached:mark(gl),at:new Map()})
   }
   ready(name:string){
-    const gl=this.gl,{program}=this.programs.get(name)!
+    const gl=this.gl,{program,reached}=this.programs.get(name)!
+    if(!reached())return false
     const ext=gl.getExtension('KHR_parallel_shader_compile')
     if(ext&&!gl.isContextLost()&&!gl.getProgramParameter(program,ext.COMPLETION_STATUS_KHR))return false
     if(!gl.getProgramParameter(program,gl.LINK_STATUS)&&!gl.isContextLost())

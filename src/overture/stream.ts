@@ -1,8 +1,9 @@
 import {type C,safari,sheet} from './paint.ts'
-import {held} from './plates.ts'
+import {google,held} from './plates.ts'
+import {type Stretch,approach,fine,lay} from './near.ts'
 import {near,local,hand} from './faces.ts'
 import late from './late.json' with {type:'json'}
-import {renewed} from './kept.ts'
+import {emptied,renewed} from './kept.ts'
 
 // The hosted build carries the URL of a seekable soundtrack. Standalone
 // files, dev previews and frame exports still have the whole film up front.
@@ -29,6 +30,12 @@ const requests=new WeakMap<HTMLImageElement,Promise<void>>()
 const failed=new WeakSet<HTMLImageElement>()
 let retry=0
 const anew=(src:string)=>src+(src.includes('?')?'&':'?')+'retry='+ ++retry
+// Chrome throws away what decode() unpacks before a canvas can draw it. There the art only
+// has to have arrived: near.ts unpacks it.
+const arrived=(image:HTMLImageElement)=>google&&streaming?new Promise<void>((go,stop)=>{
+  if(image.complete)return image.naturalWidth?go():stop()
+  image.addEventListener('load',()=>go(),{once:true});image.addEventListener('error',stop,{once:true})
+}):image.decode()
 export function decode(image:HTMLImageElement){
   let task=requests.get(image)
   if(!task){
@@ -38,14 +45,14 @@ export function decode(image:HTMLImageElement){
     if(!image.src)image.src=src
     else if(streaming&&(failed.has(image)||(image.complete&&!image.naturalWidth)))image.src=anew(src)
     const fallback=alternatives.get(image)
-    task=image.decode()
+    task=arrived(image)
     if(fallback)task=task.catch(()=>{
       // A browser without an AVIF decoder can still use the WebP master.
       // Any later retry should target the compatible encoding directly.
       alternatives.delete(image)
       sources.set(image,fallback)
       image.src=fallback
-      return image.decode()
+      return arrived(image)
     })
     requests.set(image,task)
     task.catch(()=>{failed.add(image);requests.delete(image)})
@@ -275,6 +282,7 @@ export function scene(start:number,images:readonly (HTMLImageElement|ImageBitmap
 let offset=0
 export function prependScenes(seconds:number){
   offset+=seconds
+  known=0
   for(let i=scenes.length-1;i>=0;i--){
     const shot=scenes[i]
     if(shot.start<0){scenes.splice(i,1);continue} // replace the old cover
@@ -298,7 +306,40 @@ export function finale(images:HTMLImageElement[]){
   if(last)last.images=[...new Set([...last.images,...images])]
 }
 
-function load(shot:Scene,progress?:Progress){
+// When each picture is drawn, on the clock of the score, wide or upright. The lists of the
+// scenes also name what a scene only has to wait for: Claude's pages, textures, the other
+// shape's desk. tools/drawn-pictures.mjs finds the moments, and the list comes with the
+// months. Until then every picture is drawn from its file. `fine` are those that a scene draws
+// small with better smoothing, without having drawn them large before (near.ts).
+type Spans=Record<string,number[][]>
+let whole:{ahead:Spans,drawn:Spans,fine:string[]}={ahead:{},drawn:{},fine:[]}
+let drawn:Stretch[]=[],printed:Stretch[]=[],known=0
+export function drawnWhen(list:typeof whole){whole=list;known=0}
+function stretches(){
+  // A chapter that comes later brings its pictures with it.
+  if(known!==shared.size){
+    known=shared.size
+    const named=(name:string)=>shared.get(name+'.webp')??shared.get(name)
+    const list=(all:Spans)=>Object.entries(all).flatMap(([name,spans])=>{
+      const image=named(name)
+      return image?spans.map(([from,to])=>({image,from:from+offset,to:to+offset})):[]
+    })
+    drawn=list(whole.drawn);printed=list(whole.ahead)
+    for(const image of whole.fine.map(named))if(image)fine.add(image)
+  }
+  return drawn
+}
+// What a scene draws before it can be seen, and after a jump also what its first frame shows.
+// A scene can list art whose prints were made for an earlier one. Only a jump makes them again.
+function wanted(shot:Scene,time?:number){
+  const art:HTMLImageElement[]=[],film=stretches()
+  if(shot.prepare)for(const {image,from,to} of printed)
+    if(shot.images.includes(image)&&(time!==undefined||to>=shot.warmAt-.5&&from<=shot.start))art.push(image)
+  if(time!==undefined)for(const {image,from,to} of film)if(from<=time+.1&&time-.1<=to)art.push(image)
+  return [...new Set(art)]
+}
+
+function load(shot:Scene,progress?:Progress,time?:number){
   if(progress)shot.progress=progress
   const total=shot.images.length+1
   if(!shot.pending){
@@ -311,8 +352,16 @@ function load(shot:Scene,progress?:Progress){
     }))
     // Only speculative work can wait. Once the playhead requests this
     // shot, finish the remaining layers without adding time to the seek.
-    const pause=()=>shot.progress?Promise.resolve():new Promise<void>(resume=>setTimeout(resume,16))
-    const pending=shot.pending=Promise.all([...tasks,typed()]).then(()=>shot.prepare?.(shot.progress?undefined:pause)).then(()=>{
+    // After a stop of the graphics (see below) the pieces painted so far are empty. The scene
+    // prepares again, and the rest of the old pieces would end up in its place.
+    const pause=(began=stops)=>async()=>{
+      if(!shot.progress)await new Promise<void>(resume=>setTimeout(resume,16))
+      if(stops!==began)throw Error('The graphics have stopped')
+    }
+    const pending:Promise<void>=shot.pending=Promise.all([...tasks,typed()]).then(async()=>{
+      const done=google?await lay(wanted(shot,shot.progress&&time),!!shot.progress):undefined
+      try{if(shot.pending===pending)await shot.prepare?.(shot.progress?undefined:pause())}finally{done?.()}
+    }).then(()=>{
       // The graphics have stopped meanwhile: see below.
       if(shot.pending!==pending)return
       shot.ready=true
@@ -320,8 +369,8 @@ function load(shot:Scene,progress?:Progress){
       shot.progress=undefined
     }).catch(error=>{
       failed=true
-      if(shot.pending===pending)shot.pending=undefined
-      shot.progress=undefined
+      if(shot.pending!==pending)return
+      shot.pending=shot.progress=undefined
       throw error
     })
   }
@@ -338,6 +387,8 @@ function unprepare(){
     shot.prefetched=false
   }
 }
+let stops=0
+emptied(()=>{stops++;dot=undefined})
 renewed(unprepare)
 
 // Everything a moment needs, for whoever draws it without playing it.
@@ -365,7 +416,7 @@ export function need(time:number,progress:Progress,reduced=false):Promise<unknow
     if(present(shot,time,reduced))return
     if(shot.ready)shot.ready=shot.pending=undefined
   }
-  return shot.ready?undefined:load(shot,progress)
+  return shot.ready?undefined:load(shot,progress,time)
 }
 
 // A cold deep link may land a second before a major change of set.
@@ -502,6 +553,7 @@ function refresh(time:number){
 // decode and any canvas construction until the scene's normal warm time.
 export function prefetch(time:number,lead=0){
   if(safari)refresh(time)
+  else approach(time,stretches())
   for(const shot of scenes){
     if(shot.start<=time||shot.ready)continue
     if(shot.pending)return

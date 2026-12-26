@@ -47,7 +47,9 @@ const none=()=>{}
 class Path{constructor(d){this.d=d}}
 for(const k of ['moveTo','lineTo','arc','arcTo','ellipse','rect','roundRect','closePath','quadraticCurveTo','bezierCurveTo','addPath'])Path.prototype[k]=none
 
-function pen(el){
+// Chrome's way with picture files (near.ts) goes through the prototype, as in a browser.
+class Pen{drawImage(...what){this.lay(...what)}}
+function pen(el,options){
   const fresh=()=>({globalAlpha:1,globalCompositeOperation:'source-over',imageSmoothingEnabled:true,imageSmoothingQuality:'low',fillStyle:'#000000',strokeStyle:'#000000',lineWidth:1,lineCap:'butt',lineJoin:'miter',lineDashOffset:0,miterLimit:10,font:'10px sans-serif',textAlign:'start',textBaseline:'alphabetic',filter:'none',shadowBlur:0,shadowColor:'#0000',shadowOffsetX:0,shadowOffsetY:0,letterSpacing:'0px',direction:'ltr',fontKerning:'auto',m:[1,0,0,1,0,0],clipped:false})
   let state=fresh(),kept=[]
   // Does this rectangle reach across the whole canvas?
@@ -72,8 +74,8 @@ function pen(el){
   // In Safari a canvas that lives through the stop draws shadows and soft pictures differently
   // from then on, until its width really changes. The same width once more isn't enough.
   const act=(what,k,...at)=>{if(el.settled!==now)fault('drawn on with its settings lost',el);if(acts)note(what,...at,...state.m,state.globalAlpha,state.globalCompositeOperation,state.filter,typeof state[k]==='string'?state[k]:'')}
-  const own={
-    canvas:el,reset(){state=fresh();kept=[]},
+  const own=Object.assign(Object.create(Pen.prototype),{
+    canvas:el,getContextAttributes:()=>({willReadFrequently:!!options?.willReadFrequently}),reset(){state=fresh();kept=[]},
     save(){kept.push({...state})},restore(){state=kept.pop()??state},
     translate(x,y){state.m=by(state.m,[1,0,0,1,x,y])},scale(x,y){state.m=by(state.m,[x,0,0,y,0,0])},
     rotate(a){state.m=by(state.m,[Math.cos(a),Math.sin(a),-Math.sin(a),Math.cos(a),0,0])},
@@ -84,7 +86,7 @@ function pen(el){
     fillRect(...at){ink('fillStyle');act('fillRect','fillStyle',...at);copies();if(solid()&&covers(...at))wash()},
     fill(){ink('fillStyle');act('fill','fillStyle');copies()},stroke(){ink('strokeStyle');act('stroke','strokeStyle')},
     fillText(...at){ink('fillStyle');act('fillText','fillStyle',...at)},strokeText(...at){ink('strokeStyle');act('strokeText','strokeStyle',...at)},strokeRect(...at){ink('strokeStyle');act('strokeRect','strokeStyle',...at)},
-    drawImage(im,...at){
+    lay(im,...at){
       if(!im)throw TypeError('drawImage of '+im)
       if(im!==el)check(im,'drawn from')
       act('drawImage '+(acts?named(im):''),'',...at)
@@ -98,7 +100,7 @@ function pen(el){
     measureText:s=>{const n=String(s).length*(parseFloat(/([\d.]+)px/.exec(state.font)?.[1])||10)*.55;return {width:n,actualBoundingBoxLeft:0,actualBoundingBoxRight:n,actualBoundingBoxAscent:n*.1,actualBoundingBoxDescent:n*.02,fontBoundingBoxAscent:8,fontBoundingBoxDescent:2}},
     createPattern:im=>{check(im,'a pattern of');return {picture:im,setTransform:none}},
     isPointInPath:()=>false,isPointInStroke:()=>false,getLineDash:()=>[],isContextLost:()=>false
-  }
+  })
   for(const k of ['createLinearGradient','createRadialGradient','createConicGradient'])own[k]=()=>({addColorStop:none})
   for(const k of ['beginPath','setLineDash',...Object.getOwnPropertyNames(Path.prototype).filter(k=>k!=='constructor')])own[k]=none
   // As in a browser: whoever puts a function of its own here and deletes it gets the first one back.
@@ -217,7 +219,7 @@ export class Canvas extends Element{
   getContext(kind,options){
     if(this.kind&&this.kind!==kind)return null
     if(!this.kind){this.kind=kind;this.settled=now;if(kind!=='2d')heard.add(this)}
-    return this.pen??=kind==='2d'?pen(this):card(this,options)
+    return this.pen??=kind==='2d'?pen(this,options):card(this,options)
   }
   transferToImageBitmap(){check(this,'a bitmap of');return new Bitmap(this.width,this.height)}
   toDataURL(){return 'data:,'} toBlob(f){f(new Blob([]))}
@@ -240,12 +242,15 @@ export function stop(between){
 export const during=when=>{fault.when=when}
 // A look at everything that is noted from now on.
 export const faulty=()=>{const all=[...faults.values()];faults.clear();return all}
+// Until every picture file that was asked for is there.
+const coming=new Set
+export async function arrived(){while(coming.size)await Promise.allSettled(coming)}
 // `size` tells how large the picture of an address is.
 export function browser(size,{search='',vendor='',meta={}}={}){
   class Picture extends Element{
     complete=false;naturalWidth=0;naturalHeight=0
     get width(){return this.naturalWidth} get height(){return this.naturalHeight}
-    get src(){return this.address??''} set src(s){this.address=this.currentSrc=s;this.complete=false;this.ready=Promise.resolve(size(s)).then(([w,h])=>{this.naturalWidth=w;this.naturalHeight=h;this.complete=true;this.dispatchEvent({type:'load'});this.onload?.()})}
+    get src(){return this.address??''} set src(s){this.address=this.currentSrc=s;this.complete=false;this.ready=Promise.resolve(size(s)).then(([w,h])=>{this.naturalWidth=w;this.naturalHeight=h;this.complete=true;this.dispatchEvent({type:'load'});this.onload?.()});const own=this.ready.finally(()=>coming.delete(own));own.catch(none);coming.add(own)}
     async decode(){await this.ready}
   }
   const page=new Element()
@@ -256,6 +261,7 @@ export function browser(size,{search='',vendor='',meta={}}={}){
   page.querySelector=s=>{const name=/^meta\[name="([^"]+)"\]$/.exec(s)?.[1];return name in meta?{content:meta[name]}:null}
   const known={document:page,location:{search,hash:'',href:'http://film/',origin:'http://film'},Path2D:Path,DOMMatrix:Matrix,DOMPoint:class{constructor(x=0,y=0){this.x=x;this.y=y}},
     HTMLCanvasElement:Canvas,HTMLImageElement:Picture,HTMLVideoElement:class{},HTMLElement:Element,Image:Picture,ImageBitmap:Bitmap,OffscreenCanvas:Canvas,ImageData:class{constructor(data,w,h){if(typeof data==='number')[data,w,h]=[new Uint8ClampedArray(data*w*4),data,w];Object.assign(this,{data,width:w,height:h??data.length/4/w})}},
+    CanvasRenderingContext2D:Pen,
     createImageBitmap:async(im,x,y,w,h)=>{
       check(im,'a bitmap of')
       if(im instanceof Blob){const [W,H]=await size(im);return new Bitmap(W,H,im)}

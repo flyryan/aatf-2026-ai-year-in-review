@@ -3,13 +3,15 @@ import assert from 'node:assert/strict'
 import {readdirSync,readFileSync} from 'node:fs'
 import {createServer} from 'vite'
 import sharp from 'sharp'
-import {browser,Canvas,forever,stop,during,faults,era,acted} from './lib/graphics.mjs'
+import {browser,Canvas,forever,stop,during,faults,era,acted,arrived} from './lib/graphics.mjs'
 
 // Safari can stop its graphics process. Everything the film has painted and kept is empty
 // from then on, and src/overture/kept.ts has to hear of it. Here the whole film is played on
 // canvases that know whether anything is on them (lib/graphics.mjs), with such a stop at every
 // step. Nothing may be drawn from an empty canvas, bitmap or texture afterwards.
 //   SIZE=390x844 VENDOR=Apple LOW=1 STEP=.5 FROM=0 TO=300    another shape, reduced motion, closer
+//   VENDOR=Google    Chrome's way, with the pictures unpacked ahead (near.ts). They have other names
+//                    and sizes than their files, so there it is only about empty ones.
 const {SIZE='1280x720',VENDOR='',LOW='',STEP='1.7',FROM='0',TO=''}=process.env,[w,h]=SIZE.split('x').map(Number),low=!!LOW
 // Of two pictures alike the older kind is taken here. Some are there as AVIF only.
 const own=readdirSync('public',{recursive:true}),cels=Object.fromEntries(own.filter(f=>/\.(webp|jpg)$/.test(f)||f.endsWith('.avif')&&!own.some(o=>o===f.slice(0,-4)+'webp'||o===f.slice(0,-4)+'jpg')).map(f=>[f,['0',1000]]))
@@ -40,7 +42,7 @@ const server=await createServer({configFile:false,server:{middlewareMode:true,hm
   plugins:[{name:'no player',enforce:'pre',load:id=>id.endsWith('/src/overture/player.ts')?'export const player=globalThis.playerAsked':undefined}]})
 test.after(()=>{ending.dispose();return server.close()})
 const load=path=>server.ssrLoadModule('/src/'+path)
-const {shown,afresh,waiting,onceMore}=await load('overture/kept.ts'),{need}=await load('overture/stream.ts')
+const {shown,afresh,waiting,onceMore}=await load('overture/kept.ts'),{need,prefetch}=await load('overture/stream.ts')
 const {Ending}=await load('ending/reel.ts'),{length,start,landing,duration}=await load('ending/timing.ts'),{player}=await load('previously/player.ts'),{lead}=await load('previously/times.json')
 let shows=0
 shown(()=>{shows++})
@@ -54,7 +56,7 @@ film.resize(w,h)
 const lines=s=>s.split('\n').slice(1).filter(l=>/\/src\//.test(l)&&!/sheet \(|overture\/kept/.test(l)).slice(0,5).map(l=>l.trim().replace(/^at /,'').replace(/\(?[^ (]*\/src\//,'').replace(/\)$/,'')).join(' < ')
 const rest=()=>new Promise(go=>setImmediate(go))
 const errors=new Map(),attempt=(t,f)=>{try{f()}catch(e){if(!errors.has(e.stack))errors.set(e.stack,t)}}
-const frame=t=>{attempt(t,()=>film.prepareNext(t));attempt(t,()=>draw(t))}
+const frame=t=>{prefetch(t);attempt(t,()=>film.prepareNext(t));attempt(t,()=>draw(t))}
 // Like the player after a jump: what the moment shows is prepared, and then it is asked for.
 const ready=async t=>{
   await need(t,()=>{},low)
@@ -64,6 +66,7 @@ const ready=async t=>{
 }
 // What one picture draws and the other doesn't, with the places in the film.
 const unlike=(a,b)=>{
+  if(VENDOR==='Google')return ''
   const n=new Map;for(const x of a)n.set(x.what,(n.get(x.what)??0)+1);for(const x of b)n.set(x.what,(n.get(x.what)??0)-1)
   const some=(list,more)=>list.filter(x=>n.get(x.what)*more>0).slice(0,3).map(x=>'    '+x.what.slice(0,90)+'  '+lines(server.ssrRewriteStacktrace?.(x.from.stack)??x.from.stack))
   const gone=some(a,1),come=some(b,-1)
@@ -101,6 +104,8 @@ test('after a stop of the graphics process every moment of the film is whole aga
   for(let t=+FROM;t<(+TO||asked.length);t+=+STEP,n++){
     during(t.toFixed(2))
     await ready(t);frame(t);await rest();await ready(t+.03)
+    // The film doesn't wait for every picture: one of the article may come while the title stands.
+    await arrived()
     // As it is when the film has played up to here: the neighbours stand as well.
     if(t+.03-lead>=start+landing)await ending.credits.ready(Math.min(t+.03-lead-start,duration)-landing)
     const was=await settled(t+.03)

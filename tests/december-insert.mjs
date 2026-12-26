@@ -26,7 +26,7 @@ function screening({city=true}={}){
       get views(){assert.equal(parts,0);return [[scene,{},'exposure'],[scene,{},'mirror',scene.children[2]],[glow,{}]]},renderer:{
       capabilities:{getMaxAnisotropy(){}},info:{programs:[]},
       setRenderTarget(to){target=to},
-      getContext:()=>({isContextLost:()=>false}),
+      getContext:()=>({isContextLost:()=>false,fenceSync:()=>null,flush(){}}),
       compile(part,eye,whole){
         assert.equal(target,whole===glow?null:target);assert.equal(part.children.length,0)
         if(target!=='mirror')log.push('compile '+this.info.programs.push(program(this.info.programs.length)))

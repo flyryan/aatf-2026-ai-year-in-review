@@ -4,7 +4,7 @@ import { buildingFragment, buildingVertex, skyFragment, skyVertex } from './vort
 import { paneFragment } from './vortex-current.ts'
 import { windowsOnly } from './vortex-lights.ts'
 import { drawFlat } from './vortex-flat.ts'
-import { compile, proof, type Step } from './shaders.ts'
+import { compile, proof, upload, type Step } from './shaders.ts'
 import {graphics,redraw} from './kept.ts'
 
 function buildings(city:Block) {
@@ -75,8 +75,7 @@ export class Film {
   }
   *warm():Generator<Step>{
     yield* compile(this.renderer,[[this.scene,this.projection]])
-    this.renderer.initTexture(this.skyline)
-    yield 'work'
+    yield* upload(this.renderer,[this.skyline])
     yield* proof(this.renderer,[[this.scene,this.projection]])
   }
   draw(t:number){

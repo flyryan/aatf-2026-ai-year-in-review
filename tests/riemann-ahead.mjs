@@ -12,7 +12,7 @@ test('The Riemann city hands over the shaders of all its passes, one a step',()=
   let target=null
   const lens=new Scene();lens.add(new Mesh(new BoxGeometry(),new ShaderMaterial()))
   const city={world,solid,shutter:{scene:lens},weather:{scene:sky,contour:new ShaderMaterial(),depths:'depths'},shade:new ShaderMaterial(),camera:new PerspectiveCamera(),mirror:'mirror',sundial:'sundial',renderer:{
-    capabilities:{getMaxAnisotropy(){}},info:{programs},getContext:()=>({isContextLost:()=>false}),setRenderTarget(to){target=to},render(){log.push('draw '+(target??'picture'))},
+    capabilities:{getMaxAnisotropy(){}},info:{programs},getContext:()=>({isContextLost:()=>false,fenceSync:()=>null,flush(){}}),setRenderTarget(to){target=to},render(){log.push('draw '+(target??'picture'))},
     compile(part){
       const key=part.material.id+' '+target
       if(known.has(key))return

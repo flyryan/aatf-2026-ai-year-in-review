@@ -1,4 +1,5 @@
-import {Sphere,type BufferGeometry,type Camera,type Material,type Object3D,type Scene,type WebGLRenderer,type WebGLRenderTarget} from 'three'
+import {google,unpack} from './plates.ts'
+import {Sphere,type BufferGeometry,type Camera,type Material,type Object3D,type Scene,type Texture,type WebGLRenderer,type WebGLRenderTarget} from 'three'
 
 // WebGL work done during the scene before, a piece at a time. A step says
 // whether it did something or is waiting for the browser.
@@ -17,6 +18,15 @@ function parts([scene,,,without]:View){
   return all
 }
 
+// Not every browser can say whether a shader is ready. Three.js then takes it for ready, and the
+// first question about it holds up the page until all of them are. A mark that is sent after
+// them can be asked for without waiting. One from before the card was lost counts as reached.
+export function mark(gl:WebGL2RenderingContext){
+  const sent=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0)
+  gl.flush()
+  return ()=>!sent||gl.isContextLost()||gl.getSyncParameter(sent,gl.SYNC_STATUS)!==gl.UNSIGNALED
+}
+
 // The browser compiles shaders on threads of its own. Using one before it is
 // ready holds up the page, and so does the first question about its inputs.
 // Hand them over one a step, all before the first question: together they are
@@ -25,6 +35,7 @@ export function* compile(r:WebGLRenderer,views:readonly View[]):Generator<Step>{
   // Three.js asks the card one question of its own at the first picture. The
   // answer takes as long as the work already waiting there, so ask it now.
   r.capabilities.getMaxAnisotropy()
+  let fresh=false
   for(const view of views){
     const [scene,camera,target]=view
     for(const part of parts(view)){
@@ -32,9 +43,10 @@ export function* compile(r:WebGLRenderer,views:readonly View[]):Generator<Step>{
       r.setRenderTarget(target??null)
       r.compile(part,camera,scene)
       r.setRenderTarget(null)
-      if(r.info.programs?.length!==known)yield 'work'
+      if(r.info.programs?.length!==known){fresh=true;yield 'work'}
     }
   }
+  if(fresh){const reached=mark(r.getContext() as WebGL2RenderingContext);while(!reached())yield 'wait'}
   for(const p of [...r.info.programs??[]] as (NonNullable<WebGLRenderer['info']['programs']>[number]&{isReady():boolean})[]){
     while(!p.isReady()&&!r.getContext().isContextLost())yield 'wait'
     p.getUniforms();p.getAttributes()
@@ -56,6 +68,32 @@ export function* proof(r:WebGLRenderer,views:readonly View[],kind:(part:Part)=>u
       r.setRenderTarget(null)
       yield 'work'
     }
+  }
+}
+
+// On its way to the graphics card Chrome unpacks a picture file on the page's own thread,
+// up to 50 milliseconds for a large one. So there it is made into a bitmap first, on
+// another thread and out of the same bytes. The file stays with the texture, for a lost
+// card. Whoever can't wait leaves at the first 'wait': the picture then goes from its file
+// when it is first drawn.
+export function* upload(r:Pick<WebGLRenderer,'initTexture'>,textures:Iterable<Texture>):Generator<Step>{
+  for(const texture of textures){
+    const file=texture.image as unknown
+    let bitmap:ImageBitmap|undefined,over=false
+    try{
+      if(google&&file instanceof HTMLImageElement){
+        // WebGL does these three to a file itself, but not to a bitmap.
+        unpack(file,{imageOrientation:texture.flipY?'flipY':'from-image',premultiplyAlpha:texture.premultiplyAlpha?'premultiply':'none',colorSpaceConversion:'none'})
+          .then(b=>{if(over)b.close();else bitmap=b},()=>{over=true})
+        while(!bitmap&&!over)yield 'wait'
+      }
+      if(bitmap)texture.image=bitmap
+      r.initTexture(texture)
+    }finally{
+      over=true
+      if(bitmap){texture.image=file;bitmap.close()}
+    }
+    yield 'work'
   }
 }
 

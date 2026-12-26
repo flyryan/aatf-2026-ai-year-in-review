@@ -2,7 +2,7 @@ import {Mesh,Texture,type Scene,type ShaderMaterial} from 'three'
 import type {Astra} from '../astra/feature.ts'
 import {plates} from '../astra/plates.ts'
 import {assets} from '../overture/paint.ts'
-import {compile,proof,type Step} from '../overture/shaders.ts'
+import {compile,proof,upload,type Step} from '../overture/shaders.ts'
 import {type Set,type Art,sheet} from './stage.ts'
 import {scanning,printing,archiveStill} from './archive.ts'
 import {duration} from '../astra/cues.ts'
@@ -90,7 +90,7 @@ export class Insert{
       const r=city.renderer,views=city.views,stock=reel.view(w,h)
       yield 'work'
       yield* compile(r,[...views,stock])
-      for(const plate of [...painted(city.scene),...reel.prints]){r.initTexture(plate);yield 'work'}
+      yield* upload(r,[...painted(city.scene),...reel.prints])
       city.resize(w,h)
       yield* proof(r,views)
     }

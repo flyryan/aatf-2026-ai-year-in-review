@@ -37,6 +37,7 @@
     "december:guide": "npm run review:guide -- december --pdf",
     "december:guide:check": "npm run review:guide:check -- AATF-2026-December-Scenes.html",
     "peek": "node --experimental-strip-types tools/peek.mjs",
+    "drawn": "node --experimental-strip-types tools/drawn-pictures.mjs",
     "review:site": "npm run check && node tools/review.mjs",
     "review:guide": "node tools/scene-guide/build.mjs",
     "review:notes": "node tools/scene-guide/receiver.mjs",

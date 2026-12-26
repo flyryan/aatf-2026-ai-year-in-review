@@ -1,5 +1,6 @@
 import {type C,type Art,stage} from './stage.ts'
-import {lettered,loadCels,scene,streaming} from '../overture/stream.ts'
+import {lettered,loadCels,scene,streaming,drawnWhen} from '../overture/stream.ts'
+import moments from '../overture/drawn.json' with {type:'json'}
 import type {Paints} from '../overture/paint.ts'
 import {November} from '../november/reel.ts'
 import {start,at,cutAt,land,fade} from './timing.ts'
@@ -42,6 +43,7 @@ export class December{
   private warm:(t:number)=>void
   private shots:Shot[]
   static async load(canvas:HTMLCanvasElement){
+    drawnWhen(moments)
     const [previous,art]=await Promise.all([November.load(canvas),plates()])
     return new December(canvas,previous,art)
   }
