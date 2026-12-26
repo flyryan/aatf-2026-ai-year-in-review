@@ -9,8 +9,7 @@ import {view} from './shots.ts'
 // The bar before the poem, beats -4 to 0, and what it runs on into. The red
 // plane glides in and touches down on beat 0, the first chord. It hops once,
 // slides to rest, and Skunky leans in for a look before the sheet unfolds.
-// Only the film has this. The town that people can walk round starts on beat 0
-// with the plane's old, quicker landing, and so does the hall in the ending.
+// The town that people can walk round starts with the same bar.
 export const cue={enter:-4,touch:0,hop:.7,rest:1.3,lean:[.3,1.7],us:[1.5,2.9],unfold:3.4,over:6.4} as const
 
 // Where its middle is and how it lies, at a few beats: x, y, z, roll, yaw,

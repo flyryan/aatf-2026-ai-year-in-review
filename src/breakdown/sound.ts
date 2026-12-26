@@ -80,7 +80,7 @@ export class RoomSound{
     // each one is read exactly as it was printed.
     const start=this.tick(c.currentTime+.08),zero=start-from*beat,out=c.createGain()
     out.gain.setValueAtTime(0,start)
-    out.gain.linearRampToValueAtTime(1,start+(from?.012:.05))
+    out.gain.linearRampToValueAtTime(1,start+(from>0?.012:.05))
     out.connect(this.out)
     const run:Run=this.run={zero,from,out,layers:new Map(),sources:[]}
     const layer=(name:string)=>{

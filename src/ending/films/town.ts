@@ -91,6 +91,7 @@ export class Town{
     this.inner=stage as unknown as Inner
     yield 'work'
     while(loan.use(()=>stage.grow())){renderer.resetState();yield 'work'}
+    stage.glider.placed=true
     for(const [i,mesh] of stage.strips.entries()){this.strips.push({strip:new Strip(mesh),from:i?when.road[0]-.2:when.road[0]});yield 'work'}
     stage.strips=[]
     loan.back(stage.renderer)

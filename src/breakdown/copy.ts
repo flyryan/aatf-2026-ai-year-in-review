@@ -4,6 +4,8 @@ import type {Tool,WordId} from './api.ts'
 // Every word the desk says, and the poem cut into words. Nothing here draws,
 // so the tests can read it in Node.
 export const beats=sonnet.syllables
+// The plane comes in on the bar before the poem. Play from the start has it too.
+export const lead=Math.round(sonnet.prelude*sonnet.bpm/60)
 export const words:WordId[]=['hill','house','light','rain','stop','road','bridge','school','shop','tree','moon','snow']
 
 export type Word={text:string,tail:string,from:number,to:number,id?:WordId}

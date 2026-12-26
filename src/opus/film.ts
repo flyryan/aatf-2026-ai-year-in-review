@@ -34,14 +34,26 @@ const cels=['head','tail','torso','awe','string','offer','blink']
 // His head, loose, for the tree.
 const turning=['tree-body','tree-heads']
 
+// One moment of the film: its camera, and where that points in the studio. The
+// town that people can walk round shows the film too, and asks here as well.
+export function moment(b:number,aspect:number,paper=true):Moment{
+  const {view:v,frame,shot}=approach(b,aspect,view(b,aspect))
+  // Without the town there is nothing to come closer to.
+  return {view:v,frame:paper||shot.who?frame:view(0,aspect).frame,shot}
+}
+// In the room the tree can be at another beat than the poem, or folded away, and
+// his arm can be painted flat with the rest of him.
+export type Moment=ReturnType<typeof view>&{tree?:number,flat?:boolean}
+// The first line is on the page before it is over the picture.
+export const spoken=(c:C,b:number,low:boolean,paper=true)=>caption(c,b,i=>i===0&&paper?ease(10.2,10.9,b):1,low)
+
 // The studio, with Skunky in it, for one camera. It goes behind the paper, and
-// it fades while only the writing is left. Says how far that has gone. In the
-// room the tree can be at another beat than the poem, or folded away.
-export function studio(g:C,art:Art,b:number,{view:v,frame,shot,tree=b}:ReturnType<typeof view>&{tree?:number},low:boolean,paper:boolean,full=false,t=b*at(1),shape=g.canvas.height/g.canvas.width,early=false){
+// it fades while only the writing is left. Says how far that has gone.
+export function studio(g:C,art:Art,b:number,{view:v,frame,shot,tree=b,flat=false}:Moment,low:boolean,paper:boolean,full=false,t=b*at(1),shape=g.canvas.height/g.canvas.width){
   const {width:w,height:h}=g.canvas,dark=ramp(75.7,78.5,b)*(1-ramp(115.9,118.4,b))
   v.plate=mix(v.plate,v.look.focus*1.7,dark)
   if(dark<1&&!full){
-    const pose=early?greet(b,acting(b,low),low):acting(b,low)
+    const pose=greet(b,acting(b,low),low)
     if(shot.who&&shot.who!=='none'&&(paper||shot.who!=='string'))Object.assign(pose,{cel:shot.who},posing(shot.who,b,low,tree))
     if(frame.desk){pose.x+=70;pose.y+=(frame.duck??0)-11}
     if(shot.id==='tree')watch(b,1/shape,pose,tree)
@@ -52,11 +64,11 @@ export function studio(g:C,art:Art,b:number,{view:v,frame,shot,tree=b}:ReturnTyp
     }
     if(shot.who==='offer'){
       // His left arm comes out over the town, which draws it.
-      pose.reach=out(b);if(!paper||!early)pose.flat=frame.duck??0;pose.bare=!paper
+      pose.reach=out(b);if(!paper||flat)pose.flat=frame.duck??0;pose.bare=!paper
       const at=seated(pose)
       if(pose.flat===undefined)v.arm={b,seat:(p,q)=>{const [x,y]=at(p,q);return [(x-frame.x)/frame.width*2,-(y-frame.y)/(frame.width*shape)*2]}}
     }
-    room(g,art,frame,t,pose,0,low,early&&shot.id==='land'?b:undefined)
+    room(g,art,frame,t,pose,0,low,shot.id==='land'?b:undefined)
   }
   if(dark>0){
     const fill=g.createLinearGradient(0,0,0,h)
@@ -144,25 +156,23 @@ export class Opus{
   }
   private draw(t:number,low:boolean){
     const {c,stage}=this,{width:w,height:h}=this.canvas,b=low?card(t/at(1)):t/at(1)
-    const {view:v,frame:framing,shot}=approach(b,w/h,view(b,w/h)),paper=stage&&!this.lost
-    // Without the town there is nothing to come closer to.
-    const frame=paper||shot.who?framing:view(0,w/h).frame
+    const paper=stage&&!this.lost,{view:v,frame,shot}=moment(b,w/h,!!paper)
     Object.assign(v,this.view)
-    if(paper){stage.ready();stage.glider.early=w/h<1.2?'upright':'wide';stage.pose(b,low)}
+    if(paper){stage.ready();stage.pose(b,low)}
     v.thread=undefined;v.beat=undefined;v.arm=undefined
     const next=paper?stage.arrival:undefined
     if(next){
       const k=1-next.plain,l=v.look
       l.plain=next.plain;l.aperture*=k;l.widest*=k;l.bloom*=k;l.edge*=k;l.reach*=next.soft
     }
-    const dark=studio(this.behind,this.art,b,{view:v,frame,shot},low,!!paper,next?.full,t,h/w,true)
+    const dark=studio(this.behind,this.art,b,{view:v,frame,shot},low,!!paper,next?.full,t,h/w)
     c.imageSmoothingQuality='high'
     if(paper){
       if(!next?.full&&(dark<1||!this.empty))stage.plate.needsUpdate=true
       this.empty=dark>=1
       c.drawImage(stage.render(v,Math.round(t*60)),0,0,w,h)
     }else c.drawImage(this.plate,0,0,w,h)
-    caption(c,b,i=>i===0&&paper?ease(10.2,10.9,b):1,low)
+    spoken(c,b,low,!!paper)
     byline(c,t,shot.id==='hill'&&!!paper&&!low)
   }
   dispose(){

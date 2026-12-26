@@ -294,7 +294,7 @@ export class Stage{
       for(const [o,sink] of this.standing)o.position.y=ground(o.position.x,o.position.z,field)-sink
       this.loose=!!field
     }
-    this.glider.pose(b)
+    this.glider.pose(b,this.tall)
     const flat=b>=7.05
     this.sheets.forEach(m=>{m.visible=flat})
     this.write(b,low)
@@ -521,8 +521,10 @@ export class Stage{
     if(this.someone.mesh.visible&&!v.again)this.someone.stand([this.runner.x,this.runner.y,this.runner.z],this.stature,v.eye,-1)
     // Out of the shot, it takes its shadow along.
     this.pencil.visible&&=v.pencil!==false
+    // The arm's shadow goes with the arm, in a second picture of the same town too.
+    const armed=this.reach?.casts
     if(this.reach){this.reach.root.visible=!!v.arm&&!v.bare;if(v.arm)this.reach.pose(c,v.arm.b,v.arm.seat,Math.abs(v.plate))}
-    if(!v.again)this.shade()
+    if(!v.again||armed)this.shade()
     this.backdrop.visible=true;this.desk.visible=!v.bare;this.backdrop.material.uniforms.dim.value=v.bare?0:v.dim??1
     this.painted.value=v.wood?0:1;this.lensSize.value.set(lens.stage.width,lens.stage.height)
     this.backdrop.material.uniforms.far.value=this.beyond.value=Math.abs(v.plate)

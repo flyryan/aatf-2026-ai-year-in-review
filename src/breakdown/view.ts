@@ -9,10 +9,10 @@ import {Stage,onPage,type Parts,type View} from '../opus/stage.ts'
 import {Lens,range,type Look} from '../opus/lens.ts'
 import {type Paper} from '../opus/paper.ts'
 import {lots} from '../opus/town.ts'
-import {card,studio} from '../opus/film.ts'
-import {view as filmed} from '../opus/shots.ts'
-import {caption,left,sheet} from '../opus/words.ts'
+import {card,moment,spoken,studio} from '../opus/film.ts'
+import {left,sheet} from '../opus/words.ts'
 import {Pace} from '../opus/pace.ts'
+import {lead} from './copy.ts'
 import type {BuildingId,Clear,Known,OpenTown,Options,PaperSize,Picked,Tool,Town,WordId} from './api.ts'
 import {Clocks,home} from './clocks.ts'
 import {Orbit,fov} from './orbit.ts'
@@ -237,7 +237,7 @@ class Room implements Town{
   }
 
   // ---- one frame
-  private now(){return this.mode==='play'?Math.min(beats,Math.max(0,this.beat())):this.mode==='hold'?this.goal:home}
+  private now(){return this.mode==='play'?Math.min(beats,Math.max(-lead,this.beat())):this.mode==='hold'?this.goal:home}
   private draw(ms:number){
     const {quiet,stage,mode}=this,dt=Math.min(.1,Math.max(0,(ms-this.last)/1000)),step=dt/at(1)
     this.last=ms
@@ -350,7 +350,7 @@ class Room implements Town{
     if(w<16||h<9)return false
     const lens=this.small??=new Lens(stage.renderer,false)
     if(lens.stage.width!==w||lens.stage.height!==h)lens.resize(w,h)
-    const shown={...filmed(b,16/9),tree},v=shown.view
+    const shown={...moment(b,16/9),tree},v=shown.view
     studio(this.paint,this.art,b,shown,quiet,true)
     stage.plate.needsUpdate=true
     const {uniforms}=stage.backdrop.material
@@ -361,11 +361,14 @@ class Room implements Town{
     stage.renderer.setViewport(0,0,this.canvas.width,this.canvas.height)
     c.imageSmoothingQuality='high'
     c.drawImage(this.canvas,0,this.canvas.height-h,w,h,0,0,to.width,to.height)
-    caption(c,b,()=>1,quiet)
+    spoken(c,b,quiet)
     stage.thrown.film.value.multiplyMatrices(stage.camera.projectionMatrix,stage.camera.matrixWorldInverse)
     // A cut moves the paper camera at once. We take our time.
     this.eyes.look(set.pose(v,dt,quiet,this.mode==='play',this.eyes.far),new Vector3(2,2,0),quiet||!this.arrived?1:1-Math.exp(-dt*1.6))
     this.arrived=true
+    // The arm that he holds out over the town only looks right from the film's
+    // camera. On the painting that we walk round it is painted.
+    if(v.arm){studio(this.paint,this.art,b,{...shown,flat:true},quiet,true);stage.plate.needsUpdate=true}
     set.root.visible=true
     return true
   }

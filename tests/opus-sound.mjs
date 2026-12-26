@@ -11,6 +11,8 @@ const rate=48000,beat=60/sonnet.bpm*rate,ids=['hill','house','light','rain','sto
 globalThis.document=Object.assign(new EventTarget,{hidden:false})
 setMaxListeners(0,document)
 const {RoomSound}=await import('../src/breakdown/sound.ts')
+// The plane comes in on the bar before the poem.
+const lead=sonnet.prelude*rate/beat
 
 const param=()=>{const p={value:1,set:[]};for(const k of ['setValueAtTime','linearRampToValueAtTime','setTargetAtTime'])p[k]=(v,t)=>{p.set.push([k,v,t]);p.value=v;return p};p.cancelScheduledValues=()=>p;return p}
 class Clock{
@@ -50,7 +52,7 @@ test('the files are small',()=>{
   assert(size>5e5&&size<2.5e6,String(size))
 })
 test('from any beat, every part starts at the same place in the poem',async()=>{
-  for(const from of [0,7,30,31,53.5,64,139]){
+  for(const from of [-lead,0,7,30,31,53.5,64,139]){
     const {clock,room}=await desk();room.play(new Set(ids),from)
     const clips=[...sheet.bed,...Object.values(sheet.words).flat()],zero=1+.08-from*beat/rate
     assert(clock.played.length>0)

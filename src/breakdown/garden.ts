@@ -2,6 +2,7 @@ import {Euler,Group,Vector3} from 'three'
 import {paper} from '../opus/paper.ts'
 import {river} from '../opus/land.ts'
 import {Glider} from '../opus/glider.ts'
+import {cue} from '../opus/opening.ts'
 import type {Stage} from '../opus/stage.ts'
 import {Model,specs,type ModelId} from './models.ts'
 import type {Colour,Known} from './known.ts'
@@ -93,7 +94,7 @@ export class Garden{
   private fly(now:number,still:boolean){
     const f=this.flying
     if(!f){if(this.plane)this.plane.root.visible=false;return}
-    if(!this.plane){this.plane=new Glider(paper(this.stage.u,{back:0xe0452c}));this.root.add(this.plane.root);this.plane.pose(2)}
+    if(!this.plane){this.plane=new Glider(paper(this.stage.u,{back:0xe0452c}));this.root.add(this.plane.root);this.plane.pose(cue.unfold,false)}
     const age=still?9:now-f.since,away=f.leaving===undefined?0:still?1:Math.min(1,(now-f.leaving)/3),r=this.plane.root
     if(away>=1){this.flying=undefined;r.visible=false;return}
     const at=(t:number)=>new Vector3(4.6+13.4*Math.sin(t),10.6+2.2*Math.sin(t*2+.7),-1.5+8.6*Math.cos(t))

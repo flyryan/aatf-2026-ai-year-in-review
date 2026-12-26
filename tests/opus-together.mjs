@@ -53,8 +53,9 @@ let taken=[]
 Stage.prototype.warm=function*(){}
 Stage.prototype.render=function(v){
   const {glider:{root:g}}=this,corner=v.arm&&[v.arm.b,...[[0,0],[1,0],[0,1]].flatMap(([x,y])=>v.arm.seat(x,y))]
-  taken.push({range:v.range,eye:[...v.eye],at:[...v.at],fov:v.fov,roll:v.roll,plate:v.plate,pencil:v.pencil,thread:v.thread,beat:v.beat,arm:corner,
-    focus:v.look.focus,aperture:v.look.aperture,plane:g.visible&&[...g.position,...g.quaternion]})
+  // What is on the painting behind the town by now.
+  taken.push({painted:JSON.stringify(this.plate.image.notes),range:v.range,view:{eye:[...v.eye],at:[...v.at],fov:v.fov,roll:v.roll,plate:v.plate,pencil:v.pencil,thread:v.thread,beat:v.beat,arm:corner,
+    focus:v.look.focus,aperture:v.look.aperture,plane:g.visible&&[...g.position,...g.quaternion]}})
   return this.canvas
 }
 const url=p=>'./'+p
@@ -66,7 +67,7 @@ async function both(reduced=false){
   room.resize(w,h,1,{left:0,top:0,width:w,height:h});room.tool('set')
   const film=new Opus(new Canvas,art);film.resize(w,h);assert.ok(film.stage)
   let ms=performance.now()
-  const see=(stage,draw)=>{const {notes}=stage.plate.image;notes.length=0;taken=[];draw();const {range,...view}=taken[0];return {painted:JSON.stringify(notes),view}}
+  const see=(stage,draw)=>{const {notes}=stage.plate.image;notes.length=0;taken=[];draw();return taken[0]}
   return {
     room,
     film:b=>see(film.stage,()=>film.frameAt(b*.4,reduced)),
@@ -84,13 +85,35 @@ const same=({film,corner},beats)=>{
   }
 }
 
+test('the corner shows the whole film as it is, from the bar in which the plane comes in',async()=>{
+  // After the last beat the film folds the next scene up, which the room doesn't have.
+  same(await both(),span(-4,140,.5))
+})
+
+test('and the picture cards of reduced motion',async()=>{
+  same(await both(true),[-4,...span(0,136,4)])
+})
+
+test('Play from the start begins with the plane, and the desk paints his arm where the film holds it out',async()=>{
+  const {lead}=await load('/src/breakdown/copy.ts'),{prelude,beat}=await load('/src/opus/cues.ts')
+  assert.equal(lead*beat,prelude)
+  const {room,corner}=await both()
+  room.play(()=>-99);taken=[];room.draw(performance.now()+99);const first=taken[0].view.eye
+  assert.deepEqual(corner(-lead).view.eye,first)
+  corner(130)
+  // Once for the corner, with his arm in the town, and once for the card on the desk without it.
+  const [film,desk]=taken
+  assert.ok(film.view.arm&&!desk.view.arm)
+  assert.doesNotMatch(film.painted,/offer-arm/);assert.match(desk.painted.slice(film.painted.length-1),/offer-arm/)
+})
+
 test('on an upright phone the whole set is within sight at any time',async()=>{
   // Without motion the view is there at once.
   const {room}=await both(true);let most=0,ms=performance.now()
   room.resize(390,844,1,{left:0,top:0,width:390,height:844})
   for(const b of span(0,140,10)){
     room.play(()=>b);taken=[];room.draw(ms+=100)
-    const {range=260,eye,at}=taken[1],far=Math.hypot(...eye.map((v,i)=>v-at[i]));most=Math.max(most,far)
+    const {range=260,view:{eye,at}}=taken[1],far=Math.hypot(...eye.map((v,i)=>v-at[i]));most=Math.max(most,far)
     assert.ok(range>=far+100,'from '+far.toFixed()+' away only '+range+' are seen at beat '+b)
   }
   // Which is further than the film ever looks.
