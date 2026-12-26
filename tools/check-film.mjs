@@ -99,7 +99,10 @@ try{
     // the picture, which stands well behind the sound on a machine without a graphics card.
     const taps=(x,n=2)=>page.evaluate(([x,n])=>{
       const from=Number(document.querySelector('#position').value),el=document.querySelector('#screen'),at={clientX:390*x,clientY:380,bubbles:true}
-      for(let i=0;i<n;i++){el.dispatchEvent(new PointerEvent('pointerdown',{...at,pointerType:'touch'}));el.dispatchEvent(new MouseEvent('click',at))}
+      // All made first, as the film goes by when a finger was there: without a graphics
+      // card one jump can take longer to draw than the time it waits for a further tap.
+      const fingers=Array.from({length:n},()=>[new PointerEvent('pointerdown',{...at,pointerType:'touch'}),new MouseEvent('click',at)]).flat()
+      for(const e of fingers)el.dispatchEvent(e)
       return {from,time:Number(document.querySelector('#position').value),state:document.body.dataset.state,mark:document.querySelector('.skipping #skip b')?.textContent}
     },[x,n])
     // The last link on the cover: the ending, or December.
@@ -116,7 +119,13 @@ try{
     // Real fingers: one in the middle pauses, two on a side of a film that stands still leave it still.
     await page.touchscreen.tap(195,380);assert.equal(await page.evaluate(()=>document.body.dataset.state),'paused')
     const stood=await page.evaluate(()=>Number(document.querySelector('#position').value))
-    await page.touchscreen.tap(40,380);await page.touchscreen.tap(40,380);await stands()
+    // One after the other, as fingers are, and each with the time it stands for: a busy
+    // machine can take longer to pass two taps on than the film lets lie between them.
+    await stands()
+    const hand=await phone.newCDPSession(page),now=Date.now()/1000
+    for(const [type,after] of [['touchStart',0],['touchEnd',.04],['touchStart',.14],['touchEnd',.18]])
+      await hand.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchStart'?[{x:40,y:380}]:[],timestamp:now+after})
+    await stands()
     const [time,state,zoom]=await page.evaluate(()=>[Number(document.querySelector('#position').value),document.body.dataset.state,visualViewport.scale])
     assert.ok(Math.abs(stood-10-time)<.02,'Ten seconds back from '+stood+' is '+time);assert.equal(state,'paused');assert.equal(zoom,1)
     await phone.close()
