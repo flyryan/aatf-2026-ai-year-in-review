@@ -63,6 +63,16 @@ test('back in December, the landing gets its first pictures again before the joi
   assert.equal(kept.at,0,'the film would stand still at the join');assert.ok(f.stands(start))
   const before=kept.steps;f.prepareNext(start-.4);assert.equal(kept.steps,before)
 })
+// The months only put away their bitmaps and canvases when they hear that their time is over.
+test('after a jump out of the year its months hear once that it is over, on either side',async()=>{
+  const heard=[],{film:f}=film({whole:undefined,step:undefined});f.december.prepareNext=t=>heard.push(t);f.release=()=>{};f.until='landing'
+  // Whoever opens the film behind its end has nothing to put away.
+  f.prepareNext(start+70);assert.deepEqual(heard,[])
+  for(const t of [start-400,start-399.9,start+60,start+60.1,start+300])f.prepareNext(t)
+  assert.deepEqual(heard,[start-400,start-399.9,start+60]);heard.length=0
+  for(const t of [start-1,start,start+.1,start-90,start+20])f.prepareNext(t)
+  assert.deepEqual(heard,[start-1,start,start-90,start+20])
+})
 test('a landing that keeps everything is never asked, and one that can’t go on holds nobody up',async()=>{
   const {film:f}=film({whole:undefined,step:undefined});assert.ok(f.stands(start+20));f.prepareNext(start-3)
   const {film:g}=film({whole:()=>false,step:()=>undefined});assert.ok(!g.stands(start+5));await g.arrive(()=>start+5);assert.ok(g.stands(start+5))

@@ -53,6 +53,8 @@ export class Ending{
   private last=0
   private away?:{at:number}
   private hurrying=false
+  // Whether the last moment was in the year.
+  private within=false
   // The dark hall is drawn, and the morning is still on its way.
   private dark=false
   // The size the film below was last set to.
@@ -135,7 +137,10 @@ export class Ending{
   prepare(){this.december.prepare()}
   prepareNext(time:number){
     const t=time-start
-    if(t<0)this.december.prepareNext(time)
+    // Once more behind the end of the year: after a jump out of a month, that month puts away
+    // what it holds. Only once, because the hall shows moments of the film again.
+    if(t<0||this.within)this.december.prepareNext(time)
+    this.within=t<0
     if(master)return
     if(t<-begin){this.release();return}
     void this.open()

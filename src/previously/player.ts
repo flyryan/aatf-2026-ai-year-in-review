@@ -15,7 +15,7 @@ type Own=Omit<Options,'load'>&{load(canvas:HTMLCanvasElement):Promise<Months>}
 
 export function player(options:Own){
   const lead=rewind?at.lead:0
-  let film:Film|undefined,excerpt:Options['excerpt'],size:[number,number]|undefined,ready=false
+  let film:Film|undefined,excerpt:Options['excerpt'],size:[number,number]|undefined,ready=false,within=false
   let tell:((lines:Lines)=>void)|undefined,told:Lines=[]
   async function months(canvas:HTMLCanvasElement){
     const months=await options.load(canvas),insert=months.excerpt??options.excerpt
@@ -62,7 +62,8 @@ export function player(options:Own){
         get excerpt(){return excerpt},
         resize(w,h){size=[w,h];canvas.width=w;canvas.height=h;film?.resize(w,h);reading.resize(ctx,w,h)},
         prepare(){ready=true;film?.prepare()},
-        prepareNext(t){if(t>=lead)film?.prepareNext?.(t-lead)},
+        // Once more after a jump back out of the year, so that its months put away what they hold.
+        prepareNext(t){if(t>=lead||within)film?.prepareNext?.(t-lead);within=t>=lead},
         frameAt(t,low=false){
           if(t>=lead){film?.frameAt(t-lead,low);return}
           film?.leave?.()
