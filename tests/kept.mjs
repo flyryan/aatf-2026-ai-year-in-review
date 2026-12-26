@@ -188,3 +188,42 @@ test('after a jump to either side of a change of station, the first picture of t
   for(let t=-2.5;t<-over-.05;t+=1/30)assert.ok(ending.stands(from+t-lead),'the film would stop at '+t.toFixed(2))
   assert.ok(!ending.stands(from-over+.05-lead));await ready(from-over+.05);assert.ok(snow.ready)
 })
+
+// Two moments show two places at once: just before snow, and at the start of the year. Both are
+// built after a jump there, one after the other.
+test('a stop or another jump while a place is half built leaves nothing of it behind, and two never are',async()=>{
+  const {at}=await load('ending/timing.ts'),wrong=[]
+  // What the tests before this one have found is told there.
+  await ready(lead+start+landing+1);ending.low=low;faults.clear()
+  let some=0
+  for(const [id,by] of [['year',2.7],['snow',-1.9]]){
+    const s=at[id]+by,t=lead+start+landing+s
+    during(t.toFixed(2));errors.clear();await ready(t)
+    const empty=async()=>{await ready(lead+start+landing+at.names+20);for(const p of ending.credits.places)if(p.id!=='names')ending.credits.drop(p);await ready(t)}
+    await empty();const was=await settled(t)
+    for(const what of ['stop','jump'])for(const share of [.3,.8]){
+      const {credits}=ending,places=credits.places
+      for(const p of places)credits.drop(p)
+      // As far as this share of all steps. Two at once would be faster, but Safari then needs far
+      // more memory, and a phone may not have it.
+      let all=0
+      for(let s1;(s1=credits.step(s))&&all<20000;all++)if(s1==='wait')await rest()
+      for(const p of places)credits.drop(p)
+      let half=[]
+      for(let n=0;n<all*share;n++){
+        if(credits.step(s)==='wait')await rest()
+        half=places.filter(p=>p.steps&&!p.ready).map(p=>p.id)
+        if(half.length>1){wrong.push(`${id} ${by}: ${half.join(' and ')} are built at once`);break}
+      }
+      if(half.length)some++
+      if(what==='stop')stop();else await ready(lead+start+landing+at.names+20)
+      await again(t)
+      const differs=unlike(was,await settled(t,Object.assign(now=>!unlike(was,now),{tries:4000})))
+      if(differs||errors.size)wrong.push(`${id} ${by}, ${what} at ${share} with ${half.join(' and ')||'none'} half built\n${differs}${[...errors.keys()].join('\n')}`)
+      errors.clear()
+    }
+  }
+  const empty=[...faults.values()].filter(seen).map(f=>f.kind+' '+lines(f.made))
+  assert.ok(!wrong.length&&!empty.length,[...wrong,...empty].join('\n'))
+  assert.ok(some>=4,'one was half built only '+some+' times')
+})

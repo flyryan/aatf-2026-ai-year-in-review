@@ -23,3 +23,25 @@ export function *cut(from:ImageBitmap,y:number,w:number,n:number):Generator<Step
     given=true;return now.strip
   }finally{if(!given){now.gone=true;now.strip?.close()}}
 }
+// The strips of a picture of `h` rows, one after the other. A few are cut ahead: most of the
+// time used to go into waiting for each by itself. One a step, because some browsers cut at
+// once, on the page's own time.
+// Out of a file that could not be unpacked beforehand, each cut may unpack all of it: `few` is 1 then.
+export const ahead=4
+export function strips(h:number,rows:number,cut:(y:number,n:number)=>Promise<ImageBitmap>,few=ahead){
+  const cuts:{strip?:ImageBitmap,failed?:unknown}[]=[];let next=0,gone=false
+  return {
+    // Whoever takes one closes it.
+    *take():Generator<Step,ImageBitmap>{
+      for(;next<h&&cuts.length<few;next+=rows){
+        const c:typeof cuts[number]={};cuts.push(c)
+        cut(next,Math.min(rows,h-next)).then(b=>{if(gone)b.close();else c.strip=b},e=>{c.failed=e??Error('strip')})
+        yield 'work'
+      }
+      const [first]=cuts
+      while(!first.strip){if(first.failed)throw first.failed;yield 'wait'}
+      cuts.shift();return first.strip
+    },
+    close(){gone=true;for(const c of cuts)c.strip?.close()}
+  }
+}

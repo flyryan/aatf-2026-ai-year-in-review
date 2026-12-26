@@ -1,6 +1,7 @@
 import {RedFormat,type Texture,type WebGLRenderer} from 'three'
 import type {Step} from '../../overture/shaders.ts'
 import {unpack} from '../../overture/plates.ts'
+import {ahead,strips} from '../../glass/cut.ts'
 import {strip as cutFrom} from '../world/send.ts'
 
 const most=200000
@@ -30,7 +31,7 @@ export function* fill(r:WebGLRenderer,t:Texture):Generator<Step>{
   const file='naturalWidth' in image,premultiplyAlpha=t.premultiplyAlpha?'premultiply':'none'
   if(t.flipY&&!file)yield* fromBottom()
   // Whatever is cut and not yet sent, should somebody jump on in the meantime.
-  const cut:{strip?:ImageBitmap,whole?:ImageBitmap}={};let over=false
+  const cut:{strips?:ReturnType<typeof strips>,whole?:ImageBitmap}={};let over=false
   try{
   // A file is unpacked once, away from the page. Cut from the <img>, Chrome on a
   // Mac unpacks all of it again for each strip, 20 to 60 milliseconds every time.
@@ -39,16 +40,14 @@ export function* fill(r:WebGLRenderer,t:Texture):Generator<Step>{
     image.decode().catch(()=>{}).then(()=>unpack(image,{premultiplyAlpha:'none'})).then(b=>{if(over)b.close();else cut.whole=b},()=>{failed=true})
     while(!cut.whole&&!failed)yield 'wait'
   }
+  cut.strips=strips(h,rows,(y,n)=>file?cutFrom(cut.whole??image,y,w,n,t.flipY,premultiplyAlpha):createImageBitmap(image,0,t.flipY&&bottom?h-y-n:y,w,n,{imageOrientation:t.flipY?'flipY':'from-image',premultiplyAlpha}),file&&!cut.whole?1:ahead)
   for(let y=0;y<h;y+=rows){
-    const n=Math.min(rows,h-y);let failed:unknown
-    const piece=file?cutFrom(cut.whole??image,y,w,n,t.flipY,premultiplyAlpha):createImageBitmap(image,0,t.flipY&&bottom?h-y-n:y,w,n,{imageOrientation:t.flipY?'flipY':'from-image',premultiplyAlpha})
-    piece.then(b=>{if(over)b.close();else cut.strip=b},e=>{failed=e??Error('strip')})
-    while(!cut.strip){if(failed)throw failed;yield 'wait'}
+    const n=Math.min(rows,h-y),strip=yield* cut.strips.take()
     bind()
     g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,false);g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false)
     g.pixelStorei(g.UNPACK_ALIGNMENT,4);g.pixelStorei(g.UNPACK_COLORSPACE_CONVERSION_WEBGL,g.NONE)
-    g.texSubImage2D(g.TEXTURE_2D,0,0,t.flipY?h-y-n:y,w,n,format,g.UNSIGNED_BYTE,cut.strip);cut.strip.close();cut.strip=undefined
+    g.texSubImage2D(g.TEXTURE_2D,0,0,t.flipY?h-y-n:y,w,n,format,g.UNSIGNED_BYTE,strip);strip.close()
     yield 'work'
-  }}finally{over=true;cut.strip?.close();cut.whole?.close()}
+  }}finally{over=true;cut.strips?.close();cut.whole?.close()}
   if(t.generateMipmaps){bind();g.generateMipmap(g.TEXTURE_2D);yield 'work'}
 }

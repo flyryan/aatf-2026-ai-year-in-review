@@ -9,7 +9,7 @@ import {length as december} from '../src/december/timing.ts'
 const root=new URL('../',import.meta.url),read=p=>readFileSync(new URL(p,root),'utf8')
 const cuts=[]
 const canvas=()=>{
-  const c={width:300,height:150},pen=new Proxy({canvas:c,measureText:s=>({width:s.length*50}),getImageData:(x,y,w,h)=>({data:new Uint8ClampedArray(w*h*4)})},
+  const c={width:300,height:150},pen=new Proxy({canvas:c,measureText:s=>({width:s.length*50}),getImageData:(x,y,w,h)=>({data:new Uint8ClampedArray(w*h*4)}),createImageData:(w,h)=>({data:new Uint8ClampedArray(w*h*4)})},
     {get:(o,k)=>k in o?o[k]:()=>({addColorStop(){}}),set:(o,k,v)=>{o[k]=v;return true}})
   c.getContext=()=>pen
   return c
@@ -148,7 +148,18 @@ test('open gives everything back, also when somebody jumps on while it is being 
     assert.equal(held.size,0,`stopped after ${stop} of ${n} steps`)
   }
 })
-
+test('open and dawn stop a load for a turned screen when somebody jumps on in the middle of it',async()=>{
+  const dawn=(await load('/src/ending/dawn/index.ts')).make
+  globalThis.ImageData??=class{constructor(data,width,height){Object.assign(this,typeof data==='number'?{data:new Uint8ClampedArray(data*width*4),width:data,height:width}:{data,width,height})}}
+  globalThis.DOMMatrix??=class{constructor(){return new Proxy(this,{get:(o,k)=>typeof k==='string'&&/^[a-f]$/.test(k)?0:()=>new DOMMatrix})}}
+  for(const [name,make1] of [['open',make],['dawn',dawn]]){
+    const k=Object.assign(kit(shapes[1]),{picture:async()=>new Image()});k.renderer.domElement={width:1920,height:1080};const s=make1(k);await run(s.prepare())
+    // From now on no picture ever comes through.
+    let held=0;k.send=k.texture=function*(){held++;try{for(;;)yield 'wait'}finally{held--}}
+    s.update(frame(3,shapes[2]));assert.equal(held,1,name+' loads for the other shape')
+    s.dispose();assert.equal(held,0,name+' leaves its load half done')
+  }
+})
 test('open: the camera flows, no picture stands still between two that move',async()=>{
   for(const size of [shapes[0],shapes[2]]){
     const s=await build(size),way=[]

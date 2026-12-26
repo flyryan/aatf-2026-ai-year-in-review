@@ -269,7 +269,7 @@ export const make:Make=kit=>{
     view(f){return room!.view(f)},
     update(f){
       if(room!.phone!==f.phone){
-        if(art[f.phone?'tall':'wide']){turning=undefined;for(const _ of build(f.phone,false));}
+        if(art[f.phone?'tall':'wide']){turning?.return(undefined);turning=undefined;for(const _ of build(f.phone,false));}
         else (turning??=load(f.phone)).next()
       }
       room!.update(kit,f)
@@ -282,6 +282,6 @@ export const make:Make=kit=>{
         p.set({lit:(on*.86+.5*flash)*calm,edge:.05+on*.34+.9*flash,show:1});p.root.visible=t>2.9
       })
     },
-    dispose(){room?.dispose();for(const p of panes)p.dispose();for(const t of loaded)t.dispose()}
+    dispose(){turning?.return(undefined);turning=undefined;room?.dispose();for(const p of panes)p.dispose();for(const t of loaded)t.dispose()}
   }
 }

@@ -1,5 +1,5 @@
 import {mark,type Step} from '../overture/shaders.ts'
-import {cut,whole} from './cut.ts'
+import {strips,whole} from './cut.ts'
 import {graphics} from '../overture/kept.ts'
 
 // A small WebGL canvas of its own: one canvas, a few programs. The rosette in
@@ -58,24 +58,27 @@ export class Glass{
       gl.bindTexture(gl.TEXTURE_2D,texture)
       gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE)
     }
+    let sent=false,all:ImageBitmap|undefined,cuts:ReturnType<typeof strips>|undefined
+    // Whoever stops in the middle gives the room on the card back, too.
+    try{
     bind()
     gl.texStorage2D(gl.TEXTURE_2D,Math.floor(Math.log2(Math.max(w,h)))+1,gl.RGBA8,w,h)
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,wrap);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,wrap)
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR)
     yield 'work'
-    const all=data?undefined:yield* whole(image as HTMLImageElement)
-    try{
-      for(let y=0;y<h;y+=rows){
-        const n=Math.min(rows,h-y)
-        if(all){
-          const strip=yield* cut(all,y,w,n)
-          bind();gl.texSubImage2D(gl.TEXTURE_2D,0,0,y,gl.RGBA,gl.UNSIGNED_BYTE,strip);strip.close()
-        }else{bind();gl.texSubImage2D(gl.TEXTURE_2D,0,0,y,w,n,gl.RGBA,gl.UNSIGNED_BYTE,data!.data.subarray(y*w*4,(y+n)*w*4))}
-        yield 'work'
-      }
-    }finally{all?.close()}
+    if(!data){const from=all=yield* whole(image as HTMLImageElement);cuts=strips(h,rows,(y,n)=>createImageBitmap(from,0,y,w,n))}
+    for(let y=0;y<h;y+=rows){
+      const n=Math.min(rows,h-y)
+      if(cuts){
+        const strip=yield* cuts.take()
+        bind();gl.texSubImage2D(gl.TEXTURE_2D,0,0,y,gl.RGBA,gl.UNSIGNED_BYTE,strip);strip.close()
+      }else{bind();gl.texSubImage2D(gl.TEXTURE_2D,0,0,y,w,n,gl.RGBA,gl.UNSIGNED_BYTE,data!.data.subarray(y*w*4,(y+n)*w*4))}
+      yield 'work'
+    }
+    cuts?.close();cuts=undefined;all?.close();all=undefined
     bind();gl.generateMipmap(gl.TEXTURE_2D);yield 'work'
-    return {texture}
+    sent=true;return {texture}
+    }finally{cuts?.close();all?.close();if(!sent)gl.deleteTexture(texture)}
   }
   size(w:number,h:number){
     if(this.canvas.width!==w||this.canvas.height!==h){this.canvas.width=w;this.canvas.height=h}

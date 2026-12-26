@@ -1,4 +1,5 @@
 import {unpack} from '../../overture/plates.ts'
+import {ahead,strips} from '../../glass/cut.ts'
 import {DataTexture,LinearFilter,LinearMipmapLinearFilter,SRGBColorSpace,type ColorSpace,type Texture,type WebGLRenderer} from 'three'
 import type {Step} from '../../overture/shaders.ts'
 
@@ -21,7 +22,7 @@ export function* send(r:WebGLRenderer,image:HTMLImageElement|HTMLCanvasElement,{
   t.colorSpace=color;t.generateMipmaps=mipmaps;t.magFilter=LinearFilter;t.minFilter=mipmaps?LinearMipmapLinearFilter:LinearFilter;t.anisotropy=aniso
   // Whoever stops in the middle gets everything back.
   let sent=false,gone=false
-  const now:{strip?:ImageBitmap,whole?:ImageBitmap}={}
+  const now:{whole?:ImageBitmap,strips?:ReturnType<typeof strips>}={}
   try{
     // Three.js only makes the room for it.
     t.source.dataReady=false;t.needsUpdate=true;r.initTexture(t);yield 'work'
@@ -38,18 +39,17 @@ export function* send(r:WebGLRenderer,image:HTMLImageElement|HTMLCanvasElement,{
       while(!now.whole&&!failed)yield 'wait'
       from=now.whole??image
     }
+    now.strips=strips(h,rows,(y,n)=>strip(from,y,w,n),'naturalWidth' in image&&!now.whole?1:ahead)
     for(let y=0;y<h;y+=rows){
-      const n=Math.min(rows,h-y);let failed:unknown
-      strip(from,y,w,n).then(b=>{if(gone)b.close();else now.strip=b},e=>{failed=e??Error('strip')})
-      while(!now.strip){if(failed)throw failed;yield 'wait'}
+      const n=Math.min(rows,h-y),cut=yield* now.strips.take()
       bind()
       g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,false);g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false)
       g.pixelStorei(g.UNPACK_ALIGNMENT,4);g.pixelStorei(g.UNPACK_COLORSPACE_CONVERSION_WEBGL,g.NONE)
-      g.texSubImage2D(g.TEXTURE_2D,0,0,h-y-n,w,n,g.RGBA,g.UNSIGNED_BYTE,now.strip);now.strip.close();now.strip=undefined
+      g.texSubImage2D(g.TEXTURE_2D,0,0,h-y-n,w,n,g.RGBA,g.UNSIGNED_BYTE,cut);cut.close()
       yield 'work'
     }
     if(mipmaps){bind();g.generateMipmap(g.TEXTURE_2D);yield 'work'}
     sent=true
     return t
-  }finally{gone=true;now.whole?.close();if(!sent){now.strip?.close();t.dispose()}}
+  }finally{gone=true;now.whole?.close();now.strips?.close();if(!sent)t.dispose()}
 }

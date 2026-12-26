@@ -20,6 +20,9 @@ const picture=(surely:Surely)=>async(path:string)=>{
   await surely.decode(cel[name])
   return cel[name]
 }
+// The browser's turn between two pieces of work, no longer than it needs. A timer of 0 waits for
+// 4 milliseconds, after every 8 of work.
+const turn=()=>new Promise<void>(go=>{const {port1,port2}=new MessageChannel();port1.onmessage=()=>{port1.close();go()};port2.postMessage(0)})
 // A canvas of the ending lies exactly on the film's own, and lets every touch
 // through. So the film below is free to draw itself small for a tube, a pane or
 // a window, and the credits go to the screen without another copy.
@@ -206,7 +209,10 @@ export class Ending{
         if(step==='wait'&&(t<this.lands?this.surely?.missing:this.credits?.missing))throw Error('Not all of the ending has come')
         // It can't be built. Somebody has been told already.
         if(!step&&!this.there()){this.broken.add(this.part(t));again(()=>this.broken.clear());return}
-        if(step==='wait'||performance.now()-since>8){await new Promise(go=>setTimeout(go,step==='wait'?4:0));since=performance.now()}
+        if(step==='wait')await new Promise(go=>setTimeout(go,4))
+        else if(performance.now()-since>8)await turn()
+        else continue
+        since=performance.now()
       }
       this.screen.dispatchEvent(new Event('backdropready'))
     }finally{this.hurrying=false}
