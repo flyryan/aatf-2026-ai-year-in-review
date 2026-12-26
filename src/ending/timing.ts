@@ -15,7 +15,7 @@ export const stations=[
   ['films',12],
   // His lamp and the pressed word
   ['lamp',20],
-  ['year',11],['names',16],['dawn',5]
+  ['year',11],['names',16],['dawn',6]
 ] as const
 export type StationId=typeof stations[number][0]
 export const at={} as Record<StationId,number>
