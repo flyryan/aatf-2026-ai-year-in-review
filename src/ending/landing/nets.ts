@@ -52,9 +52,22 @@ void main(){float a=clamp(across.x+.5,0.,1.)-clamp(across.x-across.y+.5,0.,1.);c
 // The file is packed, for not every server packs one of this kind on its way. Safari unpacks
 // by itself from 16.4 on. For an older one there is a script, which only it asks for.
 export async function unpacked(r:Response):Promise<ArrayBuffer>{
-  if(typeof DecompressionStream!=='undefined')return new Response(r.body!.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
+  if(typeof DecompressionStream!=='undefined')return portions(new Uint8Array(await r.arrayBuffer()))
   const [packed,{gunzipSync}]=await Promise.all([r.arrayBuffer(),import('three/examples/jsm/libs/fflate.module.js')])
   return gunzipSync(new Uint8Array(packed)).slice().buffer as ArrayBuffer
+}
+// The browser unpacks on the page's own thread, and it would take all of it in one go. So it gets
+// a little at a time, and the film has its picture in between. Nobody waits in a hidden page.
+async function portions(packed:Uint8Array<ArrayBuffer>){
+  const {writable,readable}=new DecompressionStream('gzip'),to=writable.getWriter(),whole=new Response(readable).arrayBuffer()
+  const give=async()=>{
+    for(let i=0,since=performance.now();i<packed.length;i+=32768){
+      await to.write(packed.subarray(i,i+32768))
+      if(performance.now()-since>4&&!(typeof document!=='undefined'&&document.hidden)){await new Promise(go=>setTimeout(go));since=performance.now()}
+    }
+    await to.close()
+  }
+  return (await Promise.all([whole,give()]))[0]
 }
 export class Nets{
   static compile(glass:Glass){glass.compile('piece',piece,bends);glass.compile('ink',ink,inkBends)}

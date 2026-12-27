@@ -460,6 +460,16 @@ test('a browser that can not unpack his movement by itself does it with a script
     }finally{globalThis.DecompressionStream=own}
   }
 })
+test('his movement is unpacked in portions with a pause in between, and a file that breaks off is refused',async()=>{
+  const {unpacked}=await load('/src/ending/landing/nets.ts'),packed=readFileSync('public/ending/landing/pulls.bin'),right=gunzipSync(packed)
+  const {setTimeout:later}=globalThis,now=performance.now;let pauses=0,clock=0
+  // Every look at the clock finds it five milliseconds later.
+  performance.now=()=>clock+=5
+  globalThis.setTimeout=(go,ms,...more)=>{if(!ms)pauses++;return later(go,ms,...more)}
+  try{assert(right.equals(Buffer.from(await unpacked(new Response(packed)))));assert(pauses>=Math.floor(packed.length/32768),pauses+' pauses')}
+  finally{performance.now=now;globalThis.setTimeout=later}
+  await assert.rejects(unpacked(new Response(packed.subarray(0,packed.length>>1))))
+})
 test('site and offline film take along exactly the pictures that the landing loads',async()=>{
   const {files}=await load('/src/ending/landing/index.ts'),{himNets}=await load('/src/ending/landing/him.ts'),{files:taken}=await load('/src/ending/files.ts')
   assert.deepEqual([...taken.landing].sort(),[...new Set([...Object.values(files),...himNets].filter(f=>f.startsWith('ending/landing/')))].sort())
