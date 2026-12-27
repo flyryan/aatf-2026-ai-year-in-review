@@ -155,10 +155,16 @@ export class Ending{
     if(!past)void this.open()
     if(this.warming&&!past)some(()=>{const next=this.warming!.next();if(!next.done)return next.value;this.warming=undefined},-t)
     // Somebody was in the landing and went back: its first pictures may be gone by now.
-    else if(t<0)some(()=>this.first?.step?.(0),-t)
-    // The credits begin once the film has shrunk into the monitor and no longer needs
-    // the graphics card for itself. The landing has time to spare.
-    else if(t>shrunk&&this.until==='credits')some(()=>this.reel.step(t-landing),this.reel.left(t-landing))
+    // What is only seen much later has time, however close the landing is.
+    else if(t<0)some(()=>this.first?.step?.(0),(this.first?.grace?.(0)??0)-t)
+    else{
+      // Whoever has jumped to just before the landing gets the rest of it while it is on.
+      const grace=past?undefined:this.first?.grace?.(t)
+      if(grace!==undefined)some(()=>this.first!.step!(t),grace)
+      // The credits begin once the film has shrunk into the monitor and no longer needs
+      // the graphics card for itself. The landing has time to spare.
+      if(t>shrunk&&this.until==='credits')some(()=>this.reel.step(t-landing),this.reel.left(t-landing))
+    }
   }
   frameAt(time:number,low=false){
     if(this.away?.at===time)return

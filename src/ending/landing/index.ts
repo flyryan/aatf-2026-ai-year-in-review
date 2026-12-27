@@ -17,6 +17,7 @@ import {Glass} from '../../glass/glass.ts'
 import {Rake,breathing} from './rake.ts'
 import {Macro,ember,last,prepareWax,wax} from './macro.ts'
 import {now} from './slice.ts'
+import {hurry} from '../../overture/rate.ts'
 import {dust,hum,warmth} from './mood.ts'
 import {Window,starVertex,windowFiles} from './window.ts'
 import {Long,roomFiles} from './long.ts'
@@ -74,6 +75,14 @@ class Film implements LandingFilm{
   private supply?:Supply
   private low=typeof matchMedia!=='undefined'&&matchMedia('(prefers-reduced-motion:reduce)').matches
   private filling?:Generator<Step>
+  // The dots as one sees them from close by: two thirds of all the sums for the page, and only the
+  // last two seconds show them. So the landing stands without them, and they come right after.
+  // `waxed`: the shape they are there for.
+  private waxing?:Generator<Step>
+  private waxed?:boolean
+  // Only they are left to do, or nothing.
+  private easy=false
+  grace(t:number){return this.easy&&this.waxed!==this.phone?cues.page.over-1-this.moment(t):undefined}
   private watching?:ReturnType<typeof setTimeout>
   private gone=false
   // What frameAt was last asked for, whether it could draw it or not.
@@ -81,17 +90,18 @@ class Film implements LandingFilm{
   private failed=false
   private mending?:ReturnType<typeof setTimeout>
   private stumbled=0
+  private mended=false
   private seen={t:-1,at:-1e9}
   private resting?:ReturnType<typeof setTimeout>
   constructor(private kit:LandingKit){this.c=kit.canvas.getContext('2d',{alpha:false})!;here=this;listen()}
   // The browser stopped its graphics process: everything painted ahead is empty.
-  lost(){this.building?.return(undefined);this.building=undefined;this.pack();this.ready=false}
+  lost(){this.building?.return(undefined);this.waxing?.return(undefined);this.building=this.waxing=this.waxed=undefined;this.stood=NaN;this.pack();this.ready=false}
   private pack(){this.filling?.return(undefined);this.filling=undefined;this.unpacked.close();this.supply?.close()}
   back(){
     // Without a glass it has not begun yet, or could not: then this is another try.
     if(this.gone||!this.glass&&!this.failed)return
     this.failed=false;this.glass?.dispose();this.tubes?.dispose();this.tube=undefined;this.phone=undefined
-    this.stumbled=0;this.building=this.build(Math.max(0,this.last));this.mend(0)
+    this.stumbled=0;this.mended=false;this.building=this.build(Math.max(0,this.last));this.mend(0)
   }
   // While the film plays, its frames build everything again, a few steps in each. A
   // paused film asks for none, so it goes on by itself, for as long as somebody sees it.
@@ -102,7 +112,10 @@ class Film implements LandingFilm{
       // It can stand before the last file is here.
       try{
         const step=this.ready?this.next(this.last):this.some(8)
-        if(this.ready&&this.supply!.shows(this.moment(this.last)))this.frameAt(this.last,this.low);else this.mend(step==='wait'?4:0)
+        // The paused picture comes back as soon as it can, and what it still lacks behind that.
+        const back=this.ready&&this.supply!.shows(this.moment(this.last))
+        if(back&&(!this.mended||this.whole(this.last))){this.mended=true;this.frameAt(this.last,this.low)}
+        if(!back||!this.whole(this.last))this.mend(step==='wait'?4:0)
       }catch(e){
         // Nobody else asks for the paused picture. So it is tried again, a few times.
         console.error('Landing',e)
@@ -199,13 +212,34 @@ class Film implements LandingFilm{
   // One small step towards what the second t shows, and then towards what comes after it.
   private next(real:number):Step|undefined{
     const supply=this.supply!,t=this.moment(real),soon=this.low?this.moment(real+1.5):t
+    this.easy=false
     if(!supply.whole(t))return supply.step(t,soon)
     if(!this.unpacked.holds(this.plates()))this.filling??=this.unpacked.open(this.plates())
-    if(!this.filling)return supply.step(t,soon)
+    if(!this.filling){
+      const step=supply.step(t,soon),easy=step!=='work'
+      this.easy=easy
+      return easy?this.wax()??step:step
+    }
     const {done,value}=this.filling.next()
     if(done)this.filling=undefined
     return done?'work':value
   }
+  // A step towards the dots from close by, while there is one.
+  private wax():Step|undefined{
+    const phone=this.phone!
+    if(this.waxed===phone)return
+    this.waxing??=function*(this:Film):Generator<Step>{yield* prepareWax(phone);this.waxed=phone}.call(this)
+    if(this.waxing.next().done)this.waxing=undefined
+    return 'work'
+  }
+  // Whether the page is seen from close by in a second, or in as many as somebody watching needs
+  // to have the dots by then. Who comes this late, by a jump or a turned phone, gets them at once
+  // with the rest, as part of one wait: otherwise there would be a second one right before the end.
+  private near(t:number,before=1){return t>=cues.page.over-before}
+  private late(t:number){return this.waxed!==this.phone&&this.near(t,20*hurry())}
+  // The last moment that stood. None yet, or somebody has jumped since. A film that is held asks
+  // for the hundredth its clock shows, which may lie a hair before.
+  private stood=NaN
   // The second that is shown at t.
   private moment(t:number){
     t=Math.max(0,this.kit.alone?t:Math.min(lasts,t))
@@ -213,7 +247,12 @@ class Film implements LandingFilm{
   }
   // For the player, after a jump: whether all that it shows is there, and one small
   // step towards it. While the film plays, every frame takes such steps by itself.
-  whole(t:number){return this.ready&&this.supply!.whole(this.moment(t))}
+  whole(real:number){
+    const t=this.moment(real),on=real>this.stood-.1&&real-this.stood<1
+    const all=this.ready&&this.supply!.whole(t)&&!(on?this.waxed!==this.phone&&this.near(t):this.late(t))
+    if(all)this.stood=real;else if(!on)this.stood=NaN
+    return all
+  }
   step(t:number):Step|undefined{
     this.asked=performance.now();this.watch()
     if(this.failed)return waiting()?'wait':undefined
@@ -241,11 +280,12 @@ class Film implements LandingFilm{
   // What is printed for upright or wide only. Whoever turns the phone meanwhile gets the other one too.
   private *fit(atOnce=false):Generator<Step>{
     for(let phone=this.upright;phone!==this.phone;phone=this.upright){
-      this.phone=phone
+      // Dots that were on their way for the other shape can wait.
+      this.phone=phone;this.waxing?.return(undefined);this.waxing=undefined
       yield* this.page.bind(phone)
       this.page.before(phone);yield 'work'
       yield* this.leaf.bind(this.page,phone)
-      yield* prepareDots(phone);yield* prepareWax(phone)
+      yield* prepareDots(phone)
       prepareLeft(this.art,phone);yield 'work'
       yield* this.rake.prepare(phone)
       yield* this.lying.bind(this.page,phone,c=>this.left(c,phone),atOnce)
@@ -256,7 +296,9 @@ class Film implements LandingFilm{
     if(this.kit.canvas.width!==w)this.kit.canvas.width=w
     if(this.kit.canvas.height!==h)this.kit.canvas.height=h
     this.inside?.resize(this.c,w,h)
-    if(this.ready)now(this.fit(true))
+    if(!this.ready)return
+    now(this.fit(true))
+    if(!this.kit.canvas.hidden&&this.late(this.moment(this.last)))while(this.wax());
   }
   frameAt(t:number,low:boolean){
     this.last=t
@@ -267,7 +309,8 @@ class Film implements LandingFilm{
     this.low=low
     const real=t;t=this.moment(t)
     const supply=this.supply!,start=performance.now(),late=!supply.shows(t)
-    for(let step:Step|undefined='work';step==='work'&&performance.now()-start<(late?10:2);)step=this.next(real)
+    // The dots from close by come behind the picture, with what the next chapter gets (`grace`).
+    for(let step:Step|undefined='work';step==='work'&&(late||!this.grace(real))&&performance.now()-start<(late?10:2);)step=this.next(real)
     // After a jump the picture from before stays until the new one is there.
     if(late&&!supply.shows(t))return
     const {width:w,height:h}=this.kit.canvas,c=this.c
