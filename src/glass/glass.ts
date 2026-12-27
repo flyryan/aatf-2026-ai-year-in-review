@@ -1,5 +1,6 @@
 import {mark,type Step} from '../overture/shaders.ts'
-import {strips,whole} from './cut.ts'
+import {decoded,strips,whole} from './cut.ts'
+import {safari} from '../overture/paint.ts'
 import {graphics} from '../overture/kept.ts'
 
 // A small WebGL canvas of its own: one canvas, a few programs. The rosette in
@@ -51,7 +52,8 @@ export class Glass{
   // A picture goes to the card in strips, one for each step, while the film
   // before is still playing. Its colours arrive multiplied by its opacity:
   // Safari unpacks the whole file again for every strip that shouldn't be.
-  // Those of a canvas are so already: its strips go straight there, and nobody reads it back.
+  // So its strips are cut from the file, everybody else's from a bitmap of it (cut.ts).
+  // The colours of a canvas are multiplied already: its strips go straight there, and nobody reads it back.
   *send(image:HTMLImageElement|HTMLCanvasElement|ImageData,repeat=false):Generator<Step,Texture>{
     const gl=this.gl,data='data' in image?image:undefined,canvas='getContext' in image?image:undefined,[w,h]='naturalWidth' in image?[image.naturalWidth,image.naturalHeight]:[image.width,image.height]
     const texture=gl.createTexture()!,rows=Math.max(8,Math.floor(180000/w)),wrap=repeat?gl.REPEAT:gl.CLAMP_TO_EDGE
@@ -67,7 +69,7 @@ export class Glass{
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,wrap);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,wrap)
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR)
     yield 'work'
-    if(!data){const from=canvas??(all=yield* whole(image as HTMLImageElement));cuts=strips(h,rows,(y,n)=>createImageBitmap(from,0,y,w,n))}
+    if(!data){const file=image as HTMLImageElement,from=canvas??(safari?yield* decoded(file):all=yield* whole(file));cuts=strips(h,rows,(y,n)=>createImageBitmap(from,0,y,w,n))}
     for(let y=0;y<h;y+=rows){
       const n=Math.min(rows,h-y)
       if(cuts){

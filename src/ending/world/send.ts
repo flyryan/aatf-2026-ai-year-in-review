@@ -11,6 +11,8 @@ const most=200000
 // Rows y to y+n of a picture, with the bottom row first if `turned`. In two
 // steps, because a cut that is turned at once is counted from the bottom edge
 // in WebKit and from the top in Chrome. A whole strip leaves nothing to count.
+// With 'premultiply', Safari 27.0 would multiply twice, once for each step (glass/cut.ts).
+// No cut-out goes that way today: with 'none' the colours arrive as they are.
 export async function strip(from:ImageBitmapSource,y:number,w:number,n:number,turned=true,premultiplyAlpha:PremultiplyAlpha='none'){
   const cut=await createImageBitmap(from,0,y,w,n,{premultiplyAlpha})
   if(!turned)return cut
