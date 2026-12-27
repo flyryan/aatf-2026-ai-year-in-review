@@ -32,3 +32,17 @@ test('Who has to wait lets the picture go',()=>{
   some(()=>{n++;return 'wait'},0,()=>0);assert.equal(n,1)
   some(()=>{n++},0,()=>0);assert.equal(n,2)
 })
+test('late pictures never make the next ones late as well',()=>{
+  // A screen that shows sixty a second, nine seconds before the landing. A picture is shown at its next turn after all its work.
+  const each=1000/60,late=own=>{
+    let now=0,began=0,late=0
+    globalThis.document={body:{dataset:{}},timeline:{get currentTime(){return began}}}
+    try{for(let left=9,n=0;left>0;n++){
+      now=began+(n===20||n===21?18:own);some(()=>{now+=.3;return 'work'},left,()=>now)
+      const long=Math.ceil((now-began)/each)*each;if(n>21&&long>each*1.5)late++
+      began+=long;left-=long/1000
+    }}finally{delete globalThis.document}
+    return late
+  }
+  assert.equal(late(3),0);assert.equal(late(4),0)
+})

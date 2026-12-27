@@ -115,6 +115,9 @@ export interface LandingKit{
   film(seconds:number,w:number,h:number):HTMLCanvasElement
   // Nothing follows: the film ends on this page.
   readonly alone?:boolean
+  // Whether the film stands shortly before the landing. However long somebody has paused it there,
+  // what is ready stays ready.
+  soon?():boolean
 }
 export interface LandingFilm{
   // Built first is what second `t` shows.
@@ -124,6 +127,8 @@ export interface LandingFilm{
   // do. While the landing is on, it takes these steps itself.
   whole?(t:number):boolean
   step?(t:number):Step|undefined
+  // In how many seconds one sees what is left to do, once everything that is seen soon is there.
+  grace?(t:number):number|undefined
   resize(w:number,h:number):void
   frameAt(t:number,low:boolean):void
   // What a screen reader hears, on the landing's own clock.
