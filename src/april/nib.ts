@@ -56,11 +56,17 @@ export function pencilAt(t:number){
   const out=ease(at,gone,t)
   return {tip:[mix(from[0],212,out),mix(from[1],760,out)-19*Math.sin(Math.PI*Math.sqrt(out))] as Point,lift:ease(at,at+.22,t)}
 }
-// The painted arm: its size, the graphite tip and the foot of the forearm.
-export const pen={width:1100,height:1956,tip:[960,245],foot:[90,471]} as const
+// The painted arm: its size, the graphite tip, the lower end of the painting, and
+// the elbow, which bends between two rows of plain fur. His paw is as large on the
+// sheet as in the closing, so little more than a short forearm fits below it, and
+// his elbow points out to the left.
+export const pen={width:1070,height:1935,tip:[1061,111],foot:[291,841],elbow:{x:222,from:1040,to:1340}} as const
 export function penAt(t:number){
   const {tip:[x,y],lift}=pencilAt(t)
-  return {x,y,lift,size:.352*(1+.04*lift),turn:.03+.0004*(x-242)+.07*lift+.009*Math.sin(9*t)}
+  // He sits below the page. For the 6 he reaches up and his arm opens. The further
+  // down he writes, the more it folds, for his shoulder doesn't sink with his paw.
+  const bend=.06-.16*Math.tanh((y-95)/170)+.0003*(x-230)
+  return {x,y,lift,size:.356*(1+.04*lift),turn:.03+.0004*(x-242)+.0002*(y-105)+.07*lift+.009*Math.sin(9*t),bend}
 }
 export const factors=[
   {n:2,at:5.18,start:[209,145],end:[125,276],label:[131,197],color:'#b3311e'},

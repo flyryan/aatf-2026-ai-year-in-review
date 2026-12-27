@@ -44,7 +44,7 @@ The [May outline](../../research/outline/05.json) orders the twelve scenes. **So
 
 ## Artwork and music
 
-The [production record](usage.json) covers 41 Nano Banana 3 images generated through AATF’s OpenRouter account. It includes 17 studies, ten sets, five animated parts, one seat extension and eight retired images. The new desk continues below the original framing in both the compass and book shots. A blank machine lets the paper, ink and perforations feed together.
+The [production record](usage.json) covers 42 Nano Banana 3 images generated through AATF’s OpenRouter account. It includes 17 studies, ten sets, five animated parts, one seat extension, one repair and eight retired images. The new desk continues below the original framing in both the compass and book shots. A blank machine lets the paper, ink and perforations feed together. The repair is the printer's [bare roller](press-bare.webp). The browser draws the one sheet that comes up behind the front bar and rolls over it.
 
 [Divisors](paper.webp) · [Towel fold](fold.webp) · [Colossus 1](colossus.webp) · [Winter](winter.webp) · [Typing](typing.webp) · [Paws and keys](keys.webp) · [Compass](compass.webp) · [Pins](hinge.webp) · [Glasswing](return.webp) · [Business page](funding.webp) · [Bun](workflows.webp) · [Separate volumes](editions.webp) · [Newswire](wire.webp) · [Simulation](range.webp) · [Operating system](parallel.webp) · [Proofs](atlas.webp)
 

@@ -1,6 +1,6 @@
 import {emptied,guard} from './kept.ts'
 import {source} from './plates.ts'
-import {type C,type Point,ease,mix,paint,piece,pulse,safari,sheet,spot,tint} from './paint.ts'
+import {type C,type Point,ease,mix,paint,piece,safari,sheet,spot,tint,windowed} from './paint.ts'
 import {sat} from '../stage/math.ts'
 import {startTimes} from './terminals.ts'
 import {whole} from '../stage/whole.ts'
@@ -518,27 +518,31 @@ export function gesture(rest:Arm,to:Arm,k:(late:number)=>number,home:boolean):Ar
   }
 }
 
-// He counts the terminals with the beat. Each one lights as the finger comes to
-// it, and the last as the tip touches its edge.
+// He follows the terminals with his finger, held well back from the row. He reaches
+// out only once, and the last one lights as the tip touches its edge.
 const beats=startTimes.slice(1)
 export function counting(rest:Arm,t:number,tile:(i:number)=>Point):{arm:Arm,light:number}{
   if(t<7.35||t>11.95)return {arm:rest,light:0}
   const home=t>10.42
   const way=(late:number)=>home?1-ease(10.44,11.76,t-late):ease(7.44,8.17,t-late)
-  const step=(t:number)=>beats.slice(1).reduce((n,at)=>n+ease(at-.3,at-.02,t),1)
+  // How many of the terminals are on that light while his arm is up.
+  const on=beats.reduce((n,at)=>n+ease(at-.095,at+.084,t),0),last=beats[3]
+  // The aim glides along the row. A push with every beat looked like a tap on the
+  // fifth each time, because that is where the finger ends.
+  const touch=ease(last-.36,last-.04,t),n=1+2*ease(beats[0],last-.3,t)+touch
+  // Before he reaches out he draws back a little, and at the end he lets go before he sinks.
+  const back=windowed(t,last-.62,last-.38,last-.36,last-.1),off=ease(last+.2,last+.44,t)
   const to=(n:number)=>{
     const i=Math.min(3,Math.floor(n)),[x,y]=between(tile(i),tile(i+1),sat(n-i))
     // The further the terminal, the more the finger points over its middle.
     return [x,y-8-4.5*(4-n)] as Point
   }
-  // A short push with every beat, and he lets go of the last one.
-  const push=beats.slice(0,3).reduce((n,at)=>n+pulse(t,at+.02,.07),0)
-  const n=step(t+.04),touch=ease(3,4,n)
   // His shoulder rises with the arm.
   const shoulder=plus(rest.shoulder,[0,-(13+13*(1-ease(2,4,n)))*way(-.05)])
-  const point=pointing(shoulder,to(n),.8+.025*(n-1)+.025*push,touch,.055*(1-touch),to(4))
+  const length=.775-.023*(n-1)-.032*back
+  const point=pointing(shoulder,to(n),length,touch,.03*(1-touch),plus(to(4),[9*off,1.5*off]))
   // Every terminal that is on lights his paw a little more, and the last one,
   // right at the fingertip, the most.
-  const light=(.6+.07*step(t)+.12*ease(3.6,4,step(t))*(1-ease(10.4,10.9,t)))*way(.05)**1.5
+  const light=(.6+.07*on+.12*ease(3,4,on)*(1-ease(10.4,10.9,t)))*way(.05)**1.5
   return {arm:{...gesture(rest,point,way,home),shoulder},light:Math.min(1,light)}
 }

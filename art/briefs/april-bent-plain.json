@@ -1,0 +1,10 @@
+{
+  "prompt": "Use: one hand-inked 2D cel for an animated feature film. Reference 1 is the finished drawing of a cartoon skunk's left arm with a pencil, seen from above. Give back the SAME drawing, line for line: same sheet, same framing, same size, same outline, same paw, same pencil, same fur, same light.\n\nOne single change: the thin silver circuit traces near the elbow. The elbow in the middle of the drawing becomes plain dark fur, with no silver line on it or across it.\nOn the forearm, the two traces that run down toward the elbow end earlier, each in a small ring, well above the elbow.\nOn the upper arm, the leftmost trace starts lower, in a small ring, well below the elbow.\nAll other traces stay exactly where they are.\n\nBackground: true transparent alpha everywhere. No paper, no shadow, no glow, no text, no border.",
+  "refs": [
+    "masters/april-bent.png"
+  ],
+  "ratio": "3:4",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 1070
+}

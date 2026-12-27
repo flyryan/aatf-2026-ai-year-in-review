@@ -32,6 +32,31 @@ test('Skunky’s finger touches the fifth terminal as it lights, and aims at the
   assert.deepEqual(counting(rest,12,tile),{arm:rest,light:0})
 })
 
+test('He reaches for the row once, for the fifth terminal, and holds back for the others',()=>{
+  const rest=resting(0,0),edge=tile(4)[0],last=startTimes[4],gap=t=>tip(counting(rest,t,tile).arm)[0]-edge
+  // While the others light he only drifts: no pushes, and never near the row.
+  const held=[];for(let t=startTimes[1]+.1;t<last-.62;t+=1/60)held.push(gap(t))
+  assert.ok(Math.min(...held)>20,'too near '+Math.min(...held))
+  held.forEach((x,i)=>assert.ok(!i||Math.abs(x-held[i-1])<.35,'a push at '+i))
+  // Then he draws back a little, and comes on in one go.
+  const from=Math.max(gap(last-.38),gap(last-.36))
+  assert.ok(from>held.at(-1)+3&&from<held.at(-1)+10,'draws back '+(from-held.at(-1)))
+  for(let t=last-.34,before=gap(last-.36);t<last;t+=1/60){const x=gap(t);assert.ok(x<=before+.01,'draws back at '+t);before=x}
+  // The tip is there as the window starts to light, not before. It rests, then lets go sideways.
+  assert.ok(gap(last-.15)>1.5&&gap(last-.04)<.5)
+  for(let t=last;t<last+.2;t+=1/60)assert.ok(Math.abs(gap(t))<.5,'it leaves at '+t)
+  const at=t=>tip(counting(rest,t,tile).arm),[x,y]=at(last),[u,v]=at(last+.4)
+  assert.ok(u-x>5&&Math.abs(v-y)<u-x,'he slides down the edge')
+})
+
+test('His paw gets brighter when a terminal lights, and not before',()=>{
+  const rest=resting(0,0),light=t=>counting(rest,t,tile).light
+  for(const at of startTimes.slice(2)){
+    assert.ok(Math.abs(light(at-.1)-light(at-.3))<.005,'too early for '+at)
+    assert.ok(light(at+.09)>light(at-.1)+.05,'none for '+at)
+  }
+})
+
 test('His wrist stays straight while he points',()=>{
   const rest=resting(0,0)
   for(let t=8.4;t<10.4;t+=1/60)assert.ok(wrist(counting(rest,t,tile).arm)<.2,'at '+t)

@@ -9,18 +9,23 @@ const studies=['paper','ledger','fold','colossus','winter','typing','keys','comp
 const sets=['long-desk','workbench','portrait-bench','memphis','hall','print','empty-keys','typing-room','nightdesk','astronomy']
 const parts=['grasp','board','cheek','press-body','bell']
 const inserts=['typing-seat']
+// The printer's bare rollers. Only this part of the painting replaces the
+// paper that press-body still has on them. The film draws the one sheet.
+const repairs=['press-bare']
+const rollers='M555 735L640 690V597L1560 640V860L1462 915L560 845Z'
 // Retain the original receipts without shipping superseded artwork.
 const retired=['account','nib','viewer','joy','monitor','smile','study','teleprinter']
 const masters=[]
 for(const path of ['art/may','public/may'])await mkdir(path,{recursive:true})
-for(const slug of [...studies,...inserts,...sets,...parts,...retired]){
+for(const slug of [...studies,...inserts,...repairs,...sets,...parts,...retired]){
   const id='may-'+slug,file='working/masters/'+id
   const {name,model,provider,width,height,alpha,sha256,usage}=JSON.parse(await readFile(file+'.json','utf8'))
   const bytes=await readFile(file+'.png')
   if(name!==id||provider!=='OpenRouter'||model!=='google/gemini-nano-banana-3'||
      createHash('sha256').update(bytes).digest('hex')!==sha256)throw Error('Unrecognized master '+id)
   masters.push({name,model,provider,width,height,alpha,sha256,costUSD:usage.cost})
-  if(retired.includes(slug)||inserts.includes(slug))continue
+  if(repairs.includes(slug))await sharp(bytes).webp({quality:88,alphaQuality:100,effort:5}).toFile('art/may/'+slug+'.webp')
+  if(retired.includes(slug)||inserts.includes(slug)||repairs.includes(slug))continue
   const alias={'long-desk':'study','press-body':'teleprinter'}[slug]||slug
   const mock=studies.includes(slug),path=(mock?'art':'public')+'/may/'+alias+'.webp'
   if(mock){
@@ -33,6 +38,15 @@ for(const slug of [...studies,...inserts,...sets,...parts,...retired]){
     if(!alpha)throw Error('Expected a transparent cel for '+id)
     const {data,info}=await pipeline.raw().toBuffer({resolveWithObject:true})
     if(info.channels!==4)throw Error('Check alpha on '+id)
+    if(slug==='press-body'){
+      const bare=await sharp('working/masters/may-press-bare.png').ensureAlpha().raw().toBuffer()
+      const place=await sharp(Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="'+width+'" height="'+height+'"><path fill="#fff" d="'+rollers+'"/></svg>')).blur(3).ensureAlpha().raw().toBuffer()
+      if(bare.length!==data.length||place.length!==data.length)throw Error('The rollers do not fit the printer')
+      for(let i=0;i<data.length;i+=4){
+        const k=place[i+3]/255
+        if(k)for(let j=i;j<i+3;j++)data[j]=Math.round(data[j]*(1-k)+bare[j]*k)
+      }
+    }
     // Preserve the very light window reflections and the transparency
     // *inside* the glass. Only the exterior needs the silhouette pass.
     if(slug==='bell'){
