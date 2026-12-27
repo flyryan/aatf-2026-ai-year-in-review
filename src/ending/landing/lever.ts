@@ -19,12 +19,18 @@ export function levers(t:number){
   const lean=lever(t),i=lean<leans[1]?0:1,j=i+1,turns=(k:number)=>(lean-leans[k])*Math.PI/180
   return {leverBox:box,leverAt:[...foot,turns(i),turns(j)],leverPick:[i,j,ease(.35,.65,(lean-leans[i])/(leans[j]-leans[i]))]}
 }
+// Sixteen paintings share one sheet, side by side: the lever and its collar by lamp and by night, and their shadows. Where the
+// room is small the card reads a small copy of it, and the next one is in that: one saw a dark speck on the lamp's foot.
+// So much of its own square each one takes, from the left, from above, to the right, down; beyond that it is clear anyway.
+// The shader and the test take the same line.
+export const takes='vec4(column>2.5?.1:0.,row>1.5?.1:0.,1.,row<1.5&&column<2.5?.9:1.)'
 // Where it is, for whoever has to stay behind it. The part of his finger that hooks round the lever takes
 // `1.-inLever(seen(px()))` of itself: then one sees the room's own lever there, in the room's own light.
 export const leverShape=/* glsl */`
 uniform sampler2D lever1;uniform vec4 leverBox,leverAt;uniform vec3 leverPick;
 vec4 piece(vec2 p,float column,float row){
-  vec2 q=(p-leverBox.xy)/leverBox.zw,i=step(vec2(0.),q)*step(q,vec2(1.));
+  vec4 own=${takes};
+  vec2 q=(p-leverBox.xy)/leverBox.zw,i=step(own.xy,q)*step(q,own.zw);
   return look(lever1,(vec2(column,row)+clamp(q,.004,.996))/4.,leverBox.zw*4.)*i.x*i.y;
 }
 vec4 leaning(vec2 p,float turns,float column,float row){

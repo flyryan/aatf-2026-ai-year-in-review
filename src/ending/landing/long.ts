@@ -69,8 +69,9 @@ void main(){
   vec2 at=px(),p=seen(at),real=p,st;
   st=(p-world.xy)/world.zw;
   vec3 L=look(lit,st,world.zw).rgb,N=look(night,st,world.zw).rgb;
-  // The lever on the lamp's foot.
-  {vec2 far=abs(p-leverBox.xy-leverBox.zw*.5)-leverBox.zw*.5;if(max(far.x,far.y)<0.){L=withLever(L,p,0.);N=withLever(N,p,1.);}}
+  // The lever on the lamp's foot. Right at the end of an if the card can't tell how fine to read, and one saw a short upright
+  // line there. So the if ends a few pixels beside its square, where nothing is drawn any more.
+  {vec2 far=abs(p-leverBox.xy-leverBox.zw*.5)-leverBox.zw*.5;float out1=max(far.x,far.y);if(out1<12.){vec3 l=withLever(L,p,0.),n=withLever(N,p,1.);if(out1<0.){L=l;N=n;}}}
   // The window sill ends where the painting ends on the right. Beside it is only wall.
   if(p.x>world.x+world.z-.6&&p.y>402.&&p.y<480.){float v=smoothstep(402.,480.,p.y);vec2 over=vec2(.9995,(402.-world.y)/world.w),low=vec2(.9995,(480.-world.y)/world.w);
     L=mix(textureLod(lit,over,2.).rgb,textureLod(lit,low,2.).rgb,v);N=mix(textureLod(night,over,2.).rgb,textureLod(night,low,2.).rgb,v);}

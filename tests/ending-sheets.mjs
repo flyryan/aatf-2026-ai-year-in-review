@@ -14,10 +14,10 @@ const {stays,Nets,gutter}=await server.ssrLoadModule('/src/ending/landing/nets.t
 const of='public/ending/landing/',stays1=stays&&new Function('at','one','a','b','floor','return '+stays.replaceAll('&&',' && '))
 const head=name=>{const raw=gunzipSync(readFileSync(of+name+'.bin'));return JSON.parse(raw.subarray(4,4+raw.readUInt32LE(0)).toString())}
 // How opaque a sheet is without this one piece, and its small copies.
-async function without(name,[x,y,w,h]){
+async function without(name,[x,y,w,h],turned=false){
   const {data,info}=await sharp(of+name+'.webp').ensureAlpha().extractChannel(3).raw().toBuffer({resolveWithObject:true})
   const all=[{a:Float32Array.from(data),w:info.width,h:info.height}]
-  for(let j=y;j<y+h;j++)all[0].a.fill(0,j*info.width+x,j*info.width+x+w)
+  for(let j=0;j<info.height;j++)for(let i=0;i<info.width;i++)if((j>=y&&j<y+h&&i>=x&&i<x+w)!==turned)all[0].a[j*info.width+i]=0
   while(all.length<6){
     const {a,w,h}=all.at(-1),W=w>>1,H=h>>1,b=new Float32Array(W*H)
     for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=2*y*w+2*x;b[y*W+x]=(a[i]+a[i+1]+a[i+w]+a[i+w+1])/4}
@@ -73,4 +73,19 @@ test('the window over the painting never takes from the glass that lies below it
     assert(next<own||at-Math.floor(at)<1e-6,'copy '+copy+': '+(at-Math.floor(at)).toFixed(2)+' of the glass')
   }
   assert(until(0,rows,Math.min,n=>2**n)===.999,'where the room is large it is as it was')
+})
+
+test("the lamp's lever takes nothing of the painting beside it, and loses nothing of its own",async()=>{
+  const {takes}=await server.ssrLoadModule('/src/ending/landing/lever.ts'),{width,height}=await sharp(of+'lever.webp').metadata(),w=width/4,h=height/4
+  // The card can't tell how fine to read where an if ends, so that one ends beside the square, and takes nothing from there.
+  assert(readFileSync('src/ending/landing/long.ts','utf8').includes('if(out1<12.){vec3 l=withLever(L,p,0.),n=withLever(N,p,1.);if(out1<0.){L=l;N=n;}}'))
+  const all=(...v)=>v,part=takes?new Function('column','row','vec4','return '+takes):()=>[0,0,1,1];let foreign=0,lost=0
+  for(let row=0;row<4;row++)for(let column=0;column<4;column++){
+    const box=[column*w,row*h,w,h],[others,own]=[await without('lever',box),await without('lever',box,true)],[x0,y0,x1,y1]=part(column,row,all)
+    for(let copy=0;copy<5;copy++)for(let v=.004;v<=.997;v+=.031)for(let u=.004;u<=.997;u+=.031){
+      const at=[2**copy,(column+u)*w,(row+v)*h]
+      if(u<x0||u>x1||v<y0||v>y1)lost=Math.max(lost,read(own[copy],...at));else foreign=Math.max(foreign,read(others[copy],...at))
+    }
+  }
+  assert(foreign<2&&lost<2,'of the next one '+foreign.toFixed(1)+', of its own '+lost.toFixed(1)+' of 255')
 })
