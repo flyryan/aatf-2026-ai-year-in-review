@@ -5,7 +5,7 @@ import {start,landing,duration,ends,at,stations,type StationId} from './timing.t
 import type {LandingFilm,LandingKit,Make,MakeLanding,Station,Step} from './station.ts'
 import {loadCels} from '../overture/stream.ts'
 import {Credits,type Visit} from './credits.ts'
-import {begin,some} from './steps.ts'
+import {ahead,begin,some} from './steps.ts'
 import {Surely} from './surely.ts'
 import {afresh,again,emptied,redraw,waiting} from '../overture/kept.ts'
 import './sheet.css'
@@ -148,7 +148,7 @@ export class Ending{
     if(t<0||this.within)this.december.prepareNext(time)
     this.within=t<0
     if(master)return
-    if(t<-begin){this.release();return}
+    if(t<-ahead()){this.release();return}
     // Behind the landing it rests. Whoever has jumped there would wait again for the credits
     // while the landing's files, twelve megabytes, take the whole line.
     const past=t>=this.lands
