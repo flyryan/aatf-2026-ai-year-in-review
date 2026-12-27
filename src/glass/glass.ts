@@ -51,8 +51,9 @@ export class Glass{
   // A picture goes to the card in strips, one for each step, while the film
   // before is still playing. Its colours arrive multiplied by its opacity:
   // Safari unpacks the whole file again for every strip that shouldn't be.
-  *send(image:HTMLImageElement|ImageData,repeat=false):Generator<Step,Texture>{
-    const gl=this.gl,data='data' in image?image:undefined,[w,h]='data' in image?[image.width,image.height]:[image.naturalWidth,image.naturalHeight]
+  // Those of a canvas are so already: its strips go straight there, and nobody reads it back.
+  *send(image:HTMLImageElement|HTMLCanvasElement|ImageData,repeat=false):Generator<Step,Texture>{
+    const gl=this.gl,data='data' in image?image:undefined,canvas='getContext' in image?image:undefined,[w,h]='naturalWidth' in image?[image.naturalWidth,image.naturalHeight]:[image.width,image.height]
     const texture=gl.createTexture()!,rows=Math.max(8,Math.floor(180000/w)),wrap=repeat?gl.REPEAT:gl.CLAMP_TO_EDGE
     const bind=()=>{
       gl.bindTexture(gl.TEXTURE_2D,texture)
@@ -66,7 +67,7 @@ export class Glass{
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,wrap);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,wrap)
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR)
     yield 'work'
-    if(!data){const from=all=yield* whole(image as HTMLImageElement);cuts=strips(h,rows,(y,n)=>createImageBitmap(from,0,y,w,n))}
+    if(!data){const from=canvas??(all=yield* whole(image as HTMLImageElement));cuts=strips(h,rows,(y,n)=>createImageBitmap(from,0,y,w,n))}
     for(let y=0;y<h;y+=rows){
       const n=Math.min(rows,h-y)
       if(cuts){

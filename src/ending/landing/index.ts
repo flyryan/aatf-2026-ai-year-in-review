@@ -239,7 +239,7 @@ class Film implements LandingFilm{
     this.cast.draw(w,h,21.6,at,false,0,limbs(21.6,false),this.long.at);yield 'wait'
   }
   // What is printed for upright or wide only. Whoever turns the phone meanwhile gets the other one too.
-  private *fit():Generator<Step>{
+  private *fit(atOnce=false):Generator<Step>{
     for(let phone=this.upright;phone!==this.phone;phone=this.upright){
       this.phone=phone
       yield* this.page.bind(phone)
@@ -248,7 +248,7 @@ class Film implements LandingFilm{
       yield* prepareDots(phone);yield* prepareWax(phone)
       prepareLeft(this.art,phone);yield 'work'
       yield* this.rake.prepare(phone)
-      yield* this.lying.bind(this.page,phone,c=>this.left(c,phone))
+      yield* this.lying.bind(this.page,phone,c=>this.left(c,phone),atOnce)
     }
   }
   private get upright(){return upright(this.kit.canvas.width,this.kit.canvas.height)}
@@ -256,7 +256,7 @@ class Film implements LandingFilm{
     if(this.kit.canvas.width!==w)this.kit.canvas.width=w
     if(this.kit.canvas.height!==h)this.kit.canvas.height=h
     this.inside?.resize(this.c,w,h)
-    if(this.ready)now(this.fit())
+    if(this.ready)now(this.fit(true))
   }
   frameAt(t:number,low:boolean){
     this.last=t

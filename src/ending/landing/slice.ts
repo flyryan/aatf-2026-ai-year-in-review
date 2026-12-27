@@ -18,10 +18,14 @@ export function *pixels(c:C):Generator<Step,Uint8ClampedArray>{
   yield 'work'
   return data
 }
-// For whoever can't wait: all of it at once.
+// For whoever can't wait: all of it at once. What needs a turn of the browser never comes here,
+// and would hold up the page for good.
 export function now<T>(steps:Generator<Step,T>):T{
   let s=steps.next()
-  while(!s.done)s=steps.next()
+  for(let waits=0;!s.done;s=steps.next()){
+    waits=s.value==='wait'?waits+1:0
+    if(waits>99){steps.return(undefined as T);throw Error('Waits for the browser, all at once')}
+  }
   return s.value
 }
 // A sheet whose pixels are read back. It never goes to the graphics card.
