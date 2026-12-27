@@ -1,9 +1,9 @@
 import {start,landing,at,stations,ends,type Ends,length} from './timing.ts'
-import {fetched,scene,settle,streaming} from '../overture/stream.ts'
+import {busy,fetched,scene,settle,streaming} from '../overture/stream.ts'
 import {hurry} from '../overture/rate.ts'
 import {rewind} from '../previously/timeline.ts'
 import times from '../previously/times.json' with {type:'json'}
-import {length as december} from '../december/timing.ts'
+import {length as december,start as decembers,at as news} from '../december/timing.ts'
 import type {December} from '../december/reel.ts'
 import type {Ending} from './reel.ts'
 
@@ -55,6 +55,14 @@ function decide(there:boolean){
 export const deciding=!kind||graphics()?decide(true):back(graphics,250,linked(location.hash)>=start+lead?40:4).then(decide)
 // The last minutes. From here on, and never before, the rest is on its way.
 const near=75
+// Running the script and putting on its styles keeps the page busy, each for about two pictures on
+// an iPad and longer after a long play. 75 s before the ending that was in the middle of Claude's
+// film. While the researcher looks at her last answer next to nothing moves for a fifth of a second
+// (a quarter of 1 in 255 on average at most, on every shape of screen). So both happen there if
+// they have come by then. Everything else waits as before, and so does whoever wasn't there then.
+export const calm=[decembers+news.oversight+6.25,decembers+news.oversight+6.45] as const
+// They are asked for this long before, but never while something of the film itself is on its way.
+const errand=20
 
 type Attach=typeof import('./attach.ts')
 let attached:Promise<Attach>|undefined,tries=0
@@ -67,10 +75,27 @@ let dressed:Promise<void>|undefined
 // The script and its styles come first and count afterwards, so that whoever presses while the film
 // waits can have them asked for again.
 const waiting=()=>document.getElementById('screen')?.getAttribute('aria-busy')==='true'
+const dress=(style:string,here=false)=>dressed??=(here?sheet(style):fetched(style,waiting).then(()=>sheet(style))).catch(e=>{dressed=undefined;throw e})
+// Both on their way to that moment.
+let early:'come'|'here'|'run'|undefined
+function run(t:number){
+  const [from,to]=calm,name=import.meta.env.VITE_ENDING_APART&&!attached&&!tries&&tag('film-ending'),style=tag('film-ending-style')
+  if(!name||early==='run'||t<from-errand*hurry()||t>=to)return
+  const script=new URL(name,location.href).href
+  if(!early){
+    if(busy())return
+    early='come'
+    Promise.all([script,...style?[style]:[]].map(url=>fetched(url,waiting))).then(()=>{early='here'},()=>{/* They are asked for again when they are needed. */})
+  }else if(early==='here'&&t>=from){
+    early='run'
+    // Nothing of them is used yet. What breaks here breaks again below, and is told there.
+    import(/* @vite-ignore */ script).then(()=>{if(style)return dress(style,true)}).catch(()=>{})
+  }
+}
 const apart=(url:string)=>fetched(url,waiting).then(()=>import(/* @vite-ignore */ url) as Promise<Attach>)
 function fetchRest(){
   const style=tag('film-ending-style')
-  if(style)dressed??=fetched(style,waiting).then(()=>sheet(style)).catch(e=>{dressed=undefined;throw e})
+  if(style)dress(style)
   // A module that failed stays failed at its address. A new visit asks anew.
   const script=tries?'?retry='+tries:''
   return attached??=Promise.all([import.meta.env.VITE_ENDING_LEFT_OUT?Promise.reject(Error('This film ends with December')):import.meta.env.VITE_ENDING_APART
@@ -138,6 +163,7 @@ export function joined(screen:HTMLCanvasElement,first:December){
     resize(w:number,h:number){size=[w,h];(ending??first).resize(w,h)},
     prepare(){first.prepare()},
     prepareNext(t:number){
+      if(!making)run(t)
       if(!making&&t>start-near*hurry()&&performance.now()>again)open().catch(e=>{again=performance.now()+8000;console.error('The ending',e)})
       ;(ending??first).prepareNext(t)
     },
