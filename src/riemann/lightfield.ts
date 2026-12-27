@@ -6,6 +6,7 @@ import {type Stars,lattice,tracing,fileCount,windowRadius} from './tracery.ts'
 import {finish} from '../overture/steps.ts'
 import {again,emptied} from '../overture/kept.ts'
 import {LightCard,most,plenty,reach,square} from './lightcard.ts'
+import {shafts} from './shafts.ts'
 
 export function aisle(v:View,t:number){
   const {w,h,portrait:p}=v
@@ -76,6 +77,11 @@ function emit(dest:Uint32Array,index:number,amount:number,warm:number){
   const yellow=amount*warm|0
   dest[index]+=((yellow<<16)+((amount|0)-yellow))
 }
+// The lights are added up on a sheet that is never larger than this.
+function plane(v:View){
+  const q=Math.min(Math.max(.82,v.q),1600/Math.max(v.w,v.h),960/Math.min(v.w,v.h))
+  return {q,w:Math.round(v.w*q),h:Math.round(v.h*q)}
+}
 export class Lights{
   private stars?:Stars
   private swing?:Float64Array
@@ -123,12 +129,18 @@ export class Lights{
     return swing
   }
   dispose(){this.clear();this.stars=this.swing=this.imprint=undefined}
+  // The shafts of the rose window, by the same card. They stay until the window is passed, which
+  // is after the lights.
+  shafts(c:C,v:View,x:number,y:number,r:number,t:number,brightness:number,tilt:number){
+    if(brightness<.001)return
+    if(this.card?.ready&&!this.card.lost)this.card.shafts(c,plane(v),v,x,y,r,t,brightness,tilt)
+    else shafts(c,x,y,r,t,brightness,tilt)
+  }
   draw(c:C,v:View,t:number,cam:Aisle){
     if(t<=72.22||t>98.17)return
     this.prepare()
     const {reveal,outbound,inbound}=waves(t)
-    const q=Math.min(Math.max(.82,v.q),1600/Math.max(v.w,v.h),960/Math.min(v.w,v.h))
-    const w=Math.round(v.w*q),h=Math.round(v.h*q)
+    const {q,w,h}=plane(v)
     const {full,half,small,mist}=this.sheets?.w===w&&this.sheets?.h===h?this.sheets:this.sheets=sheets(w,h)
     const exposure=.87+.24*ease(77,81,t)
     const arrival=windowed(t,72.22,73.1,97.63,98.17)

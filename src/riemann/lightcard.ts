@@ -4,6 +4,7 @@ import {cardless} from '../overture/near.ts'
 import {type View,corners,lamp} from './light.ts'
 import {type Stars,fileCount} from './tracery.ts'
 import type {Aisle} from './lightfield.ts'
+import {hues,lining,rays,shaftCount,start} from './shafts.ts'
 
 // The lights of lightfield.ts by the graphics card. It works out where each of them is and how
 // bright, exactly as the code there does, and adds up their whole numbers. What comes out is the
@@ -120,6 +121,27 @@ void main(){
   if(star)color=vec4(255,252,218,255)/255.*covered()*level;
   else color=texture(halos,vec2((uv.x*.5+.5+gold)*.5,uv.y*.5+.5))*level;
 }`
+// The shafts of the rose window: of each a wedge, then the line along its middle, one over the
+// other as shafts.ts lays them, each with an edge softened over one pixel. Beyond the reach there
+// is no light, so they end there.
+const shaftVertex=head+/* glsl */`
+in vec4 at;in vec2 own;uniform vec4 seat;uniform vec2 canvas;out vec2 along;flat out vec2 side;flat out float level;
+void main(){
+  bool line=gl_VertexID>5;int n=gl_VertexID%6;
+  float r=seat.z,first=line?0.:r*${start},x=n==1||n==2||n==4?r:first,wide=line?own.y*seat.w*.5:own.x*(r-first);
+  along=vec2(x,(n==2||n==4||n==5?1.:-1.)*(line?wide+1.:own.x*(x-first)+1.));
+  side=line?vec2(0,wide):vec2(own.x,-own.x*first);level=line?at.z*${lining}:at.z;
+  vec2 p=(seat.xy+vec2(along.x*at.x-along.y*at.y,along.x*at.y+along.y*at.x))/canvas;
+  gl_Position=vec4(p.x*2.-1.,1.-p.y*2.,0,1);
+}`
+const shaftFragment=head+/* glsl */`
+in vec2 along;flat in vec2 side;flat in float level;uniform vec4 seat;out vec4 color;
+const vec4 hues[${hues.length}]=vec4[](${hues.map(h=>`vec4(${[1,3,5,7].map(i=>(parseInt(h.slice(i,i+2),16)/255).toFixed(6))})`)});
+void main(){
+  float wide=side.x*along.x+side.y,u=clamp(along.x/seat.z,0.,1.)*${real(hues.length-1)};int i=min(${hues.length-2},int(u));
+  vec4 hue=mix(hues[i],hues[i+1],u-float(i));
+  color=vec4(hue.rgb,1)*(hue.a*level*clamp(min(along.y+.5,wide)-max(along.y-.5,-wide),0.,1.));
+}`
 // How wide the star is on either side at each height, from its middle to its tip.
 const heights=256
 export function widths(){
@@ -141,6 +163,10 @@ export class LightCard{
   private strips!:Program
   private print!:Program
   private shine!:Program
+  private shaft!:Program
+  private round!:WebGLVertexArrayObject
+  private turns!:WebGLBuffer
+  private readonly numbers=new Float32Array(6*shaftCount)
   private all!:WebGLVertexArrayObject
   private few!:WebGLVertexArrayObject
   private none!:WebGLVertexArrayObject
@@ -166,7 +192,7 @@ export class LightCard{
   // A pause wherever the browser or the card has something to do.
   *build({xyz,seed,heat,order}:Stars):Generator<void>{
     const {gl}=this,later=gl.getExtension('KHR_parallel_shader_compile'),made:Program[]=[]
-    for(const [vertex,fragment] of [[scatterVertex,scatterFragment],[flat_,squares],[flat_,strips],[flat_,print],[shineVertex,shineFragment]]){
+    for(const [vertex,fragment] of [[scatterVertex,scatterFragment],[flat_,squares],[flat_,strips],[flat_,print],[shineVertex,shineFragment],[shaftVertex,shaftFragment]]){
       const program=gl.createProgram()
       for(const [kind,text] of [[gl.VERTEX_SHADER,vertex],[gl.FRAGMENT_SHADER,fragment]] as const){
         const s=gl.createShader(kind)!;gl.shaderSource(s,text);gl.compileShader(s);gl.attachShader(program,s)
@@ -199,6 +225,10 @@ export class LightCard{
     const shine=list(i=>seed[i]>.9948);this.shining=shine.length
     this.all=give(lay(fileCount,k=>k),0);yield
     this.few=give(lay(shine.length,k=>shine[k]),1);this.none=gl.createVertexArray()!
+    this.round=gl.createVertexArray()!;this.turns=gl.createBuffer()!
+    gl.bindVertexArray(this.round);gl.bindBuffer(gl.ARRAY_BUFFER,this.turns);gl.bufferData(gl.ARRAY_BUFFER,this.numbers,gl.DYNAMIC_DRAW)
+    for(const k of [0,1]){gl.enableVertexAttribArray(k);gl.vertexAttribPointer(k,k?2:4,gl.FLOAT,false,24,16*k);gl.vertexAttribDivisor(k,1)}
+    gl.bindVertexArray(null)
     const both=sheet(512,256);both.drawImage(lamp('cyan'),0,0);both.drawImage(lamp('gold'),256,0)
     const picture=(c:C)=>{
       const t=gl.createTexture()!;gl.bindTexture(gl.TEXTURE_2D,t)
@@ -219,7 +249,7 @@ export class LightCard{
         return
       }
     }
-    [this.scatter,this.squares,this.strips,this.print,this.shine]=made
+    [this.scatter,this.squares,this.strips,this.print,this.shine,this.shaft]=made
     this.ready=true
   }
   private resize(w:number,h:number){
@@ -236,11 +266,15 @@ export class LightCard{
     const columns=Math.ceil(w/square)+2,rows=Math.ceil(h/square)+2
     this.sums=make(this.sums,'sums',w,h);this.grid=make(this.grid,'grid',columns,rows);this.held=make(this.held,'held',columns,rows)
   }
+  // The canvas has room for the sheet of the lights, and for the whole picture.
+  private fit(w:number,h:number,v:View){
+    const {canvas}=this,wide=Math.round(v.w*v.q),high=Math.round(v.h*v.q),W=Math.max(w,wide),H=Math.max(h,high)
+    if(canvas.width!==W||canvas.height!==H){canvas.width=W;canvas.height=H}
+    return {wide,high,H}
+  }
   // Draws the lights on `full` and what shines of them on `c`.
   draw(c:C,full:C,v:View,q:number,cam:Aisle,m:Moment){
-    const {gl,canvas}=this,{width:w,height:h}=full.canvas,wide=Math.round(v.w*v.q),high=Math.round(v.h*v.q)
-    const W=Math.max(w,wide),H=Math.max(h,high)
-    if(canvas.width!==W||canvas.height!==H){canvas.width=W;canvas.height=H}
+    const {gl,canvas}=this,{width:w,height:h}=full.canvas,{wide,high,H}=this.fit(w,h,v)
     this.resize(w,h)
     const use=({program,at}:Program,textures:Record<string,WebGLTexture>={})=>{
       gl.useProgram(program)
@@ -271,6 +305,24 @@ export class LightCard{
     gl.disable(gl.BLEND);gl.bindVertexArray(this.none)
     to(null,0,H-h,w,h);gl.uniform1i(use(this.print,{sums:this.sums,held:this.held})('foot'),H-h);gl.drawArrays(gl.TRIANGLES,0,3);gl.bindVertexArray(null)
     full.drawImage(canvas,0,0,w,h,0,0,w,h)
+  }
+  // All shafts on black, and that over `c` in one go. Light over light comes out the same in any order.
+  shafts(c:C,{w,h}:{w:number,h:number},v:View,x:number,y:number,r:number,t:number,brightness:number,tilt:number){
+    const {gl,canvas,numbers}=this,{wide,high,H}=this.fit(w,h,v)
+    let n=0
+    for(const {angle,half,tip,strength,width} of rays(t,brightness)){
+      numbers[n++]=Math.cos(angle+tilt);numbers[n++]=Math.sin(angle+tilt);numbers[n++]=strength;numbers[n++]=0
+      numbers[n++]=half/(tip-start);numbers[n++]=width
+    }
+    gl.bindBuffer(gl.ARRAY_BUFFER,this.turns);gl.bufferSubData(gl.ARRAY_BUFFER,0,numbers)
+    gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,H-high,wide,high)
+    gl.disable(gl.DEPTH_TEST);gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT)
+    gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_COLOR)
+    const {program,at}=this.shaft
+    gl.useProgram(program);gl.uniform4f(at('seat'),x*v.q,y*v.q,r*v.q,v.q);gl.uniform2f(at('canvas'),wide,high)
+    gl.bindVertexArray(this.round);gl.drawArraysInstanced(gl.TRIANGLES,0,12,shaftCount)
+    gl.bindVertexArray(null);gl.disable(gl.BLEND)
+    c.save();c.globalCompositeOperation='screen';c.drawImage(canvas,0,0,wide,high,0,0,v.w,v.h);c.restore()
   }
   dispose(){this.gl.getExtension('WEBGL_lose_context')?.loseContext();this.canvas.width=this.canvas.height=1}
 }
