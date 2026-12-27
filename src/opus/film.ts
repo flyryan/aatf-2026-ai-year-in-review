@@ -1,4 +1,4 @@
-import {type C,ease} from '../overture/paint.ts'
+import {type C,ease,safari} from '../overture/paint.ts'
 import {duration,prelude,at} from './cues.ts'
 import {type Art,bitmap} from './art.ts'
 import {fibres} from './paper.ts'
@@ -147,12 +147,27 @@ export class Opus{
       if(i<60)this.decoded(6+i*.05)
       yield
     }
+    // Safari would unpack these two inside the first of the pictures below.
+    if(safari)for(const k of ['torso','cheek'])this.art[k]?.decode().catch(()=>{})
     for(const b of [2,10,13,20,28,37,43,50,58,70,86,99,107,122,132,138]){
-      for(let i=0;i<5;i++)yield
+      for(let i=0;i<3;i++)yield
       // The last of them shows the station. Its painting comes in pieces, too, once its art is there.
       if(b===138)for(let i=0;i<60&&stage.arrival?.wanting;i++){stage.arrival.ahead(stage.renderer);yield}
-      this.draw(at(b),false)
+      yield* this.rehearse(at(b))
     }
+  }
+  // The same as draw(), in three pictures of the film: the studio is painted, goes over to the
+  // graphics card, and is drawn with the town in front of it. In one go, Safari on an iPad stood
+  // still for three pictures. A frame that is asked for in between paints the studio anew, so
+  // whatever is on the plate then goes over once more.
+  private *rehearse(t:number):Generator<void>{
+    const seen=this.paint(t,false),{stage}=seen
+    if(stage&&!this.lost){
+      if(!seen.full){this.empty=false;yield;if(this.lost)return;stage.plate.needsUpdate=true;stage.renderer.initTexture(stage.plate)}
+      yield
+      if(this.lost)return
+    }
+    this.show(seen)
   }
   frameAt(t:number,low=false){
     t=Math.min(duration+this.tail,Math.max(-prelude,t))
@@ -160,7 +175,16 @@ export class Opus{
     this.draw(t,low)
   }
   private draw(t:number,low:boolean){
-    const {c,stage}=this,{width:w,height:h}=this.canvas,b=low?card(t/at(1)):t/at(1)
+    const seen=this.paint(t,low),{stage,full,dark}=seen
+    if(stage){
+      if(!full&&(dark<1||!this.empty))stage.plate.needsUpdate=true
+      this.empty=dark>=1
+    }
+    this.show(seen)
+  }
+  // Everything behind the paper, on its plate.
+  private paint(t:number,low:boolean){
+    const {stage}=this,{width:w,height:h}=this.canvas,b=low?card(t/at(1)):t/at(1)
     const paper=stage&&!this.lost,{view:v,frame,shot}=moment(b,w/h,!!paper)
     Object.assign(v,this.view)
     if(paper){stage.ready();stage.pose(b,low)}
@@ -171,14 +195,15 @@ export class Opus{
       l.plain=next.plain;l.aperture*=k;l.widest*=k;l.bloom*=k;l.edge*=k;l.reach*=next.soft
     }
     const dark=studio(this.behind,this.art,b,{view:v,frame,shot},low,!!paper,next?.full,t,h/w)
+    return {t,low,b,v,shot,dark,full:!!next?.full,stage:paper?stage:undefined}
+  }
+  // The town in front of it, and the words.
+  private show({t,low,b,v,shot,stage}:ReturnType<Opus['paint']>){
+    const {c}=this,{width:w,height:h}=this.canvas
     c.imageSmoothingQuality='high'
-    if(paper){
-      if(!next?.full&&(dark<1||!this.empty))stage.plate.needsUpdate=true
-      this.empty=dark>=1
-      c.drawImage(stage.render(v,Math.round(t*60)),0,0,w,h)
-    }else c.drawImage(this.plate,0,0,w,h)
-    spoken(c,b,low,!!paper)
-    byline(c,t,shot.id==='hill'&&!!paper&&!low)
+    c.drawImage(stage?stage.render(v,Math.round(t*60)):this.plate,0,0,w,h)
+    spoken(c,b,low,!!stage)
+    byline(c,t,shot.id==='hill'&&!!stage&&!low)
   }
   dispose(){
     this.decoded?.(-1)
