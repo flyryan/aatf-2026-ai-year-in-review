@@ -167,7 +167,13 @@ class Film implements LandingFilm{
     a.stock.decode().catch(()=>{}).then(()=>{paper=true})
     try{yield* print.open([a.crest]);while(!paper)yield 'wait';yield* this.fit()}finally{print.close()}
     yield* this.lying.prepare(a.desk)
-    this.inside.cutOut();yield 'work'
+    // May's monitor is cut out of a large painting, unpacked away from the page first.
+    // If that fails, it is cut out of the file, and the film waits for it.
+    const near=new Unpacked()
+    try{
+      try{yield* near.open([a.near])}catch{}
+      this.inside.cutOut();yield 'work'
+    }finally{near.close()}
     for(const name of ['rake','early','paper','bent','lying',...this.leaf.programs,...this.paws.programs,...this.shade.programs,...this.window.programs,...this.long.programs,...this.him.programs,...this.cast.programs])while(!(name==='bent'?this.tubes:this.glass).ready(name))yield 'wait'
     yield* this.unpacked.open(this.plates())
     const supply=this.supply=new Supply([...this.long.goods(a),...this.him.goods(a),...this.window.goods(a),...this.paws.goods(a)],exact)

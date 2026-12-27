@@ -584,3 +584,24 @@ test('a painting that breaks off '+name+' while it is unpacked: the paused pictu
     assert.deepEqual(shown,[times===1]);assert.equal(tries,times===1?2:3)
   }finally{console.error=said;f.dispose()}
 })
+for(const fails of [false,true])
+test("May's monitor is cut out of its painting "+(fails?'as before when that can’t be unpacked':'once that is unpacked, and the painting is let go'),async()=>{
+  const {make,picture}=await drawnScene(),canvas=forever(new Canvas(...wide)),news=forever(new Canvas(1600,900)),was=globalThis.createImageBitmap
+  const f=make({canvas,picture,film:()=>news,alone:false});f.resize(...wide)
+  let tries=0,room;const open=new Set(),cuts=[]
+  globalThis.createImageBitmap=async(im,...how)=>{
+    if(im!==f.art.near||room?.monitor)return was(im,...how)
+    tries++;if(fails)throw Error('not unpacked')
+    const b=await was(im,...how),{close}=b;open.add(b)
+    b.close=()=>{open.delete(b);close.call(b)}
+    return b
+  }
+  try{
+    for(const step of f.prepare(24)){
+      if(f.inside&&!room){room=f.inside;const {cutOut}=room;room.cutOut=function(){cuts.push(open.size);return cutOut.call(this)}}
+      if(cuts.length===1&&room.monitor&&step!=='work')assert.equal(open.size,0)
+      if(step==='wait')await rest()
+    }
+    assert(f.ready);assert(room.monitor);assert(tries>0);assert.deepEqual(cuts,[fails?0:1]);assert.equal(open.size,0)
+  }finally{globalThis.createImageBitmap=was;f.dispose()}
+})
