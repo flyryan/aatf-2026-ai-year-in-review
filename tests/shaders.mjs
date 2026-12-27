@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {Group,Mesh,PerspectiveCamera,Scene,ShaderMaterial,PlaneGeometry,Vector3} from 'three'
+import {Group,Mesh,PerspectiveCamera,Scene,ShaderMaterial,PlaneGeometry,Vector3,Vector4} from 'three'
 import {compile,proof,slowly} from '../src/overture/shaders.ts'
 import {Optics} from '../src/september/optics.ts'
 import {Riverside} from '../src/september/riverside.ts'
@@ -150,7 +150,7 @@ test('Only in an upright picture, and only close by, the Thames glints less',()=
   }
   const said=[],river={renderer:{domElement:{},setSize(){},setRenderTarget(){},render(){said.push(river.values.upright.value)}},
     camera:new PerspectiveCamera(),mirror:{setSize(){}},bridge:new Group(),paper:new Group(),
-    values:Object.fromEntries(['elapsed','upright','reflection','reversed'].map(n=>[n,{value:0}]).concat([['paper',{value:new Vector3()}]]))}
+    values:Object.fromEntries(['elapsed','upright','reflection','reversed'].map(n=>[n,{value:0}]).concat([['paper',{value:new Vector3()}],['step4',{value:new Vector4()}]]))}
   for(const [w,h] of [[720,1280],[1280,720]])Riverside.prototype.render.call(river,w,h,40)
   assert.deepEqual(said,[1,1,0,0])
 })

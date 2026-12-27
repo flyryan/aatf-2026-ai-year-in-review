@@ -49,7 +49,7 @@ export class September{
     // After a stop it would go on without WebGL. It is built anew instead.
     emptied(me=>{me.forget();me.second=undefined},this)
     const p=previous.character
-    const water=[a.river,a.wharf,a.belfry],flight=[...water,a.whale,a.updraft],clouds=[a.updraft,a.sorting]
+    const water=[a.river,a.tide,a.wharf,a.belfry],flight=[...water,a.whale,a.updraft],clouds=[a.updraft,a.sorting]
     const actor=[a.witness,a.portrait,a.coat,a.paw]
     const entries=[[...water,a.balustrade],flight,clouds,[a.board,a.plaster],[a.folio],
       [a.stack,a.dome,a.emissary,p.head,p.tail,p.torso,p.arm,p.studio,p['studio-phone'],p.desk,p.stock,p.crest,p.trendai],

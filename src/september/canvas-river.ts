@@ -7,6 +7,7 @@ import {bascule,type Panel} from './bascule.ts'
 import {cameraAt,dart,reflected} from './crossing.ts'
 import type {Vec} from './camera.ts'
 import type {Art} from './art.ts'
+import {layout,meets} from './tide.ts'
 
 type Surface={p:Vec[],panel:Panel,depth:number}
 const near=.22
@@ -68,21 +69,34 @@ export class CanvasRiver{
   private panels=bascule().filter(f=>!f.fine||f.p[0][1]>25)
   private mirror?:C
   private sky?:HTMLCanvasElement
+  private water?:HTMLCanvasElement
 
-  private skyline(image:HTMLImageElement){
-    if(!this.sky){
-      const w=image.naturalWidth,h=image.naturalHeight,s=sheet(w,h)
-      s.drawImage(source(image),0,0,w,h)
-      s.globalCompositeOperation='destination-in'
-      for(const [x,y] of [[w,0],[0,h]]){
-        const fade=s.createLinearGradient(0,0,x,y)
-        fade.addColorStop(0,'#0000');fade.addColorStop(.14,'#000')
-        fade.addColorStop(.86,'#000');fade.addColorStop(1,'#0000')
-        s.fillStyle=fade;s.fillRect(0,0,w,h)
+  // The painted city, with the water around its quays and hulls taken from the tide, and the
+  // mirrored city below it. Their edges fade into the plain sky.
+  private skyline(image:HTMLImageElement,tide:HTMLImageElement){
+    if(!this.sky||!this.water){
+      const {width:w,height:h,top,shore,guard,mirror}=layout,from=shore+guard,s=sheet(w,h),below=sheet(w,mirror),band=sheet(w,shore)
+      const fade=(c:C,across:number,down:number,first:number)=>{
+        const g=c.createLinearGradient(0,0,across,down)
+        g.addColorStop(0,first?'#0000':'#000');g.addColorStop(.14,'#000')
+        g.addColorStop(.86,'#000');g.addColorStop(1,'#0000')
+        c.globalCompositeOperation='destination-in';c.fillStyle=g;c.fillRect(0,0,w,c.canvas.height)
       }
-      this.sky=s.canvas
+      const im=source(tide)
+      s.drawImage(source(image),0,0,w,h)
+      band.drawImage(im,0,0,w,shore,0,0,w,shore)
+      const wet=band.getImageData(0,0,w,shore).data
+      band.drawImage(im,0,from,w,shore,0,0,w,shore)
+      const pixels=band.getImageData(0,0,w,shore)
+      for(let i=0;i<wet.length;i+=4)pixels.data[i+3]=wet[i]
+      band.putImageData(pixels,0,0)
+      s.drawImage(band.canvas,0,top)
+      fade(s,w,0,1);fade(s,0,h,1)
+      below.drawImage(im,0,from,w,mirror,0,0,w,mirror)
+      fade(below,w,0,1);fade(below,0,mirror,0)
+      this.sky=s.canvas;this.water=below.canvas
     }
-    return this.sky
+    return [this.sky,this.water] as const
   }
 
   render(c:C,w:number,h:number,t:number,art:Art){
@@ -94,7 +108,7 @@ export class CanvasRiver{
         cy*d-focus*(m[1]*x+m[5]*y+m[9]*z+m[13]),d]
     }
 
-    const background=this.skyline(art.river)
+    const [background,below]=this.skyline(art.river,art.tide)
     function distance(ctx:C,sign:number){
       const point=(u:number,v:number)=>screen(project((u-.558)*1760,(.6995-v)*990*sign,-1075))
       const [x,y]=point(.558,.6995),[dx,dy]=point(.658,.6995),[vx,vy]=point(.558,.7995)
@@ -104,7 +118,17 @@ export class CanvasRiver{
       ctx.fillRect(-12,-12,24,24)
       ctx.drawImage(background,-.558,-.6995,1,1)
       ctx.restore()
-      const [sun,lift]=point(.649,.495)
+      if(sign<0){
+        // Each thing is mirrored at its own waterline already. This lies the right way up, and
+        // by the same lens as the city, so that it hangs straight below it.
+        const place=(u:number,v:number)=>screen(project((u-.558)*1760,(.6995-v)*990,-1075))
+        const [x,y]=place(.558,.6995),[dx,dy]=place(.658,.6995),[vx,vy]=place(.558,.7995)
+        ctx.save()
+        ctx.transform((dx-x)/.1,(dy-y)/.1,(vx-x)/.1,(vy-y)/.1,x,y)
+        ctx.drawImage(below,-.558,layout.top/layout.height-.6995,1,layout.mirror/layout.height)
+        ctx.restore()
+      }
+      const [sun,lift]=point(.649,sign<0?(2*meets-915)/layout.height:.495)
       ctx.save();ctx.globalCompositeOperation='screen'
       spot(ctx,sun,lift,focus*.15,focus*.14,'#ffc567a0','#ffb43900')
       ctx.restore()
@@ -175,7 +199,7 @@ export class CanvasRiver{
       const depth=ease(start,mh,j),wave=Math.sin(t*2.7+2.1*j)+Math.sin(.37*j+3.5*t)
       const dx=wave*(.21+depth)*w*.0068
       const sy=Math.max(0,Math.min(mh-1,j+wave*depth*h*.004))
-      c.globalAlpha=.68-.45*depth+.05*wave
+      c.globalAlpha=Math.min(1,.68-.45*depth+.05*wave+.3*(1-ease(0,.2,(j-start)/(mh-start))))
       c.drawImage(sky.canvas,0,sy,mw,1,dx-w*.014,h*j/mh,w*1.028,h/mh+1)
     }
     c.globalAlpha=1

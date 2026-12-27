@@ -14,6 +14,8 @@ const requested=process.argv.slice(2)
 const masters=prior.masters.filter(m=>['blown','flight','reservoir','dome','witness','emissary','stack','look-in','portrait','vires','drawers'].includes(m.name.substring(10)))
 for(const path of ['art/september','public/september'])await mkdir(path,{recursive:true})
 for(const slug of [...studies,...comps,...sets,...cels]){
+  // What the Thames mirrors is made from the painting of the river: art/september/tide.mjs.
+  if(slug==='tide')continue
   const id='september-'+slug,source='working/masters/'+id
   const {name,model,provider,width,height,alpha,sha256,usage}=JSON.parse(await readFile(source+'.json','utf8'))
   const bytes=await readFile(source+'.png')
