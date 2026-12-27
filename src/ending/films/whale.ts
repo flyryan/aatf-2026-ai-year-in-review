@@ -1,15 +1,15 @@
-import {CustomBlending,DataTexture,LinearFilter,LinearMipmapLinearFilter,Matrix4,Mesh,OneFactor,Quaternion,RedFormat,RepeatWrapping,Scene,Vector2,Vector3,Vector4,ZeroFactor,type BufferGeometry,type ShaderMaterial} from 'three'
-import {rand,smooth} from '../../stage/math.ts'
+import {CustomBlending,DataTexture,LinearFilter,LinearMipmapLinearFilter,Matrix4,Mesh,OneFactor,RedFormat,RepeatWrapping,Scene,Vector2,Vector3,Vector4,ZeroFactor,type BufferGeometry,type ShaderMaterial} from 'three'
+import {rand} from '../../stage/math.ts'
 import {Singer} from '../../astra/singer.ts'
 import {colourAt} from '../../astra/timbre.ts'
-import {path} from '../../astra/route.ts'
 import {decay,hits} from '../../astra/cues.ts'
 import {departures} from '../../astra/arcs.ts'
 import type {Stage} from '../../astra/night.ts'
 import {Place} from './light.ts'
 import {only} from '../../december/body.ts'
 import {whale as when} from './clock.ts'
-import {course,facing,pane} from './place.ts'
+import {facing,pane} from './place.ts'
+import {Swimming} from './swimming.ts'
 
 function grain(){
   const field=new Uint8Array(256*256)
@@ -19,11 +19,8 @@ function grain(){
   t.needsUpdate=true
   return t
 }
-// One of Astra's metres, here.
-const size=.125
-const ahead=new Vector3(1,0,0),up=new Vector3(0,1,0)
-// Astra's own whale: its body, its swimming and its paint, on a course
-// through the hall. It comes out of the picture and goes under at the end.
+// Astra's own whale: its body and its paint, on a course through the hall. It
+// comes out of the picture as it swims in there, and goes under at the end.
 export class Whale{
   readonly mesh:Mesh
   readonly place=new Place()
@@ -33,8 +30,9 @@ export class Whale{
   private sill={value:new Vector4()}
   private level={value:0}
   private show={value:1}
-  readonly nose=new Vector3()
-  readonly heading=new Vector3(1,0,0)
+  private swim=new Swimming()
+  readonly nose=this.swim.nose
+  readonly heading=this.swim.heading
   constructor(body:BufferGeometry){
     const uniforms={
       time:{value:46},note:{value:new Vector3()},engine:{value:new Vector3()},spark:{value:0},
@@ -49,7 +47,7 @@ export class Whale{
     this.mesh=this.singer.mesh;this.mesh.geometry=body
     this.mesh.removeFromParent()
     const m=this.mesh.material as ShaderMaterial
-    m.uniforms.sill=this.sill;m.uniforms.level=this.level;m.uniforms.shown=this.show
+    m.uniforms.joints.value=this.swim.bones;m.uniforms.sill=this.sill;m.uniforms.level=this.level;m.uniforms.shown=this.show
     // It is only in the hall where it has come through the glass, and only
     // above the floor. Light gathers where it passes through either.
     this.place.move(this.mesh,f=>'uniform vec4 sill;uniform float level;uniform float shown;\n'+f
@@ -67,22 +65,13 @@ export class Whale{
   pose(t:number,at:number,world:Matrix4,up1=0){
     const on=this.mesh.visible=t>when.from&&t<when.gone+1
     if(!on)return
-    const s=this.singer,swim=s.swim
-    swim.pose(at)
-    s.uniforms.shoulders.value.copy(swim.bones[0]).invert()
-    colourAt(at,s.uniforms.timbre.value)
-    s.uniforms.voice.value=decay(at,hits.song,.62)
-    s.uniforms.time.value=at
-    // Take the film's own heading away and give it this one.
-    const own=new Quaternion().setFromRotationMatrix(new Matrix4().extractRotation(swim.bones[0])).invert()
-    const where=(t:number)=>{const v=new Vector3(...path(course,t));v.y+=up1*(1-smooth(13.5,15.6,t));return v},p=where(t),q=where(t+.12),b=where(t-.12)
-    const d=q.sub(b).normalize(),side=d.clone().cross(up).normalize(),top=side.clone().cross(d)
-    const turn=new Quaternion().setFromRotationMatrix(new Matrix4().makeBasis(d,top,side))
-    const bank=.34*smooth(13.2,14.4,t)*(1-smooth(15.2,16.4,t))+.1*Math.sin(t*1.7)
-    turn.multiply(new Quaternion().setFromAxisAngle(ahead,-bank)).multiply(own)
-    this.nose.copy(p);this.heading.copy(d)
-    const m=new Matrix4().compose(p,turn,new Vector3(size,size,size)).multiply(new Matrix4().makeTranslation(-swim.position.x,-swim.position.y,-swim.position.z))
-    this.place.set(m.premultiply(world))
+    const {singer:{uniforms},swim}=this
+    swim.pose(t,at,up1)
+    uniforms.shoulders.value.copy(swim.bones[0]).invert()
+    colourAt(at,uniforms.timbre.value)
+    uniforms.voice.value=decay(at,hits.song,.62)
+    uniforms.time.value=at
+    this.place.set(swim.into.clone().premultiply(world))
     const n=facing.clone().transformDirection(world),g=new Vector3(pane.at[0],pane.at[1]+up1,pane.at[2]).addScaledVector(facing,.055).applyMatrix4(world)
     this.sill.value.set(n.x,n.y,n.z,n.dot(g))
     this.level.value=new Vector3().applyMatrix4(world).y+.004
