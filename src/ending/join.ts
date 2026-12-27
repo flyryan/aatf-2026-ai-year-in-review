@@ -120,6 +120,20 @@ export function joined(screen:HTMLCanvasElement,first:December){
     part(start)
     if(kind==='credits')for(const [id] of stations)part(start+landing+at[id])
   }
+  // Shortly before the ending the film may stand still. It asks for no pictures then, and nothing
+  // would get on that they carry along. So the ending goes on by itself, as soon as no picture has
+  // come for a moment.
+  let still:ReturnType<typeof setTimeout>|undefined
+  const rests=()=>{
+    clearTimeout(still)
+    if(!streaming||last>=start||last<start-near*hurry())return
+    still=setTimeout(()=>{
+      // A jump is still on its way somewhere, and the line belongs to it.
+      if(waiting())rests()
+      else if(!document.hidden)open().then(film=>film.rest(last)).catch(e=>console.error('The ending',e))
+    },400)
+  }
+  if(streaming)document.addEventListener?.('visibilitychange',rests)
   const film={
     resize(w:number,h:number){size=[w,h];(ending??first).resize(w,h)},
     prepare(){first.prepare()},
@@ -129,7 +143,7 @@ export function joined(screen:HTMLCanvasElement,first:December){
     },
     leave(){last=0;ending?.leave()},
     frameAt(t:number,low=false){
-      last=t
+      last=t;rests()
       if(ending){ending.frameAt(t,low);return}
       if(t<start){first.frameAt(t,low);return}
       // Not streamed, and somebody has jumped here: the last picture stays.

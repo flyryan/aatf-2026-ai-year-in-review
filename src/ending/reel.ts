@@ -123,7 +123,7 @@ export class Ending{
     const load=found['./landing/index.ts']
     if(load)return this.opening=load().then(({make})=>{
       this.page.width=this.w;this.page.height=this.h
-      const kit:LandingKit={canvas:this.page,picture:picture(this.surely=new Surely()),film:this.film,alone:this.until==='landing'}
+      const kit:LandingKit={canvas:this.page,picture:picture(this.surely=new Surely()),film:this.film,alone:this.until==='landing',soon:()=>this.soon}
       this.first=make(kit);this.first.resize(this.w,this.h);this.warming=this.first.prepare(Math.max(0,this.last-start))
       this.tell(0,this.first.says)
     },e=>console.error('Landing',e))
@@ -142,7 +142,7 @@ export class Ending{
   }
   prepare(){this.december.prepare()}
   prepareNext(time:number){
-    const t=time-start
+    const t=time-start;this.played++
     // Once more behind the end of the year: after a jump out of a month, that month puts away
     // what it holds. Only once, because the hall shows moments of the film again.
     if(t<0||this.within)this.december.prepareNext(time)
@@ -188,6 +188,8 @@ export class Ending{
     return t<this.lands?!!this.first&&!this.warming&&(this.first.whole?.(Math.min(t,this.over))??true):!!this.credits?.whole(Math.min(t,duration)-landing,this.low)
   }
   private there(){return this.stands(this.last)}
+  // The film stands so shortly before the landing that its frames would build it if it played.
+  private get soon(){const t=this.last-start;return t<0&&t>=-ahead()}
   // The player holds the film until a moment stands, or until nobody wants it any more.
   async arrive(when:()=>number|undefined){
     // What was lost on its way is asked for again now.
@@ -197,6 +199,35 @@ export class Ending{
       this.last=t;await this.hurry()
       await new Promise(go=>setTimeout(go,4))
     }
+  }
+  // How many pictures of a running film have been prepared.
+  private played=0
+  private rests=0
+  // Shortly before the landing the film stands still: somebody has paused it, jumped there or come
+  // back to the page. No picture needs the time now, so all that the landing lacks for its beginning
+  // is made ready, a little at a time, until the film plays again or is somewhere else. Otherwise
+  // whoever goes on five seconds before the landing would have just these five to build it.
+  async rest(last:number){
+    // The same second may be drawn again, by a window that is being resized. The newest call goes on.
+    this.last=last;const {played}=this,mine=++this.rests
+    if(master||!this.soon)return
+    for(let since=performance.now();this.rests===mine&&this.last===last&&this.played===played&&!document.hidden;){
+      if(!this.first){await this.open();if(!this.first)return;continue}
+      const step=this.landed(0)
+      // What was lost on its way is asked for again by whoever presses Play.
+      if(!step||step==='wait'&&this.surely?.missing)return
+      if(step==='wait')await new Promise(go=>setTimeout(go,4))
+      else if(performance.now()-since>8)await turn()
+      else continue
+      since=performance.now()
+    }
+  }
+  // One step towards what second t of the landing shows, once its script is here.
+  private landed(t:number):Step|undefined{
+    if(!this.warming)return this.first!.step?.(t)
+    const next=this.warming.next()
+    if(!next.done)return next.value
+    this.warming=undefined;return 'work'
   }
   // After a jump nobody waits a frame for each step, and a paused film asks for
   // no frame at all. So the work goes on by itself, a little at a time.
@@ -209,8 +240,7 @@ export class Ending{
         let step:Step|undefined
         if(t>=this.lands)try{step=this.reel.step(Math.min(t,duration)-landing)}catch(e){if(!this.none||!waiting())throw e;step='wait'}
         else if(!this.first)await this.open(),step=this.first&&'work'
-        else if(this.warming){const next=this.warming.next();if(next.done)this.warming=undefined;step=next.done?'work':next.value}
-        else step=this.first.step?.(Math.min(t,this.over))
+        else step=this.landed(Math.min(t,this.over))
         // Lost once more. The player says so, and the next press asks again.
         if(step==='wait'&&(t<this.lands?this.surely?.missing:this.credits?.missing))throw Error('Not all of the ending has come')
         // It can't be built. Somebody has been told already.

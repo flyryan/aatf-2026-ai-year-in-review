@@ -203,8 +203,9 @@ class Film implements LandingFilm{
     this.watching=setTimeout(()=>{
       this.watching=undefined
       if(this.gone)return
-      // Somebody who went back to December comes here again soon.
-      if(!this.kit.canvas.hidden||performance.now()-this.asked<3000){this.watch();return}
+      // Somebody who went back to December comes here again soon, also after a pause. Only a page
+      // that nobody sees gives the memory back meanwhile.
+      if(!this.kit.canvas.hidden||performance.now()-this.asked<3000||this.kit.soon?.()&&!document.hidden){this.watch();return}
       this.pack()
     },6000)
   }

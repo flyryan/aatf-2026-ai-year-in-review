@@ -115,6 +115,9 @@ export interface LandingKit{
   film(seconds:number,w:number,h:number):HTMLCanvasElement
   // Nothing follows: the film ends on this page.
   readonly alone?:boolean
+  // Whether the film stands shortly before the landing. However long somebody has paused it there,
+  // what is ready stays ready.
+  soon?():boolean
 }
 export interface LandingFilm{
   // Built first is what second `t` shows.
