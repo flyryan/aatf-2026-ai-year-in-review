@@ -6,7 +6,8 @@ import {emptied} from '../overture/kept.ts'
 // The blue stars trace the outer edge of each arm. Dust lanes lie on
 // the inner edge, against an older gold stellar population. The texture
 // is made in its local disk plane, before inclination and foreshortening.
-function galaxy(i:number){
+// It takes long, so it rests after every part.
+function* galaxy(i:number):Generator<void,HTMLCanvasElement>{
   const q=sheet(800,800)
   q.translate(400,400)
   const n=[2,4,2][i],twist=[3.91,2.91,-2.14][i],phase=i*Math.PI*.28
@@ -22,6 +23,7 @@ function galaxy(i:number){
       q.globalAlpha=.233*(1-ease(152,221,j))
       const d=(r-b*.88)
       spot(q,d*Math.cos(a),d*Math.sin(a),b*.92,b*.92,'#321e29','#240d3200')
+      if(j%76===75)yield
     }
   }
   q.globalCompositeOperation='lighter'
@@ -40,6 +42,7 @@ function galaxy(i:number){
       if(b>.993)sparkle(q,x,y,5.4*s,phase)
     }
     q.fillRect(x,y,s,s)
+    if(j%600===599)yield
   }
   q.globalAlpha=1
   halo(q,0,0,111,105)
@@ -47,10 +50,20 @@ function galaxy(i:number){
   return q.canvas
 }
 const disks:HTMLCanvasElement[]=[]
+let growing:ReturnType<typeof galaxy>|undefined
+// One part of one galaxy, for the pictures before they are needed. If it fails, for instance
+// because memory is short, the next picture begins it anew.
 export function develop(){
-  if(disks.length<3)disks.push(galaxy(disks.length))
+  if(disks.length===3)return
+  const steps=growing??=galaxy(disks.length)
+  growing=undefined
+  const {done,value}=steps.next()
+  if(done)disks.push(value)
+  else growing=steps
 }
-export function clearDisks(){disks.length=0}
+// After a jump all that is missing is done at once.
+export function developed(){while(disks.length<3)develop()}
+export function clearDisks(){disks.length=0;growing=undefined}
 emptied(clearDisks)
 export function disk(c:C,t:number,x:number,y:number,i:number,size:number,angle:number,tilt:number){
   c.save();c.translate(x,y);c.rotate(angle)
@@ -83,7 +96,7 @@ export function courier(c:C,t:number){
 }
 export function cosmos(s:Set){
   const {c,w,h,k,x,y,a,t}=s
-  while(disks.length<3)develop()
+  developed()
   cover(c,a.universe,w,h,.67,.43)
   c.fillStyle='#07132b43';c.fillRect(0,0,w,h)
   locate(s)
