@@ -1,5 +1,5 @@
 {
-  "totalUSD": 2.6692095,
+  "totalUSD": 2.732739,
   "masters": [
     {
       "name": "may-paper",
@@ -180,6 +180,16 @@
       "alpha": false,
       "sha256": "3a9d2c2212fac2c4d1e965a5c4d7007ce8cf3e17a57ade4fe68adc884b7c2fbb",
       "costUSD": 0.0596625
+    },
+    {
+      "name": "may-press-bare",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2048,
+      "height": 2048,
+      "alpha": true,
+      "sha256": "d756094de6d8fcedba8fa8b3eada1d4042bf5b0e63cf0d722e859496fe34dd2f",
+      "costUSD": 0.0635295
     },
     {
       "name": "may-long-desk",

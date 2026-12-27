@@ -1,0 +1,10 @@
+{
+  "prompt": "Edit my hand-painted cel in place. Change ONLY the paper that lies on the rollers. The cream paper band wrapped around the big dark rubber roller, and the curled torn cream scrap sticking up behind the front steel bar, are REMOVED completely. Where they were, paint the bare dark rubber roller: one single unbroken long cylinder running from its dark left end to its dark right end, the same dark brown-black rubber, the same soft highlight along its upper part and the same darkness along its underside that its two visible ends already have, joined to them without any seam, ring or color change. Below the roller, behind and beneath the front steel bar, paint the narrow deep dark slot. The front steel bar is one unbroken clean bar with an even highlight along its whole length. KEEP the cream supply roll of paper at the very back, above and behind the thin upper steel rod with its two small dark rubber sleeves: its paper goes down behind the dark roller. Keep the thin upper rod and its two sleeves exactly where they are, now lying in front of the bare dark roller. Preserve every other part, placement, crop, viewing angle, outline, color, light, brass knobs and handles, red glass beacon, blue enamel and exact scale of the supplied drawing. The same one object on transparent alpha. No cream or white anywhere on or below the big roller, no paper in front of it, no text, no markings, no background, no cast shadow.",
+  "refs": [
+    "masters/may-press-body.png"
+  ],
+  "ratio": "1:1",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 1296
+}

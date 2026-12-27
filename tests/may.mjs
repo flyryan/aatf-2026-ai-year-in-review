@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import {readFileSync} from 'node:fs'
+import sharp from 'sharp'
 import {may,starts,length,steps,stepAt,fold,command,strikes,enter,typedAt,rowsAt,linkAt,trials,powerOn,proofs} from '../src/may/timing.ts'
 import {news,descriptions} from '../src/may/copy.ts'
 import {edges,pins,unitPairs,tiltAt,spacing,mx,my,yaw,slant,placement} from '../src/may/pins.ts'
 import {arm,lower,upper,span,tool,strip} from '../src/may/folding.ts'
-import {paperFeed,paperPoint,printer} from '../src/may/wire.ts'
+import {barFoot,barTop,crest,lipOfSlot,paperFeed,paperPoint,printer,slot} from '../src/may/wire.ts'
 import {workbenchFrame} from '../src/may/desk.ts'
 import {arms,keyboard,keysInUse,position,weight} from '../src/may/keyboard.ts'
 import {framing} from '../src/may/typingFrame.ts'
@@ -264,6 +265,40 @@ test('The two newswire reports and their perforations travel with the free edge 
     previous=point
   }
   assert.ok(paperPoint(256).y<550 && previous.y>610)
+})
+
+test('The sheet comes up from behind the front bar in one bend, and nothing else is on the rollers',async()=>{
+  // From the slot to the front it is one line without a corner or a gap.
+  let turn
+  for(let s=-slot+1;s<=60;s+=.5){
+    const a=paperPoint(s-.5),b=paperPoint(s)
+    const dx=b.x-a.x,dy=b.y-a.y,step=Math.hypot(dx,dy),angle=Math.atan2(-dy,-dx)
+    assert.ok(step>.3&&step<1.1,`at ${s} a step of ${step.toFixed(2)}`)
+    if(turn!==undefined)assert.ok(Math.abs(angle-turn)<.09,`at ${s} a corner of ${(angle-turn).toFixed(2)}`)
+    turn=angle
+    assert.ok(Math.abs(b.skew-a.skew)<.002)
+  }
+  // The crest is the highest line across the sheet. It stands clear of the bar,
+  // and the other end is hidden below the edge of the enamel.
+  for(const u of [0,230]){
+    const y=(s,x)=>paperPoint(s).y+paperPoint(s).skew*(u+x-paperPoint(s).x)
+    const {x}=paperPoint(-crest)
+    for(let s=-slot;s<=40;s++)assert.ok(y(s,x)>=y(-crest,x)-.25,`${s} is above the crest`)
+    const top=paperPoint(-crest),end=paperPoint(-slot)
+    assert.ok(top.y+top.skew*u<barTop(top.x+u)-12)
+    assert.ok(end.y+end.skew*u>lipOfSlot(end.x+u)+3)
+  }
+  // The painted roller has no paper on it: nothing light between the thin rod
+  // and the front bar, nor in the slot under the bar.
+  const {data,info}=await sharp('public/may/teleprinter.webp').ensureAlpha().raw().toBuffer({resolveWithObject:true})
+  const k=info.width/820
+  for(let x=275;x<=560;x+=.5)for(const [from,to] of [[268+.05*(x-275),barTop(x)-2],[barFoot(x)+2,lipOfSlot(x)-3]]){
+    for(let y=from;y<to;y+=.5){
+      const at=4*(Math.round(y*k)*info.width+Math.round(x*k))
+      assert.equal(data[at+3],255)
+      assert.ok(data[at]<165,`something light on the roller at ${x}, ${y.toFixed(1)}: ${data[at]}`)
+    }
+  }
 })
 
 test('The robot bases, cables and cloth are on the same stationary bench before the first reach',()=>{
