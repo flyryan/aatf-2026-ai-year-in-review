@@ -63,3 +63,14 @@ test('the shader asks for the size of its step before it decides anything, and l
   assert(step>0&&main.indexOf('texture(paints,uv)')<step&&step<main.indexOf('for(')&&!/\b(if|for)\b/.test(main.slice(0,step)))
   assert(main.includes('if(apart>0.)for(')&&main.includes('if(copy<least)c=textureLod('))
 })
+
+test('the window over the painting never takes from the glass that lies below it in the same file, so no line crosses the sky',async()=>{
+  const {ends}=await server.ssrLoadModule('/src/ending/landing/long.ts'),rows=(await sharp(of+'above.webp').metadata()).height/2
+  const until=ends?new Function('copy','rows','min','exp2','return '+ends):()=>.999
+  assert(rows%8===0,'three times half of it is still a whole number of rows')
+  for(let copy=0;copy<=3;copy++){
+    const own=rows/2**copy,at=until(copy,rows,Math.min,n=>2**n)*own-.5,next=Math.floor(at)+1
+    assert(next<own||at-Math.floor(at)<1e-6,'copy '+copy+': '+(at-Math.floor(at)).toFixed(2)+' of the glass')
+  }
+  assert(until(0,rows,Math.min,n=>2**n)===.999,'where the room is large it is as it was')
+})

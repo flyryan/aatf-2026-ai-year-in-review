@@ -21,6 +21,10 @@ uniform vec2 frame;uniform float lampOn,level,seeing;uniform vec3 shine;
 vec2 px(){return vec2(uv.x*frame.x,(1.-uv.y)*frame.y);}
 `
 const side=2
+// How far down the picture over the painting's upper edge may be read; 1 is its lower edge. The glass lies right below it in
+// the file, and where the room is small the card reads a small copy of both. So it stops half a pixel of that copy before.
+// The shader and the test take the same line.
+export const ends='min(.999,1.-.5*exp2(min(copy,3.))/rows)'
 // What stands before the desk's back edge as it is painted, along the middle of its ink line and
 // from above that edge down: the television with its feet, and the lamp's hinge. The light on
 // them is the light on the wall behind them, not the light on the desk.
@@ -75,8 +79,9 @@ void main(){
     L=mix(L,textureLod(lit,low,6.5).rgb,v);N=mix(N,textureLod(night,low,6.5).rgb,v);}
   vec2 g=(p-pane.xy)/pane.zw,open=look(panes,g,pane.zw).rg*within(g);
   // Over the painting's upper edge the window goes on until its frame closes. That picture has the glass below itself.
-  {vec2 a=(p-upper.xy)/upper.zw,h=vec2(1.,.5);
-    vec3 more=look(above,vec2(a.x,clamp(a.y,.001,.999))*h,upper.zw*2.).rgb;vec2 glass=look(above,vec2(a.x,clamp(a.y,.002,.998))*h+vec2(0.,.5),upper.zw*2.).rg;
+  {vec2 a=(p-upper.xy)/upper.zw,h=vec2(1.,.5),all=vec2(textureSize(above,0))*h,ax=dFdx(a)*all,ay=dFdy(a)*all;
+    float copy=ceil(.5*log2(max(max(dot(ax,ax),dot(ay,ay)),1.))),rows=all.y;
+    vec3 more=look(above,vec2(a.x,clamp(a.y,.001,${ends}))*h,upper.zw*2.).rgb;vec2 glass=look(above,vec2(a.x,clamp(a.y,.002,.998))*h+vec2(0.,.5),upper.zw*2.).rg;
     if(p.y<world.y&&p.x>upper.x){L=N=more;open=glass;}}
   // What stool and body keep from the floor: below the desk's edge and the foot of the wall,
   // on both sides of the desk's near leg.
