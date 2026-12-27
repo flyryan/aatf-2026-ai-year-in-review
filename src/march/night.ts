@@ -71,14 +71,20 @@ export function drawNight(c:C,w:number,h:number,s:number,low:boolean,p:Paints,wi
     c.fillRect(0,v.top-1,1000,65-v.top)
   }
   monitor(c,crt,t)
-  sleepy(c,p,t,low,folded)
-  if(t<.03){
+  if(t<-.2){
+    // The windmill shines through the dark that lies over the whole room.
+    // Until the dark has gone he is clear of the glass and of its glow.
+    sleepy(c,p,t,low,folded)
     c.save();c.resetTransform()
     c.globalAlpha*=1-ease(-1,-.2,t)
     c.fillStyle='#111c23';c.fillRect(0,0,w,h)
     c.restore()
+    display(c,t)
+  }else{
+    // Later his ear is in front of the glass, so nothing on it may cover him.
+    display(c,t)
+    sleepy(c,p,t,low,folded)
   }
-  display(c,t)
   if(!low&&t<2.83){
     c.save()
     const light=ease(-1,-.2,t)*(1-ease(.25,2.83,t))
