@@ -1,0 +1,10 @@
+{
+  "prompt": "Use: one hand-inked 2D cel for an animated feature film. Reference 1 is the finished drawing of a cartoon skunk's left arm with a pencil, seen from above. Give back the SAME drawing: same sheet, same framing, same size, same paw, same pencil, same forearm, same upper arm and shoulder, same silver traces, same fur, same light.\n\nOne single change: the bend of the arm in the middle of the drawing is too hard. Make it soft and round. On the outer left side the outline becomes one wide, full, round curve instead of a pointed corner. On the inner right side the sharp notch becomes a soft, open, rounded hollow, with one short fold stroke. The arm keeps its full thickness through the bend. Plain dark fur there, no silver line.\n\nBackground: true transparent alpha everywhere. No paper, no shadow, no glow, no text, no border.",
+  "refs": [
+    "masters/april-bent-plain.png"
+  ],
+  "ratio": "3:4",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 1070
+}

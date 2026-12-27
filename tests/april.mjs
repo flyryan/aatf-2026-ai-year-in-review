@@ -120,8 +120,55 @@ test('the graphite tracks the point of the pencil and the chord follows the thre
   }
 })
 
+// Where a point of the upper arm lies in the drawing once the arm is bent (`fold` in proof.ts).
+function folded(bend,x,y,folds=50){
+  const {elbow}=pen,row=(elbow.to-elbow.from)/folds
+  for(let i=folds-1;i>=0;i--){
+    const u=x-elbow.x,v=y-elbow.from-i*row,c=Math.cos(bend/folds),s=Math.sin(bend/folds)
+    x=elbow.x+c*u-s*v;y=elbow.from+i*row+s*u+c*v
+  }
+  return [x,y]
+}
+
+test('his writing arm is as short as in the closing: a big paw, a short forearm, and a bent elbow',async()=>{
+  const {data,info}=await sharp('public/april/writing.webp').ensureAlpha().raw().toBuffer({resolveWithObject:true})
+  const ink=y=>{const row=[];for(let x=0;x<info.width;x++)if(data[(y*info.width+x)*4+3]>128)row.push(x);return row}
+  const middle=y=>{const row=ink(y);return [(row[0]+row.at(-1))/2,y]},wide=y=>{const row=ink(y);return row.at(-1)-row[0]}
+  const away=([x,y],[u,v])=>Math.hypot(u-x,v-y)
+  const top=[...Array(info.height).keys()].find(y=>ink(y).length),knuckle=[ink(top)[0],top]
+  // The wrist is the slimmest place between the pencil and the elbow.
+  let slim=450
+  for(let y=450;y<800;y++)if(wide(y)<wide(slim))slim=y
+  const wrist=middle(slim),elbow=middle((pen.elbow.from+pen.elbow.to)/2)
+  const paw=away(knuckle,wrist),forearm=away(wrist,elbow)
+  // In his approved drawings a forearm is about one and a half paws long. The arm before
+  // this one had 1.8 to a hidden elbow and ran on dead straight, over three in all.
+  assert.ok(forearm<1.5*paw,`the forearm is ${(forearm/paw).toFixed(2)} paws long`)
+  assert.ok(forearm>.9*paw)
+  // In the closing his paw is .36 of the sheet high.
+  const sheet=551
+  for(const s of strokes)for(let t=s.start;t<=s.end;t+=1/60){
+    const p=penAt(t),part=paw*p.size/sheet
+    assert.ok(part>.31&&part<.4,`the paw is ${part.toFixed(2)} of the sheet at ${t}`)
+    // From the wrist to the elbow, and from there toward the shoulder.
+    const [x,y]=folded(p.bend,...middle(pen.height-1)),a=Math.atan2(elbow[0]-wrist[0],elbow[1]-wrist[1]),b=Math.atan2(x-elbow[0],y-elbow[1])
+    assert.ok(b-a>.45,`the arm is straight at ${t}: ${(b-a).toFixed(2)}`)
+  }
+  // Wide, no more than one and a half paws of arm ever show below the wrist.
+  for(const [w,h] of [[1920,1080],[2160,1000]])for(let t=strokes[0].start;t<gone;t+=1/60){
+    const p=penAt(t),{paper:f,zoom}=proofView(w,h,t),r=-.096+.039*zoom,c=Math.cos(p.turn),s=Math.sin(p.turn)
+    const X=p.x+p.size*(c*(wrist[0]-pen.tip[0])-s*(wrist[1]-pen.tip[1]))-235,Y=p.y+p.size*(s*(wrist[0]-pen.tip[0])+c*(wrist[1]-pen.tip[1]))-224
+    const below=f.top+h*f.width/w-(260+Math.sin(r)*X+Math.cos(r)*Y)
+    assert.ok(below<1.5*paw*p.size,`${(below/paw/p.size).toFixed(2)} paws of arm at ${t}, ${w}x${h}`)
+  }
+  // The elbow follows without a jolt.
+  let last=penAt(0),step=0
+  for(let t=1/60;t<gone;t+=1/60){const p=penAt(t);step=Math.max(step,Math.abs(p.bend-last.bend),Math.abs(p.turn-last.turn));last=p}
+  assert.ok(step<.03,'the arm jumps by '+step.toFixed(3))
+})
+
 test('he writes the three numbers with his left paw, like everywhere else, and is off the page before they are joined',async()=>{
-  // The tip and the foot of the forearm, as painted. The grip shows the back
+  // The tip and the lower end of the arm, as painted. The grip shows the back
   // of a paw with its thumb on the side of the tip, so it is a left one while
   // the arm hangs to the left of the tip.
   const {data,info}=await sharp('public/april/writing.webp').ensureAlpha().raw().toBuffer({resolveWithObject:true})
@@ -136,12 +183,12 @@ test('he writes the three numbers with his left paw, like everywhere else, and i
     p.y+p.size*(Math.sin(p.turn)*(x-pen.tip[0])+Math.cos(p.turn)*(y-pen.tip[1]))]
   for(let t=0;t<gone;t+=.02){
     const p=penAt(t)
-    assert.ok(p.x>on(p,pen.foot[1],pen.height)[0]+75,'the arm comes from the right at '+t)
-    // The painting ends in the forearm. Its foot never comes into the picture.
+    assert.ok(p.x>on(p,pen.elbow.x,pen.elbow.from)[0]+75,'the arm comes from the right at '+t)
+    // The painting ends in his shoulder. That end never comes into the picture.
     for(const [w,h] of [[1920,1080],[1440,1080],[1080,1920],[2160,1000],[390,844],[360,800],[820,1180]]){
       const {paper:f,zoom}=proofView(w,h,t),r=-.096+.039*zoom
       for(const x of pen.foot){
-        const [u,v]=on(p,x,pen.height),X=u-235,Y=v-224
+        const [u,v]=on(p,...folded(p.bend,x,pen.height)),X=u-235,Y=v-224
         const left=(663+Math.cos(r)*X-Math.sin(r)*Y-f.left)*w/f.width,down=(260+Math.sin(r)*X+Math.cos(r)*Y-f.top)*w/f.width
         assert.ok(left<0||down>h,`the arm ends in the picture at ${t}, ${w}x${h}`)
       }

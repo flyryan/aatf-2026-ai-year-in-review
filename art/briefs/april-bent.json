@@ -1,0 +1,11 @@
+{
+  "prompt": "Use: one hand-inked 2D cel for an animated feature film, seen straight from above: the LEFT arm of a small, stubby cartoon skunk who writes at his desk.\n\nReference 1 is the cel, half finished. The paw, the wrist and the yellow pencil at the top are final. Below the wrist there is only a flat dark silhouette that marks where the rest of the arm lies. Paint that arm to a finish. Same sheet, same framing, same size.\n\nThe paw: identical to reference 1, line for line: same grip, same three fingers and thumb, same yellow wooden pencil with its black tip to the upper right, silver ferrule and pink eraser at the same place, same colours.\n\nThe arm, following the silhouette: a SHORT forearm goes down and to the left to a rounded elbow that points out to the left, there the arm bends clearly by almost a right angle, and a short, sturdy upper arm comes back down and to the right, getting thicker toward the shoulder at the bottom edge. The outline is one soft, living, hand-drawn curve, never straight-edged and never a tube.\n\nFinish exactly as on the paw and as in reference 2: charcoal brown fur, soft gouache shading, warm light along the left and upper edges, darker and cooler on the right side, one dark ink outline of the same weight as around the paw, short uneven fur tufts breaking the outline here and there. A few thin silver circuit traces on the forearm and a few on the upper arm, each with a bend or two, some ending in a small ring. NO trace crosses the elbow: the elbow is plain fur with one or two short fold strokes on its inner side.\n\nThe arm runs off the sheet at the bottom edge. No cut end, no sleeve, no cuff, no clothes, no head, no second arm.\n\nBackground: true transparent alpha everywhere. No paper, no desk, no shadow, no glow, no text, no border.",
+  "refs": [
+    "masters/april-bent-guide.png",
+    "masters/april-writing.png"
+  ],
+  "ratio": "3:4",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 1070
+}

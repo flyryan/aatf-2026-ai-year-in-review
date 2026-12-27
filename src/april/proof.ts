@@ -25,14 +25,35 @@ function paper(stock:HTMLImageElement){
   return c.canvas
 }
 // The light comes from the upper left. Soften the outline of the arm once and
-// lay it to the right of the arm on every frame.
-const margin=60
+// lay it to the right of the arm on every frame: one shadow for the forearm and
+// one for the upper arm. They fade into each other at the elbow, so that both
+// together are as dark there as each is alone.
+const margin=60,{elbow}=pen
 function shaded(cel:HTMLImageElement){
-  const c=sheet((pen.width+2*margin)/2,(pen.height+2*margin)/2)
-  c.scale(.5,.5)
-  c.shadowColor='#3a2012';c.shadowBlur=19;c.shadowOffsetX=2000
-  c.drawImage(cel,margin-4000,margin,pen.width,pen.height)
-  return {cel,shade:c.canvas}
+  const [from,to]=[elbow.from+margin,elbow.to+margin],w=(pen.width+2*margin)/2
+  const half=(top:number,bottom:number,ink:(k:number)=>number)=>{
+    const c=sheet(w,(bottom-top)/2)
+    c.scale(.5,.5);c.translate(0,-top)
+    c.save()
+    c.shadowColor='#3a2012';c.shadowBlur=19;c.shadowOffsetX=2000
+    c.drawImage(cel,margin-4000,margin,pen.width,pen.height)
+    c.restore()
+    c.globalCompositeOperation='destination-in'
+    const g=c.createLinearGradient(0,from,0,to)
+    for(let i=0;i<=8;i++)g.addColorStop(i/8,`rgba(0,0,0,${ink(i/8)})`)
+    c.fillStyle=g;c.fillRect(0,top,2*w,bottom-top)
+    return {image:c.canvas,top:top-margin,height:bottom-top}
+  }
+  return {cel,fore:half(0,to,k=>1-k),upper:half(from,pen.height+2*margin,k=>k/(1-.6*(1-k)))}
+}
+// The upper arm turns by `bend` about the elbow, a little on every row of it.
+const folds=50
+function fold(c:C,bend:number,from:number,to:number){
+  const row=(elbow.to-elbow.from)/folds
+  for(let i=from;i<to;i++){
+    const y=elbow.from+i*row
+    c.translate(elbow.x,y);c.rotate(bend/folds);c.translate(-elbow.x,-y)
+  }
 }
 export function prepareProof(writing:HTMLImageElement,stock:HTMLImageElement){
   return {arm:shaded(writing),paper:paper(stock)}
@@ -59,9 +80,9 @@ function write(c:C,t:number,arm:Proof['arm']){
     }
   }
   if(t>=gone)return
-  // He writes with his left paw. The cel turns about the graphite tip, and
-  // the elbow stays at the lower left while the paw crosses the page.
-  const {x,y,lift,turn,size:k}=penAt(t),alpha=c.globalAlpha
+  // He writes with his left paw. The forearm turns about the graphite tip, and
+  // the upper arm about the elbow, back toward his body below the page.
+  const {x,y,lift,turn,size:k,bend}=penAt(t),alpha=c.globalAlpha
   const place=(dx:number,dy:number,ink:number)=>{
     c.globalAlpha=alpha*ink
     c.translate(x+dx,y+dy);c.rotate(turn);c.scale(k,k);c.translate(-pen.tip[0],-pen.tip[1])
@@ -69,14 +90,26 @@ function write(c:C,t:number,arm:Proof['arm']){
   // The shadow of the arm, then the darker one between the graphite and the
   // heel of the paw. Point and shadow meet on the page and part on a lift.
   c.save();place(4+12*lift,7+23*lift,.6-.26*lift)
-  c.drawImage(arm.shade,-margin,-margin,pen.width+2*margin,pen.height+2*margin);c.restore()
-  c.save();place(9*lift,21*lift,.9*(1-.9*lift)**2)
-  paint(c,'M960 245Q948 372 893 512L790 566Q846 388 960 245Z',tint(c,960,245,858,478,'#351d19b0','#33181170','#33181100'))
+  const shadow=({image,top,height}:Proof['arm']['fore'])=>c.drawImage(image,-margin,top,pen.width+2*margin,height)
+  shadow(arm.fore);fold(c,bend,0,folds);shadow(arm.upper);c.restore()
+  c.save();place(9*lift,21*lift,.9*(1-.9*lift)**2);c.translate(...pen.tip)
+  paint(c,'M0 0Q-15 163 -86 343L-218 412Q-146 184 0 0Z',tint(c,0,0,-131,299,'#351d19b0','#33181170','#33181100'))
   c.restore()
-  c.save();place(9*lift,21*lift,1-.6*lift)
-  spot(c,846,486,150+40*lift,104+30*lift,'#42201180','#44201500')
+  c.save();place(9*lift,21*lift,1-.6*lift);c.translate(...pen.tip)
+  spot(c,-146,310,193+51*lift,134+39*lift,'#42201180','#44201500')
   c.restore()
-  c.save();place(0,0,1);c.drawImage(arm.cel,0,0,pen.width,pen.height);c.restore()
+  // From the paw down. Each strip reaches under the one above it by a few rows, and
+  // what it covers there is the same drawing: no seam, and no gap where the arm opens.
+  c.save();place(0,0,1)
+  const strip=(from:number,to:number)=>c.drawImage(arm.cel,0,from,pen.width,to-from,0,from,pen.width,to-from)
+  const row=(elbow.to-elbow.from)/folds
+  strip(0,elbow.from)
+  for(let i=0;i<folds;i++){
+    fold(c,bend,i,i+1)
+    const y=elbow.from+i*row
+    strip(y-4,i<folds-1?y+row:pen.height)
+  }
+  c.restore()
 }
 
 function connect(c:C,t:number){

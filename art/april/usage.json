@@ -1,5 +1,5 @@
 {
-  "totalUSD": 1.5216315,
+  "totalUSD": 1.7826015,
   "masters": [
     {
       "name": "april-factors",
@@ -152,16 +152,6 @@
       "costUSD": 0.0579
     },
     {
-      "name": "april-writing",
-      "model": "google/gemini-nano-banana-3",
-      "provider": "OpenRouter",
-      "width": 1530,
-      "height": 2720,
-      "alpha": true,
-      "sha256": "43dcc9542222d028c101f8f621fbe922611a15d645cdbbaca9ca84635d7db00e",
-      "costUSD": 0.0720285
-    },
-    {
       "name": "april-bat",
       "model": "google/gemini-nano-banana-3",
       "provider": "OpenRouter",
@@ -230,6 +220,46 @@
       "alpha": true,
       "sha256": "3c03ac0dd959ef744fc76114907e5f77570dab998b61d38a2c5f951d0a66a8c8",
       "costUSD": 0.0703275
+    },
+    {
+      "name": "april-writing",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 1530,
+      "height": 2720,
+      "alpha": true,
+      "sha256": "43dcc9542222d028c101f8f621fbe922611a15d645cdbbaca9ca84635d7db00e",
+      "costUSD": 0.0720285
+    },
+    {
+      "name": "april-bent",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 1752,
+      "height": 2336,
+      "alpha": true,
+      "sha256": "4dc2908f464b152497bcacdac836187b06c4244d1ed8c3f8551e3729cfc61705",
+      "costUSD": 0.074748
+    },
+    {
+      "name": "april-bent-plain",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 1752,
+      "height": 2336,
+      "alpha": true,
+      "sha256": "d7577762e1632034197f97b2c432e8d9caae7661acaeb5fe7ebc550c615457fc",
+      "costUSD": 0.1221255
+    },
+    {
+      "name": "april-writing-bent",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 1752,
+      "height": 2336,
+      "alpha": true,
+      "sha256": "980cd6200e0f172d3d0bff9e3e60af5c3df41750ed02b858e80f8732d7fc6ff1",
+      "costUSD": 0.0640965
     }
   ]
 }
