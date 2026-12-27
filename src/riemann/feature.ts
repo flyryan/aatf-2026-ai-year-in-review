@@ -23,7 +23,7 @@ import {journey} from './duet.ts'
 import {clearSmear} from './smear.ts'
 import {universe,sunburst,sparks} from './space.ts'
 import {observatory,focus} from './observatory.ts'
-import {letter,preparePaper,releasePaper} from './letter.ts'
+import {letter,preparePaper,stepPaper,releasePaper,settled} from './letter.ts'
 import {captions,stillTime,cuts} from './story.ts'
 import type {PaintBreak} from '../overture/stream.ts'
 import {again,emptied} from '../overture/kept.ts'
@@ -79,6 +79,12 @@ export class Riemann{
     }
   }
   prepareCity(){this.city.prepare(true)}
+  // From the blackout until the letter is all light, a step a picture.
+  prepareLetter(t:number){
+    if(t<cuts.black||t>=settled)return false
+    stepPaper(view(this.frame.width,this.frame.height).portrait)
+    return true
+  }
   // The blackout is two seconds on the audio clock. Use its otherwise
   // empty frames to prime the expensive backgrounds, one shot at a time.
   // All draws also work cold on a direct seek, resize or reduced playback.

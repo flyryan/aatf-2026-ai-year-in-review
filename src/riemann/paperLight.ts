@@ -24,11 +24,17 @@ export function inkAt(c:C,x:number,y:number,w:number,h:number,t:number){
   }
 }
 
+// Long sums, a part at a time. What they give is the same however often they rest.
+function* parts(n:number,most:number,each:(i:number)=>void,from=0):Generator<void>{
+  const some=(a:number,b:number)=>{for(let i=a;i<b;i++)each(i)}
+  for(let a=from;a<n;a+=most){some(a,Math.min(n,a+most));yield}
+}
 // Sample a fixed grain at several scales. Only the points at the
 // intersections of the grid need random values, even on a cold seek.
-function fibres(w:number,h:number,scale:number,salt:number){
+function* fibres(w:number,h:number,scale:number,salt:number):Generator<void,(x:number,y:number)=>number>{
   const cols=Math.ceil(w/scale)+1,rows=Math.ceil(h/scale)+1
-  const values=Float64Array.from({length:cols*rows},(_,i)=>rand(i%cols+1501*Math.floor(i/cols)+salt))
+  const values=new Float64Array(cols*rows)
+  yield* parts(values.length,8000,i=>{values[i]=rand(i%cols+1501*Math.floor(i/cols)+salt)})
   return (x:number,y:number)=>{
     const u=x/scale,v=y/scale,a=Math.floor(u),b=Math.floor(v),i=a+cols*b
     const du=ease(0,1,u-a),dv=ease(0,1,v-b)
@@ -38,27 +44,31 @@ function fibres(w:number,h:number,scale:number,salt:number){
 
 // Damp the broken edge and the spray close to the actual glyphs, even
 // after reflow. The type itself is drawn once on the full size canvas.
-function clearance(p:Uint8ClampedArray,w:number,h:number){
+function* clearance(p:Uint8ClampedArray,w:number,h:number):Generator<void,Float32Array>{
   const mask=new Float32Array(w*h)
-  for(let i=0;i<mask.length;i++)mask[i]=p[4*i+3]>30?0:100
-  for(let i=w+1;i<mask.length;i++)mask[i]=Math.min(mask[i],1+mask[i-1],1+mask[i-w],1.414+mask[i-w-1],1.414+mask[i-w+1])
-  for(let i=mask.length-w-2;i>=0;i--)mask[i]=Math.min(mask[i],1+mask[i+1],1+mask[i+w],1.414+mask[i+w-1],1.414+mask[i+w+1])
+  yield* parts(mask.length,50000,i=>{mask[i]=p[4*i+3]>30?0:100})
+  yield* parts(mask.length,50000,i=>{mask[i]=Math.min(mask[i],1+mask[i-1],1+mask[i-w],1.414+mask[i-w-1],1.414+mask[i-w+1])},w+1)
+  const last=mask.length-w-2
+  yield* parts(last+1,50000,k=>{const i=last-k;mask[i]=Math.min(mask[i],1+mask[i+1],1+mask[i+w],1.414+mask[i+w-1],1.414+mask[i+w+1])})
   return mask
 }
 
-export function paperLight(ratio:number,imprint:(c:C,x:number,y:number,w:number)=>void){
+export type PaperLight=ReturnType<typeof paperLight> extends Generator<unknown,infer Light>?Light:never
+export function* paperLight(ratio:number,imprint:(c:C,x:number,y:number,w:number)=>void){
   // Overscan leaves no hairline of paper behind on fractional pixels.
   const w=704,h=Math.round(w*ratio),m=4,W=w+m*2,H=h+m*2
   const surface=sheet(W,H)
   imprint(surface,W*.5,H*.5,w)
+  yield
   const plate=surface.getImageData(0,0,W,H)
   const p=plate.data,n=W*H
   const {cx,cy,from,span,soft}=lamp(w,h),interval=soft/span
-  const safe=clearance(p,W,H)
+  yield
+  const safe=yield* clearance(p,W,H)
   const rise=new Float32Array(n),field=new Float32Array(n)
-  const coarse=fibres(W,H,38,2217),mid=fibres(W,H,9,78314)
-  const small=fibres(W,H,3,7100),fine=fibres(W,H,1.7,88413)
-  for(let i=0;i<n;i++){
+  const coarse=yield* fibres(W,H,38,2217),mid=yield* fibres(W,H,9,78314)
+  const small=yield* fibres(W,H,3,7100),fine=yield* fibres(W,H,1.7,88413)
+  yield* parts(n,5000,i=>{
     const x=i%W+.5,y=Math.floor(i/W)+.5
     const d=Math.hypot(x-cx-m,y-cy-m)
     const f=.331*coarse(x,y)+.313*mid(x,y)+.39*small(x,y)+.26*fine(x,y)+.37*(rand(24*i)-.5)
@@ -67,17 +77,17 @@ export function paperLight(ratio:number,imprint:(c:C,x:number,y:number,w:number)
     field[i]=f*u*.822
     rise[i]=(from-d)/span
     p[i*4+3]=255
-  }
+  })
   // Every fleck lifts from its own place at the moment that patch of
   // paper disappears. Analytic trajectories also work on reverse seeks.
   const particles:Array<{
     x:number,y:number,birth:number,duration:number,radius:number,phase:number,
     a:number,travel:number,color:string,bright:number,tilt:number
   }>=[]
-  for(let j=1;j<=15900;j++){
+  yield* parts(15901,1000,j=>{
     const x=m+rand(j*9)*w,y=m+rand(j*39)*h
     const i=Math.floor(y)*W+Math.floor(x)
-    if(safe[i]<.22)continue
+    if(safe[i]<.22)return
     const deep=rand(71*j),duration=.104+.21*deep
     const birth=rise[i]+interval*(.108-field[i]+(rand(29*j)-.5)*.115)
     const radius=.52+rand(j*99)**3.7*2.61+1.8*rand(j*63)**38
@@ -88,7 +98,7 @@ export function paperLight(ratio:number,imprint:(c:C,x:number,y:number,w:number)
       travel:w*(.085+.315*deep**1.6)*(.39+.65*rand(j*469)),
       color:palette>.69?'#fffae2':palette>.3?'#ffdb93':palette>.097?'#e5b072':'#fff',
       bright:(.41+.57*rand(117*j)**.55)*(.66+.34*safe[i]),tilt:Math.cos(j*13.17)})
-  }
+  },1)
   return {
     page(c:C,x:number,y:number,ww:number,hh:number,time:number){
       const fracture=ease(0,.129,time)*(1-ease(.887,1,time))

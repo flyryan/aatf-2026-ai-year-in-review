@@ -102,7 +102,9 @@ export function keepers(root,skip=()=>false){
       })
       if(written)return true
       // Or if the function hands out others that read it.
-      const out=types.getSignatureFromDeclaration(home)?.getReturnType()
+      let out=types.getSignatureFromDeclaration(home)?.getReturnType()
+      // What is made in steps comes at the end of them.
+      if(out?.symbol?.name==='Generator')out=types.getTypeArguments(out)[1]
       if(!out||out.getCallSignatures().length===0&&!out.getProperties().some(p=>p.declarations?.some(x=>x.getSourceFile()===source&&inside(x)===home&&
         (ts.isMethodDeclaration(x)||ts.isGetAccessorDeclaration(x)||ts.isPropertyAssignment(x)&&func(x.initializer)||ts.isShorthandPropertyAssignment(x)))))return false
       let read=false
