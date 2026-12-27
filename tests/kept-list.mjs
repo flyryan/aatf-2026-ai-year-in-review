@@ -28,7 +28,7 @@ const reasons={
   'Its scene has a 3D canvas of its own, and is thrown away and built anew.':`
     september/optics.ts Optics.under · september/reservoir.ts Reflections.chain · september/canvas.ts CanvasOptics.frame CanvasOptics.amber CanvasOptics.gold
     september/canvas-atrium.ts CanvasAtrium.image · september/canvas-hall.ts Pool.wide Pool.fine Pool.texture CanvasHall.image CanvasHall.light
-    september/canvas-river.ts CanvasRiver.mirror CanvasRiver.sky · riemann/city.ts Airborne.canvas
+    september/canvas-river.ts CanvasRiver.mirror CanvasRiver.sky CanvasRiver.water · riemann/city.ts Airborne.canvas
     opus/film.ts Opus.behind · opus/arrival.ts Sheet.canvas Sheet.texture · opus/stage.ts Stage.canvas decode.bitmap
     ending/landing/page.ts Page.covers Page.old Page.backs · ending/landing/rake.ts Rake.lit`,
   'Its 3D canvas hears of the stop itself. three.js makes the targets again, and the scene repaints what lies on the card.':`

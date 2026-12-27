@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
-"""Where July's waterfront is sky: public/ending/music/skyline.webp, white for sky.
+"""July's waterfront after the sun: public/ending/music/skyline.webp.
+
+White is where the painting is sky, down to row 226. Below that, green is where it is water, up
+to the quays and the piers. In the water, red is how much sky lies in it and not a house, and blue
+the light of the windows and lamps. Each is mirrored at the waterline it stands on.
 
   python3 art/ending/music/skyline.py            write it
   python3 art/ending/music/skyline.py --check    compare it with the one that is there
 
 Needs numpy and Pillow. In `music` the sun sets behind the painted city. The sky keeps
-its light, the houses go dark, and the sun disappears behind them.
+its light, the houses go dark, and the sun disappears behind them. The river does the same.
 """
 from collections import deque
 from pathlib import Path
@@ -65,10 +69,71 @@ def refine(mask):
     return gray(np.where(near, np.clip((q-.22)/.56, 0, 1), p > .5).astype(np.float64)).filter(ImageFilter.GaussianBlur(.7))
 
 
-out = refine(flood()).convert('RGB').resize((2048, 878), Image.LANCZOS)
+# Units of the painting: 1,000 wide. Where the water starts, and the line the city is mirrored at.
+unit, size = 1000/2048, (2048, 878)
+shore = [(0, 245), (104, 244.6), (106, 246), (184, 246), (187, 240), (210, 240), (214, 241), (291, 241), (293, 238), (335, 238), (380, 234), (455, 231.4), (458, 231.4),
+         (460, 235), (469, 235), (471, 230.5), (590, 230.5), (597, 230.5), (598, 235), (608, 235), (610, 231.5), (660, 233), (735, 236), (822, 238), (824, 242.6), (865, 245), (1000, 245.6)]
+stands = [(0, 245), (180, 245), (215, 241), (290, 240), (340, 238), (400, 235.4), (455, 235), (608, 235), (735, 236.5), (815, 239), (850, 244), (1000, 245.6)]
+
+
+def blur(a, r):
+    """A box as wide as `r` says, row by row down the picture."""
+    out = np.empty_like(a)
+    for y in range(a.shape[0]):
+        k = max(1, int(round(r[y])))
+        out[y] = np.convolve(np.pad(a[y], k, mode='edge'), np.ones(2*k+1)/(2*k+1), 'valid')
+    return out
+
+
+def river(sky):
+    """The sky, the water, and what the dark city leaves in it."""
+    w, h = size
+    c = real(painting)
+    wide = [real(painting.filter(ImageFilter.GaussianBlur(q)))[..., 0] for q in (10, 24)]
+    step = lambda a, b, x: (lambda u: u*u*(3-2*u))(np.clip((x-a)/(b-a), 0, 1))
+    # A lit window is brighter than the wall around it, as in the scene itself.
+    lit = step(.15, .33, c[..., 0]-np.minimum(*wide))*step(.10, .30, c[..., 0]-c[..., 2])*step(.45, .70, c[..., 0])
+    small = lambda a: real(gray(np.clip(a, 0, 1)).resize(size, Image.LANCZOS))
+    lit = small(lit)*(1-sky)
+    x, y = (np.arange(w)+.5)*unit, (np.arange(h)[:, None]+.5)*unit
+    # What glows below the deck of the bridge is the evening, not a window.
+    lit = lit*~((y > 222) & (x > 452) & (x < 614))
+    edge, line = (np.interp(x, *zip(*q)) for q in (shore, stands))
+    line = np.convolve(np.pad(line, 12, mode='edge'), np.ones(25)/25, 'valid')
+    water = np.clip((y-edge)/unit+.5, 0, 1)
+    # From where the light comes that lies here: as far above the line as this is below it
+    up = np.clip((np.minimum(line-.6, 2*line-y))/unit-.5, 0, h-2)
+    row, column = np.floor(up).astype(int), np.arange(w)
+    fetch = lambda a: a[row, column]*(1-(up-row))+a[row+1, column]*(up-row)
+    deep = np.clip(y[:, 0]-238, 0, None)
+    parts = []
+    for a, first, tall, broad in ((fetch(sky), .5, .045, .012), (fetch(lit), .7, .10, .012)):
+        for _ in range(2):
+            a = blur(a, (.4+broad*deep)/unit)
+            # Up and down it is softer still. Every depth takes its share of a few steady blurs.
+            steps = [a]
+            for r in (2, 4, 8, 16):
+                steps.append(box_down(a, r))
+            want = np.clip(np.log2(np.maximum((first+tall*deep)/unit, 1)), 0, 3.999)
+            i = np.floor(want).astype(int)
+            a = np.stack([steps[i[v]][v]*(1-want[v]+i[v])+steps[i[v]+1][v]*(want[v]-i[v]) for v in range(h)])
+        parts.append(a)
+    seen, lights = parts
+    above = sky*(1-water)
+    # Close to us there is only the sky.
+    seen = seen+(1-seen)*step(150, 182, y-246)
+    return Image.merge('RGB', [gray(np.clip(a, 0, 1)) for a in (above+seen*water, above+water, above+1.6*lights*water)])
+
+
+def box_down(a, r):
+    b = np.pad(a, ((r+1, r), (0, 0)), mode='edge').cumsum(0)
+    return (b[2*r+1:]-b[:-(2*r+1)])/(2*r+1)
+
+
+out = river(real(refine(flood()).resize(size, Image.LANCZOS)))
 if '--check' in sys.argv:
     d = np.abs(real(out)-real(Image.open(target).convert('RGB')))
     print(f'mean difference {d.mean():.5f}, more than a tenth apart: {(d.max(-1) > .1).mean():.5%}')
 else:
-    out.save(target, quality=60, method=6)
+    out.save(target, quality=82, method=6)
     print(target.relative_to(root), target.stat().st_size, 'bytes')

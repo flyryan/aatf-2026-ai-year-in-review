@@ -171,6 +171,16 @@ vec4 passing(sampler2D map,vec2 uv,float wide){
 }`
 // The painting goes on as its own mirror image.
 const mirrored='float across(float x){float k=mod(x/1000.,2.);return clamp(k>1.?2.-k:k,.002,.998);}'
+// The river after the sun, with a last shine far out. The dark houses and the bridge lie in it,
+// each below its own waterline, and their windows, broken by the waves: art/ending/music/skyline.py.
+const dark=`
+vec3 late_(vec3 c,vec3 river,float look,float tip){
+  float low=smoothstep(0.,.16,-look);
+  // Along the quays the picture's colours bleed a little.
+  river=max(vec3(0.),river*1.15-.15);
+  c*=mix(vec3(.30,.20,.22),vec3(.055,.065,.11),low);
+  return c*mix(.55,1.20,river.r)+vec3(1.,.62,.26)*river.b*mix(.60,.27,low)*(.55+.9*smoothstep(-.2,.35,tip));
+}`
 export function world(uniforms:U,art:Art){
   const made:{dispose():void}[]=[],keep=<X extends {dispose():void}>(x:X)=>{made.push(x);return x}
   const group=new T.Group()
@@ -182,27 +192,31 @@ export function world(uniforms:U,art:Art){
     return mesh
   }
   // Sky and far bank
-  const evening=[make(quad,`uniform float away;varying vec3 seen;void main(){seen=vec3(position.x*170.+9.,position.y*62.+${f(water)}+62.,away);gl_Position=projectionMatrix*modelViewMatrix*vec4(seen,1.);}`,
+  const evening=[make(quad,`uniform float away;varying vec3 seen,eye_;void main(){seen=vec3(position.x*170.+9.,position.y*62.+${f(water)}+62.,away);eye_=(inverse(modelViewMatrix)*vec4(0.,0.,0.,1.)).xyz;gl_Position=projectionMatrix*modelViewMatrix*vec4(seen,1.);}`,
   base+tone+`
-uniform sampler2D town,sky;uniform float time,power,rise,down,gone,leave;varying vec3 seen;
-${mirrored}
+uniform sampler2D town,sky;uniform float time,power,rise,down,gone,leave;varying vec3 seen,eye_;
+${mirrored}${dark}
 void main(){
   vec2 p=vec2((seen.x-9.)/${f(pano.unit)}+500.,${f(pano.bank)}-(seen.y-${f(water)})/${f(pano.unit)});
   p.x+=gone*${f(drift/pace)};
   vec2 uv=vec2(across(p.x),1.-max(p.y,3.)/428.57);
   vec3 c=texture2D(town,uv).rgb;
   // 1 in the sky, 0 on houses and bridges
-  float open=p.y<3.?1.:texture2D(sky,uv).r;
+  vec3 river=texture2D(sky,uv).rgb,painted=c;
+  float open=p.y<3.?1.:p.y<226.?river.r:0.,wet=p.y<226.?0.:river.g;
   // A lit window is brighter than the wall around it.
-  float lit=smoothstep(.15,.33,c.r-min(textureLod(town,uv,4.6).r,textureLod(town,uv,5.8).r))*smoothstep(.10,.30,c.r-c.b)*smoothstep(.45,.70,c.r)*(1.-open)*step(3.,p.y);
+  float lit=0.;
+  if(down>0.&&open<1.&&p.y>3.)lit=smoothstep(.15,.33,c.r-min(textureLod(town,uv,4.6).r,textureLod(town,uv,5.8).r))*smoothstep(.10,.30,c.r-c.b)*smoothstep(.45,.70,c.r)*(1.-open);
   // Above the painting the same evening goes on.
   float above=smoothstep(30.,-30.,p.y);
-  vec3 high=mix(vec3(.105,.135,.285),vec3(.035,.060,.150),smoothstep(0.,-330.,p.y));
-  float cl=fbm(vec2(p.x*.006+time*.012,p.y*.016))-.42;
-  high+=vec3(.20,.13,.22)*max(0.,cl)*smoothstep(-300.,0.,p.y);
-  vec2 g=floor(vec2(p.x,p.y)*.8);float star=step(.9965,hash2(g+7.));
-  high+=star*(.4+.6*sin(time*2.+hash2(g)*40.))*.55;
-  c=mix(c,high,above);
+  if(above>0.){
+    vec3 high=mix(vec3(.105,.135,.285),vec3(.035,.060,.150),smoothstep(0.,-330.,p.y));
+    float cl=fbm(vec2(p.x*.006+time*.012,p.y*.016))-.42;
+    high+=vec3(.20,.13,.22)*max(0.,cl)*smoothstep(-300.,0.,p.y);
+    vec2 g=floor(vec2(p.x,p.y)*.8);float star=step(.9965,hash2(g+7.));
+    high+=star*(.4+.6*sin(time*2.+hash2(g)*40.))*.55;
+    c=mix(c,high,above);
+  }
   // Night first, then the light comes up from the west.
   vec3 night=c*vec3(.42,.52,.82);
   // The top of the sky stays deep, so that the lights of the notes can shine.
@@ -219,10 +233,14 @@ void main(){
   c+=open*rise*(vec3(1.,.80,.50)*disc*.85+vec3(1.,.46,.16)*(.34*exp(-r*.045)+.20*exp(-abs(s.y)*.07-abs(s.x)*.012)))*(1.-smoothstep(.55,.95,down));
   // Where the painter lit a window it stays lit as its house grows dark, until the
   // new city puts on its own.
-  c=mix(c,c*vec3(.055,.055,.075)+vec3(.010,.014,.030),down*(1.-open));
-  c+=vec3(1.,.62,.26)*lit*down*.55;
+  // Between the quays and the horizon it is water already, and grows dark as the river does.
+  if(down>0.){
+    vec3 dim=c*vec3(.055,.055,.075)+vec3(.010,.014,.030)+vec3(1.,.62,.26)*lit*.55;
+    if(wet>0.)dim=mix(dim,late_(painted*mix(vec3(.42,.52,.82),vec3(1.08,.98,.93),rise)*1.03,river,normalize(seen-eye_).y,0.),wet);
+    c=mix(c,dim,down*(1.-open));
+  }
   // Searchlights over the stadium
-  for(int i=0;i<4;i++){
+  if(down<1.&&p.y<206.)for(int i=0;i<4;i++){
     float k=float(i),a=-1.57+.50*sin(time*(.5+.13*k)+k*1.9)+(k-1.5)*.20;
     vec2 q=p-vec2(700.+30.*k,206.);
     float l=dot(q,vec2(cos(a),sin(a))),s=abs(dot(q,vec2(-sin(a),cos(a))));
@@ -230,14 +248,14 @@ void main(){
   }
   // Town lights breathe.
   float hot=smoothstep(.70,.95,c.r)*smoothstep(203.,212.,p.y)*step(p.y,246.);
-  c+=c*hot*(1.-down)*.5*(noise2(vec2(p.x*.7+time*1.3,p.y*.8-time))-.35);
+  if(hot*(1.-down)>0.)c+=c*hot*(1.-down)*.5*(noise2(vec2(p.x*.7+time*1.3,p.y*.8-time))-.35);
   gl_FragColor=vec4(light(c)*power,leave);
 }`,2.5,{town:{value:art.town},sky:{value:art.sky}}),
   // Water: the evening in it, broken by waves, and the light of the train
   make(keep(new T.PlaneGeometry(1,1,1,1)),`uniform float away;varying vec3 seen,eye_;void main(){seen=vec3(position.x*360.,${f(water)},mix(away,40.,uv.y));vec4 q=modelViewMatrix*vec4(seen,1.);eye_=(inverse(modelViewMatrix)*vec4(0.,0.,0.,1.)).xyz;gl_Position=projectionMatrix*q;}`,
   base+tone+`
 uniform sampler2D town,sky;uniform float time,power,sun,rise,down,nose,leave,gone,away;varying vec3 seen,eye_;
-${mirrored}
+${mirrored}${dark}
 void main(){
   vec3 ray=normalize(seen-eye_);float d=length(seen-eye_);
   // The river goes by as fast as the bridge does.
@@ -267,7 +285,7 @@ void main(){
   painted*=mix(vec3(.42,.52,.82),vec3(1.08,.98,.93),rise)*(.86+.34*smoothstep(-.3,.4,tip));
   c=mix(c,painted,1.-smoothstep(66.,128.,row));
   // After the sun it lies dark, with a last shine far out.
-  c=mix(c,c*mix(vec3(.30,.20,.22),vec3(.055,.065,.11),smoothstep(0.,.16,-ray.y)),down);
+  if(down>0.)c=mix(c,late_(c,textureLod(sky,vec2(across(u.x),1.-clamp(u.y,${f(pano.bank)},424.)/428.57),0.).rgb,ray.y,tip),down);
   // Sun on the crests, under the stadium and towards us
   float way=exp(-pow((seen.x-16.+.16*(seen.z+11.))/(9.+.25*max(0.,-seen.z)),2.));
   float crest=smoothstep(.66,.86,e*.55+b*.55);

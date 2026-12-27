@@ -62,7 +62,7 @@ One word in [src/ending/release.json](../src/ending/release.json) decides it. Th
 
 Change the word and run `npm run peek -- 1800`. When the landing’s or December’s music changed, make the sound again: `print.py`, `join.py` and `alone.py` in [tools/ending/audio](../tools/ending/audio), in this order. When a station’s description changed, run `node tools/ending/says.mjs`. To try another end without changing the file, put `FILM_ENDS=credits` in front of any of these commands.
 
-The ending waits in a script, a stylesheet and files of its own. The page fetches the first of them 75 seconds before December is over, or when somebody jumps past that point. `tools/check-film.mjs` fails if anything of it comes earlier. `node tools/ending/hosted.mjs 4173` serves the built site on this computer by the Worker’s own rules.
+The ending waits in a script, a stylesheet and files of its own. The page fetches the script and the stylesheet about 170 seconds before December is over, if nothing else is loading, and uses them 20 seconds later, while the picture is almost still. The rest follows 75 seconds before the end of December, or when somebody jumps past that point. `tools/check-film.mjs` fails if anything of it comes earlier. `node tools/ending/hosted.mjs 4173` serves the built site on this computer by the Worker’s own rules.
 
 ### January 1: the day’s news on the monitor
 
