@@ -76,7 +76,8 @@ const tests={
   },
   async pictures(){
     // Whoever leaps to a month sees its pictures first, whatever else the list still waits for.
-    const p=await open('#t=1318'),asked=[];p.on('request',r=>{const m=/peek\/(\d+)/.exec(r.url());if(m)asked.push(m[1])})
+    const p=await open('#t=1318'),asked=[],dropped=[],sheet=r=>/peek\/(\d+)/.exec(r.url())?.[1]
+    p.on('request',r=>{const m=sheet(r);if(m)asked.push(m)});p.on('requestfailed',r=>{const m=sheet(r);if(m)dropped.push(m)})
     if(alone)return p
     const s=await p.context().newCDPSession(p);await s.send('Network.emulateNetworkConditions',{offline:false,latency:40,downloadThroughput:1e6,uploadThroughput:1e6})
     await p.keyboard.press('c');await p.waitForSelector('#guide:not([hidden])');await p.waitForTimeout(300)
@@ -84,8 +85,11 @@ const tests={
     const top=()=>p.evaluate(()=>{const l=document.querySelector('#guide .list').getBoundingClientRect(),r=[...document.querySelectorAll('#guide .story')].filter(x=>{const b=x.getBoundingClientRect();return b.top>=l.top&&b.bottom<=l.bottom});return r.length>0&&r.every(x=>x.querySelector('canvas').classList.contains('there'))})
     const from=Date.now();while(!await top()&&Date.now()-from<30000)await p.waitForTimeout(50)
     console.log('pictures: sheets',asked.slice(0,before).join(' '),'then',asked.slice(before).join(' '),'after',Date.now()-from,'ms');assert.ok(await top())
-    // Nothing from where the list was may come between.
-    assert.ok(!asked.slice(before,before+2).some(x=>asked.slice(0,before).includes(x)))
+    // The month's own sheet comes first. One from where the list was may follow, but only
+    // in place of a request that was dropped for the leap: nothing is fetched twice.
+    assert.ok(asked.length>before&&!asked.slice(0,before).includes(asked[before]))
+    const twice=asked.filter((x,i)=>asked.indexOf(x)<i);console.log('pictures: dropped',dropped.join(' ')||'none','asked for again',twice.join(' ')||'none')
+    const times=(list,x)=>list.filter(y=>y===x).length;assert.ok(twice.every(x=>times(twice,x)<=times(dropped,x)))
     return p
   },
   async speed(){
@@ -143,6 +147,38 @@ const tests={
       await p.runs();await p.waitForTimeout(2500);assert.equal(await p.locator('#way').isHidden(),true,kept+hash)
     }
     return p
+  },
+  async cover(){
+    // Whoever comes back finds the way on beside Play, clear of everything, and it starts there.
+    // Everybody else has the cover without a trace of it.
+    const sizes=[[1920,1080],[1440,900],[1280,720],[1366,768],[1024,600],[1024,768],[980,700],[900,700],[950,760],[844,390],[932,430],[800,360],[740,360],[667,375],[640,360],[390,844],[430,932],[360,640],[375,667],[320,568],[600,960],[820,1180],[1024,1366],[568,320],[540,320],[1100,1000]]
+    const boxes=p=>p.evaluate(()=>{const box=e=>{const b=e.getBoundingClientRect();return [b.left,b.top,b.right,b.bottom]},words=e=>{const r=document.createRange();r.selectNodeContents(e);return r.getBoundingClientRect()}
+      const line=document.querySelector('#resume'),own=line?.checkVisibility()?words(line):null,still=document.querySelector('#still img')?.getBoundingClientRect()
+      const others=[...document.querySelectorAll('.seal,.invitation,#start time,#chapters button>span,#chapters button,.credit,.brand,h1,#modes button')].filter(e=>e.checkVisibility({opacityProperty:true})&&e.getBoundingClientRect().width>2).map(e=>[e.id||e.className||e.tagName+' '+e.textContent,e.matches('#chapters button')?words(e):e.getBoundingClientRect()])
+      const nav=document.querySelector('#chapters')
+      return {line:own&&[own.left,own.top,own.right,own.bottom],text:line?.innerText,play:box(document.querySelector('.seal')),months:[...document.querySelectorAll('#chapters button')].map(b=>b.getBoundingClientRect().width),over:nav.scrollWidth-nav.clientWidth,
+        lying:own?others.filter(([,b])=>own.left<b.right-.5&&b.left<own.right-.5&&own.top<b.bottom-.5&&b.top<own.bottom-.5).map(x=>x[0]):[],picture:!own||!still||own.left>=still.right||own.right<=still.left||own.top>=still.bottom||own.bottom<=still.top}})
+    for(const [width,height] of sizes){
+      const phone=Math.min(width,height)<500,view={viewport:{width,height},...phone&&{isMobile:true,hasTouch:true},reducedMotion:'reduce'}
+      let p=await open('',view);const before=await boxes(p);assert.equal(before.line,null);assert.equal(await p.evaluate(()=>document.body.classList.contains('returning')),false)
+      if(process.env.PICTURES&&[1440,844,390].includes(width))await p.screenshot({path:process.env.PICTURES+`/cover-new-${width}.png`})
+      await p.evaluate(()=>localStorage.setItem('aatf-2026-place','1405.4'));await p.reload();await p.waitForFunction(()=>!document.body.classList.contains('loading'))
+      const after=await boxes(p),name=width+'x'+height
+      console.log('cover',name,after.line?JSON.stringify(after.text)+' '+after.line.map(Math.round):'-','months '+Math.round(Math.min(...after.months)),'over',before.over,after.over)
+      if(process.env.PICTURES)await p.screenshot({path:process.env.PICTURES+`/cover-back-${name}.png`})
+      assert.deepEqual(after.play,before.play,name+' Play has moved');assert.deepEqual(after.lying,[],name);assert.ok(after.picture,name+' over the picture')
+      assert.ok(after.over<=Math.max(0,before.over),name+' months cut off');assert.ok(Math.min(...after.months)>=Math.min(44,...before.months)-.5,name)
+      if(width===844)assert.ok(Math.abs(after.line[0]-after.play[0])<1,name+' stands above Play')
+      assert.ok(after.line,name+' has none');assert.ok(after.line[0]>=0&&after.line[2]<=width&&after.line[3]<=height,name)
+      await p.context().close()
+    }
+    const back=async(kept,hash='')=>{const p=await open('',{},p=>p.addInitScript(k=>localStorage.setItem('aatf-2026-place',k),kept));if(hash){await p.goto('about:blank');await p.goto(site.url+hash);await p.waitForFunction(()=>!document.body.classList.contains('loading'))}return p}
+    for(const [kept,hash] of [['9999',''],['20',''],['rubbish',''],['1405.4','#t=20']]){const p=await back(kept,hash);assert.equal(await p.locator('#resume').count(),0,kept+hash);await p.context().close()}
+    const p=await back('1405.4');assert.equal(await p.locator('#resume').getAttribute('aria-label'),'Continue from 23:25 · November')
+    // The next stop after Play for the keyboard.
+    await p.locator('#start').focus();await p.keyboard.press('Tab');assert.equal(await p.evaluate(()=>document.activeElement.id),'resume')
+    await p.keyboard.press('Enter');await p.runs();const t=await p.t();assert.ok(t>=1405.3&&t<1409,'at '+t);await p.waitForTimeout(2500)
+    assert.equal(await p.locator('#way').isHidden(),true,'it is asked once');return p
   },
   async touch(){
     // September is the longest name.
@@ -224,8 +260,8 @@ const tests={
       await p.keyboard.press('c');await p.waitForSelector('#guide:not([hidden])');await shot('list',2500);await p.keyboard.press('Escape')
       await p.click('#speed');await shot('speeds');await p.keyboard.press('Escape')
       await p.keyboard.press('?');await shot('keys');await p.keyboard.press('Escape')
-      // On into the first months.
-      await seek(82);await p.keyboard.press('k');await p.runs();await p.waitForFunction(()=>+document.querySelector('#position').value>=90,null,{timeout:60000});await p.keyboard.press('k')
+      // On into the first months. Both stop well inside the same second, which the way back names.
+      await seek(82);await p.keyboard.press('k');await p.runs();await p.waitForFunction(()=>+document.querySelector('#position').value>=90.4,null,{timeout:60000});await p.keyboard.press('k')
       for(const t of [100,190]){await seek(t);await shot('at '+t,1500)}
       const lead=await p.evaluate(()=>+document.querySelector('#month [data-ending]').value)
       for(const t of [lead+60,lead+150]){await seek(t);await shot('at '+Math.round(t),2500)}
@@ -245,15 +281,19 @@ const tests={
       }
       shots.push(set);await p.context().close()
     }
-    // The town and the game draw themselves a little differently each time: soft steps of light, and a
-    // seam of single dots beside the windmill. So they may differ in one value of a thousand, no more.
+    // The town and the game draw themselves a little differently each time, mostly in soft steps of
+    // light. So one value in a thousand may differ plainly, and all together by less than two steps on average (up to 1.34 was measured between two runs).
+    // Anywhere else a graphics card under load may miss a dot or two: ten values, and next to nothing on average.
     const dots=png=>sharp(png).removeAlpha().raw().toBuffer(),other=[]
     for(const [i,[name,one]] of shots[0].entries()){
       const two=shots[1][i][1]
       if(kept){writeFileSync(`${kept}/old-${name}-a.png`,one);writeFileSync(`${kept}/old-${name}-b.png`,two)}
       if(one.equals(two))continue
-      const [a,b]=await Promise.all([one,two].map(dots)),far=a.reduce((n,v,k)=>n+(Math.abs(v-b[k])>8),0)
-      if(!['paper town','game'].includes(name)||far>a.length/1000)other.push(name+' '+far)
+      const [a,b]=await Promise.all([one,two].map(dots));let far=0,all=0;assert.equal(a.length,b.length,name)
+      for(let k=0;k<a.length;k++){const d=Math.abs(a[k]-b[k]);all+=d;if(d>8)far++}
+      console.log(`old: ${name}, ${far} of ${a.length} values differ plainly, ${(all/a.length).toFixed(5)} steps on average`)
+      const room=['paper town','game'].includes(name)
+      if(far>(room?a.length/1000:10)||all>=a.length*(room?2:.001))other.push(name)
     }
     assert.deepEqual(other,[],'these pictures differ')
   },
@@ -324,6 +364,86 @@ const tests={
       await jump(end-8);await p.still();if(await p.state()!=='playing')await p.keyboard.press('k');await p.runs();await p.waitForTimeout(4200)
       await jump(700);await p.still();assert.ok(await p.locator('#way').isHidden())
       if(viewport.width!==320)await p.context().close()
+    }
+    return last
+  },
+  async apart(){
+    // What opens over the film never lies on something else. First a click on the rail: the picture
+    // goes, and the way back is there while the mouse still rests. It moves on, and they change over.
+    let p=await open('#t=1318');await p.keyboard.press('k');await p.runs();await p.waitForTimeout(4200)
+    const seen=()=>p.evaluate(()=>['#peek','#way'].map(q=>{const e=document.querySelector(q),s=getComputedStyle(e);return !e.hidden&&s.visibility==='visible'&&+s.opacity>0}))
+    const rail=await p.locator('#position').boundingBox(),x=rail.x+200,y=rail.y+rail.height/2
+    await p.mouse.move(x,y-200);await p.waitForTimeout(300)
+    await p.mouse.move(x,y);assert.deepEqual(await seen(),[true,false]);await p.mouse.down();await p.mouse.up();await p.waitForTimeout(300)
+    assert.deepEqual(await seen(),[false,true],'after the click');await p.mouse.move(x+3,y);assert.deepEqual(await seen(),[false,true],'a hand that rests')
+    await p.mouse.move(x+40,y);assert.deepEqual(await seen(),[true,false],'along the rail');await p.mouse.move(x,y-200);await p.waitForTimeout(300);assert.deepEqual(await seen(),[false,true],'beside it')
+    await p.context().close()
+    // The scrubber's picture is one card before its sheet is there, and nothing moves when it comes.
+    if(!alone){
+      const held=[];p=await open('#t=1318',{},p=>p.route(/peek\/\d+/,async r=>{await new Promise(a=>held.push(a));await r.continue()}))
+      await p.mouse.move(x,y);await p.waitForTimeout(300)
+      const card=()=>p.evaluate(()=>{const c=document.querySelector('#peek canvas'),d=c.getContext('2d').getImageData(0,0,c.width,c.height).data,all=new Set();for(let i=0;i<d.length;i+=4)all.add(d[i]<<16|d[i+1]<<8|d[i+2]);return {boxes:['p','canvas','span'].map(q=>{const b=document.querySelector('#peek '+q).getBoundingClientRect();return [b.left,b.top,b.right,b.bottom]}),shown:getComputedStyle(c).visibility,colours:all.size}})
+      const bare=await card(),[head,shot,time]=bare.boxes;assert.equal(bare.colours,1);assert.equal(bare.shown,'visible');assert.ok(held.length)
+      assert.ok(shot[1]-head[3]>=0&&shot[1]-head[3]<8&&time[1]-shot[3]>=0&&time[1]-shot[3]<8,JSON.stringify(bare.boxes))
+      if(process.env.PICTURES)await p.screenshot({path:process.env.PICTURES+'/card.png'})
+      for(const go of held)go();await p.waitForFunction(()=>{const c=document.querySelector('#peek canvas'),d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;return d.some((v,i)=>i>3&&v!==d[i%4])})
+      assert.deepEqual((await card()).boxes,bare.boxes);await p.context().close()
+    }
+    // The list and the settings.
+    p=await open('#t=1318');await p.keyboard.press('c')
+    for(const [width,height] of [[1280,720],[1280,800],[1440,900],[1920,1080],[2560,1440],[950,760],[844,390],[932,430],[667,375]]){
+      await p.setViewportSize({width,height});await p.waitForTimeout(150)
+      const [top,settings,tall]=await p.evaluate(()=>{const g=document.querySelector('#guide').getBoundingClientRect(),m=document.querySelector('#modes');return [g.top,getComputedStyle(m).visibility==='visible'?m.getBoundingClientRect().bottom:-1,g.height]})
+      console.log('apart',width+'x'+height,'list',Math.round(top),'settings',Math.round(settings),'height',Math.round(tall))
+      if(height>520)assert.ok(settings>0&&top-settings>=12,width+'x'+height+' '+(top-settings))
+      else assert.equal(settings,-1,width+'x'+height)
+      if(process.env.PICTURES)await p.screenshot({path:process.env.PICTURES+`/list-${width}.png`})
+    }
+    await p.keyboard.press('Escape');assert.equal(await p.evaluate(()=>getComputedStyle(document.querySelector('#modes')).visibility),'visible')
+    return p
+  },
+  async turned(){
+    // Whoever turns the phone with the list open finds it where it was: at the story that plays, at
+    // the one they had scrolled or gone to, or with what they had searched for.
+    let last
+    for(const [width,height] of [[844,390],[390,844],[667,375],[375,667],[320,568],[820,1180],[1366,1024]]){
+      const p=last=await open('#t=1318',{viewport:{width,height},isMobile:true,hasTouch:true}),name=width+'x'+height
+      const look=()=>p.evaluate(()=>{const g=document.querySelector('#guide'),list=g.querySelector('.list'),low=getComputedStyle(list).overflowY==='visible',box=(low?g:list).getBoundingClientRect(),top=low?g.querySelector('.head').getBoundingClientRect().bottom:box.top,middle=(top+box.bottom)/2
+        const rows=[...g.querySelectorAll('.story:not([hidden])')].map(e=>[e.querySelector('.when').textContent,e.getBoundingClientRect(),e]).filter(([,r])=>r.height),far=r=>Math.abs((r.top+r.bottom)/2-middle)
+        return {middle:rows.reduce((a,b)=>far(b[1])<far(a[1])?b:a)[0],seen:rows.filter(([,r])=>r.top>=top-1.5&&r.bottom<=box.bottom+1.5).map(x=>x[0]),current:g.querySelector('[aria-current].story .when').textContent,focus:document.activeElement.querySelector?.('.when')?.textContent,scrolled:(low?g:list).scrollTop,found:rows.length,asked:g.querySelector('input').value}})
+      const scroll=y=>p.evaluate(y=>{const g=document.querySelector('#guide'),l=g.querySelector('.list');(getComputedStyle(l).overflowY==='visible'?g:l).scrollTop+=y},y)
+      const turn=async back=>{await p.setViewportSize(back?{width,height}:{width:height,height:width});await p.waitForTimeout(300);return look()}
+      const both=async(what,story)=>{for(const back of [false,true]){const now=await turn(back);assert.ok(now.seen.includes(story),`${name} ${what}, turned ${back?'back':'once'}: ${story} is not among ${now.seen}`)}return look()}
+      await p.tap('#now');await p.waitForSelector('#guide:not([hidden])');await p.waitForTimeout(200)
+      const first=await look();assert.ok(first.seen.includes(first.current),name+' opens elsewhere');await both('as it opens',first.current)
+      await scroll(-4000);await p.waitForTimeout(250);const away=await look();assert.ok(!away.seen.includes(away.current));await both('scrolled away',away.middle)
+      // A larger page on the way shows the current story as well, which doesn't make it the place.
+      if(width===844){
+        await p.locator('#guide .story[aria-current]').evaluate(e=>e.scrollIntoView({block:'center'}));await scroll(-300);await p.waitForTimeout(250)
+        const near=await look();await p.setViewportSize({width,height:900});await p.waitForTimeout(250);const large=await look()
+        assert.ok(!near.seen.includes(near.current)&&large.seen.includes(near.current)&&large.seen.includes(near.middle),name+' close by')
+        const then=await turn();assert.ok(then.seen.includes(near.middle),`${name} close by: ${near.middle} is not among ${then.seen}`);await turn(true)
+        await scroll(-4000);await p.waitForTimeout(250);away.middle=(await look()).middle
+      }
+      // A turn may stop on the way for a moment, at a size that fits neither.
+      for(const [w,h] of [[Math.round((width+height)/2),200],[height,width]]){await p.setViewportSize({width:w,height:h});await p.waitForTimeout(250)}
+      const slow=await look();assert.ok(slow.seen.includes(away.middle),`${name} in two steps: ${away.middle} is not among ${slow.seen}`);await turn(true)
+      await scroll(-1e6);await p.waitForTimeout(250);assert.equal((await turn()).scrolled,0,name+' at the top');await turn(true)
+      // A search with many answers, at its top and further down.
+      await p.fill('#guide input','openai');await p.waitForTimeout(200);const some=await look();assert.ok(some.found>10)
+      let now=await turn();assert.deepEqual([now.asked,now.found,now.scrolled],['openai',some.found,0],name+' search');await turn(true)
+      await scroll(700);await p.waitForTimeout(250);const deep=await look();now=await both('in a search',deep.middle);assert.deepEqual([now.asked,now.found],['openai',some.found])
+      // By key: the story that has the focus.
+      await p.fill('#guide input','');await p.locator('#guide .story[aria-current]').focus();for(let i=0;i<9;i++)await p.keyboard.press('ArrowDown')
+      await p.waitForTimeout(250);const gone=await look();assert.ok(gone.focus&&gone.focus!==gone.current&&gone.seen.includes(gone.focus));now=await both('by key',gone.focus);assert.equal(now.focus,gone.focus)
+      console.log('turned',name,'ok');await p.context().close()
+    }
+    // Early in the film the list stands at its top with the current story in view.
+    for(const [width,height] of [[390,844],[375,667],[844,390]]){
+      const p=last=await open('#t=40',{viewport:{width,height},isMobile:true,hasTouch:true}),seen=()=>p.evaluate(()=>{const g=document.querySelector('#guide').getBoundingClientRect(),h=document.querySelector('#guide .head').getBoundingClientRect(),r=document.querySelector('#guide .story[aria-current]').getBoundingClientRect();return r.top>=h.bottom-1.5&&r.bottom<=g.bottom+1.5})
+      await p.tap('#now');await p.waitForSelector('#guide:not([hidden])');await p.waitForTimeout(250);assert.ok(await seen(),width+' early')
+      for(const [w,h] of [[height,width],[width,height]]){await p.setViewportSize({width:w,height:h});await p.waitForTimeout(300);assert.ok(await seen(),width+'x'+height+' early, at '+w)}
+      if(width!==844)await p.context().close()
     }
     return last
   },

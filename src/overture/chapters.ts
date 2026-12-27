@@ -21,7 +21,7 @@ export function chapterNotes(){
     const full=document.querySelector<HTMLButtonElement>('#full')
     if(full){full.disabled=false;full.onclick=()=>jump(0)}
     menu.onchange=()=>openNotes(Number(menu.value))
-    for(const button of document.querySelectorAll<HTMLButtonElement>('#reader [data-jump],#chapters [data-jump]')){
+    for(const button of document.querySelectorAll<HTMLButtonElement>('#reader [data-jump],#chapters [data-jump],#resume')){
       button.disabled=false
       button.onclick=()=>jump(Number(button.dataset.jump))
     }

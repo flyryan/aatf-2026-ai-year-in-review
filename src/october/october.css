@@ -20,7 +20,7 @@
     --links:88px;--margin:var(--pad)
   }
   #theater #poster #chapters{display:grid;grid-template-columns:repeat(5,1fr);gap:0}
-  @media(aspect-ratio>28/25){
+  @media(min-aspect-ratio:1120001/1000000){
     body[data-state=poster]:has(#chapters>button:nth-child(10)){--mid:calc(50% - 22px)}
     body:has(#chapters>button:nth-child(10)) #still img{width:min(100vw - 136px,(100vh - 132px)*1.79167)}
   }

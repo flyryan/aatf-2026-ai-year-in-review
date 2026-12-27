@@ -28,7 +28,7 @@
     #start{bottom:max(calc(env(safe-area-inset-bottom) + 98px),calc(2.5% + 93px))}
     .credit{bottom:max(calc(env(safe-area-inset-bottom) + 110px),calc(2.5% + 105px))}
   }
-  @media(aspect-ratio > 28/25){
+  @media(min-aspect-ratio:1120001/1000000){
     #still ~ #poster{--lift:6px}
     #still ~ #poster .credit{left:auto;right:var(--pad);bottom:calc(var(--lift) + 102px)}
   }

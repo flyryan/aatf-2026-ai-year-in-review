@@ -18,7 +18,7 @@
     --links:88px;--margin:var(--pad)
   }
   #theater #poster #chapters{display:grid;grid-template-columns:repeat(6,minmax(44px,1fr));gap:0}
-  @media(aspect-ratio>28/25){
+  @media(min-aspect-ratio:1120001/1000000){
     body[data-state=poster]:has(#chapters>button:nth-child(12)){--mid:calc(50% - 22px)}
     body:has(#chapters>button:nth-child(12)) #still img{width:min(100vw - 136px,(100vh - 132px)*1.79167)}
   }
@@ -30,7 +30,7 @@
   #theater #poster #chapters .suffix{display:none}
   #theater #poster #chapters button{font:600 clamp(13px,3cqw,15px)/1.22 Jet,monospace;padding:0}
 }
-@media(aspect-ratio>28/25){
+@media(min-aspect-ratio:1120001/1000000){
   @media(max-width:936px){
     body[data-state=poster] #theater #poster:has(#chapters>button:nth-child(12)) #start time{display:none}
   }
@@ -39,7 +39,7 @@
       position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden
     }
   }
-  @media(640px < width <= 696px){
+  @media(min-width:640.02px) and (max-width:696px){
     body[data-state=poster] #theater #poster:has(#chapters>button:nth-child(12)){
       --wordmark:62px
     }
@@ -74,7 +74,7 @@
     --links:88px;--margin:clamp(1px,50vw - 154px,var(--pad))
   }
   #theater #poster #chapters:has(>button:nth-child(13)){display:grid;grid-template-columns:repeat(7,minmax(44px,1fr));gap:0}
-  @media(aspect-ratio>28/25){
+  @media(min-aspect-ratio:1120001/1000000){
     body[data-state=poster]:has(#chapters>button:nth-child(13)){--mid:calc(50% - 22px)}
     body:has(#chapters>button:nth-child(13)) #still img{width:min(100vw - 136px,(100vh - 132px)*1.79167)}
   }
@@ -83,13 +83,13 @@
   #theater #poster #chapters:has(>button:nth-child(13)) .suffix{display:none}
   #theater #poster #chapters:has(>button:nth-child(13)) button{font:600 clamp(13px,3cqw,15px)/1.22 Jet,monospace;padding:0}
 }
-@media(aspect-ratio>28/25){
+@media(min-aspect-ratio:1120001/1000000){
   body[data-state=poster] #theater #poster:has(#chapters>button:nth-child(13)){--rail:clamp(2vw,50vw - 446px,var(--gutter))}
   @media(max-width:975px){
     body[data-state=poster] #theater #poster:has(#chapters>button:nth-child(13)){--wordmark:77px}
     body[data-state=poster] #theater #poster:has(#chapters>button:nth-child(13)) #start time{display:none}
   }
-  @media(640px < width <= 750px){
+  @media(min-width:640.02px) and (max-width:750px){
     body[data-state=poster] #theater #poster:has(#chapters>button:nth-child(13)){--wordmark:62px}
     body[data-state=poster] #theater #poster:has(#chapters>button:nth-child(13)) .cover{display:block;padding:0}
     body[data-state=poster] #theater #poster:has(#chapters>button:nth-child(13)) #start{

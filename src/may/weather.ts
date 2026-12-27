@@ -3,6 +3,7 @@ import {cliff,lane,widthAt} from '../january/lens.ts'
 import {front,mill} from '../january/mill.ts'
 import {mod,rand} from '../stage/math.ts'
 import {finish} from '../overture/steps.ts'
+import {whole} from '../stage/whole.ts'
 
 // A locked camera on January's coast. The mill, trail, fence posts and the
 // snow they collect are all registered to the same ground plane.
@@ -26,6 +27,8 @@ walk.closePath()
 function* landscape(grass:HTMLImageElement,snow:boolean){
   const c=sheet(w,h-456)
   c.translate(0,-456)
+  // The cliff's own edge stayed behind as a line in the sea.
+  whole(c)
   const rock=snow?tint(c,237,548,282,673,'#677b8e','#475674','#243d54'):tint(c,237,548,282,673,'#b99163','#816042','#496073')
   paint(c,cliffside,rock,2,'#4a3838')
   c.save();c.clip(cliffside)
@@ -205,6 +208,7 @@ export function sky(c:C,coast:HTMLImageElement,luna:HTMLCanvasElement,t:number,n
   c.fillStyle=tint(c,0,0,0,h,'#101e35fb','#172c46e5','#264261dd','#3c5a70bc','#1e3c59b5')
   c.fillRect(0,0,w,h)
   c.drawImage(luna,0,-14*(1-night))
+  whole(c)
   for(let i=0;i<93;i++){
     const x=rand(i+.7)*w,y=rand(i+.2)*363
     if((x-241)**2+(y-207)**2<4100)continue
@@ -344,6 +348,7 @@ export class Postcard{
       c.save();c.globalAlpha=1-ease(.29,.83,depth);c.drawImage(set.flowers,0,498);c.restore()
     }
     set.blanket(c,set.drifts,depth)
+    whole(c)
     barrier(c,depth)
     flurry(c,t,false)
     tower.clearRect(centre-264,0,528,582)
@@ -357,6 +362,7 @@ export class Postcard{
       tower.drawImage(roof.canvas,508,175)
     }
     c.drawImage(tower.canvas,centre-264,0)
+    whole(c)
     flurry(c,t,true)
     return c.canvas
   }

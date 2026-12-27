@@ -14,6 +14,6 @@
   #chapters{width:calc(100vw - 2px);margin-left:calc(1px - var(--pad));justify-content:space-between}
   #chapters button{font-size:13px;padding-inline:10.9px}
 }
-@media(max-height:304px) and (aspect-ratio > 28/25) and (max-width:491px){
+@media(max-height:304px) and (min-aspect-ratio:1120001/1000000) and (max-width:491px){
   #still ~ #poster .credit{bottom:calc(var(--lift) + 58px)}
 }

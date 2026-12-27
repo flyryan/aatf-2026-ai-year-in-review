@@ -1,6 +1,7 @@
 // Where the film's months and stories begin. Sources in the page already has all of it: the
 // name of every month, and each story with its headline, its date and its second. Nothing is
 // written down twice.
+export {clock,place,recall,remember} from './left.ts'
 export interface Place{at:number,name:string}
 // `film` names a film of its own that begins with a story. `part` is a piece of the film that
 // has a name and no story.
@@ -10,7 +11,6 @@ export interface Part{at:number,name?:string,film?:string}
 // A link can ask for a hair less than a cut. The picture rounds up there, and so does this.
 const hair=5e-4
 export const indexAt=(list:readonly {at:number}[],t:number)=>Math.max(0,list.findLastIndex(p=>p.at<=t+hair))
-export const clock=(t:number)=>Math.floor(t/60+1e-9)+':'+String(Math.floor(t+1e-6)%60).padStart(2,'0')
 export const spoken=(t:number)=>{
   const s=Math.floor(t+1e-6),of=(n:number,unit:string)=>n+' '+unit+(n===1?'':'s')
   return s<60?of(s,'second'):of(Math.floor(s/60),'minute')+(s%60?' '+of(s%60,'second'):'')
@@ -69,13 +69,6 @@ export function notches(at:readonly number[],length:number,thumb=14,gap=3){
 // A dot over the rail where a film of its own begins.
 export const dots=(at:readonly number[],length:number,thumb=14)=>
   at.map(t=>`radial-gradient(circle at ${across(t/length,thumb)} var(--dots),var(--ivory) 2px,transparent 2.75px)`).join(',')||'none'
-
-// The place somebody left, from what the device kept. Another release can be longer or shorter,
-// and anything can stand in a browser's storage: only a second between the two counts.
-export const place=(kept:string|null,from:number,until:number)=>{
-  const t=kept===null||!/^\d+(\.\d+)?$/.test(kept)?NaN:Number(kept)
-  return t>=from&&t<until?t:undefined
-}
 
 export const speeds=[.75,1,1.25,1.5,2] as const
 export const rated=(speed:number)=>speed+'×'

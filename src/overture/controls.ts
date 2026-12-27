@@ -4,7 +4,7 @@
 import style from './controls.css?inline'
 import {wear} from './wear.ts'
 import {guide as make,keys} from './guide/open.ts'
-import {called,clock,dots,enough,far,faster,find,indexAt,lasting,losable,months,neighbour,notches,place,plain,rated,speeds,spoken,stories,wayBack,withParts,type Part,type Story} from './places.ts'
+import {called,clock,dots,enough,far,faster,find,indexAt,lasting,losable,months,neighbour,notches,place,plain,rated,recall,remember,speeds,spoken,stories,wayBack,withParts,type Part,type Story} from './places.ts'
 import type {Remote,Controls} from './player.ts'
 import type {small} from './peek.ts'
 import type {emptied} from './kept.ts'
@@ -23,11 +23,6 @@ export interface Host{
 
 // What the film's own script lends it, so that nothing comes twice.
 export interface Own{small:typeof small,emptied:typeof emptied}
-
-// Where somebody left the film, for the next visit on the same device. A browser may keep nothing.
-const key='aatf-2026-place'
-const recall=()=>{try{return localStorage.getItem(key)}catch{return null}}
-const remember=(t:number)=>{try{if(t)localStorage.setItem(key,t.toFixed(2));else localStorage.removeItem(key)}catch{/* Then it begins at the beginning. */}}
 
 export function controls(parts:readonly Part[],{small,emptied}:Own){
   wear(style)

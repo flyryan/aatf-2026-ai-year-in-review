@@ -1,0 +1,49 @@
+/* "Continue from", the quiet line below "Play film" (again.ts). Only a cover that somebody comes
+   back to has it. Play keeps its place, its words move up by half a line, and nothing else moves
+   but the months, a little, where the line is the longer of the two. */
+#start :is(.invitation,time){transition:transform .24s cubic-bezier(.2,.7,.2,1)}
+.returning{--up:-12px}
+.returning #start{grid-column:1}
+.returning #start :is(.invitation,time){transform:translateY(var(--up))}
+/* What is loaded shows between the two lines. */
+.returning #start .loading-progress{bottom:-1px}
+#resume{
+  grid-area:2/1;place-self:start;margin:calc(.5*var(--row) + 2px) 0 0 calc(clamp(42px,7dvh,74px) + clamp(8px,1vw,16px));padding:2px 0 0;
+  place-items:start;pointer-events:auto;white-space:nowrap;text-align:left;color:#e5d6bd;
+  font:600 clamp(14px,min(1.12vw,1.9dvh),17px)/1.25 Work,sans-serif;font-variant-numeric:tabular-nums;
+  text-decoration:underline #ffd27e99;text-underline-offset:.26em;animation:resume .24s
+}
+@keyframes resume{from{opacity:0}}
+#resume :is(b,i){font:inherit}
+#resume:focus-visible{color:var(--honey)}
+@media(hover:hover){#resume:hover{color:var(--honey);text-decoration-color:currentColor}}
+
+/* The months need 44px each. So on a smaller window the month goes first, and then a word. */
+@media(min-aspect-ratio:1120001/1000000){
+  .returning #chapters{grid-column:2}
+  @media(max-width:1239px),(max-height:779px){#resume b i{display:none}}
+  @media(max-width:1039px),(max-height:689px){#resume b{display:none}}
+  @media(max-width:975px){#resume i{display:none}}
+  /* No room is left. The film itself still offers it once it plays (controls.ts). */
+  @media(min-width:751px) and (max-width:869px){#resume{display:none}.returning{--up:0px}}
+}
+@media(max-aspect-ratio:28/25){
+  #resume{margin-top:calc(.5*var(--play-row) + 2px);margin-left:calc(var(--pad) - var(--margin) + clamp(42px,7dvh,74px) + clamp(8px,1vw,16px))}
+  @media(max-width:479px){#resume{font-size:14px}#resume b i{display:none}}
+  @media(max-width:355px){#resume b{display:none}}
+  @media(max-height:490px){#resume{display:none}.returning{--up:0px}}
+}
+/* A phone held sideways has a free margin beside the picture, above Play. */
+@media(min-width:751px) and (max-height:440px) and (min-aspect-ratio:2/1){
+  .returning{--up:0px}
+  #resume{display:inline-grid;grid-area:auto;position:absolute;left:var(--rail);bottom:calc(var(--row) + 2px);margin:0;font-size:14px;line-height:1.36}
+  #resume span span{display:block}
+  #resume :is(b,i,b i){display:inline}
+}
+/* On a smaller one Play stands in that margin itself (december.css), and this right below it. */
+@media(min-aspect-ratio:1120001/1000000) and (max-width:750px){
+  #resume{position:absolute;top:calc(50% + 24px);left:0;width:68px;margin:0;justify-items:center;font-size:13px;text-align:center}
+  #resume span span{display:block}
+  @media(max-width:550px){#resume{top:calc(var(--mid,50%) + 24px)}}
+}
+@media(prefers-reduced-motion:reduce){#resume{animation:none}}

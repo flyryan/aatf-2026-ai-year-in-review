@@ -9,7 +9,7 @@
 /* Eleven 44px targets, even on a short, wide phone. Preserve the
    picture's original margins at the top. Trade the clock and invitation
    for room along the lower edge before giving Play its own row. */
-@media(aspect-ratio>28/25){
+@media(min-aspect-ratio:1120001/1000000){
   body[data-state=poster] #theater #poster:has(#chapters>button:nth-child(11)){
     --rail:clamp(2vw,50vw - 412px,var(--gutter))
   }
@@ -27,7 +27,7 @@
       position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden
     }
   }
-  @media(550px < width <= 640px){
+  @media(min-width:550.02px) and (max-width:640px){
     body[data-state=poster] #theater #poster:has(#chapters>button:nth-child(11)){
       --wordmark:62px
     }
@@ -52,7 +52,7 @@
     --links:88px;--margin:var(--pad)
   }
   #theater #poster #chapters{display:grid;grid-template-columns:repeat(6,minmax(44px,1fr));gap:0}
-  @media(aspect-ratio>28/25){
+  @media(min-aspect-ratio:1120001/1000000){
     body[data-state=poster]:has(#chapters>button:nth-child(11)){--mid:calc(50% - 22px)}
     body:has(#chapters>button:nth-child(11)) #still img{width:min(100vw - 136px,(100vh - 132px)*1.79167)}
   }
