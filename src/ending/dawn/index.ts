@@ -72,8 +72,8 @@ export function free(w:number,h:number):Free[]{
   }).filter(b=>b.width>0&&b.height>0).sort((a,b)=>b.width*b.height-a.width*a.height)
 }
 // Here the red line comes home: a place in the hall, and the camera turns so
-// that it lies exactly on the third dot.
-export const enter=[-9,.06,-31] as const,arrives=1.6
+// that it lies exactly on the third dot. All of the line runs into it.
+export const enter=[-9,.06,-31] as const,arrives=1.6,takes=.9
 
 export const make:Make=(kit:Kit):Station=>{
   const group=new Group(),vec=()=>new Vector4()
@@ -122,7 +122,9 @@ export const make:Make=(kit:Kit):Station=>{
   }
   return {
     group,
-    red:{enter,enters:.06,until:arrives},
+    red:{enter,enters:.06,until:arrives,takes,opens:[-1,-.1],
+      // From the right, along the row of the dots.
+      comes(w,h){const phone=upright(w,h),[x,y]=dots(phone)[2],[a,b]=through(onDesk(phone),x,y),[c,d]=through(onDesk(phone),size(phone)[0],y);return [c-a,b-d]}},
     says:[[.4,'New Year’s morning. Snow falls over the roofs. Skunky is asleep at his desk, his head on his arms, and the first sun comes through the window behind him. Beside him lies the page: “2027 will be”, and three red dots. Next to it, on last year’s turned leaf, lies the red pencil.'],
       [cues.wakes+.4,'The old monitor wakes by itself. '+(today.shows==='waiting'?'It shows a test card, and in its circle it is snowing: AI News Daily, January 1, 2027.':'It shows AI News Daily, '+today.date+': “'+today.headline.replace(/[^.?!]$/,'$&.')+'”')]],
     stills:[[-1.6,3.4],[4.6,cues.sun[1]]],
@@ -151,7 +153,7 @@ export const make:Make=(kit:Kit):Station=>{
     },
     view({t,w,h}:Frame):View{
       const phone=upright(w,h),position:[number,number,number]=[0,phone?3.9:3.3,5.6],fov=phone?58:42,g=Math.tan(fov*Math.PI/360)
-      const [x,y]=third(Math.min(t,2.4),w,h),X=(x*2-1)*g*w/h,Y=(1-2*y)*g
+      const [x,y]=third(Math.min(t,arrives+takes),w,h),X=(x*2-1)*g*w/h,Y=(1-2*y)*g
       // Which way to look, so that `enter` is seen in the direction (X,Y).
       const dx=enter[0]-position[0],dy=enter[1]-position[1],dz=enter[2]-position[2],far=Math.hypot(dx,dy,dz)
       const up=Math.asin(dy/far*Math.sqrt(1+X*X+Y*Y)/Math.sqrt(1+Y*Y))-Math.atan(Y)

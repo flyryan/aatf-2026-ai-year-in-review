@@ -32,6 +32,8 @@ export interface Line{
   // at the tip (0) and runs back to where the line began (1). Where it has
   // been, a gold thread stays. at(to-gold*(to-from)) is its place.
   set(to:number,from?:number,gold?:number,glow?:number):void
+  // What stands before it hides it. 1 lets it through: a painting has covered all that.
+  through(k:number):void
   // Where the stroke is after so many metres, in the line's own space.
   at(metres:number):Vector3
   dispose():void
@@ -76,7 +78,7 @@ export function line(kit:Kit,{points,width=.017,unrest=1,sharp=false,seed=1,pres
     return g
   }
   const geometry=build()
-  const u={drawn:{value:[0,0]},gold:{value:0},glow:{value:1},half1:{value:width/2},reach:kit.air.reach,now:kit.air.now,...typing(kit)}
+  const u={drawn:{value:[0,0]},gold:{value:0},glow:{value:1},through:{value:0},half1:{value:width/2},reach:kit.air.reach,now:kit.air.now,...typing(kit)}
   // The ribbon turns to whoever looks at it, and never gets thinner than the
   // picture can show.
   const vertex=(wide:number)=>/* glsl */`
@@ -95,7 +97,7 @@ void main(){
   k=info.xyz;shines=lit;gl_Position=projectionMatrix*viewMatrix*p;
 }`
   const stroke=new Mesh(geometry,new ShaderMaterial({uniforms:u,transparent:true,side:DoubleSide,vertexShader:vertex(2.1),
-    fragmentShader:/* glsl */`uniform vec2 drawn;uniform float glow;uniform float gold;uniform float now;uniform float half1;varying vec3 k;varying float px;varying float wide1;varying float shines;${noise}${typed}
+    fragmentShader:/* glsl */`uniform vec2 drawn;uniform float glow;uniform float gold;uniform float now;uniform float half1;uniform float through;varying vec3 k;varying float px;varying float wide1;varying float shines;${noise}${typed}
 void main(){
   if(k.x>drawn.x||k.x<drawn.y)discard;
   float x=k.y*wide1,s=k.x,half0=max(px,.5);
@@ -114,7 +116,7 @@ void main(){
   float half2=px*(.97+.06*value(vec2(s*31.,5.))+(tooth-.55)*.44*rough),b=max(coc,.62);
   float cover=clamp((half2+b-abs(x))/(2.*min(half2,b)),0.,1.)*min(1.,half2/b);
   cover*=mix(1.,smoothstep(.66,.22,tooth+.42*v*v-press*.62),rough);
-  float a=cover*open1();
+  float a=cover*mix(open1(),1.,through);
   if(a<.004)discard;
   float fresh=exp(-(drawn.x-s)*2.6);
   vec3 c=vec3(${red.join()})*(.66+.42*press+.36*(tooth-.4)*close);
@@ -126,7 +128,7 @@ void main(){
   // Light only adds: it leaves the hall behind it as it is.
   const light=new Mesh(geometry,new ShaderMaterial({uniforms:u,transparent:true,depthWrite:false,side:DoubleSide,vertexShader:vertex(9),
     blending:CustomBlending,blendEquation:AddEquation,blendSrc:OneFactor,blendDst:OneFactor,blendSrcAlpha:ZeroFactor,blendDstAlpha:OneFactor,
-    fragmentShader:/* glsl */`uniform vec2 drawn;uniform float glow;uniform float gold;uniform float now;uniform float half1;varying vec3 k;varying float px;varying float wide1;varying float shines;${noise}${typed}
+    fragmentShader:/* glsl */`uniform vec2 drawn;uniform float glow;uniform float gold;uniform float now;uniform float half1;uniform float through;varying vec3 k;varying float px;varying float wide1;varying float shines;${noise}${typed}
 void main(){
   if(k.x>drawn.x||k.x<drawn.y)discard;
   float x=k.y*wide1,w=max(px,.8),v=x/w,behind=drawn.x-k.x,b=max(coc,.7);
@@ -140,7 +142,7 @@ void main(){
   c+=vec3(1.,.09,.035)*exp(-v*v*.16)*glow*(.030+.62*exp(-behind*5.));
   float left=min(drawn.x-k.x,k.x-drawn.y)*px/(half1*k.z);
   if(veil<.5)c+=vec3(1.,.085,.03)*exp(-v*v*.7)*.8;
-  c*=edge*open1()*smoothstep(0.,w*2.2+b,left)*shines;
+  c*=edge*mix(open1(),1.,through)*smoothstep(0.,w*2.2+b,left)*shines;
   gl_FragColor=vec4(c,0.);
 }`}))
   stroke.frustumCulled=light.frustumCulled=false;light.renderOrder=6;stroke.renderOrder=5
@@ -152,6 +154,7 @@ void main(){
       u.drawn.value[0]=to;u.drawn.value[1]=from;u.gold.value=gold;u.glow.value=glow
       root.visible=to>from
     },
+    through(k){u.through.value=k},
     at(m){
       if(m<=0)return path[0].clone()
       if(m>=length)return path[path.length-1].clone()

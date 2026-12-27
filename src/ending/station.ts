@@ -4,6 +4,7 @@ import type {Step} from '../overture/shaders.ts'
 import type {StationId} from './timing.ts'
 import type {Lights} from './world/light.ts'
 import type {Air} from './world/air.ts'
+import type {Line} from './world/line.ts'
 import type {SendOptions} from './world/send.ts'
 
 export type {Step}
@@ -67,7 +68,16 @@ export interface Station{
   // hall draws it in between: it is at `enter` at `until`, and sets out from
   // `leave` at `from`. Local space and time. `enters` and `leaves` are how wide it
   // is there, in metres, if a station draws it wider than the hall does (.017).
-  readonly red?:{enter?:Point,until?:number,enters?:number,leave?:Point,from?:number,leaves?:number}
+  // `takes` is for a painted place, where nothing of the hall stays: there the line runs into
+  // `enter` with all it has, and its last bit is in after so many seconds more. `behind` is the
+  // station's own line, which goes there too: the tail of it is in `place` at `at`, and in
+  // `leave` `for` seconds later. `leans` is how hard it leans there. While the painting
+  // `opens`, what stood before `line` in the hall goes and hides it no longer, and the hall
+  // brings it to rest in the picture, whatever the camera does. `comes` is the side the line
+  // comes from in the end, to the right and up in the picture.
+  readonly red?:{enter?:Point,until?:number,enters?:number,takes?:number,opens?:readonly [from:number,to:number],comes?(w:number,h:number):readonly [x:number,y:number],
+    leave?:Point,from?:number,leaves?:number,
+    behind?:{readonly at:number,readonly for:number,readonly place:Point,readonly leans:number,readonly line?:Pick<Line,'root'|'through'>}}
   dispose():void
 }
 export interface Kit{

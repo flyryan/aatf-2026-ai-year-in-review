@@ -27,7 +27,11 @@ export const cue={
   river:37.6,flows:end-32.1,
   // December's covers come together again and go out at the address.
   last:end-6,lastStep:2.6/(december-1),lastWay:2.4,
-  // The red line runs on to the page in `dawn`, and takes its tail along.
-  home:end-1.2,homeEnd:end+.6
+  // The red line runs on to the page in `dawn`, and takes its tail along: at `homeEnd`
+  // that has passed the place where the river's line ends.
+  homeEnd:end+.5
 } as const
+// How many metres of the river's line are still to go for its tail. From far in front it
+// comes quickly, and seen from here always at much the same pace.
+export const homeward=(t:number)=>{const left=Math.max(0,cue.homeEnd-t);return left*(3.8+10*left)}
 export {sat,smooth}

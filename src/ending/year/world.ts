@@ -10,7 +10,7 @@ import {Pages} from './pages.ts'
 import {Windows,bend} from './windows.ts'
 import {Towers,chartOf,pass,setChart} from './days.ts'
 import {Town} from './town.ts'
-import {cue,sat,smooth} from './time.ts'
+import {cue,end,homeward,sat,smooth} from './time.ts'
 import {days} from './numbers.ts'
 import {flowTable} from './swirl.ts'
 
@@ -18,6 +18,23 @@ import {flowTable} from './swirl.ts'
 // From there the hall draws it on, home to the page.
 const bed=[[-4,-53.2],[-1.9,-50.4],[.1,-46],[1.45,-40.6],...Array.from({length:12},(_,i)=>{const a=15-2*i;return [bend(a),-20-a]})]
 export const parting=[-4,.06,-53.2] as const
+// Where its tail is so many seconds before it gets there.
+export function upstream(before:number){
+  const [[x,z],[X,Z]]=bed,m=homeward(cue.homeEnd-before)/Math.hypot(X-x,Z-z)
+  return [x+(X-x)*m,parting[1],z+(Z-z)*m] as const
+}
+// The river's line, at any second of `year`.
+export function rivers(kit:Kit){
+  // Drawn ten times smaller: its grain then runs as long as the river does.
+  const finer=10,l=line(kit,{points:bed.map(([x,z])=>[x/finer,parting[1]/finer,z/finer] as const),width:.10,unrest:0})
+  l.root.scale.setScalar(finer)
+  return {...l,goes(t:number){
+    // Its end in front goes out before it comes into the picture, on its way to the page.
+    l.set(t>cue.release+.6?Math.min(l.length*smooth(cue.release+.6,cue.river+1.4,t),homeward(t)/finer):0,0,0,.9*(1-smooth(end-1.6,end-.9,t)))
+    // The hall may have moved it: see `behind` in station.ts.
+    l.root.matrixAutoUpdate=true;l.through(0)
+  }}
+}
 // `year` and `names` are one place with one set of windows. Whoever comes
 // first builds it, whoever leaves last gives it back.
 export class World{
@@ -35,7 +52,7 @@ export class World{
   private shape=0
   private towers?:Towers
   private second?:Line
-  private third?:Line
+  private third?:ReturnType<typeof rivers>
   private straight=0
   private half=.6
   private windows?:Windows
@@ -52,6 +69,8 @@ export class World{
       flow:{value:null},pageA:{value:this.pages.sheets[0]},pageB:{value:this.pages.sheets[1]},pageC:{value:this.pages.sheets[2]},close1:{value:this.pages.close},chart:{value:new Vector4()},chart2:{value:new Vector4()},riverAt:{value:new Vector4()},goalA:{value:new Vector3()},goalB:{value:new Vector3()},
       reach:kit.air.reach,size:kit.air.size}
   }
+  // The river's line, for whoever draws it on.
+  get river(){return this.third}
   // Where December's covers end: a row under the address.
   // `half` is half the picture's width, one metre away.
   goals(a:Vector3,b:Vector3,half:number){this.half=half;this.shared.goalA.value.copy(a);this.shared.goalB.value.copy(b)}
@@ -113,9 +132,7 @@ export class World{
     const mouth=new Vector3(points[way.first][0],.05,points[way.first][2]),turn=thread(mouth,this.table!.image.data as Float32Array)
     const second=this.second=line(this.kit,{points:[[points[0][0],.05,points[0][2]],[mouth.x,.05,mouth.z+14],[mouth.x,.05,mouth.z+8],...turn.map(p=>p.toArray())],width:.20,unrest:0})
     yield 'work'
-    const third=this.third=line(this.kit,{points:bed.map(([x,z])=>[x/10,.006,z/10] as const),width:.10,unrest:0})
-    // Drawn ten times smaller: its grain then runs as long as the river does.
-    third.root.scale.setScalar(10)
+    const third=this.third=rivers(this.kit)
     this.group.add(red.root,second.root,third.root)
     yield 'work'
     const c=this.kit.renderer.domElement;this.arrange(c.width/c.height)
@@ -142,8 +159,7 @@ export class World{
     // Into the swirl with the windows, and up.
     const second=this.second!,run=sat((t-cue.pulled-.3)/4.4),begin=this.straight/second.length
     second.set(over?second.length*(begin+(1-begin)*(run*run*(3-2*run)*.6+run*.4)):0,second.length*smooth(cue.full+.4,cue.release+1.4,t),0,1)
-    const third=this.third!
-    third.set(t>cue.release+.6?third.length*smooth(cue.release+.6,cue.river+1.4,t)*(1-smooth(cue.home,cue.homeEnd,t)):0,0,0,.9)
+    this.third!.goes(t)
   }
   release(){
     if(--this.users>0)return

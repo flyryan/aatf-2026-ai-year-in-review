@@ -7,7 +7,7 @@ import {mix,sat} from '../stage/math.ts'
 import {Pace} from '../opus/pace.ts'
 import {stations,at,lasts,credits as end,type StationId} from './timing.ts'
 import {fewer,upright} from './shape.ts'
-import type {Kit,Station,Frame,Make} from './station.ts'
+import type {Kit,Station,Frame,Make,Point} from './station.ts'
 import {finder} from './places.ts'
 import {standin} from './standin.ts'
 import {leads,joined,over,reach} from './path.ts'
@@ -17,6 +17,7 @@ import {Lens,type Look} from './world/lens.ts'
 import {Hall} from './world/hall.ts'
 import {Dust} from './world/dust.ts'
 import {line,type Line} from './world/line.ts'
+import {thread,type Eye,type Thread} from './world/thread.ts'
 import {send,type SendOptions} from './world/send.ts'
 import {lift} from './world/type.ts'
 import {graphics} from '../overture/kept.ts'
@@ -27,6 +28,10 @@ const soft=(x:number)=>{const t=sat(x);return t*t*t*(t*(t*6-15)+10)}
 const limit=1920*1200
 // This long before a station is seen, its work begins.
 const lead=17
+// How long the red line is still seen after it has come to a station.
+const runs=(s:Station)=>s.red?.enter?(s.red.until??0)+(s.red.takes??.5):0
+// A camera in the world.
+interface Watch{position:Vector3,ahead:Vector3,fov:number,roll:number,focus:number,blur:number,hall:number,plain:number}
 interface Place{
   id:StationId
   matrix:Matrix4
@@ -80,7 +85,7 @@ export class Credits{
   readonly dust:Dust
   readonly kit:Kit
   private readonly places:Place[]
-  private readonly links=new Map<StationId,Line>()
+  private readonly links=new Map<StationId,Line|Thread>()
   private guest?:Place
   private readonly opening:Generator<Step>
   private set=false
@@ -280,7 +285,7 @@ export class Credits{
     }
     if(since<0||!next)return true
     const red=next.station?.red
-    return since<Math.max(late,turns(next),red?.enter?(red.until??0)+.5:0)
+    return since<Math.max(late,turns(next),red?runs(next.station!):0)
   }
   // Seconds until something is seen that isn't ready yet.
   left(time:number){return Math.min(this.set?Infinity:-time,...this.wanted(time).filter(p=>!p.ready).map(p=>this.span(p)[0]-time))}
@@ -298,7 +303,7 @@ export class Credits{
     return {...p===this.guest?{t:time,lasts:Infinity}:{t:time-at[id],lasts:lasts[id]},time,w,h,phone:upright(w,h),low}
   }
   // The camera of one station, in the world.
-  private seen(p:Place,f:Frame){
+  private seen(p:Place,f:Frame):Watch{
     const v=p.station!.view(f),position=new Vector3(...v.position),target=new Vector3(...v.target)
     const focus=v.focus??position.distanceTo(target)
     position.applyMatrix4(p.matrix);target.applyMatrix4(p.matrix)
@@ -309,7 +314,8 @@ export class Credits{
   private lead(a:Place,b:Place,time:number){
     const from=a.station?.red,to=b.station?.red
     if(!from?.leave||!to?.enter)return
-    let l=this.links.get(a.id)
+    if(to.takes)return this.home(a,b,time)
+    let l=this.links.get(a.id) as Line|undefined
     if(!l){
       const p=new Vector3(...from.leave).applyMatrix4(a.matrix),q=new Vector3(...to.enter).applyMatrix4(b.matrix),far=p.distanceTo(q)
       // It sways across its own way.
@@ -321,10 +327,40 @@ export class Credits{
       lift(l.root);this.links.set(a.id,l);this.scene.add(l.root)
     }
     const t0=at[a.id]+(from.from??lasts[a.id]-2),t1=at[b.id]+(to.until??0),k=sat((time-t0)/Math.max(.1,t1-t0)),run=k*k*(3-2*k)*.6+k*.4
-    // Into a place without a floor it does not stay behind: its tail comes along.
-    const tail=(b.station!.hall?.(this.frame(b,t1,false))??1)<.02?soft((time-t1+1.1)/1.5):0
-    l.set(l.length*run,l.length*tail,0,1)
+    l.set(l.length*run,0,0,1)
     if(k>0&&k<1)this.lights.spark(l.at(l.length*run),[1.4,.16,.06],.55)
+  }
+  // Into a painted place it does not stay behind: all of it runs into its end there.
+  private home(a:Place,b:Place,time:number){
+    const from=a.station!.red!,to=b.station!.red!,{behind}=from,sets=at[a.id]+(from.from??lasts[a.id]-2),there=at[b.id]+(to.until??0)
+    if(!behind)return
+    let l=this.links.get(a.id) as Thread|undefined
+    if(!l){
+      l=thread(this.kit,{leaves:from.leaves??.017,enters:to.enters??.017,leans:behind.leans,seed:ids.indexOf(a.id)+3})
+      lift(l.root);this.links.set(a.id,l);this.scene.add(l.root)
+    }
+    if(time<=sets){l.root.visible=false;return}
+    // While there is still a hall to see it lies in the hall, and moves with it. When the last
+    // of that goes it has come to rest, and from then on it lies still in the picture. The
+    // painting's own camera always knows where the end lies.
+    const [shut,open]=to.opens??[0,0],slows=.6,late=Math.min(slows,Math.max(0,time-at[b.id]-open+slows))
+    const rest=this.eye(this.look(Math.min(time,at[b.id]+open-slows)+late-late*late/(2*slows))!),now=this.eye(this.look(time)!),end=new Vector3(...to.enter!).applyMatrix4(b.matrix)
+    const start=(p:Point)=>rest.spot(new Vector3(...p).applyMatrix4(a.matrix)),{w,h}=this.frame(b,time,false),goal=this.eye(this.seen(b,this.frame(b,time,false))).spot(end)
+    l.pull(now,{from:start(behind.place),by:start(from.leave!),to:goal,comes:to.comes?.(w,h)??[1,0],time,sets,there,frees:at[a.id]+behind.at,takes:behind.for,gone:there+to.takes!})
+    const own=behind.line?.root,through=soft((time-at[b.id]-shut)/Math.max(.1,open-shut))
+    l.through(through);behind.line?.through(through)
+    if(own?.parent){
+      const up=own.parent;up.updateWorldMatrix(true,false);own.updateMatrix();own.matrixAutoUpdate=false
+      own.matrix.premultiply(up.matrixWorld).premultiply(rest.back).premultiply(now.out).premultiply(up.matrixWorld.clone().invert())
+      own.matrixWorldNeedsUpdate=true
+    }
+    if(time<there)this.lights.spark(l.tip,[1.4,.16,.06],.55)
+  }
+  // From places in the hall to places in the picture of one camera, and back.
+  private eye({position,ahead,fov,roll}:Watch):Eye{
+    const g=2*Math.tan(fov*Math.PI/360),up=new Vector3(Math.sin(roll),Math.cos(roll),0),v=new Vector3()
+    const out=new Matrix4().lookAt(position,position.clone().add(ahead),up).setPosition(position).scale(new Vector3(g,g,1)),back=out.clone().invert()
+    return {out,back,metre:1/g,spot(p){v.copy(p).applyMatrix4(back);return [-v.x/v.z,-v.y/v.z,-v.z]},place:([x,y,z],to)=>to.set(x*z,y*z,-z).applyMatrix4(out)}
   }
   // One more station in this same hall, with a clock of its own. The others go,
   // so that a tablet has room for it. A frame of the film ends the visit.
@@ -369,6 +405,20 @@ export class Credits{
     const mine=list(p),i=Math.max(0,mine.findLastIndex(([from])=>t>=from)),now=at[p.id]+mine[i][1]
     return [now,mine[i+1]?at[p.id]+mine[i+1][1]:follows?at[follows.id]+list(follows)[0][1]:now] as const
   }
+  // Whose camera it is. Around a boundary it goes from one to the other.
+  private look(time:number,low=false,alone?:Place):Watch|undefined{
+    const index=Math.max(0,ids.findLastIndex(id=>time>=at[id]))
+    const here=this.places[index],before=this.places[index-1],after=this.places[index+1]
+    const take=(p:Place|undefined)=>p?.ready?this.seen(p,this.frame(p,time,low)):undefined
+    if(alone)return take(alone)
+    const since=time-at[here.id],left=at[here.id]+lasts[here.id]-time
+    const back=before&&!joined.includes(here.id)&&since<over?before:undefined,on1=after&&!joined.includes(after.id)&&left<over?after:undefined
+    const A=take(back??here),B=take(back?here:on1)
+    const k=back?soft((since+over)/(2*over)):on1?soft((over-left)/(2*over)):0
+    if(A&&B&&(back||on1))return {position:A.position.lerp(B.position,k),ahead:A.ahead.lerp(B.ahead,k).normalize(),fov:mix(A.fov,B.fov,k),roll:mix(A.roll,B.roll,k),
+      focus:mix(A.focus,B.focus,k),blur:mix(A.blur,B.blur,k),hall:mix(A.hall,B.hall,k),plain:mix(A.plain,B.plain,k)}
+    return A??B
+  }
   private draw(time:number,low:boolean){
     const {camera:c,renderer:r,lights,air:a,hall,scene}=this
     a.now.value=time+100;lights.clear();this.kit.mirror.wanted=false;r.info.reset()
@@ -379,30 +429,15 @@ export class Credits{
       return here
     })
     for(const p of on)p.station!.update(this.frame(p,time,low))
-    for(const l of this.links.values())l.root.visible=false
-    if(!alone)this.places.forEach((p,i)=>{
-      const next=this.places[i+1]
-      if(p.ready&&next?.ready&&time>at[next.id]-lasts[p.id]&&time<at[next.id]+Math.max(p.station!.late??over,(next.station!.red?.until??0)+.5))this.lead(p,next,time)
-    })
-    // Whose camera it is. Around a boundary it goes from one to the other.
-    const index=Math.max(0,ids.findLastIndex(id=>time>=at[id]))
-    const here=this.places[index],before=this.places[index-1],after=this.places[index+1]
-    let look:ReturnType<Credits['seen']>|undefined
-    const take=(p:Place|undefined)=>p?.ready?this.seen(p,this.frame(p,time,low)):undefined
-    if(alone)look=take(alone)
-    else{
-      const since=time-at[here.id],left=at[here.id]+lasts[here.id]-time
-      const back=before&&!joined.includes(here.id)&&since<over?before:undefined,on1=after&&!joined.includes(after.id)&&left<over?after:undefined
-      const A=take(back??here),B=take(back?here:on1)
-      const k=back?soft((since+over)/(2*over)):on1?soft((over-left)/(2*over)):0
-      if(A&&B&&(back||on1))look={position:A.position.lerp(B.position,k),ahead:A.ahead.lerp(B.ahead,k).normalize(),fov:mix(A.fov,B.fov,k),roll:mix(A.roll,B.roll,k),
-        focus:mix(A.focus,B.focus,k),blur:mix(A.blur,B.blur,k),hall:mix(A.hall,B.hall,k),plain:mix(A.plain,B.plain,k)}
-      else look=A??B
-    }
-    look??={position:new Vector3(0,1.5,3),ahead:new Vector3(0,0,-1),fov:40,roll:0,focus:5,blur:.3,hall:1,plain:0}
+    const look=this.look(time,low,alone)??{position:new Vector3(0,1.5,3),ahead:new Vector3(0,0,-1),fov:40,roll:0,focus:5,blur:.3,hall:1,plain:0}
     c.fov=look.fov;c.aspect=this.canvas.width/this.canvas.height
     c.position.copy(look.position);c.up.set(Math.sin(look.roll),Math.cos(look.roll),0);c.lookAt(look.position.clone().add(look.ahead))
     c.updateProjectionMatrix();c.updateMatrixWorld()
+    for(const l of this.links.values())l.root.visible=false
+    if(!alone)this.places.forEach((p,i)=>{
+      const next=this.places[i+1]
+      if(p.ready&&next?.ready&&time>at[next.id]-lasts[p.id]&&time<at[next.id]+Math.max(p.station!.late??over,runs(next.station!)))this.lead(p,next,time)
+    })
     a.eye.value.copy(c.position);a.reach.value=Math.tan(c.fov*Math.PI/360)
     const shown=sat(look.hall)
     const lens:Look={focus:look.focus,aperture:.034*look.blur**2.2,widest:.024,bloom:.42,grain:1,edge:.62,split:1,haze:.052*shown,plain:look.plain}

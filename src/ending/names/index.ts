@@ -1,6 +1,6 @@
 import {Group,Matrix4,Vector3,type Mesh,type ShaderMaterial} from 'three'
 import type {Frame,Kit,Make,Station,Step,View} from '../station.ts'
-import {World,parting} from '../year/world.ts'
+import {World,parting,upstream} from '../year/world.ts'
 import {cue,end,lasts as before,smooth,sat} from '../year/time.ts'
 import {december} from '../year/numbers.ts'
 import {look} from '../year/moves.ts'
@@ -54,7 +54,7 @@ export const make:Make=(kit:Kit):Station=>{
   }
   return {
     group,early:0,late:1.6,
-    red:{leave:parting,leaves:.10,from:last-3},
+    red:{leave:parting,leaves:.10,from:last-2,behind:{at:cue.homeEnd-before-.03,for:.03,place:upstream(.03),leans:.92,get line(){return world.river}}},
     says:cards.map(c=>[c.from,c.badge?'AI News Daily, news.aatf.ai. '+promise:
       [c.head?[c.head.role,c.head.name,c.head.by].filter(Boolean).join(', '):'',...(c.id==='ryan'?[title,company.name]:[]),...(c.lines??[]),...[...c.entries??[],...c.foot?[c.foot]:[]].map(e=>e.role+': '+e.name+(e.by?', '+e.by:''))].filter(Boolean).join('. ').replaceAll('|',' ').replaceAll('~',', ')] as const).toSpliced(-1,0,...said.map((s,i)=>[+(roll.from+i*(roll.to-roll.from-2)/said.length).toFixed(2),s] as const)),
     stills:[...cards.map(c=>[Math.max(0,c.from-.4),c.badge?c.to-2.7:c.id==='tools'?roll.from-.95:(c.from+c.to)/2] as const),...stops].sort((a,b)=>a[0]-b[0]),
