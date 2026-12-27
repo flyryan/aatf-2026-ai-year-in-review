@@ -5,7 +5,7 @@ import {conjunction,flight,moon,moonPhase} from '../src/october/moon.ts'
 import {span,bound,axis,aperture,shutterTime,closing,remaining,reach} from '../src/october/observatory.ts'
 import {numbers,primes,reaches,lamp,setting} from '../src/october/measure.ts'
 import {at} from '../src/september/stage.ts'
-import {review,recall,strike,revise,coverTurn,returnCue,handStamp} from '../src/october/recall.ts'
+import {review,recall,folder,strike,revise,coverTurn,returnCue,handStamp} from '../src/october/recall.ts'
 import {glass,contact,lights} from '../src/october/shutters.ts'
 
 test('a light visits 1 through 9 and leaves only the primes illuminated before the shutters close',()=>{
@@ -70,6 +70,28 @@ test('three different papers return to the left of the open 003 folder on their 
     assert.equal(copy.x,recall(i,106).x)
   }
   assert.ok(previous<coverTurn[0]&&coverTurn[0]<coverTurn[1]&&coverTurn[1]<107)
+})
+
+test('the withdrawn papers lie flat inside the red folder from their landing to the end of the shot',()=>{
+  const {spine,right:[a,b],near:[d,e],width,depth,thick}=folder,area=a*e-b*d
+  // Back from the picture to the folder: along its width and along its spine.
+  const place=(x,y)=>[(x*e-y*d)/area,(y*a-x*b)/area]
+  for(let i=0;i<3;i++)for(let t=returnCue(i).arrive;t<=107.8;t+=1/60){
+    const {x,y,theta,slant,height,scale,curl}=recall(i,t),cos=Math.cos(theta),sin=Math.sin(theta)
+    const step=(u,v)=>{const X=scale*u+slant*v,Y=height*scale*v;return [X*cos-Y*sin,X*sin+Y*cos]}
+    assert.ok(Math.abs(curl)<1e-9)
+    for(const [u,v] of [[-82,-114],[82,-114],[82,114],[-82,114]]){
+      const [X,Y]=step(u,v)
+      const [m,n]=place(x+X-spine[0],y+Y-spine[1]),[over]=place(x+X-spine[0],y+Y-spine[1]+thick)
+      const where=[i,t.toFixed(2),m.toFixed(1),n.toFixed(1)].join(' ')
+      assert.ok(m>1.5&&m<width-3&&n>3&&n<depth-.5,where)
+      // Its thickness raises the cover, which still reaches past the paper on both sides.
+      assert.ok(over>3&&over<width-1,where)
+    }
+    // Square to the folder and in its perspective, but for a hair's turn on the pile.
+    const [p,q]=place(...step(1,0)),[r,s]=place(...step(0,1))
+    assert.ok(Math.abs(q)<.013&&Math.abs(r)<.013&&Math.abs(p-1)<.001&&Math.abs(s-1)<.001)
+  }
 })
 
 test('the closed red folder and the open 003 manuscript can be read side by side',()=>{

@@ -1,4 +1,4 @@
-import {type C,TAU,ease,mix,oval,paint,spot,tint,type as label,pulse} from '../overture/paint.ts'
+import {type C,type Point,TAU,ease,mix,oval,paint,spot,tint,type as label,pulse} from '../overture/paint.ts'
 import {alpha,at,edge,flecks,rand} from '../september/stage.ts'
 import {travel} from '../september/camera.ts'
 import {enter,room,bezier,polygon} from './studio.ts'
@@ -20,6 +20,20 @@ export function returnCue(i:number){
   return {ink:seal-.015,seal,fall,arrive:fall+.74}
 }
 
+// The red folder lies on the desk with its spine at the left. One step across
+// it and one step towards us follow the perspective of the painted desk.
+export const folder={spine:[258,616],right:[1,.19],near:[-.32,.224],width:182,depth:250,thick:4} as const
+const lying=([x,y]:Point):Point=>[folder.right[0]*x+folder.near[0]*y,folder.right[1]*x+folder.near[1]*y]
+// The pages end inside it, on the plane of the folder: the middle of each sheet
+// and how far it is turned on the pile. The cover has to hide all of them.
+const rests=([[90,125,.006],[92,127,-.01],[91,130,.008]] as const).map(([u,v,turn],i)=>{
+  const [x,y]=lying([u,v]),cos=Math.cos(turn),sin=Math.sin(turn)
+  const [a,b]=lying([cos,sin]),[d,e]=lying([-sin,cos])
+  const scale=Math.hypot(a,b)
+  return {x:folder.spine[0]+x,y:folder.spine[1]+y-1-i,theta:Math.atan2(b,a),scale,
+    slant:(a*d+b*e)/scale,height:(a*e-b*d)/scale/scale}
+})
+
 // Separate the incorrect premise from both dependent papers. The first
 // paper comes straight down from the axis. Its neighbours unfurl behind it.
 // Each returns to the red cover, opposite the unmarked group 003.
@@ -30,11 +44,12 @@ export function recall(i:number,t:number){
   const p=ease(fall,arrive,t)
   const x=577+spread*[0,-188,188][i],y=348+spread*[-46,17,17][i]
   const idle=(1-p)*enter
-  const [X,Y]=bezier([x,y],[x-51,y+83],[385,435],[303-5*i,659-3*i],p)
+  const lie=rests[i]
+  const [X,Y]=bezier([x,y],[x-51,y+83],[385,435],[lie.x,lie.y],p)
   return {x:X+51*(1-enter),y:Y-411*(1-enter)+5*Math.cos(t*2.13+i)*idle+2*pulse(t,arrive+.016,.04),
-    theta:mix([-.025,-.151,.151][i]*spread+.031*Math.sin(t*1.5+i),.19-.03*i,p)+.314*(1-enter),
-    slant:-.27*p+.04*idle*Math.cos(i+t*3.2),
-    height:1-.79*p,scale:i===0?1+.56*(1-spread):.87+.13*spread,
+    theta:mix([-.025,-.151,.151][i]*spread+.031*Math.sin(t*1.5+i),lie.theta,p)+.314*(1-enter),
+    slant:lie.slant*p+.04*idle*Math.cos(i+t*3.2),
+    height:mix(1,lie.height,p),scale:(i===0?1+.56*(1-spread):.87+.13*spread)*mix(1,lie.scale,p),
     curl:6*idle*Math.cos(t*3+i)+19*Math.sin(p*Math.PI),
     sign:ease(ink,seal,t),p,arrive,spread}
 }
@@ -147,10 +162,10 @@ function tray(c:C,t:number){
   const lift=ease(...coverTurn,t)
   // The cover rests open on the left, then turns around its own spine.
   // Project all parts on the same sloping desktop.
-  const spine=[258,616]
+  const {spine,right,near,thick}=folder
   c.save()
   c.translate(spine[0],spine[1])
-  c.transform(1,.19,-.32,.224,0,0)
+  c.transform(...right,...near,0,0)
   paint(c,'M0 0H182V250H0Z','#501b16',4,'#291b12')
   paint(c,'M4 6H177V243H4Z',null,3,'#c98942')
   c.restore()
@@ -163,10 +178,10 @@ function tray(c:C,t:number){
   polygon(c,[[178,672],[360,707],[360,712],[178,677]],'#6a241e',1.8)
   edge(c,[178,672],[360,707],2.6,'#dba65b')
   c.save()
-  c.translate(spine[0],spine[1]-4)
+  c.translate(spine[0],spine[1]-thick)
   const angle=(1-lift)*Math.PI
   const up=Math.sin(angle),across=Math.cos(angle)
-  c.transform(across,.19*across-1.12*up,-.32,.224,0,0)
+  c.transform(across,right[1]*across-1.12*up,...near,0,0)
   paint(c,'M0 0H182V250H0Z',tint(c,8,106,182,248,'#852e22','#ad4b30','#75211c'),2.6,'#521b17')
   paint(c,'M8 9H174V241H8Z',null,1.7,'#eec583')
   c.globalAlpha*=ease(.852,.986,lift)
