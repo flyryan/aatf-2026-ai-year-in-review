@@ -14,10 +14,17 @@ type Head={
   pieces:{n:number,ways:number,step:number,rows:number,ink?:number,size?:[number,number],cells?:string,box?:[x:number,y:number,w:number,h:number],page?:1,tint?:number[],tone?:1,whole?:1,behind?:1}[]
   streams:{shape:'wide'|'tall',light:'day'|'dark',from:number,many:number[],seat:[x:number,y:number,scale:number,deep:number][]}[]
 }
-type Piece={n:number,ways:number,step:number,mean:Int16Array,basis:Int16Array,way:Int16Array,ink:boolean,uv:number,first:number,count:number,box:readonly number[],page:number,tint:readonly number[],tone:number,tinted:boolean,whole:number,behind:number}
+type Piece={n:number,ways:number,step:number,mean:Int16Array,basis:Int16Array,way:Int16Array,ink:boolean,uv:number,first:number,count:number,box:readonly number[],page:number,tint:readonly number[],tone:number,tinted:boolean,whole:number,behind:number,apart:number}
 type Stream={from:number,last:number,starts:Int32Array,seat:Head['streams'][number]['seat']}
 export type Light='day'|'dark'
 const rate=60
+// So many pixels of its own lie round every piece on the sheet (pack.py).
+export const gutter=4
+// Where he is small the card reads a small copy of the sheet, and there one pixel is many of the
+// sheet's: beside a piece the next one is in it. For the pieces where that shows (him.ts, apart): whether what is read at `at`, along one side of
+// the sheet, stays with the piece, which goes from `a` to `b`; `one`: how long a pixel of the copy
+// is. The shader and the test take the same line.
+export const stays=`floor(at/one-.5)*one>=a-${gutter}.&&floor(at/one+1.5)*one<=b+${gutter}.`
 const bends=`#version 300 es
 layout(location=0) in vec2 corner;layout(location=1) in vec2 paint;
 uniform vec4 lies,box,tint;uniform vec2 sheet,tones;uniform vec3 seat;out vec2 on,uv,shade,unit;
@@ -27,10 +34,16 @@ void main(){on=paint*.125;uv=(on+box.xy)/sheet;shade=(on*tint.xy+tint.zw)/tones;
 const piece=`#version 300 es
 precision highp float;
 in vec2 on,uv,shade,unit;out vec4 color;
-uniform sampler2D paints,shades,masks;uniform vec4 box,pick;uniform float side,share,much,whole,behind,only;
+uniform sampler2D paints,shades,masks;uniform vec4 box,pick;uniform float side,share,much,whole,behind,only,apart;
 `+through+leverShape+/* glsl */`
+bool stays(float at,float one,float a,float b){return ${stays};}
 void main(){
   vec4 c=texture(paints,uv);
+  // Where the next piece on the sheet would show: the smallest copy in which that one is still apart.
+  vec2 at=on+box.xy,gx=dFdx(at),gy=dFdy(at),size=vec2(textureSize(paints,0));
+  int least=min(int(ceil(.5*log2(max(max(dot(gx,gx),dot(gy,gy)),1.)))),int(log2(max(size.x,size.y)))),copy=least;
+  if(apart>0.)for(;copy>1;copy--){vec2 one=size/vec2(textureSize(paints,copy));if(stays(at.x,one.x,box.x,box.x+box.z)&&stays(at.y,one.y,box.y,box.y+box.w))break;}
+  if(copy<least)c=textureLod(paints,uv,float(copy));
   // A net reaches past its paint, and there the next one on the sheet begins.
   vec2 e=min(on,box.zw-on);c*=clamp(min(e.x,e.y)+.5,0.,1.);
   // While one drawing goes over into the next: how much lighter or darker the paint still has to be, or, where that differs too much, how it looks then.
@@ -95,7 +108,7 @@ export class Nets{
   private at=new Float32Array(0)
   private raw?:ArrayBuffer
   private again=Infinity
-  constructor(private glass:Glass,private file:string){this.ask()}
+  constructor(private glass:Glass,private file:string,private apart:readonly number[]=[]){this.ask()}
   // Lost on its way, the file is asked for again, every two seconds, for as long as somebody needs him.
   // One that falls silent without an error is asked for again when somebody presses Play or jumps.
   private ask(){
@@ -143,7 +156,7 @@ export class Nets{
         for(let y=0;y<ny-1;y++)for(let x=0;x<wide;x++)if(has(y,x)){const a=y*nx+x;triangles.push(name[a],name[a+1],name[a+nx],name[a+nx+1],name[a+nx],name[a+1])}
         add(uv,u,p.n,2);u+=p.n*2
       }
-      this.pieces.push({n:p.n,ways:p.ways,step:p.step,mean:mean.subarray(m,m+=p.n*2),basis:basis.subarray(b,b+=p.ways*p.n*2),way:way.subarray(w,w+=p.rows*p.ways),ink:!!p.ink,uv:at*2,first:first*2,count:triangles.length-first,box:p.box??[0,0,0,0],page:p.page??0,tint:p.tint??[0,0,0,0],tone:p.tone??0,tinted:!!p.tint,whole:p.whole??0,behind:p.behind??0})
+      this.pieces.push({n:p.n,ways:p.ways,step:p.step,mean:mean.subarray(m,m+=p.n*2),basis:basis.subarray(b,b+=p.ways*p.n*2),way:way.subarray(w,w+=p.rows*p.ways),ink:!!p.ink,uv:at*2,first:first*2,count:triangles.length-first,box:p.box??[0,0,0,0],page:p.page??0,tint:p.tint??[0,0,0,0],tone:p.tone??0,tinted:!!p.tint,whole:p.whole??0,behind:p.behind??0,apart:+this.apart.includes(this.pieces.length)})
       if(this.pieces.length%16===0)yield 'work'
     }
     this.corners=uv;this.triangles=new Uint16Array(triangles)
@@ -203,7 +216,7 @@ export class Nets{
     // All pictures with every piece: `use` hands out their places anew each time.
     const one=(k:number,mask:boolean)=>{
       const p=pieces[which[k]],j=then[k-from],mix=(v:Int16Array)=>j<0?v[k]/255:(v[k]+(v[j]-v[k])*u)/255,m=Math.abs(cut[k])
-      glass.use('piece',{paints:paints[p.page],shades:paints[p.tone],masks:mask?paints[0]:masks,lever1:lever,sheet:sheets[p.page],tones:sheets[p.tone],box:p.box,tint:p.tint,pick:[+(m===1),+(m===2),+(m===3),+(m===4)],side:mask?0:Math.sign(cut[k]),share:mix(share),only:+mask,much:p.tinted?mix(much):0,whole:p.whole,behind:p.behind})
+      glass.use('piece',{paints:paints[p.page],shades:paints[p.tone],masks:mask?paints[0]:masks,lever1:lever,sheet:sheets[p.page],tones:sheets[p.tone],box:p.box,tint:p.tint,pick:[+(m===1),+(m===2),+(m===3),+(m===4)],side:mask?0:Math.sign(cut[k]),share:mix(share),only:+mask,much:p.tinted?mix(much):0,whole:p.whole,behind:p.behind,apart:p.apart})
       gl.bindBuffer(gl.ARRAY_BUFFER,this.moving!);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,starts[k-from]*4)
       gl.bindBuffer(gl.ARRAY_BUFFER,this.uv!);gl.vertexAttribPointer(1,2,gl.SHORT,false,0,p.uv)
       gl.drawElements(gl.TRIANGLES,p.count,gl.UNSIGNED_SHORT,p.first)
