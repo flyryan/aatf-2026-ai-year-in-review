@@ -639,10 +639,10 @@ test('in Chrome the pad’s strips fail once: its pixels are read as elsewhere, 
 test('the landing stands before its dots are there from close by, and never shows the last page without them',async()=>{
   // Loaded for itself: what was summed up once stays.
   const {make,picture}=await drawnScene('Somebody'),canvas=forever(new Canvas(...wide)),news=forever(new Canvas(1600,900)),{ImageData:Own}=globalThis
-  let dots=0;canvas.hidden=true;const {over}=cues.page
+  let soon=true,dots=0;canvas.hidden=true;const {over}=cues.page
   globalThis.ImageData=class extends Own{constructor(...a){super(...a);if(this.width===this.height&&this.width>550)dots++}}
-  const f=make({canvas,picture,film:()=>news,alone:false});f.resize(...wide)
-  const step=async t=>{const s=f.step(t);if(s==='wait')await rest();return s}
+  const f=make({canvas,picture,film:()=>news,alone:false,soon:()=>soon});f.resize(...wide)
+  const step=async t=>{const s=f.step(t);if(s==='wait')await rest();return s},all=async t=>{for(let n=0;await step(t);n++)assert(n<9e4,'it never ends')}
   try{
     for(const s of f.prepare(0))if(s==='wait')await rest()
     assert(f.whole(0),'it stands');assert.equal(dots,0,'and has not summed up what comes 47 seconds later')
@@ -656,6 +656,13 @@ test('the landing stands before its dots are there from close by, and never show
     // Somebody comes into it shortly before the last page: one wait, and then none any more.
     while(!f.whole(over-10))assert(await step(over-10))
     assert.equal(f.grace(over-10),undefined);assert.equal(dots,3);assert(f.whole(over+.5));f.frameAt(over+.5,false);assert.equal(dots,3)
+    // Turned in December, its frames print the other page, and nothing stands still for it.
+    canvas.hidden=true;await all(0);const {pages}=f.lying
+    f.resize(...upright);assert.equal(pages.size,2,'nothing of it at once');await all(0);assert.equal(pages.size,4);assert.equal(dots,6)
+    // Whoever is in the landing sees no page of the other shape: what is left of it comes at once.
+    f.lying.pages.clear();f.leaf.sides.clear();f.resize(...wide);assert.equal(pages.size,0);await step(0);f.frameAt(0,false);assert(pages.size>=2);assert.equal(f.phone,false)
+    // Behind the landing nobody carries it along.
+    f.lying.pages.clear();soon=false;f.resize(...upright);assert(pages.size>=2)
   }finally{globalThis.ImageData=Own;f.dispose()}
 })
 test('turned shortly before the last page, the landing makes the dots of that shape only',async()=>{

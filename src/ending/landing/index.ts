@@ -75,6 +75,8 @@ class Film implements LandingFilm{
   private supply?:Supply
   private low=typeof matchMedia!=='undefined'&&matchMedia('(prefers-reduced-motion:reduce)').matches
   private filling?:Generator<Step>
+  // The page printed for the other shape: somebody has turned the phone before the landing is on.
+  private turning?:Generator<Step>
   // The dots as one sees them from close by: two thirds of all the sums for the page, and only the
   // last two seconds show them. So the landing stands without them, and they come right after.
   // `waxed`: the shape they are there for.
@@ -95,7 +97,7 @@ class Film implements LandingFilm{
   private resting?:ReturnType<typeof setTimeout>
   constructor(private kit:LandingKit){this.c=kit.canvas.getContext('2d',{alpha:false})!;here=this;listen()}
   // The browser stopped its graphics process: everything painted ahead is empty.
-  lost(){this.building?.return(undefined);this.waxing?.return(undefined);this.building=this.waxing=this.waxed=undefined;this.stood=NaN;this.pack();this.ready=false}
+  lost(){this.building?.return(undefined);this.turning?.return(undefined);this.waxing?.return(undefined);this.building=this.turning=this.waxing=this.waxed=undefined;this.stood=NaN;this.pack();this.ready=false}
   private pack(){this.filling?.return(undefined);this.filling=undefined;this.unpacked.close();this.supply?.close()}
   back(){
     // Without a glass it has not begun yet, or could not: then this is another try.
@@ -216,6 +218,7 @@ class Film implements LandingFilm{
     this.easy=false
     if(!supply.whole(t))return supply.step(t,soon)
     if(!this.unpacked.holds(this.plates()))this.filling??=this.unpacked.open(this.plates())
+    if(!this.filling&&this.turning){const {done,value}=this.turning.next();if(done)this.turning=undefined;return done?'work':value}
     if(!this.filling){
       const step=supply.step(t,soon),easy=step!=='work'
       this.easy=easy
@@ -297,14 +300,23 @@ class Film implements LandingFilm{
     if(this.kit.canvas.width!==w)this.kit.canvas.width=w
     if(this.kit.canvas.height!==h)this.kit.canvas.height=h
     this.inside?.resize(this.c,w,h)
-    if(!this.ready)return
-    now(this.fit(true))
+    if(!this.ready||this.turning)return
+    // While December is still on, its pictures carry that along like everything else.
+    this.turning=this.fit(true)
+    if(!this.kit.canvas.hidden||!this.kit.soon?.())this.turned()
+  }
+  // What is left of it, for whoever can't wait.
+  private turned(){
+    const {turning}=this
+    if(!turning)return
+    this.turning=undefined;now(turning)
     if(!this.kit.canvas.hidden&&this.late(this.moment(this.last)))while(this.wax());
   }
   frameAt(t:number,low:boolean){
     this.last=t
     if(!this.ready&&!this.failed)this.some(10)
     if(!this.ready)return
+    this.turned()
     this.bend.live=!low&&this.playing(t);this.bend.direct=!exact&&!low
     this.watch()
     this.low=low
