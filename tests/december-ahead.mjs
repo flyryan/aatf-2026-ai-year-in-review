@@ -131,3 +131,52 @@ test('Skunky is cut once, and his layers are let go after the desktop',()=>{
   // The shadow comes later, with the open layers.
   assert.equal(cuts,once+7)
 })
+
+// A canvas that writes down everything that is painted on it.
+function recorder(sheets,refused=()=>false){
+  globalThis.Path2D??=class{constructor(){return new Proxy(this,{get:()=>()=>{}})}}
+  globalThis.document={createElement(){
+    const log=[],canvas={log};sheets.push(log)
+    const c=new Proxy({canvas},{
+      get:(o,name)=>name in o?o[name]:(...v)=>{log.push([name,...v.map(x=>typeof x==='object'?'object':x)]);return {addColorStop:(...v)=>log.push(['stop',...v])}},
+      set:(o,name,value)=>{log.push([name,typeof value==='object'?'object':value]);return true}
+    })
+    canvas.getContext=()=>refused()?null:c
+    return canvas
+  }}
+}
+test('The three galaxies come out the same in steps, and a jump gets all of them at once',async()=>{
+  const {develop,developed,clearDisks}=await import('../src/december/universe.ts'),{shown}=await import('../src/overture/kept.ts')
+  // From here on somebody listens for a stop of the graphics.
+  const over=shown(()=>{});let refuse=0
+  const was=globalThis.document,sheets=[],drawn=()=>sheets.reduce((n,log)=>n+log.length,0)
+  const big=()=>sheets.filter(log=>log.length>9000)
+  recorder(sheets,()=>refuse>0&&!--refuse)
+  try{
+    const parts=[]
+    for(let n=-1;n!==drawn();){n=drawn();develop();parts.push(drawn()-n)}
+    const all=drawn(),whole=big()
+    assert.equal(whole.length,3)
+    assert.ok(parts.length>50&&parts.length<90,parts.length+' steps')
+    assert.ok(Math.max(...parts)<all/25,Math.max(...parts)+' of '+all)
+    developed();assert.equal(drawn(),all)
+    // Left in the middle, they begin anew.
+    clearDisks();sheets.length=0;for(let i=0;i<30;i++)develop()
+    clearDisks();sheets.length=0;developed()
+    assert.deepEqual(big(),whole)
+    // Begun in steps and finished by a jump.
+    clearDisks();sheets.length=0;for(let i=0;i<30;i++)develop()
+    developed();assert.deepEqual(big(),whole)
+    // A stop of the graphics takes them, in the middle or finished.
+    for(const steps of [30,99]){
+      clearDisks();for(let i=0;i<steps;i++)develop()
+      card++;tell('webglcontextlost');tell('webglcontextrestored');sheets.length=0
+      developed();assert.deepEqual(big(),whole)
+    }
+    // Refused a canvas once, whichever it is: the next picture begins that galaxy anew.
+    for(const which of [1,2,3])for(const all of [()=>{for(let i=0;i<99;i++)develop()},developed]){
+      clearDisks();sheets.length=0;refuse=which;assert.throws(all);assert.equal(refuse,0)
+      all();assert.deepEqual(big(),whole)
+    }
+  }finally{over();clearDisks();globalThis.document=was}
+})

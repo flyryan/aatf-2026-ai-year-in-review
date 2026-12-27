@@ -28,6 +28,7 @@ export function* fill(r:WebGLRenderer,t:Texture):Generator<Step>{
   t.source.dataReady=false;t.needsUpdate=true;r.initTexture(t);t.source.dataReady=true;yield 'work'
   const g=r.getContext() as WebGL2RenderingContext,rows=Math.max(8,Math.floor(most/w)),format=t.format===RedFormat?g.RED:g.RGBA
   const bind=()=>r.state.bindTexture(g.TEXTURE_2D,(r.properties.get(t) as {__webglTexture:WebGLTexture}).__webglTexture)
+  // Not for a file with `premultiplyAlpha`: Safari 27.0 would multiply it twice (glass/cut.ts). None comes this way today.
   const file='naturalWidth' in image,premultiplyAlpha=t.premultiplyAlpha?'premultiply':'none'
   if(t.flipY&&!file)yield* fromBottom()
   // Whatever is cut and not yet sent, should somebody jump on in the meantime.

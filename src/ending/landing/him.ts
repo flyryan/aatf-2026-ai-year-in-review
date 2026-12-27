@@ -74,6 +74,9 @@ export type Files=Pose|`${Pose}-night`|Page
 // lamp, its lever, and round to the window; and back to the keyboard.
 export const ways={slides:moves[0],pulls:moves[1],returns:moves[2]}
 type Way=keyof typeof ways
+// The parts under which one saw the next one on the sheet (nets.ts), a light line on the floor and dark specks on the seat: the
+// stool, and his body where it sits on it. All others are read as ever, or the edges in his face would get livelier.
+export const apart:Record<Way,readonly number[]>={slides:[3],pulls:[89,343,383],returns:[]}
 const of=(v:string)=>'ending/landing/'+v+'.webp',names=Object.keys(ways) as Way[]
 // The longest has a second page: some phones take no picture with a side of more than 4096.
 const pages=['slides','pulls','pulls-2','returns'] as const,pagesOf=(n:Way)=>pages.filter(p=>p.startsWith(n))
@@ -96,7 +99,7 @@ export class Him{
   constructor(readonly glass:Glass){}
   compile(){
     this.glass.compile('body',body);Nets.compile(this.glass)
-    for(const n of names)this.nets[n]=new Nets(this.glass,himNets[names.indexOf(n)])
+    for(const n of names)this.nets[n]=new Nets(this.glass,himNets[names.indexOf(n)],apart[n])
   }
   goods(pictures:Record<string,HTMLImageElement>):Good[]{
     const {glass,at,nets}=this;this.clear=blankOn(glass)

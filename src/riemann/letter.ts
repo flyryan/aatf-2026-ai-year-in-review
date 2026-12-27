@@ -1,7 +1,7 @@
 import remark from '../../art/riemann/remark.json' with {type:'json'}
 import edit from '../../art/riemann/edit.json' with {type:'json'}
 import {type C,type Point,ease,mix,sheet,paint,tint,type as text,windowed} from '../overture/paint.ts'
-import {paperLight,inkAt} from './paperLight.ts'
+import {paperLight,inkAt,type PaperLight} from './paperLight.ts'
 import {rand,sat} from '../stage/math.ts'
 import {type View,dissolve,halo,line,sparkle} from './light.ts'
 import {emptied} from '../overture/kept.ts'
@@ -9,14 +9,26 @@ import {emptied} from '../overture/kept.ts'
 export const handle='@__alpoge__'
 export const words=remark.phrases.map(p=>p.text).join(' ')
 
-let grain:HTMLCanvasElement|undefined
-function paper(){
-  if(grain)return grain
+let grain:HTMLCanvasElement|undefined,weaving:Generator<void>|undefined
+function* weave():Generator<void>{
   const c=sheet(256,256)
   c.fillStyle='#fffdf6';c.fillRect(0,0,256,256)
   c.fillStyle='#53340b0b'
-  for(let i=1;i<=46000;i++)c.fillRect(rand(i*26)*256,rand(i*17)*256,.43+.68*rand(i*14),1.06)
-  return grain=c.canvas
+  for(let i=1;i<=46000;i++){
+    c.fillRect(rand(i*26)*256,rand(i*17)*256,.43+.68*rand(i*14),1.06)
+    if(i%2000===0)yield
+  }
+  grain=c.canvas
+}
+// If a step fails, for instance because memory is short, the next picture begins anew.
+function stepGrain(){
+  const steps=weaving??=weave()
+  weaving=undefined
+  if(!steps.next().done)weaving=steps
+}
+function paper(){
+  while(!grain)stepGrain()
+  return grain
 }
 
 // Coordinates from page one in points. Only rebreak between phrases.
@@ -49,16 +61,26 @@ function note(c:C,x:number,y:number,width:number,narrow:boolean,light:number,lig
 }
 
 const aspect=(portrait:boolean)=>portrait?.724:.483
-let stock:{portrait:boolean,light:ReturnType<typeof paperLight>}|undefined
-emptied(()=>{grain=stock=undefined})
-export function preparePaper(portrait:boolean){
-  if(stock?.portrait===portrait)return stock.light
-  paper()
-  const light=paperLight(aspect(portrait),(c,x,y,w)=>note(c,x,y,w*.844,portrait,1))
-  stock={portrait,light}
-  return light
+let stock:{portrait:boolean,light:PaperLight}|undefined
+let making:{portrait:boolean,steps:Generator<void,PaperLight>}|undefined
+emptied(()=>{grain=weaving=stock=making=undefined})
+// The paper is worked out before the letter needs it, one step a picture.
+export function stepPaper(portrait:boolean){
+  if(stock?.portrait===portrait)return
+  if(!grain){stepGrain();return}
+  const mine=making?.portrait===portrait?making:{portrait,steps:paperLight(aspect(portrait),(c,x,y,w)=>note(c,x,y,w*.844,portrait,1))}
+  making=undefined
+  const {done,value}=mine.steps.next()
+  if(done)stock={portrait,light:value}
+  else making=mine
 }
-export function releasePaper(time=Infinity){if(time>=settled)stock=undefined}
+// After a jump there is no time for steps: what is missing is done at once.
+export function preparePaper(portrait:boolean){
+  while(stock?.portrait!==portrait)stepPaper(portrait)
+  return stock.light
+}
+// Needed from the blackout until the letter is all light, and by nobody who jumps out of there.
+export function releasePaper(time=Infinity){if(time>=settled||time<edit.cuts.black)stock=making=undefined}
 
 function post(c:C,w:number,h:number){
   // This is an attributed excerpt, no fabricated profile or engagement.
@@ -89,7 +111,8 @@ export function announcement({w,h,portrait}:View){
 // The chirp leads the post. The paper gives way to white lettering
 // over 3.5 seconds, at a constant rate across the whole page.
 const {post:sent,letter:turn,spark}=edit.cuts
-const settled=edit.hold.at,startFade=settled-3.5
+export const settled=edit.hold.at
+const startFade=settled-3.5
 export const arrival=(t:number)=>ease(sent+2/60,sent+.35,t)
 export function exposure(t:number){
   const white=sat((t-startFade)/(settled-startFade))

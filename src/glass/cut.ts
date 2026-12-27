@@ -13,6 +13,16 @@ export function *whole(image:HTMLImageElement):Generator<Step,ImageBitmap>{
     given=true;return now.all
   }finally{if(!given){now.gone=true;now.all?.close()}}
 }
+// The same for Safari, which cuts from the file itself: it unpacks that once and keeps it while
+// strips are cut. A strip cut from a bitmap would be spoilt on its way to the card. Safari 27.0
+// multiplies its colours by their opacity a second time there, and every soft edge gets a grey line.
+// (Drawn on a 2D canvas such a strip is right.)
+export function *decoded(image:HTMLImageElement):Generator<Step,HTMLImageElement>{
+  let there=false
+  image.decode().catch(()=>{}).then(()=>{there=true})
+  while(!there)yield 'wait'
+  return image
+}
 // Rows y to y+n of it.
 export function *cut(from:ImageBitmap,y:number,w:number,n:number):Generator<Step,ImageBitmap>{
   const now:{strip?:ImageBitmap,failed?:unknown,gone?:boolean}={}

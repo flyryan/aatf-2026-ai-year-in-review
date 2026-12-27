@@ -2,7 +2,7 @@ import {type C,type Set,type Art,type Point,cover,rect,line,oval,pen,spot,sheet,
   halo,brass,bolt,windowed,indicator,edge} from './stage.ts'
 import {source} from '../overture/plates.ts'
 import {skyline,glaze,type Tower} from './windows.ts'
-import {disk,neighbourhood,courier,develop} from './universe.ts'
+import {disk,neighbourhood,courier,developed} from './universe.ts'
 import {expansion} from './departure.ts'
 import {closeUp,lightIn} from './thousands.ts'
 import {R,rise,tread,steps,bar,foot,top,level,half,arm,desk,box,go,lamp as warn,shut,halt,heroes,
@@ -317,7 +317,7 @@ function rooms(c:C,v:View,t:number){
 function galaxies(s:Set,v:View){
   const {c,t,k,x,y}=s
   if(t>1)return
-  for(let i=0;i<3;i++)develop()
+  developed()
   rooms(c,v,t)
   const drift=(1420*v.k-v.tilt)/k,g=expansion(6.4+t)
   c.save();c.translate(x,y);c.scale(k,k)

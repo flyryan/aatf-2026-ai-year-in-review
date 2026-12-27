@@ -78,4 +78,4 @@ A picture of the whole credits at tablet size should take 11 ms at most in WebKi
 
 ## Between stations
 
-The camera goes over in 1.6 s before and after each boundary, so `view()` must be sensible from -1.6 to lasts+1.6. `early` and `late` let a station be seen longer. `red:{enter,until,leave,from}` joins the line. `../path.ts` holds the places; tell hall if yours needs more room. A line that runs into a place without a floor takes its tail along. `stills` are the pictures for reduced motion.
+The camera goes over in 1.6 s before and after each boundary, so `view()` must be sensible from -1.6 to lasts+1.6. `early` and `late` let a station be seen longer. `red:{enter,until,leave,from}` joins the line. `../path.ts` holds the places; tell hall if yours needs more room. With `takes` the line ends in a point: `thread.ts` keeps it still in the picture and pulls the rest in after its tip, and what `behind` names is the line it goes on from. `stills` are the pictures for reduced motion.

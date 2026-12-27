@@ -460,6 +460,16 @@ test('a browser that can not unpack his movement by itself does it with a script
     }finally{globalThis.DecompressionStream=own}
   }
 })
+test('his movement is unpacked in portions with a pause in between, and a file that breaks off is refused',async()=>{
+  const {unpacked}=await load('/src/ending/landing/nets.ts'),packed=readFileSync('public/ending/landing/pulls.bin'),right=gunzipSync(packed)
+  const {setTimeout:later}=globalThis,now=performance.now;let pauses=0,clock=0
+  // Every look at the clock finds it five milliseconds later.
+  performance.now=()=>clock+=5
+  globalThis.setTimeout=(go,ms,...more)=>{if(!ms)pauses++;return later(go,ms,...more)}
+  try{assert(right.equals(Buffer.from(await unpacked(new Response(packed)))));assert(pauses>=Math.floor(packed.length/32768),pauses+' pauses')}
+  finally{performance.now=now;globalThis.setTimeout=later}
+  await assert.rejects(unpacked(new Response(packed.subarray(0,packed.length>>1))))
+})
 test('site and offline film take along exactly the pictures that the landing loads',async()=>{
   const {files}=await load('/src/ending/landing/index.ts'),{himNets}=await load('/src/ending/landing/him.ts'),{files:taken}=await load('/src/ending/files.ts')
   assert.deepEqual([...taken.landing].sort(),[...new Set([...Object.values(files),...himNets].filter(f=>f.startsWith('ending/landing/')))].sort())
@@ -478,10 +488,11 @@ test('every picture of the landing is used, and every used picture is there',asy
 const wide=[1280,720],upright=[720,1280],rest=()=>new Promise(go=>setTimeout(go,1))
 // In the room, on the way to the page, the leaf, the pencil, back up, the word in the light, the last dot.
 const moments=[cues.room.wide,(cues.room.leave+cues.room.overhead)/2,(cues.leaf.lift+cues.leaf.settle)/2,cues.dots[1]+.3,(cues.rise[0]+cues.rise[1])/2,cues.word.clear,cues.page.over+.4]
-let scene
-const drawnScene=()=>scene??=(async()=>{
+// By the name of the browser's maker: some ways are Chrome's alone.
+const scenes={}
+const drawnScene=(vendor='')=>scenes[vendor]??=(async()=>{
   const place=url=>'public/'+url.replace(/^\.\//,'').replace(/\?.*/,'')
-  browser(async at=>{const {width,height}=await sharp(typeof at==='string'?place(at):Buffer.from(await at.arrayBuffer())).metadata();return [width,height]})
+  browser(async at=>{const {width,height}=await sharp(typeof at==='string'?place(at):Buffer.from(await at.arrayBuffer())).metadata();return [width,height]},{vendor})
   globalThis.fetch=async url=>new Response(readFileSync(place(String(url))))
   // Loaded once more: what is loaded already has found no document.
   const own=await createServer({configFile:false,server:{middlewareMode:true,hmr:false,ws:false,watch:null},appType:'custom',optimizeDeps:{noDiscovery:true,include:[]},logLevel:'error'})
@@ -492,8 +503,8 @@ const drawnScene=()=>scene??=(async()=>{
 // Builds it and says what every moment draws. `turn` is asked before every step, and gives the
 // new size when the phone is turned there. `lost`: the graphics stop once it is built, and it
 // turns while everything is built again.
-async function built(size,lost=false,turn=()=>undefined){
-  const {make,picture}=await drawnScene(),canvas=forever(new Canvas(...size)),news=forever(new Canvas(1600,900))
+async function built(size,lost=false,turn=()=>undefined,vendor=''){
+  const {make,picture}=await drawnScene(vendor),canvas=forever(new Canvas(...size)),news=forever(new Canvas(1600,900))
   const f=make({canvas,picture,film:()=>news,alone:false}),{proof,build}=f;let asks=!lost
   f.proof=function*(){f.proofs=0;for(const step of proof.call(f)){f.proofs++;yield step}f.proven=true;yield 'work'}
   f.build=function*(t){f.supply=undefined;f.proven=false;f.proofs=0;for(const step of build.call(f,t)){const to=asks&&turn(f);if(to)f.resize(...to);yield step}}
@@ -513,13 +524,13 @@ async function built(size,lost=false,turn=()=>undefined){
     return drawn
   }finally{f.dispose()}
 }
-for(const [name,from,to] of [['upright',wide,upright],['wide',upright,wide]])for(const lost of [false,true])
-test('whoever turns the phone to '+name+' while the landing is built'+(lost?' again after a stop of the graphics':'')+' gets the picture of a phone held that way from the start',async()=>{
-  const right=await built(to),before=await built(from)
+for(const vendor of ['','Google Inc.'])for(const [name,from,to] of [['upright',wide,upright],['wide',upright,wide]])for(const lost of [false,true])
+test((vendor?'in Chrome ':'')+'whoever turns the phone to '+name+' while the landing is built'+(lost?' again after a stop of the graphics':'')+' gets the picture of a phone held that way from the start',async()=>{
+  const right=await built(to,false,undefined,vendor),before=await built(from,false,undefined,vendor)
   assert(right.every((d,i)=>d&&d!==before[i]),'both shapes are drawn, and differ')
   // Turned at each of `turns`, one after the other: [when, to which size].
   const turned=async(what,wanted,...turns)=>{
-    const left=[...turns],drawn=await built(from,lost,f=>left.length&&left[0][0](f)?left.shift()[1]:undefined)
+    const left=[...turns],drawn=await built(from,lost,f=>left.length&&left[0][0](f)?left.shift()[1]:undefined,vendor)
     assert(!left.length,what+': never turned');drawn.forEach((d,i)=>assert(d===wanted[i],`turned ${what}: another picture at ${moments[i].toFixed(2)}`))
   }
   const printing=f=>f.phone!==undefined,printed=f=>f.supply,proving=f=>f.proofs>2,proven=f=>f.proven,next=()=>true,other=f=>f.phone===(to===upright)
@@ -573,4 +584,59 @@ test('a painting that breaks off '+name+' while it is unpacked: the paused pictu
     stop();for(const end=performance.now()+20000;!shown.length;await rest())assert(performance.now()<end,'the paused picture never comes back')
     assert.deepEqual(shown,[times===1]);assert.equal(tries,times===1?2:3)
   }finally{console.error=said;f.dispose()}
+})
+for(const fails of [false,true])
+test("May's monitor is cut out of its painting "+(fails?'as before when that can’t be unpacked':'once that is unpacked, and the painting is let go'),async()=>{
+  const {make,picture}=await drawnScene(),canvas=forever(new Canvas(...wide)),news=forever(new Canvas(1600,900)),was=globalThis.createImageBitmap
+  const f=make({canvas,picture,film:()=>news,alone:false});f.resize(...wide)
+  let tries=0,room;const open=new Set(),cuts=[]
+  globalThis.createImageBitmap=async(im,...how)=>{
+    if(im!==f.art.near||room?.monitor)return was(im,...how)
+    tries++;if(fails)throw Error('not unpacked')
+    const b=await was(im,...how),{close}=b;open.add(b)
+    b.close=()=>{open.delete(b);close.call(b)}
+    return b
+  }
+  try{
+    for(const step of f.prepare(24)){
+      if(f.inside&&!room){room=f.inside;const {cutOut}=room;room.cutOut=function(){cuts.push(open.size);return cutOut.call(this)}}
+      if(cuts.length===1&&room.monitor&&step!=='work')assert.equal(open.size,0)
+      if(step==='wait')await rest()
+    }
+    assert(f.ready);assert(room.monitor);assert(tries>0);assert.deepEqual(cuts,[fails?0:1]);assert.equal(open.size,0)
+  }finally{globalThis.createImageBitmap=was;f.dispose()}
+})
+
+// Once it stands, a turn gets all of the other page at once. Nobody gives the browser a turn meanwhile.
+for(const vendor of ['','Google Inc.'])for(const [name,from,to] of [['upright',wide,upright],['wide',upright,wide]])
+test((vendor?'in Chrome ':'')+'turned '+name+' and back when it stands, again and again, the landing has both pages, and never waits for the browser in between',async()=>{
+  const {make,picture}=await drawnScene(vendor),canvas=forever(new Canvas(...from)),news=forever(new Canvas(1600,900)),cut=globalThis.createImageBitmap
+  const f=make({canvas,picture,film:()=>news,alone:false});f.resize(...from)
+  try{
+    for(const step of f.prepare(24))if(step==='wait')await rest()
+    assert(f.ready);const pages=f.lying.pages
+    assert.equal(pages.size,2);let asked=0
+    globalThis.createImageBitmap=(...a)=>{asked++;return cut(...a)}
+    f.resize(...to);assert.equal(pages.size,4);assert.equal(asked,0);assert.equal(f.phone,to[1]>to[0])
+    for(const size of [from,to,[to[0]-9,to[1]-7],from,to]){f.resize(...size);f.frameAt(24,false);assert.equal(f.phone,size[1]>size[0])}
+    assert.equal(pages.size,4);assert(f.ready)
+  }finally{globalThis.createImageBitmap=cut;f.dispose()}
+})
+test('in Chrome the pad’s strips fail once: its pixels are read as elsewhere, and the landing stands',async()=>{
+  const {make,picture}=await drawnScene('Google Inc.'),canvas=forever(new Canvas(...wide)),news=forever(new Canvas(1600,900)),cut=globalThis.createImageBitmap
+  const f=make({canvas,picture,film:()=>news,alone:false});f.resize(...wide)
+  let strips=0,refused=0
+  globalThis.createImageBitmap=async(from,...how)=>{
+    if(from instanceof Canvas&&f.phone!==undefined&&!f.supply){strips++;if(!refused){refused++;throw Error('no room')}}
+    return cut(from,...how)
+  }
+  try{
+    for(const step of f.prepare(24))if(step==='wait')await rest()
+    assert(f.ready);assert.equal(refused,1);assert(strips>5);assert.equal(f.lying.pages.size,2)
+  }finally{globalThis.createImageBitmap=cut;f.dispose()}
+})
+test('whoever needs something at once is told when it would wait for the browser for good',async()=>{
+  const {now}=await load('/src/ending/landing/slice.ts');let closed=0
+  assert.equal(now(function*(){for(let i=0;i<500;i++){yield 'wait';yield 'work'}return 7}()),7)
+  assert.throws(()=>now(function*(){try{for(;;)yield 'wait'}finally{closed++}}()),/Waits for the browser/);assert.equal(closed,1)
 })

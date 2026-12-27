@@ -5,6 +5,7 @@ import {type Camera,type M3,board,columns,invert,mul} from './space.ts'
 import {type Page,sheetBox} from './page.ts'
 import {wordBox} from './relief.ts'
 import {pixels,rest} from './slice.ts'
+import {google} from '../../overture/plates.ts'
 
 // Something flat that lies on the desk, under any camera: the pad with what is on it,
 // and the desk as the opening paints it from above.
@@ -32,11 +33,20 @@ export class Lying{
   compile(){this.glass.compile('lying',lying)}
   *prepare(desk:HTMLImageElement):Generator<Step>{this.wood??=yield* this.glass.send(desk)}
   // The pad twice: with last year's leaf on it, and open.
-  *bind(page:Page,phone:boolean,draw:(c:C)=>void):Generator<Step>{
+  // `atOnce`: nobody gives the browser a turn meanwhile.
+  *bind(page:Page,phone:boolean,draw:(c:C)=>void,atOnce=false):Generator<Step>{
     for(const last of [true,false]){
       const key=String(phone)+last
       if(this.pages.has(key))continue
       const c=page.whole(phone,last,draw);yield 'work'
+      // Chrome keeps the colours of a canvas multiplied by their opacity, just as the card wants them, and
+      // hands them over byte for byte (send). What was just drawn is there one picture later. The browser
+      // cuts the strips on its own time, so whoever can't wait reads the pixels, and so does everybody
+      // if the strips fail.
+      if(google&&!atOnce){
+        yield 'wait'
+        try{this.pages.set(key,yield* this.glass.send(c.canvas));c.canvas.width=1;continue}catch{}
+      }
       const {width:w,height:h}=c.canvas,d=yield* pixels(c)
       // Its shadow is half clear. The card wants colours multiplied by their opacity.
       for(let i=0;i<d.length;i+=4){

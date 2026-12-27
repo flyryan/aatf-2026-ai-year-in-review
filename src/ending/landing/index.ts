@@ -167,7 +167,13 @@ class Film implements LandingFilm{
     a.stock.decode().catch(()=>{}).then(()=>{paper=true})
     try{yield* print.open([a.crest]);while(!paper)yield 'wait';yield* this.fit()}finally{print.close()}
     yield* this.lying.prepare(a.desk)
-    this.inside.cutOut();yield 'work'
+    // May's monitor is cut out of a large painting, unpacked away from the page first.
+    // If that fails, it is cut out of the file, and the film waits for it.
+    const near=new Unpacked()
+    try{
+      try{yield* near.open([a.near])}catch{}
+      this.inside.cutOut();yield 'work'
+    }finally{near.close()}
     for(const name of ['rake','early','paper','bent','lying',...this.leaf.programs,...this.paws.programs,...this.shade.programs,...this.window.programs,...this.long.programs,...this.him.programs,...this.cast.programs])while(!(name==='bent'?this.tubes:this.glass).ready(name))yield 'wait'
     yield* this.unpacked.open(this.plates())
     const supply=this.supply=new Supply([...this.long.goods(a),...this.him.goods(a),...this.window.goods(a),...this.paws.goods(a)],exact)
@@ -233,7 +239,7 @@ class Film implements LandingFilm{
     this.cast.draw(w,h,21.6,at,false,0,limbs(21.6,false),this.long.at);yield 'wait'
   }
   // What is printed for upright or wide only. Whoever turns the phone meanwhile gets the other one too.
-  private *fit():Generator<Step>{
+  private *fit(atOnce=false):Generator<Step>{
     for(let phone=this.upright;phone!==this.phone;phone=this.upright){
       this.phone=phone
       yield* this.page.bind(phone)
@@ -242,7 +248,7 @@ class Film implements LandingFilm{
       yield* prepareDots(phone);yield* prepareWax(phone)
       prepareLeft(this.art,phone);yield 'work'
       yield* this.rake.prepare(phone)
-      yield* this.lying.bind(this.page,phone,c=>this.left(c,phone))
+      yield* this.lying.bind(this.page,phone,c=>this.left(c,phone),atOnce)
     }
   }
   private get upright(){return upright(this.kit.canvas.width,this.kit.canvas.height)}
@@ -250,7 +256,7 @@ class Film implements LandingFilm{
     if(this.kit.canvas.width!==w)this.kit.canvas.width=w
     if(this.kit.canvas.height!==h)this.kit.canvas.height=h
     this.inside?.resize(this.c,w,h)
-    if(this.ready)now(this.fit())
+    if(this.ready)now(this.fit(true))
   }
   frameAt(t:number,low:boolean){
     this.last=t
