@@ -29,7 +29,7 @@ export const titles:Title[]=[
     action:'A brass throttle pulls back. The needle drops.',quiet:true},
   {id:'research',stamp:'September 17, 2026',lines:[
     'Anthropic estimated','Claude could lead','*26% of its AI R&D','with human oversight.','+In February it was under 1%.'],
-    action:'One light becomes twenty-six. They fill three storeys near the foot of a tower that stays dark above.'},
+    action:'One light becomes twenty-six as the windows light up the tower.'},
   {id:'pause',stamp:'September 20, 2026',lines:[
     'OpenAI paused training','its most advanced AI','after a test model','reached the internet.'],
     action:'A firefly escapes through the bars of a cage. The light recedes.',quiet:true},
