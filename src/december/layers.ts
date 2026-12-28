@@ -131,7 +131,8 @@ const cleared=(t:number)=>ease(marks.clear,marks.clear+.62,t)
 // As he lifts off, his shade goes from the desk, and what it hid of him appears.
 // It stays when he comes back, because by then the desk is gone.
 export const off=(t:number)=>Math.max(ease(.04,.3,spread(t)),cleared(t))
-const outline='M282 361Q339 400 455 322Q478 258 545 264Q533 285 514 299Q530 307 544 340Q489 352 468 325Q395 380 321 444Q297 411 282 361Z'
+// Just outside the red silk, all the way round it.
+export const outline='M822 263L830 268L829 279L812 304L820 317L835 328L830 338L814 343L792 344L778 338L764 326L752 324L739 334L708 367L686 386L654 409L631 434L621 437L598 408L586 381L579 350L584 320L590 311L602 312L613 318L623 329L640 333L672 324L725 303L750 287L763 281L776 269L788 266Z'
 function checks(c:C,alpha=1){
   c.save();c.globalAlpha*=alpha
   rect(c,0,0,W,H,0,'#dfe7e6')
@@ -226,7 +227,7 @@ export function picture(s:Set,t:number,clip:Path2D){
     if(open>.02&&!l.checked&&l.label!=='Background')dissolve(c,.055*open,()=>rect(c,0,0,W,H,0,'#c9fff7'))
     l.draw();c.restore()
     if(l.label==='Scarf')dissolve(c,windowed(t,marks.select-.05,marks.select+.2,marks.paint+1.1,marks.paint+1.4),()=>{
-      c.save();inset(c);c.translate(300,0);c.setLineDash([11,8]);c.lineDashOffset=-t*44
+      c.save();inset(c);c.setLineDash([11,8]);c.lineDashOffset=-t*44
       paint(c,outline,null,4,'#fffadc');c.restore()
     })
     if(open>.02)dissolve(c,open,()=>{

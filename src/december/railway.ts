@@ -37,12 +37,12 @@ function sleepers(c:C,l:number,r:number,scale:number,height:number){
     for(const b of [x-50,x+66])bolt(c,b,39,5,-1.13)
   }
 }
-function route(s:Set,y:number,l:number,r:number,label:string,free:boolean,pilot:boolean,trains:boolean){
+function route(s:Set,y:number,l:number,r:number,label:string,free:boolean,pilot:boolean,trains:boolean,deeper=0){
   const {a,c,t}=s
   const {x,signal:stop,blade}=service(t,pilot)
   const nose=free?crossing(pilot?t-6.4:t):x,scale=coding.scale
   c.save();c.translate(0,y)
-  sleepers(c,l,r,scale,free?(pilot?1240:575):205)
+  sleepers(c,l,r,scale,free?(pilot?1240:575+deeper):205)
   signal(c,signalMount(280,0,scale,.57),free?0:stop)
   c.save();c.translate(nose,0);c.scale(scale,scale)
   const length=(nose-l)/scale
@@ -74,9 +74,12 @@ function register(c:C,day:number){
     })
   }
 }
+// How far the second level lies below the first. A tall phone sees further down, so there
+// it lies deeper: the day board waits outside the picture until the camera goes down.
+export const below=(s:Pick<Set,'h'|'y'|'k'>)=>Math.max(847,(s.h-s.y)/s.k/breathe(0)+330)
 export function pretraining(s:Set,trains=true){
   const {c,w,h,k,t,a,x,y}=s
-  const p=descent(t),lift=p*818
+  const gap=below(s),p=descent(t),lift=p*(gap-29)
   const zoom=breathe(t)
   c.save();c.translate(w*.55,h*.5)
   c.scale(1.16,1.16);c.translate(-w*.55,-h*(.45+.097*p))
@@ -88,13 +91,13 @@ export function pretraining(s:Set,trains=true){
   // Each policy occupies a separate level of the station. The public
   // pretraining gate never opens when the internal timer reaches day 14.
   for(let i=0;i<2;i++){
-    const centre=i*847
-    if(centre+(i?1440:764)<top||centre-365>bottom)continue
+    const centre=i*gap
+    if(centre+(i?1440:gap-83)<top||centre-365>bottom)continue
     dissolve(c,i?1:upper(t),()=>{
       c.save();c.translate(0,centre)
       if(i===1)register(c,service(t,true).day)
       route(s,-58,l,r,i?'Improving AI':'Pretraining',false,!!i,trains)
-      route(s,coding.y,l,r,i?'Safety tests':'Coding',true,!!i,trains)
+      route(s,coding.y,l,r,i?'Safety tests':'Coding',true,!!i,trains,gap-847)
       c.restore()
     })
   }

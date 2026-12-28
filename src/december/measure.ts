@@ -60,15 +60,7 @@ export function constants(s:Set){
   c.restore();c.save()
   locate(s,z,6,-91*lower,-.051+.041*lower)
   spot(c,0,81,590,465,'#000714cf','#211b1b00')
-  cabinet(c,-386,-228,779,438,27,tint(c,0,-212,0,240,'#83562d','#ffdb8f','#806340','#4e311f'))
-  cabinet(c,-373,-212,753,405,18,undefined,false)
-  strip(c,0,t,-139)
-  strip(c,1,t,-7)
-  line(c,[-319,56],[326,56],2,gold)
-  strip(c,2,t,129)
-  rect(c,-395,-112,69,70,32,brass(c,-115,-41),2.5,edge)
-  oval(c,-361,-78,25,25,'#241827')
-  text(c,'+',-361,-64,38,pearl,'700 Jet','center')
+  // The result comes out from under the machine.
   dissolve(c,lower,()=>{
     const y=233+50*lower
     c.save();c.translate(0,y)
@@ -83,6 +75,15 @@ export function constants(s:Set){
     halo(c,62,y+3,156*fire,154*fire)
     sparkle(c,95,y-23,44*fire,.24)
   })
+  cabinet(c,-386,-228,779,438,27,tint(c,0,-212,0,240,'#83562d','#ffdb8f','#806340','#4e311f'))
+  cabinet(c,-373,-212,753,405,18,undefined,false)
+  strip(c,0,t,-139)
+  strip(c,1,t,-7)
+  line(c,[-319,56],[326,56],2,gold)
+  strip(c,2,t,129)
+  rect(c,-395,-112,69,70,32,brass(c,-115,-41),2.5,edge)
+  oval(c,-361,-78,25,25,'#241827')
+  text(c,'+',-361,-64,38,pearl,'700 Jet','center')
   c.restore()
 }
 
@@ -98,9 +99,10 @@ function contact(c:C,t:number,y:number,row:number){
   const run=ease(.22,.89,t)
   for(const side of [-1,1]){
     const v=side*18
-    line(c,[-369,v],[-253,v],10,edge)
-    line(c,[-369,v],[-253,v],5,'#936445')
-    line(c,[-369,v],[-369+run*116,v],4,'#c0f8ff')
+    // From the first of the five traces beside the chip to the gauge.
+    line(c,[-357,v],[-253,v],10,edge)
+    line(c,[-357,v],[-253,v],5,'#936445')
+    line(c,[-357,v],[-357+run*104,v],4,'#c0f8ff')
   }
   rect(c,-299,-42,588,98,12,'#081826',3,'#a68651')
   for(let i=0;i<sockets;i++){

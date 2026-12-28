@@ -159,6 +159,18 @@ export function closing({w,x,k,tall}:Pick<Set,'w'|'x'|'k'|'tall'>,t:number){
   return {near,push:close/.95-1,dx:mix(4,12,settle(t))*(1-near),
     z:track(t,[[-.35,1.3,-.5],[.7,1.02,-.05],[5.6,Math.min(1.07,room/half),.02],[7.6,.94,-.02],[8.8,.95,.02],[10.6,close,.01],[12.71,close*1.014,.01],[13.02,close*1.1,.6]])}
 }
+type Frame=Pick<Set,'w'|'x'|'k'|'tall'>
+export function height(s:Frame,t:number){
+  const {near,push}=closing(s,t)
+  return mix(14,-14,settle(t))+(12-138*push)*near
+}
+// The sill of the arcade reaches down to here, and the desk's far edge lies this high.
+export const sill=109,ledge=104
+// Once the arcade is up, the desk moves with it, so it never leaves the wood.
+export function desk(s:Frame,t:number){
+  const {near,push,z}=closing(s,t),zoom=1.13+.13*ease(0,6,t)-.1*settle(t)+.53*push*near
+  return {zoom,dy:mix(5+12*near,height(s,t)+z*ledge-zoom*96,ease(5.6,rise[0]+.2,t))}
+}
 export function bsd(s:Set){
   const {t,c,a}=s
   const move=settle(t),up=ease(rise[0],rise[1],t)
@@ -166,7 +178,8 @@ export function bsd(s:Set){
   const {near,push,z,dx}=closing(s,t)
   c.save()
   // The desk comes closer with the stack of pages that stands on it.
-  camera(s,1.13+.13*ease(0,6,t)-.1*move+.53*push*near,22-11*near,5+12*near)
+  const {zoom,dy}=desk(s,t)
+  camera(s,zoom,22-11*near,dy)
   bench(s,'archive',.753,96,.52,1.17)
   c.restore();c.save()
   // Dim the reading room while the glass is the brightest thing in it.
@@ -175,7 +188,7 @@ export function bsd(s:Set){
     c.fillStyle='#04122080';c.fillRect(0,0,s.w,s.h)
     spot(c,s.x,s.y-150*s.k,760*s.k,520*s.k,'#2b8d9438','#0d3a4a00')
   })
-  locate(s,z,dx,mix(14,-14,move)+(12-138*push)*near)
+  locate(s,z,dx,height(s,t))
   spot(c,4,89,601,81*up,'#1b1114cc','#22101700')
   if(up>0){
     // The arcade climbs through a slot at the back of the desk.

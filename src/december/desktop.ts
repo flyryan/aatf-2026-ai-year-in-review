@@ -94,7 +94,8 @@ function prompt(s:Set,t:number){
   dissolve(c,sent,()=>rect(c,-333,-212,666,424,20,'#17384a',4,'#8fc4d6'))
   film(s,t)
   dissolve(c,ease(6.05,6.4,t),()=>{
-    c.translate(-318,-196);c.rotate(-.2);c.lineCap=c.lineJoin='round'
+    // Its upper end stays inside the screen.
+    c.translate(-318,-150);c.rotate(-.2);c.lineCap=c.lineJoin='round'
     for(const [width,color] of [[17,edge],[9,'#f2d48e']] as const)
       paint(c,'M-15 -34V46A17 17 0 0 0 19 46V-40A27 27 0 0 0 -35 -40V52A37 37 0 0 0 39 52V-18',null,width,color)
   })
