@@ -10,7 +10,9 @@ export function lens(c:C,f:Frame){
 }
 // Overscan in the March rooms goes past the front edge of the desk.
 // Keep the screen and window registered to the original animation.
-export function roomPlate(c:C,im:HTMLImageElement,f:Frame,inset:number){
+// The painting goes on to the edge of the picture. Only where the frame reaches
+// past it is there more wall to add, and only above it does the room end in the dark.
+export function roomPlate(c:C,im:HTMLImageElement,f:Frame,inset:number,ceiling=1){
   const {left,top,width,w,h}=f
   const bottom=top+width*h/w,right=left+width
   const l=Math.min(-1,left-1),r=Math.max(1001,right+1)
@@ -21,13 +23,15 @@ export function roomPlate(c:C,im:HTMLImageElement,f:Frame,inset:number){
     c.fillStyle=tint(c,0,0,78,0,'#071724','#07172400')
     c.fillRect(0,-inset,78,1000)
   }
-  if(right>955){
-    c.fillStyle=tint(c,955,0,1000,0,'#07172400','#071724')
-    c.fillRect(955,-inset,45,1000)
+  if(right>1000){
+    c.save();c.beginPath();c.rect(1000,-inset,r-1000,1000);c.clip()
+    c.translate(2000,0);c.scale(-1,1);c.drawImage(im,0,-inset,1000,1000);c.restore()
   }
-  if(top<16){
+  if(top<16&&ceiling>0){
+    c.save();c.globalAlpha*=ceiling
     c.fillStyle=tint(c,0,-inset+1,0,16,'#071724','#07172495','#07172400')
     c.fillRect(l,-inset-1,r-l,inset+17)
+    c.restore()
   }
   if(bottom>590){
     c.fillStyle=tint(c,0,590,0,low-2,'#07172400','#07172445','#071724')

@@ -13,7 +13,7 @@ The [February outline](../../research/outline/02.json) and [news catalog](../../
 
 ## Art and motion
 
-The [OpenRouter receipts](usage.json) cover five mockups and eight production elements from Nano Banana 3. The [press](press.webp), [stamp](merge.webp), [music box](music.webp) and [puzzle](mosaic.webp) guide the four scenes. The first press sketch had a loose side ribbon. In the film, paper feeds over the top roller and three printouts emerge from the front. The study mockup and its two assets have retired from the player.
+The [OpenRouter receipts](usage.json) cover five mockups and ten production elements from Nano Banana 3. The [press](press.webp), [stamp](merge.webp), [music box](music.webp) and [puzzle](mosaic.webp) guide the four scenes. The first press sketch had a loose side ribbon. In the film, paper feeds over the top roller and three printouts emerge from the front. The study mockup and its two assets have retired from the player. The first stamping paw had claws. It was painted again as [this cel](stamp.webp) in Skunky’s own drawing, with three fingers and a thumb in the same place.
 
 Skunky follows the pieces with his eyes. He leans in for the first sail and lifts his head when the fourth clicks into place. The camera stays in the same room for the last two stories. The final close-up shows the lid alone on phones and widescreens. On a square screen, the frame holds both Skunky and the lid. The AATF and TrendAI marks keep their established positions.
 

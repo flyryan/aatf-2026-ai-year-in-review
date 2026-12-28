@@ -1,4 +1,4 @@
-import {type C,TAU,ease,paint,tint,pulse,spot,oval} from '../overture/paint.ts'
+import {type C,type Point,TAU,ease,paint,tint,pulse,spot,oval} from '../overture/paint.ts'
 import {edge,alpha,star} from '../september/stage.ts'
 import {type Camera,opening,crown,point} from './cupola.ts'
 
@@ -29,6 +29,12 @@ export function iris(c:C,cam:Camera,t:number){
   if(pole.depth<0||pole.y<-1.64*k*opening)return
   const lamplight=pulse(t,openAt+.18,.408)
   const r=opening+.06
+  const rim=(a:number,eye:Point,x:Point,guide:Point)=>{
+    const line=new Path2D()
+    line.moveTo(...eye);line.quadraticCurveTo(...guide,...x)
+    paint(c,line,null,k*.038,tint(c,...eye,...x,'#624125','#d8a864','#6e502b'))
+    edge(c,eye,at(cam,a+step,tip),k*.049,'#cf9756')
+  }
   for(let i=0;i<blades;i++){
     const a=i*step+turn,b=a+step
     const eye=at(cam,a,tip),lip=at(cam,b,tip)
@@ -41,10 +47,9 @@ export function iris(c:C,cam:Camera,t:number){
     for(let j=1;j<=7;j++)p.lineTo(...at(cam,a+j*step/7,r))
     p.quadraticCurveTo(...guide(b),...lip);p.closePath()
     paint(c,p,ink,k*.04,'#140e1b')
-    const rim=new Path2D()
-    rim.moveTo(...eye);rim.quadraticCurveTo(...guide(a),...x)
-    paint(c,rim,null,k*.038,tint(c,...eye,...x,'#624125','#d8a864','#6e502b'))
-    edge(c,eye,lip,k*.049,'#cf9756')
+    // The last leaf closes the ring over the first one's rim.
+    if(i===blades-1)rim(turn,lip,at(cam,b,r),guide(b))
+    rim(a,eye,x,guide(a))
     alpha(c,(1-u)*(.38+.55*lamplight),()=>{
       const light=(.062+lamplight*.061)*k
       const lamp=at(cam,a+.047,tip+.21*(r-tip))

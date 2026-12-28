@@ -138,7 +138,7 @@ class Pool implements Station{
         // floor: it lies in the same place, and in the same perspective.
         float down=max(k.y,1.e-4),r=length(vec2(k.x/down*${level.toFixed(5)},${away.toFixed(2)}-${level.toFixed(5)}/down)),wide=fwidth(r);
         float water=step(1.e-4,k.y)*(1.-smoothstep(sleep.x-.06-wide,sleep.x,r));
-        float edge=smoothstep(.012,.05,k.y)*exp(-pow((r-sleep.x)/(.010+wide),2.))*sleep.y;
+        float off1=(r-sleep.x)/(.010+wide),edge=smoothstep(.012,.05,k.y)*exp(-off1*off1)*sleep.y;
         shown*=mix(1.-water,1.,.5*edge)*(1.-sleep.z);
         c+=vec3(.08,.25,.27)*edge;
       }
@@ -171,7 +171,7 @@ class Pool implements Station{
       this.sent.push(picture)
       const p=pane(kit,{picture,w,h,height})
       const d=drip(w,h,i);d.position.z=.032
-      const name=label(kit,{text:i===last?['Study clip, {2:08 AM}:','up on the wrong side']:'Study clip',size:.15});name.root.position.set(-w/2+.02,h/2+.11+(i===last?.186:0),.03)
+      const name=label(kit,{text:i===last?['Study clip, {2:08 AM}:','up on the wrong side']:'Study clip',size:.15});name.root.position.set(-w/2+.02,h/2+.18+(i===last?.186:0),.03)
       p.root.add(d,name.root);p.root.rotation.order='YXZ'
       this.prints.push({pane:p,drip:d,name});this.stage.add(p.root)
       yield 'work'

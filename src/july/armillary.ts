@@ -221,7 +221,7 @@ export function hall(c:C,w:number,h:number,t:number,low:boolean,a:JulyArt){
   const q=low?54.4:t
   const f=hallView(w,h,q)
   c.save();lens(c,f)
-  panorama(c,a.rotunda,f,'#0a1a29','#192022')
+  panorama(c,a.rotunda,f,'#0a1a29','#192022',a['rotunda-crown'])
   c.save();c.globalAlpha*=.34*(1-ease(50.48,sealed,q))
   c.fillStyle='#041831';c.fillRect(f.left,f.top,f.width,f.width*h/w)
   c.restore()

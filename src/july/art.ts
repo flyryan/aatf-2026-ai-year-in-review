@@ -1,6 +1,6 @@
 import {loadCels} from '../overture/stream.ts'
 import type {JuneArt} from '../june/art.ts'
-export const names=['waterfront','marquee','stadium','passenger','locker','strongroom','door-front','door-back','console','rotunda','armillary','rooftops','foundry'] as const
+export const names=['waterfront','marquee','stadium','passenger','locker','strongroom','door-front','door-back','console','rotunda','rotunda-crown','armillary','rooftops','foundry'] as const
 // The marble at the end already holds August's first landscape.
 export const next=['causeway'] as const
 

@@ -111,8 +111,7 @@ void main(){
   }
   if(flipY<0.)c*=.42*exp(-w.y*.05);
   c=mix(nightAt(vec3(ray.x,0.,ray.z)),c,exp(-pow(d*fogs.x,1.6)));
-  if(gone>0.)c=mix(c,behind1(ray),smoothstep(.2,.7,gone));
-  gl_FragColor=vec4(clamp(c,0.,8.),1.);
+  gl_FragColor=vec4(clamp(c,0.,8.),1.-smoothstep(.2,.7,gone));
 }`
 export class Towers{
   readonly meshes:Mesh[]=[]
@@ -130,7 +129,11 @@ export class Towers{
       this.meshes.push(mesh);this.materials.push(m)
     }
   }
-  set(t:number){for(const m of this.meshes)m.visible=t>cue.streets+.5&&t<cue.lift+1}
+  set(t:number){
+    for(const m of this.meshes)m.visible=t>cue.streets+.5&&t<cue.lift+1
+    // Whoever leaves can be seen through, and hides nothing: the swirl is already behind them.
+    for(const m of this.materials){m.transparent=t>cue.lift;m.depthWrite=t<=cue.lift}
+  }
   dispose(){this.geometry.dispose();for(const m of this.materials)m.dispose()}
 }
 // The red line comes out of the street below the picture, bends round in front of

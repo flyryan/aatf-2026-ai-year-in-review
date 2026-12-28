@@ -58,7 +58,8 @@ function lamp(c:C,t:number){
 
 // Registration contours for March's crossed-paw cel. The wrists stay on
 // the wood. The shoulder turns from the elbow as Skunky follows the planes.
-const collar=new Path2D('M90 393H260L267 384Q321 416 395 394Q447 381 476 357L496 363L503 328H647V690H90Z')
+// Behind the knot the path runs along the scarf: the cel still has the tips of his cheek there.
+const collar=new Path2D('M90 393H260L267 384Q321 416 395 394Q440 383 465 368L473 370L477.5 367.5L483 368.5L487 366L491.5 364L495 364.4L502.5 355L510 347.5L520 342.5L532.5 341L547.5 342L559 340.5L570 337L600 318H647V690H90Z')
 const wrists=new Path2D('M94 530L183 523Q207 523 231 534L257 546C285 549 317 536 335 553Q373 554 369 573L415 561Q445 548 476 559L527 555H624V700H94Z')
 const chest=new Path2D('M90 310H647V561L411 569L368 582L270 558L205 543H90Z')
 

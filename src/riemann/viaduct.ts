@@ -235,6 +235,12 @@ function* spans(B:Batch,P:Place,from:number,to:number,bays:number,width:number,a
         if(j%2===0)band(.906,.53,.464,.491,metal,honey)
       }
     }
+    // At its springing the vault has the colour of the pier it rises from.
+    const vault=(j:number)=>{
+      const k=ease(0,.8,Math.sin((j+.5)*Math.PI/m)),pier=j<m/2?bone:0xd6bda2
+      const part=(s:number)=>Math.round(mix(pier>>s&255,0xa98366>>s&255,k))<<s
+      return part(16)|part(8)|part(0)
+    }
     const section=(j:number)=>{
       const theta=j*Math.PI/m
       return {s:s0+half*(1-Math.cos(theta)),y:sill+Math.sin(theta)*(high-sill)}
@@ -242,7 +248,7 @@ function* spans(B:Batch,P:Place,from:number,to:number,bays:number,width:number,a
     for(let j=0;j<m;j++){
       const a=section(j),b=section(j+1)
       const u=width*.87,top=-thick+.094
-      B.quad(P(a.s,-u,a.y),P(b.s,-u,b.y),P(b.s,u,b.y),P(a.s,u,a.y),stone,0xa98366,a.s/8,0,b.s/8,u*.25)
+      B.quad(P(a.s,-u,a.y),P(b.s,-u,b.y),P(b.s,u,b.y),P(a.s,u,a.y),stone,vault(j),a.s/8,0,b.s/8,u*.25)
       for(const side of [-1,1]){
         const e=side*u,o=side*(u+.14)
         B.quad(P(a.s,e,top),P(b.s,e,top),P(b.s,e,b.y),P(a.s,e,a.y),stone,white,a.s/8,0,b.s/8,.6)

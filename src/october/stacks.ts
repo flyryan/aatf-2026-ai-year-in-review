@@ -246,15 +246,26 @@ function roof(c:C,cam:Camera,t:number){
       if(outside(cam,a,b,d,e))continue
       polygon(c,[a,b,d,e].map(point),tint(c,a.x,a.y,e.x,e.y,'#0e2434dd','#224554ce','#122935d9'),1.3,dark)
       const k=cam.f/Math.max(1,a.depth)
-      edge(c,point(a),point(e),k*.143,dark)
-      edge(c,point(a),point(e),k*.097,metal)
+      const rib=(p:Mark,q:Mark,k:number)=>{
+        edge(c,point(p),point(q),k*.143,dark)
+        edge(c,point(p),point(q),k*.097,metal)
+      }
+      const light=(p:Mark,k:number,i:number)=>{
+        if(k<=0||k>=cam.k*.5)return
+        const v=point(p),lamp=pulse(t,26.61+.041*Math.min(i,bays-i),.49)+pulse(t,30.87,.41)
+        oval(c,...v,.049*k,.049*k,'#ffe7a6',0,.052*k,metal)
+        alpha(c,.16+.82*lamp,()=>spot(c,...v,.96*k,.96*k,'#eee7ae','#f8963f63','#ff8f1100'))
+      }
+      const lit=j===0||j===3
+      rib(a,e,k)
       edge(c,point(a),point(b),k*.056,metal)
-      if(j===0||j===3){
-        const v=point(j===0?a:e),lamp=pulse(t,26.61+.041*Math.min(i,bays-i),.49)+pulse(t,30.87,.41)
-        if(k>0&&k<cam.k*.5){
-          oval(c,...v,.049*k,.049*k,'#ffe7a6',0,.052*k,metal)
-          alpha(c,.16+.82*lamp,()=>spot(c,...v,.96*k,.96*k,'#eee7ae','#f8963f63','#ff8f1100'))
-        }
+      if(lit&&i)light(j===0?a:e,k,i)
+      // The last pane lies over the first rib. Close the ring with that rib
+      // and its lamps once more, or they'd be cut in half.
+      if(i===bays-1){
+        const k=cam.f/Math.max(1,b.depth)
+        rib(b,d,k)
+        if(lit)light(j===0?b:d,k,0)
       }
     }
   }

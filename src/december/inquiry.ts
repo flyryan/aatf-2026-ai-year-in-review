@@ -49,8 +49,11 @@ function card(c:C,i:number,t:number,face=1){
   const w=262,h=236
   rect(c,-w/2,-h/2,w,h,12,tint(c,0,-h/2,0,h/2,'#12324c','#0b2136','#081829'),3.4,'#e9b765')
   rect(c,-w/2+8,-h/2+8,w-16,h-16,7,null,1.4,'#8fd8dd88')
-  c.save();c.translate(i===2?-14:i===1?12:0,-22);c.scale(.68,.68);figure(c,i,t,face,false);c.restore()
-  text(c,names[i],0,h/2-28,18,pearl,'600 Jet','center',w-26)
+  // The card to its left covers 16 units of each of the other two.
+  const open=i?8:0,size=i===1?.64:.68
+  c.save();c.beginPath();c.rect(-w/2+9,-h/2+9,w-18,h-18);c.clip()
+  c.translate(i===2?-14:i===1?6:0,-22);c.scale(size,size);figure(c,i,t,face,false);c.restore()
+  text(c,names[i],open,h/2-28,16.6,pearl,'600 Jet','center',w-26)
 }
 function filed(c:C,t:number){
   // The back of the drawer fills from front to back.
@@ -67,6 +70,8 @@ function filed(c:C,t:number){
 }
 function drawer(c:C,t:number){
   spot(c,0,92,452,50,'#0a1018d9','#0d151f7a','#10192400')
+  // Dark right along the lower edge, or the box would hover.
+  for(const x of [-250,0,250])spot(c,x,77,x?166:300,21,'#0a0d14c8','#0a0d1478','#0a0d1400')
   rect(c,-372,-92,744,170,15,enamel(c,-88,74),4,edge)
   filed(c,t)
 }

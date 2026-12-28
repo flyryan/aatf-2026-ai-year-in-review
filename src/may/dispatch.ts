@@ -33,16 +33,21 @@ function desk(c:C,a:Art,f:Frame,t:number){
   plate(c,a.nightdesk,{...f,top:f.top/ratio,h:f.h/ratio},14,539)
   c.restore()
   // A second window continues the room on very wide displays.
-  // Hide the join behind an upright. Keep the desk edge continuous.
+  // Hide the join behind an upright. The desk goes on as its own mirror image,
+  // so its light and its edge have no join at all.
   const limit=f.left+f.width
   for(let x=986;x<limit;x+=394){
     const im=a.nightdesk,u=im.width*.001,v=im.height/429
-    c.drawImage(im,457*u,0,394*u,429*v,x,0,394,429)
+    c.drawImage(im,457*u,0,394*u,296*v,x,0,394,296)
     const beam=tint(c,x-12,0,x+19,0,'#150f13','#342323','#221820','#0d1119')
     c.fillStyle=beam;c.fillRect(x-12,0,31,296)
     c.fillStyle='#bc845f40';c.fillRect(x-9,0,1,296)
-    c.fillStyle=tint(c,x-18,0,x+20,0,'#38241500','#4528149e','#311f1800')
-    c.fillRect(x-18,296,38,132)
+  }
+  if(limit>986){
+    const im=a.nightdesk,u=im.width*.001,v=im.height/429
+    c.save();c.translate(2*986,0);c.scale(-1,1)
+    c.drawImage(im,(986-394)*u,296*v,394*u,133*v,986-394,296,394,133)
+    c.restore()
   }
   if(limit>935){
     c.fillStyle=tint(c,935,0,1170,0,'#07182900','#081728af','#081728')

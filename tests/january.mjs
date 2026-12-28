@@ -2,7 +2,8 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {Vector3} from 'three'
-import {routes,flockSize} from '../src/january/planes.ts'
+import {routes,flockSize,jamb,Squadron} from '../src/january/planes.ts'
+import {grain} from '../src/january/coast.ts'
 import {camera} from '../src/january/lens.ts'
 import {origin} from '../src/january/glider.ts'
 import {captions} from '../src/january/captions.ts'
@@ -97,6 +98,48 @@ test('The dark field behind the Kimi line leaves with its words',()=>{
       assert.ok(Math.abs(field-last)<.06,`${shape}: the field jumps at ${t.toFixed(2)}`)
       if(t>=70.23&&t<72.3)assert.equal(field,0,`${shape}: an empty field at ${t.toFixed(2)}`)
       last=field
+    }
+  }
+})
+
+test('The planes leave behind the frame of the window',()=>{
+  // Everything that crosses the end of the sky is out there, further away than the desk.
+  for(const [width,height] of [[1000,562.5],[798,562.5],[492,670],[492,1096]]){
+    const {flock,returns}=routes(width,height,width/height<1.12)
+    for(const glider of [...flock,...returns])for(let t=glider.start;t<glider.end;t+=1/60){
+      const p=glider.pose(t),{x,len}=origin(p)
+      if(x+len*.6>jamb)assert.ok(-p.position.z>850,'plane '+glider.id+' at '+t.toFixed(2)+' would be cut off inside the room')
+    }
+  }
+  // And every plane is painted inside that clip.
+  globalThis.Path2D=class{corners=0;moveTo(){}lineTo(){this.corners++}closePath(){}ellipse(){}arc(){}}
+  const stack=[],gradient=()=>({addColorStop(){}})
+  let clip=1e9,rect,painted=0
+  const c=new Proxy({globalAlpha:1},{
+    get(o,k){
+      if(k==='save')return()=>stack.push([o.globalAlpha,clip])
+      if(k==='restore')return()=>{[o.globalAlpha,clip]=stack.pop()}
+      if(k==='rect')return(x,y,w)=>{rect=x+w}
+      if(k==='clip')return()=>{clip=Math.min(clip,rect)}
+      if(k==='fill')return path=>{if(path?.corners){painted++;assert.equal(clip,jamb)}}
+      if(/^create.*Gradient$/.test(k))return gradient
+      return k in o?o[k]:()=>{}
+    },
+    set(o,k,v){o[k]=v;return true}
+  })
+  const planes=Object.assign(Object.create(Squadron.prototype),{layout:'',paper:{draw(){}}})
+  planes.prepare(1000,562.5,false)
+  planes.draw(c,4.5,undefined,500,281,1000,562.5,false)
+  assert.ok(painted>200)
+  assert.equal(clip,1e9)
+})
+
+test('The paper of the sketch has the same tooth from top to bottom',()=>{
+  for(const [w,h] of [[1600,900],[1600,1128],[1174,1600],[739,1600]]){
+    for(let y=0;y<h;y+=20){
+      let sum=0
+      for(let i=y*w;i<(y+4)*w;i++){const n=grain(i);assert.ok(n>=0&&n<7);sum+=n}
+      assert.ok(Math.abs(sum/(4*w)-3)<.35,w+'x'+h+' row '+y+': '+(sum/(4*w)).toFixed(2))
     }
   }
 })

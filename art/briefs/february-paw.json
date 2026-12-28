@@ -1,0 +1,11 @@
+{
+  "prompt": "Use: one cut-out cel of a hand-inked 2D animated film: a cartoon skunk's paw holding a red wooden rubber stamp.\nReference 1 is the layout: the stamp, the hand and the forearm at their exact place and size on the canvas.\nReference 2 shows how this character's paw is really drawn: plump, round, soft fingers like small sausages, near-black charcoal fur with warm brown highlights, heavy even near-black ink outline, no nails. Look at the paw with the pencil.\n\nKeep to the pixel from reference 1: the whole red stamp, handle, knob, base and dark rubber, with its drawing, colours, place, size and tilt.\nRedraw only the hand and forearm, in the same place, the same grip and the same direction, the arm running to the right:\n- exactly THREE short plump rounded fingers wrapped round the handle from behind, their round tips showing at the left of the handle, and ONE plump rounded thumb laid across the front of the handle.\n- NO claws, NO nails, NO points, NO knuckle wrinkles. Fingertips are smooth and round.\n- fur in warm charcoal black as in reference 2, soft warm highlights along the upper edges, a few small fur tufts on the outline of the forearm.\n- on the back of the hand and forearm the same thin pale grey circuit lines with small rings, as in reference 1.\n- the forearm is all charcoal black to its cut end, no white patch.\n\nBackground: true transparent alpha everywhere, also in the gaps between hand and handle. No shadow on the ground, no glow, no text, no border, no second hand, no pencil.",
+  "refs": [
+    "masters/february-stamp.png",
+    "public/opus/offer-arm.webp"
+  ],
+  "ratio": "16:9",
+  "resolution": "4K",
+  "transparent": true,
+  "width": 1800
+}

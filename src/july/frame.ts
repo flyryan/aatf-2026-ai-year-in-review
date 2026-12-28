@@ -40,13 +40,30 @@ export function lowerEdge(c:C,f:Frame,below:string){
   c.fillRect(-1,edge-68,1002,69)
   if(hi>edge){c.fillStyle=below;c.fillRect(f.left-1,edge-1,f.width+2,hi-edge+2)}
 }
-export function panorama(c:C,im:HTMLImageElement,f:Frame,above=sky,below:string|null='#0a1522'){
+// Where a second painting continues the first one upward, the walls and windows go on
+// into the shade. Its last rows are feathered and lie over the first ones below.
+// On a tall phone the headline stands up there, so the shade begins lower.
+function vault(c:C,im:HTMLImageElement,f:Frame,shade:string){
+  if(f.top>=14)return
+  const height=1000*im.naturalHeight/im.naturalWidth,overlap=1000*36/im.naturalWidth
+  c.drawImage(source(im),0,overlap-height,1000,height)
+  const phone=f.w/f.h<1.12
+  const [from,to,depth]=phone?[44,-28,'dc']:[6,-190,'c8']
+  const top=overlap-height+4
+  const fade=c.createLinearGradient(0,from,0,top)
+  fade.addColorStop(0,shade+'00')
+  fade.addColorStop((from-to)/(from-top),shade+depth)
+  fade.addColorStop(1,shade)
+  c.fillStyle=fade;c.fillRect(f.left-1,f.top-1,f.width+2,from-f.top+1)
+}
+export function panorama(c:C,im:HTMLImageElement,f:Frame,above=sky,below:string|null='#0a1522',crown?:HTMLImageElement){
   const lo=f.top,hi=bottom(f),l=f.left,r=l+f.width
   c.fillStyle=above;c.fillRect(l-1,lo-1,r-l+2,hi-lo+2)
   c.drawImage(source(im),0,0,1000,edge)
   // Start each feather at its transparent end so a moving camera never
   // switches the treatment of pixels that are already on screen.
-  if(lo<52){
+  if(crown)vault(c,crown,f,above)
+  else if(lo<52){
     c.fillStyle=tint(c,0,0,0,52,above,above+'65',above+'00');c.fillRect(-1,-1,1002,54)
   }
   if(below!==null)lowerEdge(c,f,below)

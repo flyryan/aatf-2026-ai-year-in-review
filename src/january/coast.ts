@@ -40,6 +40,9 @@ function gull(c:C,x:number,y:number,k:number,phase:number){
   paint(c,'M-12 1L-6 4Q-3 0 2 2L7 0L13 3L7 3Q3 9 -7 6Z','#fff7ec',.62,'#394656')
   c.restore()
 }
+// The tooth of the paper, 0 to 6. The bits have to lose their sign first: a negative
+// remainder draws every other band of 211 rows lighter than its neighbours.
+export const grain=(i:number)=>((i*6361^(i*12463>>>6))>>>0)%7
 // Convert the first camera exposure to warm graphite before playback. Using
 // this frame keeps every fence rail and sail registered through the bloom.
 function* drawing(source:C){
@@ -63,9 +66,8 @@ function* drawing(source:C){
     const i=y*w+x
     field[i]=rgba[i*4]*.3+rgba[i*4+1]*.58+rgba[i*4+2]*.12
     const edge=Math.abs(field[i]-field[x<d?i:i-d])+Math.abs(field[i]-field[Math.max(0,i-d*w)])
-    const grain=((i*6361^(i*12463>>>6))%7)
     const tone=(255-field[i])*.217-8
-    const n=Math.min(188,Math.max(0,edge*1.45+tone+grain+((x+y)%8===0?tone*.43:0)))
+    const n=Math.min(188,Math.max(0,edge*1.45+tone+grain(i)+((x+y)%8===0?tone*.43:0)))
     rgba[i*4]=251-n;rgba[i*4+1]=234-n;rgba[i*4+2]=202-.94*n;rgba[i*4+3]=255
   }}
   for(let y=0;y<h;y+=32){rows(y,Math.min(h,y+32));yield}

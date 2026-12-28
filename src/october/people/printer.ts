@@ -1,6 +1,7 @@
 import type {Shot} from '../art.ts'
 import {type C,ease,mix,oval,paint,pulse,spot,tint} from '../../overture/paint.ts'
 import {sat} from '../../stage/math.ts'
+import {eyelids,type Eye} from '../../stage/eyelid.ts'
 import {alpha,at,box,edge} from '../../august/stage.ts'
 import {camera,room,rectClip,sprite,brass,screw,tau,ebony} from './stage.ts'
 
@@ -17,26 +18,16 @@ export function buildAt(t:number){
   return {progress,x,y,layer}
 }
 
-function blink(c:C,t:number){
-  const p=pulse(t,71.48,.077)+pulse(t,75.21,.078)+pulse(t,76.58,.072)
-  if(p<.02)return
-  for(const [x,y,w,h,angle] of [[193,378,21,34,-.28],[321,356,34,42,.10]]){
-    c.save()
-    c.translate(x,y)
-    c.rotate(angle)
-    const lid=mix(-h,h,p)
-    const m=new Path2D()
-    m.ellipse(0,0,w+1,h+1,0,0,tau)
-    c.clip(m)
-    c.fillStyle='#f7e5c2'
-    c.fillRect(-w-2,-h-2,w*2+4,lid+h+3)
-    const rim=new Path2D()
-    rim.moveTo(-w,lid-5)
-    rim.quadraticCurveTo(0,lid+7,w,lid-5)
-    paint(c,rim,null,5,'#201819')
-    c.restore()
-  }
-}
+const eyes:Eye[]=[
+  {eye:'M164.5 363C163 356 160.5 350 160.5 340.5C167 346 171.5 346 175 344C181 337.5 193 336.5 200.5 343C211 353 218.5 378 218.5 395C218.5 406 214 413.5 207.5 415L199.5 409.5L190 404.8L178 402C169 392 165.5 378 164.5 363Z',
+    open:[213,372,210,356,199,341,187,341,181,341,178,347.5,173,348.3,167.5,348,164,344,165.5,353.5,172.5,355,177,351,181,347.3,188,347.3,197,347.3,206.5,357],
+    shut:[215,400,213.5,406,210,409,204,407.5,196,404.5,188,399.5,179,397.5,171,396.5,165.5,391,167,400,176,402.5,185,404.5,194,409,203,413,209,415,214.5,409],
+    fur:[338,412,'#f7e6c6','#fbeccd','#fdf0d3']},
+  {eye:'M285.5 352C285.5 338 288 330 290 326C298 313.5 309 308.5 320 308.5C331 308.5 338 315 346 317C352 317.5 355 314.5 360 310.5C361 322 359.5 326 358 329C364.5 341 365 358 360 370.5L342 377.5L328 386L312.5 399C299 395 286 374 285.5 352Z',
+    open:[290.5,336,297,318,309,311.6,320,311.6,331,311.6,338,318.5,346,320,353,320.5,358,314.4,357,323.5,350.5,327.5,343,323,333,318.5,320,318.5,309,318.5,300,326],
+    shut:[292.5,376,296,386,302,393.5,313,392,325,384,338,375,351,371.5,360,370.5,367.5,364,366,374,356,376.5,343,379.5,329,390,315,398.5,305,401.5,296,391],
+    fur:[309,396,'#eee1c9','#f4e7cd','#f7ebd2']}
+]
 
 function maker(c:C,t:number,im:HTMLImageElement){
   spot(c,793,457,129,23,'#3b2018bf','#3b201800')
@@ -68,7 +59,7 @@ function maker(c:C,t:number,im:HTMLImageElement){
   c.translate(-300,-496)
   c.clip(new Path2D('M91 103H505V397Q471 399 454 430Q372 507 301 524Q120 510 91 447Z'))
   sprite(c,im,820)
-  blink(c,t)
+  eyelids(c,eyes,pulse(t,71.48,.077)+pulse(t,75.21,.078)+pulse(t,76.58,.072))
   c.restore()
 }
 

@@ -45,6 +45,9 @@ function projectCard(c:C,im:HTMLCanvasElement,src:Point[],dst:Point[]){
   c.transform(A,B,C,D,u-x*A-y*C,v-x*B-y*D)
   c.drawImage(im,-300,-192,600,384)
 }
+// The four lines of air come out from under the wings, so they begin where the
+// folded sheet hides them.
+export const airs=[-68,-50,-32,-14]
 function beam(c:C,t:number,r:number){
   const v=ease(2.55,3.4,t)
   const k=1-ease(3.87,4.65,t)
@@ -55,7 +58,7 @@ function beam(c:C,t:number,r:number){
     c.lineCap='round'
     const l=i*27-99
     const q=new Path2D()
-    q.moveTo(-134,l)
+    q.moveTo(-134,airs[i])
     q.bezierCurveTo(-490,l+61,-521,l-72*Math.cos(t*6+i),-1078,l-138)
     c.globalAlpha=v*k*.9
     paint(c,q,null,i===1?4:2,tint(c,-914,0,-168,0,'#ffde4c00','#f1d0737d','#fff9c3'))

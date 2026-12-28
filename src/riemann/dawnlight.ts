@@ -245,6 +245,7 @@ void main(){
   vec3 N=normalize(cross(dFdx(pos),dFdy(pos)));
   if(dot(N,along)<0.)N=-N;
   float distanceToEye=length(eye-pos);
+  vec2 texel=fwidth(art*vec2(169.,81.));
   float dayBreak=day();
   float heat=strike(pos);
   float facing=smoothstep(-.29,.84,dot(N,normalize(vec3(.537,.61,-.498))));
@@ -275,7 +276,7 @@ void main(){
     paint+=vec3(.07,.067,.061)*skyward*shine;
     paint+=vec3(.34,.2,.08)*passing*skyward;
   }else if(k<1.5||k>8.5){
-    float edge=pow(1.-abs(dot(N,along)),2.);
+    float edge=pow(max(0.,1.-abs(dot(N,along))),2.);
     float streak=.5+.5*sin(21.*N.x+N.y*8.+.026*pos.z+.7*along.z);
     paint=rgb*(.27+.84*dayBreak)*(.56+.23*streak+facing*.27);
     paint+=shine*.63*sun+edge*sun*.25+passing*.44*sun;
@@ -345,6 +346,14 @@ void main(){
     float grain=noise2(floor(art*vec2(169.,81.)));
     float fleck=smoothstep(.47,.76,lightness);
     float lamps=smoothstep(.67,.94,grain)*fleck;
+    // By night a cell is a lit window. As the day breaks it draws together to a
+    // small round glint in its middle, or it would lie on sunlit stone as a square.
+    float broke=smoothstep(123.95,129.4,t);
+    if(broke>0.){
+      vec2 cell=fract(art*vec2(169.,81.))-.5;
+      float spread=.036+.16*min(1.,dot(texel,texel));
+      lamps*=mix(1.,exp(-.5*dot(cell,cell)/spread)*.036/spread,broke);
+    }
     paint+=vec3(.974,.69,.26)*lamps*(.046+.868*pulse*(1.-dayBreak*.79));
     paint+=vec3(.22,.156,.054)*passing*fleck;
     if(k<6.5){

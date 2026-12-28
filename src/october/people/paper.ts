@@ -1,7 +1,7 @@
 import type {Shot} from '../art.ts'
 import {type C,type Point,ease,mix,oval,paint,pulse,spot,tint,type as label} from '../../overture/paint.ts'
 import {alpha,at,box,edge,portrait} from '../../august/stage.ts'
-import {rand,sat,fract} from '../../stage/math.ts'
+import {rand,sat} from '../../stage/math.ts'
 import {camera,room,brass,screw,rectClip,gilt,ebony,milk} from './stage.ts'
 import {signed,strokes,settle,writingAt} from './signatures.ts'
 import {hub} from './printer.ts'
@@ -192,14 +192,17 @@ export const scion:Shot=(c,w,h,t,a,low)=>{
   }
   track(c,402,t)
   track(c,566,t)
-  // Approach on two paths, then alternate parcels on a single belt.
-  const sync=ease(84.62,86,t)
-  for(let i=0;i<10;i++){
-    const phase=fract((t-85)*.31+i/10)
-    const x=112+1020*phase
+  // Approach on two paths, then alternate parcels on a single belt. They were
+  // on their way outside the picture while the first one was looked at, so the
+  // belt stays clear on both sides of it until they ride in.
+  const near=camera(w,h,645,441,173,149),place=(i:number,t:number)=>112+1020*((t-85)*.31+i/10)
+  const first=Math.ceil(((-450-112)/1020-(t-85)*.31)*10)
+  if(t>=84.5)for(let i=first;place(i,t)<1132;i++){
+    const x=place(i,t),was=place(i,84.5)
+    if(was>near.left-30&&was<near.left+near.width+30)continue
     const v=i%2===0?-55:109,p=sat((x-403)/252)
     const angle=Math.atan(-v*6*p*(1-p)/252)
-    alpha(c,sync*ease(112,245,x),()=>parcel(c,x,457+v*(1-ease(0,1,p)),angle,1,x>650))
+    parcel(c,x,457+v*(1-ease(0,1,p)),angle,1,x>650)
   }
   const focus=mix(384,649,ease(82.52,84.17,t))+356*ease(84.5,85.51,t)
   alpha(c,1-ease(85,85.56,t),()=>parcel(c,focus,402+55*ease(403,655,focus),0,1.46,t>=84.45))

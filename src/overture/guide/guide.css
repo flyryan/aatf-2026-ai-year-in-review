@@ -47,7 +47,7 @@
   #guide :is(.index,.foot,.head) button:hover{color:var(--honey)}
 }
 /* Without a mouse there is most likely no keyboard to speak of. "?" still opens the keys. */
-@media(hover:none){#guide .keyboard{display:none}}
+@media(hover:none){#guide .foot{display:none}}
 @media(max-width:699px) and (max-aspect-ratio:28/25){
   #guide{right:8px;width:calc(100% - 16px);max-height:min(66dvh,100% - var(--clear) - max(12px,env(safe-area-inset-top)))}
 }

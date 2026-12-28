@@ -312,7 +312,8 @@ function notice(c:C,t:number){
   rect(c,-151,-136,310,288,17,'#27162a')
   c.restore()
   spot(c,-20,72,314,237,'#1d0f1dc9','#180f1b00')
-  const d='M-9 -159C-132 -124 -161 -35 -233 -26C-352 -13 -394 137 -760 26'
+  // The strap is a loop. It turns round on the desk and comes back under the badge.
+  const d='M-9 -159C-132 -124 -161 -35 -233 -26C-343 -14 -386 112 -560 74C-650 54 -716 82 -712 140C-708 200 -622 212 -530 194C-400 168 -290 128 -120 84'
   paint(c,d,null,35,edge)
   paint(c,d,null,29,tint(c,-410,21,0,-146,'#1e4859','#467e8d','#154056'))
   paint(c,d,null,2,'#c5e3d8')

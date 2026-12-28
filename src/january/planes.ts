@@ -4,6 +4,8 @@ import {Glider,drawGlider,origin,type Pose,type Knot} from './glider.ts'
 import {Delivery} from './delivery.ts'
 
 export const flockSize=100
+// The open sash hangs inside the room, and the sky ends at its frame.
+export const jamb=773
 export function routes(width:number,height:number,small:boolean){
   // Block the flight in the camera's frustum. Each key gives a sightline
   // and distance to the eye. The nose follows the actual spatial velocity.
@@ -134,7 +136,10 @@ export class Squadron{
         c.restore()
       }
     }
+    // They leave through the window, so they go behind the frame.
+    c.save();c.beginPath();c.rect(jamb-3000,-3000,3000,6000);c.clip()
     for(const p of poses)drawGlider(c,p)
+    c.restore()
     this.paper.draw(c,t,art,cx,cy,vw,vh,reduced)
   }
 }

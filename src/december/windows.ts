@@ -25,7 +25,10 @@ const sideOf=(r:Tower)=>r.x<0?-1:1
 // The lantern room above the cornice, and the lamp on top of it. A mast
 // carries the lamp where there is one. Otherwise it stands on the crown.
 const crown=(r:Tower)=>r.main?58:23+32*rand(r.seed+1)
-const lamp=(r:Tower)=>-crown(r)-(r.seed%2||r.main?28:r.seed%3===1?38:5)
+// Three setbacks top some of the crowns, and a mast stands on the last of them.
+const stepped=(r:Tower)=>r.seed%3===1,masted=(r:Tower)=>!!(r.seed%2)||r.main
+export const foot=(r:Tower)=>crown(r)+(stepped(r)?34:-6)
+export const lamp=(r:Tower)=>-crown(r)-(masted(r)?stepped(r)?56:28:stepped(r)?38:5)
 export function groups(t:number,r:Tower){
   if(t<r.start)return 0
   return Math.min(100,1+Math.floor(100*ease(r.start,r.start+(r.main?2.47:1.56),t)))
@@ -237,7 +240,7 @@ export function skyline(c:C,r:Tower,t:number,k:number,list:Flight[],street=true)
     const q=85-i*17
     line(c,[-q,-i*4.9-8],[q,-i*4.9-8],1.29,'#dbb77b')
   }
-  if(seed%3===1)for(let step=0;step<3;step++){
+  if(stepped(r))for(let step=0;step<3;step++){
     rect(c,-43+step*11,-high-10-step*12,86-step*22,13,0,cap,1,'#f3bb76')
   }
   if(seed%5<2)for(const i of [-1,1]){
@@ -247,10 +250,10 @@ export function skyline(c:C,r:Tower,t:number,k:number,list:Flight[],street=true)
     const a=i*10
     line(c,[a,-high+6],[a,0],3,i%2?'#cb945f':'#6d5e56')
   }
-  if(seed%2||main){
-    line(c,[0,-high-28],[0,-high+6],2.2,'#a99577')
-    oval(c,0,-high-28,2.41,2.41,'#ffa474')
-    halo(c,0,-high-28,15,15,'rose')
+  if(masted(r)){
+    line(c,[0,lamp(r)],[0,-foot(r)],2.2,'#a99577')
+    oval(c,0,lamp(r),2.41,2.41,'#ffa474')
+    halo(c,0,lamp(r),15,15,'rose')
   }
   for(const i of [0,1]){
     const flare=call.flare[i],glow=i?'cyan':'gold',at=lamp(r)

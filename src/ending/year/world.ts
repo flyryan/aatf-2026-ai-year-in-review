@@ -37,6 +37,9 @@ export function rivers(kit:Kit){
 }
 // `year` and `names` are one place with one set of windows. Whoever comes
 // first builds it, whoever leaves last gives it back.
+// The hall's own line is as thin as a crayon. Here it grows, over its first metres, to the
+// width that one can follow from above.
+const broad=.15,grows=(m:number)=>.017/broad+(1-.017/broad)*smooth(0,7,m)
 export class World{
   readonly group=new Group()
   private readonly city:City
@@ -120,7 +123,7 @@ export class World{
     yield 'work'
     const way=route(),points=way.points.map(([x,z])=>[x,.05,z] as const)
     yield 'work'
-    const red=this.red=line(this.kit,{points,width:.15,unrest:0})
+    const red=this.red=line(this.kit,{points,width:broad,unrest:0,finer:10,press:grows})
     yield 'work'
     // How far the line is when each street begins.
     const far=[0];for(let i=1;i<points.length;i++)far.push(far[i-1]+Math.hypot(points[i][0]-points[i-1][0],points[i][2]-points[i-1][2]))
@@ -130,7 +133,7 @@ export class World{
     this.marks=[[cue.enter,0],[cue.light,this.straight],...way.ends.map((e,m)=>[cue.light+(m+1)*cue.lightStep,k*far[e]] as [number,number])]
     yield 'work'
     const mouth=new Vector3(points[way.first][0],.05,points[way.first][2]),turn=thread(mouth,this.table!.image.data as Float32Array)
-    const second=this.second=line(this.kit,{points:[[points[0][0],.05,points[0][2]],[mouth.x,.05,mouth.z+14],[mouth.x,.05,mouth.z+8],...turn.map(p=>p.toArray())],width:.20,unrest:0})
+    const second=this.second=line(this.kit,{points:[[points[0][0],.05,points[0][2]],[mouth.x,.05,mouth.z+14],[mouth.x,.05,mouth.z+8],...turn.map(p=>p.toArray())],width:.20,unrest:0,finer:10,press:grows})
     yield 'work'
     const third=this.third=rivers(this.kit)
     this.group.add(red.root,second.root,third.root)

@@ -106,7 +106,8 @@ class Shape{
     }
     this.clock=mine(clock(kit,{size:small*.95}));this.room.add(this.clock.root);yield 'work'
     const under=this.labels[0].root
-    under.position.set(...f.root.localToWorld(new Vector3(-size/2,-size*731/2600-.13,.03)).toArray());under.rotation.y=f.root.rotation.y
+    // It begins beside the rod, which would else run down through it.
+    under.position.set(...f.root.localToWorld(new Vector3(-size*.36+.05,-size*731/2600-.13,.03)).toArray());under.rotation.y=f.root.rotation.y
     // Red: from the last word to the wrists, round them, and on to become the
     // line that the prints hang from.
     const end=this.ask.root.localToWorld(this.ask.tip(1).at.clone()),to:Vector3[]=[end.clone()]

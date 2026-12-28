@@ -9,6 +9,9 @@ import {payload} from './payload.ts'
 import {blendSky} from './voyage.ts'
 import {liftoff} from './ascent.ts'
 
+// Each puff fades out towards its rim, so no circle shows in the fire.
+const plume=['#ff79396a','#ff79394c','#ff793916','#ff793900']
+const core=['#ffffde','#ffffdec8','#ffffde3c','#ffffde00']
 function flareStack(c:C,t:number){
   const fire=ease(.19,.59,t)
   if(!fire)return
@@ -21,7 +24,7 @@ function flareStack(c:C,t:number){
     const y=fire*u*(j?47:108)
     const x=(rand(i*5+j)-.5)*(5+(j?.24:.58)*y)
     const r=(j?1:2.8)+y*(j?.031:.077)
-    alpha(c,fire*(1-u)**1.4,()=>oval(c,x,y,r,r*(1.5+rand(i*9)),j?'#ffffde':'#ff793958'))
+    alpha(c,fire*(1-u)**1.4,()=>spot(c,x,y,r*1.5,r*1.5*(1.5+rand(i*9)),...(j?core:plume)))
   }
   for(let i=-1;i<=1;i++){
     const h=fire*(42+11*Math.sin(31*t+i))
