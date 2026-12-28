@@ -105,13 +105,16 @@ export class Answer{
         if(this.to.width!==w||this.to.height!==h)this.to.setSize(w,h)
         this.night.render(t,w,h);r.setRenderTarget(null)
       }else{
-        const {canvas}=this.desk,step=t-this.last,even=step>0&&step<.05&&Math.abs(step-this.pace)<.006
+        const {canvas}=this.desk,step=t-this.last,even=step>0&&step<.05&&Math.abs(step-this.pace)<.006,runs=step>0&&step<.1
         if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;this.painted.dispose();this.ahead=NaN}
-        // A picture a fraction of a frame off is this one. After a jump there is none.
-        if(!(Math.abs(this.ahead-t)<.009))this.paint(t,w,h)
+        // A picture a fraction of a frame off is this one. After a jump there is none. If a picture
+        // came late, the one that was meant for its place is shown: to paint another and send it at
+        // once takes Safari 15 to 35 ms, so that the next is late as well, and so on for seconds.
+        if(!(Math.abs(this.ahead-t)<(runs||isNaN(step)?.02:.009)))this.paint(t,w,h)
         this.painted.needsUpdate=true;r.initTexture(this.painted)
+        const next=even?step:runs?Math.min(step,this.pace>0?this.pace:step,.034):NaN
         this.ahead=NaN;this.pace=step;this.last=t
-        if(even&&t+step<inside)this.paint(this.ahead=t+step,w,h)
+        if(t+next<inside)this.paint(this.ahead=t+next,w,h)
       }
     }
     return city?this.to.texture:this.painted
