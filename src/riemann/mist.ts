@@ -22,6 +22,8 @@ for(const [x,y,north,width,id] of [
   [143,86,903,96,0],[-72,73,704,82,0]
 ]){
   for(let k=0;k<3;k++){
+    // This one stood half behind the round garden, and only a cut scrap of it showed.
+    if(north===1024&&k===1)continue
     const f=north+537*k
     const size=width*(k===0?1:.392+.42*rand(f*5))
     banks.push({
