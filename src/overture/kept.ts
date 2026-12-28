@@ -29,8 +29,8 @@ function later(ms:number,then:()=>void){
   quiet()
   let timer:ReturnType<typeof setTimeout>|undefined
   const start=()=>{clearTimeout(timer);if(!document.hidden)timer=setTimeout(()=>{quiet();then()},ms)}
-  quiet=()=>{clearTimeout(timer);document.removeEventListener('visibilitychange',start);quiet=()=>{}}
-  document.addEventListener('visibilitychange',start);start()
+  quiet=()=>{clearTimeout(timer);document.removeEventListener?.('visibilitychange',start);quiet=()=>{}}
+  document.addEventListener?.('visibilitychange',start);start()
 }
 function back(){quiet();onceMore();stops++;gone=false;tries=0;clears.forEach(attempt);redraw()}
 // A page may only have so many 3D canvases, sixteen in WebKit. For one more, the one that was used
