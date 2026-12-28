@@ -127,9 +127,10 @@ function catalog(s:Set){
     bench(s,'lab',.742,8,.41,1.19)
     q.restore()
   })
-  const z=.9+.75*last
+  // On an iPad held sideways the words need more room beside the drawer.
+  const tight=s.w<1.2*s.h?0:ease(1.7,1.46,s.w/s.h),z=.9+(.75-.2*tight)*last
   c.save()
-  locate(s,z,-22*last,-12+92*last*z)
+  locate(s,z,(100*tight-22)*last,-12+92*last*z)
   if(down>0)dissolve(c,down,()=>{c.save();c.translate(0,-10);drawer(c,t);c.restore()})
   const find=(i:number,near:boolean)=>{
     const {X,Y,angle,u,m,grow,ahead}=flight(i,t,z),seen=progress(i,t)
