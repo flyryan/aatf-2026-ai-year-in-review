@@ -1,5 +1,5 @@
 {
-  "totalUSD": 0.8424345,
+  "totalUSD": 1.1288025,
   "masters": [
     {
       "name": "february-press",
@@ -99,7 +99,8 @@
       "height": 1530,
       "alpha": true,
       "sha256": "958b3bae7136786802d57f6b2c9056e6e3930933d3dc5ce51439d79a3df305c8",
-      "costUSD": 0.065241
+      "costUSD": 0.065241,
+      "retired": true
     },
     {
       "name": "february-study",
@@ -133,6 +134,26 @@
       "sha256": "3245dc12b25bbbd5eac9e9f95407fe44917233f485db6c02dd27ff0e9916fa08",
       "costUSD": 0.0464685,
       "retired": true
+    },
+    {
+      "name": "february-paw",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 5440,
+      "height": 3060,
+      "alpha": true,
+      "sha256": "1c379b9080c92418f127141199333358851dcf35cad72ea2f068f67a7f812195",
+      "costUSD": 0.1353375
+    },
+    {
+      "name": "february-paw-b",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 5440,
+      "height": 3060,
+      "alpha": true,
+      "sha256": "1a779cae914204e38f779a1ff9f9b061e01cc515c3d265bcaabfc6d5351804ef",
+      "costUSD": 0.1510305
     }
   ]
 }

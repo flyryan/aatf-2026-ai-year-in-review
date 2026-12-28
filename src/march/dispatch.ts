@@ -50,10 +50,15 @@ export function drawDispatch(c:C,w:number,h:number,s:number,low:boolean,p:Paints
   const close=closeup(w,h)
   const f=dolly(dolly(start,file,500,270,away),close,500,270,through)
   c.save();lens(c,f)
-  roomPlate(c,room,f,83)
-  if(f.top<0){
+  // On a wide picture the painted ceiling is high enough. On a tall one the
+  // headline stands above the room, in the dark.
+  const ceiling=phone?1:Math.min(1,Math.max(0,(-43-f.top)/40))
+  roomPlate(c,room,f,83,ceiling)
+  if(f.top<0&&ceiling>0){
+    c.save();c.globalAlpha*=ceiling
     c.fillStyle=tint(c,0,f.top*.48,0,48,'#081928','#081928de','#08192800')
     c.fillRect(0,f.top,1000,49-f.top)
+    c.restore()
   }
   desktop(c,t,photo,plaster)
   // Let Skunky lower the phone out of frame. Only cull it when the camera

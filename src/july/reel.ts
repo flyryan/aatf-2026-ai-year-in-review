@@ -36,7 +36,7 @@ export class July{
     const train=[a.engine,a.coach,a.waterfront]
     const pitch=[a.stadium,a.passenger]
     const archive=[a.locker,a.strongroom,a['door-front'],a['door-back']]
-    const light=[a.rotunda,a.armillary]
+    const light=[a.rotunda,a['rotunda-crown'],a.armillary]
     const game=[a.game,a.plaster]
     // Start the next load before the first frame of each camera move.
     const mark=(t:number,images:HTMLImageElement[])=>scene(july.start+t,images)
@@ -59,7 +59,7 @@ export class July{
     scene(july.start+77.5,[...game,a.causeway,a.passenger],launch)
     this.warm=ahead([
       [0,15,...train],[6.4,15,a.marquee],[13,29,...pitch],
-      [27,51.55,...archive],[34,51.55,a.console],[49,58.3,a.rotunda],[55.3,65,a.rooftops],[62.4,72,a.foundry],
+      [27,51.55,...archive],[34,51.55,a.console],[49,58.3,a.rotunda,a['rotunda-crown']],[55.3,65,a.rooftops],[62.4,72,a.foundry],
       [69.8,july.end,...game],[77.5,july.end,a.passenger],
       // August opens on the same painting, without a second copy of it.
       [77.5,july.end+7.03,a.causeway]

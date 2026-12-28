@@ -1,5 +1,5 @@
 {
-  "totalUSD": 1.7802375,
+  "totalUSD": 1.90806,
   "masters": [
     {
       "name": "july-skyline",
@@ -240,6 +240,16 @@
       "alpha": true,
       "sha256": "442a24c1617dbfa0be4775fe0f00d77d299f58e742980bc79a375e3b34d3ffd7",
       "costUSD": 0.0671475
+    },
+    {
+      "name": "july-rotunda-crown",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 4544,
+      "height": 3634,
+      "alpha": false,
+      "sha256": "e42220c67fbd7afcbf581a6478275ca00ba0062ac025f47b7fd5d890320660c6",
+      "costUSD": 0.1278225
     }
   ]
 }

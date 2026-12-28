@@ -1,0 +1,11 @@
+{
+  "prompt": "Use: one cut-out cel of a hand-inked 2D animated film: a cartoon skunk's paw holding a red wooden rubber stamp.\nReference 1 is the finished cel. Give it back LINE FOR LINE, same place, same size, with two small changes only. Reference 2 shows the fur colour of this character: near-black charcoal with warm brown highlights.\n\nChange 1: under the thumb, at the right of the red handle, two round fingertips are stacked, one above the other. The paw has only three fingers, so the LOWER one of the two goes away completely: there we see the plain transparent background and the smooth underside of the hand, closed by one clean ink outline. The upper fingertip stays as it is.\nChange 2: the fur of hand and forearm is a little darker and warmer, near-black charcoal with warm brown highlights along the upper edges as in reference 2, no olive or grey cast.\n\nEverything else stays to the pixel: the red stamp with handle, knob and base, the thumb, the two finger shapes at the left of the handle, the outline of the arm, the tufts, the pale circuit lines and rings.\nNO claws, NO nails, NO points, no wrinkles.\n\nBackground: true transparent alpha everywhere, also in the gaps. No shadow, no glow, no text, no border, no pencil.",
+  "refs": [
+    "masters/february-paw.png",
+    "public/opus/offer-arm.webp"
+  ],
+  "ratio": "16:9",
+  "resolution": "4K",
+  "transparent": true,
+  "width": 1800
+}

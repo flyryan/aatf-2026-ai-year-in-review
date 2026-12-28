@@ -1,0 +1,10 @@
+{
+  "prompt": "Use: background painting for a hand-inked 2D animated film.\nReference 1 is a finished wide painting of a vaulted machine hall with tall arched windows. It fills the lower half of the canvas. The flat grey area above it is empty and has to be painted: the same hall simply goes on upward.\n\nKeep to the pixel: everything in the lower half, at the same place and the same size: every window bar, pillar, rivet, rib, the floor, the light.\nPaint above it, joining every line that is cut off at the edge without a step or a seam:\n- The two tall windows at the right finish in their round arches. The big right-hand window closes in a broad semicircular arch with the same fan of glazing bars as its smaller neighbour, and a thick stone and iron surround. The arch ends within the first third of the new area.\n- Above the arches only dark riveted iron ribs, dark stone wall and the dark panelled barrel vault, going up and curving over to the left, in the same perspective.\n- The higher, the darker: the uppermost third is deep blue-black shade with only faint ribs.\n\nSame drawing: even near-black ink outlines, muted slate, grey-green and bronze, painted cel shading, same soft light from the windows.\nNot wanted: skylights, lamps, more windows above the arches, people, machines, text, border, frame, glow.",
+  "refs": [
+    "public/july/rotunda.webp"
+  ],
+  "ratio": "5:4",
+  "resolution": "4K",
+  "transparent": false,
+  "width": 2620
+}
