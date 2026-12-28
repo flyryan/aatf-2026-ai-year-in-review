@@ -111,6 +111,8 @@ void main(){at=uv;vec4 p=modelMatrix*vec4(position,1.);up=p.y;p.y*=flipY;vec4 v=
           vec4 q=modelMatrix*vec4(p,1.);q.y*=flipY;
           vec4 v=viewMatrix*q;gl_Position=projectionMatrix*v;
           float show=smoothstep(0.,.12,k)*(1.-smoothstep(.86,1.,k))+smoothstep(0.,.05,leave)*(1.-leave)*1.1;
+          // Many of them set out before the first letter: they light up, all at once would be a flash.
+          show*=smoothstep(0.,.12,come);
           float d=mix(2.6,1.5,k)*(.6+.8*seed.w)*size.y/1080.;gl_PointSize=max(1.2,d);
           c=ink*ink*show*(1.1+1.6*seed.x)*(flipY<0.?.16:1.);
           if(show<.003)gl_Position=vec4(-3.,0.,0.,1.);

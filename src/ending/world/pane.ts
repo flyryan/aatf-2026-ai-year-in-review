@@ -3,6 +3,7 @@ import {BufferGeometry,Float32BufferAttribute,Group,Mesh,ShaderMaterial,Cylinder
 import type {Kit} from '../station.ts'
 import {lit,noise,tone} from './glsl.ts'
 import {lighting} from './air.ts'
+import {arrival} from './arrive.ts'
 import type {Panel} from './light.ts'
 
 export type Picture=Texture|HTMLImageElement|HTMLCanvasElement
@@ -227,6 +228,9 @@ export function pane(kit:Kit,o:PaneOptions):Pane{
     ...(o.clear?{blending:CustomBlending,blendEquation:AddEquation,blendSrc:OneFactor,blendDst:OneMinusSrcAlphaFactor}:{blending:NoBlending})
   }))
   root.add(glass)
+  // Only clear glass lets the hall behind it be seen while it comes.
+  const coming=o.clear?arrival(glass,'state.w','uniform vec4 state;','',30):undefined
+  if(coming)root.add(coming.twin)
   let stand:Mesh|undefined
   if((o.stand??'rods')==='rods'){stand=new Mesh(rods(W,H,d,o.height??1.55),brass(kit));root.add(stand)}
   const panel:Panel={object:glass,w,h,power:1,picture:map,raw:o.raw}
@@ -238,12 +242,12 @@ export function pane(kit:Kit,o:PaneOptions):Pane{
       v[0]=s.lit??v[0];v[1]=s.edge??v[1];v[2]=s.gold??v[2];v[3]=s.show??v[3]
       if(s.painted!==undefined)painted.value=s.painted
       panel.power=v[0]*v[3]*Math.min(1,painted.value)
-      root.visible=v[3]>.002
+      root.visible=v[3]>.002;coming?.set(v[3])
     },
     picture(p){if(own)map.dispose();map=textured(p);glass.material.uniforms.map.value=panel.picture=map},
     dispose(){
       forget();if(own)map.dispose()
-      glass.geometry.dispose();glass.material.dispose()
+      glass.geometry.dispose();glass.material.dispose();coming?.dispose()
       stand?.geometry.dispose();(stand?.material as ShaderMaterial|undefined)?.dispose()
     }
   }

@@ -3,6 +3,7 @@ import {AdditiveBlending,DoubleSide,Float32BufferAttribute,BufferGeometry,Group,
 import type {Kit} from '../station.ts'
 import {lit,noise,tone} from '../world/glsl.ts'
 import {lighting} from '../world/air.ts'
+import {arrival} from '../world/arrive.ts'
 import {sat,smooth} from '../../stage/math.ts'
 import {type Space,capsHigh,ground} from './space.ts'
 import type {Box} from './flat.ts'
@@ -133,6 +134,8 @@ export class Sheets{
   private readonly camera=new OrthographicCamera(-1,1,1,-1,0,1)
   private readonly own:{mesh:Mesh<BufferGeometry,ShaderMaterial>,rim?:Mesh<BufferGeometry,ShaderMaterial>,comes:number,shows:number,far:number,as?:As,desk?:boolean}[]=[]
   private readonly shared
+  // The painted wall fills the whole pane and comes first: before it there was only the hall.
+  private readonly wall:ReturnType<typeof arrival>
   private readonly gloss:Mesh<BufferGeometry,ShaderMaterial>
   private readonly kit:Kit
   private readonly space:Space
@@ -163,6 +166,8 @@ export class Sheets{
       }
       this.own.push({mesh,rim,comes:o.comes??0,shows:shows(list,o),far:o.far,as:o.as,desk:o.desk});this.group.add(mesh)
     }
+    this.wall=arrival(this.own[0].mesh,'grown','uniform vec4 window;uniform float grown;varying vec2 q;','vec2 e=min(q-window.xy,window.xy+window.zw-q);if(min(e.x,e.y)<0.)discard;')
+    this.group.add(this.wall.twin)
     // The hall mirrors in them as they close, as it will in the pane that they become.
     this.gloss=new Mesh(new PlaneGeometry(w*scale,h*scale) as BufferGeometry,new ShaderMaterial({transparent:true,depthWrite:false,blending:AdditiveBlending,uniforms:{...lighting(kit.lights,kit.air),much:{value:0}},
       vertexShader:'varying vec3 w;varying vec3 n;void main(){vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;n=normalize(mat3(modelMatrix)*vec3(0.,0.,1.));gl_Position=projectionMatrix*viewMatrix*p;}',
@@ -183,6 +188,7 @@ export class Sheets{
   set({t,fur,from,pencil,closed,show}:{t:number,fur:number,from:number,pencil:number,closed:number,show:boolean}){
     const s=this.shared;s.closed.value=closed;s.fur.value=fur;s.from.value=from;s.pencil.value=pencil
     const much=closed*closed*closed;this.gloss.material.uniforms.much.value=much;this.gloss.visible=show&&much>.01
+    this.wall.set(show?smooth(0,.42,(t-this.own[0].shows)/1.15):0)
     for(const {mesh,rim,comes,shows,far,as,desk} of this.own){
       const u=mesh.material.uniforms,x=sat((t-comes)/1.15)
       const g=as==='arm'?Math.max(fur,pencil):as==='fur'?Math.max(0,fur-from+90):as==='gold'?pencil*(fur<from+600?1:0):smooth(0,.42,(t-shows)/1.15)
@@ -208,7 +214,7 @@ export class Sheets{
     this.own.forEach((o,i)=>{o.mesh.visible=seen[i][0];if(o.rim)o.rim.visible=!!seen[i][1]})
   }
   dispose(){
-    this.map.dispose();this.glow.dispose();this.gloss.geometry.dispose();this.gloss.material.dispose()
+    this.map.dispose();this.glow.dispose();this.gloss.geometry.dispose();this.gloss.material.dispose();this.wall.dispose()
     for(const {mesh,rim} of this.own){mesh.geometry.dispose();mesh.material.dispose();rim?.geometry.dispose();rim?.material.dispose()}
   }
 }

@@ -18,7 +18,7 @@ import {Ember,flight as drift,rests} from './ember.ts'
 import {departure,view as swirling} from '../swirl/view.ts'
 import {leads} from '../path.ts'
 import {lasts} from '../timing.ts'
-import {eye as middle,opened,turned} from './whirl.ts'
+import {eye as middle,filled,opened,turned} from './whirl.ts'
 import {pane,type Pane} from '../world/pane.ts'
 import {writing,type Note} from '../world/note.ts'
 import {label,lettering,clock,type Label,type Clock} from '../world/label.ts'
@@ -240,8 +240,9 @@ class Pool implements Station{
     const from=departure({t:t+lasts.swirl,w,h}),k=smooth(0,1.6,t),at=(a:readonly number[],b:readonly number[])=>a.map((x,i)=>mix(x,b[i],k)) as [number,number,number]
     return {...v,position:at(from.position,v.position),target:at(from.target,v.target),fov:mix(from.fov,v.fov,k)}
   }
-  // The hall comes out of the dark while we come down to its floor.
-  hall({t}:Frame){return smooth(1.9,3,t)*(1-smooth(9.65,10,t))+smooth(beats.night+.4,beats.night+.7,t)}
+  // The hall comes out of the dark while we come down to its floor: not before the water has
+  // filled up again, or the floor would hide its hollow middle at once.
+  hall({t}:Frame){return smooth(filled,3,t)*(1-smooth(9.65,10,t))+smooth(beats.night+.4,beats.night+.7,t)}
   update(f:Frame){
     const {t,w,h}=f,{flight}=this
     if(!flight)return

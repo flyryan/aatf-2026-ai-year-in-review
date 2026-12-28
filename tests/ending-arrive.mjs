@@ -1,0 +1,62 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+import {Texture} from 'three'
+import {pane} from '../src/ending/world/pane.ts'
+import {arrival} from '../src/ending/world/arrive.ts'
+import {opened,filled} from '../src/ending/pool/whirl.ts'
+import {Sheets,shot} from '../src/ending/snow/layers.ts'
+import {Space,wide,tall} from '../src/ending/snow/space.ts'
+
+// Clear glass that is only just there took all the air behind it out of the picture at once: a
+// dark rectangle at 33:14 and at 36:40 of the film. Its depth has to come with it.
+const kit=()=>({lights:{uniforms:{},places:new Map(),add:()=>()=>{}},air:{}})
+const both=(solid,twin,much,what)=>{
+  assert.equal(solid.material.depthWrite,much>=.999,what+': its own depth at '+much)
+  assert.equal(twin.visible,much>.002&&much<.999,what+': a growing depth at '+much)
+}
+test('clear glass gives its depth little by little, and all of it when it is there',()=>{
+  const p=pane(kit(),{picture:new Texture,clear:true,w:2,h:1,stand:'none'}),[glass,twin]=p.root.children
+  for(const show of [0,.01,.4,.9,1,.5,0]){p.set({show});if(!show)continue;both(glass,twin,show,'pane');assert.equal(glass.renderOrder,show===1?0:30,'lights without depth come first, '+show)}
+  assert.equal(twin.material.colorWrite,false);assert.equal(twin.material.uniforms.state,glass.material.uniforms.state)
+  assert.equal(twin.geometry,glass.geometry);assert.ok(twin.renderOrder>glass.renderOrder)
+  let gone=0;for(const m of [glass,twin])m.material.addEventListener('dispose',()=>gone++)
+  p.dispose();assert.equal(gone,2)
+})
+test('glass that hides the hall anyway stays as it was',()=>{
+  const p=pane(kit(),{picture:new Texture,w:2,h:1,stand:'none'});p.set({show:.5})
+  assert.equal(p.root.children.length,1);assert.equal(p.root.children[0].material.depthWrite,true)
+})
+test('the painted wall in the hall brings its depth along',()=>{
+  const skins=new Proxy({},{get:()=>({of:[0,0,1,1],code:'',uniforms:{}})})
+  for(const phone of [false,true]){
+    const list=shot({live:{skins}},phone),all=new Sheets(kit(),new Space(phone?tall:wide),list,64)
+    const wall=all.group.children.find(m=>m.renderOrder===20),twin=all.group.children.find(m=>m.renderOrder===20.01);let partly=0
+    for(let t=20;t<23;t+=1/60){
+      all.set({t,fur:0,from:300,pencil:0,closed:0,show:true})
+      const much=wall.material.uniforms.grown.value;both(wall,twin,much,'wall');if(twin.visible)partly++
+    }
+    assert.ok(partly>15,'only '+partly+' pictures')
+    all.set({t:23,fur:0,from:300,pencil:0,closed:1,show:false});assert.equal(twin.visible,false)
+  }
+})
+// The pattern has to be even in every four by four pixels, for that is what the lens takes together.
+test('of any sixteen neighbours the right part has depth',()=>{
+  const f=x=>x-Math.floor(x),at=(x,y)=>f(52.9829189*f((x+.5)*.06711056+(y+.5)*.00583715))
+  for(const share of [.1,.3,.5,.7,.9])for(let k=0;k<400;k++){
+    let n=0;for(let i=0;i<4;i++)for(let j=0;j<4;j++)if(at(k*7%1900+i,k*13%1000+j)<share)n++
+    assert.ok(Math.abs(n/16-share)<.2,share+': '+n+' of 16')
+  }
+  assert.match(arrival(pane(kit(),{picture:new Texture,clear:true,w:2,h:1,stand:'none'}).root.children[0],'state.w','uniform vec4 state;').twin.material.fragmentShader,/52\.9829189\*fract\(dot\(gl_FragCoord\.xy,vec2\(\.06711056,\.00583715\)\)\)\)>=state\.w\)discard/)
+})
+// 34:34 of the film: the floor of the hall lay over the hollow in the water, a black hole.
+test('the floor of the hall comes only when the water is level again',()=>{
+  assert.equal(opened(filled),0);assert.ok(opened(filled-.1)>0)
+  assert.match(readFileSync(new URL('../src/ending/pool/index.ts',import.meta.url),'utf8'),/hall\(\{t\}:Frame\)\{return smooth\(filled,3,t\)/)
+})
+// 36:48 of the film: a third of all sparks is on its way before the first letter, and stood there at once.
+test('the sparks of a sign light up instead of standing there',()=>{
+  const s=readFileSync(new URL('../src/ending/year/letters.ts',import.meta.url),'utf8')
+  const fade=s.indexOf('show*=smoothstep(0.,.12,come);'),colour=s.indexOf('c=ink*ink*show')
+  assert.ok(fade>0&&fade<colour)
+})

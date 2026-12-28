@@ -11,7 +11,8 @@ export const sunk=(t:number)=>smooth(-1,.8,t)
 export const middle=(t:number):[number,number,number]=>[0,mix(hung[1],0,sunk(t)),mix(hung[2],eye[2],sunk(t))]
 export const leaning=(t:number)=>lean*(1-sunk(t))
 // The water sinks in the middle while it turns, and fills up again.
-const from=[-1,.6] as const,to=[1,2] as const
+export const filled=2
+const from=[-1,.6] as const,to=[1,filled] as const
 export const opened=(t:number)=>smooth(...from,t)*(1-smooth(...to,t))
 const f=(x:number)=>x.toFixed(2)
 export const dent=`
