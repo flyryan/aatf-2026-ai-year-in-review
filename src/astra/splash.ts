@@ -37,7 +37,7 @@ vec3 lift(vec2 data,float t){
   float variation=.084*sin(7.*a)+.107*sin(3.*a)+.092*sin(16.*a);
   float base=.094+sqrt(.053+dt)*1.44+.054*sin(4.*a);
   float flare=(.59+lobe)*sqrt(dt+.003);
-  float radius=base+flare*(v*v-.19*v+pow(1.-v,8.)*.48)
+  float radius=base+flare*(v*v-.19*v+pow(max(0.,1.-v),8.)*.48)
     +(.037*sin(v*5.-dt*4.+a*23.)+variation)*(v+.2);
   float vel=3.51+lobe*2.96+variation*1.34;
   float y=air(dt,vel)*v-.025;
