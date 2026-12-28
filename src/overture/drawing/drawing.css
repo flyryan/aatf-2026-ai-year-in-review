@@ -6,9 +6,11 @@
 body:has(#screen[aria-busy],#peek:not([hidden]),.menu:not([hidden]),#guide:not([hidden])) #draw{visibility:hidden}
 /* Both don't fit beside each other on a narrow page. */
 @media(max-width:820px){body:has(#way:not([hidden])) #draw{bottom:calc(var(--clear) + var(--lift,0px) + 52px)}}
-@media(max-width:820px){
-  [data-state=paused] #status{bottom:max(21%,calc(var(--clear) + 55px))}
-  [data-state=paused]:has(#way:not([hidden])) #status{bottom:max(21%,calc(var(--clear) + var(--lift,0px) + 107px))}
+/* What the player has to say stands above it, as above the other rows (opening.css). */
+#draw{anchor-name:--draw}
+[data-state=paused]:not(:has(#peek:not([hidden]))) #theater #draw~#status{bottom:max(21%,anchor(--buttons top,0px) + 11px,anchor(--row top,0px) + 11px,anchor(--draw top,0px) + 11px)}
+@supports not (anchor-name:--draw){
+  [data-state=paused]:not(:has(#peek:not([hidden]))) #theater #draw~#status{bottom:max(21%,calc(var(--clear) + var(--lift,0px) + 134px))}
 }
 /* The way into the page of a guest film (after.css) stands at the same edge, or at the other on an
    upright phone, where it takes most of the line. */

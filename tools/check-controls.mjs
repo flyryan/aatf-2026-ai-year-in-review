@@ -635,6 +635,14 @@ const tests={
       const r=await open('#t='+t,{viewport:{width,height},hasTouch:true});if(t>2000)await r.waitForSelector('.beside.here',{timeout:60000})
       const lying=await r.evaluate(()=>{const r=[...document.querySelectorAll('#draw,#bar button,#bar time,#modes button,#now,.beside.here,#position')].filter(e=>e.checkVisibility({visibilityProperty:true})).map(e=>[e.id||e.className,e.getBoundingClientRect()]),d=r.find(([id])=>id==='draw')?.[1];return !d?['no button']:r.filter(([id,b])=>id!=='draw'&&d.left<b.right-1&&b.left<d.right-1&&d.top<b.bottom-1&&b.top<d.bottom-1).map(([id])=>id).concat(d.left<0||d.right>innerWidth||d.height<43.5?['out']:[])})
       assert.deepEqual(lying,[],width+'x'+height+' at '+t)
+      // What the player has to say stands above it, also with the way back beside it.
+      const over=await r.evaluate(()=>{const status=document.querySelector('#status'),way=document.querySelector('#way'),was=way.hidden,out=[]
+        for(const back of [false,true]){way.hidden=!back;status.textContent='Sound unavailable. Playback will continue silently.'
+          const a=status.getBoundingClientRect()
+          for(const e of document.querySelectorAll('button,a,#position')){const b=e.getBoundingClientRect();if(e.checkVisibility({visibilityProperty:true})&&Math.min(a.right,b.right)>Math.max(a.left,b.left)&&Math.min(a.bottom,b.bottom)>Math.max(a.top,b.top))out.push(e.id||e.textContent.trim())}
+        }
+        status.textContent='';way.hidden=was;return out})
+      assert.deepEqual(over,[],'the notice, '+width+'x'+height+' at '+t)
       await r.context().close()
     }
     return p

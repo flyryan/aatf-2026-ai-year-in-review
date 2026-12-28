@@ -20,7 +20,9 @@ export function drawing(theater:HTMLElement,film:()=>Remote|undefined,clear:()=>
   const button=document.createElement('button'),name=document.createElement('span')
   button.id='draw';name.textContent=words
   button.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20C8.6 20.6 11 18.7 10.6 16C10.3 14 7.7 13.6 6.6 15.4C5.6 17 6.4 18.9 4 20ZM10.2 13.6L18.6 3.9C19.6 2.8 21.4 4.3 20.5 5.5L12.6 15.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-  button.append(name);theater.append(button)
+  button.append(name)
+  // Before the notice, which keeps above it (drawing.css).
+  theater.insertBefore(button,theater.querySelector(':scope>#status'))
   let now:Drawing|undefined,turn=0,busy=false,at=-1,failed=0
   const idle=()=>{busy=false;button.removeAttribute('aria-busy');name.textContent=words}
   // It stays away for a picture that has nothing to show, until the film moves.
