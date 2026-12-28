@@ -220,7 +220,10 @@ void main(){
   // Lamplit panes, and the few things here that give their own light.
   if(vInk.a>.5)lit=mix(lit,(vInk.a>.9?vPaper.rgb:c)*(.25+power*2.1),clamp(vInk.a,0.,1.));
   // At the turn the paper falls away and only the writing is left.
-  float sweep=length(vWorld-bareFrom.xyz)+2.*(texture2D(fibre,vWorld.xz*.03+vWorld.y*.05).r-.5);
+  // Going in, the far edge of the page is reached with the rest, not after it.
+  float off0=length(vWorld-bareFrom.xyz);
+  if(bareFrom.w>0.)off0-=.8*max(0.,off0-11.);
+  float sweep=off0+2.*(texture2D(fibre,vWorld.xz*.03+vWorld.y*.05).r-.5);
   // Outward from the hill going in. Coming back, colour spreads instead.
   float reach=bareFrom.w<0.?sweep+bareFrom.w+2.4:bareFrom.w-sweep;
   float gone=bare*smoothstep(0.,2.4,reach);
@@ -231,7 +234,7 @@ void main(){
     vec3 dark=vec3(.013,.026,.055)+vec3(.022,.034,.058)*light*(.5+.5*n.y);
     if(vInk.a>.5)glow+=vPaper.rgb*power*1.1;
     lit=mix(lit,dark+glow,gone);
-    float front=exp(-pow((reach-.6)/.7,2.));
+    float off1=(reach-.6)/.7,front=exp(-off1*off1);
     lit+=vec3(1.,.72,.36)*front*(.10+strokes*1.5);
   }
   #ifdef ROOM

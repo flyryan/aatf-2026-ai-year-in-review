@@ -216,6 +216,7 @@ const all:[string,string[]][]=[
   ['Chapters',['C']],
   ['Find a story',['/']],
   ['Read the story and its sources',['S']],
+  ['Watch the picture being drawn',['D']],
   ['Mute',['M']],
   ['Fullscreen',['F']],
 ]

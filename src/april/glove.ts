@@ -80,13 +80,22 @@ function surface(size:number,height:number){
   const c=sheet(size,height),pixels=c.createImageData(size,height)
   const z=new Float32Array(size*height),light=new Float32Array(size*height)
   const part=new Uint8Array(size*height)
-  return {c,pixels,z,light,part,size,height}
+  z.fill(-100)
+  return {c,pixels,z,light,part,size,height,all:new Uint32Array(pixels.data.buffer),drawn:nowhere(),shown:nowhere()}
 }
+// Left, top, right and bottom of what isn't empty: in the arrays, and on the canvas.
+type Box=[number,number,number,number]
+const nowhere=():Box=>[1e9,1e9,-1,-1]
+const both=([a,b,c,d]:Box,[x,y,X,Y]:Box):Box=>[Math.min(a,x),Math.min(b,y),Math.max(c,X),Math.max(d,Y)]
 let buffer:ReturnType<typeof surface>|undefined
 
 // Silver traces follow the same cylindrical coordinates as the forearm.
 function trace(angle:number,y:number){
-  const x=((angle+Math.PI/2)%Math.PI-Math.PI/2)*.816
+  // The rest of a division by half a turn, without the division: this is asked for each dot of the forearm.
+  let from=angle+Math.PI/2
+  if(from>=TAU)from-=TAU
+  else if(from>=Math.PI)from-=Math.PI
+  const x=(from-Math.PI/2)*.816
   const side=x<0?-1:1
   const slant=Math.min(.161,Math.max(0,y-1.83)*.81)
   const k=Math.round((Math.abs(x)-slant-.161)/.344)
@@ -107,7 +116,12 @@ export function glove(c:C,w:number,h:number,p:Pose,t:number){
   const x0=Math.max(1,Math.floor(ox-cx/r*scale)),x1=Math.min(size-2,Math.ceil(ox+(w-cx)/r*scale))
   const y0=Math.max(1,Math.floor(oy-cy/r*scale)),y1=Math.min(height-2,Math.ceil(oy+(h-cy)/r*scale))
   if(x1<x0||y1<y0)return
-  z.fill(-100);part.fill(0)
+  // Only what the last picture has touched has to be emptied.
+  const was=buffer.drawn,box=nowhere()
+  for(let y=was[1];y<=was[3];y++){
+    const from=y*size+was[0],to=y*size+was[2]+1
+    z.fill(-100,from,to);part.fill(0,from,to);buffer.all.fill(0,from,to)
+  }
   const rgb=pixels.data
   function triangle(a:Vertex,b:Vertex,d:Vertex,id:number){
     const ax=a[0]*scale+ox,ay=a[1]*scale+oy
@@ -118,28 +132,36 @@ export function glove(c:C,w:number,h:number,p:Pose,t:number){
     if(right<left||top>bottom)return
     const det=(bx-ax)*(dy-ay)-(by-ay)*(dx-ax)
     if(det<1e-7)return
+    if(left<box[0])box[0]=left
+    if(top<box[1])box[1]=top
+    if(right>box[2])box[2]=right
+    if(bottom>box[3])box[3]=bottom
     const i=(dy-ay)/det,j=(ax-dx)/det,k=(ay-by)/det,l=(bx-ax)/det
+    const Z=z,L=light,P=part,az=a[2],bz=b[2],dz=d[2],al=a[3],bl=b[3],dl=d[3],au=a[4],bu=b[4],du=d[4],av=a[5],bv=b[5],dv=d[5]
     for(let y=top;y<=bottom;y++){
-      let u=(left-ax)*i+(y-ay)*j,v=(left-ax)*k+(y-ay)*l
-      for(let n=y*size+left,last=y*size+right;n<=last;n++,u+=i,v+=k){
+      let u=(left-ax)*i+(y-ay)*j,v=(left-ax)*k+(y-ay)*l,n=y*size+left
+      const last=y*size+right
+      while(n<=last&&(1-u-v<-.00001||u<-.00001||v<-.00001)){n++;u+=i;v+=k}
+      for(;n<=last;n++,u+=i,v+=k){
         const m=1-u-v
-        if(m<-.00001||u<-.00001||v<-.00001)continue
-        const depth=m*a[2]+u*b[2]+v*d[2]
-        const diff=depth-z[n]
+        // A row crosses a triangle once.
+        if(m<-.00001||u<-.00001||v<-.00001)break
+        const depth=m*az+u*bz+v*dz
+        const diff=depth-Z[n]
         // Blend at the knuckles, leaving separate ink contours on the
         // fingers. Only the back and heel of the paw are joined this way.
-        const join=id>1&&part[n]===1&&Math.abs(diff)<.224&&light[n]<2
+        const join=id>1&&P[n]===1&&Math.abs(diff)<.224&&L[n]<2
         if(diff<0&&!join)continue
-        let value=m*a[3]+u*b[3]+v*d[3]
+        let value=m*al+u*bl+v*dl
         if(id===1){
-          const y=m*a[5]+u*b[5]+v*d[5]
-          if(y>1&&trace(m*a[4]+u*b[4]+v*d[4],y))value+=3
+          const y=m*av+u*bv+v*dv
+          if(y>1&&trace(m*au+u*bu+v*du,y))value+=3
         }
         if(join){
-          light[n]+=(value-light[n])*(.5+diff/.448)
-          z[n]+=Math.max(diff,0)+(.224-Math.abs(diff))**2/.896
+          L[n]+=(value-L[n])*(.5+diff/.448)
+          Z[n]+=Math.max(diff,0)+(.224-Math.abs(diff))**2/.896
         }else{
-          part[n]=id;light[n]=value;z[n]=depth
+          P[n]=id;L[n]=value;Z[n]=depth
         }
       }
     }
@@ -147,6 +169,8 @@ export function glove(c:C,w:number,h:number,p:Pose,t:number){
   mesh(p,t,triangle)
   if(t>=catchTime){
     const x=ox+bx*scale,y=oy+by*scale
+    box[0]=Math.min(box[0],Math.max(x0,Math.ceil(x-scale)));box[2]=Math.max(box[2],Math.min(x1,Math.floor(x+scale)))
+    box[1]=Math.min(box[1],Math.max(y0,Math.ceil(y-scale)));box[3]=Math.max(box[3],Math.min(y1,Math.floor(y+scale)))
     for(let j=Math.max(y0,Math.ceil(y-scale));j<=Math.min(y1,y+scale);j++){
       const d=Math.sqrt(scale*scale-(j-y)**2)
       for(let i=Math.max(x0,Math.ceil(x-d));i<=Math.min(x1,x+d);i++){
@@ -159,10 +183,10 @@ export function glove(c:C,w:number,h:number,p:Pose,t:number){
   // line as the rest of Skunky's illustration.
   const step=Math.round(scale*.035),stride=step*size
   const near=stride*2,far=stride*4
-  for(let j=y0;j<=y1;j++){
-    for(let n=j*size+x0,end=j*size+x1;n<=end;n++){
+  for(let j=box[1];j<=box[3];j++){
+    for(let n=j*size+box[0],end=j*size+box[2];n<=end;n++){
+      if(!part[n])continue
       const index=n*4
-      if(!part[n]){rgb[index+3]=0;continue}
       const d=z[n]
       if(part[n]===7){
         // A cast shadow on the ball should move with the covering digit,
@@ -193,6 +217,11 @@ export function glove(c:C,w:number,h:number,p:Pose,t:number){
     }
   }
   const sw=x1-x0+1,sh=y1-y0+1
-  buffer.c.putImageData(pixels,0,0,x0,y0,sw,sh)
+  // The canvas changes where something was or is.
+  buffer.drawn=box
+  const seen=both(buffer.shown,box),inside=seen[0]>=x0&&seen[1]>=y0&&seen[2]<=x1&&seen[3]<=y1
+  const a=Math.max(x0,seen[0]),b=Math.max(y0,seen[1])
+  buffer.shown=inside?box:seen
+  if(seen[2]>=a&&seen[3]>=b)buffer.c.putImageData(pixels,0,0,a,b,Math.min(x1,seen[2])-a+1,Math.min(y1,seen[3])-b+1)
   c.drawImage(buffer.c.canvas,x0,y0,sw,sh,cx+(x0-ox-.5)*r/scale,cy+(y0-oy-.5)*r/scale,sw*r/scale,sh*r/scale)
 }

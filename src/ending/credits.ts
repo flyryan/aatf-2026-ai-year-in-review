@@ -443,14 +443,15 @@ export class Credits{
     const lens:Look={focus:look.focus,aperture:.034*look.blur**2.2,widest:.024,bloom:.42,grain:1,edge:.62,split:1,haze:.052*shown,plain:look.plain}
     a.sharp.value.set(lens.focus,lens.aperture);a.widest.value=lens.widest;a.span.value.set(c.near,c.far)
     hall.follow(c.position,shown);this.dust.set(shown*(1-look.plain))
-    scene.updateMatrixWorld()
+    // The scene is drawn three times. Where everything in it stands is worked out once.
+    scene.updateMatrixWorld();scene.matrixWorldAutoUpdate=false
     lights.expose(r,c.position)
     hall.reflect(r,scene,c,this.kit.mirror.wanted)
     r.setRenderTarget(this.lens.stage);r.render(scene,c)
     // Once more, only what belongs after the lens.
     a.veil.value=1;a.behind.value=this.lens.stage.depthTexture;c.layers.set(3)
     r.setRenderTarget(this.lens.type);r.setClearColor(0,0);r.clear();r.autoClear=false;r.render(scene,c);r.autoClear=true;r.setClearColor(0,1)
-    a.veil.value=0;a.behind.value=null;c.layers.set(0);c.layers.enable(1)
+    a.veil.value=0;a.behind.value=null;c.layers.set(0);c.layers.enable(1);scene.matrixWorldAutoUpdate=true
     this.lens.finish(lens,c,Math.round(time*24)%997)
   }
   dispose(){

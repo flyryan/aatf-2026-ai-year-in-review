@@ -23,9 +23,10 @@ float hash(vec2 p) {
   return min(r,49.*(1.-r));
 }
 float noise(vec2 p) {
-  vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
-  return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),
-             mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),f.x),f.y);
+  // The next cell is a whole number, see light.ts.
+  vec2 i=floor(p), o=floor(i+1.5), f=fract(p); f=f*f*(3.-2.*f);
+  return mix(mix(hash(i),hash(vec2(o.x,i.y)),f.x),
+             mix(hash(vec2(i.x,o.y)),hash(o),f.x),f.y);
 }
 `
 

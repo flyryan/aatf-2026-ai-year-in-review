@@ -127,7 +127,7 @@ function cel(c:C,a:Art,p:Pose){
   }
   c.restore()
 }
-export function room(c:C,a:Art,f:Frame,t:number,p:Pose|undefined,dim:number,low=false,early?:number){
+export function room(c:C,a:Art,f:Frame,t:number,p:Pose|undefined,dim:number,low=false,early?:number,small=false){
   const {width:w,height:h}=c.canvas,k=w/f.width,tall=w/h<1.2
   c.save();c.setTransform(k,0,0,k,w/2-f.x*k,h/2-f.y*k)
   // The last shot needs more of the desk than the studio plate shows.
@@ -136,7 +136,8 @@ export function room(c:C,a:Art,f:Frame,t:number,p:Pose|undefined,dim:number,low=
   const top=desk?-53:445-H*(tall?.702+.081*(650-left)/W:.647+.2348*(650-left)/W)
   const x0=f.x-f.width/2-2,x1=f.x+f.width/2+2,y0=f.y-f.width*h/w/2-2,y1=f.y+f.width*h/w/2+2
   c.fillStyle='#0a1a2c';c.fillRect(x0,y0,x1-x0,y1-y0)
-  c.imageSmoothingQuality=k*W>plate.naturalWidth?'medium':'high'
+  // In half the size it is out of focus: nobody sees the finer scaling, and Safari makes a new copy for each.
+  c.imageSmoothingQuality=small||k*W>plate.naturalWidth?'medium':'high'
   // Past the painting, the desk and the wall simply continue: each edge is
   // folded over, so the grain and the light meet at the join.
   const image=source(plate)

@@ -172,7 +172,17 @@ function glasswing(c:C,t:number,a:Art){
   c.restore()
 }
 
-export function dispatch(c:C,w:number,h:number,age:number,low:boolean,a:Art,pan=false){
+// Each failed trial dims the whole plant, and the butterfly in it.
+const dimmed=(t:number)=>.101*trials.reduce<number>((v,at)=>v+ease(at,at+.19,t-start),0)
+const veil=(c:C,k:number,x:number,y:number,w:number,h:number)=>{if(k>0){c.fillStyle='rgba(6,21,39,'+k+')';c.fillRect(x,y,w,h)}}
+// While the camera leaves, the next scene draws the butterfly. A share of the dark then has
+// to lie over it, `over`, and only the rest under it. Together they are always as dark.
+export function leaving(c:C,w:number,h:number,age:number,a:Art,share:number){
+  const all=dimmed(age),over=all*share
+  dispatch(c,w,h,age,false,a,true,1-(1-all)/(1-over))
+  return ()=>veil(c,over,0,0,w,h)
+}
+export function dispatch(c:C,w:number,h:number,age:number,low:boolean,a:Art,pan=false,dark?:number){
   const t=low?(age<4.92?3.12:age<start?8.6:age<start+3.67?13.3:19.85):age
   const f=deskFrame(w,h,t)
   if(pan)f.left+=f.width*.43*ease(19.23,21.76,t)
@@ -190,10 +200,6 @@ export function dispatch(c:C,w:number,h:number,age:number,low:boolean,a:Art,pan=
   }
   if(f.left+f.width>650)plant(c,t-start,a)
   if(!pan)glasswing(c,t-start,a)
-  const trip=trials.reduce<number>((v,at)=>v+ease(at,at+.19,t-start),0)
-  if(trip>0){
-    c.fillStyle='rgba(6,21,39,'+(.101*trip)+')'
-    c.fillRect(f.left-1,f.top-1,f.width+2,f.width*h/w+2)
-  }
+  veil(c,dark??dimmed(t),f.left-1,f.top-1,f.width+2,f.width*h/w+2)
   c.restore()
 }

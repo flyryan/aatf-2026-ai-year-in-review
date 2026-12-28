@@ -120,8 +120,8 @@ void main(){
   c.a*=a;
   if(plain>.5){if(c.a<.012)discard;gl_FragColor=c;return;}
   g*=1.-c.a;float all=c.a+g;if(all<.012)discard;
-  vec3 l=light(c.rgb)*gain;
-  l+=vec3(1.,.58,.17)*(exp(-pow((in1-9.)/9.,2.))*1.15+exp(-max(0.,in1)/34.)*.16)*step(in1,400.);
+  vec3 l=light(c.rgb)*gain;float deep=(in1-9.)/9.;
+  l+=vec3(1.,.58,.17)*(exp(-deep*deep)*1.15+exp(-max(0.,in1)/34.)*.16)*step(in1,400.);
   gl_FragColor=vec4((l*c.a+vec3(1.,.60,.19)*(1.25+3.2*tip)*g)/all,all);
 }`
 

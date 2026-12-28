@@ -103,7 +103,7 @@ function outside(cam:Camera,a:Mark,b:Mark,d:Mark,e:Mark){
 // small paintings, which come by the hundred, along their diagonal once. The
 // first half runs four pixels past it, so the second covers the joint.
 const cuts=new WeakMap<HTMLCanvasElement,HTMLCanvasElement[]>()
-function halves(im:HTMLCanvasElement){
+export function halves(im:HTMLCanvasElement){
   let pair=cuts.get(im)
   if(!pair){
     const {width:w,height:h}=im,past=4*Math.hypot(w,h)

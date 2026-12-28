@@ -1,11 +1,11 @@
 import {type C,type Point,type Ink,sheet,spot,tint,paint,oval,TAU} from '../overture/paint.ts'
 import {alpha,edge,source,rand} from '../september/stage.ts'
 import {type Mark,point} from './cupola.ts'
-import {polygon} from './studio.ts'
-import {panel} from './stacks.ts'
+import {facet} from './studio.ts'
+import {panel,halves} from './stacks.ts'
 import {center} from './ribbons.ts'
 import {type Orbit,type Volume,axis,interval,pitch,leave,original,rows,response} from './bindings.ts'
-import {emptied} from '../overture/kept.ts'
+import {early} from '../overture/early.ts'
 
 // Sample only the leather faces, never the painted shelves or shadows.
 // Atlas bounds in the 1000 × 750 illustration.
@@ -48,32 +48,29 @@ function cloth(){
   oval(c,0,0,1.8,1.8,'#ffefbc')
   return c.canvas
 }
-let cache=new WeakMap<HTMLImageElement,HTMLCanvasElement[]>()
-emptied(()=>{cache=new WeakMap()})
-function skin(pic:HTMLImageElement){
-  let all=cache.get(pic)
-  if(!all){
-    const src=source(pic),s=src.width/1000
-    all=spines.map(([x,y,w,h],i)=>{
-      const c=sheet(92,400)
-      c.drawImage(src,x*s,y*s,w*s,h*s,0,0,92,400)
-      c.fillStyle=tint(c,0,0,92,0,'#1a0b1094','#ffeea715','#f5ae5a15','#150e161a','#140a0fb6')
-      c.fillRect(0,0,92,400)
-      c.fillStyle=tint(c,0,0,0,400,'#fff0bc32','#29131a00','#08112400','#1a111469')
-      c.fillRect(0,0,92,400)
-      c.lineWidth=3.4;c.strokeStyle='#120a12';c.strokeRect(0,0,92,400)
-      if(i===11||i===16)edge(c,[8,9],[83,9],2.5,'#ffdba6cf')
-      return c.canvas
-    })
-    all.push(cloth())
-    cache.set(pic,all)
+// The spines, each with its two halves for the panels, one a picture before the wall comes on.
+export const skins=early(function*(pic:HTMLImageElement){
+  const src=source(pic),s=src.width/1000,all:HTMLCanvasElement[]=[]
+  for(const [i,[x,y,w,h]] of spines.entries()){
+    const c=sheet(92,400)
+    c.drawImage(src,x*s,y*s,w*s,h*s,0,0,92,400)
+    c.fillStyle=tint(c,0,0,92,0,'#1a0b1094','#ffeea715','#f5ae5a15','#150e161a','#140a0fb6')
+    c.fillRect(0,0,92,400)
+    c.fillStyle=tint(c,0,0,0,400,'#fff0bc32','#29131a00','#08112400','#1a111469')
+    c.fillRect(0,0,92,400)
+    c.lineWidth=3.4;c.strokeStyle='#120a12';c.strokeRect(0,0,92,400)
+    if(i===11||i===16)edge(c,[8,9],[83,9],2.5,'#ffdba6cf')
+    all.push(c.canvas);halves(c.canvas)
+    yield
   }
+  all.push(cloth())
   return all
-}
+})
+const skin=(pic:HTMLImageElement)=>skins.get('',pic)
 export function marked(pic:HTMLImageElement){
   return skin(pic)[edition]
 }
-export type Visible={v:Volume,k:number,anchor:Mark,dt:number,z:number,lean:number,stress:number}
+export type Visible={v:Volume,k:number,anchor:Mark,dt:number,z:number,lean:number,stress:number,face:[Mark,Mark,Mark,Mark]}
 function register(c:Orbit){
   const list:Visible[]=[]
   for(const {sections} of rows){
@@ -85,32 +82,32 @@ function register(c:Orbit){
         if(anchor.depth<20)continue
         const k=c.focal/anchor.depth,x=anchor.x,y=anchor.y
         if(x<-168*k||x>c.w+168*k||y<-193*k||y>c.h+193*k)continue
-        list.push({v,k,anchor,...value})
+        const x1=v.x-v.width/2,x2=v.x+v.width/2,{lean,z}=value
+        list.push({v,k,anchor,dt:value.dt,z,lean,stress:value.stress,
+          face:[c.arc(x1+lean,v.top,z),c.arc(x2+lean,v.top,z),c.arc(x2,v.base,z),c.arc(x1,v.base,z)]})
       }
     }
   }
   return list.sort((a,b)=>b.anchor.depth-a.anchor.depth)
 }
 function binding(c:C,cam:Orbit,item:Visible,textures?:HTMLCanvasElement[]){
-  const {v,z,lean,k,stress}=item
+  const {v,z,lean,k,stress,face:[a,b,d,e]}=item
   const x1=v.x-v.width/2,x2=v.x+v.width/2
-  const a=cam.arc(x1+lean,v.top,z),b=cam.arc(x2+lean,v.top,z)
-  const d=cam.arc(x2,v.base,z),e=cam.arc(x1,v.base,z)
   if(!textures){
     const A=cam.arc(x1+lean,v.top,z-128),B=cam.arc(x2+lean,v.top,z-128)
     const body=v.index===center?'#71241c':leather[v.skin]
     // Top and side ink are occluded by each closer spine in draw order.
     if(cam.eyeY<v.top){
-      polygon(c,[point(A),point(B),point(b),point(a)],'#805331',k*1.24,'#271319')
+      facet(c,[point(A),point(B),point(b),point(a)],'#805331',k*1.24,'#271319')
       const off=Math.min(3.2*k,.18*(b.x-a.x))
       const right=([x,y]:Point):Point=>[x+off,y],left=([x,y]:Point):Point=>[x-off,y]
-      polygon(c,[right(point(A)),left(point(B)),left(point(b)),right(point(a))],
+      facet(c,[right(point(A)),left(point(B)),left(point(b)),right(point(a))],
         k>.62?tint(c,A.x,A.y,a.x,a.y,'#21131a','#72462d','#e0b77d'):'#a97a51')
     }
     const left=A.x<a.x
     const p=left?a:b,q=left?e:d,top=left?A:B
     const rear=cam.arc(left?x1:x2,v.base,z-128)
-    polygon(c,[point(p),point(q),point(rear),point(top)],body,1.22*k,'#251218')
+    facet(c,[point(p),point(q),point(rear),point(top)],body,1.22*k,'#251218')
     return
   }
   const index=jacket(v)
@@ -125,7 +122,7 @@ function binding(c:C,cam:Orbit,item:Visible,textures?:HTMLCanvasElement[]){
   if(stress>.018){
     alpha(c,stress*.79,()=>{
       c.globalCompositeOperation='screen'
-      polygon(c,[point(a),point(b),point(d),point(e)],'#ffb334')
+      facet(c,[point(a),point(b),point(d),point(e)],'#ffb334')
       edge(c,point(a),point(b),3*k,'#fffac3')
     })
   }
@@ -147,9 +144,9 @@ function moulding(c:C,cam:Orbit){
         const k=cam.focal/p.depth,margin=188*k
         if((p.x<0&&q.x<0)||(p.x>cam.w&&q.x>cam.w)||Math.min(p.y,q.y)>cam.h+margin||Math.max(p.y,q.y)<-margin)continue
         const a=point(p),b=point(q),d=rail(X,Y,z),e=rail(x,Y,z)
-        if(cam.eyeY<y)polygon(c,[a,b,rail(X,y,-7),rail(x,y,-7)],'#6c4229')
-        if(cam.eyeY>Y)polygon(c,[e,d,rail(X,Y,-135),rail(x,Y,-135)],'#20141a')
-        polygon(c,[a,b,d,e],side(a,e,'#88522e','#52291d','#40221c','#5a3023','#29151c'))
+        if(cam.eyeY<y)facet(c,[a,b,rail(X,y,-7),rail(x,y,-7)],'#6c4229')
+        if(cam.eyeY>Y)facet(c,[e,d,rail(X,Y,-135),rail(x,Y,-135)],'#20141a')
+        facet(c,[a,b,d,e],side(a,e,'#88522e','#52291d','#40221c','#5a3023','#29151c'))
         edge(c,a,b,k*1.24,'#e8aa63')
         const from=rail(x,y+6.2,z),to=rail(X,y+6.2,z)
         edge(c,from,to,k*4,'#301521')
@@ -164,7 +161,7 @@ function moulding(c:C,cam:Orbit){
       if(p.x<-42*k||p.x>cam.w+42*k||p.y<0||p.y>cam.h+280*k)continue
       const inset=(w:number,top:number,bottom:number,fill?:Ink)=>{
         const a=rail(x0-w,top,23),b=rail(x0+w,top,23)
-        polygon(c,[a,b,rail(x0+w,bottom,23),rail(x0-w,bottom,23)],fill??side(a,b,...gloss),1.5*k,'#160f1a')
+        facet(c,[a,b,rail(x0+w,bottom,23),rail(x0-w,bottom,23)],fill??side(a,b,...gloss),1.5*k,'#160f1a')
       }
       const top=shelf-pitch+26
       inset(12.8,top,shelf-3)

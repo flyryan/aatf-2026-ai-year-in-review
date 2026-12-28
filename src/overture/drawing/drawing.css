@@ -1,0 +1,45 @@
+/* The button over a film that stands (offer.ts), and what stands there while its picture is drawn
+   (show.ts). It shares its line with the way back (#way, controls.css), at the other edge. */
+#draw{position:absolute;z-index:1;display:none;grid-auto-flow:column;gap:9px;right:max(4vw,env(safe-area-inset-right));bottom:var(--clear);padding:0 15px 0 12px;border-radius:4px;background:#071722d9;font:700 15px/1.25 Work,sans-serif;white-space:nowrap}
+[data-state=paused] #draw{display:inline-grid}
+#draw[aria-busy]{cursor:progress}
+body:has(#screen[aria-busy],#peek:not([hidden]),.menu:not([hidden]),#guide:not([hidden])) #draw{visibility:hidden}
+/* Both don't fit beside each other on a narrow page. */
+@media(max-width:820px){body:has(#way:not([hidden])) #draw{bottom:calc(var(--clear) + var(--lift,0px) + 52px)}}
+/* What the player has to say stands above it, as above the other rows (opening.css). */
+#draw{anchor-name:--draw}
+[data-state=paused]:not(:has(#peek:not([hidden]))) #theater #draw~#status{bottom:max(21%,anchor(--buttons top,0px) + 11px,anchor(--row top,0px) + 11px,anchor(--draw top,0px) + 11px)}
+@supports not (anchor-name:--draw){
+  [data-state=paused]:not(:has(#peek:not([hidden]))) #theater #draw~#status{bottom:max(21%,calc(var(--clear) + var(--lift,0px) + 134px))}
+}
+/* The way into the page of a guest film (after.css) stands at the same edge, or at the other on an
+   upright phone, where it takes most of the line. */
+body:has(.beside.here) #draw{bottom:calc(var(--clear) + 62px)}
+@media(max-width:820px){body:has(.beside.here):has(#way:not([hidden])) #draw{bottom:calc(var(--clear) + 134px)}}
+@media(hover:hover){#draw:hover{background:#071722;color:var(--honey)}}
+
+.drawn{position:absolute;display:block;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.drawn.goes{opacity:0;pointer-events:none;transition:opacity .6s}
+/* Everything that belongs to the film waits below. */
+.drawing #theater>:not(#screen,#hall,#landing,.drawn,#drawing,#status,#caption){visibility:hidden!important}
+.drawing #theater{cursor:auto}
+#drawing{position:absolute;z-index:3;inset:auto 0 0;padding:34px max(4vw,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(4vw,env(safe-area-inset-left));background:linear-gradient(transparent,#06131dc7 40%,#05131df0)}
+#drawing>div{display:flex;align-items:center;gap:12px}
+#drawing input{width:100%;appearance:none;background:transparent;height:30px;display:block;--amount:0%;margin:0;touch-action:none}
+#drawing input::-webkit-slider-runnable-track{height:4px;background:linear-gradient(to right,var(--honey) var(--amount),#fff7e460 var(--amount))}
+#drawing input::-moz-range-track{height:4px;background:linear-gradient(to right,var(--honey) var(--amount),#fff7e460 var(--amount))}
+#drawing input::-webkit-slider-thumb{appearance:none;background:var(--ivory);height:16px;width:16px;border-radius:50%;margin-top:-6px}
+#drawing input::-moz-range-thumb{background:var(--ivory);height:16px;width:16px;border-radius:50%;border:none}
+#draws{margin-left:-9px}
+#drawing button:focus-visible{outline-offset:1px}
+#drawing output{font:600 15px/1.3 Work,sans-serif;font-variant-numeric:tabular-nums}
+#undraw{margin-left:auto;padding:0 14px;border-radius:4px;background:var(--honey);color:var(--dusk);font:700 15px/1.2 Work,sans-serif;white-space:nowrap}
+#drawing p{display:flex;flex-wrap:wrap;gap:2px 22px;margin:4px 0 0;font:500 14px/1.45 Work,sans-serif;font-variant-numeric:tabular-nums;color:#e5dcc8}
+@media(hover:hover){#draws:hover{color:var(--honey)}#undraw:hover{background:#fff0c5}}
+/* A phone held sideways has little height, so the numbers go beside the count. */
+@media(min-aspect-ratio:28/25) and (max-height:520px){
+  #drawing{padding-top:20px;padding-bottom:max(4px,env(safe-area-inset-bottom))}
+  #drawing input{height:26px}
+  #drawing p{margin:0;font-size:13px;gap:0 16px}
+}
+@media(prefers-reduced-motion:reduce){.drawn.goes{transition:none}}

@@ -15,6 +15,8 @@ vec4 place(vec2 p){
   return vec4(q.x/size.x*2.-1.,1.-q.y/size.y*2.,0.,1.);
 }`
 // The film's own dot, as painted for the lattice in april/specimen.ts.
+// pow is undefined for a number below zero, even squared.
+const sq='float sq(float x){return x*x;}'
 const glow=`
 vec3 glow(float u){
   vec3 a=vec3(1.,.973,.808),b=vec3(.486,.374,.149),c=vec3(.141,.124,.084);
@@ -32,6 +34,7 @@ uniform vec2 size,centre,turn,ring;
 uniform float cell,pen,inch,time,rest,wire,panes,sweep,edge;
 uniform sampler2D chance;
 ${glow}
+${sq}
 void main(){
   vec2 q=vec2(gl_FragCoord.x,size.y-gl_FragCoord.y)-centre;
   vec2 p=vec2(turn.x*q.x+turn.y*q.y,-turn.y*q.x+turn.x*q.y);
@@ -55,7 +58,7 @@ void main(){
       vec3 amber=mix(vec3(.17,.14,.5),vec3(1.,.66,.2),smoothstep(.07,.3,v));
       vec3 pane=(v<0.?blue:amber*(.5+.8*max(0.,v)))*lead;
       float here=smoothstep(ring.x,ring.x-.22,r)*smoothstep(edge,edge-.16,r);
-      float day=.34+.5*exp(-r*r*.9)+.8*exp(-pow((r-sweep)/.2,2.))*smoothstep(0.,.7,r)+1.1*exp(-pow((r-ring.x+.12)/.16,2.));
+      float day=.34+.5*exp(-r*r*.9)+.8*exp(-sq((r-sweep)/.2))*smoothstep(0.,.7,r)+1.1*exp(-sq((r-ring.x+.12)/.16));
       light+=pane*here*day*panes;
     }
   }
@@ -90,6 +93,7 @@ precision highp float;
 in vec2 at;in float len;flat in vec4 tell;flat in vec2 pen;
 out vec4 ink;
 uniform float time,run,running,settled,reach;
+${sq}
 void main(){
   float off=length(vec2(at.x-clamp(at.x,0.,len),at.y));
   float line=clamp(pen.x+.5-off,0.,1.)*min(1.,2.*pen.x)*pen.y;
@@ -97,7 +101,7 @@ void main(){
   float age=tell.x,u=at.x/tell.w;
   // Fresh light burns brightly at its head, then the line cools down.
   float young=exp(-max(0.,age-${flight.toFixed(2)})/.17);
-  float head=age<${(flight+.12).toFixed(2)}?exp(-pow((at.x-len)/(tell.w*.16),2.)):0.;
+  float head=age<${(flight+.12).toFixed(2)}?exp(-sq((at.x-len)/(tell.w*.16))):0.;
   vec3 warm=tell.z>.5?vec3(.13,.82,.86):vec3(1.,.67,.2);
   vec3 hot=tell.z>.5?vec3(.66,1.,.98):vec3(1.,.89,.62);
   float calm=settled*mix(.62,1.4,tell.y/reach);

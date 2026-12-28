@@ -106,6 +106,8 @@ varying float edge;
 varying float gold;
 void main(){
   if(point.y<.001||strength<.001)discard;
+  // On a sheet seen on edge the middle of a pixel can lie far outside it. Only the wild values go.
+  float lip=clamp(edge,-6.,7.),warm=clamp(gold,-6.,7.);
   float dt=time-when;
   vec3 normal=normalize(nrm);
   vec3 view=normalize(cameraPosition-point);
@@ -114,13 +116,13 @@ void main(){
   float trace=pow(max(0.,dot(bounce,normalize(vec3(-.57,.73,.32)))),18.);
   float gleam=pow(max(0.,dot(bounce,normalize(vec3(.561,.372,-.73)))),14.);
   float crest=mix(.47,1.,.5+.5*sin(point.x*19.+point.z*19.+time*22.));
-  float emulsion=.27+fresnel+.31*edge+.51*trace;
-  float rim=edge*crest;
+  float emulsion=.27+fresnel+.31*lip+.51*trace;
+  float rim=lip*crest;
   vec3 ice=mix(vec3(.043,.219,.358),vec3(.54,.94,1.1),.5*bounce.y+.5);
   vec3 glow=vec3(1.57,.779,.306);
-  float k=.95*gold*exp(-dt*1.815);
+  float k=.95*warm*exp(-dt*1.815);
   vec3 col=mix(ice,glow,k)*(.642+.833*fresnel);
-  col+=rim*mix(vec3(.46,.94,1.34),vec3(1.37,1.11,.71),gold);
+  col+=rim*mix(vec3(.46,.94,1.34),vec3(1.37,1.11,.71),warm);
   col+=trace*vec3(1.59,1.71,1.82)+gleam*vec3(.99,.711,.416);
   float caustic=smoothstep(0.,.09,point.y);
   float a=strength*mix(.086,1.,caustic)*min(1.,emulsion);

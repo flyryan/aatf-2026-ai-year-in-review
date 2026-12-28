@@ -1,7 +1,8 @@
 import {type C,type Set,type Point,locate,ease,dissolve,text,rect,oval,brass,spot,line,
   steel,edge,halo,windowed,track,tint,paint,pen,specks,rand,sheet,pearl,TAU,sparkle,sat} from './stage.ts'
-import {testify,strike,rings,landing} from './witness.ts'
+import {testify,ready,strike,rings,landing} from './witness.ts'
 import {emptied} from '../overture/kept.ts'
+import {there} from '../overture/early.ts'
 
 const W=598,H=541
 const copper='#94422b',ink='#193543'
@@ -79,9 +80,11 @@ function chart(c:C,u:number){
     const a=ease(at,at+.38,u),b=ease(at+.36,at+.58,u)
     if(a>0){
       const v=420
-      oval(c,x,v,36,36,'#b89d6011',0,2.7,'#458675')
       const k=1-((1-a)**2)
-      line(c,[x-22,v],[x-22+16*k,v+16*k],9,'#116557')
+      dissolve(c,ease(0,.3,a),()=>{
+        oval(c,x,v,36,36,'#b89d6011',0,2.7,'#458675')
+        line(c,[x-22,v],[x-22+16*k,v+16*k],9,'#116557')
+      })
       if(b>0)line(c,[x-6,v+16],[x-6+35*b,v+16-38*b],9,'#116557')
     }
   }
@@ -95,7 +98,8 @@ function chart(c:C,u:number){
   const motion=windowed(u,2.07,2.52,4.38,4.97)
   if(motion>0){
     const [x,y]=trace(u0)
-    c.translate(x+165*(1-motion),y+185*(1-motion))
+    // It comes from beyond the edge of the picture and leaves over it.
+    c.translate(x+300*(1-motion),y+340*(1-motion))
     c.rotate(.69+.04*Math.sin(u*4))
     paint(c,'M0 0L42 8H345V28H38Z','#40281d38')
     paint(c,'M0 0L38 -11H310V11H38Z',tint(c,0,-11,0,11,'#ec753a','#f7bf66','#ae281f','#611819'),2,edge)
@@ -213,12 +217,19 @@ function thread(c:C,u:number,[a,b]:Point,left?:number){
 // turns. Everything up to then belongs to the witness table.
 const settle=(t:number)=>({zoom:track(t,[[0,1.1,-.065],[1.22,1.008,-.07],[3.88,1.047,.037],[7.3,1.135,0],[9.27,1.05,-.018],[12.92,1.01,.01],[14.9,1.43,1.3]]),
   turn:.048-.006*(t-2),x:-303,y:-267})
+const first=(q:C)=>q.drawImage(page(0),0,0,W,H)
+// The witness table takes some twenty steps to lay out. They begin a second before it is seen, if its
+// paintings are there by then.
+export function lay(s:Set){
+  if(s.t>=-1&&s.t<0&&there(s.a.hearing,s.a['drafting-table']))ready(s,settle(landing),first)
+}
+export {strike} from './witness.ts'
 export function papers(s:Set){
   const {w,h,c,t}=s
   const page1=ease(2.8,3.84,t),page2=ease(7.24,8.58,t)
   const {zoom,turn:angle,x,y}=settle(t)
   if(t<landing){
-    testify(s,settle(landing),q=>q.drawImage(page(0),0,0,W,H))
+    testify(s,settle(landing),first)
     c.save();locate(s,zoom);specks(c,t,17);c.restore()
     return
   }

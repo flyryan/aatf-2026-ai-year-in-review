@@ -8,6 +8,7 @@ import {called,clock,dots,enough,far,faster,find,indexAt,lasting,losable,months,
 import {reading} from './moment/story.ts'
 import {moment} from './moment/index.ts'
 import {session} from './moment/keys.ts'
+import {drawing} from './drawing/offer.ts'
 import type {Remote,Controls} from './player.ts'
 import type {small} from './peek.ts'
 import type {emptied} from './kept.ts'
@@ -185,6 +186,7 @@ export function controls(parts:readonly Part[],{small,emptied}:Own){
   const way=document.createElement('div'),go=document.createElement('button')
   way.id='way';way.hidden=true;way.setAttribute('role','status')
   way.append(go);theater.append(way)
+  const drawn=drawing(theater,()=>film,()=>shut(false),emptied)
   const lost=wayBack(first,losable(parts,last))
   let target=0,since=0,fading=0,quiet=false,asked=false
   function offer(words:string,t:number,seconds:number){
@@ -226,6 +228,7 @@ export function controls(parts:readonly Part[],{small,emptied}:Own){
 
   // ---- keys that the player itself leaves alone
   function key(e:KeyboardEvent){
+    if(drawn.key(e))return
     if(!film||e.defaultPrevented||page.dataset.state==='poster'||document.querySelector('dialog[open]')||e.altKey||e.metaKey||e.ctrlKey)return
     // Held down, these would open and close over and over.
     if(e.repeat&&['c','/','?'].includes(e.key.toLowerCase())){e.preventDefault();return}
@@ -238,6 +241,7 @@ export function controls(parts:readonly Part[],{small,emptied}:Own){
       case 'p':step(e.shiftKey?year:told(),-1);break
       case 'j':film.seek(at-10);film.show();break
       case 'l':film.seek(at+10);film.show();break
+      case 'd':drawn.open();break
       case ',':case '.':if(film.playing())return;film.seek(at+(e.key===','?-1:1)/30);break
       case '<':case '>':{
         const next=faster(speed,e.key==='<'?-1:1)
@@ -254,7 +258,7 @@ export function controls(parts:readonly Part[],{small,emptied}:Own){
     // What stands at a second of the film, for the picture above the scrubber.
     at:what,
     // later.ts listens for keys and links from the start of the page.
-    key,shut:()=>shut(false),
+    key,shut(){shut(false);drawn.shut()},
     ready(play:(t:number)=>void){jump=play},
     join(remote:Remote):Controls{
       film=remote
@@ -263,6 +267,7 @@ export function controls(parts:readonly Part[],{small,emptied}:Own){
         second(t){
           name(t)
           const list=told();reads(list[indexAt(list,t)])
+          drawn.second(t)
           const {when,title}=what(t);tells(title,when)
           // A screen reader says every change of a slider that has the focus. While the film runs
           // it hears of the time once a minute, and at once after every step somebody takes.

@@ -65,7 +65,7 @@ void main(){
   if(a<.004)discard;
   float fresh=exp(-(upto-t)*70.)*step(upto,.9999);
   vec3 c=vec3(${red.join()})*(.78+.34*press+.3*(tooth-.5))+vec3(1.,.16,.05)*fresh*1.6;
-  float run=exp(-pow((at.x+at.y*.25-fract(now*.12)*1.6+.3)*5.,2.));
+  float off1=(at.x+at.y*.25-fract(now*.12)*1.6+.3)*5.,run=exp(-off1*off1);
   c=mix(c,vec3(1.,.62,.20)*(1.+run),gold*.9);
   gl_FragColor=vec4(c,a*open1());
 }`}))

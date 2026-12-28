@@ -2,7 +2,7 @@ import {type C,type Art,ease,mix,focus,foley,paint,tint,brass,text,sheet,
   spot,rect,oval,line,dissolve,TAU,track,rand,pen} from './stage.ts'
 import {drawStop} from '../workshop/stop.ts'
 import {board} from './delivery.ts'
-import {emptied} from '../../overture/kept.ts'
+import {early} from '../../overture/early.ts'
 
 const months=['November','December','January']
 export function monthGrid(i:number){
@@ -12,7 +12,7 @@ export function monthGrid(i:number){
 }
 const paperW=686,paperH=556,headH=144
 const heads=['#812825','#335063','#16635a']
-function calendar(i:number){
+function* calendar(i:number){
   const {year,month,weekday,days}=monthGrid(i)
   const c=sheet(paperW*2,paperH*2)
   c.scale(2,2)
@@ -21,6 +21,7 @@ function calendar(i:number){
   rect(c,0,0,paperW,paperH,4,cream,6,'#422722')
   rect(c,2,3,paperW-4,headH-3,3,tint(c,0,0,0,123,'#4a2021',tone,tone,tone))
   for(let j=1;j<3636;j++){
+    if(j%1200===0)yield
     const x=rand(j*26.62)*paperW,y=rand(j*53)*paperH
     c.fillStyle=j%2?'#7e533d14':'#fffcce1c'
     c.fillRect(x,y,3.07,1.16)
@@ -46,10 +47,13 @@ function calendar(i:number){
   }
   return c.canvas
 }
-let papers:HTMLCanvasElement[]|undefined
-export function prepareCalendar(){papers??=months.map((_,i)=>calendar(i))}
-export function releaseCalendar(){papers=undefined}
-emptied(releaseCalendar)
+// The three leaves, printed while the parcel is still on the table.
+export const dated={from:327.81,to:334.64}
+export const papers=early(function*(){
+  const all:HTMLCanvasElement[]=[]
+  for(let i=0;i<months.length;i++){all.push(yield* calendar(i));yield}
+  return all
+})
 
 export function turnAt(t:number){
   const selected=foley.months.filter(time=>t>=time).length
@@ -86,9 +90,8 @@ export function backAt(month:number,f:number){
   })+')')
 }
 function days(c:C,t:number){
-  prepareCalendar()
   const {selected,u}=turnAt(t)
-  const pages=papers!
+  const pages=papers.get('')
   c.drawImage(pages[Math.min(2,selected+(u>0?1:0))],-paperW/2,0,paperW,paperH)
   if(!u)return
   const rows=turnRows(u)

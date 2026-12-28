@@ -8,6 +8,7 @@ import {passingPier} from './camera.ts'
 import {prepareSwitch,switchboard} from './switchboard.ts'
 import {fleet} from './fleet.ts'
 import {globe} from './globe.ts'
+import {weave} from './earth.ts'
 import {signals} from './signals.ts'
 import {lowerShelf,indicator,oscilloscope,bearing} from './handoffs.ts'
 import {type JuneArt,juneArt} from './art.ts'
@@ -117,7 +118,12 @@ export class June{
   }
   resize(w:number,h:number){this.previous.resize(w,h)}
   prepare(){this.previous.prepare();prepareChip(this.a.chip)}
-  prepareNext(time:number){this.warm(time-june.start)}
+  prepareNext(time:number){
+    this.previous.prepareNext(time)
+    const t=time-june.start
+    this.warm(t)
+    if(t>joins[6][0]-2&&t<joins[7][2])weave.step('')
+  }
   get playset(){return this.previous.playset}
   get railcar(){return this.a}
   private draw(c:C,w:number,h:number,t:number,low:boolean,i:number){

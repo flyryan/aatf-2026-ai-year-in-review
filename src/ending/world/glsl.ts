@@ -1,6 +1,6 @@
 // The stage works with linear light. Film colours are display values.
 export const tone=/* glsl */`
-vec3 light(vec3 c){return mix(c/12.92,pow((c+.055)/1.055,vec3(2.4)),step(.04045,c));}
+vec3 light(vec3 c){return mix(c/12.92,pow(max((c+.055)/1.055,0.),vec3(2.4)),step(.04045,c));}
 vec3 display(vec3 c){c=max(c,0.);return mix(c*12.92,1.055*pow(c,vec3(1./2.4))-.055,step(.0031308,c));}`
 export const noise=/* glsl */`
 float hash(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}

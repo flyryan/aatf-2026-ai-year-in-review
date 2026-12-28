@@ -25,6 +25,7 @@ varying vec3 nrm;
 varying vec3 station;
 uniform mat4 shoulders;
 uniform float lid;
+uniform float tucked;
 void main(){
   origin=position;
   station=guide.xyz;
@@ -35,6 +36,16 @@ void main(){
     origin.z-=sign(position.z)*blink*(guide.x<6.5?.023:.056);
   }
   mat4 pose=follow(guide.w);
+  if(guide.x>=6.&&tucked>0.){
+    // The eye is a dome on the cheek. Seen from the side it would stand out over the
+    // head's outline, so there it lies as flat on the skin as the round of the head asks for.
+    float side=sign(position.z);
+    float skin=1.319-.094*(origin.x-3.837)-.155*(origin.y-.41);
+    vec3 cheek=(pose*vec4(3.837,.41,1.319*side,1.)).xyz;
+    float facing=max(0.,dot(normalize(mat3(pose)*vec3(.083,.215,.972*side)),normalize(cameraPosition-cheek)));
+    float dome=abs(origin.z)-skin;
+    if(dome>0.)origin.z=side*(skin+dome*clamp(5.2*facing*facing,.06,1.));
+  }
   world=(pose*vec4(origin,1.)).xyz;
   nrm=normalize(mat3(pose)*normal);
   if(guide.x==1.||guide.x==2.){
@@ -235,7 +246,7 @@ export class Singer{
   private spray!:Spray
   constructor(stage:Stage){
     const uniforms=this.uniforms={...stage.uniforms,joints:{value:this.swim.bones},
-      shoulders:{value:new Matrix4()},lid:{value:0},voice:{value:0},timbre:{value:new Vector2()}}
+      shoulders:{value:new Matrix4()},lid:{value:0},tucked:{value:0},voice:{value:0},timbre:{value:new Vector2()}}
     this.mesh=new Mesh(singer(),new ShaderMaterial({uniforms,vertexShader,fragmentShader,side:DoubleSide}))
     this.mesh.frustumCulled=false
     stage.scene.add(this.mesh)
@@ -264,6 +275,8 @@ export class Singer{
     this.bow.draw(t,this.swim)
     if(!this.mesh.visible)return
     const u=this.uniforms
+    // In the hall of the ending the whale swims without this, by a camera of its own.
+    u.tucked.value=1
     u.shoulders.value.copy(this.swim.bones[0]).invert()
     colourAt(t,u.timbre.value)
     if(low)u.timbre.value.x*=.31

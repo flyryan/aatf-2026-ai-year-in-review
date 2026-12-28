@@ -299,7 +299,8 @@ export function volume(c:C,stock:HTMLImageElement,t:number,n:number,total:number
   }
   // The turning section casts a shadow that advances over the new pages.
   if(close>0){
-    c.save();c.clip(surface(surfaceR))
+    // It starts at the hinge, where the page already lies, so it comes softly.
+    c.save();c.clip(surface(surfaceR));c.globalAlpha*=ease(0,.06,close)
     const lip=surfaceR(close*1.45,1)
     c.fillStyle=tint(c,lip[0]-78,lip[1],lip[0]+26,lip[1]-21,'#36150f9f','#32191443','#180a0800')
     c.fillRect(433,164,306,318);c.restore()

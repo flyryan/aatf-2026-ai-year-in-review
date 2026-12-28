@@ -38,7 +38,8 @@ export function roomPlate(c:C,im:HTMLImageElement,f:Frame,inset:number,ceiling=1
     c.fillRect(l,590,r-l,bottom-589)
   }
 }
-// Widescreen backdrops from the other chapters.
+// Widescreen backdrops from the other chapters. A moving frame may cross the lower
+// edge, so the shade there comes over the first five units.
 export function plate(c:C,im:HTMLImageElement,f:Frame,ceiling=36,floor=532){
   const {left,top,width,w,h}=f
   const bottom=top+width*h/w,right=left+width
@@ -57,8 +58,10 @@ export function plate(c:C,im:HTMLImageElement,f:Frame,ceiling=36,floor=532){
   band(top<0?ceiling-1:0,bottom>562.5?floor+1:562.5,top<0?ceiling-1:0,bottom>562.5?floor+1:562.5)
   if(bottom>562.5){
     band(floor,562.5,floor,bottom+1)
+    c.save();c.globalAlpha*=Math.min(1,(bottom-562.5)/5)
     c.fillStyle=tint(c,0,floor,0,bottom,'#180e1400','#180e1430','#160e17ce')
     c.fillRect(l,floor,r-l,bottom+1-floor)
+    c.restore()
   }
 }
 // A continuous dolly. Interpolate the projected point of interest and

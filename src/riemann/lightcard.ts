@@ -4,6 +4,7 @@ import {cardless} from '../overture/near.ts'
 import {type View,corners,lamp} from './light.ts'
 import {type Stars,fileCount} from './tracery.ts'
 import type {Aisle} from './lightfield.ts'
+import {finish} from '../overture/steps.ts'
 import {hues,lining,rays,shaftCount,start} from './shafts.ts'
 
 // The lights of lightfield.ts by the graphics card. It works out where each of them is and how
@@ -298,7 +299,10 @@ export class LightCard{
     return {wide,high,H}
   }
   // Draws the lights on `full` and what shines of them on `c`.
-  draw(c:C,full:C,v:View,q:number,cam:Aisle,m:Moment){
+  draw(c:C,full:C,v:View,q:number,cam:Aisle,m:Moment){finish(this.passes(c,full,v,q,cam,m))}
+  // The same with a pause after each program. The first time a program draws, the browser still has
+  // to get it ready for the card, and its textures and points as well.
+  *passes(c:C,full:C,v:View,q:number,cam:Aisle,m:Moment):Generator<void>{
     const {gl,canvas}=this,{width:w,height:h}=full.canvas,{wide,high,H}=this.fit(w,h,v)
     this.resize(w,h)
     const use=({program,at}:Program,textures:Record<string,WebGLTexture>={})=>{
@@ -316,9 +320,11 @@ export class LightCard{
     gl.disable(gl.DEPTH_TEST);gl.clearColor(0,0,0,0);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE)
     to(this.into.sums,0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT)
     light(use(this.scatter));gl.bindVertexArray(this.all);gl.drawArrays(gl.POINTS,0,fileCount)
+    yield
     gl.disable(gl.BLEND);gl.bindVertexArray(this.none)
     to(this.into.grid,0,0,columns,rows);use(this.squares,{sums:this.sums});gl.drawArrays(gl.TRIANGLES,0,3)
     to(this.into.held,0,0,columns,rows);use(this.strips,{sums:this.grid});gl.drawArrays(gl.TRIANGLES,0,3)
+    yield
     // The canvas counts from its foot.
     to(null,0,H-high,wide,high);gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT)
     gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_COLOR)
@@ -327,6 +333,7 @@ export class LightCard{
     gl.bindVertexArray(this.few)
     for(const star of [0,1]){gl.uniform1i(at('star'),star);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,this.shining)}
     c.save();c.globalCompositeOperation='screen';c.drawImage(canvas,0,0,wide,high,0,0,v.w,v.h);c.restore()
+    yield
     gl.disable(gl.BLEND);gl.bindVertexArray(this.none)
     to(null,0,H-h,w,h);gl.uniform1i(use(this.print,{sums:this.sums,held:this.held})('foot'),H-h);gl.drawArrays(gl.TRIANGLES,0,3);gl.bindVertexArray(null)
     full.drawImage(canvas,0,0,w,h,0,0,w,h)

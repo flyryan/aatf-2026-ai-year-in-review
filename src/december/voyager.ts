@@ -31,7 +31,8 @@ function pass(c:C,t:number){
   line(c,[-139,-64],[-15,-64],1.9,ink);line(c,[113,-64],[238,-64],1.9,ink)
   text(c,'Voyager',50,49,84,ink,'900 Gotham','center',404)
   text(c,'EARLY ACCESS',50,111,32,'#73331f','700 Jet','center')
-  const x=-300+740*ease(1.55,2.86,t)
+  // From off one side of the ticket to off the other.
+  const x=-396+838*ease(1.55,2.86,t)
   if(t>1.55&&t<2.86){
     c.globalCompositeOperation='screen'
     paint(c,'M'+x+' -163 h90 l-115 333h-90Z','#fff2bf5a')

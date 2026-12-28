@@ -93,6 +93,6 @@ void main(){
   float tip=exp(-90.*(drawn-v.w))*step(.0001,v.w);
   float a=(core*.86+halo*.2)*far*at.y*strength;
   a*=1.-smoothstep(gone-.7,gone+.2,up);
-  a*=1.+2.2*tip+1.8*exp(-pow((up-pulse)*.5,2.));
+  float beat=(up-pulse)*.5;a*=1.+2.2*tip+1.8*exp(-beat*beat);
   gl_FragColor=vec4(ink*a,1.);
 }`

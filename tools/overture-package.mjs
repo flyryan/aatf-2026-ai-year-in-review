@@ -98,6 +98,9 @@ if(latest==='december'){
   await build({build:{outDir,emptyOutDir:false,copyPublicDir:false,rollupOptions:{input:'src/breakdown/open.ts',
     preserveEntrySignatures:'strict',output:{entryFileNames:'assets/town-[hash].js'}}}})
   // So are the controls beside Play and the scrubber (src/overture/later.ts).
-  await build({build:{outDir,emptyOutDir:false,copyPublicDir:false,rollupOptions:{input:'src/december/controls.ts',
+  await build({define:{'import.meta.env.VITE_TOWN_APART':'true'},build:{outDir,emptyOutDir:false,copyPublicDir:false,rollupOptions:{input:'src/december/controls.ts',
     preserveEntrySignatures:'strict',output:{entryFileNames:'assets/controls-[hash].js'}}}})
+  // And what draws a paused picture once more (src/overture/drawing/offer.ts asks for it).
+  await build({build:{outDir,emptyOutDir:false,copyPublicDir:false,rollupOptions:{input:'src/overture/drawing/show.ts',
+    preserveEntrySignatures:'strict',output:{entryFileNames:'assets/drawing-[hash].js'}}}})
 }

@@ -1,4 +1,4 @@
-import {BufferAttribute,BufferGeometry,Group,Mesh,Quaternion,Vector3,Euler} from 'three'
+import {BufferAttribute,BufferGeometry,Group,Matrix4,Mesh,Quaternion,Vector3,Euler} from 'three'
 import {parts,nose,type Leaf} from '../december/fold.ts'
 import {type Paper} from './paper.ts'
 import {rgb,type V3} from './kit.ts'
@@ -19,13 +19,18 @@ function point(f:Leaf,uv:readonly number[],progress:number[]):V3{
   p=hinge(p,0,-1.39*f.side*progress[3]);p[1]+=f.side*.5*progress[3]
   return p
 }
+// Where no shadow falls. On folds as thin as these the plane's own would be all grain.
+const clear=new Matrix4().makeScale(0,0,0).setPosition(9,9,9)
 // The red plane from the shot before, on the same creases, unfolding.
 export class Glider{
   readonly root=new Group()
   private geometry=new BufferGeometry()
   private xyz:Float32Array;private norm:Float32Array
   private index:[number,number][]=[]
+  private sunlit:{value:Matrix4}
+  private shade={value:clear}
   constructor(paint:Paper){
+    this.sunlit=paint.uniforms.shadowAt;paint.uniforms.shadowAt=this.shade
     parts.forEach((p,i)=>{for(let k=1;k<p.uv.length-1;k++)this.index.push([i,0],[i,k],[i,k+1])})
     const n=this.index.length
     this.xyz=new Float32Array(n*3);this.norm=new Float32Array(n*3)
@@ -47,6 +52,7 @@ export class Glider{
   pose(b:number,upright:boolean){
     this.root.visible=b<7.4
     if(!this.root.visible)return
+    this.shade.value=this.placed?this.sunlit.value:clear
     const f=this.fold(b),p=this.xyz,n=this.norm
     if(!this.placed)f[2]-=flex(b)
     let floor=0

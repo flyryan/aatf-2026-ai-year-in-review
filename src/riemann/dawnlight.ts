@@ -264,6 +264,7 @@ void main(){
   vec3 sun=vec3(1.,.855,.432);
   float gloss=dot(reflect(-along,N),normalize(vec3(.29,.52,-.84)));
   float seam=sin(dot(pos,vec3(15.,7.,11.)));
+  float bluish=0.;
   float shine=pow(max(gloss,0.),16.)+.41*max(0.,seam)*.07;
   if(k>9.5){
     vec4 garden=k<10.5?texture2D(trees,art):texture2D(rock,art);
@@ -339,6 +340,12 @@ void main(){
     vec4 cel=k<6.5?texture2D(towers,art):texture2D(islands,art);
     if(cel.a<.34)discard;
     paint=cel.rgb;
+    // The islands' far ends are painted blue with distance. By day and close by, that
+    // air is gone, or a house in the shade there would be as blue as at night.
+    if(k>6.5){
+      bluish=smoothstep(0.,.05,paint.b-max(paint.r,paint.g))*smoothstep(123.95,129.4,t)*(1.-smoothstep(420.,800.,distanceToEye));
+      paint=mix(paint,dot(paint,vec3(.3,.5,.2))*vec3(1.12,1.03,.9),.95*bluish);
+    }
     float lightness=dot(paint,vec3(.3,.5,.2));
     vec3 dark=mix(vec3(.021,.044,.117),vec3(.171,.332,.52),lightness*lightness);
     paint=mix(dark,paint,dayBreak);
@@ -369,7 +376,7 @@ void main(){
   paint+=vec3(.513,.324,.136)*heat*(.57+light);
   if(k<1.5||(k>2.5&&k<4.5)||k>6.5){
     float below=shadow(pos+.26*N);
-    paint*=1.-vec3(.581,.429,.229)*below*(.183+dayBreak*.817);
+    paint*=1.-mix(vec3(.581,.429,.229),vec3(.45,.43,.38),bluish)*below*(.183+dayBreak*.817);
     paint+=vec3(.009,.019,.039)*below;
   }
   paint+=emission;

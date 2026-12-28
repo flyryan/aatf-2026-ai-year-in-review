@@ -1,6 +1,7 @@
 import * as T from 'three'
 import {type C,type as text,TAU,tint,sheet,oval,ease} from '../overture/paint.ts'
-import {compile,proof,upload,type Step} from '../overture/shaders.ts'
+import {compile,proof,type Step} from '../overture/shaders.ts'
+import {inStrips} from '../overture/strips.ts'
 import {again,emptied,graphics} from '../overture/kept.ts'
 import {type View,view,line,vignette} from './light.ts'
 import {type Art} from './art.ts'
@@ -120,9 +121,9 @@ export class Airborne{
     this.renderer.compile(this.weather.scene,this.camera)
     this.renderer.compile(this.shutter.scene,this.camera)
   }
-  *upload():Generator<Step>{
+  *upload(left:number):Generator<Step>{
     yield 'work'
-    yield* upload(this.renderer,this.textures)
+    yield* inStrips(this.renderer,this.textures,left)
   }
   // The city, its reflection, its shadow, its depth, the clouds in it and the
   // open shutter each have shaders of their own.
@@ -219,6 +220,8 @@ export class Crossing{
   private plates?:HTMLCanvasElement
   private construction?:Generator<Step|void>
   private warmed=false
+  // Seconds until the city is seen.
+  private left=Infinity
   private widening?:Generator<void>
   private art:Art
   constructor(art:Art){this.art=art;emptied(me=>me.dispose(),this)}
@@ -240,7 +243,7 @@ export class Crossing{
       // A jump stops at the first picture that isn't unpacked yet, and needs the clouds by then.
       for(const id of [0,1]){bank(this.art,id,true);if(inSteps)yield 'work'}
       over()
-      yield* this.city.upload()
+      yield* this.city.upload(this.left)
       if(inSteps)yield* this.city.warm()
     }catch(e){
       over()
@@ -260,12 +263,13 @@ export class Crossing{
       // What the card is given costs nothing here and holds up the page later:
       // one piece a frame, whatever the clock says.
       if(inSteps&&(step.value||performance.now()>=until))return
-      // Only the shaders are left. A frame that is due now waits for them itself.
-      if(step.value==='wait')break
+      // Only shaders or pictures are left. A frame that is due now waits for them itself.
+      if(step.value==='wait'){this.construction.return(undefined);break}
     }
     this.construction=undefined
   }
-  prepare(inSteps=false){
+  prepare(inSteps=false,left=Infinity){
+    this.left=left
     if(this.warmed)return
     if(!this.plates||this.construction){this.init(inSteps);return}
     if(this.city){

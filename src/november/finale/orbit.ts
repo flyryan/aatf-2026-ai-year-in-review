@@ -121,9 +121,11 @@ function limb(w:number,h:number,t:number){
   const down=mix((py-y)/k+size*.941,-38,u)
   return {size,side,down}
 }
+// The globe comes out of the horizon.
+export const globe=296.45
 function plan(c:C,w:number,h:number,t:number,low:boolean){
   const {size,side,down}=limb(w,h,t)
-  const shade=ease(296.45,297.07,t)
+  const shade=ease(globe,297.07,t)
   dissolve(c,shade,()=>constellation(c,t,false))
   dissolve(c,shade*(1-ease(300,300.84,t)),()=>{
     c.save();c.translate(side,down);c.scale(size/181,size/181);c.rotate(-.283)

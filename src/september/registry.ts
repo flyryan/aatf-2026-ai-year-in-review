@@ -29,13 +29,14 @@ function runner(c:C,state:State){
   const back=(x:number,y:number)=>cabinet(x,y,0)
   if(run<.01)return
   const [x,y]=side(run,100)
-  spot(c,x+21,y-23,run+37,68,'#170f18ed','#0b0b167d','#13111e00')
+  // The shade grows out of the crack with the drawer, and the file's with the file.
+  alpha(c,ease(0,24,run),()=>spot(c,x+21,y-23,run+37,68,'#170f18ed','#0b0b167d','#13111e00'))
   if(state.rise>0){
     // The high window casts the shape of the lifted file back onto
     // the metal. Keep both the tab and the fork attached to this shadow.
     const p=state.sheet(target).point
     const [cx,cy]=p(0,39)
-    spot(c,cx+31,cy+12,162,138,'#151220c9','#16111d6c','#06071100')
+    alpha(c,ease(0,30,state.rise),()=>spot(c,cx+31,cy+12,162,138,'#151220c9','#16111d6c','#06071100'))
     for(let i=0;i<7;i++){
       const adjust=(a:number,b:number):Point=>{
         const [u,v]=p(a,b)

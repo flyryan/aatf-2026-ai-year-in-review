@@ -96,6 +96,12 @@ const px=.72,vp=1.28
 const printed=(a:Art)=>!!shore&&shore.key===a.headland
 export function* prepareCourse(a:Art){
   if(printed(a))return
+  // The grass and the edge of the neck are drawn from numbers that are always the same.
+  turf();yield
+  for(const d of [-1,1]){
+    for(let i=Math.floor((nearby-2)/.09);.09*i<distant+.1;i++)if(!brinks[d].has(i))brinks[d].set(i,brink(.09*i,d))
+    yield
+  }
   const made=yield* printing(a)
   if(!printed(a))shore=made
 }

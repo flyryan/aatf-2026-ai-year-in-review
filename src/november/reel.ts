@@ -12,11 +12,14 @@ import {headline} from './captions.ts'
 import {freeze} from './cards.ts'
 import {assets as bench,shots as opening,drawWorkshop} from './workshop/index.ts'
 import {assets as crossing,shots as middle,drawCrossing} from './crossing/index.ts'
-import {assets as sprint,shots as ending,drawFinale,leaveCity,clearCourse} from './finale/index.ts'
+import {assets as sprint,shots as ending,drawFinale,prepareFinale,leaveCity,clearCourse} from './finale/index.ts'
 import {unpack} from './crossing/exchange.ts'
 import {prepareWhirl,releaseWhirl} from './finale/whirl.ts'
 import {warmStar,clearStar} from './finale/star.ts'
 import {prepareCourse} from './finale/course.ts'
+import {papers,dated} from './finale/calendar.ts'
+import {globe} from './finale/orbit.ts'
+import {weave} from '../june/earth.ts'
 import flight from '../../art/november/flight.json' with {type:'json'}
 
 async function plates():Promise<Art>{
@@ -77,6 +80,11 @@ export class November{
     else releaseWhirl()
     if(t>=at.kepler-2.4&&t<at.orbit+.2)warmStar()
     else clearStar()
+    prepareFinale(this.canvas.width,this.canvas.height,t)
+    const s=stageTime(t)
+    if(s>globe-2&&s<globe+3)weave.step('')
+    if(s>dated.from-2&&s<dated.to)papers.step('')
+    else papers.clear()
   }
   // For a jump forwards out of November. Its own frames see to every other way out.
   leave(){

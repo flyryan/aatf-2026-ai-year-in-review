@@ -82,6 +82,9 @@ export const daylight=(t:number)=>({
   dusk:ease(cues.last-3.1,cues.last-.2,t)
 })
 
+// The hours run into each other: a colour that changed at one moment would be seen to jump.
+export const hour=(a:string,b:string,k:number)=>k<=0?a:k>=1?b:'#'+a.slice(1).match(/../g)!.map((v,i)=>
+  Math.round(mix(parseInt(v,16),parseInt(b.slice(1+2*i,3+2*i),16),k)).toString(16).padStart(2,'0')).join('')
 function sky(c:C,a:JuneArt,f:Frame,t:number){
   const {dawn,dusk}=daylight(t),l=f.left-2,w=f.width+4
   const low=horizon+34,wide=Math.max(2820,f.width*1.16),tall=wide/3
@@ -101,10 +104,10 @@ function sky(c:C,a:JuneArt,f:Frame,t:number){
   if(sun.y>f.top-420){
     const warm=Math.max(dawn,dusk)
     c.save();c.globalCompositeOperation='screen'
-    spot(c,sun.x,sun.y,mix(620,820,warm),mix(330,250,warm),warm>.5?'#ffb566d9':'#ffe8a6c4',warm>.5?'#ff7a3a55':'#ffd16a4a','#ff6a2a00')
+    spot(c,sun.x,sun.y,mix(620,820,warm),mix(330,250,warm),hour('#ffe8a6c4','#ffb566d9',warm),hour('#ffd16a4a','#ff7a3a55',warm),'#ff6a2a00')
     spot(c,sun.x,sun.y,64,64,'#fffbe0','#ffe6a0d0','#ffcf6a00')
     c.restore()
-    oval(c,sun.x,sun.y,23,23,warm>.5?'#fff0c0':'#fffdf0')
+    oval(c,sun.x,sun.y,23,23,hour('#fffdf0','#fff0c0',warm))
   }
   c.restore()
 }
@@ -404,8 +407,10 @@ function lights(c:C,f:Frame,t:number,dim:number){
   const shift=nose-near,[u,v]=carry(engine,2182,926,shift),m=depth(10.4,near)/depth(10.4,nose)
   c.globalAlpha=.55+.45*dim
   spot(c,u,v,240*m,240*m,'#fff3c6e8','#ffc55a5e','#ff9d2400')
-  if(depth(own,nose-15)>7)for(const wide of [1,.72,.46,.24]){
-    const [p,q]=[project(own+.7-4.4*wide,0,nose-15),project(own+.7+4.4*wide,0,nose-15)]
+  // It falls fifteen metres ahead, and no nearer than the lens can see.
+  const falls=Math.max(nose-15,(7-own*S)/K)
+  for(const wide of [1,.72,.46,.24]){
+    const [p,q]=[project(own+.7-4.4*wide,0,falls),project(own+.7+4.4*wide,0,falls)]
     c.globalAlpha=.07+.16*dim
     c.fillStyle=tint(c,u,v,(p[0]+q[0])/2,(p[1]+q[1])/2,'#ffe7a4a0','#ffcb6e38','#ffbf5a00')
     c.beginPath();c.moveTo(u,v-9*m);c.lineTo(...q);c.lineTo(...p);c.lineTo(u,v+9*m);c.fill()
@@ -463,7 +468,7 @@ export function yard(c:C,w:number,h:number,t:number,low:boolean,a:JuneArt){
   sky(c,a,f,t)
   ground(c,a,f,t)
   // Distant tracks fall back into the haze of the hour.
-  c.fillStyle=tint(c,0,horizon-60,0,horizon+330,...(dusk>.5?['#d8642b00','#d8642b38','#d8642b00']:dawn>.5?['#ee7f7a00','#ee7f7a60','#ee7f7a00']:['#ffe3a000','#ffe3a05c','#ffe3a000']))
+  c.fillStyle=tint(c,0,horizon-60,0,horizon+330,...['00','5c','00'].map((v,i)=>hour(hour('#ffe3a0'+v,'#ee7f7a'+['00','60','00'][i],dawn),'#d8642b'+['00','38','00'][i],dusk)))
   c.fillRect(f.left-2,horizon-60,f.width+4,390)
   c.save();c.globalCompositeOperation='multiply'
   c.globalAlpha=dawn*.92;c.fillStyle=tint(c,0,horizon-90,0,horizon+1200,'#ffffff','#a27fa6','#85689a','#75608f','#66558a','#5b4a80');if(dawn)c.fillRect(f.left-2,horizon-90,f.width+4,bottom(f)-horizon+94)
@@ -472,7 +477,7 @@ export function yard(c:C,w:number,h:number,t:number,low:boolean,a:JuneArt){
   gleam(c,f,t,dusk)
   // Low sun along the wet rails and ballast.
   c.save();c.globalCompositeOperation='screen';c.globalAlpha=.85-.35*dim
-  spot(c,mix(1500,1900,sun.u),horizon+130,1500,520,dim>.5?'#ff8a4a4a':'#ffe08a66','#ffc45a22','#ffb04a00')
+  spot(c,mix(1500,1900,sun.u),horizon+130,1500,520,hour('#ffe08a66','#ff8a4a4a',dim),'#ffc45a22','#ffb04a00')
   c.restore()
   heat(c,f,t)
   mist(c,f,t,dawn+.5*dusk)

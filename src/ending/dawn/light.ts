@@ -95,7 +95,7 @@ void main(){
   vec3 s=pic(sun,p,art).rgb,k=pic(blue,p,art).rgb*2.,b=max((s+.02)*k-.02,0.),f=pic(fill,p,art).rgb;
   float beam=sunny(p);
   // The page and the pencil, painted for lamplight. The morning colours them.
-  vec3 u3=toPage*vec3(p,1.);vec2 u=u3.xy/u3.z;
+  vec3 u3=toPage*vec3(p,1.);vec2 u=u3.xy/(u3.z==0.?1e-6:u3.z);
   vec4 thing=pic(sheet,u,sheetBox);thing.a*=within(u,sheetBox)*step(0.,u3.z);
   // The third dot is away until its line comes home.
   float near3=length(u-dots[2].xy)/radius;

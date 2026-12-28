@@ -1,5 +1,6 @@
 import {CustomBlending,AddEquation,Mesh,NoBlending,OneFactor,OneMinusSrcAlphaFactor,OrthographicCamera,PlaneGeometry,Scene,ShaderMaterial,Vector4,WebGLRenderTarget,
   LinearFilter,LinearMipmapLinearFilter,UnsignedByteType,type IUniform,type Points,type WebGLRenderer} from 'three'
+import {compile,proof,type Step} from '../../overture/shaders.ts'
 
 export type Box=readonly [x:number,y:number,w:number,h:number]
 // A small picture that the graphics card puts together from parts that lie
@@ -30,6 +31,13 @@ export class Flat{
   draw(){
     const r=this.renderer,before=r.getRenderTarget()
     r.setRenderTarget(this.map);r.setClearColor(0,0);r.clear();r.render(this.scene,this.camera);r.setRenderTarget(before)
+  }
+  // Its shaders are built and tried out before the film needs them. Whoever only draws it waits
+  // for all of them in that picture. If the building is given up halfway, everything goes.
+  *ready(all:{dispose():void}):Generator<Step>{
+    const views=[[this.scene,this.camera,this.map]] as const;let done=false
+    try{yield* compile(this.renderer,views);yield* proof(this.renderer,views);done=true}
+    finally{if(!done)all.dispose()}
   }
   dispose(){
     this.map.dispose()

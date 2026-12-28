@@ -24,7 +24,22 @@ const margin=(w:number)=>Math.ceil(w*(span*30/16/(before+after)*shutter/2+.004))
 export class Whip{
   private room?:C
   private sheets?:[C,C]
-  constructor(){emptied(me=>{me.room=undefined},this)}
+  constructor(){emptied(me=>me.clear(),this)}
+  // Three sheets as large as the picture, one a picture before the camera turns. They go after it.
+  ready(w:number,h:number){
+    const W=w+2*margin(w),fits=this.room?.canvas.width===w&&this.room.canvas.height===h
+    if(fits)return
+    const [a,b]=this.sheets?.[0].canvas.width===W&&this.sheets[0].canvas.height===h?this.sheets:[]
+    // Safari only sees to its memory when something is asked of it.
+    const wake=(c:C)=>{c.clearRect(0,0,1,1);return c}
+    if(!a)this.sheets=[wake(sheet(W,h)),undefined!]
+    else if(!b)this.sheets=[a,wake(sheet(W,h))]
+    else this.room=wake(sheet(w,h))
+  }
+  clear(){
+    for(const c of [this.room,...this.sheets??[]])if(c)c.canvas.width=c.canvas.height=0
+    this.room=this.sheets=undefined
+  }
   draw(c:C,w:number,h:number,age:number,desk:(c:C)=>void,court:(c:C)=>void){
     const m=margin(w),W=w+2*m
     if(this.room?.canvas.width!==w||this.room.canvas.height!==h){

@@ -45,6 +45,15 @@ export function polygon(c:C,v:Point[],fill:Ink|null,line=0,stroke:Ink='#241720')
   return paint(c,path,fill,line,stroke)
 }
 
+// The same, for the many hundreds in a picture that nobody needs as a path of its own.
+export function facet(c:C,v:Point[],fill:Ink|null,line=0,stroke:Ink='#241720'){
+  c.beginPath()
+  for(const p of v)c.lineTo(p[0],p[1])
+  c.closePath()
+  if(fill){c.fillStyle=fill;c.fill()}
+  if(line){c.lineCap='round';c.lineJoin='round';c.strokeStyle=stroke;c.lineWidth=line;c.stroke()}
+}
+
 export function bezier(a:Point,b:Point,d:Point,e:Point,t:number):Point{
   const u=1-t
   return [u*u*u*a[0]+3*t*u*u*b[0]+3*t*t*u*d[0]+t*t*t*e[0],

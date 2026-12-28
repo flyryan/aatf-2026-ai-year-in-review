@@ -74,7 +74,8 @@ export function craft(c:C,p:Pose,t:number,cel:HTMLImageElement){
   }else draw()
   const shimmer=ease(3.76,4.68,t)
   if(shimmer>0&&shimmer<1){
-    const x=mix(103,955,shimmer)
+    // From off the outermost corner of one wing to off that of the other.
+    const x=mix(14,1045,shimmer)
     c.globalCompositeOperation='screen'
     c.fillStyle=tint(c,x-63,220,x+73,284,'#f7ffff00','#fffaef79','#e7c37e00')
     for(const a of wings)for(let i=0;i<3;i++)c.fill(outline(a[i],a[i+1]))

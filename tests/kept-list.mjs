@@ -22,7 +22,7 @@ const reasons={
     april/glove.ts buffer · january/plume.ts Plume.buf · riemann/mist.ts painting
     ending/landing/bend.ts off`,
   'It goes with another that is let go: whoever holds it forgets it as a whole.':`
-    april/whip.ts Whip.sheets · february/drawer.ts Drawer.first Drawer.ink Drawer.stack Drawer.wood · january/coast.ts Coast.wash
+    february/drawer.ts Drawer.first Drawer.ink Drawer.stack Drawer.wood · january/coast.ts Coast.wash
     january/meadow.ts Meadow.tufts Meadow.atlas · july/frame.ts cutout.part · june/switchboard.ts red green
     may/weather.ts Postcard.c Postcard.tower Postcard.roof Postcard.set accumulation.mask accumulation.surface · october/stacks.ts cuts · riemann/paperLight.ts paperLight.surface`,
   'Its scene has a 3D canvas of its own, and is thrown away and built anew.':`
@@ -48,6 +48,8 @@ const reasons={
     breakdown/glass.ts Glass.picture · breakdown/line.ts EmptyLine.verse · breakdown/open.ts mount.canvas
     breakdown/view.ts Room.plate Room.paint Room.film Room.studio Room.canvas Room.options`,
   'The list of the film hears of the stop from the player that opened it, and asks for its pictures again.':`overture/guide/open.ts guide.rows`,
+  'It is there while somebody watches a paused picture being drawn. After a stop all of it closes (offer.ts), and the film shows its own picture.':`
+    overture/drawing/reel.ts Reel.twins Reel.view Reel.spare Reel.tape Reel.canvas borrow.cards run.depth el c · overture/drawing/tape.ts record.sheets`,
   'Not in the film: an old page for looking at one thing.':`stage/director.ts Director.canvas Director.movie Director.space Director.ctx Director.world`
 }
 const listed=new Map

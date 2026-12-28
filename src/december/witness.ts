@@ -4,7 +4,7 @@
 import {type C,type Set,type Point,type Ink,ease,mix,sat,dissolve,text,rect,oval,brass,bolt,line,pen,paint,
   tint,sheet,halo,edge,TAU,windowed} from './stage.ts'
 import {within} from '../overture/paint.ts'
-import {emptied} from '../overture/kept.ts'
+import {early} from '../overture/early.ts'
 import {whole} from '../stage/whole.ts'
 
 type Vec=[number,number,number]
@@ -392,7 +392,7 @@ function wood(desk:CanvasImageSource&{width:number,height:number}){
   q.drawImage(p.canvas,0,0)
   return q.canvas
 }
-function table(s:Set,r:Rig,things:(q:C,cast:(p:Vec)=>Point)=>void){
+function* table(s:Set,r:Rig,things:(q:C,cast:(p:Vec)=>Point)=>Generator<void>){
   const {w,h,a}=s,desk=a['drafting-table']
   const size=Math.max(w,h*1.38)*1.05,x=.025*w-size/21,y=-.15*h,tall=Math.max(h-y+1,size/1.05*.256)
   const reach=(r.low.y-r.far)/r.f*1.09
@@ -400,12 +400,16 @@ function table(s:Set,r:Rig,things:(q:C,cast:(p:Vec)=>Point)=>void){
   const k=Math.min(1,2100/size),q=sheet((right-left)*k,(h-r.far+90*s.k)*k)
   q.setTransform(k,0,0,k,-left*k,-r.far*k)
   q.imageSmoothingQuality='high'
+  yield
   const clear=wood(desk)
+  yield
   for(let i=Math.floor((left-x)/size);x+i*size<right;i++)for(let j=Math.floor((r.far-y)/tall);y+j*tall<h+90*s.k;j++){
     q.save();q.translate(x+(i+.5)*size,y+(j+.5)*tall);q.scale(i%2?-1:1,j%2?-1:1)
     q.drawImage(i||j?clear:desk,-size/2-.5,-tall/2-.5,size+1,tall+1);q.restore()
   }
-  things(q,([x,y,z])=>[x+sun[0]*z,y+sun[1]*z])
+  yield
+  yield* things(q,([x,y,z])=>[x+sun[0]*z,y+sun[1]*z])
+  yield
   return print(q,left,k)
 }
 // A blurred silhouette. Safari has no canvas filter, but a shadow whose
@@ -421,20 +425,20 @@ function soften(q:C,path:Path2D,blur:number,color:string){
 // ---- The binder. The camera meets its film directly above, so each
 // layer is laid out by looking back down through that last frame.
 const W=598,H=541,cover=6,page=20
-type Stage={key:string,rig:Rig,boards:Print,room:Print,sheets:Print[],top:number,face:Print[],mic:Vec,plate:Point,
+type Stage={rig:Rig,boards:Print,room:Print,sheets:Print[],top:number,face:Print[],mic:Vec,plate:Point,
   lay:(z:number)=>(x:number,y:number)=>Vec,unit:number}
-let built:Stage|undefined
-export function strike(){
-  if(!built)return
-  for(const p of [built.boards,built.room,...built.face,...built.sheets])for(const q of p.levels)q.width=q.height=0
-  built=undefined
-}
-emptied(strike)
+// 31 million dots, a step a picture in the second before the table is seen. They go as soon as the
+// binder's own film has taken over.
+const built=early(build,
+  b=>{for(const p of [b.boards,b.room,...b.face,...b.sheets])for(const q of p.levels)q.width=q.height=0})
+export const strike=built.clear
+const size=({w,h}:Set)=>w+'x'+h
+export const ready=(...all:Parameters<typeof build>)=>built.step(size(all[0]),...all)
 // Both stand past the top edge of the last frame, so the binder is alone
 // on the table when its film begins. The third number turns the foot.
 export const props=({k,tall}:Frame,{cx}:Rig):{mic:Vec,plate:Point}=>(
   {mic:[cx+(tall?-256:-93)*k,-262*k,-.10],plate:[cx+(tall?122:225)*k,-150*k]})
-function build(s:Set,{zoom,turn,x:dx,y:dy}:Pose,leaf:(c:C)=>void):Stage{
+function* build(s:Set,{zoom,turn,x:dx,y:dy}:Pose,leaf:(c:C)=>void):Generator<void,Stage>{
   const {w,h,k,x,y}=s,r=rig(s),unit=k*zoom
   const cos=Math.cos(turn),sin=Math.sin(turn)
   const lay=(z:number)=>(u:number,v:number):Vec=>{
@@ -443,7 +447,7 @@ function build(s:Set,{zoom,turn,x:dx,y:dy}:Pose,leaf:(c:C)=>void):Stage{
     return [r.cx+(p-r.cx)*n,y+(q-y)*n,z*unit]
   }
   const {mic,plate}=props(s,r)
-  const boards=table(s,r,(q,cast)=>{
+  const boards=yield* table(s,r,function*(q,cast){
     const spread=([u,v,z]:Vec):Vec=>stand(mic,k)([u,v,z])
     const under=(p:Vec[],...more:Vec[][])=>hull([p,...more].flat().map(cast))
     const ply=(u:number,v:number,z:number):Vec=>[plate[0]+u*k,plate[1]+v*k,z*k]
@@ -454,19 +458,19 @@ function build(s:Set,{zoom,turn,x:dx,y:dy}:Pose,leaf:(c:C)=>void):Stage{
     // High and soft, then the body, then the tight dark line of contact.
     const far=new Path2D(),near=new Path2D(),touch=new Path2D()
     outline(under(girth(0,16).map(spread),girth(60,34).map(spread),girth(124,35).map(spread),girth(148,9).map(spread)),far)
-    soften(q,far,17*k,dark(.5))
+    soften(q,far,17*k,dark(.5));yield
     const run=new Path2D(),stem=neck.map(p=>cast(spread(p)))
     for(let i=1;i<stem.length;i++){
       const [a,b]=[stem[i-1],stem[i]],d=Math.hypot(b[0]-a[0],b[1]-a[1])||1,n=11*k
       outline(hull([[a[0]-(b[1]-a[1])/d*n,a[1]+(b[0]-a[0])/d*n],[a[0]+(b[1]-a[1])/d*n,a[1]-(b[0]-a[0])/d*n],
         [b[0]-(b[1]-a[1])/d*n,b[1]+(b[0]-a[0])/d*n],[b[0]+(b[1]-a[1])/d*n,b[1]-(b[0]-a[0])/d*n]]),run)
     }
-    soften(q,run,9*k,dark(.52))
+    soften(q,run,9*k,dark(.52));yield
     outline(under(base,lid),near)
     outline(under(slab(wide+5,deep/2+5,0),ridge),near)
-    soften(q,near,8*k,dark(.82))
+    soften(q,near,8*k,dark(.82));yield
     for(const p of [foot(106,80,0).map(spread),slab(wide+8,deep/2+8,0)])outline(under(p),touch)
-    soften(q,touch,4*k,dark(.95))
+    soften(q,touch,4*k,dark(.95));yield
     const lead=wire.map(p=>cast(spread(p)))
     for(const [off,blur,o] of [[3,5,.6],[0,2,.8]]){
       const c=new Path2D()
@@ -487,26 +491,26 @@ function build(s:Set,{zoom,turn,x:dx,y:dy}:Pose,leaf:(c:C)=>void):Stage{
   const x0=Math.min(...corner.map(p=>p[0])),x1=Math.max(...corner.map(p=>p[0]))
   const top=Math.min(...corner.map(p=>p[1])),end=Math.max(...corner.map(p=>p[1]))
   const n=1-page*unit/r.f
-  const sheets=[1,2.1].map(q=>{
+  const sheets:Print[]=[]
+  for(const q of [1,2.1]){
     const o=at(0,0),p=sheet((x1-x0)*q,(end-top)*q)
     p.translate((o[0]-x0)*q,(o[1]-top)*q);p.rotate(turn);p.scale(unit*n*q,unit*n*q)
     for(let i=4;i>=0;i--)rect(p,-4+i*3,-3+i*4,W+1,H,4,i?'#fff2c8':'#d1a671',1.1,'#774a31')
-    leaf(p)
-    return print(p,x0,q)
-  })
+    leaf(p);yield
+    sheets.push(print(p,x0,q));yield
+  }
   const room=s.a.hearing,small=sheet(room.width,Math.round(room.height*.732))
   small.drawImage(room,0,0)
-  const high=r.room*(r.low.y-r.far)/r.f
-  return {key:w+'x'+h,rig:r,boards,sheets,top,face:engraving(),mic,plate,lay,unit,
-    room:print(small,r.cx-high*room.width/room.height/2,room.height/high,2)}
+  const high=r.room*(r.low.y-r.far)/r.f,behind=print(small,r.cx-high*room.width/room.height/2,room.height/high,2)
+  yield
+  return {rig:r,boards,sheets,top,face:engraving(),mic,plate,lay,unit,room:behind}
 }
 const stand=([x,y,turn]:Vec,m:number)=>([u,v,z]:Vec):Vec=>
   [x+m*(Math.cos(turn)*u-Math.sin(turn)*v),y+m*(Math.sin(turn)*u+Math.cos(turn)*v),z*m]
 
 export function testify(s:Set,pose:Pose,leaf:(c:C)=>void){
   const {c,w,h,k,t}=s
-  if(built?.key!==w+'x'+h){strike();built=build(s,pose,leaf)}
-  const b=built!,r=b.rig,eye=crane(s,r),see=sight(eye)
+  const b=built.get(size(s),s,pose,leaf),r=b.rig,eye=crane(s,r),see=sight(eye)
   const e=ease(1.02,landing,t)
   c.save()
   c.imageSmoothingQuality='low'

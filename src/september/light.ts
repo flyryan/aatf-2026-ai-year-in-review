@@ -9,10 +9,12 @@ float fleck(vec2 v){
   return fract((p.x+p.y)*p.z);
 }
 float noise(vec2 p){
-  vec2 i=floor(p),f=fract(p);
+  // The next cell is rounded to a whole number. Otherwise a card may work out its hash another way
+  // than the cell itself does, and the picture breaks off along a straight line.
+  vec2 i=floor(p),o=floor(i+1.5),f=fract(p);
   f=f*f*(3.-2.*f);
-  return mix(mix(fleck(i),fleck(i+vec2(1,0)),f.x),
-             mix(fleck(i+vec2(0,1)),fleck(i+vec2(1)),f.x),f.y);
+  return mix(mix(fleck(i),fleck(vec2(o.x,i.y)),f.x),
+             mix(fleck(vec2(i.x,o.y)),fleck(o),f.x),f.y);
 }
 float clouds(vec2 p){
  float v=noise(p)*.59;
@@ -133,7 +135,7 @@ void main(){
   float cloud=.82+.09*sin(28.*pos.y+.4*pos.z)+.105*noise(pos.xy*73.);
   float brass=clamp(1.-abs(r.y-.69),0.,1.);
   float highlight=pow(brass,10.)+.4*pow(max(0.,dot(r,L)),7.);
-  float fr=pow(1.-abs(dot(N,eye)),3.);
+  float fr=pow(max(0.,1.-abs(dot(N,eye))),3.);
   float reflected=.5+.5*cos(6.28318531*bays(pos));
   vec3 col=patina*(.21+.78*diffuse+.32*lit)*cloud;
   col+=vec3(.81,.627,.321)*highlight*(.29+lit*.46)*(.66+.31*reflected);

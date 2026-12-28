@@ -37,7 +37,7 @@ export async function prepareMusic(stage:HTMLImageElement,box:HTMLImageElement,c
 
 // Keep the wall rail, table seam and the near edge of the case registered.
 // Portrait frames extend the panelling above and the tabletop below them.
-export function room(c:C,stage:Surface,left:number,top:number,bottom:number){
+export function room(c:C,stage:Surface,left:number,top:number,bottom:number,moving=false){
   const W=1000,H=562.5,srcX=stage.width/W,srcY=stage.height/H
   const x=Math.min(left,0),y=Math.min(top,0),b=Math.max(bottom,H)
   const band=(a:number,h:number,to:number,span:number)=>{
@@ -52,13 +52,18 @@ export function room(c:C,stage:Surface,left:number,top:number,bottom:number){
     band(471,H-471,471,b-471)
   }else band(0,H,0,H)
   spot(c,664,162,367,320,'#ffba5983','#fd9b2f3b','#ec832500')
+  // December's camera goes up and down here: for it both shades come over the first few units.
   if(y<-80){
+    c.save();if(moving)c.globalAlpha*=Math.min(1,(-80-y)/24)
     c.fillStyle=tint(c,0,y,0,33,'#0b182bcb','#19223700')
     c.fillRect(x,y,W-x,36-y)
+    c.restore()
   }
   if(b>H){
+    c.save();if(moving)c.globalAlpha*=Math.min(1,(b-H)/6)
     c.fillStyle=tint(c,0,H-18,0,b,'#27171600','#1c1119d5')
     c.fillRect(x,H-18,W-x,b-H+19)
+    c.restore()
   }
 }
 

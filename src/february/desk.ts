@@ -35,8 +35,11 @@ export function backdrop(c:C,v:ReturnType<typeof framing>,img:HTMLImageElement){
   band(62,449,62,449)
   band(509,down-509,509,bottom-509)
   if(top<0){
+    // The camera may cross the plate's upper edge, so the shade comes with the distance.
+    c.save();c.globalAlpha*=Math.min(1,-top/40)
     c.fillStyle=tint(c,0,Math.min(top*.59,-71),0,59,dark,dark+'cb',dark+'00')
     c.fillRect(left,top,1000-left,60-top)
+    c.restore()
   }
   if(bottom>down){
     c.fillStyle=tint(c,0,547,0,Math.max(655,bottom),'#24131c00','#1d121978','#14111ce9')

@@ -27,8 +27,13 @@ export function surround(c:C,im:HTMLImageElement,f:Frame,x:number,y:number,width
   const z=height+y
   if(b>z-2){
     c.fillStyle=base;c.fillRect(f.left-2,z-1,f.width+4,Math.max(1,b-z+4))
+  }
+  // Its shade is there before a moving frame reaches the lower edge.
+  if(b>z-8){
+    c.save();c.globalAlpha*=Math.min(1,(b-z+8)/6)
     c.fillStyle=tint(c,0,z-68,0,z,base+'00',base+'51',base)
     c.fillRect(x,z-68,width,70)
+    c.restore()
   }
   for(const [left,right,s] of [[f.left-1,x+84,1],[x+width-84,r+1,-1]]){
     if(right<=left)continue

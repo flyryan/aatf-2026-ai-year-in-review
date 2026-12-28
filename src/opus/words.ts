@@ -76,7 +76,8 @@ export function place(w:number,h:number,line:number):Setting{
   const phone=w/h<1.2,claude=verse[line].voice==='claude'
   if(phone)return {x:w*.5,y:h*.115,size:w*(claude?.074:.094),align:'center'}
   if(claude)return {x:w*.058,y:h*.158,size:Math.min(w*.0435,h*.0775),align:'left'}
-  return {x:w*.058,y:h*.165,size:Math.min(w*.0545,h*.097),align:'left'}
+  // The first line is the longest beside his face, and would run into his eye.
+  return {x:w*.058,y:h*.165,size:Math.min(w*.0545,h*.097)*(line===0?.88:1),align:'left'}
 }
 // When a line takes the place of the one before. An upbeat waits for its
 // strong beat here, so the last word before it can be read.

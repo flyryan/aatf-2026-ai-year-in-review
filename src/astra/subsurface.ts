@@ -55,7 +55,7 @@ void main(){
   vec3 n=normalize(normalAt);
   vec3 sky=normalize(cameraPosition-world);
   vec3 ray=normalize(vec3(sky.x*.51,.72,sky.z*.51));
-  float edge=pow(1.-max(0.,dot(n,ray)),2.25);
+  float edge=pow(1.-clamp(dot(n,ray),0.,1.),2.25);
   float grain=grit(place.xz*vec2(1.48,5.21));
   float pooling=.58+.38*grit(world.xz*vec2(1.,2.9)+vec2(.7,-1.78)*time);
   float silk=.5+.5*sin(place.x*2.4+place.z*5.96+grain);
@@ -66,7 +66,7 @@ void main(){
   vec3 amber=vec3(.632,.421,.092)*pale*exp(-.284*d);
   vec3 colour=(blue+amber)*pooling;
   colour+=.54*pale*pow(folds,3.)*vec3(.974,.765,.452);
-  colour*=1.-.37*pale*pow(1.-folds,2.);
+  colour*=1.-.37*pale*pow(max(0.,1.-folds),2.);
   // As the five streaks gather, the submerged animal picks up their
   // light. Let the foam take over once its nose has broken the surface.
   float call=1.-smoothstep(35.13,35.52,time);

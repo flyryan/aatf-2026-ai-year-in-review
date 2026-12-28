@@ -88,6 +88,7 @@ export class May{
   }
   resize(w:number,h:number){this.previous.resize(w,h)}
   prepare(){this.previous.prepare();prepareWinter(this.a);lamps(this.a)}
+  prepareNext(time:number){this.previous.prepareNext(time)}
   get playset(){return this.previous.playset}
   get newsroom(){return this.a}
   leaveInstrument(low:boolean){this.board?.(may.end,low)}

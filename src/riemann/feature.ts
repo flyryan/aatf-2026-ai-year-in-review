@@ -78,7 +78,7 @@ export class Riemann{
       if(painting instanceof HTMLImageElement)await painting.decode().catch(()=>{})
     }
   }
-  prepareCity(){this.city.prepare(true)}
+  prepareCity(left?:number){this.city.prepare(true,left)}
   // From the blackout until the letter is all light, a step a picture.
   prepareLetter(t:number){
     if(t<cuts.black||t>=settled)return false
@@ -195,6 +195,7 @@ export class Riemann{
       if(t<77.1)glass(c,v,t)
       vignette(c,v,.48)
     }else this.lights.rest()
+    if(!reduced&&!poster)this.lights.rehearse(v,t)
     if(t>parting-3&&t<=parting&&!reduced)this.city.widen(v,parting)
     if(t>parting){
       const g=flyby(t,v)
