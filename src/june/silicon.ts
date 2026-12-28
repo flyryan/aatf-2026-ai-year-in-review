@@ -18,7 +18,7 @@ const dark='#281619'
 // A contact mask is sampled once from the illustrated copper itself.
 // Keep the printed bends, pads and pins in register during the push in.
 let masks=new WeakMap<JuneArt['chip'],HTMLCanvasElement>()
-emptied(()=>{masks=new WeakMap()})
+emptied(()=>{masks=new WeakMap()},'june')
 export function prepareChip(im:JuneArt['chip']){
   if(masks.has(im))return
   const w=im.width,c=sheet(w,w)

@@ -56,7 +56,7 @@ export class Feature {
     // their own they were made smaller on the page's thread, in the middle of the first frame.
     this.warm=ahead([[30.12,47.57,plates.portrait,plates.coat,plates.paw,plates.witness]],google&&streaming?undefined:turnBitmap)
     this.c=frame.getContext('2d',{alpha:false})!
-    this.page=new Paper(art);this.room=new Studio(art,this.page)
+    this.page=new Paper(art,undefined,'september');this.room=new Studio(art,this.page)
     const target=document.createElement('canvas')
     const gl=graphics(target,{alpha:true,antialias:true,preserveDrawingBuffer:true})
     if(gl){
@@ -76,10 +76,14 @@ export class Feature {
     }
     this.world=new CanvasOptics(plates.stack,plates.dome)
   }
+  // While other chapters play, the 3D canvas stays and has one dot. A page may only have so many of
+  // them, and a new one would take half a second to get ready.
+  private resting=false
+  rest(){if(!this.resting){this.resting=true;this.world.resize(1,1)}}
   resize(w:number,h:number){
     if(this.frame.width!==w)this.frame.width=w
     if(this.frame.height!==h)this.frame.height=h
-    this.world.resize(w,h)
+    if(!this.resting)this.world.resize(w,h)
     this.lastStill=undefined
   }
   prepare(){return slowly(this.steps())}
@@ -104,6 +108,7 @@ export class Feature {
   dispose(){this.warm(-1);this.world.dispose()}
   frameAt(clock:number,reduced=false){
     const {width:w,height:h}=this.frame
+    if(this.resting){this.resting=false;this.world.resize(w,h)}
     const c=this.c,world=this.world
     const poster=clock<0
     const t=poster?37.05:reduced?stillTime(clock):clock

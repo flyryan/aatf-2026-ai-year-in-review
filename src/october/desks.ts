@@ -160,7 +160,7 @@ function proof(border:boolean){
 
 type Papers={own:HTMLCanvasElement[],others:HTMLCanvasElement[][],proof:HTMLCanvasElement[],bare:HTMLCanvasElement[],final:boolean}
 let made=new WeakMap<HTMLImageElement,Papers>()
-emptied(()=>{made=new WeakMap()})
+emptied(()=>{made=new WeakMap()},'october')
 // Half as large each time, so a far desk doesn't sparkle.
 function sizes(im:HTMLCanvasElement,n:number){
   const all=[im]

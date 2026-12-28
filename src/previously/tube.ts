@@ -1,7 +1,7 @@
 import {type C,ease,sheet,spot,tint} from '../overture/paint.ts'
 import {glass} from '../may/winter.ts'
 import type {Article} from './article.ts'
-import {emptied} from '../overture/kept.ts'
+import {emptied,gone} from '../overture/kept.ts'
 import {whole} from '../stage/whole.ts'
 
 // The crown of the tube sits above the center of its bezel. The top and
@@ -21,8 +21,8 @@ export class Tube{
   // The page, the page with bent lines, and with bent columns, too.
   private sheets:C[]=[]
   private wide?:HTMLCanvasElement
-  constructor(){emptied(me=>me.reset(),this)}
-  reset(){this.free();this.wide=undefined}
+  constructor(){emptied(me=>me.reset(),this,'look back')}
+  reset(){this.free();gone(this.wide);this.wide=undefined}
   private free(){for(const {canvas} of this.sheets.splice(0))canvas.width=canvas.height=0}
   // One of the three large canvases, if any is missing. Made in one go when the camera begins to
   // move, they held it up for three pictures on an iPad.

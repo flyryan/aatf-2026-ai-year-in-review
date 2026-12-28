@@ -19,7 +19,7 @@ import {instrument} from './instrument.ts'
 import {dispatch} from './dispatch.ts'
 import {bridge,inFlight,roomEnters} from './recovery.ts'
 import {atlas} from './atlas.ts'
-import {emptied} from '../overture/kept.ts'
+import {emptied,gone} from '../overture/kept.ts'
 
 export {length} from './timing.ts'
 // A zero indicates a move on the same set, including the pull back
@@ -36,7 +36,7 @@ export class May{
     return new May(canvas,april,{...april.newsroom,...plates})
   }
   constructor(private canvas:HTMLCanvasElement,private previous:April,private a:Art){
-    emptied(me=>{me.composite=undefined},this)
+    emptied(me=>{gone(me.composite);me.composite=undefined},this,'may')
     this.c=canvas.getContext('2d',{alpha:false})!
     this.board=instrument(canvas,(t,low)=>this.frameAt(start+may.compass+t,low))
     if(streaming){

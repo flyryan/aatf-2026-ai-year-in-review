@@ -15,7 +15,7 @@ function listen(){
   mine.addEventListener('webglcontextlost',e=>{
     e.preventDefault()
     if(mine!==ear)return
-    gone=true;leaves.forEach(attempt);lost()
+    away=true;leaves.forEach(attempt);lost()
     const others=[...lent]
     later(500,()=>{if(others.some(works))replace(false);else later(3500,()=>replace(true))})
   })
@@ -32,7 +32,7 @@ function later(ms:number,then:()=>void){
   quiet=()=>{clearTimeout(timer);document.removeEventListener?.('visibilitychange',start);quiet=()=>{}}
   document.addEventListener?.('visibilitychange',start);start()
 }
-function back(){quiet();onceMore();gone=false;tries=0;paint()}
+function back(){quiet();onceMore();away=false;tries=0;paint()}
 function paint(){enough();stops++;clears.forEach(attempt);redraw()}
 // After a second stop within seconds Chrome gives no WebGL back to a page, and the canvas that
 // listens never hears of it. Drawings work again all the same, so the film's own canvas is asked as
@@ -62,14 +62,14 @@ function replace(stopped:boolean){
   ear=undefined;listen()
   if(!voice){ear=old;voice=said;return}
   if(stopped)back()
-  else{enough();gone=false;returns.forEach(attempt)}
+  else{enough();away=false;returns.forEach(attempt)}
   tell()
 }
 // Whoever's canvas was taken hears of it once it is sure that the browser won't give it back by itself.
 const missing=new Map<WebGL2RenderingContext,()=>void>()
 function tell(){
   voice?.getError?.()
-  if(gone||!voice||voice.isContextLost())return
+  if(away||!voice||voice.isContextLost())return
   const all=[...missing].filter(([gl])=>gl.isContextLost());missing.clear()
   for(const [,taken] of all)attempt(taken)
   if(all.length)redraw()
@@ -85,12 +85,52 @@ export function guard(lost:()=>void,back:()=>void){
 // An object gives itself along and is only known as long as somebody else holds it,
 // for some are built again and again. Nothing listens yet: modules call this while
 // they load.
-export function emptied(clear:()=>void):void
-export function emptied<T extends object>(clear:(me:T)=>void,me:T):void
-export function emptied<T extends object>(clear:(me:T)=>void,me?:T){
-  if(!me){clears.push(clear as ()=>void);return}
+// Whoever names parts of the film as well is only used there, and lets go outside of them (tidy).
+export function emptied(clear:()=>void,...only:Part[]):void
+export function emptied<T extends object>(clear:(me:T)=>void,me:T,...only:Part[]):void
+export function emptied<T extends object>(clear:(me:T)=>void,me?:T|Part,...only:Part[]){
+  let forget=clear as ()=>void
+  if(typeof me==='string')only=[me,...only]
+  else if(me){
+    const known=new WeakRef(me)
+    forget=()=>{const still=known.deref();if(still)clear(still)}
+  }
+  clears.push(forget)
+  if(only.length)passing.push({forget,only})
+}
+// What is only made smaller when its part of the film is over. After a stop somebody else sees to it.
+export function passed<T extends object>(rest:(me:T)=>void,me:T,...only:Part[]){
   const known=new WeakRef(me)
-  clears.push(()=>{const still=known.deref();if(still)clear(still)})
+  passing.push({forget:()=>{const still=known.deref();if(still)rest(still)},only,rests:true})
+}
+// An iPad closes a page that holds too much. Everything painted for one chapter used to stay until
+// the end, a gigabyte in all. So a piece goes some seconds after the last part that uses it, and
+// isn't there long before the first one: a scene prepares it from 18 seconds before. On the clock of
+// the score, where the look back has the time before 0. tests/parts.mjs holds the times against the chapters' own.
+const parts={'look back':-99,opening:0,january:52,february:92,march:131,april:169,may:238,june:374,july:498,august:580,
+  september:673,october:873,november:1172,december:1540,ending:1869.6} as const
+export type Part=keyof typeof parts
+export const borders=Object.entries(parts) as [Part,number][]
+const passing:{forget:()=>void,only:readonly Part[],rests?:boolean}[]=[],after=3,before=20
+// `from` is where the scene on the screen begins: it may still show what is older than `now`.
+export const around=(from:number,now:number)=>new Set(borders.filter(([,start],i)=>now>start-before&&from<(borders[i+1]?.[1]??Infinity)+after).map(([part])=>part))
+// Gives back the parts from which something has gone. The others are as ready as they were.
+export function tidy(there:ReadonlySet<Part>){
+  const poorer=new Set<Part>()
+  for(const {forget,only,rests} of passing)if(!only.some(part=>there.has(part))){
+    attempt(forget)
+    if(!rests)for(const part of only)poorer.add(part)
+  }
+  return poorer
+}
+// A canvas that nobody has any more is still there until the browser cleans up, and that can take a
+// while. One without dots takes no room.
+export function gone(...all:(HTMLCanvasElement|CanvasRenderingContext2D|ImageBitmap|undefined)[]){
+  for(const one of all){
+    if(!one)continue
+    if('close' in one)one.close()
+    else{const el='canvas' in one?one.canvas:one;el.width=el.height=0}
+  }
 }
 // Whoever shows a picture that may stand still shows it anew after a stop, or it
 // stays dark. Gives back how to end that.
@@ -106,14 +146,14 @@ export const redraw=()=>shows.forEach(attempt)
 // start over. That happens after one, two and four seconds, and once more after a jump or when
 // somebody comes back to the page. Without a stop the answer is final: the device has no more.
 const pauses=[1000,2000,4000],due=new Set<()=>void>(),renews:(()=>void)[]=[]
-let refused=false,gone=false,tries=0,timer:ReturnType<typeof setTimeout>|undefined
+let refused=false,away=false,tries=0,timer:ReturnType<typeof setTimeout>|undefined
 // `taken` is for whoever keeps such a canvas while other scenes play: if it alone is taken away, it never
 // comes back, and the owner has to do without it until he asks for another.
 export function graphics(canvas:HTMLCanvasElement,options:WebGLContextAttributes,taken?:()=>void){
   // The ear never draws. So it says something here, or it would be the next to go.
   voice?.clear?.(voice.COLOR_BUFFER_BIT)
   const gl=canvas.getContext('webgl2',options)
-  if(!gl&&(stops||gone))refused=true
+  if(!gl&&(stops||away))refused=true
   if(gl&&canvas.addEventListener){
     for(const one of lent)if(!one.deref())lent.delete(one)
     const one=new WeakRef(gl);lent.add(one)

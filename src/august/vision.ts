@@ -103,7 +103,7 @@ function feed(c:C,t:number,low:boolean){
 }
 
 let street:C|undefined,glider:Glider|undefined
-emptied(()=>{street=undefined})
+emptied(()=>{street=undefined},'august')
 export function london(w:number,h:number,t:number){
   const look=ease(89.87,93.5,t)
   return zoom(view(w,h,631,215,792,458,.68,.539,.596),611,206,1.43-.32*look,-w*look*.04)

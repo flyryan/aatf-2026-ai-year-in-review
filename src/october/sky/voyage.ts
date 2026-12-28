@@ -12,7 +12,7 @@ import {emptied} from '../../overture/kept.ts'
 // Render only one field at rest. During the shared moves, composite the
 // whole incoming field once, not each transparent layer independently.
 let spare:C|undefined
-emptied(()=>{spare=undefined})
+emptied(()=>{spare=undefined},'october')
 export function blendSky(c:C,w:number,h:number,opacity:number,draw:(frame:C)=>void,eye?:Point){
   if(opacity<=0)return
   if(opacity>=1)return draw(c)

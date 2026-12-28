@@ -5,7 +5,7 @@ import {Studio} from './studio.ts'
 import {Vortex} from './vortex.ts'
 import {captions} from './captions.ts'
 import {slowly,type Step} from './shaders.ts'
-import {again} from './kept.ts'
+import {again,passed} from './kept.ts'
 
 export const length=52
 export {loadArt} from './art.ts'
@@ -15,12 +15,16 @@ export class Film {
   private room:Studio
   private city?:Vortex
   private bg=document.createElement('canvas')
+  private resting=false
   private c:C
   private shade:CanvasGradient|undefined
   constructor(private frame:HTMLCanvasElement,private art:Paints,notebook?:NotebookTurn){
     this.c=frame.getContext('2d',{alpha:false})!
+    // Its sheets stay. Many come back to the beginning.
     this.page=new Paper(art,notebook)
     this.room=new Studio(art,this.page)
+    // The city keeps its canvas while the rest of the film plays, with one dot.
+    passed(me=>{if(me.city&&!me.resting){me.resting=true;me.city.resize(1,1)}},this,'opening')
     if(streaming){
       const desk=[art.desk,art.stock,art.crest,art.trendai]
       const room=[art.head,art.tail,art.torso,art.arm,this.room.backdrop(innerWidth/innerHeight)]
@@ -38,7 +42,7 @@ export class Film {
     // Even the same size again would empty the picture.
     if(this.frame.width!==w)this.frame.width=w
     if(this.frame.height!==h)this.frame.height=h
-    this.city?.resize(w,h)
+    if(!this.resting)this.city?.resize(w,h)
     this.shade=stops(this.c.createRadialGradient(w*.47,h*.46,Math.min(w,h)*.18,w*.5,h*.48,Math.hypot(w,h)*.55),['#130f0800','#100c0b02','#160c0d18','#0a050850'])
   }
   private town(){
@@ -49,6 +53,7 @@ export class Film {
       again(over)
     }
     const {city}=this
+    this.resting=false
     city.resize(this.frame.width,this.frame.height)
     return city
   }
@@ -83,7 +88,7 @@ export class Film {
     const room=t<0 || (t>=6.78 && t<cut) || (t>=15.62 && t<21.87) || (t>=reveal && t<44.97)
     const reflect=!reduced && t>=reveal && t<39.47
     c.save()
-    if(city||reflect)(this.city??this.town()).draw(t,reduced)
+    if(city||reflect)(this.resting||!this.city?this.town():this.city).draw(t,reduced)
     let tab:[number,number]|undefined
     if(room){
       const key=t<0?-1:t<9?7.99:t<11?10.7:t<13?11.8:t<18.7?17.8:t<20.38?19:t<36?21:t<38?36.1:t<43?39.64:43.98

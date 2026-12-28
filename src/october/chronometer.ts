@@ -17,7 +17,7 @@ const warm=['#2a1724','#81411e','#fcc16c','#fff1bd','#bf732e','#5b2a1b']
 const roman=['XII','I','II','III','IV','V','VI','VII','VIII','IX','X','XI']
 const polar=(a:number,r:number):Point=>[r*Math.sin(a),-r*Math.cos(a)]
 let copper:HTMLCanvasElement|undefined
-emptied(()=>{copper=undefined})
+emptied(()=>{copper=undefined},'october')
 function enamel(){
   if(copper)return copper
   const c=sheet(1440,1440)

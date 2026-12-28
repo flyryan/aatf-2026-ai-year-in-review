@@ -90,7 +90,7 @@ const names=Array.from({length:18},(_,i)=>{
   return path
 })
 let texture:C|undefined
-emptied(()=>{texture=undefined})
+emptied(()=>{texture=undefined},'july')
 function page(t:number){
   const n=4
   const pen=texture??=sheet(158*n,222*n)

@@ -82,6 +82,7 @@ export class Coast {
   private plates:Plates
   constructor(plates:Plates){
     this.plates=plates
+    // It stays to the end: drawing the sketch again would hold up a jump back here.
     emptied(me=>{me.ground=me.sketch=undefined},this)
   }
   // In parts for the seconds before it, all at once for a picture of the film.

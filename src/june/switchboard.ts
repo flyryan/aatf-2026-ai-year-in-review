@@ -101,7 +101,7 @@ function bulb(halo:string,lit:string){
 let panel:ReturnType<typeof housing>|undefined
 let red:HTMLCanvasElement,green:HTMLCanvasElement
 const resting:HTMLCanvasElement[]=[]
-emptied(()=>{panel=undefined;resting.length=0})
+emptied(()=>{panel=undefined;resting.length=0},'june')
 export function prepareSwitch(image:HTMLImageElement){
   if(panel)return
   // Every toggle spends most of its time at rest. Paint that once.

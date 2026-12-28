@@ -381,7 +381,7 @@ function shadowOfTrain(c:C,nose:number,sun:ReturnType<typeof sunAt>){
 }
 
 let train:C|undefined
-emptied(()=>{train=undefined})
+emptied(()=>{train=undefined},'june')
 function consist(c:C,a:JuneArt,f:Frame,t:number,tone:string){
   const nose=noseAt(t),{w,h}=f
   if(train?.canvas.width!==w||train.canvas.height!==h)train=sheet(w,h)

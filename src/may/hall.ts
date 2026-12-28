@@ -6,11 +6,11 @@ import {airborne} from '../april/butterfly.ts'
 import {lens,shot} from '../march/camera.ts'
 import {banks,contact,panel,progress,target,traversal} from './racks.ts'
 import {finish} from '../overture/steps.ts'
-import {emptied} from '../overture/kept.ts'
+import {emptied,gone} from '../overture/kept.ts'
 
 // Project 5 × 10 × 25 indicators into each of eight banks of cabinets.
 let layer:HTMLCanvasElement|undefined
-emptied(()=>{layer=undefined})
+emptied(()=>{gone(layer);layer=undefined},'may')
 // Twenty thousand strokes are too many for the graphics card between two pictures: a bank a step.
 export function* light(a:Art){
   if(layer)return layer

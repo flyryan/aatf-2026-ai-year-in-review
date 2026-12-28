@@ -33,7 +33,7 @@ export class January {
   constructor(private canvas:HTMLCanvasElement,private art:Paints,private images:Plates){
     this.opening=new Film(canvas,art,notebook)
     this.c=canvas.getContext('2d',{alpha:false})!
-    this.proof=new Proof(new Paper(art),art)
+    this.proof=new Proof(new Paper(art,undefined,'january'),art)
     if(streaming){
       scene(52,[art.desk,art.stock,art.crest,art.trendai],()=>this.proof.prepare(canvas.width/canvas.height<1.01))
       scene(63,[images.newsroom,images.coast,images.plaster,images.meadow,images.trail,art.head,art.tail,art.torso,art.arm],

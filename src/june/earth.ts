@@ -104,7 +104,7 @@ export const weave=early(function*(){
     s.fillStyle=k%2?'#ffe6a451':'#0c183d62';s.fillRect(x,y,size,size)
   }
   return s.canvas
-})
+},undefined,'june','july','november')
 function grain(c:C){
   c.drawImage(weave.get(''),-182,-182,364,364)
 }

@@ -38,7 +38,7 @@ export class Reading {
     }
   }
   constructor(private article:Article,private stills:Room,private art:Paints){
-    this.page=new Paper(art)
+    this.page=new Paper(art,undefined,'look back')
   }
   resize(c:C,w:number,h:number){
     this.article.layout(c,w,h)

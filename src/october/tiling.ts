@@ -60,7 +60,7 @@ function cell(c:C,x:number,y:number,index:number,r:number){
   }
 }
 let glass:HTMLCanvasElement|undefined
-emptied(()=>{glass=undefined})
+emptied(()=>{glass=undefined},'october')
 function field(c:C,t:number){
   if(t<56.55){
     for(const {x,y,ink,arrival} of tiles){

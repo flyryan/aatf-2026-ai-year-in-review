@@ -30,7 +30,7 @@ import {auroralSilk} from './polar.ts'
 import {throughLeaf} from './postcard.ts'
 import {genie,snow,prepareWeather} from './genie.ts'
 import {coin,field,reading} from './diorama.ts'
-import {emptied} from '../overture/kept.ts'
+import {emptied,gone} from '../overture/kept.ts'
 
 const takes:Record<string,Shot>={
   satellite,firefly,library,deluge:library,hours:library,colors:library,witness:library,moonrise:library,strip,withdrawal,storm,ultraviolet,monitor,physics,
@@ -110,7 +110,7 @@ export class October{
   }
   get playset(){return this.previous.playset}
   constructor(private canvas:HTMLCanvasElement,private previous:September,private a:Art){
-    emptied(me=>{me.second=undefined},this)
+    emptied(me=>{gone(me.second);me.second=undefined},this,'october')
     this.c=canvas.getContext('2d',{alpha:false})!
     const entries=ids.map(id=>artwork[id].map(k=>a[k]))
     entries.forEach((images,i)=>{

@@ -3,7 +3,7 @@ import {Drawer,lens,type View} from './drawer.ts'
 import {emptied} from '../overture/kept.ts'
 
 let cabinet:Drawer|undefined
-emptied(()=>{cabinet=undefined})
+emptied(()=>{cabinet=undefined},'february')
 export function prepareDrawer(p:Paints){
   if(!cabinet)cabinet=new Drawer(p.desk,p.stock)
 }

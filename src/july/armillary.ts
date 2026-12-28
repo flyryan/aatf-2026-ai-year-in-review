@@ -195,7 +195,7 @@ export function prepareBrass(plate:HTMLImageElement){
   return brass
 }
 export function releaseBrass(){brass=undefined}
-emptied(releaseBrass)
+emptied(releaseBrass,'july')
 function instrument(c:C,t:number,plate:HTMLImageElement){
   const casting=prepareBrass(plate)
   c.save();c.translate(...centre)

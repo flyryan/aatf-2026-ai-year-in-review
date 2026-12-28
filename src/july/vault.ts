@@ -66,7 +66,7 @@ export function prepareVault(a:JulyArt){
   return layers
 }
 export function releaseVault(){layers=undefined}
-emptied(releaseVault)
+emptied(releaseVault,'july')
 
 function files(c:C,t:number,a:Layers,o:Pose){
   a.interior(c)

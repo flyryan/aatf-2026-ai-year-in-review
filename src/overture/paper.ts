@@ -4,7 +4,7 @@ import {terminals} from './terminals.ts'
 import {sat,rand} from '../stage/math.ts'
 import {passing} from './shadow.ts'
 import {whole} from '../stage/whole.ts'
-import {emptied} from './kept.ts'
+import {type Part,emptied,gone} from './kept.ts'
 import {there} from './early.ts'
 import {finish} from './steps.ts'
 
@@ -235,7 +235,8 @@ export type NotebookTurn={cut:number,lift:number,settle:number}
 export class Paper {
   private plates=new Map<string,HTMLCanvasElement>()
   private press?:{id:string,run:Generator<void,HTMLCanvasElement>}
-  constructor(private p:Paints,readonly notebook?:NotebookTurn){emptied(me=>me.clear(),this)}
+  // `where`: the only parts of the film in which this one is seen.
+  constructor(private p:Paints,readonly notebook?:NotebookTurn,...where:Part[]){emptied(me=>me.clear(),this,...where)}
   prepare(phone:boolean){while(this.print(phone));}
   // The next step of the next plate that is missing. False if there is none.
   print(phone:boolean){
@@ -259,7 +260,7 @@ export class Paper {
     this.plates.set(id,mark.canvas)
     return true
   }
-  clear(){this.plates.clear();this.press=undefined}
+  clear(){gone(...this.plates.values());this.plates.clear();this.press=undefined}
   // Safari unpacks a picture beside the page if it is asked before the first drawing.
   unpack(){if(safari)for(const p of [this.p.stock,this.p.crest])p.decode?.().catch(()=>{})}
   // Whether everything printed on it is there.

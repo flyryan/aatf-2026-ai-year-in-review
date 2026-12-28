@@ -24,7 +24,7 @@ const margin=(w:number)=>Math.ceil(w*(span*30/16/(before+after)*shutter/2+.004))
 export class Whip{
   private room?:C
   private sheets?:[C,C]
-  constructor(){emptied(me=>me.clear(),this)}
+  constructor(){emptied(me=>me.clear(),this,'april')}
   // Three sheets as large as the picture, one a picture before the camera turns. They go after it.
   ready(w:number,h:number){
     const W=w+2*margin(w),fits=this.room?.canvas.width===w&&this.room.canvas.height===h
