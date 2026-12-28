@@ -9,20 +9,38 @@ body{--clear:calc(110px + max(12px,env(safe-area-inset-bottom)))}
 #now{display:inline-flex;align-items:center;gap:7px;margin-left:auto;padding:0 10px;border-radius:4px;font:700 15px Gotham,sans-serif;white-space:nowrap}
 #now+#info{margin-left:0}
 [data-state=end] #now+#info{margin-left:auto}
+/* The way into the story that plays (moment/story.ts), and the panel it opens. */
+#info{white-space:nowrap}
+#info .brief{display:none}
+#notes #reader>:is([data-listen],[data-town]){width:calc(100% + 2*var(--gutter));margin:0 calc(-1*var(--gutter))}
+#notes #reader>:first-child:is([data-listen],[data-town]){margin-top:-1rem}
+#notes #reader>:is([data-listen],[data-town]):hover{color:#fff7e4}
+#notes #reader>[data-town]{margin-bottom:1.2rem}
+#notes .here{--air:calc(.6*var(--gutter));margin:0 calc(-1*var(--air));padding-inline:var(--air);border-radius:6px;background:#ffd27e52;border-color:transparent;outline:0}
+#notes section:has(+.here){border-color:transparent}
+#notes .here:first-child{padding-top:1.04rem}
+#notes .edition{margin:12px 0 2px;font-weight:600}
+#notes .edition a{display:inline-block;padding:6px 0}
+#notes .edition span{white-space:nowrap}
+#notes .edition svg{display:inline;margin-left:.4em}
 #now svg{flex:none;transition:transform .2s cubic-bezier(.2,.7,.2,1)}
-#now[aria-expanded=true]{color:var(--honey)}
+:is(#now,#share)[aria-expanded=true]{color:var(--honey)}
 #now[aria-expanded=true] svg{transform:rotate(180deg)}
 #speed{font:700 14px/1 Work,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 #speed:is(.on,[aria-expanded=true]){color:var(--honey)}
 /* The cover has no speed yet, and the end of the film has its own ways on. */
-:is([data-state=poster],[data-state=end]) :is(#speed,#now){display:none}
+:is([data-state=poster],[data-state=end]) :is(#speed,#now,#share){display:none}
 
-#speeds{position:absolute;z-index:4;display:grid;width:172px;padding:6px;border-radius:6px;background:var(--dusk);outline:1px solid #fff7e333;outline-offset:-1px;box-shadow:0 10px 34px #05131dbf}
-#speeds button{display:flex;align-items:center;justify-content:space-between;padding:0 12px;border-radius:3px;font:600 16px/1 Work,sans-serif;font-variant-numeric:tabular-nums}
-#speeds span{font-weight:500;font-size:14px;color:#d8cfbb}
+.menu{position:absolute;z-index:4;display:grid;padding:6px;border-radius:6px;background:var(--dusk);outline:1px solid #fff7e333;outline-offset:-1px;box-shadow:0 10px 34px #05131dbf}
+.menu button{display:flex;gap:18px;align-items:center;justify-content:space-between;padding:0 12px;border-radius:3px;font:600 16px/1 Work,sans-serif;font-variant-numeric:tabular-nums}
+.menu span{font-weight:500;font-size:14px;color:#d8cfbb}
 #speeds [aria-checked=true]{color:var(--dusk);background:var(--honey)}
 #speeds [aria-checked=true] span{color:#3c3420}
-#speeds button:focus-visible{outline-offset:-3px}
+.menu button:focus-visible{outline-offset:-3px}
+#speeds{width:172px}
+#moment{max-width:calc(100vw - 16px)}
+#moment button{white-space:nowrap}
+#moment [aria-disabled]{cursor:progress;color:#d8cfbb}
 #speeds [aria-checked=true]:focus-visible{outline-color:var(--dusk)}
 
 #theater:focus{outline:none}
@@ -32,20 +50,21 @@ body{--clear:calc(110px + max(12px,env(safe-area-inset-bottom)))}
 
 /* The headline of what stands there, above the scrubber's picture. */
 #peek p{position:absolute;bottom:calc(100% + 5px);left:0;width:max-content;max-width:min(320px,100vw - 32px);margin:0;padding:7px 10px 8px;border-radius:4px;background:var(--dusk);outline:1px solid #fff7e34d;outline-offset:-1px;box-shadow:0 2px 14px #05131d99;font:600 14px/1.32 Work,sans-serif;transform:translateX(var(--title,0px))}
-body:has(#peek:not([hidden]),#speeds:not([hidden])) #way{visibility:hidden}
+body:has(#peek:not([hidden]),.menu:not([hidden])) #way{visibility:hidden}
 /* What the player has to say stands above it. */
 body:has(#way:not([hidden])):not(:has(#peek:not([hidden]))) #status{bottom:max(21%,calc(var(--clear) + var(--lift,0px) + 55px))}
 /* Upright, the way into the page of a guest film stands at the same edge (after.css). */
 @media(max-aspect-ratio:1/1){body:has(.beside.here){--lift:75px}body:has(.beside.here) #way{left:max(var(--pad,4vw),env(safe-area-inset-left))}}
 @media(hover:hover){
   #way button:hover{background:#071722;color:var(--honey)}
-  #speeds button:not([aria-checked=true]):hover{background:#fff7e31a}
+  .menu button:not([aria-checked=true]):hover{background:#fff7e31a}
 }
 
 /* One row for everything on a low, wide screen. */
 @media(min-aspect-ratio:28/25) and (max-height:689px){
   body{--clear:calc(66px + max(2px,env(safe-area-inset-bottom)))}
   #now{order:2;margin-left:0;padding:0 6px}
+  #share{order:3}
 }
 @media(max-width:700px) and (min-aspect-ratio:28/25) and (max-height:689px){#now .suffix{display:none}/* This rail is too short to tell the months apart. */#position{--months:none!important;--films:none!important}}
 /* The list leaves the settings free where they stand above it. On a phone held sideways it needs
@@ -65,6 +84,11 @@ body:has(#way:not([hidden])):not(:has(#peek:not([hidden]))) #status{bottom:max(2
   #peek,#peek.raised{bottom:calc(var(--rail) + 54px)}
 }
 @media(max-width:529px) and (max-aspect-ratio:28/25){body{--clear:calc(141px + env(safe-area-inset-bottom))}}
+/* The narrowest phones have the time, the story and the share button in one line. */
+@media(max-width:374px) and (max-aspect-ratio:28/25){body:not([data-state=end]) #bar .buttons{gap:0}#bar time{margin-left:4px;font-size:13px;white-space:nowrap}}
+@media(max-width:350px) and (max-aspect-ratio:28/25){#bar time{margin-left:2px}body:not([data-state=end]) #info{padding-inline:2px;font-size:13px}}
+/* Where the row is short, one word of it stands for all three. */
+@media(max-width:529px) and (max-aspect-ratio:28/25),(max-width:900px) and (min-aspect-ratio:28/25) and (max-height:689px){#info .long{display:none}#info .brief{display:inline}}
 @media(max-width:350px) and (max-aspect-ratio:28/25){#now .suffix{display:none}}
 @media(max-width:529px) and (max-height:660px) and (orientation:portrait){
   body{--clear:calc(128px + env(safe-area-inset-bottom))}

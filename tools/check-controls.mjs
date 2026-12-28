@@ -69,9 +69,91 @@ const tests={
     // A month in the index brings its first story to the top.
     await p.keyboard.press('c');await p.waitForSelector('#guide:not([hidden])');await p.click('#guide .index button:nth-child(4)');await p.waitForTimeout(100)
     const d=await p.evaluate(()=>{const l=document.querySelector('#guide .list'),h=[...l.querySelectorAll('h3')].find(x=>x.textContent==='March');return h.getBoundingClientRect().top-l.getBoundingClientRect().top});near(d,0,2)
-    if(!alone)await p.click('#guide .foot button');if(!alone){const [copied,here]=await p.evaluate(async()=>[await navigator.clipboard.readText(),location.origin+location.pathname+'#t=']);assert.ok(copied.startsWith(here)&&/^13\d\d$/.test(copied.slice(here.length)),copied)}
+    await p.keyboard.press('Escape')
     await p.keyboard.press('s');await p.waitForSelector('#notes[open]');assert.equal(await p.locator('#guide').isHidden(),true);await p.keyboard.press('Escape')
     await p.keyboard.press('?');await p.waitForSelector('#keys[open]');await p.keyboard.press('?');await p.waitForSelector('#keys',{state:'detached'})
+    return p
+  },
+  async story(){
+    // One step from the film to what is behind it: the story that plays, on top and marked, with its
+    // sources and its edition. Every link in it is one that the page already had.
+    const p=await open('#t=475'),links=()=>p.evaluate(()=>[...document.querySelectorAll('#reader a')].map(a=>a.href).sort())
+    const before=await links(),text=await p.locator('#reader').evaluate(e=>e.textContent)
+    assert.equal(await p.locator('#info').innerText(),'Read the story')
+    await p.keyboard.press('k');await p.runs();await p.click('#info');await p.waitForSelector('#notes[open] .here')
+    assert.equal(await p.state(),'paused')
+    assert.equal(await p.evaluate(()=>document.activeElement.className),'here')
+    assert.match(await p.locator('.here h3').innerText(),/^AI agents cut robot training/)
+    assert.equal(await p.locator('.here .edition').innerText(),'Read it in AI News Daily, June 19')
+    assert.match(await p.locator('.here .edition a').getAttribute('href'),/^https:\/\/news\.aatf\.ai\/\?date=2026-06-19/)
+    assert.deepEqual(await links(),before)
+    // It begins at the top of what somebody sees, and nothing else stands before it.
+    const top=()=>p.evaluate(()=>document.querySelector('.here').getBoundingClientRect().top-document.querySelector('.sourceHeader').getBoundingClientRect().bottom)
+    near(await top(),14,2,'the story stands at')
+    // By keyboard the next stops are its own.
+    await p.keyboard.press('Tab');await p.keyboard.press('Tab');assert.equal(await p.evaluate(()=>document.activeElement.textContent),'ENPIRE’s pin test')
+    await p.keyboard.press('Escape');await p.runs()
+    assert.equal(await p.locator('.here').count(),0);assert.equal(await p.locator('#reader').evaluate(e=>e.textContent),text)
+    // More than one edition, a story that no edition had, and moments without a story.
+    const at=async t=>{await p.keyboard.press('Escape');await p.evaluate(t=>{location.hash='#t='+t},t);await p.still();await p.keyboard.press('s');await p.waitForSelector('#notes[open]')}
+    await at(1141);assert.match(await p.locator('.here .edition').innerText(),/^Read it in AI News Daily: October 27 \(1\) · October 28 \(2\) · October 30$/);near(await top(),14,2)
+    await at(546);assert.equal(await p.locator('.here').count(),1);assert.equal(await p.locator('.here .edition').count(),0);assert.ok(await p.locator('.here .references a').count()>0)
+    await at(40);assert.equal(await p.locator('.here').count(),0);assert.equal(await p.locator('#info').innerText(),'Sources')
+    assert.ok(await p.locator('#notes [data-listen]').isVisible())
+    await p.keyboard.press('Escape')
+    // Every story of the film has its name, its date and a way on.
+    const odd=await p.evaluate(()=>[...document.querySelectorAll('#reader section:has(>[data-jump]):has(>h3)')].filter(s=>!/· [A-Z][a-z]{2} \d/.test(s.firstElementChild.textContent)||!s.querySelector('.references a')).map(s=>s.id))
+    assert.deepEqual(odd,[])
+    return p
+  },
+  async moment(){
+    // Share this moment, or keep it as a picture. The film stands meanwhile and goes on afterwards.
+    let p=await open('#t=478')
+    await p.keyboard.press('k');await p.runs();await p.click('#share');await p.waitForSelector('#moment:not([hidden])')
+    assert.equal(await p.state(),'paused');const t=await p.t()
+    if(!alone){
+      assert.match(await p.locator('#moment').innerText(),/^Copy link to this moment\s+7:5\d\s+Save this picture\s+3456 × 2160$/)
+      await p.keyboard.press('Enter');await p.runs()
+      const copied=await p.evaluate(()=>navigator.clipboard.readText()),at=Number(copied.split('#t=')[1])
+      assert.ok(copied.startsWith(site.url+'#t='),copied);assert.ok(at>=t-1e-6&&at<t+.0101,at+' for '+t)
+      assert.match(await p.locator('#status').innerText(),/^Link to 7:5\d copied$/)
+      // Whoever opens the link stands before the same picture.
+      const q=await p.context().newPage();await q.goto(copied);await q.waitForFunction(()=>!document.body.classList.contains('loading'));near(await q.evaluate(()=>+document.querySelector('#position').value),t,.0101);await q.close()
+      await p.click('#share')
+    }
+    // Escape leads back to the button, a press beside it to the film, and Play stays Play.
+    await p.waitForSelector('#moment:not([hidden])');await p.keyboard.press('Escape');assert.equal(await p.evaluate(()=>document.activeElement.id),'share');await p.runs()
+    await p.click('#share');await p.mouse.click(500,300);assert.equal(await p.locator('#moment').isHidden(),true);await p.runs()
+    await p.click('#share');await p.click('#play');await p.runs();await p.keyboard.press('k');assert.equal(await p.state(),'paused')
+    // The picture: large, the same moment as on the screen, and nothing of the controls in it.
+    const shot=()=>p.evaluate(()=>{const s=document.querySelector('#screen');return [s.width,s.height,s.toDataURL()]})
+    await p.waitForTimeout(400);const before=await shot();await p.click('#share')
+    const [file]=await Promise.all([p.waitForEvent('download'),p.click('#moment button:last-child')])
+    assert.match(file.suggestedFilename(),/^AATF 2026 AI Year in Review 7\.5\d\.jpg$/)
+    const jpg=await file.path(),{width,height}=await sharp(jpg).metadata();assert.deepEqual([width,height],[3456,2160])
+    const small=x=>sharp(x).resize(432,270,{kernel:'lanczos3'}).removeAlpha().raw().toBuffer(),[a,b]=await Promise.all([small(jpg),small(Buffer.from(before[2].split(',')[1],'base64'))])
+    const off=a.reduce((n,v,i)=>n+Math.abs(v-b[i]),0)/a.length;console.log('moment: saved picture is',off.toFixed(2),'steps from the screen');assert.ok(off<3)
+    await p.waitForTimeout(400);const after=await shot();assert.deepEqual(after.slice(0,2),before.slice(0,2));assert.ok(after[2]===before[2],'the film shows the same picture as before')
+    assert.match(await p.locator('#status').innerText(),/^Picture saved, 3456 × 2160$/);assert.equal(await p.state(),'paused');near(await p.t(),+(await p.t()).toFixed(2))
+    // Where the browser's graphics stop on the way, the canvas is dark. Nobody gets that as a picture.
+    await p.evaluate(()=>{const {prototype:c}=CanvasRenderingContext2D,real=c.getImageData;let n=0;window.real=()=>{c.getImageData=real}
+      c.getImageData=function(...a){const d=real.apply(this,a);if(this.canvas.width===32&&n++)d.data.fill(0);return d}})
+    await p.click('#share');await p.click('#moment button:last-child');await p.waitForFunction(()=>/^Couldn’t draw/.test(document.querySelector('#status').textContent))
+    await p.evaluate(()=>real());assert.equal(await p.locator('#moment').isHidden(),true);assert.deepEqual((await shot()).slice(0,2),before.slice(0,2))
+    await p.keyboard.press('k');await p.runs();const from=await p.t();await p.waitForTimeout(1500);assert.ok(await p.t()>from+1);assert.deepEqual(p.errors,[]);await p.context().close()
+    if(alone)return
+    // An iPad: the system's sheet, for the link and for the picture among the photos.
+    p=await open('#t=478',{viewport:{width:1376,height:970},hasTouch:true,isMobile:true,deviceScaleFactor:2},p=>p.addInitScript(()=>{
+      Object.defineProperty(navigator,'vendor',{get:()=>'Apple Computer, Inc.'});window.sent=[];window.no=0
+      navigator.canShare=()=>true;navigator.share=async o=>{if(!navigator.userActivation.isActive||no-->0)throw new DOMException('','NotAllowedError');sent.push(o.files?[o.files[0].name,o.files[0].type,o.files[0].size]:o)}
+    }))
+    await p.tap('#share');assert.match(await p.locator('#moment').innerText(),/^Share this moment/);await p.tap('#moment button');await p.waitForFunction(()=>sent.length===1)
+    assert.deepEqual(await p.evaluate(()=>sent[0]),{title:'AI agents cut robot training time from over 90 minutes to about 40 · AATF’s 2026 AI Year in Review',url:site.url+'#t=478'})
+    await p.tap('#share');await p.tap('#moment button:last-child');await p.waitForFunction(()=>sent.length===2,null,{timeout:20000})
+    assert.deepEqual((await p.evaluate(()=>sent[1])).slice(0,2),['AATF 2026 AI Year in Review 7.58.jpg','image/jpeg'])
+    // Where the drawing took too long for the press, one more press is asked for.
+    await p.evaluate(()=>{no=1});await p.tap('#share');await p.tap('#moment button:last-child');await p.waitForFunction(()=>/ready/.test(document.querySelector('#moment').textContent),null,{timeout:20000})
+    await p.tap('#moment button:last-child');await p.waitForFunction(()=>sent.length===3);assert.equal(await p.locator('#moment').isHidden(),true)
     return p
   },
   async pictures(){
@@ -187,13 +269,20 @@ const tests={
     // Turned round, everything still lies in the page.
     for(const [width,height] of [[844,390],[320,568],[360,640],[568,320],[550,950],[950,760],[1024,1366],[390,844]]){
       await p.setViewportSize({width,height});await p.waitForTimeout(150)
-      const out=await p.evaluate(()=>[...document.querySelectorAll('#guide,#guide .shut,#guide input,#now,#bar button,#modes button,#position')].filter(e=>e.checkVisibility()).filter(e=>{const b=e.getBoundingClientRect();return b.left<-.5||b.right>innerWidth+.5||b.top<-.5||b.bottom>innerHeight+.5}).map(e=>e.id||e.className))
+      const out=await p.evaluate(()=>[...document.querySelectorAll('#guide,#guide .shut,#guide input,#now,#share,#bar button,#modes button,#position')].filter(e=>e.checkVisibility()).filter(e=>{const b=e.getBoundingClientRect();return b.left<-.5||b.right>innerWidth+.5||b.top<-.5||b.bottom>innerHeight+.5}).map(e=>e.id||e.className))
       assert.deepEqual(out,[],width+'x'+height)
-      const small=await p.evaluate(()=>[...document.querySelectorAll('#guide .shut,#guide .index button,#guide .story,#guide .foot button,#now,#modes button')].filter(e=>e.checkVisibility()).filter(e=>{const b=e.getBoundingClientRect();return b.width<43.5||b.height<43.5}).map(e=>(e.id||e.textContent)+' '+Math.round(e.getBoundingClientRect().width)))
+      const small=await p.evaluate(()=>[...document.querySelectorAll('#guide .shut,#guide .index button,#guide .story,#guide .foot button,#now,#share,#modes button')].filter(e=>e.checkVisibility()).filter(e=>{const b=e.getBoundingClientRect();return b.width<43.5||b.height<43.5}).map(e=>(e.id||e.textContent)+' '+Math.round(e.getBoundingClientRect().width)))
       assert.deepEqual(small,[],width+'x'+height)
       const lying=await p.evaluate(()=>{const r=[...document.querySelectorAll('#bar button,#bar time,#modes button,#now')].filter(e=>e.checkVisibility()).map(e=>[e.id,e.getBoundingClientRect()]);return r.flatMap(([a,x],i)=>r.slice(i+1).filter(([,y])=>x.left<y.right-1&&y.left<x.right-1&&x.top<y.bottom-1&&y.top<x.bottom-1).map(([b])=>a+' on '+b))})
       assert.deepEqual(lying,[],width+'x'+height)
     }
+    // Where no story plays the button has another name, and the row still fits.
+    for(const [t,width,height] of [[40,320,568],[40,360,640],[40,390,844],[2170,320,568],[2170,360,640],[2170,375,667],[720,390,844]]){
+      await p.setViewportSize({width,height});await p.evaluate(t=>{location.hash='#t='+t},t);await p.still();await p.waitForTimeout(150)
+      const row=await p.evaluate(()=>[...document.querySelectorAll('#play,#again,#elapsed,#info,#share')].map(e=>e.getBoundingClientRect()).map(b=>[Math.round(b.left),Math.round(b.right),Math.round(b.height)]))
+      assert.ok(row.every(([a,b,h],i)=>a>=(i?row[i-1][1]-1:0)&&b<=width&&(i!==2||h<20)),width+' at '+t+' '+JSON.stringify(row))
+    }
+    if(await p.locator('#guide').isHidden())await p.tap('#now')
     // A tap on a story closes the list, and its words are free.
     await p.tap('#guide .story[aria-current]');await p.runs();assert.equal(await p.locator('#guide').isHidden(),true)
     // A tap beside the menu closes it, and the film plays on.

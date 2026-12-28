@@ -5,6 +5,8 @@ import style from './controls.css?inline'
 import {wear} from './wear.ts'
 import {guide as make,keys} from './guide/open.ts'
 import {called,clock,dots,enough,far,faster,find,indexAt,lasting,losable,months,neighbour,notches,place,plain,rated,recall,remember,speeds,spoken,stories,wayBack,withParts,type Part,type Story} from './places.ts'
+import {reading} from './moment/story.ts'
+import {moment} from './moment/index.ts'
 import type {Remote,Controls} from './player.ts'
 import type {small} from './peek.ts'
 import type {emptied} from './kept.ts'
@@ -57,6 +59,12 @@ export function controls(parts:readonly Part[],{small,emptied}:Own){
     now.setAttribute('aria-label',next+', chapters')
   }
 
+  // ---- the way into the story that plays
+  const reads=reading(by('info'),by('notes'),by('reader'),year,()=>{
+    if(!film)return
+    const list=told();return list[indexAt(list,film.time())]
+  })
+
   // ---- one thing at a time lies over the film
   let over:{el:HTMLElement,from:HTMLElement,close():void}|undefined
   const spit=()=>{for(const event of ['click','pointerdown','pointercancel'])window.removeEventListener(event,event==='click'?swallow:spit,true)}
@@ -64,14 +72,17 @@ export function controls(parts:readonly Part[],{small,emptied}:Own){
   // A press beside it closes it, and does nothing else to the film. The bar stays in reach.
   function beside(e:PointerEvent){
     const at=e.target as Node
-    if(!over||over.el.contains(at)||over.from.contains(at)||over.el!==menu&&(bar.contains(at)||by('modes').contains(at)))return
+    if(!over||over.el.contains(at)||over.from.contains(at)||over.el===guide?.el&&(bar.contains(at)||by('modes').contains(at)))return
+    pressed=at
     // No click follows a swipe or a press of the other button. The next press is a new one.
     if(at===screen){
       window.addEventListener('click',swallow,true)
       for(const event of ['pointerdown','pointercancel'])window.addEventListener(event,spit,true)
     }
     shut(false)
+    pressed=undefined
   }
+  let pressed:Node|undefined
   function shut(back=true){
     if(!over)return
     const {el,from,close}=over
@@ -115,12 +126,38 @@ export function controls(parts:readonly Part[],{small,emptied}:Own){
   now.onclick=()=>chapters()
   by('info').addEventListener('click',()=>shut(false),true)
 
+  // ---- a small menu that stands over its button, or under it at the top of the page
+  // `closed` hears whether the film may go on. Whoever closed the menu with Play has decided that.
+  function drop(menu:HTMLElement,from:HTMLButtonElement,rows:HTMLButtonElement[],first=rows[0],closed=(_:boolean)=>{}){
+    if(over?.el===menu){shut();return}
+    cover(menu,from,()=>{menu.hidden=true;closed(!pressed||!by('play').contains(pressed))})
+    menu.hidden=false
+    const at=from.getBoundingClientRect(),room=theater.getBoundingClientRect(),up=at.top-room.top>room.height/2
+    menu.style.right=Math.max(8,room.right-at.right)+'px'
+    menu.style.top=up?'auto':at.bottom-room.top+8+'px'
+    menu.style.bottom=up?room.bottom-at.top+8+'px':'auto'
+    menu.onkeydown=e=>{
+      const i=rows.indexOf(document.activeElement as HTMLButtonElement),to={ArrowDown:i+1,ArrowUp:i-1,Home:0,End:rows.length-1}[e.key]
+      if(to!==undefined)rows.at(to%rows.length)!.focus()
+      else if(e.key==='Enter'||e.key===' ')rows[i]?.click()
+      else if(e.key==='Escape')shut()
+      else if(e.key==='Tab'){shut();return}
+      else return
+      e.preventDefault();e.stopPropagation()
+    }
+    first.focus({preventScroll:true})
+  }
+
+  // ---- this moment, for somebody else or to keep
+  moment({after:by('info'),theater,screen,film:()=>film,drop,shut,
+    story(t){const list=told();return list[indexAt(list,t)]}})
+
   // ---- the speed
   let speed=1
   const pace=document.createElement('button'),menu=document.createElement('div')
   pace.id='speed';pace.title='Speed (< and >)'
   pace.setAttribute('aria-haspopup','menu');pace.setAttribute('aria-expanded','false')
-  menu.id='speeds';menu.hidden=true
+  menu.id='speeds';menu.className='menu';menu.hidden=true
   menu.setAttribute('role','menu');menu.setAttribute('aria-label','Speed')
   // The pitch stays, so what changes is how long the film takes. That stands beside each.
   menu.innerHTML=speeds.map(s=>`<button role="menuitemradio" tabindex="-1" data-speed="${s}">${rated(s)}<span>${Math.round(length/s/60)} min</span></button>`).join('')
@@ -137,28 +174,10 @@ export function controls(parts:readonly Part[],{small,emptied}:Own){
     for(const b of choices)b.setAttribute('aria-checked',String(Number(b.dataset.speed)===next))
   }
   setSpeed(1)
-  pace.onclick=()=>{
-    if(over?.el===menu){shut();return}
-    cover(menu,pace,()=>{menu.hidden=true})
-    menu.hidden=false
-    const at=pace.getBoundingClientRect(),room=theater.getBoundingClientRect(),up=at.top-room.top>room.height/2
-    menu.style.right=Math.max(8,room.right-at.right)+'px'
-    menu.style.top=up?'auto':at.bottom-room.top+8+'px'
-    menu.style.bottom=up?room.bottom-at.top+8+'px':'auto'
-    choices.find(b=>b.getAttribute('aria-checked')==='true')!.focus({preventScroll:true})
-  }
+  pace.onclick=()=>drop(menu,pace,choices,choices.find(b=>b.getAttribute('aria-checked')==='true'))
   menu.onclick=e=>{
     const chosen=(e.target as Element).closest<HTMLElement>('[data-speed]')
     if(chosen){setSpeed(Number(chosen.dataset.speed));shut()}
-  }
-  menu.onkeydown=e=>{
-    const i=choices.indexOf(document.activeElement as HTMLButtonElement),to={ArrowDown:i+1,ArrowUp:i-1,Home:0,End:choices.length-1}[e.key]
-    if(to!==undefined)choices.at(to%choices.length)!.focus()
-    else if(e.key==='Enter'||e.key===' ')choices[i]?.click()
-    else if(e.key==='Escape')shut()
-    else if(e.key==='Tab'){shut();return}
-    else return
-    e.preventDefault();e.stopPropagation()
   }
 
   // ---- a way back, and on
@@ -237,6 +256,7 @@ export function controls(parts:readonly Part[],{small,emptied}:Own){
         // Once a second, and only what has changed.
         second(t){
           name(t)
+          const list=told();reads(list[indexAt(list,t)])
           // A screen reader says every change of a slider that has the focus. While the film runs
           // it hears of the time once a minute, and at once after every step somebody takes.
           const minute=Math.floor(t/60),playing=page.dataset.state==='playing'

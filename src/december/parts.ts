@@ -22,7 +22,7 @@ interface Ending{ending:number,landing:number,whole:number,station:Record<Statio
 // `lead` is the rewind before the opening, `extra` what follows December in this release.
 export function parts(lead:number,extra:number,{ending,landing,whole,station}:Ending,guests:Guests):Part[]{
   const list:Part[]=[
-    {at:lead+guests.astra,film:'Astra’s film, “The City That Answered”'},
+    {at:lead+guests.astra,film:'Astra’s film, “The City That Answered”',sized:true},
     {at:lead+guests.opus,film:'Claude’s film, “Fourteen Lines”'}
   ]
   if(lead)list.push({at:0,name:'Previously: AATF’s 2025 review'},{at:lead,name:'2026 begins'})

@@ -5,8 +5,9 @@ export {clock,place,recall,remember} from './left.ts'
 export interface Place{at:number,name:string}
 // `film` names a film of its own that begins with a story. `part` is a piece of the film that
 // has a name and no story.
-export interface Story{at:number,title:string,when:string,text:string,film?:string,part?:boolean}
-export interface Part{at:number,name?:string,film?:string}
+export interface Story{at:number,title:string,when:string,text:string,film?:string,part?:boolean,sized?:boolean}
+// `sized`: its lights are measured in dots, so in a larger picture they would come out smaller.
+export interface Part{at:number,name?:string,film?:string,sized?:boolean}
 
 // A link can ask for a hair less than a cut. The picture rounds up there, and so does this.
 const hair=5e-4
@@ -30,10 +31,10 @@ export function stories(reader:HTMLElement|null):Story[]{
 // Puts the film's other pieces among its stories. One that starts with a story belongs to it.
 export function withParts(list:readonly Story[],parts:readonly Part[]):Story[]{
   const all=list.map(s=>({...s}))
-  for(const {at,name='',film} of parts){
+  for(const {at,name='',film,sized} of parts){
     const there=all.find(s=>Math.abs(s.at-at)<=hair)
-    if(!there)all.push({at,title:name||film!,when:'',text:'',film,part:true})
-    else if(film)there.film=film
+    if(!there)all.push({at,title:name||film!,when:'',text:'',film,part:true,...sized&&{sized}})
+    else if(film)Object.assign(there,{film,...sized&&{sized}})
     else if(!there.when)Object.assign(there,{title:name,part:true})
   }
   return all.sort((a,b)=>a.at-b.at)

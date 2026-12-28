@@ -181,21 +181,9 @@ export function guide(host:Host){
   })
 
   // ---- below the list
-  const link=node('button','','Copy link to this moment'),keyboard=node('button','keyboard','Keyboard shortcuts')
-  // The single file has no address that would work for anybody else.
-  if(!/^https?:$/.test(location.protocol)||!navigator.clipboard)link.hidden=true
-  let told=0
-  link.onclick=async()=>{
-    const t=Math.floor(host.time())
-    let says='Link to '+host.clock(t)+' copied'
-    try{await navigator.clipboard.writeText(location.origin+location.pathname+'#t='+t)}catch{says='The browser didn’t allow it'}
-    link.textContent=says
-    clearTimeout(told)
-    told=window.setTimeout(()=>{link.textContent='Copy link to this moment'},2600)
-  }
-  link.setAttribute('aria-live','polite')
+  const keyboard=node('button','keyboard','Keyboard shortcuts')
   keyboard.onclick=()=>keys(el.parentElement!)
-  foot.append(link,keyboard)
+  foot.append(keyboard)
 
   return {
     el,second,
@@ -227,7 +215,7 @@ const all:[string,string[]][]=[
   ['Play from the start',['R']],
   ['Chapters',['C']],
   ['Find a story',['/']],
-  ['Sources',['S']],
+  ['Read the story and its sources',['S']],
   ['Mute',['M']],
   ['Fullscreen',['F']],
 ]

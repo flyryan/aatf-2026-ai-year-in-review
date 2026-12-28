@@ -27,6 +27,11 @@ export interface Remote {
   show():void
   stay(on:boolean):void
   message(text:string):void
+  pause():void
+  play():void
+  // The paused moment once more, in the size of the window or in another. Says whether it was drawn.
+  // Whoever asks for another size asks again without one, and so does the film before it moves.
+  again(w?:number,h?:number):boolean
 }
 export interface Controls {
   second(time:number):void
@@ -373,15 +378,22 @@ export function player(options:Options){
       grab('caption').textContent=cues[idx][1].replaceAll('‑','-')
     }
   }
-  function resize(){
-    if(!film||buffering)return
+  function fitting(){
     const {clientWidth:w,clientHeight:h}=el
     const dpi=Math.min(2,devicePixelRatio,2160/Math.max(w,h),Math.sqrt(2550000/w/h))
     // The canvas is upright or wide just as the page is: the files that come ahead go by the page.
-    const [width,height]=fewer(w,h,dpi)
-    if(starting||el.width!==width||el.height!==height)film.resize(width,height)
+    return fewer(w,h,dpi)
+  }
+  function resize(){
+    if(!film||buffering)return
+    const [width,height]=fitting()
+    if(starting||other||el.width!==width||el.height!==height)film.resize(width,height)
+    other=''
     render()
   }
+  // A picture of the paused moment was drawn in another size (`again`). The film goes on in its own.
+  let other=''
+  function settled(){if(other){other='';film!.resize(...fitting())}}
   function pause(){
     playing=held=false;audio.pause();clearAudio()
     if(back()&&audio.readyState>0&&audio.currentTime)audio.currentTime=0
@@ -392,7 +404,7 @@ export function player(options:Options){
     state()
   }
   function seek(t:number){
-    onceMore()
+    onceMore();settled()
     const atEnd=time===length,was=time
     time=Math.max(0,Math.min(t,length))
     epoch=alive=performance.now();epoch-=time*1000/rate()
@@ -519,7 +531,7 @@ export function player(options:Options){
   let replayAt=options.startAt??0
   function play(fromStart=false,offset=0){
     if(!film||starting||notes.open)return
-    onceMore()
+    onceMore();settled()
     cancelAnimationFrame(frame)
     const launch=poster,was=time
     poster=held=false
@@ -704,7 +716,16 @@ export function player(options:Options){
     time:()=>preview??time,playing:()=>playing,
     // A sound that is loaded afresh goes back to its default.
     speed(rate){audio.defaultPlaybackRate=audio.playbackRate=rate;epoch=performance.now()-time*1000/rate;document.body.dataset.rate=String(rate)},
-    stay(on){staying=on;showControls()}
+    stay(on){staying=on;showControls()},
+    pause(){if(playing)pause()},
+    play(){if(!playing&&!poster&&time<length)play()},
+    again(w,h){
+      if(!film||starting||playing||poster||buffering||preview!==undefined)return false
+      if(!w||!h)settled()
+      else if(other!==w+'x'+h){other=w+'x'+h;film.resize(w,h)}
+      attempt(()=>draw(time))
+      return true
+    }
   })
 
   function jump(offset:number){
