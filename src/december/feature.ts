@@ -93,7 +93,7 @@ export class Insert{
       const r=city.renderer,views=city.views,stock=reel.view(w,h)
       yield 'work'
       yield* compile(r,[...views,stock])
-      yield* inStrips(r,[...painted(city.scene),...reel.prints])
+      yield* inStrips(r,[...painted(city.scene),...reel.prints],late-this.last)
       city.resize(w,h)
       yield* proof(r,views)
     }

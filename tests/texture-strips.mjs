@@ -24,14 +24,14 @@ const texture=()=>{const t=new Texture(new Picture);t.flipY=false;t.needsUpdate=
 test('every row arrives once, a strip a step, and then the texture counts as sent',()=>world(async inStrips=>{
   for(const premultiplied of [false,true]){
     const r=card(),t=texture();t.premultiplyAlpha=premultiplied;let before=0
-    for(const _ of inStrips(r,[t],true)){assert.ok(r.log.length-before<=2);before=r.log.length;await wait()}
+    for(const _ of inStrips(r,[t],Infinity,true)){assert.ok(r.log.length-before<=2);before=r.log.length;await wait()}
     assert.equal(r.log.pop(),'levels');assert.deepEqual(r.log,[[0,200],[200,200],[400,100]])
     r.initTexture(t);assert.equal(r.log.length,3)
   }
 }))
 test('whoever draws it earlier gets all of it from the file, wherever the strips stand',()=>world(async inStrips=>{
   for(let after=1;after<9;after++)for(const leave of [true,false]){
-    const r=card(),t=texture(),steps=inStrips(r,[t],true)
+    const r=card(),t=texture(),steps=inStrips(r,[t],Infinity,true)
     for(let n=0;n<after&&!steps.next().done;n++)await wait()
     const done=r.log.includes('levels');r.initTexture(t);assert.equal(r.log.includes('whole'),!done,'after '+after)
     if(leave)steps.return();else for(const _ of steps)await wait()
@@ -40,11 +40,18 @@ test('whoever draws it earlier gets all of it from the file, wherever the strips
 }))
 test('a card that was lost in between is not taken for one that has the picture',()=>world(async inStrips=>{
   const r=card(),t=texture();let n=0
-  for(const _ of inStrips(r,[t],true)){if(++n===6)r.kept.clear();await wait()}
+  for(const _ of inStrips(r,[t],Infinity,true)){if(++n===6)r.kept.clear();await wait()}
   r.log.length=0;r.initTexture(t);assert.deepEqual(r.log,['whole'])
+}))
+test('with less than ten seconds left after a jump the picture goes whole',()=>world(async inStrips=>{
+  for(const [left,whole] of [[9,true],[11,false]]){
+    const r=card(),t=texture();for(const _ of inStrips(r,[t],left,true))await wait()
+    assert.equal(r.log.includes('whole'),whole)
+  }
 }))
 test('the city in the air and Astra send their pictures so, and the first closes what a jump leaves open',()=>{
   const s=readFileSync('src/riemann/city.ts','utf8')
-  assert.match(readFileSync('src/december/feature.ts','utf8'),/yield\* inStrips\(r,\[\.\.\.painted\(city\.scene\),\.\.\.reel\.prints\]\)/)
-  assert.match(s,/yield\* inStrips\(this\.renderer,this\.textures\)/);assert.match(s,/step\.value==='wait'\)\{this\.construction\.return\(/)
+  assert.match(readFileSync('src/december/feature.ts','utf8'),/yield\* inStrips\(r,\[\.\.\.painted\(city\.scene\),\.\.\.reel\.prints\],late-this\.last\)/)
+  assert.match(readFileSync('src/november/feature.ts','utf8'),/prepareCity\(crossing-elapsed\)/)
+  assert.match(s,/yield\* inStrips\(this\.renderer,this\.textures,left\)/);assert.match(s,/step\.value==='wait'\)\{this\.construction\.return\(/)
 })

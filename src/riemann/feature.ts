@@ -78,7 +78,7 @@ export class Riemann{
       if(painting instanceof HTMLImageElement)await painting.decode().catch(()=>{})
     }
   }
-  prepareCity(){this.city.prepare(true)}
+  prepareCity(left?:number){this.city.prepare(true,left)}
   // From the blackout until the letter is all light, a step a picture.
   prepareLetter(t:number){
     if(t<cuts.black||t>=settled)return false

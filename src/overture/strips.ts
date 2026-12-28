@@ -12,10 +12,13 @@ type Known={__version?:number,__webglTexture?:WebGLTexture}
 // 35 milliseconds for a large one. So it is unpacked beforehand and goes there in strips, one a
 // step. Until the last has arrived Three.js takes the texture for one that is still to be sent:
 // whoever draws it earlier, or leaves in the middle, gets all of it from the file.
-export function* inStrips(r:WebGLRenderer,textures:Iterable<Texture>,cutting=safari):Generator<Step>{
+// They take about three seconds longer that way. With less than this many seconds left after a
+// jump the pictures go whole: a few short stops then, and no long one when the scene begins.
+const enough=10
+export function* inStrips(r:WebGLRenderer,textures:Iterable<Texture>,left=Infinity,apple=safari):Generator<Step>{
   for(const t of textures){
     const file=t.image as HTMLImageElement
-    if(!cutting||!(file instanceof HTMLImageElement)||t.flipY){yield* upload(r,[t]);continue}
+    if(!apple||left<enough||!(file instanceof HTMLImageElement)||t.flipY){yield* upload(r,[t]);continue}
     const now:{whole?:ImageBitmap,strips?:ReturnType<typeof strips>}={};let over=false,failed=false
     try{
       yield* decoded(file)

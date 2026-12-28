@@ -47,7 +47,7 @@ export function bookFeature(canvas:HTMLCanvasElement,a:Art){
       const elapsed=t-at.riemann
       if(!streaming)film.prepareNext(elapsed)
       else if(film.prepareLetter(elapsed))return
-      else if(cityReady&&elapsed>=crossing-lead&&elapsed<crossing)film.prepareCity()
+      else if(cityReady&&elapsed>=crossing-lead&&elapsed<crossing)film.prepareCity(crossing-elapsed)
     },
     dispose(){film.dispose()}
   }
