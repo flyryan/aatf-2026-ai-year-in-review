@@ -42,7 +42,9 @@ export class First{
       const w=sheet(880,120);w.scale(2,2);w.font='600 40px Jet, monospace';w.fillStyle='#fff8e4';w.fillText(command,0,44)
       const words=yield* kit.send(w.canvas,{color:NoColorSpace})
       whole=true
-      return new First(kit,{room,skunky,words},keys,w.measureText(command).width)
+      const first=new First(kit,{room,skunky,words},keys,w.measureText(command).width)
+      yield* first.flat.ready(first)
+      return first
     }finally{if(!whole)for(const t of own)t.dispose()}
   }
   private readonly maps:{room:Texture,skunky:Texture,words:Texture}

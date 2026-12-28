@@ -90,7 +90,9 @@ export class Monitor{
       const long=w.measureText(command).width,start=121-.5*long;w.fillText(command,start,186.35)
       const words=yield* send(w.canvas)
       whole=true
-      return new Monitor(kit,k,{grounds,mills,blades,front:front1,rim,words},own,start,long/command.length)
+      const monitor=new Monitor(kit,k,{grounds,mills,blades,front:front1,rim,words},own,start,long/command.length)
+      yield* monitor.flat.ready(monitor)
+      return monitor
     }finally{if(!whole)for(const t of own)t.dispose()}
   }
   private readonly maps:{grounds:Texture[],mills:Texture[],blades:Texture,front:Texture,rim:Texture,words:Texture}

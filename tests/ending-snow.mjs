@@ -226,7 +226,7 @@ test('both of the first paws are in the picture under every key they strike',asy
     // What the card is given at the moment when it puts the picture together
     let given=[],version=-1
     const render=scene=>{for(const {material:{uniforms:u}} of scene.children)if(u.map?.value.image?.marks){given=[...u.map.value.image.marks];version=u.map.value.version}}
-    const nothing=()=>null,kit={renderer:{getRenderTarget:nothing,setRenderTarget:nothing,setClearColor:nothing,clear:nothing,render},
+    const nothing=()=>null,kit={renderer:{getRenderTarget:nothing,setRenderTarget:nothing,setClearColor:nothing,clear:nothing,render,compile:nothing,capabilities:{getMaxAnisotropy:nothing},info:{programs:[]}},
       *texture(){return new Texture()},*send(){return new Texture()},picture:async()=>({width:1300,height:731})}
     const making=First.make(kit);let step=making.next()
     while(!step.done){await new Promise(go=>setTimeout(go,1));step=making.next()}
