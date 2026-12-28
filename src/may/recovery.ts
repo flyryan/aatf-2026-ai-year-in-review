@@ -1,7 +1,7 @@
 import {type C,ease,mix,oval,spot,tint} from '../overture/paint.ts'
 import {airborne} from '../april/butterfly.ts'
 import {rig} from '../april/glassMotion.ts'
-import {deskFrame,dispatch,departure} from './dispatch.ts'
+import {deskFrame,leaving,departure} from './dispatch.ts'
 import {bootFrame} from './boot.ts'
 import {winter} from './winter.ts'
 import {passingPier} from './pan.ts'
@@ -44,7 +44,9 @@ export function bridge(c:C,w:number,h:number,t:number,a:Art){
   const age=t-may.winter
   const view=bootFrame(w,h,age)
   const q=(t-roomEnters)/sweep
-  const start=()=>dispatch(c,w,h,t-may.wire,false,a,true)
+  const clear=ease(from,roomEnters,t)
+  let shade=()=>{}
+  const start=()=>{shade=leaving(c,w,h,t-may.wire,a,1-clear)}
   const end=()=>{
     winter(c,w,h,age,false,a)
     c.save()
@@ -67,7 +69,8 @@ export function bridge(c:C,w:number,h:number,t:number,a:Art){
   passingPier(c,w,h,q,start,end)
   const pose=wingAt(w,h,t)
   const passage=rig(pose)
-  c.save();c.globalAlpha=mix(.72,1,sw)
+  // It comes solid out of the dimmed plant. The dark is off it before the next room is seen.
+  c.save();c.globalAlpha=mix(mix(1,.72,clear),1,sw)
   if(sw>0){
     c.save();c.globalCompositeOperation='screen'
     c.globalAlpha=sw*.59
@@ -75,4 +78,5 @@ export function bridge(c:C,w:number,h:number,t:number,a:Art){
   }
   airborne(c,a.specimen,passage,6.05,undefined,.14+sw*.65)
   c.restore()
+  if(clear<1)shade()
 }

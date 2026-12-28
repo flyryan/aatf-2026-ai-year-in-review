@@ -98,7 +98,10 @@ export function roll(c:C,t:number){
   const sheet=(x:number,y:number,k:number)=>
     'M'+x+' '+y+'l132 -22.7 '+(dx*k)+' '+(dy*k)+' -132 22.7 Z'
   if(leaves>0){
+    // Its shadow grows with the first fold.
+    c.save();c.globalAlpha*=ease(0,1,leaves)
     spot(c,681,494,163,52,'#281109f0','#28130985','#210f0c00')
+    c.restore()
     paint(c,sheet(x0+2,y0+3,Math.min(1,leaves)),'#281008b5')
     for(let i=0;i<Math.ceil(leaves);i++){
       const at=Math.min(leaves,i+1)

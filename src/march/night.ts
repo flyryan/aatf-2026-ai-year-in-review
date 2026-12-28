@@ -67,8 +67,11 @@ export function drawNight(c:C,w:number,h:number,s:number,low:boolean,p:Paints,wi
   roomPlate(c,window,v,81.5)
   dawn(c,t)
   if(v.top<0){
+    // The frame of an iPad crosses this edge while the camera moves back.
+    c.save();c.globalAlpha*=Math.min(1,-v.top/40)
     c.fillStyle=tint(c,0,Math.min(-58,v.top*.25),0,64,'#0a1a2a','#0a1a2a00')
     c.fillRect(0,v.top-1,1000,65-v.top)
+    c.restore()
   }
   monitor(c,crt,t)
   if(t<-.2){
