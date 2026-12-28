@@ -1,6 +1,7 @@
 import * as T from 'three'
 import {type C,type as text,TAU,tint,sheet,oval,ease} from '../overture/paint.ts'
-import {compile,proof,upload,type Step} from '../overture/shaders.ts'
+import {compile,proof,type Step} from '../overture/shaders.ts'
+import {inStrips} from '../overture/strips.ts'
 import {again,emptied,graphics} from '../overture/kept.ts'
 import {type View,view,line,vignette} from './light.ts'
 import {type Art} from './art.ts'
@@ -122,7 +123,7 @@ export class Airborne{
   }
   *upload():Generator<Step>{
     yield 'work'
-    yield* upload(this.renderer,this.textures)
+    yield* inStrips(this.renderer,this.textures)
   }
   // The city, its reflection, its shadow, its depth, the clouds in it and the
   // open shutter each have shaders of their own.
@@ -260,8 +261,8 @@ export class Crossing{
       // What the card is given costs nothing here and holds up the page later:
       // one piece a frame, whatever the clock says.
       if(inSteps&&(step.value||performance.now()>=until))return
-      // Only the shaders are left. A frame that is due now waits for them itself.
-      if(step.value==='wait')break
+      // Only shaders or pictures are left. A frame that is due now waits for them itself.
+      if(step.value==='wait'){this.construction.return(undefined);break}
     }
     this.construction=undefined
   }
