@@ -167,6 +167,7 @@ export class LightCard{
   private round!:WebGLVertexArrayObject
   private turns!:WebGLBuffer
   private readonly numbers=new Float32Array(6*shaftCount)
+  private begun?:Program[]
   private all!:WebGLVertexArrayObject
   private few!:WebGLVertexArrayObject
   private none!:WebGLVertexArrayObject
@@ -179,6 +180,8 @@ export class LightCard{
   private widths!:WebGLTexture
   private into:Record<'sums'|'grid'|'held',WebGLFramebuffer|null>={sums:null,grid:null,held:null}
   ready=false
+  // The shafts can be drawn. They need much less than the lights, and nothing of the stars.
+  lit=false
   // Whoever needs the picture now doesn't wait for the shaders to be ready by themselves.
   hurry=false
   static make(){
@@ -189,18 +192,49 @@ export class LightCard{
   }
   private constructor(gl:WebGL2RenderingContext){this.gl=gl;this.canvas=gl.canvas as HTMLCanvasElement}
   get lost(){return cardless()||this.gl.isContextLost()}
-  // A pause wherever the browser or the card has something to do.
-  *build({xyz,seed,heat,order}:Stars):Generator<void>{
-    const {gl}=this,later=gl.getExtension('KHR_parallel_shader_compile'),made:Program[]=[]
-    for(const [vertex,fragment] of [[scatterVertex,scatterFragment],[flat_,squares],[flat_,strips],[flat_,print],[shineVertex,shineFragment],[shaftVertex,shaftFragment]]){
+  private compile(pairs:string[][]){
+    const {gl}=this
+    return pairs.map(([vertex,fragment]):Program=>{
       const program=gl.createProgram()
       for(const [kind,text] of [[gl.VERTEX_SHADER,vertex],[gl.FRAGMENT_SHADER,fragment]] as const){
         const s=gl.createShader(kind)!;gl.shaderSource(s,text);gl.compileShader(s);gl.attachShader(program,s)
       }
       gl.bindAttribLocation(program,0,'at');gl.bindAttribLocation(program,1,'own');gl.linkProgram(program)
       const known=new Map<string,WebGLUniformLocation|null>()
-      made.push({program,at:name=>{if(!known.has(name))known.set(name,gl.getUniformLocation(program,name));return known.get(name)!}})
+      return {program,at:name=>{if(!known.has(name))known.set(name,gl.getUniformLocation(program,name));return known.get(name)!}}
+    })
+  }
+  // Waits for them, and says whether they can be used.
+  private *linked(made:Program[]):Generator<void,boolean>{
+    const {gl}=this,later=gl.getExtension('KHR_parallel_shader_compile')
+    for(const {program} of made){
+      while(later&&!this.hurry&&!gl.isContextLost()&&!gl.getProgramParameter(program,later.COMPLETION_STATUS_KHR))yield
+      if(!gl.getProgramParameter(program,gl.LINK_STATUS)){
+        if(!gl.isContextLost())console.warn('Drawing the lights without the card',gl.getProgramInfoLog(program))
+        return false
+      }
     }
+    return true
+  }
+  private begin(){return this.begun??=this.compile([[shaftVertex,shaftFragment]])}
+  // The shafts alone, for whoever comes when the lights are over.
+  *open():Generator<void>{
+    const {gl}=this,made=this.begin()
+    if(!this.round){
+      this.round=gl.createVertexArray()!;this.turns=gl.createBuffer()!
+      gl.bindVertexArray(this.round);gl.bindBuffer(gl.ARRAY_BUFFER,this.turns);gl.bufferData(gl.ARRAY_BUFFER,this.numbers,gl.DYNAMIC_DRAW)
+      for(const k of [0,1]){gl.enableVertexAttribArray(k);gl.vertexAttribPointer(k,k?2:4,gl.FLOAT,false,24,16*k);gl.vertexAttribDivisor(k,1)}
+      gl.bindVertexArray(null)
+    }
+    yield
+    if(!(yield* this.linked(made)))return
+    this.shaft=made[0];this.lit=true
+  }
+  // A pause wherever the browser or the card has something to do.
+  *build({xyz,seed,heat,order}:Stars):Generator<void>{
+    const {gl}=this
+    const made=this.compile([[scatterVertex,scatterFragment],[flat_,squares],[flat_,strips],[flat_,print],[shineVertex,shineFragment]])
+    this.begin()
     yield
     const list=(from:(i:number)=>boolean)=>{
       const few:number[]=[]
@@ -225,10 +259,6 @@ export class LightCard{
     const shine=list(i=>seed[i]>.9948);this.shining=shine.length
     this.all=give(lay(fileCount,k=>k),0);yield
     this.few=give(lay(shine.length,k=>shine[k]),1);this.none=gl.createVertexArray()!
-    this.round=gl.createVertexArray()!;this.turns=gl.createBuffer()!
-    gl.bindVertexArray(this.round);gl.bindBuffer(gl.ARRAY_BUFFER,this.turns);gl.bufferData(gl.ARRAY_BUFFER,this.numbers,gl.DYNAMIC_DRAW)
-    for(const k of [0,1]){gl.enableVertexAttribArray(k);gl.vertexAttribPointer(k,k?2:4,gl.FLOAT,false,24,16*k);gl.vertexAttribDivisor(k,1)}
-    gl.bindVertexArray(null)
     const both=sheet(512,256);both.drawImage(lamp('cyan'),0,0);both.drawImage(lamp('gold'),256,0)
     const picture=(c:C)=>{
       const t=gl.createTexture()!;gl.bindTexture(gl.TEXTURE_2D,t)
@@ -242,14 +272,9 @@ export class LightCard{
     gl.texImage2D(gl.TEXTURE_2D,0,gl.R16F,heights,1,0,gl.RED,gl.FLOAT,widths())
     for(const [k,v] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v)
     yield
-    for(const {program} of made){
-      while(later&&!this.hurry&&!gl.isContextLost()&&!gl.getProgramParameter(program,later.COMPLETION_STATUS_KHR))yield
-      if(!gl.getProgramParameter(program,gl.LINK_STATUS)){
-        if(!gl.isContextLost())console.warn('Drawing the lights without the card',gl.getProgramInfoLog(program))
-        return
-      }
-    }
-    [this.scatter,this.squares,this.strips,this.print,this.shine,this.shaft]=made
+    if(!(yield* this.linked(made)))return
+    [this.scatter,this.squares,this.strips,this.print,this.shine]=made
+    yield* this.open()
     this.ready=true
   }
   private resize(w:number,h:number){

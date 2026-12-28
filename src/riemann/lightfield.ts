@@ -90,9 +90,11 @@ export class Lights{
   // By the graphics card where it can, otherwise by the code below.
   private card?:LightCard|null
   private building?:Generator<void>
+  // The card is there for the shafts alone.
+  private opening?:Generator<void>
   private imprint?:Impression
   constructor(){emptied(me=>me.clear(),this)}
-  private clear(){this.card?.dispose();this.card=this.building=this.sheets=this.dots=undefined}
+  private clear(){this.card?.dispose();this.card=this.building=this.opening=this.sheets=this.dots=undefined}
   trace(){return this.stars??=lattice()}
   lettering(){return this.imprint??=impression(this.trace())}
   // Right after a stop the browser may refuse. The code below draws until it doesn't.
@@ -130,11 +132,21 @@ export class Lights{
   }
   dispose(){this.clear();this.stars=this.swing=this.imprint=undefined}
   // The shafts of the rose window, by the same card. They stay until the window is passed, which
-  // is after the lights.
+  // is after the lights. Whoever jumps there, or is there when the graphics stop, sees them drawn
+  // one by one, the same to the eye, until the card has what they need. That is one step a picture.
   shafts(c:C,v:View,x:number,y:number,r:number,t:number,brightness:number,tilt:number){
     if(brightness<.001)return
-    if(this.card?.ready&&!this.card.lost)this.card.shafts(c,plane(v),v,x,y,r,t,brightness,tilt)
-    else shafts(c,x,y,r,t,brightness,tilt)
+    if(this.card?.lit&&!this.card.lost){this.card.shafts(c,plane(v),v,x,y,r,t,brightness,tilt);return}
+    shafts(c,x,y,r,t,brightness,tilt)
+    if(t<=98.17)return
+    if(this.card===undefined){this.ask();if(this.card)this.opening=(this.card as LightCard).open()}
+    else this.opening?.next()
+  }
+  // Without the window in sight nobody needs a card that is there for the shafts alone. One that
+  // has the lights as well stays with the scene, for whoever goes back.
+  rest(){
+    if(!this.opening||this.building)return
+    this.card?.dispose();this.card=this.opening=undefined
   }
   draw(c:C,v:View,t:number,cam:Aisle){
     if(t<=72.22||t>98.17)return

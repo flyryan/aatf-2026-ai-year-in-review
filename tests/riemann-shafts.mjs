@@ -20,7 +20,7 @@ function card(){
   const drawn=[],sent=[],canvas={width:300,height:150}
   const gl=new Proxy({canvas,isContextLost:()=>false,drawArraysInstanced:(...a)=>drawn.push(a),bufferSubData:(_,__,numbers)=>sent.push([...numbers])},{get:(o,k)=>k in o?o[k]:typeof k==='string'&&/^[A-Z]/.test(k)?k:()=>({})})
   const own=new LightCard(gl)
-  own.shaft={program:{},at:name=>name};own.turns=own.round={};own.ready=true
+  own.shaft={program:{},at:name=>name};own.turns=own.round={};own.lit=true
   return {own,drawn,sent,canvas}
 }
 const moment=[700,450,6000,104.4,.73,.1]
@@ -57,6 +57,34 @@ test('Without one, or after it was lost, they are drawn one by one, and nothing 
   lights.card=own;own.gl.isContextLost=()=>true;lights.shafts(c,v,...moment)
   assert.equal(each().length,2*shaftCount)
   lights.shafts(c,v,700,450,6000,104.4,0,.1);assert.equal(c.log.length,0)
+})
+
+test('Whoever comes when the lights are over gets the card for the shafts alone, one step a picture, and gives it back',()=>{
+  const {make}=LightCard,log=[],v=view(1280,720)
+  let refuse=false,made=0
+  LightCard.make=()=>{
+    if(refuse)return
+    const {own}=card();made++;own.lit=false
+    own.build=()=>assert.fail('nobody needs the lights any more')
+    own.open=function*(){log.push('compile');yield;log.push('wait');yield;log.push('there');own.lit=true}
+    own.dispose=()=>log.push('given back')
+    return own
+  }
+  try{
+    const lights=new Lights(),picture=t=>{const c=screen();lights.shafts(c,v,700,450,6000,t,.73,.1);return c.log.length>1?'one by one':'at once'}
+    // While the lights are there, they see to the card themselves.
+    assert.equal(picture(90),'one by one');assert.equal(made,0)
+    assert.deepEqual([100,100.1,100.2,100.3,100.4,100.5].map(picture),[...Array(4).fill('one by one'),'at once','at once'])
+    assert.deepEqual([made,log.splice(0)],[1,['compile','wait','there']])
+    lights.rest();lights.rest();assert.deepEqual(log.splice(0),['given back'])
+    assert.equal(picture(101),'one by one');assert.equal(made,2)
+    // One that has the lights as well stays with the scene.
+    lights.building=(function*(){})();lights.rest();assert.deepEqual(log.splice(0),[])
+    // A refusal is final until kept.ts says otherwise.
+    const none=new Lights();refuse=true
+    for(const t of [100,100.1,100.2])none.shafts(screen(),v,700,450,6000,t,.73,.1)
+    assert.equal(none.card,null);none.rest()
+  }finally{LightCard.make=make}
 })
 
 test('The city makes its canvas and its layers before it is seen, one a picture, and again on a turned device',()=>{
