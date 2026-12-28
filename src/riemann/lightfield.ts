@@ -5,7 +5,7 @@ import {impression,impressing,rosettePan,type Impression} from './inscription.ts
 import {type Stars,lattice,tracing,fileCount,windowRadius} from './tracery.ts'
 import {finish} from '../overture/steps.ts'
 import {again,emptied} from '../overture/kept.ts'
-import {LightCard,most,plenty,reach,square} from './lightcard.ts'
+import {LightCard,type Moment,most,plenty,reach,square} from './lightcard.ts'
 import {shafts} from './shafts.ts'
 
 export function aisle(v:View,t:number){
@@ -82,6 +82,19 @@ function plane(v:View){
   const q=Math.min(Math.max(.82,v.q),1600/Math.max(v.w,v.h),960/Math.min(v.w,v.h))
   return {q,w:Math.round(v.w*q),h:Math.round(v.h*q)}
 }
+const arriving=(t:number)=>windowed(t,72.22,73.1,97.63,98.17)
+function moment(t:number):Moment{
+  return {...waves(t),marked:pulse(t,89.54,.49),exposure:.87+.24*ease(77,81,t),beat:t*4.32%TAU,strong:arriving(t)*sat((t-72.16)*.51)}
+}
+// The glow of the lights: each sheet smaller, and so softer, than the one before.
+function spread(full:C,half:C,small:C,mist:C){
+  const {width:w,height:h}=full.canvas
+  half.drawImage(full.canvas,0,0,w>>1,h>>1)
+  small.drawImage(half.canvas,0,0,w>>2,h>>2)
+  mist.drawImage(small.canvas,0,0,w>>4,h>>4)
+}
+// How long before the first light the sheets are laid out: a second is plenty for its few steps.
+const ahead=1,early=12
 export class Lights{
   private stars?:Stars
   private swing?:Float64Array
@@ -93,8 +106,10 @@ export class Lights{
   // The card is there for the shafts alone.
   private opening?:Generator<void>
   private imprint?:Impression
+  private getting?:Generator<void>
+  private trying?:{w:number,h:number,steps:Generator<void>}
   constructor(){emptied(me=>me.clear(),this)}
-  private clear(){this.card?.dispose();this.card=this.building=this.opening=this.sheets=this.dots=undefined}
+  private clear(){this.card?.dispose();this.card=this.building=this.opening=this.sheets=this.dots=this.getting=this.trying=undefined}
   trace(){return this.stars??=lattice()}
   lettering(){return this.imprint??=impression(this.trace())}
   // Right after a stop the browser may refuse. The code below draws until it doesn't.
@@ -110,7 +125,7 @@ export class Lights{
   }
   // For a film that plays another scene meanwhile. A jump in the middle has all of it at once,
   // and that stays.
-  *steps(){
+  *steps():Generator<void>{
     if(!this.stars){const stars=yield* tracing();this.stars??=stars;yield}
     if(!this.imprint){const imprint=yield* impressing(this.trace());this.imprint??=imprint;yield}
     if(this.card===undefined){this.ask();yield}
@@ -148,25 +163,39 @@ export class Lights{
     if(!this.opening||this.building)return
     this.card?.dispose();this.card=this.opening=undefined
   }
+  // The sheets and every program of the card once before the first light, a step a picture. In
+  // one go, with the first light, an iPad stood still for three pictures.
+  // Whoever has jumped into the scene comes without what was prepared before it, and gets that first.
+  rehearse(v:View,t:number){
+    if(t<=72.22-early||t>72.22)return
+    if(!this.imprint||!(this.card?.ready||this.card===null&&this.swing)){(this.getting??=this.steps()).next();return}
+    if(t<=72.22-ahead||!this.card||this.card.lost)return
+    const {w,h}=plane(v)
+    if(this.trying?.w!==w||this.trying.h!==h)this.trying={w,h,steps:this.trial(v,this.card)}
+    this.trying.steps.next()
+  }
+  private *trial(v:View,card:LightCard):Generator<void>{
+    const {full,half,small,mist}=this.room(v),t=73.1
+    yield
+    yield* card.passes(full,full,v,plane(v).q,aisle(v,t),moment(t))
+    yield
+    spread(full,half,small,mist)
+  }
+  private room(v:View){
+    const {w,h}=plane(v)
+    return this.sheets?.w===w&&this.sheets?.h===h?this.sheets:this.sheets=sheets(w,h)
+  }
   draw(c:C,v:View,t:number,cam:Aisle){
     if(t<=72.22||t>98.17)return
     this.prepare()
-    const {reveal,outbound,inbound}=waves(t)
-    const {q,w,h}=plane(v)
-    const {full,half,small,mist}=this.sheets?.w===w&&this.sheets?.h===h?this.sheets:this.sheets=sheets(w,h)
-    const exposure=.87+.24*ease(77,81,t)
-    const arrival=windowed(t,72.22,73.1,97.63,98.17)
-    if(arrival===0)return
-    const marked=pulse(t,89.54,.49)
-    const amp=sat((t-72.16)*.51)
-    if(this.card?.ready&&!this.card.lost)this.card.draw(c,full,v,q,cam,{reveal,outbound,inbound,marked,exposure,beat:t*4.32%TAU,strong:arrival*amp})
-    else this.scatter(c,full,v,t,cam,{q,exposure,marked,strong:arrival*amp})
-    half.drawImage(full.canvas,0,0,w>>1,h>>1)
-    small.drawImage(half.canvas,0,0,w>>2,h>>2)
-    mist.drawImage(small.canvas,0,0,w>>4,h>>4)
+    const {q}=plane(v),{full,half,small,mist}=this.room(v),m=moment(t),{exposure,marked}=m
+    if(arriving(t)===0)return
+    if(this.card?.ready&&!this.card.lost)this.card.draw(c,full,v,q,cam,m)
+    else this.scatter(c,full,v,t,cam,{q,exposure,marked,strong:m.strong})
+    spread(full,half,small,mist)
     c.save()
     c.globalCompositeOperation='screen'
-    dissolve(c,arrival,()=>{
+    dissolve(c,arriving(t),()=>{
       c.drawImage(mist.canvas,0,0,v.w,v.h)
       c.drawImage(small.canvas,0,0,v.w,v.h)
       c.drawImage(half.canvas,0,0,v.w,v.h)
