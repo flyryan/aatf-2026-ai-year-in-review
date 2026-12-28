@@ -422,7 +422,7 @@ test('when the browser loses its graphics, a paused picture comes back by itself
   const heard={},page={width:1600,height:900,hidden:false,getContext:()=>new Proxy({},{get:(o,k)=>()=>{},set:()=>true})}
   const {make}=await load('/src/ending/landing/index.ts'),{Supply}=await load('/src/ending/landing/supply.ts')
   const was=globalThis.document;globalThis.document={createElement:()=>({getContext(){},addEventListener(what,f){(heard[what]??=[]).push(f)}})}
-  const f=make({canvas:page});globalThis.document=was
+  const f=make({canvas:page})
   const drawn=[],built=[],tell=what=>{for(const f of heard[what])f({preventDefault(){}})},pause=ms=>new Promise(go=>setTimeout(go,ms))
   // However slow the machine is: it waits for what should happen, and gives up after so many turns.
   const until=async there=>{for(let n=0;!there()&&n<5000;n++)await pause(1)}
@@ -443,6 +443,7 @@ test('when the browser loses its graphics, a paused picture comes back by itself
   f.frameAt(33,false);assert.equal(drawn.at(-1),33)
   // Nobody needs it any more.
   tell('webglcontextlost');tell('webglcontextrestored');f.glass=undefined;f.dispose();const n=drawn.length;await pause(100);assert.equal(drawn.length,n)
+  globalThis.document=was
 })
 
 test('he watches the last and largest burst with open eyes',async()=>{

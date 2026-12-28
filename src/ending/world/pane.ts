@@ -13,6 +13,8 @@ export interface PaneOptions{
   w?:number,h?:number,depth?:number
   // Only what is painted hides what is behind it. The rest is clear glass.
   clear?:boolean
+  // It comes and goes before our eyes: with only a part of `show` one sees through it.
+  fades?:boolean
   // The picture holds display values, as kit.film() does.
   raw?:boolean
   // 'rods' stand on the floor behind the glass, 'none' lets it hang.
@@ -225,11 +227,11 @@ export function pane(kit:Kit,o:PaneOptions):Pane{
   const glass=new Mesh(slab(W,H,d),new ShaderMaterial({
     uniforms:{...lighting(kit.lights,kit.air),map:{value:map},size:{value:new Vector3(W,H,d)},pic:{value:[w,h]},raw:{value:o.raw?1:0},clear1:{value:o.clear?1:0},state,painted,self},
     vertexShader:glassVertex,fragmentShader:glassFragment,transparent:!!o.clear,
-    ...(o.clear?{blending:CustomBlending,blendEquation:AddEquation,blendSrc:OneFactor,blendDst:OneMinusSrcAlphaFactor}:{blending:NoBlending})
+    blending:o.clear?CustomBlending:NoBlending,blendEquation:AddEquation,blendSrc:OneFactor,blendDst:OneMinusSrcAlphaFactor
   }))
   root.add(glass)
-  // Only clear glass lets the hall behind it be seen while it comes.
-  const coming=o.clear?arrival(glass,'state.w','uniform vec4 state;','',30):undefined
+  // Only clear glass, or one that fades, lets the hall behind it be seen while it comes.
+  const coming=o.clear||o.fades?arrival(glass,'state.w','uniform vec4 state;','',30):undefined
   if(coming)root.add(coming.twin)
   let stand:Mesh|undefined
   if((o.stand??'rods')==='rods'){stand=new Mesh(rods(W,H,d,o.height??1.55),brass(kit));root.add(stand)}
@@ -243,6 +245,11 @@ export function pane(kit:Kit,o:PaneOptions):Pane{
       if(s.painted!==undefined)painted.value=s.painted
       panel.power=v[0]*v[3]*Math.min(1,painted.value)
       root.visible=v[3]>.002;coming?.set(v[3])
+      // All there, a fading one is as solid as every other.
+      if(o.fades&&!o.clear){
+        const all=v[3]>=.999;glass.material.transparent=!all;glass.material.blending=all?NoBlending:CustomBlending
+        if(stand)stand.visible=v[3]>.5
+      }
     },
     picture(p){if(own)map.dispose();map=textured(p);glass.material.uniforms.map.value=panel.picture=map},
     dispose(){
