@@ -169,7 +169,7 @@ class Pool implements Station{
     for(let i=0;i<=last;i++){
       const [w,h,height]=size(i),picture=yield* kit.send(pictures[i])
       this.sent.push(picture)
-      const p=pane(kit,{picture,w,h,height})
+      const p=pane(kit,{picture,w,h,height,fades:true})
       const d=drip(w,h,i);d.position.z=.032
       const name=label(kit,{text:i===last?['Study clip, {2:08 AM}:','up on the wrong side']:'Study clip',size:.15});name.root.position.set(-w/2+.02,h/2+.18+(i===last?.186:0),.03)
       p.root.add(d,name.root);p.root.rotation.order='YXZ'
@@ -300,16 +300,19 @@ class Pool implements Station{
     this.prints.forEach(({pane:p,drip:d,name},i)=>{
       const [x,z,turn]=(phone?tall:wide)[i],[,tallness,height]=size(i)
       // The last of the turning water brings them up, and they come to rest facing us.
-      const e=t-beats.prints[i]+.42,up=1-(1-sat(e/1.7))**3,show=e>0&&(i===last||t<3.4)
+      const e=t-beats.prints[i]+.42,up=1-(1-sat(e/1.7))**3
+      // The hollow water doesn't hide where they come from, and upright the two small ones are still
+      // in the picture when they go: so they appear in it and fade.
+      const stays=i===last?1:1-smooth(3.1,3.4,t),share=smooth(0,.25,e)*stays,show=share>0
       p.root.position.set(x,height-(tallness+.9)*(1-up)+.012*Math.sin(t*1.1+i*2)*sat(e-1),z)
       // Seen from above they lean back a little, so that one can tell what is on them.
       p.root.rotation.set(-.5*(1-smooth(1.2,2.8,t))+.13*(1-up),turn-1.1*(1-up),.010*Math.sin(t*.8+i)*sat(e))
       p.root.scale.setScalar(phone&&i<last?.8:1)
       const dim=1-.7*smooth(8.4,9.6,t)
-      p.set({lit:(.3+.75*smooth(.1,1.1,e))*dim,edge:.5*smooth(0,.8,e),show:show?1:0})
+      p.set({lit:(.3+.75*smooth(.1,1.1,e))*dim,edge:.5*smooth(0,.8,e),show:share})
       const seen=smooth(.7,.95,e)
-      name.set(show&&seen>0?1:0,seen*dim);name.root.visible=seen>0
-      d.visible=show;d.material.uniforms.t.value=Math.max(0,e-.25)
+      name.set(show&&seen>0?1:0,seen*dim*stays);name.root.visible=seen>0
+      d.visible=share>.5;d.material.uniforms.t.value=Math.max(0,e-.25)
     })
     this.kit.mirror.wanted=true
     this.group.updateWorldMatrix(true,false)

@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {Texture} from 'three'
+import {Texture,NoBlending,CustomBlending} from 'three'
 import {pane} from '../src/ending/world/pane.ts'
 import {arrival} from '../src/ending/world/arrive.ts'
 import {opened,filled} from '../src/ending/pool/whirl.ts'
@@ -59,4 +59,20 @@ test('the sparks of a sign light up instead of standing there',()=>{
   const s=readFileSync(new URL('../src/ending/year/letters.ts',import.meta.url),'utf8')
   const fade=s.indexOf('show*=smoothstep(0.,.12,come);'),colour=s.indexOf('c=ink*ink*show')
   assert.ok(fade>0&&fade<colour)
+})
+// 34:33 and 34:36 of the film: a print stood before the bright middle of the whirlpool at once,
+// and upright the two small ones went at once.
+test('a pane that fades is seen through on its way, and solid as ever when it is there',()=>{
+  const p=pane(kit(),{picture:new Texture,fades:true,w:2,h:1}),same=pane(kit(),{picture:new Texture,w:2,h:1}),[glass,twin]=p.root.children,stand=p.root.children.at(-1),plain=same.root.children[0].material
+  for(const show of [.1,.6,1,.4,1]){
+    p.set({show});both(glass,twin,show,'print')
+    const m=glass.material,all=show===1;assert.equal(m.transparent,!all);assert.equal(m.blending,all?NoBlending:CustomBlending);assert.equal(stand.visible,show>.5)
+    if(all)for(const k of ['transparent','blending','depthWrite','depthTest','premultipliedAlpha','fragmentShader'])assert.equal(m[k],plain[k],k)
+    if(all)assert.equal(glass.renderOrder,same.root.children[0].renderOrder)
+  }
+  assert.equal(glass.material.uniforms.clear1.value,0)
+})
+test('the prints in the pool come and go in steps',()=>{
+  const s=readFileSync(new URL('../src/ending/pool/index.ts',import.meta.url),'utf8')
+  assert.match(s,/fades:true/);assert.match(s,/share=smooth\(0,\.25,e\)\*stays/);assert.match(s,/show:share\}/);assert.doesNotMatch(s,/show:show\?1:0/)
 })
