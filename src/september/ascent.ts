@@ -5,6 +5,9 @@ import {chamber} from './chamber.ts'
 // One unit is the radius of the pool Skunky is leaning over. The camera
 // starts under its centre and finishes looking across it from the gallery.
 export const surfaceTime=30.68,settled=33.31
+// The painting takes over from the room in space at the end. Beside the painted stage the
+// room has bays and a rib of its own, which turn into the painting while the camera stops.
+export const homing=[32.8,33.29] as const
 export const reach=3.42
 const root=Math.sqrt(reach*reach-1)
 export const lens=278*root,level=(36/278)*root,horizon=468-36*reach

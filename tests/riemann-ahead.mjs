@@ -26,7 +26,8 @@ test('The Riemann city hands over the shaders of all its passes, one a step',()=
   assert.equal(solid.parent,world)
 })
 
-test('The graphics card gets one piece of work a frame, the arithmetic as much as fits',()=>{
+test('The graphics card gets one piece of work a frame, the arithmetic as much as fits',t=>{
+  t.mock.method(performance,'now',()=>0)
   const c=new Crossing({}),log=[]
   c.plates={};c.construction=(function*(){for(let i=0;i<3;i++){log.push('spans');yield}for(let i=0;i<3;i++){log.push('card');yield 'work'}})()
   const frames=[]
@@ -34,7 +35,8 @@ test('The graphics card gets one piece of work a frame, the arithmetic as much a
   assert.deepEqual(frames,[['spans','spans','spans','card'],['card'],['card'],[]])
 })
 
-test('While a shader is compiling the city takes one look a frame, and a jump does not wait for it',()=>{
+test('While a shader is compiling the city takes one look a frame, and a jump does not wait for it',t=>{
+  t.mock.method(performance,'now',()=>0)
   const making=()=>{
     const c=new Crossing({});let looks=0
     c.plates={};c.construction=(function*(){yield;for(;;){looks++;yield 'wait'}})()

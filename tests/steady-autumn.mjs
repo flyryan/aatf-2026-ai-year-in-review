@@ -151,3 +151,48 @@ test('the wall of the tavern stays beside the table while any of it is in the pi
   for(const [w,h] of [[1920,1080],[1376,970]])for(let t=9;t<12.4;t+=1/60)
     assert.equal(drawn(()=>tavern.draw(pen(w,h),{w,h,portrait:false},t,art)).filter(m=>m.picture===snug).length,2,w+' at '+t.toFixed(3))
 })
+test('the night over the dome comes and goes gently, sideways on a tablet',async()=>{
+  const {reservoir}=await import('../src/september/reservoir.ts')
+  const world={pool:()=>({}),flow:()=>({})},glow=new Proxy({},{get:()=>()=>({})})
+  // The room begins at 33.31, after a picture without this shade.
+  let was=0,most=0,least=1
+  for(let t=33.31;t<42;t+=1/60){
+    const now=drawn(()=>reservoir(pen(1376,970),1376,970,t,any,world,glow)).filter(m=>m.color==='#071925'&&m.soft).reduce((n,m)=>n+m.alpha,0)
+    assert.ok(Math.abs(now-was)<.12,t.toFixed(3)+': '+was+' > '+now)
+    was=now;most=Math.max(most,now);least=Math.min(least,now)
+  }
+  assert.ok(most===1&&least===0)
+})
+test('the file for the Council comes softly where all of its way is in the picture',async()=>{
+  const {hearings}=await import('../src/september/records.ts')
+  assert.ok(steady('#f1d4a1',152.6,154,.5,t=>hearings(pen(390,844),390,844,t,any))===2)
+})
+test('the room over the water ends as the painting that takes over from it',async()=>{
+  const {CanvasAtrium}=await import('../src/september/canvas-atrium.ts')
+  const {ascent,settled}=await import('../src/september/ascent.ts'),{chamber}=await import('../src/september/chamber.ts')
+  const was=globalThis.document;let last
+  // A painting whose red tells the column and whose green tells the row.
+  const context=canvas=>({canvas,drawImage(){},createImageData:(w,h)=>({width:w,height:h,data:new Uint8ClampedArray(4*w*h)}),putImageData(q){last=q},
+    getImageData(_x,_y,w,h){const data=new Uint8ClampedArray(4*w*h);for(let i=0;i<w*h;i++){data[4*i]=(i%w)*255/w;data[4*i+1]=Math.floor(i/w)*255/h}return {data}}})
+  globalThis.document={createElement:()=>{const canvas={width:1,height:1};const c=context(canvas);canvas.getContext=()=>c;return canvas}}
+  try{
+    for(const [w,h] of [[1920,1080],[1376,970],[970,1322]]){
+      const room=new CanvasAtrium({}),c=context({width:w,height:h}),pool=document.createElement('canvas');pool.width=pool.height=8
+      room.draw(c,settled-.005,ascent(w,h,settled-.005),pool)
+      const {X,Y,S}=chamber(w,h,settled),{width,height,data}=last;let seen=0
+      for(let row=2;row<height*.55;row+=9)for(let i=2;i<width;i+=9){
+        const x=((i+.5)*w/width-X)/S+500,y=((row+.5)*h/height-Y)/S+468,k=4*(row*width+i)
+        if(x<5||x>995||y<5||y>360)continue
+        seen++;assert.ok(Math.abs(data[k]/.78-x*.255)<5&&Math.abs((data[k+1]-2)/.78-y*255/563)<5,w+': '+[i,row,data[k]/.78,x*.255,data[k+1]/.78,y*255/563].map(n=>n.toFixed(1)))
+      }
+      assert.ok(seen>500)
+    }
+  }finally{globalThis.document=was}
+})
+test('only September turns the room over the water into its painting, never the ending that borrows it',async()=>{
+  const {readFileSync}=await import('node:fs'),text=f=>readFileSync(new URL('../src/'+f,import.meta.url),'utf8')
+  const {observatoryFragment}=await import('../src/september/observatory.ts')
+  assert.match(observatoryFragment,/uniform float home;/)
+  assert.match(text('september/optics.ts'),/this\.dome\.home\.value=smooth\(\.\.\.homing,t\)/)
+  assert.doesNotMatch(text('ending/pool/flight.ts'),/\bhome\b/)
+})

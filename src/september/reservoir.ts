@@ -4,6 +4,7 @@ import {rand} from '../stage/math.ts'
 import {chamber,type Chamber} from './chamber.ts'
 import {witness,type WitnessArt} from './witness.ts'
 import {star} from './entrance.ts'
+import {settled} from './ascent.ts'
 import type {Optics} from './optics.ts'
 
 function gallery(c:C,q:Chamber,front:boolean){
@@ -84,9 +85,15 @@ function atrium(c:C,w:number,h:number,q:Chamber,t:number,im:HTMLImageElement){
   const left=X-500*S,top=Y-468*S
   c.fillStyle='#071925';c.fillRect(0,0,w,h)
   c.drawImage(source(im),left,top,1000*S,563*S)
-  if(top>-.044*h){
+  // The painting's upper edge fades into the night. Sideways on a tablet it stays close
+  // above the picture and comes near twice more, so the shade comes and goes gently.
+  // The way up through the water, which hands over to this room, has none of it.
+  const upper=ease(-.062,-.038,top/h)*ease(settled,settled+.6,t)
+  if(upper>0){
+    c.save();c.globalAlpha*=upper
     c.fillStyle=tint(c,0,top,0,top+h*.17,'#071925','#07192500')
     c.fillRect(0,top,w,h*.17)
+    c.restore()
   }
   c.fillStyle='rgba(1,10,20,'+(.22+.415*sun)+')';c.fillRect(0,0,w,h)
   c.save()

@@ -1,4 +1,4 @@
-import {type C,type Paints,ease,mix,stops} from '../overture/paint.ts'
+import {type C,type Paints,ease,mix,safari,sheet,stops} from '../overture/paint.ts'
 import {Paper} from '../overture/paper.ts'
 import {room} from '../may/winter.ts'
 import {Tube,onGlass} from './tube.ts'
@@ -26,18 +26,39 @@ export class Reading {
   private tube=new Tube()
   private nib=new Writing()
   private shade?:CanvasGradient
-  constructor(private article:Article,private stills:Room,art:Paints){
+  private met=new Set<HTMLImageElement>()
+  // Safari unpacks a picture and sends it off when it is first drawn, up to 50 milliseconds on an
+  // iPad. So it is unpacked beside the film, and a corner of it is drawn where nobody sees it.
+  private meet(...pictures:HTMLImageElement[]){
+    if(!safari)return
+    for(const im of pictures)if(im&&!this.met.has(im)){
+      this.met.add(im)
+      im.decode().then(()=>{sheet(8,8).drawImage(im,0,0,8,8,0,0,8,8)}).catch(()=>{})
+      return
+    }
+  }
+  constructor(private article:Article,private stills:Room,private art:Paints){
     this.page=new Paper(art)
   }
   resize(c:C,w:number,h:number){
     this.article.layout(c,w,h)
-    this.tube.reset()
+    this.tube.reset();this.met.clear()
     this.shade=stops(c.createRadialGradient(w*.47,h*.46,Math.min(w,h)*.18,w*.5,h*.48,Math.hypot(w,h)*.55),['#130f0800','#100c0b02','#160c0d18','#0a050850'])
   }
   draw(c:C,w:number,h:number,time:number,low:boolean){
     const t=low&&time>=at.exit&&time<at.overhead
       ?(time<at.exit+1.5?at.exit:time<at.look+.3?at.room:time<at.book+1.5?at.book:at.overhead):time
-    if(t<=at.exit){this.article.opening(c,w,h,t,low);return}
+    if(t<=at.exit){
+      this.article.opening(c,w,h,t,low)
+      // The sentence is marked and the page stands still.
+      if(!low&&t>at.exit-.6){
+        this.tube.ahead(w,h)
+        this.meet(this.stills['typing-room'],this.stills['empty-keys'],this.art.stock,this.art.crest,this.art.trendai)
+      }
+      return
+    }
+    // The desk comes up from below four seconds later.
+    if(!low&&t>at.look)this.meet(this.art.desk)
     const phone=w/h<1.01
     const W=phone?410:710,H=phone?560:431,zoom=low?1:phone?1.071:1.159
     const roll=low?0:-.064
