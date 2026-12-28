@@ -4,6 +4,8 @@ import {type Camera,InstancedMesh,Source,RedFormat,WebGLRenderer,PerspectiveCame
 import {mix,sat,rand} from '../stage/math.ts'
 import {type Art,bitmap as picture} from './art.ts'
 import {compile,proof,send,type Step,type View as Part} from '../overture/shaders.ts'
+import {inBytes} from '../overture/bytes.ts'
+import {safari} from '../overture/paint.ts'
 import {world,paper,caster,lighting,type Paper,type World} from './paper.ts'
 import {Sheets,stock} from './kit.ts'
 import {Land,folding,creases,drape,road,river,ribbon,ground,page,hill} from './land.ts'
@@ -579,13 +581,15 @@ export class Stage{
     for(const t of this.textures){
       const scan=t.image
       if(!(scan instanceof HTMLImageElement))continue
+      if(safari&&!t.premultiplyAlpha){yield* inBytes(r,t);continue}
       let bitmap:ImageBitmap|undefined|null
       picture(scan,{imageOrientation:'flipY',...t.premultiplyAlpha?{premultiplyAlpha:'premultiply'} as const:{}}).then(b=>{bitmap=b},()=>{bitmap=null})
       while(bitmap===undefined)yield 'wait'
       if(bitmap){t.source=new Source(bitmap);t.flipY=false;t.needsUpdate=true}
       r.initTexture(t);bitmap?.close();yield 'work'
     }
-    r.initTexture(this.verse);yield 'work'
+    if(safari)yield* inBytes(r,this.verse)
+    else{r.initTexture(this.verse);yield 'work'}
   }
   dispose(){
     this.arrival?.dispose()
