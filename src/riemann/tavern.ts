@@ -190,8 +190,9 @@ function ale(c:C,t:number,im:Cel,m:Eye,i:number){
 function inn(c:C,v:View,t:number,m:Eye,art:Art){
   const back=point(m,0,far)
   c.drawImage(art.snug,0,-v.h*.73,v.w,v.h*1.73)
-  if(back.y< -3)return
   const k=Math.max(back.k,(back.y+4)/248.5,(v.w*.5+Math.abs(back.x-v.w*.5))/339)
+  // Its lower part shows beside the table long after the table's far edge has left the frame.
+  if(back.y+134.5*k<0)return
   c.save();c.translate(back.x,back.y)
   c.scale(k,k);c.translate(-341,-248)
   c.drawImage(art.snug,0,0,680,382.5)

@@ -176,8 +176,11 @@ function signal(c:C,row:number,t:number){
   }
   oval(c,p[0],p[1],7,7,u===1?color:'#1d3440',0,1.87,'#0f1321')
   const heat=pulse(t,seconds,.153)
-  if(u>0&&u<1||heat>.003){
+  // The light on the tip comes with the pulse and goes out with its last flash.
+  const light=u<1?Math.min(1,u*12):ease(0,.4,heat)
+  if(light>.002){
     c.save()
+    c.globalAlpha*=light
     c.globalCompositeOperation='screen'
     halo(c,lit.x,lit.y,27+heat*31,27+heat*31,row?'cyan':'gold')
     c.restore()

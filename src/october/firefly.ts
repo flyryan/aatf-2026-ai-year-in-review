@@ -126,7 +126,10 @@ export const firefly:Shot=(c,w,h,t,a)=>{
   c.globalCompositeOperation='screen'
   alpha(c,color,()=>{
     spot(c,x,y,194,192,'#ffe191de','#ffbe575d','#f4ac4200')
-    spot(c,x<500?351:649,y*.7+138,31,190,'#fff6a27e','#ffb33a00')
+    // The nearer wall catches the light. In the middle it passes from one to the other.
+    const right=ease(-55,55,x-500)
+    for(const [wall,share] of [[351,1-right],[649,right]])alpha(c,share,()=>
+      spot(c,wall,y*.7+138,31,190,'#fff6a27e','#ffb33a00'))
   })
   c.globalCompositeOperation='source-over'
   const rot=mix(1.01*(t-10.9),0,ease(10.2,11.36,t))

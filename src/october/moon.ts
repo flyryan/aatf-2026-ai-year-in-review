@@ -50,11 +50,12 @@ function disk(c:C,a:Art,t:number){
     path.arc(0,0,r,0,TAU)
     paint(c,path,null,6,g);paint(c,path,null,1.8,'#dcfcff')
   })
-  if(eclipse>0){
+  // The soft rim of the shadow already lies over the limb, so it comes in gently.
+  if(eclipse>0)alpha(c,ease(0,.05,eclipse),()=>{
     const g=c.createRadialGradient(dx,dy,.946*shadowRadius,dx,dy,shadowRadius+42)
     g.addColorStop(0,'#060e1c');g.addColorStop(.42,'#06192aeb');g.addColorStop(1,'#13478500')
     c.fillStyle=g;c.fillRect(-r,-r,2*r,2*r)
-  }
+  })
   c.restore()
   c.restore()
 }

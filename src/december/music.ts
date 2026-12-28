@@ -182,7 +182,7 @@ export function lyria(s:Set){
   const left=cx-x/scale,top=cy-y/scale
   c.save()
   c.translate(x,y);c.scale(scale,scale);c.translate(-cx,-cy)
-  room(c,source(a.stage),left,top,top+h/scale)
+  room(c,source(a.stage),left,top,top+h/scale,true)
   cast(c)
   casework(c,source(a.case),source(a.postcard))
   let fire=0

@@ -57,7 +57,7 @@ function compare(c:C,t:number){
     rect(c,-265,y+20,530,28,9,'#06121e',2,'#527378')
     if(v>0)rect(c,-265,y+20,m*v*5.3,28,8,tint(c,0,y+20,0,y+48,pearl,color,i?'#2aa29c':'#d8873e'))
     for(let j=1;j<10;j++)line(c,[-265+j*53,y+21],[-265+j*53,y+47],2,sky+'aa')
-    if(v>0&&v<1)halo(c,-265+m*v*5.3,y+33,42,47,i?'cyan':'gold')
+    if(v>0&&v<1)dissolve(c,windowed(v,0,.06,.94,1),()=>halo(c,-265+m*v*5.3,y+33,42,47,i?'cyan':'gold'))
   }
 }
 // The clip that goes to the model. A plane flies over the ocean, then turns

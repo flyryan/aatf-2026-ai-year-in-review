@@ -232,7 +232,7 @@ export function robot(s:Set){
   locate(s,zc,tx*zc,ty*zc)
   specks(c,t)
   grounded(c,p,-380,380,14,-234,240,104,.25)
-  if(out>1)grounded(c,p,-112,112,out+30,10,240,38+out*.14,.14)
+  if(out>1)grounded(c,p,-112,112,out+30,10,240,38+out*.14,.14*ease(1,32,out))
   box(c,p,-380,221,14,760,19,248,['#976339','#ffda92','#794225'],'#b88240','#8a5d36',3)
   box(c,p,-374,62,2,748,165,220,['#13283a','#3a6072','#13273b'],'#598899','#142639',4)
   const z=out-43,held=t<1.35

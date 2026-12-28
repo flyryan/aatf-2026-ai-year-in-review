@@ -80,9 +80,11 @@ function chart(c:C,u:number){
     const a=ease(at,at+.38,u),b=ease(at+.36,at+.58,u)
     if(a>0){
       const v=420
-      oval(c,x,v,36,36,'#b89d6011',0,2.7,'#458675')
       const k=1-((1-a)**2)
-      line(c,[x-22,v],[x-22+16*k,v+16*k],9,'#116557')
+      dissolve(c,ease(0,.3,a),()=>{
+        oval(c,x,v,36,36,'#b89d6011',0,2.7,'#458675')
+        line(c,[x-22,v],[x-22+16*k,v+16*k],9,'#116557')
+      })
       if(b>0)line(c,[x-6,v+16],[x-6+35*b,v+16-38*b],9,'#116557')
     }
   }
@@ -96,7 +98,8 @@ function chart(c:C,u:number){
   const motion=windowed(u,2.07,2.52,4.38,4.97)
   if(motion>0){
     const [x,y]=trace(u0)
-    c.translate(x+165*(1-motion),y+185*(1-motion))
+    // It comes from beyond the edge of the picture and leaves over it.
+    c.translate(x+300*(1-motion),y+340*(1-motion))
     c.rotate(.69+.04*Math.sin(u*4))
     paint(c,'M0 0L42 8H345V28H38Z','#40281d38')
     paint(c,'M0 0L38 -11H310V11H38Z',tint(c,0,-11,0,11,'#ec753a','#f7bf66','#ae281f','#611819'),2,edge)

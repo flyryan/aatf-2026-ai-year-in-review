@@ -113,7 +113,8 @@ function origami(c:C,im:HTMLCanvasElement,t:number,angle:number){
     const p=new Path2D()
     for(const [x,y] of dest)p.lineTo(x,y)
     p.closePath()
-    const outside=back||active[2]&&folds[2]>.1
+    // The last crease turns the front of a wing outwards.
+    const outside=back?1:active[2]?ease(.04,.3,folds[2]):0
     if(!back){
       // Neighbouring triangles overlap by a hair, so no crease shows in
       // the photograph before that corner of it has started to lift.
@@ -126,10 +127,10 @@ function origami(c:C,im:HTMLCanvasElement,t:number,angle:number){
     if(back)paint(c,p,paper,2.2,paper)
     c.save();c.clip(p)
     const bright=side<0?1:0
-    if(crease>.1){
-      if(outside)paint(c,p,bright?'#ffe9ba20':'#3e141439')
-      else paint(c,p,tint(c,...dest[0],...dest[2],'#230c1729','#2206187c'))
-    }
+    // The shade deepens as the paper lifts.
+    const deep=ease(.02,.3,crease)
+    if(outside)dissolve(c,deep*outside,()=>paint(c,p,bright?'#ffe9ba20':'#3e141439'))
+    if(outside<1)dissolve(c,deep*(1-outside),()=>paint(c,p,tint(c,...dest[0],...dest[2],'#230c1729','#2206187c')))
     c.restore()
     const ink=back?'#650f16':'#703126'
     for(let j=0;j<dest.length;j++){

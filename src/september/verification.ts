@@ -55,6 +55,8 @@ export function verification(c:C,t:number,x:number,y:number,r:number,printed:num
   // Gold as files open. Blue-green on the return to the root.
   for(let pass=0;pass<3;pass++){
     if(printed&&pass!==2)continue
+    // The bright lines of a file that has just been checked go out in four steps.
+    const leaving=pass===1?Array.from({length:4},()=>new Path2D()):[]
     c.beginPath()
     for(const p of points){
       if(p.opacity<.08)continue
@@ -65,12 +67,14 @@ export function verification(c:C,t:number,x:number,y:number,r:number,printed:num
         if(pass===1&&t<q.check)continue
         const dx=q.x-p.x,dy=q.y-p.y
         const reach=pass===1?ease(q.check,q.check+.15,t):1
-        if(pass===1&&t>p.check+.02)continue
+        const since=pass===1?(t-p.check-.02)/.04:0
+        if(since>=4)continue
+        const path=since>0?leaving[Math.floor(since)]:c
         const midX=(p.x+q.x)*.5,midY=(p.y+q.y)*.5
         const bend=.06+.086*p.lustre
         if(pass===1){
-          c.moveTo(q.x,q.y)
-          c.quadraticCurveTo(midX+dy*bend*reach,midY-dx*bend*reach,q.x-dx*reach,q.y-dy*reach)
+          path.moveTo(q.x,q.y)
+          path.quadraticCurveTo(midX+dy*bend*reach,midY-dx*bend*reach,q.x-dx*reach,q.y-dy*reach)
         }else{
           c.moveTo(p.x,p.y)
           c.quadraticCurveTo(midX+dy*bend,midY-dx*bend,q.x,q.y)
@@ -81,6 +85,7 @@ export function verification(c:C,t:number,x:number,y:number,r:number,printed:num
     c.strokeStyle=printed>.55?(pass===2?'#154458':'#815a22'):(pass===1?'#fffada':pass===2?'#69e5e3':'#f5af53')
     c.lineWidth=Math.max(.47,size*(printed?.00437:pass===1?.004:.00234))
     c.stroke()
+    for(const [i,path] of leaving.entries()){c.globalAlpha=strength*.56*(.8-.2*i);c.stroke(path)}
   }
   for(const p of points){
     if(p.opacity<=0||!p.i)continue

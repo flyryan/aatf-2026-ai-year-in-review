@@ -79,8 +79,11 @@ function route(c:C,point:(u:number)=>Point,p:number,color:string,dash:number[],w
   paint(c,line,null,w,color)
   c.restore()
   const [x,y]=point(p)
-  oval(c,x,y,pinRadius,pinRadius,color,0,1.33,'#09182a')
-  if(p<1)flare(c,x,y,12,color)
+  // The pin comes with the first stretch of its route. Its spark goes out over the last.
+  alpha(c,ease(0,.02,p),()=>{
+    oval(c,x,y,pinRadius,pinRadius,color,0,1.33,'#09182a')
+    flare(c,x,y,12,color,1-ease(.96,1,p))
+  })
 }
 
 export function gulfFrame(w:number,h:number,t:number){
