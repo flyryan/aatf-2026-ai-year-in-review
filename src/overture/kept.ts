@@ -2,23 +2,53 @@
 // kept canvas and bitmap is empty from then on. Only the picture files still
 // draw. A 2D canvas doesn't tell, and reading one makes the page wait for the
 // next process. WebGL has events for both, so a canvas of one pixel listens.
-let ear:HTMLCanvasElement|undefined
+let ear:HTMLCanvasElement|undefined,voice:WebGLRenderingContext|null=null
 // In this order: everything kept is forgotten, and only then somebody paints.
 const clears:(()=>void)[]=[],shows=new Set<()=>void>()
+const leaves:(()=>void)[]=[],returns:(()=>void)[]=[]
 const attempt=(step:()=>void)=>{try{step()}catch(e){console.error('After the graphics came back',e)}}
 function listen(){
   if(ear)return
-  ear=document.createElement('canvas')
-  ear.width=ear.height=1
+  const mine=ear=document.createElement('canvas')
+  mine.width=mine.height=1
   // Without this the context never comes back.
-  ear.addEventListener('webglcontextlost',e=>{e.preventDefault();gone=true})
-  ear.addEventListener('webglcontextrestored',()=>{onceMore();stops++;gone=false;tries=0;clears.forEach(attempt);redraw()})
-  ear.getContext('webgl',{antialias:false,depth:false})
+  mine.addEventListener('webglcontextlost',e=>{
+    e.preventDefault()
+    if(mine!==ear)return
+    gone=true;leaves.forEach(attempt)
+    const others=[...lent]
+    later(500,()=>{if(others.some(works))replace(false);else later(3500,()=>replace(true))})
+  })
+  mine.addEventListener('webglcontextrestored',()=>{if(mine===ear)back()})
+  voice=mine.getContext('webgl',{antialias:false,depth:false}) as WebGLRenderingContext|null
+}
+// Time counts only while somebody looks, and starts again when they come back: an iPad stops the page
+// in the background, and the graphics may have stopped meanwhile. The browser has to be able to say so first.
+let quiet=()=>{}
+function later(ms:number,then:()=>void){
+  quiet()
+  let timer:ReturnType<typeof setTimeout>|undefined
+  const start=()=>{clearTimeout(timer);if(!document.hidden)timer=setTimeout(()=>{quiet();then()},ms)}
+  quiet=()=>{clearTimeout(timer);document.removeEventListener('visibilitychange',start);quiet=()=>{}}
+  document.addEventListener('visibilitychange',start);start()
+}
+function back(){quiet();onceMore();stops++;gone=false;tries=0;clears.forEach(attempt);redraw()}
+// A page may only have so many 3D canvases, sixteen in WebKit. For one more, the one that was used
+// least recently is taken away for good. If that is the ear, and another canvas from before still
+// works, nothing has stopped and nothing is empty: a new ear is enough. If none works and the ear
+// stays silent for four seconds, it counts as a stop, as soon as there is 3D at all.
+const lent=new Set<WeakRef<WebGL2RenderingContext>>()
+const works=(one:WeakRef<WebGL2RenderingContext>)=>{const gl=one.deref();if(!gl)return false;gl.getError?.();return !gl.isContextLost()}
+function replace(stopped:boolean){
+  const [old,said]=[ear,voice]
+  ear=undefined;listen()
+  if(!voice){ear=old;voice=said}
+  else if(stopped)back()
+  else{gone=false;returns.forEach(attempt)}
 }
 export function guard(lost:()=>void,back:()=>void){
   listen()
-  ear!.addEventListener('webglcontextlost',lost)
-  clears.push(back)
+  leaves.push(lost);returns.push(back);clears.push(back)
 }
 // Whoever keeps a canvas, a bitmap or a texture of one for longer than a picture
 // says here how to forget it, and paints it again at the next use or when its
@@ -50,8 +80,15 @@ export const redraw=()=>shows.forEach(attempt)
 const pauses=[1000,2000,4000],due=new Set<()=>void>(),renews:(()=>void)[]=[]
 let refused=false,gone=false,tries=0,timer:ReturnType<typeof setTimeout>|undefined
 export function graphics(canvas:HTMLCanvasElement,options:WebGLContextAttributes){
+  // The ear never draws. So it says something here, or it would be the next to go.
+  voice?.clear?.(voice.COLOR_BUFFER_BIT)
   const gl=canvas.getContext('webgl2',options)
   if(!gl&&(stops||gone))refused=true
+  if(gl&&canvas.addEventListener){
+    for(const one of lent)if(!one.deref())lent.delete(one)
+    const one=new WeakRef(gl);lent.add(one)
+    canvas.addEventListener('webglcontextlost',()=>lent.delete(one),{once:true})
+  }
   return gl
 }
 // Says whether anybody was refused at all. If not, nothing is kept and nothing runs.
