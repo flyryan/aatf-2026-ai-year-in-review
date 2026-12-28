@@ -18,11 +18,19 @@ export function onGlass(x:number,y:number,b:number){
 }
 type Bounds={left:number,right:number,top:number,bottom:number}
 export class Tube{
-  private raw?:C
-  private bow?:C
+  // The page, the page with bent lines, and with bent columns, too.
+  private sheets:C[]=[]
   private wide?:HTMLCanvasElement
   constructor(){emptied(me=>me.reset(),this)}
-  reset(){this.raw=undefined;this.bow=undefined;this.wide=undefined}
+  reset(){this.free();this.wide=undefined}
+  private free(){for(const {canvas} of this.sheets.splice(0))canvas.width=canvas.height=0}
+  // One of the three large canvases, if any is missing. Made in one go when the camera begins to
+  // move, they held it up for three pictures on an iPad.
+  ahead(w:number,h:number){
+    if(this.sheets.length>2)return
+    const c=sheet(Math.ceil(w*1.48+142),Math.ceil(h*1.86+142));c.fillStyle='#f9f9f7';c.fillRect(0,0,c.canvas.width,c.canvas.height)
+    this.sheets.push(c)
+  }
 
   // Bend the scanlines, then the columns. Each pass transforms disjoint
   // integer strips in the unscaled direction. No triangle edges or seams
@@ -33,11 +41,10 @@ export class Tube{
     const right=Math.min(544,bounds.right+13*b+1),bottom=Math.min(348,bounds.bottom+22*b+1)
     const scale=Math.min(Math.max(3.25,zoom*1.15),(w*1.48+140)/(right-left),(h*1.86+140)/(bottom-top))
     const W=Math.ceil((right-left)*scale),H=Math.ceil((bottom-top)*scale)
-    if(!this.raw||W>this.raw.canvas.width||H>this.raw.canvas.height){
-      const width=Math.ceil(w*1.48+142),height=Math.ceil(h*1.86+142)
-      this.raw=sheet(width,height);this.bow=sheet(width,height)
-    }
-    const src=this.raw,tmp=this.bow!
+    if(this.sheets[0]&&(W>this.sheets[0].canvas.width||H>this.sheets[0].canvas.height))this.free()
+    while(this.sheets.length<3)this.ahead(w,h)
+    // Back on the first one, Safari would copy all of it for the strips that were just taken from it.
+    const [src,tmp,out]=this.sheets
     src.resetTransform()
     doc.page(src,(box.x-left)*scale,(box.y-top)*scale,scale*box.z,W,H,focus,1)
     const height=(top+bottom)*.5-220,width=(left+right)*.5-399
@@ -50,16 +57,16 @@ export class Tube{
       tmp.setTransform(1,slope,0,vertical(u,b),0,(bendY(u,top,b)-top)*scale-slope*a)
       tmp.drawImage(src.canvas,i,0,dx,H,i,0,dx,H)
     }
-    src.fillStyle='#f9f9f7';src.fillRect(0,0,W,H)
+    out.resetTransform();out.fillStyle='#f9f9f7';out.fillRect(0,0,W,H)
     for(let j=0;j<H;j+=step){
       const dy=Math.min(step,H-j),a=j+dy*.5
       const v=(top+a/scale-220)/102
       const slope=b*(5.6-.068*v*width)/102
-      src.setTransform(horizontal(v,b),0,slope,1,(bendX(left,v,b)-left)*scale-slope*a,0)
-      src.drawImage(tmp.canvas,0,j,W,dy,0,j,W,dy)
+      out.setTransform(horizontal(v,b),0,slope,1,(bendX(left,v,b)-left)*scale-slope*a,0)
+      out.drawImage(tmp.canvas,0,j,W,dy,0,j,W,dy)
     }
-    src.resetTransform()
-    return {image:src.canvas,W,H,left,top,scale}
+    out.resetTransform()
+    return {image:out.canvas,W,H,left,top,scale}
   }
   draw(c:C,doc:Article,edges:Bounds,zoom:number,w:number,h:number,b:number,focus:number,light:number){
     if(edges.right<275||edges.left>523||edges.top>332||edges.bottom<113)return
