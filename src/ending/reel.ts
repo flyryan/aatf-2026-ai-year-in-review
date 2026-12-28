@@ -309,7 +309,8 @@ export class Ending{
   // canvases nor what they hold.
   // Whoever takes single pictures keeps everything: his page stands at the opening.
   // A tool keeps all of it for its next picture. The rewind has the canvas to itself.
-  leave(){this.page.hidden=true;if(this.stage)this.stage.hidden=true;if(master)return;this.last=0;this.away=undefined;if(this.first||this.making||this.credits)this.release()}
+  // The landing may have left it small.
+  leave(){this.fit(this.w,this.h);this.page.hidden=true;if(this.stage)this.stage.hidden=true;if(master)return;this.last=0;this.away=undefined;if(this.first||this.making||this.credits)this.release()}
   dispose(){this.release();this.page.remove()}
 }
 
