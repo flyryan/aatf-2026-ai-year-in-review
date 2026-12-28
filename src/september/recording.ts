@@ -1,4 +1,5 @@
 import {type C,TAU,oval,spot,tint,ease,mix,paint,windowed} from '../overture/paint.ts'
+import {eyelids,type Eye} from '../stage/eyelid.ts'
 import {type Shot} from './art.ts'
 import {scope,zoom,at,set,layer,alpha,arc,edge,flecks,ink,rem} from './stage.ts'
 import {at as marks} from './timing.ts'
@@ -78,6 +79,16 @@ function deck(c:C,t:number,im:HTMLImageElement){
   })
   c.restore()
 }
+const eyes:Eye[]=[
+  {eye:'M190.3 249C190.3 242 189.5 236 189.5 228C194 233.5 198 233.8 200 232C204 228.3 211 228.3 215.5 233C222 240.5 225.8 256 225.8 267C225.8 276.5 221 283.5 214 284.5L208.5 279.5L203.5 276.5L198 274.3C192 266 190.3 258 190.3 249Z',
+    open:[220.8,250,218,240,212.5,231.6,206.4,231.6,203,231.6,202,235,198.5,235.4,195,235.2,192.6,232.3,193.3,238.6,198,240,201,238.5,203,236.4,207,236.4,212,236.4,217,243],
+    shut:[221.7,273,220.7,277,218,279.5,214,278.8,209.5,276.8,205,272.5,199.5,271,195,270.3,191.5,266.5,192.3,273,198,274.6,203,276,208,279.5,212.5,283,217.5,284.2,221.3,279.5],
+    fur:[229,282,'#f6e7c9','#fbedd0','#fdf2d9']},
+  {eye:'M273.5 259C273.5 248 276.5 240 281 233.5C287 226 294 223.2 302 223.2C311 223.2 315 230 322 232C326.5 232.3 330 231 334.5 228C335 236 333 240 331 242.5C335 251 334.5 263 330 270.8L318.5 272.3L303 278L291 286.5C279 283 273.5 270 273.5 259Z',
+    open:[278,247,284,233,292,225.7,302,225.7,310.5,225.7,314,233,321,234.6,327.5,235,331.8,231.5,331,239,324.5,240.2,319.5,238,312,231,302,231,293,231,286,239],
+    shut:[278.5,267,281,276,285,281,293,279.5,304,274,313,269,322,267.5,330,266.8,335,262,334.5,269.5,326,272,316,273.5,307,279,294,285.5,286,289,280.5,280],
+    fur:[224,284,'#f2ead7','#f4ecd9','#f7eedb'],side:[273.5,335,'#f6eed9','#f4ecd8']}
+]
 
 // The drawing is registered in a 600-square. The earpads move with the
 // skull and the tail moves behind the shoulders. The far edge of the desk
@@ -106,33 +117,7 @@ function listener(c:C,t:number,im:HTMLImageElement){
   c.save();c.translate(293+dx,321+dy)
   c.rotate(bow);c.translate(-293,-321);mask(head)
   const blink=windowed(t,1.48,1.536,1.574,1.664)+windowed(t,3.74,3.86,4.26,4.42)
-  if(blink>.001){
-    // Close in the contour of each eye, below the eyebrow. Carry the
-    // lash down with the lid and lift the outer corner into the smile.
-    for(const [x,y,rx,ry] of [[207,257,19,33],[302,254,34,37]]){
-      const near=rx>20
-      c.save();c.translate(x,y);c.rotate(near?-.123:-.064)
-      const outline=new Path2D(near?
-        'M-32 25Q-34 -34 -3 -35Q18 -35 32 -22L37 -21L31 -11Q32 5 20 27Q-4 32 -21 35Z':
-        'M-19 -23L-13 -22Q-7 -37 4 -29Q22 -20 21 33Q1 30 -15 13Z')
-      c.clip(outline)
-      const b=mix(-ry-5,ry+9,blink)
-      const path=new Path2D()
-      path.moveTo(-42,-47);path.lineTo(42,-47);path.lineTo(42,b)
-      path.quadraticCurveTo(0,b+13,-42,b);path.closePath()
-      paint(c,path,tint(c,0,-ry,0,ry,'#f1e2c7','#f8ead1','#fff8e4'))
-      c.restore()
-      alpha(c,ease(.58,.89,blink),()=>{
-        c.save();c.translate(x,y)
-        const r=near?21:12
-        const closed=new Path2D()
-        closed.moveTo(-r,11);closed.quadraticCurveTo(0,-1,r,8)
-        closed.quadraticCurveTo(r+4,8,r+8,4)
-        paint(c,closed,null,4.45,'#2a191b')
-        c.restore()
-      })
-    }
-  }
+  eyelids(c,eyes,blink)
   c.restore()
   c.restore()
 }
