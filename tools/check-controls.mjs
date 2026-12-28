@@ -372,6 +372,18 @@ const tests={
       const shot=async(name,ms=700)=>{await p.waitForTimeout(ms);set.push([name,await p.screenshot()])}
       const seek=async t=>{await p.evaluate(t=>{const r=document.querySelector('#position');r.value=String(t);r.dispatchEvent(new Event('input',{bubbles:true}));r.dispatchEvent(new Event('change',{bubbles:true}))},t);await p.still()}
       const bare=()=>p.waitForFunction(()=>![...document.querySelectorAll('dialog [data-room],#puzzle')].some(e=>e.style.opacity==='0'))
+      // Until the town has unfolded, a painted picture of it lies on the desk, and that stands still too.
+      // So first the desk says that it is there, and then two pictures in a row have to be nearly equal.
+      const unfolded=async()=>{
+        await p.waitForFunction(()=>document.querySelector('#town [data-room]')?.shadowRoot?.querySelector('.desk.live,.desk.flat'),null,{timeout:90000})
+        const raw=async()=>sharp(await p.screenshot()).removeAlpha().raw().toBuffer()
+        let off=Infinity
+        for(let was=await raw(),since=Date.now();off>=.5;){
+          assert.ok(Date.now()-since<60000,'the paper town never stands still: '+off.toFixed(2)+' steps between two pictures')
+          await p.waitForTimeout(500);const now=await raw();off=was.reduce((n,v,i)=>n+Math.abs(v-now[i]),0)/now.length;was=now
+          if(process.env.STEPS)console.log('old: paper town,',off.toFixed(3),'steps since the picture before')
+        }
+      }
       await p.keyboard.press('ArrowRight');await p.still();await shot('look back',1200)
       await p.keyboard.press('c');await p.waitForSelector('#guide:not([hidden])');await shot('list',2500);await p.keyboard.press('Escape')
       await p.click('#speed');await shot('speeds');await p.keyboard.press('Escape')
@@ -384,7 +396,8 @@ const tests={
       await p.keyboard.press('End');await p.still();await shot('end',2500)
       for(const [name,button,box] of [['listening room','[data-listen]','#making'],['paper town','[data-town]','#town'],['game','#challenge','#playroom']]){
         await p.evaluate(q=>[...document.querySelectorAll(q)].find(b=>!b.disabled).click(),button);await p.waitForSelector(box+'[open]')
-        await p.waitForTimeout(1500);await bare();await shot(name,1500);await p.evaluate(q=>document.querySelector(q).close(),box);await p.waitForTimeout(300)
+        await p.waitForTimeout(1500);await bare();if(name==='paper town')await unfolded()
+        await shot(name,1500);await p.evaluate(q=>document.querySelector(q).close(),box);await p.waitForTimeout(300)
         if(name==='listening room'){await p.evaluate(q=>[...document.querySelectorAll(q)].find(b=>!b.disabled).click(),button);await p.waitForTimeout(1500);await bare();await shot('listening room again',1500);await p.evaluate(q=>document.querySelector(q).close(),box)}
       }
       assert.deepEqual(p.errors,[])
