@@ -23,6 +23,11 @@ export {plates} from './plates.ts'
 const master=new URLSearchParams(location.search).has('capture')
 // The stage draws no more pixels than a full HD frame needs on a laptop.
 const limit=master?1e9:1920*1200
+// The studio is behind the lens's focus in every shot. The lens looks at it in half the size
+// anyway, so it is painted no larger, and goes over to the graphics card in a quarter of the bytes.
+// Safari on an iPad spent more than half of each picture on that. Without a town in front of it
+// it is the picture itself, and a card that can't keep distances can't blur it.
+const softly=master?1:.5
 
 // Reduced motion turns the film into picture cards: one for each thing a line
 // asks for, drawn once it is there and all the words are down.
@@ -50,7 +55,7 @@ export const spoken=(c:C,b:number,low:boolean,paper=true)=>caption(c,b,i=>i===0&
 
 // The studio, with Skunky in it, for one camera. It goes behind the paper, and
 // it fades while only the writing is left. Says how far that has gone.
-export function studio(g:C,art:Art,b:number,{view:v,frame,shot,tree=b,flat=false}:Moment,low:boolean,paper:boolean,full=false,t=b*at(1),shape=g.canvas.height/g.canvas.width){
+export function studio(g:C,art:Art,b:number,{view:v,frame,shot,tree=b,flat=false}:Moment,low:boolean,paper:boolean,full=false,t=b*at(1),shape=g.canvas.height/g.canvas.width,small=false){
   const {width:w,height:h}=g.canvas,dark=ramp(75.7,78.5,b)*(1-ramp(115.9,118.4,b))
   v.plate=mix(v.plate,v.look.focus*1.7,dark)
   if(dark<1&&!full){
@@ -69,7 +74,7 @@ export function studio(g:C,art:Art,b:number,{view:v,frame,shot,tree=b,flat=false
       const at=seated(pose)
       if(pose.flat===undefined)v.arm={b,seat:(p,q)=>{const [x,y]=at(p,q);return [(x-frame.x)/frame.width*2,-(y-frame.y)/(frame.width*shape)*2]}}
     }
-    room(g,art,frame,t,pose,0,low,shot.id==='land'?b:undefined)
+    room(g,art,frame,t,pose,0,low,shot.id==='land'?b:undefined,small)
   }
   if(dark>0){
     const fill=g.createLinearGradient(0,0,0,h)
@@ -107,19 +112,29 @@ export class Opus{
     const {gl}=this
     if(!this.made&&gl&&!this.lost){
       this.made=new Stage(gl.canvas as HTMLCanvasElement,gl,this.art,this.plate,sheet(),master,this.next)
-      this.fit(this.made)
+      this.lay(this.share);this.fit(this.made)
     }
     return this.made
   }
   resize(w:number,h:number){
     this.canvas.width=w;this.canvas.height=h
-    const k=Math.min(1,Math.sqrt(limit/(w*h)))*this.pace.scale
-    this.plate.width=Math.round(w*k);this.plate.height=Math.round(h*k);this.empty=false
+    this.lay(this.share);this.empty=false
     if(this.made)this.fit(this.made)
   }
+  // How many pixels the town has.
+  private get town(){
+    const {width:w,height:h}=this.canvas,k=Math.min(1,Math.sqrt(limit/(w*h)))*this.pace.scale
+    return [Math.round(w*k),Math.round(h*k)]
+  }
+  private get share(){return this.gl&&!this.lost&&this.made?.lens.deep!==false?softly:1}
+  private lay(share:number){
+    const [w,h]=this.town.map(n=>Math.round(n*share)),{plate}=this
+    if(plate.width===w&&plate.height===h)return
+    plate.width=w;plate.height=h
+  }
   private fit(stage:Stage){
-    const {width:w,height:h}=this.canvas
-    stage.resize(this.plate.width,this.plate.height);stage.plate.dispose()
+    const {width:w,height:h}=this.canvas,[wide,high]=this.town
+    stage.resize(wide,high);stage.plate.dispose()
     // Its cards are painted once, whatever the pace.
     stage.arrival?.resize(w,h,Math.min(1,Math.sqrt(limit/(w*h))))
   }
@@ -194,7 +209,8 @@ export class Opus{
       const k=1-next.plain,l=v.look
       l.plain=next.plain;l.aperture*=k;l.widest*=k;l.bloom*=k;l.edge*=k;l.reach*=next.soft
     }
-    const dark=studio(this.behind,this.art,b,{view:v,frame,shot},low,!!paper,next?.full,t,h/w)
+    if(!paper)this.lay(1)
+    const dark=studio(this.behind,this.art,b,{view:v,frame,shot},low,!!paper,next?.full,t,h/w,!!paper&&this.share<1)
     return {t,low,b,v,shot,dark,full:!!next?.full,stage:paper?stage:undefined}
   }
   // The town in front of it, and the words.

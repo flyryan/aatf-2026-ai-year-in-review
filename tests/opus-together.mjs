@@ -44,7 +44,9 @@ class Picture{
   async decode(){}
 }
 Object.assign(globalThis,{HTMLCanvasElement:Canvas,HTMLImageElement:Picture,Image:Picture,self:globalThis,window:globalThis,devicePixelRatio:1,
-  requestAnimationFrame:()=>0,cancelAnimationFrame:nothing,location:{search:'',href:'https://film.test/'},
+  requestAnimationFrame:()=>0,cancelAnimationFrame:nothing,// The film paints the room behind the town in half the size, except where it is recorded. The strokes
+  // are the same (opus-plate.mjs), and like this they can be compared.
+  location:{search:'?capture',href:'https://film.test/?capture'},
   document:{createElement:()=>new Canvas,addEventListener:nothing,removeEventListener:nothing,querySelector:()=>null,fonts:{load:async()=>[]}}})
 const load=p=>server.ssrLoadModule(p)
 const {Stage}=await load('/src/opus/stage.ts'),{Opus,card:still}=await load('/src/opus/film.ts'),{load:pictures}=await load('/src/opus/art.ts')
