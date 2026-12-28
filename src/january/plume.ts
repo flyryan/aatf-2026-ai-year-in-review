@@ -44,9 +44,37 @@ export class Plume{
       }
     }
   }
+  // These stand at 0 or 1 until their time comes. Safari builds its fast code for whole numbers
+  // then, and has to throw it away for five pictures of 9 to 17 ms when they start to move.
+  // From an array of this kind they are never taken for whole.
+  private dials=new Float64Array(5)
+  private light(){
+    const w=this.w,h=this.h,data=this.pixels.data,fog=this.fog
+    const thin=this.dials[0],shuffle=this.dials[1],drift=this.dials[2],turbulent=this.dials[3],cover=this.dials[4]
+    data.fill(0)
+    for(let j=1;j<h-1;j++)for(let i=1;i<w-1;i++){
+      const tx=i*1.23+shuffle-drift*.27,ty=j*1.25+drift
+      const a=sample(tx,ty),b=sample(ty+76,tx-51)
+      const sx=(i+turbulent*a)|0,sy=(j+turbulent*b)|0
+      if(sx<=1||sx>=w-2||sy<=1||sy>=h-2)continue
+      const k=sy*w+sx,depth=fog[k]
+      if(depth<.008)continue
+      const noise=sample(i*2+drift*1.23,j*2+shuffle-drift)
+      const weight=depth*(1+.34*noise)
+      const nx=fog[k+2]-fog[k-2],ny=fog[k+w*2]-fog[k-w*2]
+      const light=sat(.59+.21*noise+.29*a+.81*nx+ny+Math.min(depth,1)*.23)
+      const rim=pulse(weight,.31,.13)
+      const opacity=thin*cover*ease(.012,.37,weight)*ease(0,29,Math.min(i,j,w-i,h-j))
+      const p=4*(j*w+i)
+      data[p]=201+light*62+rim*6
+      data[p+1]=161+light*88+rim*9
+      data[p+2]=125+light*102+rim*7
+      data[p+3]=255*opacity
+    }
+  }
   draw(c:C,x:number,y:number,age:number,main:boolean){
     if(age<=0||age>=1.62)return
-    const w=this.w,h=this.h,data=this.pixels.data,fog=this.fog
+    const fog=this.fog
     const seed=main?11:19,scale=main?.94:.64
     const pop=1-(1-sat(age/.265))**2.25
     const spread=ease(.13,1.16,age),ascend=ease(.03,1.51,age)
@@ -72,26 +100,8 @@ export class Plume{
     }
     const drift=age*48,shuffle=seed*25
     const turbulent=(6+spread*24)*pop
-    data.fill(0)
-    for(let j=1;j<h-1;j++)for(let i=1;i<w-1;i++){
-      const tx=i*1.23+shuffle-drift*.27,ty=j*1.25+drift
-      const a=sample(tx,ty),b=sample(ty+76,tx-51)
-      const sx=(i+turbulent*a)|0,sy=(j+turbulent*b)|0
-      if(sx<=1||sx>=w-2||sy<=1||sy>=h-2)continue
-      const k=sy*w+sx,depth=fog[k]
-      if(depth<.008)continue
-      const noise=sample(i*2+drift*1.23,j*2+shuffle-drift)
-      const weight=depth*(1+.34*noise)
-      const nx=fog[k+2]-fog[k-2],ny=fog[k+w*2]-fog[k-w*2]
-      const light=sat(.59+.21*noise+.29*a+.81*nx+ny+Math.min(depth,1)*.23)
-      const rim=pulse(weight,.31,.13)
-      const opacity=thin*ease(0,.136,age)*ease(.012,.37,weight)*ease(0,29,Math.min(i,j,w-i,h-j))
-      const p=4*(j*w+i)
-      data[p]=201+light*62+rim*6
-      data[p+1]=161+light*88+rim*9
-      data[p+2]=125+light*102+rim*7
-      data[p+3]=255*opacity
-    }
+    this.dials.set([thin,shuffle,drift,turbulent,ease(0,.136,age)])
+    this.light()
     this.buf.putImageData(this.pixels,0,0)
     c.drawImage(this.buf.canvas,-176,-166)
     for(let i=0;i<21;i++){
