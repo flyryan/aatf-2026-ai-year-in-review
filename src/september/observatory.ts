@@ -14,6 +14,8 @@ uniform vec4 angles;
 uniform vec2 screen;
 uniform float seconds;
 uniform float turntable;
+// Only this month hands over to the painting. The ending flies through the same room and leaves it at 0.
+uniform float home;
 const float wall=${wall},apex=${apex},slope=${slope};
 const float focal=${lens},reach=${reach},level=${level},horizon=${horizon};
 const float breach=${surfaceTime};
@@ -58,7 +60,8 @@ vec3 gallery(vec3 p) {
       (.67*exp(-4.*(u+.56)*(u+.56))+.69*rim+.46*exp(-10.*bolt));
   metal*=.38+.62*smoothstep(.0,.14,abs(abs(u)-.91));
   float mount=1.-smoothstep(.974,1.02,abs(u));
-  return mix(steel,metal,mount*smoothstep(.24,1.21,R));
+  steel=mix(steel,metal,mount*smoothstep(.24,1.21,R));
+  return home>0.?mix(steel,paint(plate(vec3(p.xy,min(p.z,reach-.02)))),home):steel;
 }
 vec3 shell(vec3 eye,vec3 ray){
   // Intersect the inner wall, then clip to the roof or the floor.

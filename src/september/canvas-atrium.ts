@@ -1,6 +1,6 @@
 import {sheet,type C} from '../overture/paint.ts'
 import {apex,slope,wall} from './observatory.ts'
-import {horizon,level,lens,reach,surfaceTime,type Ascent} from './ascent.ts'
+import {horizon,level,lens,reach,surfaceTime,homing,type Ascent} from './ascent.ts'
 import {mix,smooth,TAU} from '../stage/math.ts'
 
 // Same ray intersections and camera as the WebGL room. The software
@@ -29,7 +29,7 @@ export class CanvasAtrium {
     const transmission=1-smooth(29.78,30.47,t)
     const radius=x*x+z*z
     const roof=apex-y,s2=slope*slope,cone=roof*roof-s2*radius
-    const slide=smooth(31.95,33.26,t)
+    const slide=smooth(31.95,33.26,t),home=smooth(...homing,t)
     const turn=p.q.turn+.085*(33.31-t)
     const co=Math.cos(turn),si=Math.sin(turn)
     const step=w/(W*f),dx=step*cy,dz=step*sy
@@ -83,9 +83,10 @@ export class CanvasAtrium {
           }
           const sun=Math.max(0,DY)/Math.sqrt(a+DY*DY)
           const glow=(.42*wet+transmission*(1+1.1*sun**60))*sun**12
-          red=glass[j]*.78+glow*255
-          green=glass[j+1]*.78+glow*173+wet*32
-          blue=glass[j+2]*.78+glow*81+wet*38
+          const near=Math.max(.02,reach-pz),q=home?offset(500+lens*px/near,horizon+lens*(level-py)/near):j
+          red=mix(glass[j],glass[q],home)*.78+glow*255
+          green=mix(glass[j+1],glass[q+1],home)*.78+glow*173+wet*32
+          blue=mix(glass[j+2],glass[q+2],home)*.78+glow*81+wet*38
         }
         dst[k]=red;dst[k+1]=green+2;dst[k+2]=blue+4;dst[k+3]=255
       }

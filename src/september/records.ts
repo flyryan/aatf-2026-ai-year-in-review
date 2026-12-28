@@ -71,6 +71,8 @@ function dossier(c:C,t:number,right:number){
   const slide=travel(t,[[152.76,73],[152.998,29],[153.29,4],[153.51,0]])
   const slip=pulse(t,153.32,.142)
   c.save()
+  // Upright on a phone all of its way is in the picture: there it would stand at once.
+  c.globalAlpha*=ease(152.76,152.88,t)
   // Approach from the reader's side so the cover misses the two mic bases.
   c.translate(page.x-.66*slide,page.y+slide-.76*slip+.43*tap)
   c.transform(1,.175,-.21,.558+.058*(1-u),0,0)

@@ -4,7 +4,7 @@ import {segments,type FlowMap,type FlowPose} from './flow-map.ts'
 import {center,screenVertex,tunnelFragment} from './entrance.ts'
 import {Library} from './library.ts'
 import {water} from './light.ts'
-import {type Ascent,surfaceTime} from './ascent.ts'
+import {type Ascent,surfaceTime,homing} from './ascent.ts'
 import {observatoryFragment} from './observatory.ts'
 import {meniscus} from './breach.ts'
 import {smooth} from '../stage/math.ts'
@@ -104,7 +104,7 @@ export class Optics{
   private field=new LightField()
   private dome={
     glass:{value:new T.Texture()},origin:{value:new T.Vector4()},angles:{value:new T.Vector4()},
-    film:{value:new T.Vector3()},screen:{value:new T.Vector2()}
+    film:{value:new T.Vector3()},screen:{value:new T.Vector2()},home:{value:0}
   }
   private u={
     ...this.field.uniform,moment:{value:clockTexture(this.field.map)},
@@ -191,6 +191,7 @@ export class Optics{
     this.dome.angles.value.set(p.cy,p.sy,p.cp,p.sp)
     this.dome.film.value.set(p.u,p.v,p.f)
     this.dome.screen.value.set(p.w,p.h)
+    this.dome.home.value=smooth(...homing,t)
     this.renderer.render(this.room,this.identity)
     return this.renderer.domElement
   }
