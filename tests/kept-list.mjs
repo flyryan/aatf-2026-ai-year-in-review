@@ -48,6 +48,8 @@ const reasons={
     breakdown/glass.ts Glass.picture · breakdown/line.ts EmptyLine.verse · breakdown/open.ts mount.canvas
     breakdown/view.ts Room.plate Room.paint Room.film Room.studio Room.canvas Room.options`,
   'The list of the film hears of the stop from the player that opened it, and asks for its pictures again.':`overture/guide/open.ts guide.rows`,
+  'It is there while somebody watches a paused picture being drawn. After a stop all of it closes (offer.ts), and the film shows its own picture.':`
+    overture/drawing/reel.ts Reel.twins Reel.view Reel.spare Reel.tape Reel.canvas borrow.cards run.depth el c · overture/drawing/tape.ts record.sheets`,
   'Not in the film: an old page for looking at one thing.':`stage/director.ts Director.canvas Director.movie Director.space Director.ctx Director.world`
 }
 const listed=new Map

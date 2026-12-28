@@ -592,6 +592,52 @@ const tests={
     }
     await p.fill('#guide input','year turns');await p.keyboard.press('Enter');await p.runs()
     assert.equal(await p.locator('#now').innerText(),'Ending');return p
+  },
+  async drawing(){
+    // The paused picture is drawn once more, and afterwards it is the same to the last dot.
+    const p=await open('#t=1512'),asked=[];p.on('request',r=>asked.push(r.url()))
+    const held=()=>p.evaluate(async()=>{const c=document.querySelector('#screen'),{data}=c.getContext('2d').getImageData(0,0,c.width,c.height);return [...new Uint8Array(await crypto.subtle.digest('SHA-256',data))].join()})
+    const opened=()=>p.waitForSelector('#drawing'),shut=()=>p.waitForSelector('#drawing',{state:'detached'}),rail=p.locator('#drawing input')
+    await p.waitForSelector('#draw');await p.waitForTimeout(600)
+    const before=await held(),told=await p.evaluate(()=>performance.getEntriesByType('resource').map(r=>r.name).filter(n=>/\/drawing-/.test(n)))
+    assert.deepEqual(told,[],'nobody has it before asking')
+    await p.click('#draw');await opened()
+    if(!alone)assert.equal(asked.filter(u=>/\/drawing-/.test(u)).length,1)
+    assert.equal(await p.locator('#bar').isVisible(),false);assert.equal(await p.locator('#modes').isVisible(),false)
+    const count=async()=>Number((await p.locator('#drawing output').innerText()).split(' ')[0].replaceAll(',',''))
+    await p.waitForTimeout(1200);const early=await count();await p.waitForTimeout(3500);assert.ok(await count()>early,'it goes on')
+    assert.match(await p.locator('#drawing p').innerText(),/The film draws it in [\d.]+ ms on this device/)
+    // By hand it stops, goes back and forth, and says where it is.
+    await p.keyboard.press('Home');await p.waitForTimeout(100);assert.equal(await rail.inputValue(),'0')
+    await p.keyboard.press('PageUp');await p.keyboard.press('ArrowRight');await p.waitForTimeout(100);near(Number(await rail.inputValue()),120,1)
+    assert.match(await rail.getAttribute('aria-valuetext'),/^[\d,]+ of [\d,]+ steps$/)
+    await p.waitForTimeout(500);near(Number(await rail.inputValue()),120,1)
+    const {x,y,width,height}=await rail.boundingBox();await p.mouse.click(x+width*.7,y+height/2);await p.waitForTimeout(100);near(Number(await rail.inputValue()),700,12)
+    // It goes on from there, comes to its end and stays, for somebody has had it in hand.
+    await p.click('#draws');await p.waitForFunction(()=>document.querySelector('#drawing input').value==='1000',null,{timeout:9000});await p.waitForTimeout(3200)
+    assert.equal(await p.locator('#draws').getAttribute('aria-label'),'Draw it again')
+    await p.click('#undraw');await shut();await p.waitForTimeout(400)
+    assert.equal(await held(),before,'the same picture');assert.equal(await p.state(),'paused');near(await p.t(),1512,.01)
+    assert.equal(await p.locator('.drawn').count(),0);assert.equal(await p.evaluate(()=>document.activeElement.id),'draw')
+    // D opens and closes it. Left alone it goes by itself, and the film plays on from the same place.
+    await p.keyboard.press('d');await opened();await p.keyboard.press('d');await shut();assert.equal(await held(),before)
+    await p.keyboard.press('d');await opened();await p.evaluate(()=>document.activeElement.blur());await p.waitForSelector('#drawing',{state:'detached',timeout:20000});assert.equal(await held(),before)
+    await p.keyboard.press('k');await p.runs();assert.equal(await p.locator('#draw').isVisible(),false)
+    // While the film plays, D stops it first. A new size of the page closes the drawing.
+    await p.keyboard.press('d');await opened();assert.equal(await p.state(),'paused')
+    await p.setViewportSize({width:1000,height:700});await shut();await p.waitForTimeout(300);assert.equal(await p.locator('.drawn').count(),0)
+    // Without motion the finished picture stands, and only a hand moves it.
+    const q=await open('#t=1512',{reducedMotion:'reduce'});await q.click('#draw');await q.waitForSelector('#drawing');await q.waitForTimeout(900)
+    assert.equal(await q.locator('#drawing input').inputValue(),'1000');await q.keyboard.press('ArrowLeft');await q.waitForTimeout(100);assert.equal(await q.locator('#drawing input').inputValue(),'980')
+    assert.deepEqual(q.errors,[]);await q.context().close()
+    // Nothing lies on anything else, in any shape of the page.
+    for(const [width,height] of [[1280,800],[1376,970],[970,1322],[844,390],[390,844],[320,568]])for(const t of [1512,2106.8]){
+      const r=await open('#t='+t,{viewport:{width,height},hasTouch:true});if(t>2000)await r.waitForSelector('.beside.here',{timeout:60000})
+      const lying=await r.evaluate(()=>{const r=[...document.querySelectorAll('#draw,#bar button,#bar time,#modes button,#now,.beside.here,#position')].filter(e=>e.checkVisibility({visibilityProperty:true})).map(e=>[e.id||e.className,e.getBoundingClientRect()]),d=r.find(([id])=>id==='draw')?.[1];return !d?['no button']:r.filter(([id,b])=>id!=='draw'&&d.left<b.right-1&&b.left<d.right-1&&d.top<b.bottom-1&&b.top<d.bottom-1).map(([id])=>id).concat(d.left<0||d.right>innerWidth||d.height<43.5?['out']:[])})
+      assert.deepEqual(lying,[],width+'x'+height+' at '+t)
+      await r.context().close()
+    }
+    return p
   }
 }
 for(const [name,run] of Object.entries(tests)){

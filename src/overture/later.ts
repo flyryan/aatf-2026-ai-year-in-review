@@ -11,7 +11,7 @@ export interface Late{
   ready(jump:(t:number)=>void):void
   join(film:Remote):Controls
 }
-const keys=[...'c/?npjl,.<>']
+const keys=[...'c/?npjl,.<>d']
 const rest=(ms:number)=>new Promise(go=>setTimeout(go,ms))
 // After so long without an answer, whoever presses again has the script asked for again.
 const patience=8000

@@ -64,6 +64,9 @@ if(included.includes('december')&&town.length!==1)throw Error('Expected one scri
 // And the controls beside Play and the scrubber.
 const controls=included.includes('december')?readdirSync(join(bundle,'assets')).filter(f=>/^controls-[\w-]+\.js$/.test(f)):[]
 if(included.includes('december')&&controls.length!==1)throw Error('Expected one script for the controls')
+// And what draws a paused picture once more.
+const drawing=included.includes('december')?readdirSync(join(bundle,'assets')).filter(f=>/^drawing-[\w-]+\.js$/.test(f)):[]
+if(included.includes('december')&&drawing.length!==1)throw Error('Expected one script for the drawing')
 if(film&&bundled.some(f=>readFileSync(join(bundle,f),'utf8').includes('Find a story')))throw Error('The film’s own script should have nothing of the controls in it')
 // So does the ending, with its own stylesheet.
 const rest=runsOn?pieces(join(bundle,'assets'),bundled.find(f=>f.endsWith('.js'))):undefined
@@ -74,7 +77,7 @@ if(film){
   if(!html.includes('name="film-rewind"')||names.join()!==included.join())throw Error('Check full release controls')
 }
 rmSync(site,{recursive:true,force:true})
-for(const file of [...bundled,...[...town,...controls].map(f=>'assets/'+f),...rest?Object.values(rest):[]])copy(bundle,file)
+for(const file of [...bundled,...[...town,...controls,...drawing].map(f=>'assets/'+f),...rest?Object.values(rest):[]])copy(bundle,file)
 if(film)for(const file of pages)copy('public',file)
 for(const file of [
   'brand/aatf.webp','brand/favicon.png','brand/icon.png','brand/trendai.svg',
@@ -220,7 +223,8 @@ if(!/^[a-z0-9_./,"{}[\]:-]+$/i.test(manifest))throw Error('Unexpected film asset
 const page=html.replace('<script type="module"', `<meta name="film-cels" content='${manifest}'>
   <meta name="film-audio" content="./${scoreFile}">${town.map(f=>`
   <meta name="film-town" content="./assets/${f}">`).join('')}${controls.map(f=>`
-  <meta name="film-controls" content="./assets/${f}">`).join('')}${rest?`
+  <meta name="film-controls" content="./assets/${f}">`).join('')}${drawing.map(f=>`
+  <meta name="film-drawing" content="./assets/${f}">`).join('')}${rest?`
   <meta name="film-months" content="./${rest.months}">
   <meta name="film-ending" content="./${rest.script}">
   <meta name="film-ending-style" content="./${rest.style}">`:''}
