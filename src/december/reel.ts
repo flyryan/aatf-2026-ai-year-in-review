@@ -7,6 +7,7 @@ import {start,at,cutAt,land,fade} from './timing.ts'
 import {groups,stock,typeset,faces,unpack} from './media.ts'
 import {type Shot,project,layer} from './projection.ts'
 import {opening} from './opening.ts'
+import {lay,strike as clearTable} from './ledger.ts'
 import {Insert,early} from './feature.ts'
 import {Guest} from './guest.ts'
 import {Opus} from '../opus/film.ts'
@@ -39,6 +40,7 @@ export class December{
   private insert:Insert
   private guest:Guest
   private joining=false
+  private low=false
   private next=layer()
   private warm:(t:number)=>void
   private shots:Shot[]
@@ -74,6 +76,9 @@ export class December{
     this.insert.ahead(t,this.canvas.width,this.canvas.height)
     this.guest.ahead(t,this.canvas.width,this.canvas.height)
     this.warm(t)
+    if(t<at.hearing-1||t>at.hearing+3)clearTable()
+    // The picture card of reduced motion shows the binder only.
+    else if(!this.low)lay({...stage(this.c,this.canvas.width,this.canvas.height,t-at.hearing,this.a)})
     // The towers of December 15 come back for the last stories.
     if(t>=at.agents-2.1&&t<=at.espresso+.4||t>=at.metr-2.1&&t<=at.slowdown+.4)glaze(1)
     else forget()
@@ -90,6 +95,7 @@ export class December{
   }
   frameAt(time:number,low=false){
     const t=land(time-start)
+    this.low=low
     if(t<0){
       this.joining=t>=-1
       this.insert.release()

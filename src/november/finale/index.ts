@@ -1,5 +1,5 @@
 import {lab} from './lab.ts'
-import {dates} from './calendar.ts'
+import {dates,dated} from './calendar.ts'
 import {order} from './delivery.ts'
 import {den} from './den.ts'
 import {sheets} from './course.ts'
@@ -54,6 +54,17 @@ let layer:C|undefined
 // golf course gets no such frame any more.
 export function clearCourse(){layer=sheets.meadow=sheets.tube=undefined}
 emptied(clearCourse)
+// The way out of the link onto the golf course takes three sheets as large as the picture.
+// They are made just before, one a picture.
+const soon=.8
+export function prepareFinale(w:number,h:number,time:number){
+  const u=time-linkInsert.start-linkInsert.seconds
+  if(u<-soon||u>-.34)return
+  const ready=()=>{const c=sheet(w,h);c.clearRect(0,0,1,1);return c}
+  if(!sheets.meadow)sheets.meadow=ready()
+  else if(!sheets.tube)sheets.tube=ready()
+  else layer??=ready()
+}
 // Feed time continuously through the cutaway so the last two lights
 // share the precise position and movement of Ben’s head switches.
 export const drawFinale:Shot=(c,w,h,time,a,low)=>{
@@ -67,7 +78,7 @@ export const drawFinale:Shot=(c,w,h,time,a,low)=>{
   if(u>0&&u<insert.seconds+.38){
     const opacity=windowed(u,0,.4,insert.seconds-.34,insert.seconds+.38)
     if(opacity>=1||low){
-      layer=undefined
+      if(u<insert.seconds-soon)layer=undefined
       link(c,w,h,u,a,low)
     }else{
       if(u<1)proof(c,w,h,insert.at+u,a)
@@ -83,6 +94,6 @@ export const drawFinale:Shot=(c,w,h,time,a,low)=>{
   if(t>insert.at&&t<324.47)den(c,w,h,t,a)
   else sheets.meadow=sheets.tube=undefined
   if(t>323.71&&t<328.46)order(c,w,h,t,a)
-  if(t>327.81&&t<334.64)dissolve(c,ease(327.81,328.45,t),()=>dates(c,w,h,t,a))
+  if(t>dated.from&&t<dated.to)dissolve(c,ease(dated.from,328.45,t),()=>dates(c,w,h,t,a))
   if(t>333.68)lab(c,w,h,t,a)
 }

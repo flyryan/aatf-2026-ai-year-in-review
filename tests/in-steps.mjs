@@ -65,7 +65,7 @@ test('The golf course is laid out before it is seen, a sheet a step, and comes o
   const whole=picture(jump).slice(0,5)
   assert.ok(whole[1].length>300000)
   let n=0;for(const _ of prepareCourse(play))n++
-  assert.equal(n,7);assert.deepEqual(taken(),whole)
+  assert.equal(n,10);assert.deepEqual(taken(),whole)
   // The picture itself has nothing left to lay out, and neither has the next scene.
   const laid=sheets=>sheets.filter(sheet=>whole.includes(sheet)).length
   assert.equal(laid(picture(play)),0)

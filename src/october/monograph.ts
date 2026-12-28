@@ -3,7 +3,7 @@ import {edge,rand,star} from '../september/stage.ts'
 import {point} from './cupola.ts'
 import {type Orbit,folio,height,thickness,width} from './bindings.ts'
 import {panel} from './stacks.ts'
-import {emptied} from '../overture/kept.ts'
+import {early} from '../overture/early.ts'
 
 function binding(){
   const c=sheet(width*6,height*6)
@@ -75,13 +75,16 @@ function edges(){
   for(const x of [0,88]){c.fillStyle='#842119';c.fillRect(x,0,8,528)}
   return c.canvas
 }
-function bound(){return {face:binding(),spine:spine(),paper:endpaper(),edges:edges()}}
-let textures:ReturnType<typeof bound>|undefined
-emptied(()=>{textures=undefined})
+export const bound=early(function*(){
+  const face=binding();yield
+  const back=spine();yield
+  const paper=endpaper();yield
+  return {face,spine:back,paper,edges:edges()}
+})
 export function monograph(c:C,cam:Orbit){
   const {page,opening,reach}=folio(cam.t)
   const at=(u:number,v:number,d=0,fold=0)=>cam.flat(...page(u,v,d,fold))
-  const {face,spine,paper,edges}=textures??=bound()
+  const {face,spine,paper,edges}=bound.get('')
   const a=at(0,0),b=at(1,0),d=at(1,1),e=at(0,1)
   const A=at(0,0,-thickness),B=at(1,0,-thickness)
   const D=at(1,1,-thickness),E=at(0,1,-thickness)

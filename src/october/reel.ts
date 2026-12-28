@@ -23,6 +23,9 @@ import {withdrawal,ledger} from './recall.ts'
 import {filing,cover,crown} from './filing.ts'
 import {pandoc,carbon,astrolabe,throughGlass} from './comparison.ts'
 import {eth} from './folio.ts'
+import {there} from '../overture/early.ts'
+import {skins} from './cases.ts'
+import {bound} from './monograph.ts'
 import {auroralSilk} from './polar.ts'
 import {throughLeaf} from './postcard.ts'
 import {genie,snow,prepareWeather} from './genie.ts'
@@ -128,6 +131,8 @@ export class October{
   prepareNext(time:number){
     this.previous.prepareNext(time)
     this.warm(time-start)
+    const wall=time-start-cuts[ids.indexOf('eth')]
+    if(wall>-1.5-overlap[ids.indexOf('eth')]&&wall<3&&there(this.a.shelf)){skins.step('',this.a.shelf);bound.step('')}
     if(!streaming&&time>start+at.genie-8&&time<start+at.genie-1)void prepareWeather(this.a)
   }
   private render(c:C,w:number,h:number,t:number,low:boolean){

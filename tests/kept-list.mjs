@@ -22,7 +22,7 @@ const reasons={
     april/glove.ts buffer · january/plume.ts Plume.buf · riemann/mist.ts painting
     ending/landing/bend.ts off`,
   'It goes with another that is let go: whoever holds it forgets it as a whole.':`
-    april/whip.ts Whip.sheets · february/drawer.ts Drawer.first Drawer.ink Drawer.stack Drawer.wood · january/coast.ts Coast.wash
+    february/drawer.ts Drawer.first Drawer.ink Drawer.stack Drawer.wood · january/coast.ts Coast.wash
     january/meadow.ts Meadow.tufts Meadow.atlas · july/frame.ts cutout.part · june/switchboard.ts red green
     may/weather.ts Postcard.c Postcard.tower Postcard.roof Postcard.set accumulation.mask accumulation.surface · october/stacks.ts cuts · riemann/paperLight.ts paperLight.surface`,
   'Its scene has a 3D canvas of its own, and is thrown away and built anew.':`

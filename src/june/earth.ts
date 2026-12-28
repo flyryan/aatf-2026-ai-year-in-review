@@ -1,7 +1,7 @@
 import {type C,type Point,ease,oval,paint,sheet,spot,tint,windowed,TAU} from '../overture/paint.ts'
 import {mod,rand} from '../stage/math.ts'
 import land from './land.json' with {type:'json'}
-import {emptied} from '../overture/kept.ts'
+import {early} from '../overture/early.ts'
 
 // Natural Earth 1:110m land polygons, public domain. The source rings
 // in land.json store each longitude and latitude in hundredths of a
@@ -90,23 +90,23 @@ function atlas(turn:number){
   }
   return shape
 }
-let crosshatch:HTMLCanvasElement|undefined
-emptied(()=>{crosshatch=undefined})
-function grain(c:C){
-  if(!crosshatch){
-    const s=sheet(826,826)
-    s.lineWidth=.77
-    for(let i=-200;i<419;i++){
-      s.beginPath();s.moveTo(0,4*i);s.lineTo(826,4*i+826)
-      s.strokeStyle=i%3===0?'#fff1ce35':'#310f1b30';s.stroke()
-    }
-    for(let k=0;k<22366;k++){
-      const x=rand(2*k+3)*825,y=rand(2*k+5.21)*825,size=rand(3.749*k)*2.44
-      s.fillStyle=k%2?'#ffe6a451':'#0c183d62';s.fillRect(x,y,size,size)
-    }
-    crosshatch=s.canvas
+// 23,000 strokes, laid down before the globe comes on.
+export const weave=early(function*(){
+  const s=sheet(826,826)
+  s.lineWidth=.77
+  for(let i=-200;i<419;i++){
+    s.beginPath();s.moveTo(0,4*i);s.lineTo(826,4*i+826)
+    s.strokeStyle=i%3===0?'#fff1ce35':'#310f1b30';s.stroke()
   }
-  c.drawImage(crosshatch,-182,-182,364,364)
+  for(let k=0;k<22366;k++){
+    if(k%1500===0)yield
+    const x=rand(2*k+3)*825,y=rand(2*k+5.21)*825,size=rand(3.749*k)*2.44
+    s.fillStyle=k%2?'#ffe6a451':'#0c183d62';s.fillRect(x,y,size,size)
+  }
+  return s.canvas
+})
+function grain(c:C){
+  c.drawImage(weave.get(''),-182,-182,364,364)
 }
 function tiltedGrid(c:C,turn:number,pitch:number){
   const p=new Path2D(),sp=Math.sin(pitch*rad),cp=Math.cos(pitch*rad)

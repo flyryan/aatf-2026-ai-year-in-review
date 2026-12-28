@@ -1,7 +1,8 @@
 import {type C,type Set,type Point,locate,ease,dissolve,text,rect,oval,brass,spot,line,
   steel,edge,halo,windowed,track,tint,paint,pen,specks,rand,sheet,pearl,TAU,sparkle,sat} from './stage.ts'
-import {testify,strike,rings,landing} from './witness.ts'
+import {testify,ready,strike,rings,landing} from './witness.ts'
 import {emptied} from '../overture/kept.ts'
+import {there} from '../overture/early.ts'
 
 const W=598,H=541
 const copper='#94422b',ink='#193543'
@@ -213,12 +214,19 @@ function thread(c:C,u:number,[a,b]:Point,left?:number){
 // turns. Everything up to then belongs to the witness table.
 const settle=(t:number)=>({zoom:track(t,[[0,1.1,-.065],[1.22,1.008,-.07],[3.88,1.047,.037],[7.3,1.135,0],[9.27,1.05,-.018],[12.92,1.01,.01],[14.9,1.43,1.3]]),
   turn:.048-.006*(t-2),x:-303,y:-267})
+const first=(q:C)=>q.drawImage(page(0),0,0,W,H)
+// The witness table takes some twenty steps to lay out. They begin a second before it is seen, if its
+// paintings are there by then.
+export function lay(s:Set){
+  if(s.t>=-1&&s.t<0&&there(s.a.hearing,s.a['drafting-table']))ready(s,settle(landing),first)
+}
+export {strike} from './witness.ts'
 export function papers(s:Set){
   const {w,h,c,t}=s
   const page1=ease(2.8,3.84,t),page2=ease(7.24,8.58,t)
   const {zoom,turn:angle,x,y}=settle(t)
   if(t<landing){
-    testify(s,settle(landing),q=>q.drawImage(page(0),0,0,W,H))
+    testify(s,settle(landing),first)
     c.save();locate(s,zoom);specks(c,t,17);c.restore()
     return
   }

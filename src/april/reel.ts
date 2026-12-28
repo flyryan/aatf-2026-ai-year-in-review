@@ -12,7 +12,7 @@ import {prepareBench,prepareNight,type Night,type Bench} from './bench.ts'
 import {paw} from './catch.ts'
 import {drawRally} from './rally.ts'
 import {drawScore} from './scorecard.ts'
-import {Whip,turning} from './whip.ts'
+import {Whip,turning,before,after} from './whip.ts'
 import {backing,caption} from './captions.ts'
 import {emptied} from '../overture/kept.ts'
 
@@ -53,6 +53,11 @@ export class April{
   }
   resize(w:number,h:number){this.earlier.resize(w,h)}
   prepare(){this.earlier.prepare()}
+  prepareNext(t:number){
+    const age=t-cut.rally
+    if(age>-before-.2&&age<after)this.whip.ready(this.canvas.width,this.canvas.height)
+    else this.whip.clear()
+  }
   private *nightfall(){
     yield* this.glass.prepare()
     yield

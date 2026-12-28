@@ -2,10 +2,10 @@ import {type C,type Point,type Ink,sheet,spot,tint,paint,oval,TAU} from '../over
 import {alpha,edge,source,rand} from '../september/stage.ts'
 import {type Mark,point} from './cupola.ts'
 import {facet} from './studio.ts'
-import {panel} from './stacks.ts'
+import {panel,halves} from './stacks.ts'
 import {center} from './ribbons.ts'
 import {type Orbit,type Volume,axis,interval,pitch,leave,original,rows,response} from './bindings.ts'
-import {emptied} from '../overture/kept.ts'
+import {early} from '../overture/early.ts'
 
 // Sample only the leather faces, never the painted shelves or shadows.
 // Atlas bounds in the 1000 × 750 illustration.
@@ -48,28 +48,25 @@ function cloth(){
   oval(c,0,0,1.8,1.8,'#ffefbc')
   return c.canvas
 }
-let cache=new WeakMap<HTMLImageElement,HTMLCanvasElement[]>()
-emptied(()=>{cache=new WeakMap()})
-function skin(pic:HTMLImageElement){
-  let all=cache.get(pic)
-  if(!all){
-    const src=source(pic),s=src.width/1000
-    all=spines.map(([x,y,w,h],i)=>{
-      const c=sheet(92,400)
-      c.drawImage(src,x*s,y*s,w*s,h*s,0,0,92,400)
-      c.fillStyle=tint(c,0,0,92,0,'#1a0b1094','#ffeea715','#f5ae5a15','#150e161a','#140a0fb6')
-      c.fillRect(0,0,92,400)
-      c.fillStyle=tint(c,0,0,0,400,'#fff0bc32','#29131a00','#08112400','#1a111469')
-      c.fillRect(0,0,92,400)
-      c.lineWidth=3.4;c.strokeStyle='#120a12';c.strokeRect(0,0,92,400)
-      if(i===11||i===16)edge(c,[8,9],[83,9],2.5,'#ffdba6cf')
-      return c.canvas
-    })
-    all.push(cloth())
-    cache.set(pic,all)
+// The spines, each with its two halves for the panels, one a picture before the wall comes on.
+export const skins=early(function*(pic:HTMLImageElement){
+  const src=source(pic),s=src.width/1000,all:HTMLCanvasElement[]=[]
+  for(const [i,[x,y,w,h]] of spines.entries()){
+    const c=sheet(92,400)
+    c.drawImage(src,x*s,y*s,w*s,h*s,0,0,92,400)
+    c.fillStyle=tint(c,0,0,92,0,'#1a0b1094','#ffeea715','#f5ae5a15','#150e161a','#140a0fb6')
+    c.fillRect(0,0,92,400)
+    c.fillStyle=tint(c,0,0,0,400,'#fff0bc32','#29131a00','#08112400','#1a111469')
+    c.fillRect(0,0,92,400)
+    c.lineWidth=3.4;c.strokeStyle='#120a12';c.strokeRect(0,0,92,400)
+    if(i===11||i===16)edge(c,[8,9],[83,9],2.5,'#ffdba6cf')
+    all.push(c.canvas);halves(c.canvas)
+    yield
   }
+  all.push(cloth())
   return all
-}
+})
+const skin=(pic:HTMLImageElement)=>skins.get('',pic)
 export function marked(pic:HTMLImageElement){
   return skin(pic)[edition]
 }

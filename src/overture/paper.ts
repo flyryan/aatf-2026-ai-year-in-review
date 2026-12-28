@@ -1,10 +1,12 @@
-import {type C,type Paints,type Point,paint,spot,tint,oval,sheet,keys,ease,pulse,windowed,mix,type} from './paint.ts'
+import {safari,type C,type Paints,type Point,paint,spot,tint,oval,sheet,keys,ease,pulse,windowed,mix,type} from './paint.ts'
 import {brace,readAlong,pencil,leftGrasp,pinchCorner} from './hands.ts'
 import {terminals} from './terminals.ts'
 import {sat,rand} from '../stage/math.ts'
 import {passing} from './shadow.ts'
 import {whole} from '../stage/whole.ts'
 import {emptied} from './kept.ts'
+import {there} from './early.ts'
+import {finish} from './steps.ts'
 
 const red='#c12829', black='#232028',gray='#514e46'
 const graphite='#514338'
@@ -43,12 +45,14 @@ function printedTabs(c:C,x:number,y:number,width:number){
   terminals(c,x-width/2,y-width*24/340,width,12,true,true)
 }
 
-function letterpress(p:Paints,w:number,h:number,edition:'quote'|'title'|'notes'|'unfinished'){
+// In a few steps: the paper itself, the crest, the large type and the grain take Safari 5 to 11 ms each the first time.
+function* letterpress(p:Paints,w:number,h:number,edition:'quote'|'title'|'notes'|'unfinished'):Generator<void,HTMLCanvasElement>{
   const c=sheet(w*2,h*2),m=w<550
   c.scale(2,2)
   c.drawImage(p.stock,0,0,w,h)
   c.fillStyle=tint(c,0,0,w*.35,h,'#fac6753d','#ffedb516','#e9b66e46')
   c.fillRect(0,0,w,h)
+  yield
   const left=m?31:51
   if(edition==='notes'){
     type(c,'January 2, 2026',left,m?68:58,31,black,'700 Gotham')
@@ -63,6 +67,7 @@ function letterpress(p:Paints,w:number,h:number,edition:'quote'|'title'|'notes'|
   if(edition==='quote'||edition==='unfinished'){
     const logo=m?52:54
     c.drawImage(p.crest,left,37,logo,logo)
+    yield
     if(m){
       type(c,'AATF’s 2025',left+65,58,19,black,'700 Gotham')
       type(c,'AI Year in Review',left+65,82,19,black,'700 Gotham')
@@ -83,6 +88,7 @@ function letterpress(p:Paints,w:number,h:number,edition:'quote'|'title'|'notes'|
     // The company's own mark, in its colors for light paper, ends where the rule does.
     const mark=m?112:156,tall=mark*p.trendai.height/p.trendai.width
     c.drawImage(p.trendai,w-left-mark,63.5-tall/2,mark,tall)
+    yield
     paint(c,'M'+left+' 111 H'+(w-left),null,2,black)
     if(m) {
       type(c,'AATF’s',left,181,54,black)
@@ -100,6 +106,7 @@ function letterpress(p:Paints,w:number,h:number,edition:'quote'|'title'|'notes'|
     const row=m?144:206
     printedTabs(c,w-left-row/2,base+39,row)
   }
+  yield
   grain(c,w,h)
   return c.canvas
 }
@@ -227,23 +234,36 @@ export type NotebookTurn={cut:number,lift:number,settle:number}
 
 export class Paper {
   private plates=new Map<string,HTMLCanvasElement>()
-  constructor(private p:Paints,readonly notebook?:NotebookTurn){emptied(me=>me.plates.clear(),this)}
-  prepare(phone:boolean){
+  private press?:{id:string,run:Generator<void,HTMLCanvasElement>}
+  constructor(private p:Paints,readonly notebook?:NotebookTurn){emptied(me=>me.clear(),this)}
+  prepare(phone:boolean){while(this.print(phone));}
+  // The next step of the next plate that is missing. False if there is none.
+  print(phone:boolean){
     const w=phone?410:710,h=phone?560:431
     for(const name of ['quote','notes','title'] as const){
-      if(!this.plates.has(w+name))this.plates.set(w+name,letterpress(this.p,w,h,name))
+      const id=w+name
+      if(this.plates.has(id))continue
+      if(this.press?.id!==id)this.press={id,run:letterpress(this.p,w,h,name)}
+      const {done,value}=this.press.run.next()
+      if(done){this.plates.set(id,value);this.press=undefined}
+      return true
     }
     // Prepaint the completed sheet once. The first frame of the turn can
     // follow the desk cut without allocating a new large canvas on that frame.
     const id=w+'written'
-    if(!this.plates.has(id)){
-      const mark=sheet(w*2,h*2)
-      mark.drawImage(this.plates.get(w+'notes')!,0,0)
-      mark.scale(2,2)
-      write(mark,w,h,15)
-      this.plates.set(id,mark.canvas)
-    }
+    if(this.plates.has(id))return false
+    const mark=sheet(w*2,h*2)
+    mark.drawImage(this.plates.get(w+'notes')!,0,0)
+    mark.scale(2,2)
+    write(mark,w,h,15)
+    this.plates.set(id,mark.canvas)
+    return true
   }
+  clear(){this.plates.clear();this.press=undefined}
+  // Safari unpacks a picture beside the page if it is asked before the first drawing.
+  unpack(){if(safari)for(const p of [this.p.stock,this.p.crest])p.decode?.().catch(()=>{})}
+  // Whether everything printed on it is there.
+  get inked(){return there(this.p.stock,this.p.crest,this.p.trendai)}
   // Project the same piece of paper into desk coordinates once. Supersampling
   // here keeps the oblique pencil marks stable even during a slow camera move.
   deskSheet(phone:boolean,written:boolean){
@@ -327,7 +347,7 @@ export class Paper {
     }
     if(copy){
       const key=W+'unfinished'
-      if(!this.plates.has(key))this.plates.set(key,letterpress(this.p,W,H,'unfinished'))
+      if(!this.plates.has(key))this.plates.set(key,finish(letterpress(this.p,W,H,'unfinished')))
       c.drawImage(this.plates.get(key)!,0,0,W,H)
       copy.draw(c,W,H,plate('quote'))
     }else c.drawImage(plate(intro?'quote':writing?'notes':'title'),0,0,W,H)

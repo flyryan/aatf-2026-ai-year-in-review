@@ -38,6 +38,8 @@ async function turnBitmap(image:HTMLImageElement){
 export class Feature {
   private c:C
   private room:Studio
+  private page:Paper
+  private unpacked=false
   private glow=new Reflections()
   private world:Optics|CanvasOptics
   private lastStill?:number
@@ -54,7 +56,7 @@ export class Feature {
     // their own they were made smaller on the page's thread, in the middle of the first frame.
     this.warm=ahead([[30.12,47.57,plates.portrait,plates.coat,plates.paw,plates.witness]],google&&streaming?undefined:turnBitmap)
     this.c=frame.getContext('2d',{alpha:false})!
-    this.room=new Studio(art,new Paper(art))
+    this.page=new Paper(art);this.room=new Studio(art,this.page)
     const target=document.createElement('canvas')
     const gl=graphics(target,{alpha:true,antialias:true,preserveDrawingBuffer:true})
     if(gl){
@@ -89,7 +91,16 @@ export class Feature {
     }
   }
   invalidate(){this.lastStill=undefined}
-  prepareNext(t:number){this.warm(t)}
+  prepareNext(t:number){
+    this.warm(t)
+    // The notebook on the desk is printed in the second before it is seen, a plate a picture.
+    if(t>6||t<-1.5){this.page.clear();this.unpacked=false}
+    else if(t<=-1&&!this.unpacked){this.unpacked=true;this.page.unpack()}
+    else if(t>-1&&t<0&&this.page.inked){
+      const phone=this.frame.width/this.frame.height<1.01
+      if(!this.page.print(phone))this.page.deskSheet(phone,true)
+    }
+  }
   dispose(){this.warm(-1);this.world.dispose()}
   frameAt(clock:number,reduced=false){
     const {width:w,height:h}=this.frame
