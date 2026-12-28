@@ -7,6 +7,7 @@ import {guide as make,keys} from './guide/open.ts'
 import {called,clock,dots,enough,far,faster,find,indexAt,lasting,losable,months,neighbour,notches,place,plain,rated,recall,remember,speeds,spoken,stories,wayBack,withParts,type Part,type Story} from './places.ts'
 import {reading} from './moment/story.ts'
 import {moment} from './moment/index.ts'
+import {session} from './moment/keys.ts'
 import type {Remote,Controls} from './player.ts'
 import type {small} from './peek.ts'
 import type {emptied} from './kept.ts'
@@ -215,12 +216,20 @@ export function controls(parts:readonly Part[],{small,emptied}:Own){
   window.addEventListener('pagehide',leave)
   document.addEventListener('visibilitychange',()=>{if(document.hidden)leave()})
 
+  const what=(t:number)=>{
+    const list=told(),story=list[indexAt(list,t)]
+    return {when:story.when||month(t),title:story.film??(story.when||story.part?story.title:'')}
+  }
+  const step=(list:readonly {at:number}[],way:1|-1)=>{const to=neighbour(list,film!.time(),way);if(to)film!.seek(to.at);film!.show()}
+  // ---- the keyboard's own Play and its neighbours, the lock screen
+  const tells=session({story:way=>step(told(),way),by(s){film!.seek(film!.time()+s);film!.show()},to(t){film!.seek(t);film!.show()}})
+
   // ---- keys that the player itself leaves alone
   function key(e:KeyboardEvent){
     if(!film||e.defaultPrevented||page.dataset.state==='poster'||document.querySelector('dialog[open]')||e.altKey||e.metaKey||e.ctrlKey)return
     // Held down, these would open and close over and over.
     if(e.repeat&&['c','/','?'].includes(e.key.toLowerCase())){e.preventDefault();return}
-    const at=film.time(),step=(list:readonly {at:number}[],way:1|-1)=>{const to=neighbour(list,at,way);if(to)film!.seek(to.at);film!.show()}
+    const at=film.time()
     switch(e.key.toLowerCase()){
       case 'c':chapters();break
       case '/':chapters(true);break
@@ -243,10 +252,7 @@ export function controls(parts:readonly Part[],{small,emptied}:Own){
 
   return {
     // What stands at a second of the film, for the picture above the scrubber.
-    at(t:number){
-      const list=told(),story=list[indexAt(list,t)]
-      return {when:story.when||month(t),title:story.film??(story.when||story.part?story.title:'')}
-    },
+    at:what,
     // later.ts listens for keys and links from the start of the page.
     key,shut:()=>shut(false),
     ready(play:(t:number)=>void){jump=play},
@@ -257,6 +263,7 @@ export function controls(parts:readonly Part[],{small,emptied}:Own){
         second(t){
           name(t)
           const list=told();reads(list[indexAt(list,t)])
+          const {when,title}=what(t);tells(title,when)
           // A screen reader says every change of a slider that has the focus. While the film runs
           // it hears of the time once a minute, and at once after every step somebody takes.
           const minute=Math.floor(t/60),playing=page.dataset.state==='playing'

@@ -133,7 +133,9 @@ const tests={
     const jpg=await file.path(),{width,height}=await sharp(jpg).metadata();assert.deepEqual([width,height],[3456,2160])
     const small=x=>sharp(x).resize(432,270,{kernel:'lanczos3'}).removeAlpha().raw().toBuffer(),[a,b]=await Promise.all([small(jpg),small(Buffer.from(before[2].split(',')[1],'base64'))])
     const off=a.reduce((n,v,i)=>n+Math.abs(v-b[i]),0)/a.length;console.log('moment: saved picture is',off.toFixed(2),'steps from the screen');assert.ok(off<3)
-    await p.waitForTimeout(400);const after=await shot();assert.deepEqual(after.slice(0,2),before.slice(0,2));assert.ok(after[2]===before[2],'the film shows the same picture as before')
+    await p.waitForTimeout(400);const after=await shot();assert.deepEqual(after.slice(0,2),before.slice(0,2));
+    // Not dot for dot: what a scene paints ahead for a size is painted anew, at another moment.
+    const [c,d]=await Promise.all([before,after].map(x=>sharp(Buffer.from(x[2].split(',')[1],'base64')).removeAlpha().raw().toBuffer())),still=c.reduce((n,v,i)=>n+Math.abs(v-d[i]),0)/c.length;assert.ok(still<.1,'the film shows another picture than before: '+still)
     assert.match(await p.locator('#status').innerText(),/^Picture saved, 3456 × 2160$/);assert.equal(await p.state(),'paused');near(await p.t(),+(await p.t()).toFixed(2))
     // Where the browser's graphics stop on the way, the canvas is dark. Nobody gets that as a picture.
     await p.evaluate(()=>{const {prototype:c}=CanvasRenderingContext2D,real=c.getImageData;let n=0;window.real=()=>{c.getImageData=real}
@@ -155,6 +157,31 @@ const tests={
     await p.evaluate(()=>{no=1});await p.tap('#share');await p.tap('#moment button:last-child');await p.waitForFunction(()=>/ready/.test(document.querySelector('#moment').textContent),null,{timeout:20000})
     await p.tap('#moment button:last-child');await p.waitForFunction(()=>sent.length===3);assert.equal(await p.locator('#moment').isHidden(),true)
     return p
+  },
+  async media(){
+    // The keyboard's own keys and the lock screen: what plays, and the way through it.
+    const p=await open('#t=478',{},p=>p.addInitScript(()=>{
+      window.hands={};const set=MediaSession.prototype.setActionHandler
+      MediaSession.prototype.setActionHandler=function(name,f){hands[name]=f;return set.call(this,name,f)}
+    }))
+    const says=()=>p.evaluate(()=>{const m=navigator.mediaSession.metadata;return m&&[m.title,m.artist,m.album,m.artwork[0]?.src]}),press=(name,more={})=>p.evaluate(([name,more])=>hands[name]({action:name,...more}),[name,more])
+    await p.keyboard.press('k');await p.runs();await p.waitForFunction(()=>navigator.mediaSession.metadata)
+    const [title,artist,album,art]=await says()
+    assert.deepEqual([title,artist,album],['AI agents cut robot training time from over 90 minutes to about 40','AATF’s 2026 AI Year in Review','Jun 18'])
+    assert.equal((await p.request.get(art)).headers()['content-type'],'image/jpeg');assert.ok(art.startsWith(site.url),art)
+    // Browsers play and pause by themselves, so those keys are left to them.
+    assert.deepEqual(await p.evaluate(()=>Object.keys(hands).sort()),['nexttrack','previoustrack','seekbackward','seekforward','seekto'])
+    let t=await p.t();await press('seekbackward');await p.waitForTimeout(300);assert.ok(Math.abs(await p.t()-t+10)<1.5);await p.runs()
+    await press('nexttrack');await p.waitForFunction(()=>navigator.mediaSession.metadata.album!=='Jun 17');t=await p.t()
+    await press('seekto',{seekTime:1000});await p.waitForFunction(()=>Math.abs(document.querySelector('#position').value-1000)<3);await p.runs()
+    // A film that stands goes on standing, and nothing asks for sound.
+    await p.keyboard.press('k');assert.equal(await p.state(),'paused')
+    await p.evaluate(()=>{window.plays=0;const real=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){plays++;return real.call(this)}})
+    t=await p.t();for(const name of ['nexttrack','seekforward','previoustrack'])await press(name)
+    await p.waitForTimeout(700);assert.equal(await p.state(),'paused');assert.equal(await p.evaluate(()=>plays),0);assert.notEqual(await p.t(),t)
+    // Somebody reads: a key that moves the film would do it behind their back.
+    await p.keyboard.press('s');await p.waitForSelector('#notes[open]');t=await p.t();await press('nexttrack');await p.waitForTimeout(200);near(await p.t(),t,.05)
+    assert.deepEqual(p.errors,[]);return p
   },
   async pictures(){
     // Whoever leaps to a month sees its pictures first, whatever else the list still waits for.
