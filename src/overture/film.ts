@@ -43,9 +43,10 @@ export class Film {
   }
   private town(){
     if(!this.city){
-      this.city=new Vortex(this.bg,this.art.skyline)
       // A canvas keeps its first context for life.
-      again(()=>{this.city=undefined;this.bg=document.createElement('canvas')})
+      const over=()=>{if(this.city===city){this.city=undefined;this.bg=document.createElement('canvas')}}
+      const city:Vortex=this.city=new Vortex(this.bg,this.art.skyline,over)
+      again(over)
     }
     const {city}=this
     city.resize(this.frame.width,this.frame.height)
@@ -82,7 +83,7 @@ export class Film {
     const room=t<0 || (t>=6.78 && t<cut) || (t>=15.62 && t<21.87) || (t>=reveal && t<44.97)
     const reflect=!reduced && t>=reveal && t<39.47
     c.save()
-    if(city||reflect)this.city!.draw(t,reduced)
+    if(city||reflect)(this.city??this.town()).draw(t,reduced)
     let tab:[number,number]|undefined
     if(room){
       const key=t<0?-1:t<9?7.99:t<11?10.7:t<13?11.8:t<18.7?17.8:t<20.38?19:t<36?21:t<38?36.1:t<43?39.64:43.98

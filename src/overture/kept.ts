@@ -19,7 +19,7 @@ function listen(){
     const others=[...lent]
     later(500,()=>{if(others.some(works))replace(false);else later(3500,()=>replace(true))})
   })
-  mine.addEventListener('webglcontextrestored',()=>{if(mine===ear)back()})
+  mine.addEventListener('webglcontextrestored',()=>{if(mine===ear){missing.clear();back()}})
   voice=mine.getContext('webgl',{antialias:false,depth:false}) as WebGLRenderingContext|null
 }
 // Time counts only while somebody looks, and starts again when they come back: an iPad stops the page
@@ -42,9 +42,19 @@ const works=(one:WeakRef<WebGL2RenderingContext>)=>{const gl=one.deref();if(!gl)
 function replace(stopped:boolean){
   const [old,said]=[ear,voice]
   ear=undefined;listen()
-  if(!voice){ear=old;voice=said}
-  else if(stopped)back()
+  if(!voice){ear=old;voice=said;return}
+  if(stopped)back()
   else{gone=false;returns.forEach(attempt)}
+  tell()
+}
+// Whoever's canvas was taken hears of it once it is sure that the browser won't give it back by itself.
+const missing=new Map<WebGL2RenderingContext,()=>void>()
+function tell(){
+  voice?.getError?.()
+  if(gone||!voice||voice.isContextLost())return
+  const all=[...missing].filter(([gl])=>gl.isContextLost());missing.clear()
+  for(const [,taken] of all)attempt(taken)
+  if(all.length)redraw()
 }
 export function guard(lost:()=>void,back:()=>void){
   listen()
@@ -79,7 +89,9 @@ export const redraw=()=>shows.forEach(attempt)
 // somebody comes back to the page. Without a stop the answer is final: the device has no more.
 const pauses=[1000,2000,4000],due=new Set<()=>void>(),renews:(()=>void)[]=[]
 let refused=false,gone=false,tries=0,timer:ReturnType<typeof setTimeout>|undefined
-export function graphics(canvas:HTMLCanvasElement,options:WebGLContextAttributes){
+// `taken` is for whoever keeps such a canvas while other scenes play: if it alone is taken away, it never
+// comes back, and the owner has to do without it until he asks for another.
+export function graphics(canvas:HTMLCanvasElement,options:WebGLContextAttributes,taken?:()=>void){
   // The ear never draws. So it says something here, or it would be the next to go.
   voice?.clear?.(voice.COLOR_BUFFER_BIT)
   const gl=canvas.getContext('webgl2',options)
@@ -87,7 +99,10 @@ export function graphics(canvas:HTMLCanvasElement,options:WebGLContextAttributes
   if(gl&&canvas.addEventListener){
     for(const one of lent)if(!one.deref())lent.delete(one)
     const one=new WeakRef(gl);lent.add(one)
-    canvas.addEventListener('webglcontextlost',()=>lent.delete(one),{once:true})
+    canvas.addEventListener('webglcontextlost',()=>{
+      lent.delete(one)
+      if(taken){missing.set(gl,taken);setTimeout(tell,600)}
+    },{once:true})
   }
   return gl
 }

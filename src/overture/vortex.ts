@@ -108,9 +108,9 @@ export class Vortex {
   private context?:CanvasRenderingContext2D
   private canvas:HTMLCanvasElement
   private skyline:HTMLImageElement
-  constructor(canvas:HTMLCanvasElement,skyline:HTMLImageElement){
+  constructor(canvas:HTMLCanvasElement,skyline:HTMLImageElement,taken?:()=>void){
     this.canvas=canvas;this.skyline=skyline
-    const gl=graphics(canvas,{alpha:false,antialias:false,preserveDrawingBuffer:true})
+    const gl=graphics(canvas,{alpha:false,antialias:false,preserveDrawingBuffer:true},taken)
     if(gl){
       this.film=new Film(canvas,gl,skyline,this.geometry)
       canvas.addEventListener('webglcontextrestored',redraw)

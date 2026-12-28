@@ -37,17 +37,29 @@ test('if it is taken all the same, a new one listens, and nothing is painted aga
   assert.equal(ears().length,2);assert.ok(!ears()[1].lost)
   assert.deepEqual(log,['away','back'],'nobody forgets what is still there')
 })
+test('whoever loses a 3D canvas alone hears of it and can ask for another',async()=>{
+  const said=[],one=new Canvas();graphics(one,{},()=>said.push('taken'))
+  take(one);await wait(700);assert.deepEqual(said,['taken'])
+  const two=new Canvas();graphics(two,{},()=>said.push('stop'));log.length=0;everything('and back');await wait(700)
+  assert.deepEqual(said,['taken'],'a stop is no such thing: the canvas comes back');assert.deepEqual(log,['away','forgotten','back'])
+})
+test('that holds if all of them were taken at once, too, and the one that listens with them',async()=>{
+  const said=[],one=new Canvas();graphics(one,{},()=>said.push('taken'));log.length=0
+  for(let i=0;i<most;i++)new Canvas().getContext('webgl2')
+  await wait(1000);assert.deepEqual(said,[],'it might still be a stop')
+  await wait(3500);assert.deepEqual(said,['taken']);assert.deepEqual(log,['away','forgotten','back']);assert.ok(!ears().at(-1).lost)
+})
 test('the new one hears a real stop as the first one did',async()=>{
   log.length=0;everything('and back')
   assert.deepEqual(log,['away','forgotten','back'])
-  await wait(700);assert.equal(ears().length,2);assert.equal(log.length,3,'and once only')
+  await wait(700);assert.equal(ears().length,3);assert.equal(log.length,3,'and once only')
 })
 test('a stop after which nothing is heard ends all the same, and then everything counts as empty',async()=>{
   log.length=0;everything()
   await wait(1000);assert.deepEqual(log,['away'],'no other canvas works: nobody says that nothing has happened')
   // A canvas from after the stop is no proof.
   scene();await wait(3300)
-  assert.deepEqual(log,['away','forgotten','back']);assert.equal(ears().length,3)
+  assert.deepEqual(log,['away','forgotten','back']);assert.equal(ears().length,4)
 })
 test('while nobody looks, nothing is decided',async()=>{
   log.length=0;const last=ears().at(-1);for(let i=0;i<3;i++)scene()
