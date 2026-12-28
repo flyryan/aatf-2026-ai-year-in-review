@@ -41,15 +41,21 @@ uniform vec3 hush;varying float across;varying vec3 c;
 void main(){gl_FragColor=vec4(c*exp(-3.6*across*across)*hush.x,0.);}`
 export class Threads{
   readonly meshes:Mesh[]=[]
-  private readonly geometry=new InstancedBufferGeometry()
+  private readonly geometries:InstancedBufferGeometry[]=[]
   constructor(shared:Record<string,IUniform>,count:number,steps:number){
-    const g=this.geometry,xy:number[]=[],index:number[]=[],seed:number[]=[],ink:number[]=[],rand=random(4711)
+    const rand=random(4711),raw=Uint8Array.from(atob(book.means),c=>c.charCodeAt(0))
+    const all=Array.from({length:count},()=>{const s=Math.floor(rand()*seconds);return {seed:[rand(),rand(),rand(),rand()],ink:[raw[3*s],raw[3*s+1],raw[3*s+2]]}})
+    // The few long ones run far round the swirl. They get more points, or they have corners.
+    const long=(s:number[])=>.40*s[1]*s[1]+(s[2]>=.965?.65:0)>.3
+    this.add(shared,all.filter(a=>!long(a.seed)),steps);this.add(shared,all.filter(a=>long(a.seed)),steps*4)
+  }
+  private add(shared:Record<string,IUniform>,all:{seed:number[],ink:number[]}[],steps:number){
+    const g=new InstancedBufferGeometry(),xy:number[]=[],index:number[]=[],seed=all.flatMap(a=>a.seed),ink=all.flatMap(a=>a.ink)
+    this.geometries.push(g)
     for(let i=0;i<=steps;i++){const k=i*2;xy.push(i/steps,-1,0,i/steps,1,0);if(i<steps)index.push(k,k+1,k+2,k+2,k+1,k+3)}
-    const raw=Uint8Array.from(atob(book.means),c=>c.charCodeAt(0))
-    for(let i=0;i<count;i++){const s=Math.floor(rand()*seconds);seed.push(rand(),rand(),rand(),rand());ink.push(raw[3*s],raw[3*s+1],raw[3*s+2])}
     g.setAttribute('position',new Float32BufferAttribute(xy,3));g.setIndex(index)
     g.setAttribute('seed',new InstancedBufferAttribute(new Float32Array(seed),4));g.setAttribute('ink',new InstancedBufferAttribute(new Uint8Array(ink),3,true))
-    g.instanceCount=count
+    g.instanceCount=all.length
     for(const flip of [-1,1]){
       const m=new Mesh(g,new ShaderMaterial({uniforms:{...shared,flipY:{value:flip}},vertexShader,fragmentShader,transparent:true,depthWrite:false,
         blending:CustomBlending,blendEquation:AddEquation,blendSrc:OneFactor,blendDst:OneFactor,blendSrcAlpha:ZeroFactor,blendDstAlpha:OneFactor}))
@@ -58,5 +64,5 @@ export class Threads{
   }
   // Only while there is a swirl.
   set(t:number){for(const m of this.meshes)m.visible=t>cue.lift+.3&&t<cue.release+1.6}
-  dispose(){this.geometry.dispose();for(const m of this.meshes)(m.material as ShaderMaterial).dispose()}
+  dispose(){for(const g of this.geometries)g.dispose();for(const m of this.meshes)(m.material as ShaderMaterial).dispose()}
 }

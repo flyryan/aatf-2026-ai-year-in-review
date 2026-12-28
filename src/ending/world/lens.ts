@@ -84,31 +84,52 @@ void main(){
   // All four pixels count, so that an edge between soft and sharp has no steps.
   vec2 o=texel*.5;
   // max with the 0 first: light that is no number becomes none, and does not spread.
-  gl_FragColor=vec4(min(vec3(12.),max(vec3(0.),texture2D(scene,at).rgb)),(disc(at+o)+disc(at-o)+disc(at+vec2(o.x,-o.y))+disc(at+vec2(-o.x,o.y)))*.25);
+  vec4 d=vec4(disc(at+o),disc(at-o),disc(at+vec2(o.x,-o.y)),disc(at+vec2(-o.x,o.y)));
+  // Where something near stands before something far, the one is minus and the other plus.
+  // Together they would come to nothing: a sharp pixel in the middle of two soft things, and a
+  // dashed line along the whole edge. There what is near counts, with the size of both.
+  float mean=dot(d,vec4(.25)),size=dot(abs(d),vec4(.25));
+  gl_FragColor=vec4(min(vec3(12.),max(vec3(0.),texture2D(scene,at).rgb)),size>abs(mean)+1e-6?-size:mean);
 }`
 const blur=/* glsl */`
 uniform sampler2D scene;
 uniform vec2 texel;
 uniform vec4 focus;
 varying vec2 at;
+float ring1(float r,float size){return smoothstep(r-focus.z*.2,r+focus.z*.12,size);}
 void main(){
   vec4 c=texture2D(scene,at);
   float own=c.a;
-  vec3 sum=c.rgb;
-  float total=1.,widest=abs(own);
+  vec3 sum=c.rgb,front=vec3(0.);
+  float total=1.,before=0.,count=0.,wide=0.;
   // Three rings and the middle: a fixed pattern leaves no noise behind.
   for(int i=0;i<42;i++){
     float ring=i<7?1.:i<21?2.:3.,n=ring*7.,r=ring/3.*focus.z,a=6.28319*(float(i)-(i<7?0.:i<21?7.:21.)+ring*.5)/n;
     vec4 s=texture2D(scene,at+vec2(cos(a),sin(a))*r*vec2(texel.x/texel.y,1.));
-    // What lies in front spills over us. What lies behind only fills our own disc.
-    float size=s.a>own+.0005?min(abs(s.a),abs(own)*1.6+.0002):abs(s.a);
-    float w=smoothstep(r-focus.z*.2,r+focus.z*.12,size);
+    // What lies in front spills over us. What lies behind only fills our own disc, and shows
+    // through our own edge however sharp it is.
+    float size=s.a>own+.0005?min(max(abs(s.a),-own),abs(own)*1.6+.0002):abs(s.a);
+    float w=ring1(r,size);
     // Small lights open into discs instead of drowning in the average.
-    w*=1.+min(3.,dot(s.rgb,vec3(.3))*1.2);
-    sum+=s.rgb*w;total+=w;
-    if(s.a<0.&&w>.5)widest=max(widest,min(-s.a,r*1.3));
+    float shine=1.+min(3.,dot(s.rgb,vec3(.3))*1.2);
+    if(s.a<0.&&s.a<own-.002){front+=s.rgb*w*shine;before+=w*shine;count+=w;wide+=size*w;}
+    else{sum+=s.rgb*w*shine;total+=w*shine;}
   }
-  gl_FragColor=vec4(sum/total,widest);
+  sum/=total;
+  float widest=abs(own);
+  if(count>.001){
+    // This picture has half the pixels.
+    float pixel=2.*texel.y;
+    // What stands before us covers as much of us as it fills of its own disc: its edge fades
+    // out evenly over what is behind, sharp or not, and has no steps where a ring begins.
+    front/=before;wide/=count;
+    float all=7.*ring1(focus.z/3.,wide)+14.*ring1(focus.z*2./3.,wide)+21.*ring1(focus.z,wide);
+    float cover=min(1.,count/max(all,1.)),mine=smoothstep(.55,1.7,widest/pixel),part=1.-(1.-mine)*(1.-cover);
+    sum=(sum*mine*(1.-cover)+front*cover)/max(part,.0001);
+    // settle makes a part of a size again: this is the size that gives just this part.
+    widest=part>.998?max(widest,max(wide,1.7*pixel)):pixel*(.55+1.15*(.5-sin(asin(1.-2.*part)/3.)));
+  }
+  gl_FragColor=vec4(sum,widest);
 }`
 // The rings leave a little structure. The neighbours fill it in.
 const settle=/* glsl */`

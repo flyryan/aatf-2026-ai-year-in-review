@@ -31,7 +31,7 @@ void main(){
   on=month<0.?0.:month>10.5?smoothstep(${f(cue.near)},${f(cue.near+2.6)},now):smoothstep(0.,.35,now-(${f(cue.light)}+month*${f(cue.lightStep)}));
   // When its last window has flown off, a house is dark.
   on*=1.-smoothstep(-1.6,.2,now-shape.y);
-  on*=1.-sink;id=fract(site.x*.317+site.z*.713);
+  on*=1.-sink;id=month<0.?floor(fract(site.x*.317+site.z*.713)*1024.):-1.;
   w=p;p.y*=flipY;eyeAt=cameraPosition-modelMatrix[3].xyz;
   gl_Position=projectionMatrix*viewMatrix*modelMatrix*vec4(p,1.);
   // One that has gone is not drawn any more.
@@ -56,8 +56,10 @@ void main(){
     vec2 g=q/vec2(1.07,.65),cell=floor(g),e=abs(fract(g)-.5);
     float line1=max(smoothstep(.47-fw.x,.49,e.x),smoothstep(.45-fw.y,.49,e.y))*exp(-px*7.);
     c+=vec3(.0022,.0036,.0050)*line1;
-    // Somebody is always still awake.
-    float lamp=step(.965,hash(cell+id*91.))*step(1.,cell.y)*(1.-line1)*step(on,.01)*exp(-px*2.5);
+    // Somebody is always still awake, but not behind a month's pictures: they cover all but slivers of such a window.
+    // On its way over the wall the house's number changes by a hair, and every spot would
+    // throw the dice for itself. So it is a whole number again here.
+    float lamp=step(.965,hash(cell+floor(id+.5)*.0889))*step(-.5,id)*step(1.,cell.y)*(1.-line1)*step(on,.01)*exp(-px*2.5);
     c+=vec3(.21,.115,.035)*lamp*.5;
     c+=on*vec3(.010,.013,.017)*exp(-edge.x*1.3);
   }else{

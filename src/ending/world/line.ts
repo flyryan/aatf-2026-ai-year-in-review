@@ -23,6 +23,8 @@ export interface LineOptions{
   wakes?:(metres:number,length:number)=>number
   // Points for each metre. A short line that is seen from close by needs more.
   grain?:number
+  // A line so many times as wide has its wax and its unrest so many times as long.
+  finer?:number
 }
 export interface Line{
   readonly root:Group
@@ -38,7 +40,7 @@ export interface Line{
   at(metres:number):Vector3
   dispose():void
 }
-export function line(kit:Kit,{points,width=.017,unrest=1,sharp=false,seed=1,press:lean,wakes,grain=46}:LineOptions):Line{
+export function line(kit:Kit,{points,width=.017,unrest=1,sharp=false,seed=1,press:lean,wakes,grain=46,finer=1}:LineOptions):Line{
   const given=points.map(p=>new Vector3(...p))
   const curve=new CatmullRomCurve3(given,false,'centripetal')
   const rough=sharp?given.slice(1).reduce((s,p,i)=>s+p.distanceTo(given[i]),0):curve.getLength()
@@ -68,7 +70,7 @@ export function line(kit:Kit,{points,width=.017,unrest=1,sharp=false,seed=1,pres
       const bend=i&&i<path.length-1?path[i+1].clone().sub(v).normalize().dot(v.clone().sub(a).normalize()):1
       // How hard the hand leans. The ribbon itself follows only the slow part of
       // it: from point to point its width may not change, or its light has teeth.
-      const slow=lean?.(sums[i],length)??1,press=(.86+.2*Math.sin(sums[i]*1.7+seed)+.14*Math.sin(sums[i]*6.3+seed*4)+.5*Math.min(1,(1-bend)*18))*slow
+      const slow=lean?.(sums[i],length)??1,press=(.86+.2*Math.sin(sums[i]/finer*1.7+seed)+.14*Math.sin(sums[i]/finer*6.3+seed*4)+.5*Math.min(1,(1-bend)*18))*slow
       for(const s of [-1,1]){p.push(v.x,v.y,v.z);along.push(t.x,t.y,t.z);info.push(sums[i],s,press,slow);lit.push(wakes?.(sums[i],length)??1)}
       if(i)index.push(i*2-2,i*2-1,i*2,i*2,i*2-1,i*2+1)
     })
@@ -78,7 +80,7 @@ export function line(kit:Kit,{points,width=.017,unrest=1,sharp=false,seed=1,pres
     return g
   }
   const geometry=build()
-  const u={drawn:{value:[0,0]},gold:{value:0},glow:{value:1},through:{value:0},half1:{value:width/2},reach:kit.air.reach,now:kit.air.now,...typing(kit)}
+  const u={drawn:{value:[0,0]},gold:{value:0},glow:{value:1},through:{value:0},half1:{value:width/2},finer:{value:finer},reach:kit.air.reach,now:kit.air.now,...typing(kit)}
   // The ribbon turns to whoever looks at it, and never gets thinner than the
   // picture can show.
   const vertex=(wide:number)=>/* glsl */`
@@ -97,8 +99,9 @@ void main(){
   k=info.xyz;shines=lit;gl_Position=projectionMatrix*viewMatrix*p;
 }`
   const stroke=new Mesh(geometry,new ShaderMaterial({uniforms:u,transparent:true,side:DoubleSide,vertexShader:vertex(2.1),
-    fragmentShader:/* glsl */`uniform vec2 drawn;uniform float glow;uniform float gold;uniform float now;uniform float half1;uniform float through;varying vec3 k;varying float px;varying float wide1;varying float shines;${noise}${typed}
+    fragmentShader:/* glsl */`uniform vec2 drawn;uniform float glow;uniform float gold;uniform float now;uniform float half1;uniform float finer;uniform float through;varying vec3 k;varying float px;varying float wide1;varying float shines;${noise}${typed}
 void main(){
+  float step1=length(vec2(dFdx(k.x),dFdy(k.x)));
   if(k.x>drawn.x||k.x<drawn.y)discard;
   float x=k.y*wide1,s=k.x,half0=max(px,.5);
   // Round at both ends.
@@ -108,12 +111,14 @@ void main(){
   // Wax on a tooth: it catches on the high spots, tears along the rim, and lies
   // thicker where the hand leaned on it.
   // A thicker line has a coarser tooth, and a tooth finer than a pixel is none.
-  float close=smoothstep(3.5,9.,px)*smoothstep(3.,.4,coc),along1=s/max(k.z,1.);
+  // Where the line runs away from us that holds along it, too.
+  float along1=s/(finer*max(k.z,1.)),each=300.*step1/(finer*max(k.z,1.));
+  float close=smoothstep(3.5,9.,px)*smoothstep(3.,.4,coc)*(1.-smoothstep(1.,2.4,each));
   float tooth=value(vec2(along1*300.,v*4.5+3.))*.55+value(vec2(along1*97.+9.,v*2.2))*.45,press=clamp(k.z-.62,0.,1.);
   // Where gold has run along a thick line, that side is smooth: the gold grows
   // out of the red there and is no stripe of its own.
   float been=smoothstep(-.02,.05,s-mix(drawn.x,drawn.y,gold))*step(.0005,gold),gilt=been*smoothstep(-.35,.95,v)*smoothstep(2.5,6.,px),rough=close*(1.-gilt);
-  float half2=px*(.97+.06*value(vec2(s*31.,5.))+(tooth-.55)*.44*rough),b=max(coc,.62);
+  float half2=px*(.97+.06*value(vec2(s/finer*31.,5.))+(tooth-.55)*.44*rough),b=max(coc,.62);
   float cover=clamp((half2+b-abs(x))/(2.*min(half2,b)),0.,1.)*min(1.,half2/b);
   cover*=mix(1.,smoothstep(.66,.22,tooth+.42*v*v-press*.62),rough);
   float a=cover*mix(open1(),1.,through);
@@ -136,7 +141,7 @@ void main(){
   // The ember runs back from the tip. A thread of gold stays where it was.
   float head=mix(drawn.x,drawn.y,gold),past=k.x-head,been=smoothstep(-.02,.05,past)*step(.0005,gold);
   float thick=smoothstep(2.5,6.,px),sway=mix(1.25+.45*sin(k.x*2.7+now*.5),1.05+.12*sin(k.x*2.7+now*.5),thick)*w,thin=max(mix(.30,.62,thick)*w,.55);
-  float thread=min(1.,thin/b)*exp(-pow((x-sway)/(thin+b*.7),2.));
+  float off1=(x-sway)/(thin+b*.7),thread=min(1.,thin/b)*exp(-off1*off1);
   float run=.42+.58*pow(.5+.5*sin(k.x*3.3-now*2.3),6.),ember=exp(-abs(past)*(past>0.?2.4:16.))*step(.0005,gold)*step(gold,.9995);
   vec3 c=vec3(1.,.58,.17)*(thread*(been*run*mix(1.35,.30,thick)+ember*mix(5.,2.4,thick))+exp(-v*v*.09)*ember*.32+exp(-v*v*.2)*been*.035);
   c+=vec3(1.,.09,.035)*exp(-v*v*.16)*glow*(.030+.62*exp(-behind*5.));
