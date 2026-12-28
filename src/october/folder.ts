@@ -1,5 +1,5 @@
-import {type C,type Ink,type Point,TAU,ease,mix,paint,pulse,tint} from '../overture/paint.ts'
-import {type Frame,alpha,rand,star} from '../september/stage.ts'
+import {type C,type Ink,type Point,TAU,ease,mix,paint,pulse,spot,tint} from '../overture/paint.ts'
+import {type Frame,alpha,rand} from '../september/stage.ts'
 import {type Basis,type V,folder,lying,page,plus,sheet,table,towardUs,unit} from './leaf.ts'
 import {polygon} from './studio.ts'
 
@@ -109,11 +109,11 @@ export function gilding(c:C,q:(x:number,y:number)=>Point,k:number){
   line(c,run(...corner(17,7,1,1,false).reverse(),...corner(172,7,-1,1,false),...corner(172,223,-1,-1,true),...corner(17,223,1,-1,false)),1.2*k,'#f4b860',true)
   const [a,b]=run([42,77],[137,156]),gilt=tint(c,...a,...b,'#eaa650','#ffecb2','#d78635')
   const m:Point=[94,115],spin=(r:number,a:number):Point=>q(m[0]+r*Math.cos(a),m[1]+r*Math.sin(a))
-  const circle=(r:number,x=0,y=0)=>Array.from({length:r>9?72:18},(_,i)=>q(m[0]+x+r*Math.cos(i*TAU/(r>9?72:18)),m[1]+y+r*Math.sin(i*TAU/(r>9?72:18))))
+  const circle=(r:number,x=0,y=0,n=r>9?128:r>5?48:18)=>Array.from({length:n},(_,i)=>q(m[0]+x+r*Math.cos(i*TAU/n),m[1]+y+r*Math.sin(i*TAU/n)))
   for(let j=0;j<8;j++){
     const turn=j*TAU/8,s=Math.sin(turn),o=Math.cos(turn),petal:Point[]=[]
-    for(const side of [-1,1])for(let i=0;i<=16;i++){
-      const u=side<0?i/16:1-i/16,x=side*2*u*(1-u)*35,y=-2*u*(1-u)*30-u*u*62
+    for(const side of [-1,1])for(let i=0;i<=32;i++){
+      const u=side<0?i/32:1-i/32,x=side*2*u*(1-u)*35,y=-2*u*(1-u)*30-u*u*62
       petal.push(q(m[0]+x*o-y*s,m[1]+x*s+y*o))
     }
     line(c,petal,1.28*k,gilt,true)
@@ -121,7 +121,16 @@ export function gilding(c:C,q:(x:number,y:number)=>Point,k:number){
   }
   polygon(c,circle(8),'#d29651')
   line(c,circle(50),1.14*k,gilt,true)
-  star(c,...spin(0,0),10*k)
+  // A star of pale gold. Laid on as light it would burn out to plain white,
+  // and the camera starts right in front of it.
+  c.save();c.translate(...spin(0,0));c.scale(10*k,10*k)
+  c.save();c.globalCompositeOperation='lighter'
+  spot(c,0,0,2.4,2.4,'#ffca8adc','#fd922532','#f6790700')
+  c.restore()
+  const gold=c.createRadialGradient(0,0,0,0,0,1.5)
+  for(const [at,col] of [[0,'#fffdf0'],[.2,'#fff3c4'],[.55,'#ffdf94'],[1,'#f3b85c']] as const)gold.addColorStop(at,col)
+  paint(c,'M0-1.62Q.08-.1 1.14 0Q.08.07 0 1.62Q-.08.1-1.14 0Q-.06-.1 0-1.62Z',gold)
+  c.restore()
 }
 
 export function drawLid(c:C,f:Frame,big:number,t:number,glow:number){

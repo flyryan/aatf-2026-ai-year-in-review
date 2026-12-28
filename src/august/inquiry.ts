@@ -6,7 +6,8 @@ import {cues} from './timing.ts'
 // One point per agent in the approximate count. These are the participants
 // in the investigation's reconstruction, separate from July's log entries.
 const rows=30,cols=40
-const ground=plane([611,234],[834,246],[867,450],[377,404])
+// They stand on the open floor, clear of the feet of the pillars on both sides.
+const ground=plane([689,253],[848,262],[866,451],[456,412])
 const red='#ff9271',cold='#9ed0df'
 const points=Array.from({length:cols*rows},(_,i)=>{
   const y=Math.floor(i/cols),x=i%cols

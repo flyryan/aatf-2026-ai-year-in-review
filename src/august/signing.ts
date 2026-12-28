@@ -1,8 +1,9 @@
-import {type C,keys,paint,tint,windowed} from '../overture/paint.ts'
+import {type C,keys,paint,tint,windowed,ease} from '../overture/paint.ts'
 import {source} from '../overture/plates.ts'
 import {hand,type Hand} from './gesture.ts'
 import {signTime} from './timing.ts'
 import {inkHands} from './hand-ink.ts'
+import {alpha} from './stage.ts'
 
 // The elbow leads the cuff. Each sleeve has its own inward crease,
 // ribbing and a small shadow where the wrist emerges from the wool.
@@ -25,13 +26,38 @@ function sleeve(c:C,{side,w,elbow}:Hand){
   const arm=new Path2D(`M99 263 C${71-delta*.33} 270 ${71-delta} ${ey-72} ${x0-26} ${ey-10}
     C${x0-41} ${ey+23} ${x0+10} ${ey+43} ${x0+24} ${ey+8}
     Q${92-delta*.65} ${ey-4} 110 340 L102 307`)
-  paint(c,arm,tint(c,100,274,x0,ey+28,side===1?'#304e54':'#405c53','#315053','#20363e','#192f37'),2,ink)
-  c.save();c.clip(arm)
-  paint(c,`M104 259Q${80-delta*.56} 279 ${x0-18} ${ey+7}H-44V258Z`,side===-1?'#a49e7791':'#10223460')
-  paint(c,`M108 309Q${95-delta*.6} 361 ${x0+2} ${ey+13}L109 417L119 354Z`,'#0a1c258a')
-  paint(c,'M78 288L118 260L125 312L105 328L94 300L103 321Z','#304d5119')
+  const cloth=tint(c,100,274,x0,ey+28,side===1?'#304e54':'#405c53','#315053','#20363e','#192f37')
+  // With the hand down, out of the picture, the arm hangs in one piece.
+  const hang=ease(.7,.94,dy/span)
+  if(hang<1){
+    paint(c,arm,cloth,2,ink)
+    c.save();c.clip(arm)
+    paint(c,`M104 259Q${80-delta*.56} 279 ${x0-18} ${ey+7}H-44V258Z`,side===-1?'#a49e7791':'#10223460')
+    paint(c,`M108 309Q${95-delta*.6} 361 ${x0+2} ${ey+13}L109 417L119 354Z`,'#0a1c258a')
+    paint(c,'M78 288L118 260L125 312L105 328L94 300L103 321Z','#304d5119')
+    c.restore()
+  }
   c.restore()
+  if(hang<1)forearm(c,ex,ey,dx,dy,span,ink)
+  if(!hang)return
+  c.save()
+  if(side===-1)c.transform(-1,0,0,1,384,0)
+  const ux=side*dx/span,uy=dy/span
+  // A point under the elbow, along the arm and out to the side.
+  const low=(out:number,along=66)=>`${x0+ux*along-uy*out} ${ey+uy*along+ux*out}`
+  const whole=new Path2D(`M99 263C${71-delta*.33} 270 ${71-delta} ${ey-72} ${x0-26} ${ey-10}
+    Q${x0-29} ${ey+9} ${low(25)}L${low(-24)}L${x0+25} ${ey+2}Q${97-delta*.65} ${ey-20} 110 340L102 307`)
+  alpha(c,hang,()=>{
+    paint(c,whole,cloth,2,ink)
+    c.clip(whole)
+    paint(c,`M104 259Q${80-delta*.56} 279 ${x0-18} ${ey-6}Q${x0-20} ${ey+9} ${low(17)}H-44V258Z`,side===-1?'#a49e7791':'#10223460')
+    paint(c,`M108 309Q${95-delta*.6} 361 ${x0+9} ${ey-4}L${low(-5)}L${low(-30)}L119 354Z`,'#0a1c258a')
+    paint(c,'M78 288L118 260L125 312L105 328L94 300L103 321Z','#304d5119')
+    paint(c,`M${x0+25} ${ey-3}q-9 5 -20 2`,null,1.3,ink)
+  })
   c.restore()
+}
+function forearm(c:C,ex:number,ey:number,dx:number,dy:number,span:number,ink:string){
   c.save();c.translate(ex,ey);c.rotate(Math.atan2(dy,dx))
   const edge=span-11,at=Math.max(3,edge-18)
   const wool=tint(c,0,-24,-3,26,'#345056','#375961','#254147','#172c33')

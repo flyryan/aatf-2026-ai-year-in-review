@@ -58,7 +58,10 @@ function inside(c:C){
 // through every gap between the rear uprights and out to the window jamb.
 function windowView(c:C,im:HTMLImageElement,t:number){
   c.save()
-  const sky=new Path2D('M729 -43L1201 -120V316Q1201 401 1145 398L727 355Z')
+  // On the left it follows the outer rib of the dome and the end of the hoop.
+  const sky=new Path2D('M710 -39.7L1201 -120V316Q1201 401 1145 398L729 355V89L740 80Q743 74 736 65V44Q743 39 741 30L729 19Q725 -12 710 -39.7Z')
+  // The same pane shows between the last ribs, under the painted rail.
+  sky.addPath(new Path2D('M690.6 -35L696.4 -36L713.6 8L713 15.6L709 13Z M662.4 -31.5L672 -32.4L683.6 8L675 6Z M645 -28L654 -29L664 1L653 0Z M627.4 -26L636 -27L640 -2L631 0Z'))
   sky.moveTo(444,111);sky.lineTo(476,111);sky.lineTo(476,316)
   sky.quadraticCurveTo(444,298,444,252);sky.closePath()
   for(const [x,w] of [[488,42],[542,37],[591,33],[636,10],[657,11],[680,7],[701,8]]){
@@ -78,11 +81,11 @@ function windowView(c:C,im:HTMLImageElement,t:number){
   }
   // Upper pane, brass pull and the underside of its bottom rail. The
   // view below this edge is air, without glass reflections.
-  paint(c,'M709 -30L1219 -142V-8L709 62Z',tint(c,906,-47,914,48,'#4a6585ae','#adc4d06b'))
+  paint(c,'M600 -60L1219 -180V-8L600 77Z',tint(c,906,-47,914,48,'#4a6585ae','#adc4d06b'))
   paint(c,'M789 -66L867 -81L798 55L735 56Z M892 -69L905 -77L833 49L816 52Z','#dceafc43')
-  paint(c,'M715 34L1217 -31V-4L715 61Z',tint(c,726,41,733,93,'#243645','#657487','#364152','#151e28'),3.6,'#111724')
-  edge(c,[728,50],[1212,-12],3.4,'#83969f')
-  edge(c,[728,54],[1212,-8],3.7,'#151b21')
+  paint(c,'M600 49L1217 -31V-4L600 76Z',tint(c,726,41,733,93,'#243645','#657487','#364152','#151e28'),3.6,'#111724')
+  edge(c,[600,66.4],[1212,-12],3.4,'#83969f')
+  edge(c,[600,70.4],[1212,-8],3.7,'#151b21')
   c.translate(43,-5.76)
   const handle='M1029 -3V23Q1029 35 1040 33L1094 26Q1102 25 1102 16V-8'
   paint(c,handle,null,12,'#24202a')
