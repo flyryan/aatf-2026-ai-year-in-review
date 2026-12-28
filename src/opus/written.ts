@@ -113,7 +113,7 @@ export class Line{
         #ifdef STAMP
         if(ink*wet*glow<.3)discard;gl_FragColor=vec4(0.,0.,0.,far);return;
         #endif
-        float nib=exp(-pow((k-shown)/.035,2.))*step(shown,.999);
+        float off1=(k-shown)/.035,nib=exp(-off1*off1)*step(shown,.999);
         vec3 c=mix(vec3(1.75,1.28,.78),vec3(.72,.92,1.2),cool)*(1.+1.6*nib);
         gl_FragColor=vec4(c,clamp(ink*wet*glow*smoothstep(.35,1.1,far),0.,1.));
       }`})

@@ -223,7 +223,7 @@ void main(){
   c*=whole*(.96+.1*(1.-q.y));
   // In the swirl a picture becomes light. One in six keeps its own colours.
   float bright=dot(c,vec3(.25,.6,.15)),top=max(c.r,max(c.g,c.b));
-  vec3 glow=mix(gold.rgb*(.14+1.55*sqrt(bright)),c/(top+.05)*(.35+.9*top),gold.w);
+  vec3 glow=mix(gold.rgb*(.14+1.55*sqrt(max(0.,bright))),c/(top+.05)*(.35+.9*top),gold.w);
   c=mix(c,glow,state.w);
   float power=state.y*gain*(1.+1.1*state.z)*(1.+.55*state.w);
   vec3 own=c;

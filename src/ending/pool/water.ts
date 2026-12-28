@@ -89,7 +89,7 @@ export function waterMaterial(kit:Kit){
         vec3 back=texture2D(mirror,uv+shift).rgb*.5;
         back+=texture2D(mirror,uv+shift*1.12+vec2(0.,.004)).rgb*.25+texture2D(mirror,uv+shift*.9-vec2(0.,.004)).rgb*.25;
         vec3 N=normalize(vec3(-slope.x*1.6,1.,-slope.y*1.6));
-        float f=.06+.94*pow(1.-max(0.,dot(N,V)),4.);
+        float f=.06+.94*pow(1.-clamp(dot(N,V),0.,1.),4.);
         vec3 c=vec3(.0010,.0030,.0052)+back*(.30+.70*f);
         c+=lightAt(p,N,.2)*vec3(.006,.012,.015);
         c=c*(1.-.6*shed)+spun;

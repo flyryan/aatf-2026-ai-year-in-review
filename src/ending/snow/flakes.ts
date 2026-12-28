@@ -95,7 +95,7 @@ void main(){
       fragmentShader:/* glsl */`varying vec2 q;varying vec3 c;varying float age;
 void main(){
   float r=length(q),e=1.-(1.-age)*(1.-age),w=max(.045,fwidth(r)*.8);
-  float k=exp(-pow((r-e*.92)/w,2.))+.5*exp(-pow((r-e*.55)/w,2.))*step(.25,age);
+  float r1=(r-e*.92)/w,r2=(r-e*.55)/w,k=exp(-r1*r1)+.5*exp(-r2*r2)*step(.25,age);
   gl_FragColor=vec4(c*k*(1.-age)*(1.-age)*.9*min(1.,.045/w),1.);
 }`}))
     this.rings.frustumCulled=false;this.rings.layers.set(1);this.rings.renderOrder=3

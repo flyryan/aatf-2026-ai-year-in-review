@@ -112,7 +112,8 @@ export function routes(uniforms:Uniforms){
     varying vec3 trail;
     varying vec3 hue;
     void main(){
-      float x=trail.x,y=trail.y;
+      // On a trail seen on edge the middle of a pixel can lie far outside it.
+      float x=clamp(trail.x,0.,1.),y=trail.y;
       float pulse=exp(-23.*x);
       float core=exp(-40.*y*y);
       float scatter=exp(-4.1*y*y);

@@ -146,7 +146,7 @@ void main(){
   color+=wet*vec3(.042,.19,.216)*pow(max(.0,1.-abs(n-.51)*3.1),5.);
   float shaft=smoothstep(29.53,29.98,seconds)*(1.-smoothstep(30.04,30.41,seconds));
   color+=sun*center*(.29*wet+n*transmission*.77);
-  color+=shaft*sun*(.55+.7*n+.7*pow(1.-center,2.));
+  color+=shaft*sun*(.55+.7*n+.7*pow(max(0.,1.-center),2.));
   color+=vec3(1.,.76,.4)*pow(max(0.,ray.y),72.)*1.28*transmission;
   gl_FragColor=vec4(color,1.);
 }`

@@ -244,7 +244,7 @@ void main(){
     float k=float(i),a=-1.57+.50*sin(time*(.5+.13*k)+k*1.9)+(k-1.5)*.20;
     vec2 q=p-vec2(700.+30.*k,206.);
     float l=dot(q,vec2(cos(a),sin(a))),s=abs(dot(q,vec2(-sin(a),cos(a))));
-    c+=vec3(1.,.86,.62)*step(0.,l)*exp(-pow(s/(2.5+l*.055),2.))*exp(-l*.0062)*.26*(.35+.65*rise)*smoothstep(0.,14.,l)*(1.-down);
+    c+=vec3(1.,.86,.62)*step(0.,l)*exp(-s*s/((2.5+l*.055)*(2.5+l*.055)))*exp(-l*.0062)*.26*(.35+.65*rise)*smoothstep(0.,14.,l)*(1.-down);
   }
   // Town lights breathe.
   float hot=smoothstep(.70,.95,c.r)*smoothstep(203.,212.,p.y)*step(p.y,246.);
@@ -274,7 +274,7 @@ void main(){
   vec3 c=texture2D(town,vec2(across(p.x),1.-clamp(p.y,3.,${f(pano.bank)})/428.57)).rgb;
   c=mix(c,vec3(.105,.135,.285)*.8,smoothstep(20.,-160.,p.y));
   c=mix(c*vec3(.42,.52,.82),c*vec3(1.05,.98,.95),rise);
-  float graze=pow(1.-max(0.,-ray.y),3.);
+  float graze=pow(1.-clamp(-ray.y,0.,1.),3.);
   c=mix(vec3(.045,.070,.150),c,.42+.55*graze);
   c*=.80+.42*smoothstep(-.35,.5,tip);
   // As far as the bridge it is the river of the painting, and it moves.
@@ -287,11 +287,11 @@ void main(){
   // After the sun it lies dark, with a last shine far out.
   if(down>0.)c=mix(c,late_(c,textureLod(sky,vec2(across(u.x),1.-clamp(u.y,${f(pano.bank)},424.)/428.57),0.).rgb,ray.y,tip),down);
   // Sun on the crests, under the stadium and towards us
-  float way=exp(-pow((seen.x-16.+.16*(seen.z+11.))/(9.+.25*max(0.,-seen.z)),2.));
+  float off1=(seen.x-16.+.16*(seen.z+11.))/(9.+.25*max(0.,-seen.z)),way=exp(-off1*off1);
   float crest=smoothstep(.66,.86,e*.55+b*.55);
   c+=vec3(1.,.70,.38)*crest*(.05+.60*sun*way)*(.4+.6*near);
   // Under the bridge it is dark, and along the train it is gold.
-  float by=exp(-pow((seen.z-${f(track+2.2)})/2.6,2.));
+  float off2=(seen.z-${f(track+2.2)})/2.6,by=exp(-off2*off2);
   c=mix(c,c*.40+vec3(.52,.30,.10)*(.35+.9*smoothstep(.45,.75,b)),by*.66*smoothstep(nose+3.,nose-3.,seen.x));
   gl_FragColor=vec4(light(c)*power,leave);
 }`,2.6,{town:{value:art.town},sky:{value:art.sky}})]

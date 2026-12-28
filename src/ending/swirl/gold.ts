@@ -62,7 +62,7 @@ vec3 room(vec3 r){
 }
 void main(){
   vec3 n=normalize(normal_),view=normalize(cameraPosition-at),r=reflect(-view,n);
-  float facing=max(0.,dot(n,view));
+  float facing=clamp(dot(n,view),0.,1.);
   float dust=noise2(vec2(along*2.7,along*.31))*.65+hash(floor(along*14.))*.35;
   float gone=smoothstep(.62,1.75,age);
   if(dust<gone)discard;

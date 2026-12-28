@@ -225,7 +225,7 @@ function floor(clock:Clock){
         vec2 d=p-rings[i].zw;float r=length(d),reach=2.45*age/(1.+.05*age);
         float wide=.020+.018*age,x=(r-reach)/wide,px=fwidth(r)/wide;
         // A crest, and the smaller ones that follow it.
-        float a=exp(-x*x)+.36*exp(-pow((r-reach+.17+.03*age)/(wide*.8),2.))+.16*exp(-pow((r-reach+.33+.05*age)/(wide*.8),2.));
+        float x1=(r-reach+.17+.03*age)/(wide*.8),x2=(r-reach+.33+.05*age)/(wide*.8),a=exp(-x*x)+.36*exp(-x1*x1)+.16*exp(-x2*x2);
         a+=.10*exp(-abs(r-reach)*3.)*step(r,reach);
         a*=rings[i].y*exp(-age*.72)*(1.-exp(-age*22.))/(1.+px*.4);
         c+=mix(gold,ice,step(1.2,rings[i].y))*a;
@@ -235,7 +235,7 @@ function floor(clock:Clock){
       // The light between the whale's ribs, on the floor below it.
       if(ribs.w>0.){
         vec2 d=p-ribs.xz,q=vec2(dot(d,heading.xy),dot(d,vec2(-heading.y,heading.x)));
-        float soft=.35+ribs.y*.38,body=smoothstep(.5,-.5,q.x)*smoothstep(-4.4,-2.2,q.x),far=exp(-pow(q.y/soft,2.));
+        float soft=.35+ribs.y*.38,body=smoothstep(.5,-.5,q.x)*smoothstep(-4.4,-2.2,q.x),far=exp(-q.y*q.y/(soft*soft));
         float bars=.5+.5*sin(q.x*13.+q.y*q.y*2.2-t*1.6),ripple=.86+.14*sin(q.x*2.3+q.y*5.+t*2.7);
         c+=mix(ice,vec3(1.,.86,.55),.30)*body*far*ripple*(.35+.65*mix(.5,bars,exp(-ribs.y*.55)))*ribs.w*1.5/(1.+ribs.y*.55);
       }

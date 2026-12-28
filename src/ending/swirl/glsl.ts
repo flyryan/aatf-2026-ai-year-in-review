@@ -9,14 +9,15 @@ const pace=[.45,1.5,.977] as const
 const v=(p:readonly number[])=>`vec3(${p.map(f).join()})`
 // How long the red line takes through the model
 export const stroke={time:.34}
+// Noise: the next cell is a whole number, see september/light.ts.
 export const base=`
 float hash(float n){return fract(sin(n*12.9898)*43758.5453);}
 float hash2(vec2 p){vec3 q=fract(p.xyx*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 float ramp(float a,float b,float x){return clamp((x-a)/(b-a),0.,1.);}
 float ease(float a,float b,float x){return smoothstep(a,b,x);}
 float noise2(vec2 p){
-  vec2 i=floor(p),q=fract(p);q=q*q*(3.-2.*q);
-  return mix(mix(hash2(i),hash2(i+vec2(1.,0.)),q.x),mix(hash2(i+vec2(0.,1.)),hash2(i+vec2(1.,1.)),q.x),q.y);
+  vec2 i=floor(p),o=floor(i+1.5),q=fract(p);q=q*q*(3.-2.*q);
+  return mix(mix(hash2(i),hash2(vec2(o.x,i.y)),q.x),mix(hash2(vec2(i.x,o.y)),hash2(o),q.x),q.y);
 }
 float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*noise2(p);p=p*2.03+17.1;a*=.5;}return s;}
 `

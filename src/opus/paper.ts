@@ -234,7 +234,7 @@ void main(){
     vec3 dark=vec3(.013,.026,.055)+vec3(.022,.034,.058)*light*(.5+.5*n.y);
     if(vInk.a>.5)glow+=vPaper.rgb*power*1.1;
     lit=mix(lit,dark+glow,gone);
-    float front=exp(-pow((reach-.6)/.7,2.));
+    float off1=(reach-.6)/.7,front=exp(-off1*off1);
     lit+=vec3(1.,.72,.36)*front*(.10+strokes*1.5);
   }
   #ifdef ROOM
