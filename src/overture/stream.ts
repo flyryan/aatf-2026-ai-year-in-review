@@ -3,7 +3,7 @@ import {google,held} from './plates.ts'
 import {type Stretch,approach,fine,lay} from './near.ts'
 import {near,local,hand} from './faces.ts'
 import late from './late.json' with {type:'json'}
-import {emptied,renewed} from './kept.ts'
+import {type Part,around,borders,emptied,renewed,tidy} from './kept.ts'
 
 // The hosted build carries the URL of a seekable soundtrack. Standalone
 // files, dev previews and frame exports still have the whole film up front.
@@ -490,6 +490,24 @@ let stops=0
 emptied(()=>{stops++;dot=undefined})
 renewed(unprepare)
 
+// When a new scene is on the screen, whatever belongs to parts of the film that are far from it goes
+// (kept.ts). The scenes of the parts that lost something prepare again when somebody comes back to
+// them. One that is still preparing is left alone until the next change.
+let shown:Scene|undefined
+function leave(time:number){
+  const shot=currentShot(time,false)
+  if(!shot||shot===shown)return
+  shown=shot
+  const there=around(shot.start-offset,time-offset)
+  const poorer=tidy(there)
+  scenes.forEach((other,i)=>{
+    if(other===shot||!other.prepare||other.stands||other.pending&&!other.ready)return
+    const from=other.start-offset,to=(scenes[i+1]?.start??Infinity)-offset
+    const far=borders.some(([part,start]:[Part,number],k)=>start<to&&(borders[k+1]?.[1]??Infinity)>from&&poorer.has(part))
+    if(far){other.ready=other.pending=undefined;other.prefetched=false}
+  })
+}
+
 // Everything a moment needs, for whoever draws it without playing it.
 export const settle=(time:number)=>{
   const shot=currentShot(time,false)
@@ -651,6 +669,7 @@ function refresh(time:number){
 // spare bandwidth, but can't race the next transition. Leave its full
 // decode and any canvas construction until the scene's normal warm time.
 export function prefetch(time:number,lead=0){
+  leave(time)
   if(safari)refresh(time)
   else approach(time,stretches())
   for(const shot of scenes){

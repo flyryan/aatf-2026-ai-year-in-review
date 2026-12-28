@@ -12,6 +12,8 @@ import {emptied} from '../overture/kept.ts'
 export type WinterArt=Scenery&{'typing-room':HTMLImageElement,'empty-keys':HTMLImageElement}
 export const glass=new Path2D('M277 145 Q277 132 291 129 C353 117 446 112 501 117 Q511 118 512 137 Q525 220 520 286 C519 296 518 299 504 303 Q410 327 299 330 Q288 330 287 315 Q276 245 277 145 Z')
 let cache=new WeakMap<HTMLImageElement,Postcard>()
+// It stays: Chrome shrinks a new canvas to the television's coarse picture in another way than one
+// that has been drawn for a while.
 emptied(()=>{cache=new WeakMap()})
 export function postcard(a:WinterArt){
   const image=a['typing-room']

@@ -430,7 +430,7 @@ type Stage={rig:Rig,boards:Print,room:Print,sheets:Print[],top:number,face:Print
 // 31 million dots, a step a picture in the second before the table is seen. They go as soon as the
 // binder's own film has taken over.
 const built=early(build,
-  b=>{for(const p of [b.boards,b.room,...b.face,...b.sheets])for(const q of p.levels)q.width=q.height=0})
+  b=>{for(const p of [b.boards,b.room,...b.face,...b.sheets])for(const q of p.levels)q.width=q.height=0},'december')
 export const strike=built.clear
 const size=({w,h}:Set)=>w+'x'+h
 export const ready=(...all:Parameters<typeof build>)=>built.step(size(all[0]),...all)

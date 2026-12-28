@@ -82,7 +82,7 @@ function bind(pic:HTMLImageElement){
 }
 // The same brass and bindings for the moment the camera is right beside them.
 let close=new WeakMap<HTMLImageElement,{volumes:HTMLCanvasElement[],rail:HTMLCanvasElement,dim:HTMLCanvasElement[]}>()
-emptied(()=>{texture=new WeakMap();close=new WeakMap()})
+emptied(()=>{texture=new WeakMap();close=new WeakMap()},'october')
 export function prepareGallery(pic:HTMLImageElement){
   let entry=close.get(pic)
   if(!entry){

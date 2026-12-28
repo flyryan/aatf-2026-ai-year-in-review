@@ -21,7 +21,7 @@ import {crossing} from './window.ts'
 import {factory,recording} from './seam.ts'
 import {chip,prepareChip} from './silicon.ts'
 import {caption} from './captions.ts'
-import {emptied} from '../overture/kept.ts'
+import {emptied,gone} from '../overture/kept.ts'
 
 export {length} from './timing.ts'
 
@@ -58,7 +58,7 @@ export class June{
     return film
   }
   constructor(private canvas:HTMLCanvasElement,private previous:May,private a:JuneArt){
-    emptied(me=>{me.composite=undefined},this)
+    emptied(me=>{gone(me.composite);me.composite=undefined},this,'june')
     this.c=canvas.getContext('2d',{alpha:false})!
     const at=(i:number)=>june.start+joins[i][0]
     const p=a.character
@@ -101,7 +101,7 @@ export class June{
     // a continuous play from the window. Freeze its source only once.
     const a=this.a,p=a.character
     let prepared:Promise<void>|undefined
-    emptied(()=>{prepared=undefined;a.chip=chip})
+    emptied(()=>{if(a.chip!==chip)gone(a.chip as unknown as ImageBitmap);prepared=undefined;a.chip=chip},'june')
     async function freeze(){
       if(typeof createImageBitmap==='function'){
         try{a.chip=await unpack(chip)}

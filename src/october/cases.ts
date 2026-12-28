@@ -65,7 +65,7 @@ export const skins=early(function*(pic:HTMLImageElement){
   }
   all.push(cloth())
   return all
-})
+},undefined,'october')
 const skin=(pic:HTMLImageElement)=>skins.get('',pic)
 export function marked(pic:HTMLImageElement){
   return skin(pic)[edition]

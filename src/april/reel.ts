@@ -14,7 +14,7 @@ import {drawRally} from './rally.ts'
 import {drawScore} from './scorecard.ts'
 import {Whip,turning,before,after} from './whip.ts'
 import {backing,caption} from './captions.ts'
-import {emptied} from '../overture/kept.ts'
+import {emptied,gone} from '../overture/kept.ts'
 
 const names=['nocturne','specimen','stock','walnut','writing','sky','office','printer','hall','arena','bat'] as const
 type Plates=Record<typeof names[number],HTMLImageElement>
@@ -23,7 +23,7 @@ export const length=cut.end
 export class April{
   private c:C
   private glass:ReturnType<typeof prepareSpecimen>
-  private proof!:ReturnType<typeof prepareProof>
+  private proof?:ReturnType<typeof prepareProof>
   private bench?:Bench
   private night?:Night
   private desk?:C
@@ -35,7 +35,7 @@ export class April{
   constructor(private canvas:HTMLCanvasElement,private earlier:March,private plates:Plates){
     this.c=canvas.getContext('2d',{alpha:false})!
     this.glass=prepareSpecimen(plates.specimen)
-    emptied(me=>{me.night=me.bench=me.desk=undefined},this)
+    emptied(me=>{gone(me.desk);me.night=me.bench=me.desk=me.proof=undefined},this,'april')
     const {walnut,nocturne,specimen,sky,writing,stock,office,printer,bat,arena,hall}=plates
     const {board,plaster}=this.playset,p=earlier.character
     const night=(pause?:PaintBreak)=>spread(this.nightfall(),pause)
@@ -85,7 +85,7 @@ export class April{
         court(c,Math.max(0,age));paw(c,w,h,Math.max(0,age));dress(c,Math.max(t,cut.rally))
       })
     }else if(t<cut.proof)drawGlass(c,w,h,t-cut.glass,low,this.night!,this.glass,this.playset)
-    else if(t<cut.flight)drawProof(c,w,h,t-cut.proof,low,proof,im.sky,this.night!,this.glass)
+    else if(t<cut.flight)drawProof(c,w,h,t-cut.proof,low,proof!,im.sky,this.night!,this.glass)
     else if(t<cut.press)drawFlight(c,w,h,t-cut.flight,low,im.sky)
     else if(t<cut.rally)press(c,t)
     else{

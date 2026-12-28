@@ -1,5 +1,5 @@
 import {resource,soundtrack,streaming,need,openAt,prefetch,insist,makeDo,retype} from './stream.ts'
-import {afresh,onceMore,shown} from './kept.ts'
+import {afresh,heed,onceMore,shown} from './kept.ts'
 import {safari} from './paint.ts'
 import type {Footage} from './footage.ts'
 import {screenKeeper} from './awake.ts'
@@ -763,6 +763,8 @@ export function player(options:Options){
     const direct=at!==null&&Number.isFinite(Number(at))
     if(streaming)invitation.append(progress)
     film=await options.load(el)
+    // Only now: the film has asked for its canvas the way it needs it.
+    const own=el.getContext('2d');if(own)heed(own)
     resize()
     if(streaming&&still&&!direct)warmCover(still)
     else if(streaming){

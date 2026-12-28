@@ -22,7 +22,7 @@ import {race,visor,record} from './race.ts'
 import {chip,die,pinOut} from './chronograph.ts'
 import {network,signal} from './inquiry.ts'
 import {sight,lamp,type WindowView} from './vision.ts'
-import {emptied} from '../overture/kept.ts'
+import {emptied,gone} from '../overture/kept.ts'
 
 const stills=[4.52,10.6,18.61,24.3,29.12,36.1,43.3,49.87,55.56,64.42,69.85,76.16,83.6,89.5,92.94]
 // The two puzzle results share one continuous shot.
@@ -39,7 +39,7 @@ export class August{
     return new August(canvas,previous,{...plates,...previous.playset,passenger:previous.windowSeat})
   }
   constructor(private canvas:HTMLCanvasElement,private previous:July,private a:AugustArt){
-    emptied(me=>{me.second=undefined},this)
+    emptied(me=>{gone(me.second);me.second=undefined},this,'august')
     this.c=canvas.getContext('2d',{alpha:false})!
     const flight=[a.cyclone,a.earth,a.passenger]
     const entries=[[a.causeway,a.passenger,a.plaster],flight,[a.calendar],[a.ring],[a.editor,a.skylight],

@@ -2,7 +2,7 @@ import {type C,TAU,ease,oval,paint,pulse,sheet,spot,tint,type,within} from '../o
 import {rand} from '../stage/math.ts'
 import {whole} from '../stage/whole.ts'
 import type {Art} from './art.ts'
-import {emptied} from '../overture/kept.ts'
+import {emptied,gone} from '../overture/kept.ts'
 
 // One strip feeds out of the upper rollers, over the enamel and past
 // the lower guide. Distance is measured on the paper. A mark retains
@@ -213,7 +213,7 @@ function carriage(c:C,x:number,y:number,rx:number,ry:number,k:number){
 // across the tabletop. The lamp is just behind the left foot, so the
 // cast shadow falls to the right while the feet stay in hard contact.
 let shadow:HTMLCanvasElement|undefined
-emptied(()=>{strip=shadow=undefined})
+emptied(()=>{gone(strip,shadow);strip=shadow=undefined},'may')
 export const printer={x:347,y:40,k:.433} as const
 function footprint(){
   if(shadow)return shadow

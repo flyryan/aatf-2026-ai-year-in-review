@@ -4,11 +4,11 @@ import assert from 'node:assert/strict'
 // The player, when Safari's graphics process stops and comes back. tests/kept.mjs looks at the
 // pictures. Here it is about the order: first everything kept is forgotten, then the scene is
 // prepared again, and only then somebody paints. Sound and picture wait for each other.
-const log=[],ears=[],elements=new Map();let frames=new Map(),ids=0,now=0
+const log=[],ears=[],elements=new Map();let frames=new Map(),ids=0,now=0,down=false,refuses=false
 class Node extends EventTarget{
   style={setProperty(){}};dataset={};classList={add(){},remove(){},toggle(){},contains:()=>false}
   textContent='';clientWidth=640;clientHeight=360
-  getContext(kind){if(kind!=='2d')ears.push(this);return {canvas:this,save(){},restore(){},getTransform(){},setTransform(){},getLineDash(){},setLineDash(){}}}
+  getContext(kind){if(kind!=='2d'){if(refuses)return null;ears.push(this)}return {canvas:this,save(){},restore(){},getTransform(){},setTransform(){},getLineDash(){},setLineDash(){},isContextLost:()=>down}}
   // Another width empties a canvas. The visible one must not stand empty for as long as anything is still missing.
   #width=640;get width(){return this.#width}set width(w){if(w!==this.#width&&this===elements.get('screen'))log.push('started over');this.#width=w}
   setAttribute(){}removeAttribute(){}append(){}remove(){}focus(){}
@@ -91,4 +91,44 @@ test('a scene ahead that is only half painted starts over, and nothing of the fi
   await turn(30);console.error=say
   assert.equal(times,3,'and then it is ready')
   assert.deepEqual(said,[]);assert.equal(page.body.dataset.state,'playing')
+})
+
+// In Chrome the film's own canvas is lost and back as well, half a second later and before WebGL.
+const hear=(kind,el=get('screen'))=>el.dispatchEvent(new Event(kind,{cancelable:true}))
+const wait=ms=>new Promise(go=>setTimeout(go,ms)),count=what=>log.filter(l=>l===what).length
+const timers=()=>process.getActiveResourcesInfo().filter(n=>n==='Timeout').length
+const falls=()=>{down=true;hear('webglcontextlost',ears[0]);hear('contextlost')}
+test('one stop is over once, when WebGL is back, and nothing goes on waiting',async()=>{
+  assert.equal(timers(),0)
+  log.length=0;falls();down=false;hear('contextrestored');await settle()
+  assert.equal(count('forgotten'),0,'WebGL gets the time to tell first')
+  hear('webglcontextrestored',ears[0]);await settle()
+  assert.equal(count('forgotten'),1);assert.equal(timers(),0)
+  await wait(2300);assert.equal(count('forgotten'),1)
+})
+test('after a second stop WebGL stays away, and the film is whole again all the same, once',async()=>{
+  get('play').onclick();await settle();log.length=0;refuses=true
+  falls();down=false;hear('contextrestored');await settle();assert.equal(count('forgotten'),0)
+  await wait(1700);await settle()
+  assert.equal(count('forgotten'),1);assert.equal(count('prepared'),1);assert.equal(log.at(-1),'picture')
+  assert.equal(timers(),1,'nothing is lost any more, so nobody looks. Only the listener is still to be tried anew')
+  await wait(2600);assert.equal(count('forgotten'),1,'it gets no WebGL, and that is no stop');assert.equal(timers(),0)
+  // The listening canvas is deaf from now on. The next stop is heard by the film's own.
+  log.length=0;down=true;hear('contextlost');down=false;hear('contextrestored');await wait(1700);await settle()
+  assert.equal(count('forgotten'),1);assert.equal(log.at(-1),'picture')
+  refuses=false
+  // Whenever WebGL does come, everything is done as ever, for the scenes that need it.
+  log.length=0;hear('webglcontextrestored',ears[0]);await settle()
+  assert.equal(count('forgotten'),1);assert.equal(log.at(-1),'picture');assert.equal(timers(),0)
+})
+test('without any word it is looked after every two seconds, for as long as the canvas is lost',async()=>{
+  log.length=0;refuses=true;falls();await wait(2200);assert.equal(count('forgotten'),0);assert.equal(timers(),2)
+  down=false;await wait(2100);await settle()
+  assert.equal(count('forgotten'),1);assert.equal(log.at(-1),'picture');assert.equal(timers(),0)
+})
+test('when WebGL can be had again after four seconds, the listener is made anew, and all of it happens once more for the scenes that need it',async()=>{
+  await wait(2000);assert.equal(timers(),0)
+  log.length=0;refuses=false;const before=ears.length;falls();down=false;hear('contextrestored')
+  await wait(1700);assert.equal(count('forgotten'),1);assert.equal(ears.length,before,'none while the old one may still come back')
+  await wait(2600);await settle();assert.equal(ears.length,before+1);assert.equal(count('forgotten'),2);assert.equal(log.at(-1),'picture');assert.equal(timers(),0)
 })

@@ -49,7 +49,7 @@ function gear(c:C,x:number,y:number,r:number,n:number,a:number){
 }
 
 let enamel:HTMLCanvasElement|undefined
-emptied(()=>{enamel=undefined})
+emptied(()=>{enamel=undefined},'november')
 function dial(){
   if(enamel)return enamel
   const c=sheet(1072,1072)

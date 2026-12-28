@@ -70,7 +70,7 @@ const colors=[
 ]
 const res=112
 let faces:HTMLCanvasElement[]|undefined
-emptied(()=>{faces=undefined;cards=new WeakMap()})
+emptied(()=>{faces=undefined;cards=new WeakMap()},'february')
 function enamel(i:number){
   const el=document.createElement('canvas')
   el.width=el.height=res

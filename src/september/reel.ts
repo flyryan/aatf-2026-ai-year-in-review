@@ -14,7 +14,7 @@ import {scattering} from './particles.ts'
 import {start,at,cuts,current,overlap,revealAt,still,end} from './timing.ts'
 import {headline} from './captions.ts'
 import {londonView,prepareThames,releaseThames} from './flyover.ts'
-import {again,emptied} from '../overture/kept.ts'
+import {again,emptied,gone,passed} from '../overture/kept.ts'
 import {fly,station} from './flight.ts'
 import {bridge,bridgePoint} from './bridge.ts'
 import {accord,firstMark,seal} from './accord.ts'
@@ -48,6 +48,7 @@ export class September{
     this.c=canvas.getContext('2d',{alpha:false})!
     // After a stop it would go on without WebGL. It is built anew instead.
     emptied(me=>{me.forget();me.second=undefined},this)
+    passed(me=>{me.proof?.rest();gone(me.second);me.second=undefined},this,'september')
     const p=previous.character
     const water=[a.river,a.tide,a.wharf,a.belfry],flight=[...water,a.whale,a.updraft],clouds=[a.updraft,a.sorting]
     const actor=[a.witness,a.portrait,a.coat,a.paw]

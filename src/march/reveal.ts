@@ -8,7 +8,7 @@ import {emptied} from '../overture/kept.ts'
 
 const coast=document.createElement('canvas')
 let oldPhoto:HTMLImageElement|undefined
-emptied(()=>{oldPhoto=undefined;coast.width=0})
+emptied(()=>{oldPhoto=undefined;coast.width=0},'march')
 let pose:DOMMatrix
 function resolve(w:number,h:number,photo:HTMLImageElement){
   if(oldPhoto===photo&&w===coast.width&&h===coast.height)return

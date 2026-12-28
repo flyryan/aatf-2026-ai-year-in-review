@@ -144,7 +144,7 @@ function gloom(c:C){
 // On the desk around the page the dark runs out softly. With the edge of the
 // page it looked like a board.
 let veil:HTMLCanvasElement|undefined
-emptied(()=>{faces=[];veil=undefined})
+emptied(()=>{faces=[];veil=undefined},'december')
 function dusk(c:C,level:number){
   if(level<=0)return
   if(!veil){

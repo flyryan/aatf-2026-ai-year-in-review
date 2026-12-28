@@ -53,7 +53,7 @@ export const papers=early(function*(){
   const all:HTMLCanvasElement[]=[]
   for(let i=0;i<months.length;i++){all.push(yield* calendar(i));yield}
   return all
-})
+},undefined,'november')
 
 export function turnAt(t:number){
   const selected=foley.months.filter(time=>t>=time).length

@@ -80,7 +80,7 @@ export const bound=early(function*(){
   const back=spine();yield
   const paper=endpaper();yield
   return {face,spine:back,paper,edges:edges()}
-})
+},undefined,'october')
 export function monograph(c:C,cam:Orbit){
   const {page,opening,reach}=folio(cam.t)
   const at=(u:number,v:number,d=0,fold=0)=>cam.flat(...page(u,v,d,fold))

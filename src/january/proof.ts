@@ -2,7 +2,7 @@ import {type C,type Paints,type,paint,tint,keys,ease,pulse,mix,sheet,windowed} f
 import {fold,turn,Paper,shadeLeaf} from '../overture/paper.ts'
 import {leftGrasp,pinchCorner,brace} from '../overture/hands.ts'
 import {rand,sat} from '../stage/math.ts'
-import {emptied} from '../overture/kept.ts'
+import {emptied,gone} from '../overture/kept.ts'
 
 const red='#b52924',black='#1d2226',jet='600 Jet'
 const lines=['theorem erdos_728_fc :','  …','0 < n ∧','ε * n < a ∧','ε * n < b ∧','a ! * b ! ∣','n ! * (a + b - n)! ∧','a + b > n + C * log n ∧',"a + b < n + C' * log n := by"]
@@ -78,7 +78,7 @@ function print(c:C,stock:HTMLImageElement,w:number,h:number,first:boolean){
 }
 export class Proof {
   private pages=new Map<number,HTMLCanvasElement>()
-  constructor(private page:Paper,private p:Paints){emptied(me=>me.pages.clear(),this)}
+  constructor(private page:Paper,private p:Paints){emptied(me=>{gone(...me.pages.values());me.pages.clear()},this,'january')}
   prepare(m:boolean){
     const w=m?410:710,h=m?560:431
     if(this.pages.has(w))return
