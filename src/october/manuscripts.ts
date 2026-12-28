@@ -1,7 +1,7 @@
 import {type C,type Point,ease,mix,pulse,tint,paint,type as label,TAU} from '../overture/paint.ts'
 import {alpha,edge,rand,star} from '../september/stage.ts'
 import {backlight,afterglow,ignition,surf} from './light.ts'
-import {polygon} from './studio.ts'
+import {polygon,facet} from './studio.ts'
 import {type Camera,point,crown} from './cupola.ts'
 import {hole} from './iris.ts'
 import {focus,illustration} from './witness.ts'
@@ -66,10 +66,14 @@ function dim(colour:string,k:number){
   return value
 }
 
+const drawn=(c:C,width:number,color:string)=>{
+  c.lineCap='round';c.lineJoin='round';c.strokeStyle=color;c.lineWidth=width;c.stroke()
+}
+
 // Roll, pitch and yaw are independent. The paper bends along its moving
 // centreline. Edges and ink share the same surface and lighting normal.
 function page(c:C,cam:Camera,{p,leaf,radius:r,detail}:Pose,t:number){
-  const {width,roll,yaw,pitch,bend,light}=leaf
+  const {width,roll,yaw,pitch,bend,light,x:lx,y:ly,z:lz}=leaf
   const ca=Math.cos(yaw),sa=Math.sin(yaw)
   const cp=Math.cos(pitch),sp=Math.sin(pitch)
   const cr=Math.cos(roll),sr=Math.sin(roll)
@@ -80,7 +84,7 @@ function page(c:C,cam:Camera,{p,leaf,radius:r,detail}:Pose,t:number){
     const d=(-U*sa+b*ca)*width
     const y=-V*width*cp-d*sp
     const z=-V*width*sp+d*cp
-    return point(cam.project(leaf.x+x*cr+y*sr,leaf.y+y*cr-x*sr,leaf.z+z))
+    return cam.place(lx+x*cr+y*sr,ly+y*cr-x*sr,lz+z)
   }
   const front=pos(-.5,-.5),top=pos(.5,-.5),right=pos(.5,.5),base=pos(-.5,.5)
   const beam=pulse(t,ignition(p),.128)
@@ -110,7 +114,7 @@ function page(c:C,cam:Camera,{p,leaf,radius:r,detail}:Pose,t:number){
   for(let i=1;i<6;i++)shape.push(pos(-.5,.5-i/6))
   const fill=p.hero||detail>.1?tint(c,...front,...right,'#efc281','#fff9de','#feefc5','#f4d5a4','#cb8847'):
     tint(c,...front,...right,dim(light<0?'#927773':'#c78e4c',night),dim(shade<.49?'#b9b0a4':'#fcebb8',night),gilded,dim(shade<.38?'#a19d99':'#fbdda2',night),dim('#ba7c43',night))
-  polygon(c,shape,fill,r*.011,p.hero?'#64311d':dim('#9e683a',night))
+  facet(c,shape,fill,r*.011,p.hero?'#64311d':dim('#9e683a',night))
   edge(c,front,top,r*.019,dim('#fff4c5',night))
   if(detail>.001)alpha(c,detail,()=>illustration(c,pos,p,r,t))
   if(detail===1)return
@@ -124,7 +128,6 @@ function page(c:C,cam:Camera,{p,leaf,radius:r,detail}:Pose,t:number){
   if(seal>.999)return
   const paper=p.seed%6,twins=paper===0||paper===3
   const head=p.hero?-.151:-.364
-  const script=new Path2D()
   const rows=p.hero?10:15
   const chart=!p.hero&&(paper===1||paper===2||paper===4)&&size>.04
   const start=p.hero?-.165:-.397
@@ -135,34 +138,38 @@ function page(c:C,cam:Camera,{p,leaf,radius:r,detail}:Pose,t:number){
     const line=paper===3?.324:.241
     edge(c,pos(-line,start),pos(line,start),r*.031,colour)
   }
+  const move=([x,y]:Point)=>c.moveTo(x,y),draw=([x,y]:Point)=>c.lineTo(x,y)
+  c.beginPath()
   for(let j=0;j<rows;j++){
     const v=head+j*.056
     if(chart&&j>=4&&j<10)continue
     const width=j%5===4?.147:.327+.046*Math.sin(p.seed+j*12)
-    script.moveTo(...pos(j%5===0?-.304:-.37,v))
+    move(pos(j%5===0?-.304:-.37,v))
     if(twins&&j>1){
-      script.lineTo(...pos(-.041,v))
-      script.moveTo(...pos(.035,v))
+      draw(pos(-.041,v))
+      move(pos(.035,v))
     }
-    script.lineTo(...pos(width,v))
+    draw(pos(width,v))
   }
-  paint(c,script,null,r*.015,'#54332493')
+  drawn(c,r*.015,'#54332493')
   if(chart){
-    const graph=new Path2D()
     if(paper===1){
+      edge(c,pos(-.35,.111),pos(.35,.111),r*.014,colour)
+      c.beginPath()
       for(let i=0;i<=22;i++){
         const x=i/22
-        graph.lineTo(...pos(-.32+.64*x,.006+.082*Math.sin(x*10+p.spin)))
+        draw(pos(-.32+.64*x,.006+.082*Math.sin(x*10+p.spin)))
       }
-      edge(c,pos(-.35,.111),pos(.35,.111),r*.014,colour)
+      drawn(c,r*.019,colour)
     }else{
+      c.beginPath()
       const d=paper===2?3:2
       for(let i=0;i<=36;i++){
         const a=i*TAU/36
-        graph.lineTo(...pos(.271*Math.sin(d*a),.014+.113*Math.sin((d+1)*a+.74)))
+        draw(pos(.271*Math.sin(d*a),.014+.113*Math.sin((d+1)*a+.74)))
       }
+      drawn(c,r*.019,colour)
     }
-    paint(c,graph,null,r*.019,colour)
   }
   c.globalAlpha=opacity
 }

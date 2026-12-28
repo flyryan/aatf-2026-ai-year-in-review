@@ -97,6 +97,15 @@ export function crane(w:number,h:number,t:number){
     const u=f/Math.max(.25,depth)
     return {x:cx+(right*co-down*si)*u,y:cy+(right*si+down*co)*u*ratio,depth}
   }
+  // The same without the depth. The pages ask for thousands of corners a picture.
+  function place(x:number,y:number,z:number):Point{
+    const right=x*ca+z*sa
+    const d=r-x*sa+z*ca
+    const dy=y-altitude
+    const down=d*sp-dy*cp
+    const u=f/Math.max(.25,d*cp+dy*sp)
+    return [cx+(right*co-down*si)*u,cy+(right*si+down*co)*u*ratio]
+  }
   function unproject(x:number,y:number,depth:number):Position{
     const u=(x-cx)*depth/f,v=(y-cy)*depth/(ratio*f)
     const right=u*co+v*si,down=v*co-u*si
@@ -106,7 +115,7 @@ export function crane(w:number,h:number,t:number){
   function ring(a:number,r:number,y:number){
     return project(Math.sin(a)*r,y,Math.cos(a)*r)
   }
-  return {w,h,cx,cy,k,f,altitude,axis,bank,pitch,r,project,unproject,ring,through}
+  return {w,h,cx,cy,k,f,altitude,axis,bank,pitch,r,project,place,unproject,ring,through}
 }
 export type Camera=ReturnType<typeof crane>
 export const point=(p:Mark):Point=>[p.x,p.y]
