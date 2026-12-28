@@ -187,14 +187,15 @@ export class Riemann{
       dissolve(c,ease(68.38,68.985,t),()=>universe(c,this.art,v,x,y,t,(t-68.5)*.039,.165-.032*(t-69)))
       if(t>72.22){
         flash(c,v,.74*ease(72.57,76.5,t),'#050b1c')
-        rosette(c,v,t,this.art,cam)
+        rosette(c,v,t,this.art,cam,this.lights)
         if(t>97.17)afterimage(c,v,t)
         this.lights.draw(c,v,t,cam)
         if(t>headingShade&&t<clearTitle)verdict(c,v,t,this.lights.lettering(),{glass:this.art.rosette,radius:cam.r})
       }
       if(t<77.1)glass(c,v,t)
       vignette(c,v,.48)
-    }
+    }else this.lights.rest()
+    if(t>parting-3&&t<=parting&&!reduced)this.city.widen(v,parting)
     if(t>parting){
       const g=flyby(t,v)
       passThrough(c,v,t,g,()=>{

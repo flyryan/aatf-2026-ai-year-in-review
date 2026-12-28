@@ -1,35 +1,10 @@
-import {type C,TAU,ease,pulse,tint,oval,sheet} from '../overture/paint.ts'
-import {type View,dissolve,halo,line,sparkle} from './light.ts'
+import {type C,TAU,ease,pulse,oval,sheet} from '../overture/paint.ts'
+import {type View,dissolve,halo,sparkle} from './light.ts'
 import type {Art,Cel} from './art.ts'
-import {rand} from '../stage/math.ts'
-import {type Aisle,waves} from './lightfield.ts'
+import {type Aisle,type Lights,waves} from './lightfield.ts'
 import {windowRadius} from './tracery.ts'
 import {emptied} from '../overture/kept.ts'
 
-const flutes=Array.from({length:123},(_,i)=>({
-  a:TAU*(i+rand(97*i))/123,h:rand(661*i),slender:rand(123*i),color:i%2?'#ffdda1':'#fffbb1'
-}))
-export function shafts(c:C,x:number,y:number,r:number,t:number,brightness:number,tilt:number){
-  if(brightness<.001)return
-  c.save()
-  c.translate(x,y);c.rotate(tilt)
-  c.globalCompositeOperation='screen'
-  const g=tint(c,0,0,r,0,'#ffe7af00','#fff6b9b1','#ffbc65ac','#ffb86733','#ffd27500')
-  for(const s of flutes){
-    const a=s.a+.186*Math.cos(t*.5+s.h*5)
-    const length=r*(1+.34*s.h)
-    const b=(.021+.046*s.slender)*length
-    c.save()
-    c.rotate(a)
-    c.globalAlpha=brightness*(.31+.26*Math.cos(s.h*18+t*.89))*(s.slender<.51?.26:.43)
-    c.beginPath();c.moveTo(r*.016,0);c.lineTo(length,-b);c.lineTo(length,b);c.closePath()
-    c.fillStyle=g;c.fill()
-    c.globalAlpha*=.87
-    line(c,[0,0],[length,0],1+2.6*s.h,g)
-    c.restore()
-  }
-  c.restore()
-}
 // Keep the tracery sharp from a distant pinprick all the way to
 // full frame. Scaling the 1830px compressed original at each new size
 // used to decode it again as the window crossed each power of two.
@@ -55,14 +30,14 @@ export function clearGlass(source:Cel){
   panes.delete(source)
   for(const plate of levels)plate.width=plate.height=1
 }
-export function rosette(c:C,v:View,t:number,art:Art,cam:Aisle){
+export function rosette(c:C,v:View,t:number,art:Art,cam:Aisle,lights:Lights){
   const {x,y,r,a,b,e,f}=cam
   const {outbound,inbound}=waves(t)
   const depth=ease(72.62,74.24,t)
   const warmth=pulse(outbound,windowRadius,15)+pulse(inbound,windowRadius,21)
   const approval=ease(88.97,89.48,t)
   const shine=depth*(.21+.52*warmth+.31*approval)+.65*pulse(t,98,.54)
-  shafts(c,x,y,r*7.46,t,shine+.21*depth,cam.bank)
+  lights.shafts(c,v,x,y,r*7.46,t,shine+.21*depth,cam.bank)
   dissolve(c,depth,()=>{
     c.save();c.transform(a,e,-b,-f,x,y)
     const w=r*1.006

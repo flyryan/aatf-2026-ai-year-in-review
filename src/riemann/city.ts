@@ -135,16 +135,31 @@ export class Airborne{
     yield* compile(this.renderer,views)
     yield* proof(this.renderer,views)
   }
+  fits({w,h,q}:View){return this.canvas.width===Math.round(w*q)&&this.canvas.height===Math.round(h*q)}
+  private fit(width:number,height:number){
+    if(this.canvas.width!==width||this.canvas.height!==height)this.renderer.setSize(width,height,false)
+  }
+  private fitLayers(width:number,height:number){
+    const w=Math.ceil(width*.52),h=Math.ceil(height*.52)
+    if(this.mirror.width===w&&this.mirror.height===h)return
+    this.mirror.setSize(w,h)
+    this.shutter.resize(this.renderer,width,height)
+  }
+  // The canvas, then the layers, as large as the film. The card only makes room for one when
+  // something is painted on it. In the end the whole city, of which a dot is kept.
+  *widen(v:View,t:number,pose:Flight):Generator<void>{
+    const r=this.renderer,width=Math.round(v.w*v.q),height=Math.round(v.h*v.q)
+    if(this.bad||r.getContext().isContextLost())return
+    this.fit(width,height);r.setRenderTarget(null);r.clear();yield
+    this.fitLayers(width,height);r.setRenderTarget(this.mirror);r.clear();r.setRenderTarget(null);yield
+    this.render(sheet(1,1),v,t,pose)
+  }
   render(c:C,v:View,t:number,pose:Flight,still=false){
     const {q,w,h}=v
     const width=Math.round(w*q),height=Math.round(h*q)
     const r=this.renderer
     if(this.bad||r.getContext().isContextLost())return false
-    if(this.canvas.width!==width||this.canvas.height!==height){
-      r.setSize(width,height,false)
-      this.mirror.setSize(Math.ceil(width*.52),Math.ceil(height*.52))
-      this.shutter.resize(r,width,height)
-    }
+    this.fit(width,height);this.fitLayers(width,height)
     this.clock.value=t
     this.sun.value.set(.114,.08+.116*ease(121,144,t),-1).normalize()
     align(this.camera,v,pose)
@@ -204,6 +219,7 @@ export class Crossing{
   private plates?:HTMLCanvasElement
   private construction?:Generator<Step|void>
   private warmed=false
+  private widening?:Generator<void>
   private art:Art
   constructor(art:Art){this.art=art;emptied(me=>me.dispose(),this)}
   private *build(inSteps:boolean){
@@ -258,6 +274,13 @@ export class Crossing{
     }
     this.warmed=true
   }
+  // The city's first picture would come late if it had to make its canvas and layers as well. So
+  // they are made while the rose window still covers everything, one a picture.
+  widen(v:View,t:number){
+    if(!this.city||this.construction||!this.widening&&this.city.fits(v))return
+    this.widening??=this.city.widen(v,t,flyby(t,v))
+    if(this.widening.next().done)this.widening=undefined
+  }
   // With the lens on it and the clouds that are farther off than the birds.
   // In a still picture nothing moves, so nothing is spread.
   draw(c:C,v:View,t:number,g:Flight,still=false){
@@ -270,6 +293,6 @@ export class Crossing{
   dispose(){
     this.city?.dispose()
     this.construction=undefined
-    this.plates=undefined;this.city=undefined;this.warmed=false
+    this.plates=this.city=this.widening=undefined;this.warmed=false
   }
 }
