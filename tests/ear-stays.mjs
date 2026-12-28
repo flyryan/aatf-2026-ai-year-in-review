@@ -21,7 +21,7 @@ let refusing=false
 const say=(c,kind)=>c.dispatchEvent(new Event(kind,{cancelable:true}))
 const take=c=>{c.lost=true;queueMicrotask(()=>say(c,'webglcontextlost'))}
 globalThis.document=Object.assign(new EventTarget(),{hidden:false,createElement:()=>new Canvas()})
-const {emptied,graphics,guard}=await import('../src/overture/kept.ts')
+const {emptied,graphics,guard,heed}=await import('../src/overture/kept.ts')
 const log=[];emptied(()=>log.push('forgotten'));guard(()=>log.push('away'),()=>log.push('back'))
 const ears=()=>made.filter(c=>c.kind==='webgl'),wait=ms=>new Promise(go=>setTimeout(go,ms))
 const scene=()=>{const c=new Canvas();graphics(c,{});return c}
@@ -84,4 +84,14 @@ test('where there is no 3D any more, the old one goes on listening',async()=>{
   await wait(4300);assert.deepEqual(log,['away'])
   last.lost=false;say(last,'webglcontextrestored')
   assert.deepEqual(log,['away','forgotten','back'])
+})
+test('where the canvas of the film can say that it is well, a listener that was taken is no stop either',async()=>{
+  refusing=false;await wait(700);let down=false
+  heed({canvas:new Canvas(),isContextLost:()=>down})
+  scene();log.length=0
+  take(ears().findLast(c=>!c.lost));await wait(2600)
+  assert.deepEqual(log,['away','back'])
+  // And the other way round: only the drawings are gone.
+  log.length=0;document.hidden=true;down=true;everything();down=false;await wait(2300);assert.ok(!log.includes('forgotten'),'nobody looks')
+  document.hidden=false;document.dispatchEvent(new Event('visibilitychange'));await wait(2200);assert.ok(log.includes('forgotten'))
 })

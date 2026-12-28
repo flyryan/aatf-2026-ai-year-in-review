@@ -15,7 +15,7 @@ function listen(){
   mine.addEventListener('webglcontextlost',e=>{
     e.preventDefault()
     if(mine!==ear)return
-    gone=true;leaves.forEach(attempt)
+    gone=true;leaves.forEach(attempt);lost()
     const others=[...lent]
     later(500,()=>{if(others.some(works))replace(false);else later(3500,()=>replace(true))})
   })
@@ -32,7 +32,25 @@ function later(ms:number,then:()=>void){
   quiet=()=>{clearTimeout(timer);document.removeEventListener?.('visibilitychange',start);quiet=()=>{}}
   document.addEventListener?.('visibilitychange',start);start()
 }
-function back(){quiet();onceMore();stops++;gone=false;tries=0;clears.forEach(attempt);redraw()}
+function back(){quiet();onceMore();gone=false;tries=0;paint()}
+function paint(){enough();stops++;clears.forEach(attempt);redraw()}
+// After a second stop within seconds Chrome gives no WebGL back to a page, and the canvas that
+// listens never hears of it. Drawings work again all the same, so the film's own canvas is asked as
+// well. It is back half a second after a stop, WebGL after a whole one. So WebGL gets some time to
+// tell first, and then all of it happens once, as ever. Safari has neither the events nor
+// isContextLost: there only WebGL tells.
+let own:CanvasRenderingContext2D|undefined,look:ReturnType<typeof setInterval>|undefined,soon:ReturnType<typeof setTimeout>|undefined
+function lost(){
+  clearTimeout(soon);soon=undefined
+  if(own&&'isContextLost' in own)look??=setInterval(()=>{if(!soon&&!document.hidden&&!own!.isContextLost())paint()},2000)
+}
+function enough(){clearInterval(look);clearTimeout(soon);look=soon=undefined}
+export function heed(c:CanvasRenderingContext2D){
+  if(!c.canvas?.addEventListener)return
+  own=c
+  c.canvas.addEventListener('contextlost',lost)
+  c.canvas.addEventListener('contextrestored',()=>{if(look)soon??=setTimeout(paint,1500)})
+}
 // A page may only have so many 3D canvases, sixteen in WebKit. For one more, the one that was used
 // least recently is taken away for good. If that is the ear, and another canvas from before still
 // works, nothing has stopped and nothing is empty: a new ear is enough. If none works and the ear
@@ -44,7 +62,7 @@ function replace(stopped:boolean){
   ear=undefined;listen()
   if(!voice){ear=old;voice=said;return}
   if(stopped)back()
-  else{gone=false;returns.forEach(attempt)}
+  else{enough();gone=false;returns.forEach(attempt)}
   tell()
 }
 // Whoever's canvas was taken hears of it once it is sure that the browser won't give it back by itself.
