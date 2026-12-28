@@ -2,6 +2,7 @@ import type {Texture,WebGLRenderer} from 'three'
 import type {Step} from './shaders.ts'
 import {safari} from './paint.ts'
 import {upload} from './shaders.ts'
+import {inBytes} from './bytes.ts'
 import {decoded,strips} from '../glass/cut.ts'
 
 // About one and a half milliseconds' worth of pixels for Safari.
@@ -10,8 +11,9 @@ type Known={__version?:number,__webglTexture?:WebGLTexture}
 
 // Safari unpacks a picture file on the page's own thread when it goes to the graphics card, 20 to
 // 35 milliseconds for a large one. So it is unpacked beforehand and goes there in strips, one a
-// step. Until the last has arrived Three.js takes the texture for one that is still to be sent:
-// whoever draws it earlier, or leaves in the middle, gets all of it from the file.
+// step: as plain bytes if it is opaque (bytes.ts). Until the last has arrived Three.js takes the
+// texture for one that is still to be sent: whoever draws it earlier, or leaves in the middle,
+// gets all of it from the file.
 // They take about three seconds longer that way. With less than this many seconds left after a
 // jump the pictures go whole: a few short stops then, and no long one when the scene begins.
 const enough=10
@@ -19,6 +21,7 @@ export function* inStrips(r:WebGLRenderer,textures:Iterable<Texture>,left=Infini
   for(const t of textures){
     const file=t.image as HTMLImageElement
     if(!apple||left<enough||!(file instanceof HTMLImageElement)||t.flipY){yield* upload(r,[t]);continue}
+    if(!t.premultiplyAlpha&&(yield* inBytes(r,t,1<<19)))continue
     const now:{whole?:ImageBitmap,strips?:ReturnType<typeof strips>}={};let over=false,failed=false
     try{
       yield* decoded(file)

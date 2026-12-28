@@ -13,11 +13,15 @@ function card(){
   const initTexture=t=>{const mine=of(t),s=of(t.source);mine.__webglTexture??={};if(mine.__version===t.version)return;if(s.__version!==t.source.version){if(t.source.dataReady)log.push('whole');s.__version=t.source.version}mine.__version=t.version}
   return {log,kept,initTexture,properties:{get:of},state:{bindTexture(){}},getContext:()=>g}
 }
+// See-through unless told otherwise: an opaque picture goes as plain bytes (texture-bytes.mjs).
+let solid=false
+const pad=()=>({getContext:()=>({drawImage(){},getImageData:(x,y,w,n)=>({data:new Uint8ClampedArray(w*n*4).fill(solid?255:9)})})})
 const world=async f=>{
-  const open=new Set,was=[globalThis.HTMLImageElement,globalThis.createImageBitmap]
+  const open=new Set,was=[globalThis.HTMLImageElement,globalThis.createImageBitmap,globalThis.document]
+  globalThis.document={createElement:pad}
   globalThis.HTMLImageElement=Picture;globalThis.createImageBitmap=async()=>{const b={close(){open.delete(b)}};open.add(b);return b}
   try{const {inStrips}=await import('../src/overture/strips.ts');await f(inStrips,open);await wait();assert.equal(open.size,0,'a bitmap stays open')}
-  finally{[globalThis.HTMLImageElement,globalThis.createImageBitmap]=was}
+  finally{[globalThis.HTMLImageElement,globalThis.createImageBitmap,globalThis.document]=was}
 }
 const texture=()=>{const t=new Texture(new Picture);t.flipY=false;t.needsUpdate=true;return t}
 
@@ -48,6 +52,14 @@ test('with less than ten seconds left after a jump the picture goes whole',()=>w
     const r=card(),t=texture();for(const _ of inStrips(r,[t],left,true))await wait()
     assert.equal(r.log.includes('whole'),whole)
   }
+}))
+test('an opaque picture goes as bytes and needs no bitmap',()=>world(async(inStrips,open)=>{
+  solid=true
+  try{
+    const r=card(),t=texture(),make=globalThis.createImageBitmap;globalThis.createImageBitmap=()=>{throw Error('a bitmap')}
+    try{for(const _ of inStrips(r,[t],Infinity,true))await wait()}finally{globalThis.createImageBitmap=make}
+    assert.deepEqual(r.log,[[0,500],'levels']);r.initTexture(t);assert.equal(r.log.length,2)
+  }finally{solid=false}
 }))
 test('the city in the air and Astra send their pictures so, and the first closes what a jump leaves open',()=>{
   const s=readFileSync('src/riemann/city.ts','utf8')

@@ -3,16 +3,17 @@ import type {Step} from './shaders.ts'
 import {decoded} from '../glass/cut.ts'
 
 type Known={__version?:number,__webglTexture?:WebGLTexture}
-// Points in one step: two to four milliseconds in Safari.
-const most=1<<20
 
 // A bitmap or a canvas that goes to the graphics card has to come back from Safari's drawing
 // process first, and the page waits for it: 10 to 26 milliseconds for 2048 x 2048 points, longer
 // while that process is busy. Read from a small canvas in the page's own memory the same points
 // cost a tenth of that. They are the same to the byte, as long as the picture is opaque.
+// `most` is how many go in one step. A million take two to four milliseconds.
 // Until the last strip has arrived Three.js takes the texture for one that is still to be sent, so
 // whoever draws it earlier gets all of it from the picture itself.
-export function* inBytes(r:WebGLRenderer,t:Texture):Generator<Step>{
+// Says whether that went well. A canvas can't hold the colours of a see-through picture to the
+// byte: at its first see-through point it stops, and the texture is still to be sent.
+export function* inBytes(r:WebGLRenderer,t:Texture,most=1<<20):Generator<Step,boolean>{
   const from=t.image as HTMLImageElement|HTMLCanvasElement,file=from instanceof HTMLImageElement
   if(file)yield* decoded(from)
   const w=file?from.naturalWidth:from.width,h=file?from.naturalHeight:from.height
@@ -26,10 +27,12 @@ export function* inBytes(r:WebGLRenderer,t:Texture):Generator<Step>{
   try{
     for(let y=0;y<h;y+=rows){
       // The card was lost, or somebody drew it and sent all of it.
-      if(known().__webglTexture!==room||known().__version===t.version)return
+      if(known().__webglTexture!==room||known().__version===t.version)return true
       const n=Math.min(rows,h-y)
       if(pad){c.globalCompositeOperation='copy';c.drawImage(from,0,y,w,n,0,0,w,n)}
-      const points=c.getImageData(0,pad?0:y,w,n).data,bytes=packed(points,w,n,red,t.flipY)
+      const points=c.getImageData(0,pad?0:y,w,n).data
+      if(!red&&!opaque(points))return false
+      const bytes=packed(points,w,n,red,t.flipY)
       r.state.bindTexture(g.TEXTURE_2D,room!)
       g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,false);g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false)
       g.pixelStorei(g.UNPACK_ALIGNMENT,1);g.pixelStorei(g.UNPACK_COLORSPACE_CONVERSION_WEBGL,g.NONE)
@@ -40,7 +43,12 @@ export function* inBytes(r:WebGLRenderer,t:Texture):Generator<Step>{
       }
       yield 'work'
     }
+    return true
   }finally{if(pad)pad.width=pad.height=0}
+}
+function opaque(points:Uint8ClampedArray){
+  for(let i=3;i<points.length;i+=4)if(points[i]<255)return false
+  return true
 }
 // All four colours or only the red, the last row first if it is to be turned over.
 export function packed(points:Uint8ClampedArray,w:number,n:number,red:boolean,turn:boolean){

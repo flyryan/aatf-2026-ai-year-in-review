@@ -41,6 +41,14 @@ test('every point arrives once in its place, a strip a step, and then the textur
     assert.ok(seen.every(n=>n===1));const sent=r.log.length;r.initTexture(t);assert.equal(r.log.length,sent)
   }
 }))
+test('at a see-through point it stops, and the texture is still to be sent',()=>world(async inBytes=>{
+  const was=Canvas.prototype.getContext
+  Canvas.prototype.getContext=function(){const c=was.call(this),get=c.getImageData;c.getImageData=(...a)=>{const d=get(...a);d.data[d.data.length-1]=254;return d};return c}
+  try{
+    const r=card(),t=texture(new Picture,false,false),steps=inBytes(r,t);let step;while(!(step=steps.next()).done)await wait()
+    assert.equal(step.value,false);assert.deepEqual(r.log,[]);r.initTexture(t);assert.deepEqual(r.log,['whole'])
+  }finally{Canvas.prototype.getContext=was}
+}))
 test('whoever draws it earlier gets all of it from the picture, wherever the strips stand',()=>world(async inBytes=>{
   for(let after=1;after<7;after++)for(const leave of [true,false]){
     const r=card(),t=texture(new Picture,true,true),steps=inBytes(r,t)
