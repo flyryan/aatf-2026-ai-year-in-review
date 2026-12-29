@@ -1,0 +1,14 @@
+X:1
+T:Ride
+M:4/4
+L:1/8
+Q:1/4=150
+K:D
+% Nine bars that keep the train rolling, written on December 29. ride.py plays them.
+% They begin with bar 4 of the train. Its tune comes down as in Onward.
+"D/A"z4 e4-|"A9sus"e8|"A9sus"E8|
+% But it doesn't arrive. The same five notes climb back, one to a bar, while the bass
+% goes down to meet them. The last one stands over G, so it is no ending.
+"Bm11"d8|"Aadd4"e8|"Gmaj7"f8|"D/F#"a8|"Gmaj9"d'8|
+% Down again. Bars 4 to 6 of the train follow once more, and after them the closing has the D.
+"Em9"a8|

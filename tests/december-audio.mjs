@@ -10,11 +10,14 @@ const guide=JSON.parse(execFileSync(process.execPath,['--experimental-strip-type
 const near=(a,b)=>assert.ok(Math.abs(a-b)<.000001,a+' ≠ '+b)
 
 test('the recording desk takes its cues from physical contact and distance',()=>{
-  // The band played straight through. Its clock leaves out Claude's film.
-  const pause=at.pretraining-at.opus
-  assert.deepEqual(Object.keys(guide.at),Object.keys(at).filter(id=>id!=='opus'))
-  for(const [id,t] of Object.entries(guide.at))near(t,at[id]-(at[id]>at.opus?pause:0))
-  near(guide.at.pretraining,at.opus)
+  // The band played straight through. Its clock leaves out Claude's film and
+  // the scenes and the bars of train that were let into the finished print.
+  const pauses=[['opus','pretraining'],['locks','edit'],['vote','metr']].map(([a,b])=>[at[a],at[b]-at[a]])
+  const ride=end-at.slowdown-9.6
+  const pause=pauses.reduce((n,[,gap])=>n+gap,0)+ride,skipped=['opus','locks','vote']
+  assert.deepEqual(Object.keys(guide.at),Object.keys(at).filter(id=>!skipped.includes(id)))
+  for(const [id,t] of Object.entries(guide.at))near(t,at[id]-pauses.reduce((n,[from,gap])=>n+(at[id]>from?gap:0),0))
+  near(guide.at.pretraining,at.opus-pauses[1][1])
   near(guide.end,end-pause)
   near(at.scanner-at.astra,duration)
   assert.equal(guide.travel[guide.hz].store.grip,1)
@@ -70,7 +73,9 @@ test('the sound in the film was printed for the pictures as they are now',()=>{
   const heard=JSON.parse(readFileSync('art/december/heard.json','utf8'))
   const flat=v=>[v].flat().map(e=>Array.isArray(e)?e[0]:e?.in??e)
   for(const [scene,events] of Object.entries(heard))for(const [name,then] of Object.entries(events)){
-    const now=flat(guide[scene][name]),was=flat(then)
+    // The train keeps on rolling longer than the print this file belongs to.
+    const was=flat(then),longer=scene==='slowdown'&&['clacks','lamps'].includes(name)
+    const now=flat(guide[scene][name]).slice(0,longer?was.length:undefined)
     assert.equal(now.length,was.length,scene+' '+name)
     now.forEach((t,i)=>assert.ok(Math.abs(t-was[i])<.005,scene+' '+name+' '+was[i]+' → '+t))
   }

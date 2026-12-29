@@ -19,14 +19,14 @@ from studio import sr, frames, splice
 
 b = frames(splice)+guest.cut
 e = b+guest.length
-assert (guest.cut,guest.prelude,guest.poem) == (10_137_600,76_800,2_688_000)
+assert (guest.cut,guest.prelude,guest.poem) == (10_598_400,76_800,2_688_000)
 assert guest.length == guest.prelude+guest.poem
-assert guest.through == 272 and guest.played['pretraining'] == guest.starts['opus']
-assert 'opus' not in guest.played
+assert guest.through == 272 and guest.played['pretraining'] == round(guest.starts['opus']-guest.later['locks'],6)
+assert not {'opus','locks','vote'} & set(guest.played)
 
 rng = np.random.default_rng(56)
 noise = lambda n,level: (level*rng.uniform(-1,1,(n,2))).astype('f4')
-run = noise(frames(283.6),.7)
+run = noise(frames(283.6+sum(guest.later.values())),.7)
 around = noise(guest.lead+guest.length+guest.tail,.2)
 around[0] = around[-1] = 0
 film = around[guest.lead:guest.lead+guest.length]
@@ -91,4 +91,14 @@ with TemporaryDirectory() as tmp:
     assert np.allclose(three[:len(layer)]-two[:len(layer)],layer,atol=1e-7) and np.array_equal(three[len(layer):],two[len(layer):])
     assert refused(short) and refused(good,good) and refused(good,old)
 
+# A later passage opens the print the same way. Every sample outside its two
+# joins stays, the old bar rings out over it, and the rest is as it was.
+c,length,n = frames(46.8),frames(9.6),guest.before+guest.after
+old = noise(frames(60),.3)
+loud = old[c-2*guest.before:c+guest.after+guest.before].astype(float)
+tail = np.zeros((n,2)); tail[:guest.before] = loud[guest.before:2*guest.before]
+new = guest.let_in(old,loud,c,length,tail,np.zeros((n+length,2)),lambda x:None)
+assert len(new) == len(old)+length and new.dtype == np.float32
+assert np.array_equal(new[:c],old[:c]) and np.array_equal(new[c+length:],old[c:])
+assert not new[c:c+length].any()
 print('Every sample outside the overlaps is unchanged.')
