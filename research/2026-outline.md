@@ -4,7 +4,7 @@ Working outline · January 1 through December 28, 2026
 
 Last December, AATF closed with four words. “2026 will be faster.” In September, a team of Claude agents took eleven days to write a computer-checkable proof of Fermat’s Last Theorem. In November, another team did it in thirty hours. [Sep 4 · Anthropic](https://www.anthropic.com/research/formalizing-fermats-last-theorem) · [Nov 9 · Anthropic](https://www.anthropic.com/claude-fable-and-mythos-5-2)
 
-The film follows 177 stories across twelve months. The reading edition has 225 stories and 241 source-linked entries in the main text. Another 212 appear in the monthly reading lists. December remains open.
+The film follows 179 stories across twelve months. The reading edition has 227 stories and 242 source-linked entries in the main text. Another 212 appear in the monthly reading lists. December remains open.
 
 [Open the local reader](../AATF-2026-Editorial-Outline.html) · [Production plan](production-plan.md) · [Timed captions](2026-screen-script.md) · [Evidence and forecasts](2026-comparisons.md) · [Complete catalog](2026-catalog.csv)
 
@@ -1214,7 +1214,7 @@ Neel Nanda, who led Google DeepMind’s work on understanding how models work in
 
 ### OpenAI proposed an 896-page proof for part of another Millennium Prize problem
 
-On December 19 OpenAI released a proof of the conjecture’s rank part, which is the Millennium Prize problem. Quanta reported that it ran to 896 pages. Eight more manuscripts, dated December 25, claim the full conjecture. Independent Lean checks passed for both. Mathematicians still have to review the arguments and confirm that the formal statements say what the papers claim. [Dec 19 · GitHub](https://github.com/openai/math/blob/main/history.md#december-19-2026) · [Dec 25 · GitHub](https://github.com/openai/math/blob/main/history.md#december-25-2026)
+On December 19 OpenAI released a proof of the conjecture’s rank part, which is the Millennium Prize problem. Quanta reported that it ran to 896 pages. Independent Lean checks passed. Mathematicians still have to review the arguments and confirm that the formal statements say what the papers claim. [Dec 19 · GitHub](https://github.com/openai/math/blob/main/history.md#december-19-2026)
 
 ### An OpenAI agent put chip work on hold for a virtual group wedding
 
@@ -1267,6 +1267,18 @@ Both counts of agents date from October and November. METR saw only one part of 
 OpenAI CEO Sam Altman wrote on X that the company had substantially slowed the rate at which its AI improves, to focus on safety and security. He proposed a US agency that would set limits for the most powerful systems and could inspect the companies building them. Eventually, he wrote, it would have to limit how smart AI can be relative to people.
 
 This is Altman’s own statement. He gave no figure and no starting date. The day before, OpenAI had written that its new safety reviews cost its research a lot of speed. It had paused work with fleets of the agents behind its Navier–Stokes result from September 10 to October 20. [Dec 23 · Sam Altman](https://x.com/sama/status/2135841878721589325) · [TechCrunch’s report](https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/) · [OpenAI on its safety cases](https://openai.com/index/openai-safety-cases-update) · [AATF · Dec 24 social](https://news.aatf.ai/?date=2026-12-24&category=social#item-24c5a5b894e1) · [AATF · Dec 24 news](https://news.aatf.ai/?date=2026-12-24&category=news#item-d7b22801f278) · [AATF · Dec 23 news](https://news.aatf.ai/?date=2026-12-23&category=news#item-b271f0655ec0)
+
+### OpenAI proposed a proof of the full Birch and Swinnerton-Dyer conjecture
+
+Six days after its proof of the rank conjecture, OpenAI added eight manuscripts that claim the full conjecture for abelian varieties over number fields. OpenAI made them public on December 27. MIT mathematician Andrew Sutherland ran 88 independent Lean checks, and all of them passed.
+
+Most of the checks passed with two patches from the authors. A Lean check doesn’t show whether the formal statements say what the papers claim. Mathematicians still have to review that and the arguments. [Dec 25 · GitHub](https://github.com/openai/math/blob/main/history.md#december-25-2026) · [Independent Lean checks](https://math.mit.edu/~drew/full-bsd) · [Clay Mathematics Institute](https://www.claymath.org/news/millennium-prize-problems-update-2/) · [The Decoder](https://the-decoder.com/openai-says-its-ai-has-now-solved-the-stronger-version-of-a-millennium-prize-problem/) · [AATF · Dec 28](https://news.aatf.ai/?date=2026-12-28&category=news#item-cf2f922e752a)
+
+### Google added safeguards to keep Gemini from helping break encryption
+
+Google DeepMind began adding dedicated safeguards to its latest Gemini models, Carbon and Neon. They are meant to stop anyone from using Gemini to break or weaken widely used cryptography. Google also wrote the ban into its usage policy. Defensive security work, teaching and mathematical proofs stay allowed.
+
+Google named recent progress in cryptanalysis with AI as the reason. It reported no finding of its own and said the safeguards can sometimes refuse harmless requests. [Dec 27 · Google DeepMind](https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/) · [TechCrunch](https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/) · [AATF · Dec 28 news](https://news.aatf.ai/?date=2026-12-28&category=news#item-ada124030844) · [AATF · Dec 28 news](https://news.aatf.ai/?date=2026-12-28&category=news#item-99cfc17fa9f4)
 
 ### More from December
 

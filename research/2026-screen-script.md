@@ -1,6 +1,6 @@
 # AATF’s 2026 AI Year in Review · Screen script
 
-Proposed uninterrupted runtime of 31:54. Each quotation is a proposed caption. The paragraph below it describes the picture. Use the source links for evidence and the full reading edition for context.
+Proposed uninterrupted runtime of 32:08. Each quotation is a proposed caption. The paragraph below it describes the picture. Use the source links for evidence and the full reading edition for context.
 
 Allow 0.8 seconds to settle in the November montage and 1.5 seconds elsewhere. After that, no caption requires more than 150 words per minute. Longer pauses, reading a source or trying an interaction extend the running time.
 
@@ -1252,7 +1252,7 @@ A staff badge comes to rest on a letter. Its owner’s shadow leaves the room. *
 
 > OpenAI proposed an 896-page proof of the Birch and Swinnerton-Dyer rank conjecture. If it holds, that’s three Millennium problems solved since September.
 
-Points hop between two rings on a glass torus as 896 pages collect beneath it. Seven arches rise through the desk. The torus settles in the third, beside September’s whirl of water and Riemann’s line of points. *Ring each point as it lights, left and right in turn. Bring the arches up on low bows and strike a chord as each one lights.* [Dec 19 · GitHub](https://github.com/openai/math/blob/main/history.md#december-19-2026) · [Dec 25 · GitHub](https://github.com/openai/math/blob/main/history.md#december-25-2026)
+Points hop between two rings on a glass torus as 896 pages collect beneath it. Seven arches rise through the desk. The torus settles in the third, beside September’s whirl of water and Riemann’s line of points. *Ring each point as it lights, left and right in turn. Bring the arches up on low bows and strike a chord as each one lights.* [Dec 19 · GitHub](https://github.com/openai/math/blob/main/history.md#december-19-2026)
 
 **29:11–29:16** · 5 seconds
 
@@ -1320,17 +1320,29 @@ The five numbered terminals from the beginning of the film. One cursor hurries f
 
 In the cab of a night train the driver’s lever from September comes back. Sparks fly, the needle falls, and the city lights slow from streaks to windows. The train rolls on, slower. Ahead, beyond the lamps, a signal bridge draws itself across the tracks in dashed lines. Only its survey pegs stand in the snow. *Set the rails further and further apart without letting them stop.* [Dec 23 · Sam Altman](https://x.com/sama/status/2135841878721589325)
 
+**31:26–31:34** · 8 seconds
+
+> OpenAI proposed a proof of the full Birch and Swinnerton-Dyer conjecture. Lean-checked; under review.
+
+The train rolls on into the snow. An arcade stands across the tracks, and in its arches hang the vortex, the critical line and the glass donut. Points light up around the donut. The train passes below, and its light washes through the cab. *Let the tune climb one note a bar and open under the arch. Keep the rails on the beat.* [Dec 25 · GitHub](https://github.com/openai/math/blob/main/history.md#december-25-2026)
+
+**31:34–31:40** · 6 seconds
+
+> Google added safeguards to keep Gemini from helping break encryption.
+
+A gate carries the brass lock from December 5 over the tracks. A small light flies ahead to its keyhole and gets in. Then a steel cover swings shut in front of it. Far ahead the dashed signal bridge draws itself once more. *Thin the tune out to plucked strings. Shut the cover on the bar line.* [Dec 27 · Google DeepMind](https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/)
+
 ## End credits
 
-**31:26–31:32** · 6 seconds
+**31:40–31:46** · 6 seconds
 
 The January chime returns. Skunky’s paw reaches the mute key before the fifth light comes on.
 
-**31:32–31:42** · 10 seconds
+**31:46–31:56** · 10 seconds
 
 Pull back through the same windows. This time they resolve into the actual daily covers. Make the change in unit clear. Each picture is one day of reporting.
 
-**31:42–31:54** · 12 seconds
+**31:56–32:08** · 12 seconds
 
 > Explore AI News Daily
 

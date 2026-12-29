@@ -207,7 +207,10 @@ function chapter(month,start,end){
   // downbeat itself so a jump never cuts into the next shot's first beat.
   const score=month>=9?JSON.parse(readFileSync('art/'+months[month].toLowerCase()+'/cues.json','utf8')):null
   const barTime=bar=>start+bar*score.beats*60/score.bpm
-  if(score&&(score.start!==start||Math.round(score.duration?start+score.duration:barTime(score.bars))!==end||score.shots.length!==shots.length))
+  // Further stories within one long shot start at their own headline, `within` seconds into it.
+  let shot=-1
+  const cues=score&&shots.map(({film})=>film.within?{...score.shots[shot],option:film.option,start:score.shots[shot].start+film.within}:score.shots[++shot])
+  if(score&&(score.start!==start||Math.round(score.duration?start+score.duration:barTime(score.bars))!==end||score.shots.length!==shot+1))
     throw Error(months[month]+' score and outline differ')
   // A December candidate stays out of both the reel and the optional
   // reading list until it has an actual AI News Daily item.
@@ -218,7 +221,7 @@ function chapter(month,start,end){
   let time=start
   const sec=shots.map(({film,title,copy,refs,notes=[]},i)=>{
     const id=refs[0],record=index.get(id)
-    const cue=score?.shots[i],jump=cue?(cue.start===undefined?barTime(cue.bar):start+cue.start):time
+    const cue=cues?.[i],jump=cue?(cue.start===undefined?barTime(cue.bar):start+cue.start):time
     if(cue&&(cue.option!==film.option||Math.round(jump)!==time))throw Error('Check '+months[month]+' cue '+cue.id)
     // Claude's film comes right after the story of its own release.
     const again=used.has(id)&&shots[i-1].refs[0]===id&&shots[i-1].film.option===film.option

@@ -4,7 +4,7 @@ import {again} from '../src/overture/again.ts'
 
 // The cover's row of months, as the site has it, and what the device kept.
 function cover(t,{kept,hash='',ending=true,row=true,dress=()=>{}}={}){
-  const made=[],classes=[],months=[['84','January'],['1204','November'],['1318','December'],...ending?[['1917.6','Ending']]:[]]
+  const made=[],classes=[],months=[['84','January'],['1204','November'],['1318','December'],...ending?[['1932','Ending']]:[]]
   const buttons=months.map(([jump,textContent])=>({dataset:{jump,...textContent==='Ending'?{ending:''}:{}},textContent}))
   const el={chapters:row?{querySelectorAll:()=>buttons}:null,start:{after:b=>made.push(b)}}
   Object.assign(globalThis,{location:{hash},document:{body:{classList:{add:c=>classes.push(c)}},getElementById:id=>el[id],

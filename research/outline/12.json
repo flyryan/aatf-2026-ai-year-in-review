@@ -301,10 +301,9 @@
     },
     {
       "title": "OpenAI proposed an 896-page proof for part of another Millennium Prize problem",
-      "copy": "On December 19 OpenAI released a proof of the conjecture’s rank part, which is the Millennium Prize problem. Quanta reported that it ran to 896 pages. Eight more manuscripts, dated December 25, claim the full conjecture. Independent Lean checks passed for both. Mathematicians still have to review the arguments and confirm that the formal statements say what the papers claim.",
+      "copy": "On December 19 OpenAI released a proof of the conjecture’s rank part, which is the Millennium Prize problem. Quanta reported that it ran to 896 pages. Independent Lean checks passed. Mathematicians still have to review the arguments and confirm that the formal statements say what the papers claim.",
       "refs": [
-        "rank-report",
-        "bsd-full"
+        "rank-report"
       ],
       "film": {
         "order": 21,
@@ -490,6 +489,44 @@
         "move": "In the cab of a night train the driver’s lever from September comes back. Sparks fly, the needle falls, and the city lights slow from streaks to windows. The train rolls on, slower. Ahead, beyond the lamps, a signal bridge draws itself across the tracks in dashed lines. Only its survey pegs stand in the snow.",
         "sound": "Set the rails further and further apart without letting them stop."
       }
+    },
+    {
+      "title": "OpenAI proposed a proof of the full Birch and Swinnerton-Dyer conjecture",
+      "copy": "Six days after its proof of the rank conjecture, OpenAI added eight manuscripts that claim the full conjecture for abelian varieties over number fields. OpenAI made them public on December 27. MIT mathematician Andrew Sutherland ran 88 independent Lean checks, and all of them passed.",
+      "refs": [
+        "bsd-full"
+      ],
+      "notes": [
+        "Most of the checks passed with two patches from the authors. A Lean check doesn’t show whether the formal statements say what the papers claim. Mathematicians still have to review that and the arguments."
+      ],
+      "film": {
+        "order": 33,
+        "option": 63,
+        "within": 9.6,
+        "seconds": 8,
+        "line": "OpenAI proposed a proof of the full Birch and Swinnerton-Dyer conjecture. Lean-checked; under review.",
+        "move": "The train rolls on into the snow. An arcade stands across the tracks, and in its arches hang the vortex, the critical line and the glass donut. Points light up around the donut. The train passes below, and its light washes through the cab.",
+        "sound": "Let the tune climb one note a bar and open under the arch. Keep the rails on the beat."
+      }
+    },
+    {
+      "title": "Google added safeguards to keep Gemini from helping break encryption",
+      "copy": "Google DeepMind began adding dedicated safeguards to its latest Gemini models, Carbon and Neon. They are meant to stop anyone from using Gemini to break or weaken widely used cryptography. Google also wrote the ban into its usage policy. Defensive security work, teaching and mathematical proofs stay allowed.",
+      "refs": [
+        "gemini-crypto"
+      ],
+      "notes": [
+        "Google named recent progress in cryptanalysis with AI as the reason. It reported no finding of its own and said the safeguards can sometimes refuse harmless requests."
+      ],
+      "film": {
+        "order": 34,
+        "option": 65,
+        "within": 17.6,
+        "seconds": 6,
+        "line": "Google added safeguards to keep Gemini from helping break encryption.",
+        "move": "A gate carries the brass lock from December 5 over the tracks. A small light flies ahead to its keyhole and gets in. Then a steel cover swings shut in front of it. Far ahead the dashed signal bridge draws itself once more.",
+        "sound": "Thin the tune out to plucked strings. Shut the cover on the bar line."
+      }
     }
   ],
   "feature": "m111",
@@ -497,9 +534,9 @@
   "summary": "In a few days, an AI learned a microfilm scanner, a robot adjusted its espresso grinder and physicists used GPT-Ada to model an accelerating universe. Then Sam Altman said OpenAI had slowed down.",
   "caption": "Skunky taps a glass. Bells, a train and a whale play the tune back. The film runs through a scanner into the next discovery.",
   "spot": "m111",
-  "seconds": 346,
+  "seconds": 360,
   "montage": true,
-  "shot": "Move from November’s pipette into a gripper. Carry the block beyond the lab into orbit. At night a headlight finds Skunky. Run the projector into a scanner and follow the last light out to the galaxies. Let them settle into the lamps of a voting board, and let the last one light a street, and end in the cab of a slowing train.",
+  "shot": "Move from November’s pipette into a gripper. Carry the block beyond the lab into orbit. At night a headlight finds Skunky. Run the projector into a scanner and follow the last light out to the galaxies. Let them settle into the lamps of a voting board, and let the last one light a street, and end in the cab of a slowing train that rolls on under a glass donut and past a shut lock.",
   "direction": "Keep 150 beats a minute underneath the action. Build the rush with overlapping sounds and objects in motion while each headline stays still.",
   "also": [
     "m108",

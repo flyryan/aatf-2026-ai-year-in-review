@@ -340,5 +340,23 @@
     "confidence": "reported",
     "tier": 2,
     "archive": "https://news.aatf.ai/?date=2026-12-29&category=news#item-7652fce639f1"
+  },
+  {
+    "key": "gemini-crypto",
+    "month": 12,
+    "date": "2026-12-27",
+    "title": "Google added safeguards to keep Gemini from helping break encryption",
+    "detail": "Google DeepMind began adding dedicated safeguards to Gemini Carbon and Neon. They are meant to stop anyone from using the models to break or weaken widely used cryptography. Google also updated its usage policy. Defensive security work, teaching and mathematical proofs stay allowed.",
+    "source": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+    "sourceLabel": "Google DeepMind",
+    "links": {
+      "TechCrunch": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/"
+    },
+    "confidence": "primary",
+    "tier": 1,
+    "archive": "https://news.aatf.ai/?date=2026-12-28&category=news#item-ada124030844",
+    "archives": [
+      "https://news.aatf.ai/?date=2026-12-28&category=news#item-99cfc17fa9f4"
+    ]
   }
 ]

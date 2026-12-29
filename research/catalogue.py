@@ -155,7 +155,14 @@ def compile_outline():
         # a shot. Its cue sheet says how long each one really stands.
         if month == 12:
             sheet = json.loads((ROOT / 'art/december/cues.json').read_text())
-            cuts = [s['start'] for s in sheet['shots']]+[sheet['duration']]
+            # Several stories can share the last long shot. `within` says how far into the
+            # shot of the story before it each further one starts.
+            starts,cuts = iter(s['start'] for s in sheet['shots']),[]
+            for scene in sequence:
+                inside = scene['film'].get('within')
+                cuts.append(shot+inside if inside else (shot := next(starts)))
+            assert next(starts,None) is None
+            cuts.append(sheet['duration'])
             for scene,a,b in zip(sequence,cuts,cuts[1:]):
                 point = scene['film']
                 point['shown'] = [(point['start'],max(point['end'],round(point['start']+b-a,6)))]

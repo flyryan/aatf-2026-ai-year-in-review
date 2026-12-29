@@ -1,0 +1,115 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import {cues,speed,way,clacks,lamps,slowdown,ride} from '../src/december/slowdown.ts'
+import {cues as sights,places,light} from '../src/december/lineside.ts'
+import words from '../art/december/captions.json' with {type:'json'}
+const near=(a,b,by=1e-6)=>Math.abs(a-b)<=by,{held,joins,extra}=cues,bar=1.6,nearest=1.4
+
+// A stage that writes down whatever leaves something on the picture: what is painted, with
+// which ink, how strongly, and where the camera stands then.
+function record(t,[w,h]=[1920,1080],draw=slowdown){
+  const log=[],own=['Path2D','document'].map(k=>[k,globalThis[k]])
+  const flat=a=>a.map(v=>typeof v==='number'||typeof v==='string'?v:v?.log?[...v.log]:'').flat(Infinity)
+  const stage=quiet=>{
+    let state={fillStyle:'',strokeStyle:'',lineWidth:1,globalAlpha:1,globalCompositeOperation:'source-over',m:[1,0,0,1,0,0]},path=[]
+    const kept=[],move=([a,b,c,d,e,f])=>{const [A,B,C,D,E,F]=state.m;state.m=[A*a+C*b,B*a+D*b,A*c+C*d,B*c+D*d,A*e+C*f+E,B*e+D*f+F]}
+    const known={
+      canvas:{width:1,height:1},
+      save(){kept.push({...state})},restore(){state=kept.pop()},
+      translate:(x,y)=>move([1,0,0,1,x,y]),scale:(x,y)=>move([x,0,0,y,0,0]),rotate:a=>move([Math.cos(a),Math.sin(a),-Math.sin(a),Math.cos(a),0,0]),
+      transform:(...m)=>move(m),setTransform:(...m)=>{state.m=m},getTransform:()=>{const [a,b,c,d,e,f]=state.m;return {a,b,c,d,e,f}},
+      beginPath(){path=[]},measureText:()=>({width:1}),setLineDash(){},clip(){}
+    }
+    const paints=k=>/^(fill|stroke|drawImage|fillRect|fillText)$/.test(k)
+    return new Proxy(known,{get:(_,k)=>k in known?known[k]:k in state?state[k]
+      :/^create/.test(k)?(...a)=>{const g=[k,...a];return {log:g,addColorStop:(n,v)=>g.push(n,v)}}
+      :paints(k)?(...a)=>{if(!quiet&&state.globalAlpha>1e-6)log.push(k,state.globalAlpha,state.globalCompositeOperation,...state.m,...flat([k.startsWith('stroke')?state.strokeStyle:state.fillStyle]),...k==='stroke'?[state.lineWidth]:[],...flat(a),...a[0]?.log?[]:path)}
+      :(...a)=>{path.push(k,...flat(a))},
+      set:(_,k,v)=>(state[k]=v,true)})
+  }
+  globalThis.Path2D=class{constructor(d){this.log=[d??''];return new Proxy(this,{get:(o,k)=>k==='log'?o.log:(...a)=>{o.log.push(k,...flat(a))}})}}
+  globalThis.document={createElement:()=>{const c=stage(true),el={width:1,height:1,getContext:()=>c};c.canvas=el;return el}}
+  try{draw({c:stage(false),w,h,t,a:new Proxy({},{get:()=>({width:600,height:338,naturalWidth:600})})})}
+  finally{for(const [k,v] of own)if(v===undefined)delete globalThis[k];else globalThis[k]=v}
+  return log
+}
+function same(a,b,by,what){
+  assert.equal(a.length,b.length,what+': as much is drawn')
+  let most=0
+  a.forEach((v,i)=>{if(typeof v==='number')most=Math.max(most,Math.abs(v-b[i]));else assert.equal(v,b[i],what)})
+  assert.ok(most<=by,what+': off by '+most)
+}
+// How far ahead the next lamps stand. The nearest is drawn until it is beside us.
+const lampsFrom=s=>Array.from({length:4},(_,i)=>15+32*(Math.ceil((s+nearest-15)/32)+i)-s)
+test('the first six bars are as they were',()=>{
+  // Where the train was at the bar lines before anything followed them.
+  for(const [t,m] of [[0,0],[1.6,96],[4.8,232],[8,296],[9.6,328]])assert.ok(near(way(t),m,.4)||t<4.8,'at '+t)
+  assert.equal(words.slowdown.follow.at,4.4)
+})
+test('from the end of the braking on it goes at one speed, for whole bars',()=>{
+  for(let t=4.8;t<held+extra+2.4;t+=.1){
+    assert.ok(near(speed(t),1/3,1e-12));assert.ok(near(way(t+.1)-way(t),2,1e-9),'at '+t.toFixed(1))
+  }
+  assert.ok(near(extra/bar,9,1e-9))
+  // Lamps, joints and sleepers stand where they stood.
+  for(const apart of [32,8,2])assert.ok(near((way(held+extra)-way(held))/apart%1,0,1e-9))
+  const after=clacks.filter(t=>t>4.79);after.forEach((t,i)=>assert.ok(near(t,4.8+.4*i,.001)));assert.ok(after.at(-1)>=held+extra+2.4)
+  lamps.filter(t=>t>4.79).slice(1).forEach((t,i,all)=>i&&assert.ok(near(t-all[i-1],bar,.001)))
+})
+// And so are those after the cut, which the monitor of the ending shows.
+test('the last picture is the one December 23 ended with',()=>{
+  for(const size of [[1920,1080],[1080,1920],[390,844]])for(const t of [joins,23.4,held+extra,24.8,26.39])same(record(t,size),record(+(t-extra).toFixed(6),size,ride),1e-6,size+' at '+t)
+})
+test('nothing jumps where the new bars begin and end',()=>{
+  const e=.0003
+  for(const size of [[1920,1080],[1080,1920]]){
+    same(record(held+e,size),record(held+e,size,ride),.05,size+' at the beginning')
+    same(record(joins-e,size),record(joins-extra-e,size,ride),.05,size+' at the end')
+  }
+})
+test('everything new comes after December 23 and is behind us in time',()=>{
+  const when=z=>held+(z-way(held))/20
+  assert.ok(sights.arcade[0]>held);assert.ok(when(places.arcade+places.deep)<17.6+1e-9,'through the arcade before the next headline')
+  assert.ok(sights.gate[1]<sights.tries[0]&&sights.shut<when(places.gate)&&when(places.gate)<joins)
+  // The cover shuts on a bar line, the pins and tries fall on the half beats.
+  assert.ok(near(sights.shut/bar%1,0,1e-9))
+  for(const t of [...sights.drops,...sights.tries,...sights.strikes])assert.ok(near(t/.2,Math.round(t/.2),1e-6),'at '+t)
+  // No lamp stands in either of them.
+  for(const z of [places.arcade,places.arcade+places.deep,places.gate])assert.ok(Math.abs((z-15)/32-Math.round((z-15)/32))*32>5)
+  // The light never flies faster than it can be followed, and never back past us.
+  for(let t=sights.leaves;t<sights.shut+1;t+=1/60)assert.ok(light(t)[2]>way(t)+2,'ahead of us at '+t.toFixed(2))
+})
+test('a street lamp stands before whatever is further away, and behind whatever is nearer',()=>{
+  const cut=l=>{const o=[];for(const v of l){if(/^(fill|stroke|drawImage|fillRect|fillText)$/.test(v))o.push([]);o.at(-1).push(v)}return o}
+  const seen={},gate=way(12)+80
+  for(const size of [[1920,1080],[1080,1920],[390,844],[970,1322]])for(let t=held-.6;t<held+extra+2.4;t+=.1){
+    const list=cut(record(t,size)),s=way(t),at=ink=>list.flatMap((r,i)=>r[9]===ink?[i]:[])
+    // Every lamp, from the far end to us, and how large it is drawn.
+    const posts=at('#fffbe6').flatMap(i=>{const r=list[i],k=r.indexOf('ellipse');return k>0?[[i,r[k+3]*Math.hypot(r[3],r[4])]]:[]})
+    const first=Math.min(...lampsFrom(s)),f=posts.at(-1)[1]*first
+    posts.forEach(([i,q],n)=>assert.ok(near(f/q-first,(posts.length-1-n)*32,.05),'the lamps are 32 meters apart at '+t.toFixed(1)))
+    // The arcade and the gate are each painted as one picture, the gate first.
+    const whole=[[],...list.flatMap((r,i)=>r[0]==='drawImage'&&r.length>=19&&r[11]===0&&r[12]===0&&r[13]===r[17]&&r[14]===r[18]?[[i]]:[])]
+    if(t>sights.arcade[1]&&t<sights.shut)assert.ok(whole.length>1,'one of them is in sight at '+t.toFixed(1))
+    const things={
+      signal:[at('#c9fbf2'),t<17?gate:gate+way(held+extra)-way(held)],pegs:[at('#ff7b2b'),t<17?gate:gate+way(held+extra)-way(held)],
+      arcade:[t>sights.gate[0]?whole[2]??[]:whole[1]??[],places.arcade],lock:[t>sights.gate[0]?whole[1]??[]:[],places.gate]
+    }
+    for(const [name,[marks,z]] of Object.entries(things)){
+      if(!marks.length)continue
+      for(const [i,q] of posts){
+        const nearer=s+f/q<z
+        for(const m of marks)assert.equal(i>m,nearer,name+' and the lamp at '+(s+f/q).toFixed(0)+' m, '+size+' at '+t.toFixed(1))
+        const k=name+(t<17?1:2)+(nearer?' behind a lamp':' before a lamp');seen[k]=(seen[k]??0)+1
+      }
+    }
+  }
+  for(const name of ['signal1','signal2','pegs1','pegs2','arcade1','lock2'])for(const side of [' behind a lamp',' before a lamp'])assert.ok(seen[name+side]>20,name+side+' '+seen[name+side])
+})
+test('each headline stays long enough',()=>{
+  const list=[];let c=words.slowdown,from=0
+  while(c){const end=c.follow?.at??held+extra;list.push([c,end-from]);from=end;c=c.follow}
+  assert.equal(list.length,4)
+  // The first two are older than this.
+  for(const [card,long] of list.slice(2)){const n=card.lines.join(' ').replace(/[*+]/g,'').split(/\s+/).length;assert.ok(long+1e-9>=1.5+n/2.5,card.lines[0]+' '+long)}
+})

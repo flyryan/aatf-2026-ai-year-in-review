@@ -425,7 +425,33 @@
         "*how smart",
         "*AI can get."
       ],
-      "action": "Ahead, beyond the lamps, a signal bridge draws itself across the tracks in dashed lines. Only its survey pegs stand in the snow."
+      "action": "Ahead, beyond the lamps, a signal bridge draws itself across the tracks in dashed lines. Only its survey pegs stand in the snow.",
+      "follow": {
+        "at": 9.6,
+        "stamp": "OpenAI  ·  December 25",
+        "lines": [
+          "OpenAI proposed",
+          "a proof of the full",
+          "*Birch and",
+          "*Swinnerton-Dyer",
+          "*conjecture.",
+          "+Lean-checked; under review."
+        ],
+        "still": 15,
+        "action": "The train goes on into the snow. Ahead an arcade of seven arches stands across the tracks. The glass donut hangs in the third, over our own track. Points light up around it, and a lantern still goes over it. The train passes below.",
+        "follow": {
+          "at": 17.6,
+          "stamp": "Google DeepMind  ·  December 27",
+          "lines": [
+            "Google added",
+            "safeguards to keep",
+            "Gemini from helping",
+            "*break encryption."
+          ],
+          "still": 20.95,
+          "action": "A gate carries the brass lock from December 5 over the tracks. A small light flies ahead to its keyhole and gets in twice. Then a steel cover swings shut in front of it. Far ahead the signal bridge is drawn once more, still in dashed lines."
+        }
+      }
     }
   }
 }

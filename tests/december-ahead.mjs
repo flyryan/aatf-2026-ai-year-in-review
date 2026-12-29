@@ -33,6 +33,7 @@ const {vote}=await import('../src/december/vote.ts')
 const {metr}=await import('../src/december/metr.ts')
 const {thousands}=await import('../src/december/thousands.ts')
 const {slowdown}=await import('../src/december/slowdown.ts')
+const {seen}=await import('../src/december/lineside.ts')
 const {stage}=await import('../src/december/stage.ts')
 const {source}=await import('../src/overture/plates.ts')
 globalThis.document={createElement:()=>paper(1,1),fonts:{check:()=>true}}
@@ -64,10 +65,13 @@ const scenes=[
   ['quay',at.vote+shown,at.metr,['quay','quay-light'],s=>project(s,reel,()=>next(s.w,s.h))],
   // The sky of the street is also the one over the city after it.
   ['metr',at.metr,at.slowdown+.2,[...late.metr,'sidereal'],s=>project(s,reel,()=>next(s.w,s.h))],
-  ['slowdown',at.slowdown-.2,end+12,[...late.slowdown],s=>project(s,reel,()=>next(s.w,s.h))]
+  ['slowdown',at.slowdown-.2,end+12,[...late.slowdown],s=>project(s,reel,()=>next(s.w,s.h))],
+  // Two more stories stand by its track.
+  ['arcade',at.slowdown+seen.glass[0],at.slowdown+seen.glass[1],['torus'],s=>project(s,reel,()=>next(s.w,s.h))],
+  ['lock on the gate',at.slowdown+seen.gate[0],at.slowdown+seen.gate[1],['lock-old','lock-pins'],s=>project(s,reel,()=>next(s.w,s.h))]
 ]
 // Where one follows straight after the other, the next is unpacked while this one is on screen.
-const pairs=[['desktop','locks'],['oversight','bsd'],['bsd','wedding'],['chamber','quay'],['chamber','metr'],['quay','metr'],['metr','slowdown']],of=name=>scenes.find(s=>s[0]===name)[3]
+const pairs=[['desktop','locks'],['oversight','bsd'],['bsd','wedding'],['chamber','quay'],['chamber','metr'],['quay','metr'],['metr','slowdown'],['slowdown','arcade'],['arcade','slowdown'],['slowdown','lock on the gate'],['lock on the gate','slowdown'],['arcade','lock on the gate']],of=name=>scenes.find(s=>s[0]===name)[3]
 const beside=name=>pairs.filter(p=>p[1]===name).flatMap(p=>of(p[0]))
 // The sheets of the locks are painted from these two, before their scene.
 const sheets=['lock-pins','lock-roof'],after=name=>[...pairs.filter(p=>p[0]===name).flatMap(p=>of(p[1])),...name==='desktop'?sheets:[]]
@@ -131,7 +135,7 @@ for(const [name,from,to,keys,draw] of scenes)for(const [when,moment] of [['while
       if(lost&&!back)assert.equal(reads,0,'a canvas was read '+(t-from)+' after the start')
       update(t);await new Promise(setImmediate)
     }
-    assert.ok(back);update(to+30);assert.equal(open.size,0)
+    assert.ok(back);update(end+30);assert.equal(open.size,0)
   })
 // Painted once and kept: the lamps' beams on the dance floor, the glow of every lamp, and his shadow on the desk.
 for(const [name,moment,width] of [['lyria',at.lyria+8.9,64],['lyria',at.lyria+8.9,256],['oversight',at.resignation+1.5,201]])test('the soft light of '+name+', '+width+' wide, is painted again after such a stop',()=>{

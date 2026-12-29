@@ -4,7 +4,7 @@ import {type C,type Set,TAU,edge,brass,pearl,cyan,gold,pen,paint,line,text,tint,
 
 // The symbols come from earlier in the film. September's whirl of light
 // stands for Navier–Stokes. November's dial put Riemann's points on one line.
-function whirl(c:C,t:number){
+export function whirl(c:C,t:number){
   halo(c,0,4,50,44,'gold')
   c.lineCap='round'
   for(let i=0;i<34;i++){
@@ -19,7 +19,7 @@ function whirl(c:C,t:number){
     oval(c,r*Math.cos(a),y+r*.3*Math.sin(a)+3*Math.sin(a+i),1.5,1.5,'#fffdf0')
   }
 }
-function zeros(c:C,t:number){
+export function zeros(c:C,t:number){
   const R=33
   oval(c,0,4,R,R,'#0b2740b8',0,1.5,'#9fd8ec')
   for(const u of [.32,.62,.86]){

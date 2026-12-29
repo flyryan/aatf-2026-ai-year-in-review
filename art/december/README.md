@@ -1,6 +1,6 @@
 # December · Through the 23rd
 
-The cut through December 23 runs **5:45.6**. [Each shot](cues.json) starts on a bar at 150 BPM in 4/4. The archive and player link to these downbeats. The editorial outline rounds each boundary to a second. The film and scene guide keep the exact time. The six backgrounds in [paintings.json](paintings.json) came from Nano Banana 3 via Higgsfield. Run `node tools/december-art.mjs` with the approved WebP masters in `working/december/art` to repack them. [The glass torus](../../tools/december-torus.py) for the Birch and Swinnerton-Dyer scene is ray traced from the curve y² + y = x³ − x. The Waymo I-PACE and its wheel are painted cels from GPT Image, with prompts in [art/briefs](../briefs).
+The cut through December 27 runs **6:00.0**. [Each shot](cues.json) starts on a bar at 150 BPM in 4/4. The archive and player link to these downbeats. The editorial outline rounds each boundary to a second. The film and scene guide keep the exact time. The six backgrounds in [paintings.json](paintings.json) came from Nano Banana 3 via Higgsfield. Run `node tools/december-art.mjs` with the approved WebP masters in `working/december/art` to repack them. [The glass torus](../../tools/december-torus.py) for the Birch and Swinnerton-Dyer scene is ray traced from the curve y² + y = x³ − x. The Waymo I-PACE and its wheel are painted cels from GPT Image, with prompts in [art/briefs](../briefs).
 
 ## Claude’s film
 
@@ -26,9 +26,9 @@ They follow GPT-Ada’s expanding universe from 5:07.2 to 5:45.6, 24 bars in one
 - [vote.ts](../../src/december/vote.ts), four bars. The House voted 331 to 0. [rollcall.ts](../../src/december/rollcall.ts) says which of the 432 lamps lights when, without a canvas: 331 turn green and 101 stay dark, for the members who didn’t vote. Which ones is chance and stands for nobody.
 - [metr.ts](../../src/december/metr.ts), seven bars. METR staged 861 breakouts by Anthropic’s AI agents.
 - [thousands.ts](../../src/december/thousands.ts), seven bars. The five terminals of the first minute, then a city that needs no cursor. A headline can hand over to a second one, and that to a third. Each `follow` in [captions.json](captions.json) may hold another, and `still` names the picture that stands for a headline without motion.
-- [slowdown.ts](../../src/december/slowdown.ts), six bars. September’s throttle comes back. It is December’s last picture, and the landing keeps it running on Skunky’s monitor for a moment. A cut without the ending stops here.
+- [slowdown.ts](../../src/december/slowdown.ts), fifteen bars in one shot. September’s throttle comes back for Altman’s two headlines. Then the train rolls on: from 9.6 seconds under an arcade with the glass donut for the full Birch and Swinnerton-Dyer conjecture ([arches.ts](../../src/december/arches.ts)), and from 17.6 seconds past a gate with December 5’s lock for Gemini’s safeguards. [lineside.ts](../../src/december/lineside.ts) says what stands where along the line. The last picture is the same as on December 23, and the landing keeps it running on Skunky’s monitor for a moment. A cut without the ending stops here.
 
-Art for one of them, and for `oversight`, goes into a folder of its own under `public/december`, as WebP and AVIF, with its name in `late` in [media.ts](../../src/december/media.ts). Check each further story against AI News Daily. It would go into the `late` slot, after December 23.
+Art for one of them, and for `oversight`, goes into a folder of its own under `public/december`, as WebP and AVIF, with its name in `late` in [media.ts](../../src/december/media.ts). Check each further story against AI News Daily. It would go into the `late` slot, after December 27.
 
 ## Screening and listening
 
@@ -46,12 +46,16 @@ uv run --python 3.10 tools/december-audio/arrive.py
 uv run --python 3.10 tools/december-audio/places.py
 uv run --python 3.10 tools/december-audio/onward.py
 uv run --python 3.10 tools/december-audio/late.py
+uv run --python 3.10 tools/december-audio/between.py
+uv run --python 3.10 tools/december-audio/ride.py
 uv run --python 3.10 tools/december-audio/mix.py
 ```
 
 [Wake](Wake.abc) runs at 150 BPM. Its tune enters at `orbit`. Until then November’s orchestra plays on over the cut, joined desk by desk by [these players](../../tools/december-audio/arrive.py). Bars added to the longer scenes read the desk parts named in `score.py`. The third turn of the music box adds a drum machine and saws from `synth.py`. The machine only knows the first half of its tune. `Answer` in `score.py` plays the second half under the first bars of the towers and brings it home on D, and the desks written there rest for those four bars. The band and the effects play December straight through, as if Claude’s film weren’t there. The mixer keeps that run in `working/december/audio/Run.wav`. [guest.py](../../tools/december-audio/guest.py) then opens it on the downbeat at 3:31.2 and moves the rest later by 2,764,800 samples, which is the film and one bar before it. The mixer preserves all 2,764,800 stereo samples of the Astra insert in `working/december/audio/December.wav`. The web player uses the AAC mix in `public/december/review.m4a`. The mixer also saves `working/december/audio/Next.wav`. It starts two seconds before the cut and runs 9.6 seconds past it. [The ending](../../tools/ending/audio/join.py) picks up the train there.
 
 [Onward](Onward.abc) takes over from Wake at the barrier and carries the last 20 bars. `onward.py` prints the music, `late.py` the sounds. [last.mjs](../../tools/december-audio/last.mjs) reads every contact, light and rail joint from the scenes themselves, so print `late.py` and the mix again after moving one of them. The five notes of the film’s first minute return in B minor on the steps, in D at the five terminals, then in the whole orchestra. The train takes the same steps down and leaves out the last D. The first note of the ending supplies it. `late.py` also prints `Clack.wav`, the dry sound of the last rail joint. Add `--print some/folder` to try either one without touching the film.
+
+Nineteen bars came later. [Between](Between.abc) is the music of `locks` and `vote`, and `between.py` prints it with their effects. [Ride](Ride.abc) keeps the train rolling for nine more bars and belongs to `ride.py`. The mixer finishes the old print first, then lets these passages in on a bar line. What rang before the cut rings out over the new bars. From 2.6 seconds after each join every sample is the old one, only later. `mix.py --tracks some/folder` also writes music, effects and what rings over as separate 24-bit files. To put the passages into a finished web soundtrack without encoding the rest again, run `tools/december-audio/stitch.py old.m4a new.m4a`. It takes December’s file or either file of the ending and copies every other AAC packet.
 
 To change only Claude’s sound, print a new `working/opus/audio/Sonnet.wav` and run one command:
 

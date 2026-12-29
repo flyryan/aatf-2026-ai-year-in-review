@@ -7,6 +7,7 @@ import {discard,lose,recover} from './layers.ts'
 import type {Art} from './stage.ts'
 import {hidden,shown} from './rollcall.ts'
 import {outside} from './locks.ts'
+import {seen} from './lineside.ts'
 import {type Id,at,near,fade,slicing,end} from './timing.ts'
 
 export const paintings=['archive','hearing','universe','coast','cafe','study','torus',
@@ -77,7 +78,7 @@ const exposures:[Id,readonly string[],number?][]=[
   ['vote',['universe',...late.vote]],
   ['metr',['sidereal',...late.metr]],
   ['thousands',['sidereal',...late.thousands]],
-  ['slowdown',[...late.slowdown]]
+  ['slowdown',['torus','lock-old','lock-pins',...late.slowdown]]
 ]
 // The station folds up at the end of Claude's film, out of its own art.
 export const folds=1.6
@@ -117,6 +118,9 @@ export function unpack(a:Art){
     // The street waits until the chamber is gone. Its stones come first: they are cut before it begins.
     [at.vote+hidden+3.1,at.thousands+.2,a.paving,a.riser,a['guard-desk'],a.watchman,a.archway],
     [at.vote+hidden+4.55,at.slowdown+.2,a.sidereal],
+    // What stands by the track is there only while we come towards it.
+    [at.slowdown+seen.glass[0],at.slowdown+seen.glass[1],a.torus],
+    [at.slowdown+seen.gate[0],at.slowdown+seen.gate[1],a['lock-old'],a['lock-pins']],
     [at.slowdown-.2,end+12,...late.slowdown.map(n=>a[n])]
   ])
   return (t:number)=>{
