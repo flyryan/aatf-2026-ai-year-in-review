@@ -558,7 +558,8 @@ test('while the file with his movement at '+needs+' s is missing, every other mo
     const end=performance.now()+20000
     for(const step of f.prepare(0)){assert(performance.now()<end,'it is never built');if(step==='wait')await rest()}
     for(const t of [2,10,24,33,39,45,10,2].filter(t=>t!==needs)){assert(await comes(t,20000),t+' s waits for a file that it does not need');f.frameAt(t,false)}
-    assert(!await comes(needs,2500),'and this one can not be there');assert(asked>1,'it is asked for again')
+    assert(!await comes(needs,2500),'and this one can not be there');assert.equal(acted(()=>f.frameAt(needs,false)).length,0,'no picture is drawn without him')
+    assert(asked>1,'it is asked for again')
     lost=false;assert(await comes(needs,20000),'it comes with the file');f.frameAt(needs,false)
     // Paused there when the graphics stop: nobody asks for a picture, and the file takes longer than all else.
     lost=true;let shown=0;const {frameAt}=f;f.frameAt=(t,low)=>{frameAt.call(f,t,low);if(f.whole(t))shown++}
@@ -646,7 +647,9 @@ test('the landing stands before its dots are there from close by, and never show
   const step=async t=>{const s=f.step(t);if(s==='wait')await rest();return s},all=async t=>{for(let n=0;await step(t);n++)assert(n<9e4,'it never ends')}
   try{
     for(const s of f.prepare(0))if(s==='wait')await rest()
-    assert(f.whole(0),'it stands');assert.equal(dots,0,'and has not summed up what comes 47 seconds later')
+    // The file with his movement may still be on its way when all else is built. Then he comes with it, and nobody sees the place before.
+    while(!f.whole(0))assert(await step(0),'it never stands')
+    assert.equal(dots,0,'and has not summed up what comes 47 seconds later')
     while(f.grace(0)===undefined)assert(await step(0));
     assert(Math.abs(f.grace(0)-(over-1))<1e-9)
     assert.equal(dots,0,'they come last, and without any hurry')
