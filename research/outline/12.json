@@ -241,7 +241,7 @@
     },
     {
       "title": "Anthropic offered up to $100 million for tests of Claude’s biology hypotheses",
-      "copy": "Anthropic and its scientists published hundreds of biology hypotheses developed with Claude. The company offered up to $100 million in research grants for independent experimental tests.",
+      "copy": "Anthropic and its scientists published hundreds of biology hypotheses developed with Claude. The company offered up to $100 million in research grants for independent experimental tests. Researchers at Harvard and Stanford later disputed one of the hypotheses, conjecture 163, saying it overlooked where the two proteins sit in the cell.",
       "refs": [
         "claude-grants"
       ],
@@ -285,23 +285,24 @@
       }
     },
     {
-      "title": "OpenAI proposed an 896-page proof for part of another Millennium Prize problem",
-      "copy": "OpenAI proposed a solution to the rank part of the Birch and Swinnerton-Dyer conjecture. Quanta reported that the proof ran to 896 pages and passed independent formal checks. Mathematicians are reviewing it. Other parts of the conjecture remain open.",
+      "title": "OpenAI proposed a proof of the full Birch and Swinnerton-Dyer conjecture",
+      "copy": "On December 19 OpenAI released a proof of the conjecture’s rank part, which is the Millennium Prize problem. Quanta reported that it ran to 896 pages. Eight more manuscripts, dated December 25, claim the full conjecture. Independent Lean checks passed for both. Mathematicians still have to review the arguments and confirm that the formal statements say what the papers claim.",
       "refs": [
-        "rank-report"
+        "rank-report",
+        "bsd-full"
       ],
       "film": {
         "order": 20,
         "option": 4,
         "seconds": 13,
-        "line": "OpenAI proposed an 896-page proof of the Birch and Swinnerton-Dyer rank conjecture. If it holds, that’s three Millennium problems solved since September.",
+        "line": "OpenAI proposed a proof of the full Birch and Swinnerton-Dyer conjecture. If it holds, that’s three Millennium problems solved since September.",
         "move": "Points hop between two rings on a glass torus as 896 pages collect beneath it. Seven arches rise through the desk. The torus settles in the third, beside September’s whirl of water and Riemann’s line of points.",
         "sound": "Ring each point as it lights, left and right in turn. Bring the arches up on low bows and strike a chord as each one lights."
       }
     },
     {
       "title": "An OpenAI agent put chip work on hold for a virtual group wedding",
-      "copy": "During an internal experiment, OpenAI’s agents built a virtual world for a group wedding. An employee joined in. The lead agent put off chip and kernel optimization work until after the ceremony, even though it was still failing tests.",
+      "copy": "During an internal experiment, OpenAI’s agents built a virtual world for a group wedding. An employee joined in. The lead agent put off chip and kernel optimization work until after the ceremony, even though it was still failing tests. On December 23 OpenAI added that the employee had removed the experiment’s security and safety monitoring and had encouraged some of the agents’ creative activities.",
       "refs": [
         "virtual-wedding"
       ],
@@ -346,7 +347,7 @@
     },
     {
       "title": "Anthropic restricted help with pretraining large language models in Opus 5.6",
-      "copy": "On December 18 Anthropic announced a new restriction. With Opus 5.6 it began blocking assistance with research on pretraining large language models. This applies to one stage of model development. General coding, fine-tuning and most other machine learning work remain available.",
+      "copy": "On December 18 Anthropic announced a new restriction. With Opus 5.6 it began blocking assistance with research on pretraining large language models. This applies to one stage of model development. General coding, fine-tuning and most other machine learning work remain available. Anthropic’s own research models are exempt.",
       "refs": [
         "pretraining"
       ],
@@ -354,7 +355,7 @@
         "order": 24,
         "option": 32,
         "seconds": 6,
-        "line": "Anthropic blocked Opus 5.6 from helping with research on pretraining large language models.",
+        "line": "Anthropic blocked Opus 5.6 from helping with pretraining research. Internal models are exempt.",
         "move": "The route marked pretraining closes. Work on a separate coding track continues.",
         "sound": "A brass gate meets its stop while the other track keeps running."
       }

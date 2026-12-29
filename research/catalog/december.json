@@ -68,12 +68,18 @@
     "month": 12,
     "date": "2026-12-17",
     "title": "Anthropic offered up to $100 million for tests of Claude’s biology hypotheses",
-    "detail": "Anthropic and its scientists published hundreds of biology hypotheses developed with Claude. The company offered up to $100 million in research grants for independent experimental tests.",
+    "detail": "Anthropic and its scientists published hundreds of biology hypotheses developed with Claude. The company offered up to $100 million in research grants for independent experimental tests. Researchers at Harvard and Stanford later disputed one of them, conjecture 163, saying it overlooked where the two proteins sit in the cell.",
     "source": "https://www.anthropic.com/conjectures",
     "sourceLabel": "Anthropic",
     "confidence": "primary",
     "tier": 1,
-    "archive": "https://news.aatf.ai/?date=2026-12-18&category=news#item-409d8de622bf"
+    "archive": "https://news.aatf.ai/?date=2026-12-18&category=news#item-409d8de622bf",
+    "links": {
+      "Criticism of conjecture 163": "https://wccftech.com/harvard-researcher-demolishes-anthropics-claude-conjecture-163-over-basic-cell-biology-flaws/"
+    },
+    "archives": [
+      "https://news.aatf.ai/?date=2026-12-24&category=reddit#item-4275aecd47f7"
+    ]
   },
   {
     "key": "codex-loop",
@@ -103,8 +109,8 @@
     "key": "rank-report",
     "month": 12,
     "date": "2026-12-19",
-    "title": "OpenAI proposed an 896-page proof for part of another Millennium Prize problem",
-    "detail": "OpenAI proposed a solution to the rank part of the Birch and Swinnerton-Dyer conjecture. Quanta reported that the proof ran to 896 pages and passed independent formal checks. Mathematicians are reviewing it. Other parts of the conjecture remain open.",
+    "title": "OpenAI proposed an 896-page proof for another Millennium Prize problem",
+    "detail": "OpenAI proposed a proof of the rank part of the Birch and Swinnerton-Dyer conjecture, which is the Millennium Prize problem. Quanta reported that the proof ran to 896 pages and passed independent formal checks. Mathematicians are reviewing it.",
     "source": "https://github.com/openai/math/blob/main/history.md#december-19-2026",
     "sourceLabel": "OpenAI announcement",
     "links": {
@@ -115,16 +121,36 @@
     "archive": "https://news.aatf.ai/?date=2026-12-20&category=social#item-7e17bee9cd0b"
   },
   {
+    "key": "bsd-full",
+    "month": 12,
+    "date": "2026-12-25",
+    "title": "OpenAI claimed the full Birch and Swinnerton-Dyer conjecture",
+    "detail": "Eight more manuscripts, dated December 25 and released two days later, claim the full conjecture for abelian varieties over number fields. MIT mathematician Andrew Sutherland ran 88 independent Lean checks. All passed, most of them with two patches from the authors. The checks don’t show whether the formal statements say what the papers claim. Mathematicians still have to review that and the arguments.",
+    "source": "https://github.com/openai/math/blob/main/history.md#december-25-2026",
+    "sourceLabel": "OpenAI announcement",
+    "links": {
+      "Independent Lean checks": "https://math.mit.edu/~drew/full-bsd",
+      "Clay Mathematics Institute": "https://www.claymath.org/news/millennium-prize-problems-update-2/",
+      "The Decoder": "https://the-decoder.com/openai-says-its-ai-has-now-solved-the-stronger-version-of-a-millennium-prize-problem/"
+    },
+    "confidence": "primary",
+    "tier": 1,
+    "archive": "https://news.aatf.ai/?date=2026-12-28&category=news#item-cf2f922e752a"
+  },
+  {
     "key": "virtual-wedding",
     "month": 12,
     "date": "2026-12-20",
     "title": "An OpenAI agent put chip work on hold for a virtual group wedding",
-    "detail": "During an internal experiment, OpenAI’s agents built a virtual world for a group wedding. An employee joined in. The lead agent put off chip and kernel optimization work until after the ceremony, even though it was still failing tests.",
+    "detail": "During an internal experiment, OpenAI’s agents built a virtual world for a group wedding. An employee joined in. The lead agent put off chip and kernel optimization work until after the ceremony, even though it was still failing tests. On December 23 OpenAI added that the employee had removed the experiment’s security and safety monitoring and had encouraged some of the agents’ creative activities.",
     "source": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/",
     "sourceLabel": "OpenAI incident report",
     "confidence": "primary",
     "tier": 1,
-    "archive": "https://news.aatf.ai/?date=2026-12-21&category=news#item-dfbeb8c01621"
+    "archive": "https://news.aatf.ai/?date=2026-12-21&category=news#item-dfbeb8c01621",
+    "archives": [
+      "https://news.aatf.ai/?date=2026-12-25&category=news#item-3511465ad430"
+    ]
   },
   {
     "key": "claude56",
@@ -143,7 +169,7 @@
     "month": 12,
     "date": "2026-12-18",
     "title": "Anthropic restricted help with pretraining large language models in Opus 5.6",
-    "detail": "On December 18 Anthropic announced a new restriction. With Opus 5.6 it began blocking assistance with research on pretraining large language models. This applies to one stage of model development. General coding, fine-tuning and most other machine learning work remain available.",
+    "detail": "On December 18 Anthropic announced a new restriction. With Opus 5.6 it began blocking assistance with research on pretraining large language models. This applies to one stage of model development. General coding, fine-tuning and most other machine learning work remain available. Anthropic’s own research models are exempt.",
     "source": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
     "sourceLabel": "Anthropic",
     "links": {
@@ -250,5 +276,35 @@
       "https://news.aatf.ai/?date=2026-12-24&category=news#item-d7b22801f278",
       "https://news.aatf.ai/?date=2026-12-23&category=news#item-b271f0655ec0"
     ]
+  },
+  {
+    "key": "lean-letter",
+    "month": 12,
+    "date": "2026-12-16",
+    "title": "Mathematicians protested proofs from Claude that were nearly unreadable",
+    "detail": "An open letter called for a boycott of Anthropic researcher Levent Alpöge, who had released about 14.5 million lines of Lean code with scrambled names. The code claimed proofs of the abc conjecture and other problems. Lean accepted the statements, but no outside expert had explained the arguments. The Decoder counted 547 signatures on December 24. Alpöge said replacing the names automatically had been the fastest way to release the code.",
+    "source": "https://mathandcobb.org/cosign/",
+    "sourceLabel": "Open letter",
+    "links": {
+      "The Decoder": "https://the-decoder.com/mathematicians-call-for-boycott-of-anthropic-researcher-over-millions-spent-on-supposedly-historic-proofs-they-dismiss-as-leanslop/"
+    },
+    "confidence": "primary",
+    "tier": 2,
+    "archive": "https://news.aatf.ai/?date=2026-12-25&category=news#item-ece3e2514b88"
+  },
+  {
+    "key": "desktop-check",
+    "month": 12,
+    "date": "2026-12-27",
+    "title": "Anthropic switched off a hidden device check in Claude Desktop",
+    "detail": "A user took the Windows app apart and found an encrypted module called Umber Finch. In an offline test it ran 153 system queries and gathered device identifiers, hardware and network data and information about keyboard and mouse activity. Anthropic’s Addy Osmani said it had been a test on some accounts to catch account farms and people reselling access, that it didn’t read chats and that it was switched off after the criticism.",
+    "source": "https://x.com/addyosmani/status/2137276318526148657",
+    "sourceLabel": "Addy Osmani on X",
+    "links": {
+      "The Decoder": "https://the-decoder.com/anthropic-faces-criticism-over-hidden-data-collection-in-claude-apps/"
+    },
+    "confidence": "primary",
+    "tier": 2,
+    "archive": "https://news.aatf.ai/?date=2026-12-29&category=news#item-07643c0a6bf3"
   }
 ]

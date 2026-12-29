@@ -97,7 +97,7 @@
   "bsd": {
     "at": 10.6,
     "title": "The third arch",
-    "detail": "OpenAI’s 896-page proof covers the rank part of the Birch and Swinnerton-Dyer conjecture. Points on a curve y² + y = x³ − x light up around the torus. The other two arches hold September’s Navier–Stokes whirl and November’s line of Riemann zeros. Review continues."
+    "detail": "OpenAI’s 896-page proof of December 19 covers the rank part of the Birch and Swinnerton-Dyer conjecture. Eight more manuscripts, dated December 25, claim all of it. Points on a curve y² + y = x³ − x light up around the torus. The other two arches hold September’s Navier–Stokes whirl and November’s line of Riemann zeros. Review continues."
   },
   "wedding": {
     "at": 3.38,
@@ -117,7 +117,7 @@
   "pretraining": {
     "at": 4.51,
     "title": "Two tracks",
-    "detail": "Opus 5.6 began blocking requests for help with research on pretraining large language models. Coding remained available. The signal closes on just one track."
+    "detail": "Opus 5.6 began blocking requests for help with research on pretraining large language models. Coding remained available, and Anthropic’s own research models are exempt. The signal closes on just one track."
   },
   "wait": {
     "at": 5.05,

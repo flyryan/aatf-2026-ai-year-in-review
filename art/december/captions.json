@@ -227,18 +227,18 @@
     "action": "A staff badge comes to rest on a letter. Its owner’s shadow leaves the room."
   },
   "bsd": {
-    "stamp": "OpenAI  ·  December 19",
+    "stamp": "OpenAI  ·  December 19–25",
     "lines": [
-      "OpenAI proposed an",
-      "896-page proof of the",
+      "OpenAI proposed",
+      "a proof of the full",
       "*Birch and",
       "*Swinnerton-Dyer",
-      "rank conjecture."
+      "*conjecture."
     ],
     "action": "A glass donut turns above a growing stack of pages. An elliptic curve has this shape. Rational points light up one after another around it.",
     "follow": {
       "at": 6.4,
-      "stamp": "Under review  ·  December 19",
+      "stamp": "Lean-checked  ·  Under review",
       "lines": [
         "If it holds, that’s",
         "*three Millennium",
@@ -281,10 +281,11 @@
     "stamp": "Opus 5.6  ·  December 21",
     "lines": [
       "Anthropic blocked",
-      "Opus 5.6 from helping",
-      "with research on",
-      "*pretraining large",
-      "*language models."
+      "Opus 5.6 from",
+      "helping with",
+      "*pretraining research.",
+      "+Internal models",
+      "+are exempt."
     ],
     "action": "The route marked pretraining closes. Work on a separate coding track continues."
   },
