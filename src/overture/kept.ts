@@ -156,11 +156,16 @@ export function graphics(canvas:HTMLCanvasElement,options:WebGLContextAttributes
   if(!gl&&(stops||away))refused=true
   if(gl&&canvas.addEventListener){
     for(const one of lent)if(!one.deref())lent.delete(one)
+    // A restored canvas can be taken again on a later jump. Keep one weak reference across stops.
     const one=new WeakRef(gl);lent.add(one)
+    let pending:ReturnType<typeof setTimeout>|undefined
     canvas.addEventListener('webglcontextlost',()=>{
-      lent.delete(one)
-      if(taken){missing.set(gl,taken);setTimeout(tell,600)}
-    },{once:true})
+      if(!lent.delete(one))return
+      if(taken){missing.set(gl,taken);pending=setTimeout(tell,600)}
+    })
+    canvas.addEventListener('webglcontextrestored',()=>{
+      clearTimeout(pending);missing.delete(gl);lent.add(one)
+    })
   }
   return gl
 }

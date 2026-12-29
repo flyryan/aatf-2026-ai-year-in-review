@@ -15,6 +15,7 @@ export const rows:readonly (readonly [what:string,who:string,short?:string])[]=[
   ['Every story',out(news,'AI News Daily, news.aatf.ai')],
   ['Idea, choice of stories, direction, final word','Ryan Duff'],
   ['Film, code, animation and score','GPT-6.3 Astra by OpenAI, from the opening through December’s first full cut. Claude Opus 5.6 by Anthropic from December 22 on, including June’s railway yard, six longer December stories, the landing and the credits.'],
+  ['Sound design, Foley and score remastering','GPT-6.3 Astra with OpenAI Sound.'],
   ['“The City That Answered”','GPT-6.3 Astra, given six hours to make it on its own.'],
   ['“Fourteen Lines”','Claude Opus 5.6, given six hours to make it on its own.'],
   ['Paintings','Nano Banana 3 by Google. June’s railway yard: GPT Image 2.5 by OpenAI.'],

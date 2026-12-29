@@ -2,9 +2,9 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {CUP, MILL, legal, neighbors, play, ports, signature, start} from '../../src/windmill/puzzle.ts'
 import {hint} from '../../src/windmill/hint.ts'
-import {replay, route, segment, sequence, stops, timeOf, total} from '../../src/windmill/replay.ts'
+import {replay, route, segment, sequence, stops, timeOf, total, transition} from '../../src/windmill/replay.ts'
 import {center, crossing, marbleLens, plane, pitch} from '../../src/windmill/geometry.ts'
-import {cues, samples, rate} from '../../src/windmill/sound.ts'
+import {contactIndex, cues, samples, rate} from '../../src/windmill/sound.ts'
 import {guided, guideAt, guideDuration, guideStops, nextMove, previousMove, tapPoint} from '../../src/windmill/guide.ts'
 
 test('every tap has a clean lead-in and one move, with no change to the film clock', () => {
@@ -129,6 +129,39 @@ test('a hint solves the current board, including a wrong turn and the opposite b
     assert.equal(s.at,MILL)
     assert.equal(hint(s),undefined)
   }
+})
+
+test('the guided and free boards share all 24 film contacts and ring a bell only once', () => {
+  const order = Array.from({length:24},(_,i)=>i)
+  assert.deepEqual(sequence.map(contactIndex),order)
+  assert.deepEqual(guided.map(contactIndex),order)
+  // Go for the lower bell first, backtrack and enter that socket again.
+  let state = [6,'turn',7,'turn',4,'turn','turn','turn',7].reduce(play,start)
+  const first = transition(state,8)
+  assert.equal(contactIndex(first),16)
+  const back = transition(first.after,7)
+  const second = transition(back.after,8)
+  for(const step of [back,second]) {
+    const choice=sequence[contactIndex(step)]
+    assert.equal(choice.before.bells,choice.after.bells)
+    assert.notEqual(choice.move,'turn')
+    assert.notEqual(choice.move,MILL)
+    assert.notEqual(choice.before.at,CUP)
+  }
+  state = second.after
+  let upper = 0
+  for(let i=0; i<60 && state.at!==MILL; i++) {
+    const step=transition(state,hint(state)), index=contactIndex(step)
+    if (step.move==='turn') assert.equal(sequence[index].move,'turn')
+    if (step.move===MILL) assert.equal(index,23)
+    if (step.before.bells!==step.after.bells) {
+      assert.equal(index,10)
+      upper++
+    }
+    state=step.after
+  }
+  assert.equal(upper,1)
+  assert.equal(state.at,MILL)
 })
 
 test('the two strikes, teeth and five-note payoff coincide with the animation', () => {

@@ -79,6 +79,15 @@ test('while nobody looks, nothing is decided',async()=>{
   document.hidden=false;document.dispatchEvent(new Event('visibilitychange'))
   await wait(4300);assert.equal(log.at(-1),'back');assert.notEqual(ears().at(-1),last)
 })
+test('after a stop and recovery the city can still lose its canvas alone',async()=>{
+  const city=new Canvas(),said=[]
+  graphics(city,{},()=>said.push('taken'))
+  everything('and back');await wait(700)
+  assert.deepEqual(said,[],'the same city came back')
+  log.length=0;take(city);await wait(700)
+  assert.deepEqual(said,['taken'],'the city needs a fresh canvas exactly once')
+  assert.deepEqual(log,[],'the rest of the film kept its pictures')
+})
 test('where there is no 3D any more, the old one goes on listening',async()=>{
   log.length=0;const last=ears().at(-1);refusing=true;everything()
   await wait(4300);assert.deepEqual(log,['away'])
