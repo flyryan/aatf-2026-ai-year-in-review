@@ -170,6 +170,34 @@ test('open: the camera flows, no picture stands still between two that move',asy
     s.dispose()
   }
 })
+test('open: the paper lies on its desk while the painting comes apart, and the line hangs from there under all other glass',async()=>{
+  for(const size of shapes){
+    const s=await build(size),paper=[],sheets=[],ink=[],lines=[]
+    s.group.traverse(o=>{const u=o.material?.uniforms;if(!u)return
+      if(u.dot1)paper.push(o);else if(u.on&&o.layers.isEnabled(1))sheets.push(o.parent);else if(u.carried)lines.push(o);else if(u.drawn)ink.push(o)})
+    assert.deepEqual([paper.length,sheets.length,ink.length,lines.length],[2,6,2,2])
+    // The sheets in their order from the back: wall, desk, lamp and so on.
+    const [,desk,...others]=sheets,place=o=>o.getWorldPosition(new T.Vector3()),vertex=(o,name,i)=>new T.Vector3().fromBufferAttribute(o.geometry.getAttribute(name),i)
+    const start=(o,i)=>vertex(o,'position',i).add(vertex(o,'off',i).multiply(new T.Vector3(...o.material.uniforms.carried.value)))
+    const page=paper[0].parent,line=lines[0],lead=ink[0],last=lead.geometry.getAttribute('position').count-1
+    for(let t=3;t<lasts.open;t+=1/30){
+      s.update(frame(t,size));s.group.updateMatrixWorld(true)
+      if(t<=when.open)assert.ok([...page.position.toArray(),...line.material.uniforms.carried.value].every(v=>v===0),'something has moved at '+t)
+      const a=page.position,b=desk.position,gap=a.z-b.z
+      assert.ok(Math.abs(a.x-b.x)<1e-9&&gap>.0015&&gap<.0275,`${size} at ${t.toFixed(2)}: ${a.x-b.x} beside and ${gap} before the desk`)
+      const from=vertex(lead,'position',last).applyMatrix4(lead.matrixWorld)
+      assert.ok(from.distanceTo(start(line,0).applyMatrix4(line.matrixWorld))<1e-5,`${size}: torn at ${t.toFixed(2)}`)
+    }
+    // It has fallen to the floor before the next sheet, and then lies where it always lay.
+    s.update(frame(when.opened+.1,size));const metres=line.geometry.getAttribute('info')
+    for(const o of others)for(let i=2;i<metres.count;i+=2){
+      const a=start(line,i-2),b=start(line,i),z=place(o).z
+      if((a.z-z)*(b.z-z)<=0)assert.ok(Math.max(a.y,b.y)<.19,`${size}: ${a.y} high where it meets a sheet`)
+    }
+    for(let i=0;i<metres.count;i++)if(metres.getX(i)>=3.4)assert.equal(vertex(line,'off',i).length(),0)
+    s.dispose()
+  }
+})
 test('open leaves time to read: each statement stands whole for more than three seconds',async()=>{
   for(const size of [shapes[0],shapes[2]]){
     const s=await build(size),whole=[]

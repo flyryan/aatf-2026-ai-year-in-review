@@ -73,8 +73,12 @@ class Room{
   private rest=0
   private all=0
   private rows:number[]=[]
+  // How far the desk goes with its sheet, to the right and towards us. What lies on it
+  // comes to lie right on its paint, under the polished front of that glass.
+  private readonly desk:readonly [number,number]
   constructor(kit:Parameters<Make>[0],readonly phone:boolean,private readonly art:Art){
     const shape=this.shape=shapes[phone?'tall':'wide'] as unknown as Shape,[bx,by,bw,bh]=shape.box
+    this.desk=[phone?apartTall.table:apart.table[0],apart.table[1]*(phone?.8:1)+.002]
     this.H=phone?3.3:3.05;const u=this.u=this.H/bh;this.W=bw*u
     const {W,H,low}=this,cy=low+H/2,[a,b,c,d,e,f]=shape.page
     this.M.set(a*u,c*u,0,(e-bx)*u-W/2, -b*u,-d*u,0,low+H-(f-by)*u, 0,0,1,0, 0,0,0,1)
@@ -114,7 +118,12 @@ class Room{
       // It gathers where it turns on the wood, and where the desk ends.
       press:(m,l)=>mix(.27*mix(.45,1,smooth(0,.07,m))*(1+.22*Math.sin(m*31)+.16*Math.sin(m*67+1))+.20*Math.exp(-(((m/l-.34)/.045)**2))+.22*Math.exp(-(((m/l-.74)/.05)**2)),press(m),smooth(.74,1,m/l)),wakes:(m,l)=>smooth(.52,1,m/l),
       points:[E.toArray(),...wood.map(([s,y],i)=>at(s,y,.006+.012*smooth(wood.length-3,wood.length-1,i))),fall]})
+    // When the painting opens, the desk goes and takes the beginning of the line along.
+    // From its edge the line then falls to the floor before the next sheet, runs on
+    // below them all and comes to where it has lain before.
+    const [mx,mz]=this.desk,lies=3.4
     this.line=line(kit,{seed:5,unrest:.6,press:m=>press(m+this.ink!.length),
+      taken:(m,at)=>{const k=1-smooth(0,lies,m);return new Vector3(mx*k,(.028-at.y)*smooth(0,.8,m)*(1-smooth(2.6,lies,m)),mz*k)},
       points:[fall,at(s1+.055,y1-.23,.30),at(s1+.10,y1-.38,.80),at(.36,-.78,1.6),[-.25*k,.028,3.2],[1.5*k,.028,6.4],[2.7*k,.028,10.4],[1.9*k,.028,14.2],[-.7*k,.028,15.5],[-2.7*k,.028,12.8],
         [-3.3*k,.028,8.4],[-3.0*k,.028,3.6],[-3.1*k,.028,-1.6],[-2.2*k,.028,-7],[-.7*k,.028,-12],[-.5*k,.03,-16.6]]})
     let rest=this.line.length;while(rest>0&&this.line.at(rest).z<-3)rest-=.1;this.rest=rest
@@ -209,6 +218,8 @@ class Room{
     // Glass.
     const open=smooth(when.open,when.opened,t),thick=mix(.004,.027,smooth(3.6,5.6,early)),edge=mix(.0,.55,smooth(2.6,5,early))+.35*open
     names.forEach((n,i)=>{const z=(i-(i<2?2:1))*thick,r=sheets[n]!.root.position,[ax,az]=apart[n];r.x=(phone?apartTall[n]:ax)*open;r.z=mix(z,az*(phone?.8:1),open);sheets[n]!.set(1,edge,smooth(2.4,5,early))})
+    // The paper and the ink lie on the desk, and the line hangs from its edge.
+    const [dx,dz]=this.desk;page.root.position.set(dx*open,0,dz*open);this.ink!.root.position.copy(page.root.position);l.carry(open,1-(1-open)**2.2)
     this.panel.power=smooth(1.2,4,early)*1.1
     const words=(set:Label[],a:number,b:number,gap:number,bright=1)=>set.forEach((x,i)=>x.set(smooth(a+i*gap,a+i*gap+.6,t),bright*(1-smooth(b,b+.28,t))))
     const deep=this.deep(t);labels.live.forEach((l,i)=>l.root.position.copy(deep).setY(deep.y-this.rows[i]))
