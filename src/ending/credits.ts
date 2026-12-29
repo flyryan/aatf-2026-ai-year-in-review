@@ -64,9 +64,10 @@ export interface Visit{
   leave():void
 }
 
-// `year` has four megabytes of its own. Whoever jumps so many seconds before it is seen waits
-// for it there, and not a second time when it comes.
-const heavy:Partial<Record<StationId,number>>={year:7.5}
+// `year` has four megabytes of its own, and Safari needs more than half a second for `films`.
+// Whoever jumps so many seconds before one of them waits for it there, and not a second time
+// when it comes.
+const heavy:Partial<Record<StationId,number>>={year:7.5,films:7.5}
 
 export class Credits{
   readonly renderer:WebGLRenderer
