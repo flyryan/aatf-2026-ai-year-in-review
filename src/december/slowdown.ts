@@ -5,7 +5,7 @@ import {gauge} from '../september/carriage.ts'
 import {lever} from '../september/throttle.ts'
 import {rush,travelled,speed as pace} from './thousands.ts'
 import {emptied,gone as free} from '../overture/kept.ts'
-import {arcade,glass,gate as closed,flier,below,apart,shine,places,type Scene,cues as sights} from './lineside.ts'
+import {arcade,glass,gate as closed,flier,below,apart,past,shine,places,type Scene,cues as sights} from './lineside.ts'
 
 // September's cab at night. Everything outside the glass stands still in one
 // world, and only the train moves through it, by way(t) meters. So lamps, rail
@@ -537,7 +537,8 @@ function cord(c:C,t:number,m?:Way){
 // The glass goes by over our heads: its light comes in through one window after the other,
 // and it lies in the glass of the dial.
 const cold:Partial<Record<string,HTMLCanvasElement>>={}
-emptied(()=>{for(const k of Object.keys(cold)){free(cold[k]);delete cold[k]}},'december','ending')
+const warm=()=>{for(const k of Object.keys(cold)){free(cold[k]);delete cold[k]}}
+emptied(warm,'december')
 function chilled(a:Set['a'],name:string){
   const kept=cold[name]
   if(kept)return kept
@@ -559,7 +560,7 @@ function gleam(c:C,t:number){
 
 export function slowdown(s:Set){
   // Rounded, so that a sleeper at the edge of the window falls on the same side as before.
-  if(s.t>=cues.joins)ride({...s,t:+(s.t-cues.extra).toFixed(6)})
+  if(s.t>=cues.joins){past();warm();ride({...s,t:+(s.t-cues.extra).toFixed(6)})}
   else ride(s,between(s.t))
 }
 // Without `on` it is December 23, for the two seconds as well that the monitor of the ending shows.

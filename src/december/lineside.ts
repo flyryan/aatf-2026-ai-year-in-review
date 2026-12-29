@@ -258,7 +258,9 @@ export function flier({c,v,s,t}:Scene){
 // Each of them is put together on a sheet of its own. So it comes out of the snowfall as
 // one thing, and the houses that stand before it can be cut out of it.
 let bench:C|undefined
-emptied(()=>{gone(bench);bench=undefined},'december')
+// The whole ending counts as one scene and keeps December. So this goes as soon as we are past.
+export const past=()=>{gone(bench);bench=undefined}
+emptied(past,'december')
 export function apart(c:C,box:readonly [number,number,number,number],level:number,draw:(g:C)=>void,before?:Path2D){
   if(level<=0)return
   // The box is in whole pixels of the picture, wherever the camera stands.
