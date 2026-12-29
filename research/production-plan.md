@@ -195,7 +195,7 @@ Build speed toward the interview. Let the room go quiet when the television goes
 
 > Skunky taps a glass. Bells, a train and a whale play the tune back. The film runs through a scanner into the next discovery.
 
-Move from November’s pipette into a gripper. Carry the block beyond the lab into orbit. At night a headlight finds Skunky. Run the projector into a scanner and follow the last light out to the galaxies. Let them land on a voting board, then bring them down as the lit windows of a city, and end in the cab of a slowing train.
+Move from November’s pipette into a gripper. Carry the block beyond the lab into orbit. At night a headlight finds Skunky. Run the projector into a scanner and follow the last light out to the galaxies. Let them settle into the lamps of a voting board, and let the last one light a street, and end in the cab of a slowing train.
 
 Keep 150 beats a minute underneath the action. Build the rush with overlapping sounds and objects in motion while each headline stays still. [Dec 11 · OpenAI](https://openai.com/index/introducing-gpt-6-3-astra/)
 

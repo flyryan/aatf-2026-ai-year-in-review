@@ -5,6 +5,7 @@ import {ahead} from '../overture/plates.ts'
 import {guard} from '../overture/kept.ts'
 import {discard,lose,recover} from './layers.ts'
 import type {Art} from './stage.ts'
+import {hidden,shown} from './rollcall.ts'
 import {type Id,at,near,fade,slicing,end} from './timing.ts'
 
 export const paintings=['archive','hearing','universe','coast','cafe','study','torus',
@@ -12,7 +13,7 @@ export const paintings=['archive','hearing','universe','coast','cafe','study','t
 export {strips,spares,pages}
 // These stories came later and keep their art in a folder of their own. A name
 // added here is loaded, waited for and shipped like every other plate.
-export const late={oversight:['night-desk','wastebasket','researcher'],metr:['watchman','guard-desk','archway','paving','riser'],thousands:[],slowdown:['cab-night','cab-right','cab-middle','cab-left','cab-ember']} as const satisfies Record<string,readonly string[]>
+export const late={oversight:['night-desk','wastebasket','researcher'],vote:['chamber','chamber-light','quay','quay-light','bezel'],metr:['watchman','guard-desk','archway','paving','riser'],thousands:[],slowdown:['cab-night','cab-right','cab-middle','cab-left','cab-ember']} as const satisfies Record<string,readonly string[]>
 export const latest=Object.entries<readonly string[]>(late).flatMap(([id,names])=>names.map(n=>'december/'+id+'/'+n))
 export const listens=['Music.flac','Places.flac'] as const
 // Claude's film borrows Skunky from the opening and his resting paw from
@@ -29,6 +30,7 @@ export const groups={
   august:['earth'],
   december:paintings,
   'december/oversight':late.oversight,
+  'december/vote':late.vote,
   'december/metr':late.metr,
   'december/thousands':late.thousands,
   'december/slowdown':late.slowdown,
@@ -68,7 +70,8 @@ const exposures:[Id,readonly string[],number?][]=[
   ['pretraining',station,0],
   ['voyager',['concourse','universe']],
   ['cosmos',['universe']],
-  ['metr',['universe','sidereal',...late.metr]],
+  ['vote',['universe',...late.vote]],
+  ['metr',['sidereal',...late.metr]],
   ['thousands',['sidereal',...late.thousands]],
   ['slowdown',[...late.slowdown]]
 ]
@@ -99,8 +102,12 @@ export function unpack(a:Art){
     // The third arch keeps the glass to the end of its scene.
     [at.bsd-.19,at.wedding+fade.wedding,a.archive,a.torus],
     [at.wedding-fade.wedding,at.opus,a.sidereal,a.chip],
-    [at.metr-.24,at.thousands+.2,...late.metr.map(n=>a[n])],
-    [at.metr-.24,at.slowdown+.2,a.sidereal],
+    // The House, then the quay: neither is there for longer than it is seen.
+    [at.vote,at.vote+hidden+.05,a.bezel,a.chamber,a['chamber-light']],
+    [at.vote+shown,at.metr,a.quay,a['quay-light']],
+    // The street waits until the chamber is gone. Its stones come first: they are cut before it begins.
+    [at.vote+hidden+3.1,at.thousands+.2,a.paving,a.riser,a['guard-desk'],a.watchman,a.archway],
+    [at.vote+hidden+4.55,at.slowdown+.2,a.sidereal],
     [at.slowdown-.2,end+12,...late.slowdown.map(n=>a[n])]
   ])
   return (t:number)=>{

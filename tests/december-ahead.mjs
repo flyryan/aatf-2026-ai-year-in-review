@@ -28,6 +28,9 @@ const {agents}=await import('../src/december/windows.ts')
 const {grants,oversight}=await import('../src/december/inquiry.ts')
 const {bsd}=await import('../src/december/arches.ts')
 const {wedding}=await import('../src/december/invitation.ts')
+const {hidden,shown}=await import('../src/december/rollcall.ts')
+const {vote}=await import('../src/december/vote.ts')
+const {metr}=await import('../src/december/metr.ts')
 const {thousands}=await import('../src/december/thousands.ts')
 const {slowdown}=await import('../src/december/slowdown.ts')
 const {stage}=await import('../src/december/stage.ts')
@@ -46,7 +49,7 @@ const pixels=key=>sizes[key]??=(()=>{
   if(kind==='VP8L'){const n=b.readUInt32LE(21);return ((n&16383)+1)*((n>>>14&16383)+1)}
   return (b.readUIntLE(24,3)+1)*(b.readUIntLE(27,3)+1)
 })()
-const next=layer(),reel=[['lyria',lyria,fade.lyria],['agents',agents,fade.agents],['grants',grants,.184],['oversight',oversight,0],['bsd',bsd,.19],['wedding',wedding,fade.wedding],['thousands',thousands,.2],['slowdown',slowdown,.2]]
+const next=layer(),reel=[['lyria',lyria,fade.lyria],['agents',agents,fade.agents],['grants',grants,.184],['oversight',oversight,0],['bsd',bsd,.19],['wedding',wedding,fade.wedding],['vote',vote,0],['metr',metr,0],['thousands',thousands,.2],['slowdown',slowdown,.2]]
 // The landing keeps the last scene running on Skunky's monitor.
 const scenes=[
   ['desktop',at.qwen+slicing,at.qwen+slicing+.4,['studio','tail','torso','head','arm'],opening],
@@ -56,10 +59,14 @@ const scenes=[
   ['oversight',at.oversight-.3,at.bsd+.19,[...late.oversight,'drafting-table'],s=>project(s,reel,()=>next(s.w,s.h))],
   ['bsd',at.bsd-.19,at.wedding+fade.wedding,['archive','torus'],s=>project(s,reel,()=>next(s.w,s.h))],
   ['wedding',at.wedding-fade.wedding,at.opus,['sidereal','chip'],s=>project(s,reel,()=>next(s.w,s.h))],
+  ['chamber',at.vote,at.vote+hidden,['bezel','chamber','chamber-light'],s=>project(s,reel,()=>next(s.w,s.h))],
+  ['quay',at.vote+shown,at.metr,['quay','quay-light'],s=>project(s,reel,()=>next(s.w,s.h))],
+  // The sky of the street is also the one over the city after it.
+  ['metr',at.metr,at.slowdown+.2,[...late.metr,'sidereal'],s=>project(s,reel,()=>next(s.w,s.h))],
   ['slowdown',at.slowdown-.2,end+12,[...late.slowdown],s=>project(s,reel,()=>next(s.w,s.h))]
 ]
 // Where one follows straight after the other, the next is unpacked while this one is on screen.
-const pairs=[['oversight','bsd'],['bsd','wedding']],of=name=>scenes.find(s=>s[0]===name)[3]
+const pairs=[['oversight','bsd'],['bsd','wedding'],['chamber','quay'],['chamber','metr'],['quay','metr'],['metr','slowdown']],of=name=>scenes.find(s=>s[0]===name)[3]
 const beside=name=>pairs.filter(p=>p[1]===name).flatMap(p=>of(p[0]))
 const after=name=>pairs.filter(p=>p[0]===name).flatMap(p=>of(p[1]))
 for(const [name,from,to,keys,draw] of scenes)test('no frame of '+name+' waits for a picture to be unpacked',async()=>{
@@ -93,6 +100,17 @@ test('December holds the pictures of one scene, or of two that follow each other
     assert.ok(size<8.3e6,t+': '+size+' pixels in '+held)
   }
   assert.equal(open.size,0)
+})
+test('the chamber is gone before the street is unpacked',async()=>{
+  const update=unpack(painting());let most=0
+  for(let t=at.cosmos;t<end+13;t+=1/20){
+    update(t);await new Promise(setImmediate)
+    const held=[...open].map(b=>b.of.key),size=held.reduce((n,k)=>n+pixels(k),0)
+    assert.ok(!held.includes('chamber')||!late.metr.some(k=>held.includes(k)),t+': '+held)
+    if(size>most)most=size
+  }
+  // The quay beside all of the street, in the last half second of the vote.
+  assert.ok(most<11.5e6,most+' pixels');assert.equal(open.size,0)
 })
 for(const [name,from,to,keys,draw] of scenes)for(const [when,moment] of [['while its pictures are unpacked',from-1],['as it begins',from-.2],['in the middle of it',from+.06]])
   test(name+' is whole again after the browser lost its graphics process '+when,async()=>{

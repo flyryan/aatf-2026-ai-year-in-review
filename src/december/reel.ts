@@ -23,6 +23,7 @@ import {pretraining} from './railway.ts'
 import {platform} from './platform.ts'
 import {voyager} from './voyager.ts'
 import {cosmos,develop,clearDisks} from './universe.ts'
+import {vote,wire,unwire} from './vote.ts'
 import {metr,rehearse,build,strike} from './metr.ts'
 import {thousands,furnish,clearOut} from './thousands.ts'
 import {slowdown} from './slowdown.ts'
@@ -59,7 +60,7 @@ export class December{
       ['lyria',lyria,fade.lyria],['agents',agents,fade.agents],['espresso',espresso,.21],
       ['grants',grants,.184],['oversight',oversight,0],['bsd',bsd,.19],
       ['wedding',wedding,fade.wedding],['pretraining',pretraining,0],['voyager',voyager,.205],['cosmos',cosmos,.24],
-      ['metr',metr,.24],['thousands',thousands,.2],['slowdown',slowdown,.2]
+      ['vote',vote,0],['metr',metr,0],['thousands',thousands,.2],['slowdown',slowdown,.2]
     ]
     this.warm=unpack(a)
     for(const item of stock){
@@ -86,10 +87,12 @@ export class December{
     // kept, and a slow device has twelve seconds for it.
     if(t>=at.metr-12)rehearse()
     // From when the bitmaps of both stones are there (media.ts).
-    if(t>=at.metr-1.9&&t<at.thousands+.3)build(this.a)
+    if(t>=at.metr-1.45&&t<at.thousands+.3)build(this.a)
     else strike()
-    if(t>=at.cosmos-3&&t<at.metr+2)develop()
+    if(t>=at.cosmos-3&&t<at.vote+1.25)develop()
     else clearDisks()
+    if(t>=at.vote-1.9&&t<at.metr)wire(this.a,t-at.vote)
+    else unwire()
     if(t>=at.thousands-2.5&&t<at.slowdown+.6)furnish()
     else clearOut()
   }

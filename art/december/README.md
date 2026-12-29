@@ -21,8 +21,9 @@ Skunky’s three new poses came from Nano Banana 3, with the approved artwork as
 
 ## The last three stories
 
-They follow GPT-Ada’s expanding universe from 5:13.6 to 5:45.6, 20 bars in one movement. The galaxies come down on the voting board of the `vote` scene, and its last light leads to METR’s street. Behind it stand the lit windows of December 15’s towers.
+They follow GPT-Ada’s expanding universe from 5:07.2 to 5:45.6, 24 bars in one movement. The galaxies become the lamps of the House’s voting board. Its last light goes on as the lamp of a crate, and that is the first of the hundred lights in METR’s street.
 
+- [vote.ts](../../src/december/vote.ts), four bars. The House voted 331 to 0. [rollcall.ts](../../src/december/rollcall.ts) says which of the 432 lamps lights when, without a canvas: 331 turn green and 101 stay dark, for the members who didn’t vote. Which ones is chance and stands for nobody.
 - [metr.ts](../../src/december/metr.ts), seven bars. METR staged 861 breakouts by Anthropic’s AI agents.
 - [thousands.ts](../../src/december/thousands.ts), seven bars. The five terminals of the first minute, then a city that needs no cursor. A headline can hand over to a second one, and that to a third. Each `follow` in [captions.json](captions.json) may hold another, and `still` names the picture that stands for a headline without motion.
 - [slowdown.ts](../../src/december/slowdown.ts), six bars. September’s throttle comes back. It is December’s last picture, and the landing keeps it running on Skunky’s monitor for a moment. A cut without the ending stops here.
