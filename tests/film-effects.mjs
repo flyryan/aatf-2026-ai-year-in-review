@@ -4,23 +4,24 @@ import test from 'node:test'
 import {ticks} from '../src/october/people/ledger.ts'
 import {signals,attacks} from '../tools/june-globe.mjs'
 import {marks,listen,hz} from '../tools/navier-portal.mjs'
-import {decode,slice,level,correlation,strongestEdge,edges,balance,note} from './lib/audio.mjs'
+import {decode,slice,level,correlation,strongestEdge,edges,balance,note,onset} from './lib/audio.mjs'
 
 const player='public/november/review.m4a'
 const sheet=month=>JSON.parse(readFileSync('art/'+month+'/cues.json','utf8'))
 const balanceDb=x=>10*Math.LOG10E*balance(x)
 
-test('Five Eyes plays all five warnings, then the attacks tighten until the cut',()=>{
-  const keys=[59,66,64,67,71]
-  assert.equal(signals.length,keys.length)
+test('Five Eyes strikes with all five warnings, then the attacks tighten until the cut',()=>{
+  assert.equal(signals.length,5)
   assert.equal(attacks.length,29)
   for(const file of ['public/june/score.m4a',player]) {
     const globe=decode(file,374+78,14)
     for(const [i,{at}] of signals.entries()) {
       const t=at-78
-      const before=note(slice(globe,t-.21,t-.02),keys[i])
-      const strike=note(slice(globe,t,t+.186),keys[i])
-      assert.ok(strike>-31 && strike>before+1.5,file+' warning at '+at)
+      const {offset,rise}=onset(globe,t,[5000,11000])
+      assert.ok(Math.abs(offset)<1/60 && rise>6.3,file+' warning at '+at)
+      // The last two stand out from the low strings with their written notes.
+      const key=[,,,67,71][i]
+      if(key) assert.ok(note(slice(globe,t,t+.186),key)>note(slice(globe,t-.21,t-.02),key)+1.5,file+' note at '+at)
     }
     // Each landing is audible on its own while the gaps are still long.
     for(const {at} of attacks.filter(p=>p.at>83.7&&p.at<88)) {

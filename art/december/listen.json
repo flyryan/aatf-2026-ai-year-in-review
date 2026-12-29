@@ -28,7 +28,7 @@
     [1.95,3.12,"[Three ticks]"],
     [3.2,5.1,"[Harp and voices open wide]"],
     [5.4,7.5,"[Old locks drop, new bolts snap]"],
-    [7.55,9.4,"[Hundreds more, far away]"]
+    [7.55,9.4,"[Faint clicks. One loud snap]"]
   ],
   "edit": [
     [0.5,2.9,"[Click. Sheets lift on rising notes]"],
@@ -110,12 +110,12 @@
     [0.1,5.98,"[A choir rises above the strings]"]
   ],
   "vote": [
-    [0.64,2.3,"[Relays click ever faster]"],
-    [2.36,4.1,"[All stops on one note]"],
-    [4.4,6.35,"[Water. A small tone calls]"]
+    [0.64,2.76,"[A rush of clicks slows to taps]"],
+    [2.8,4.1,"[One note rings out]"],
+    [4.4,6.35,"[Three notes rise over water]"]
   ],
   "metr": [
-    [0,1.55,"[Rushing air, a clock]"],
+    [0,1.55,"[Rapid clicks. A clock]"],
     [1.6,2.75,"[Marbles roll]"],
     [2.8,4.6,"[An iron barrier drops]"],
     [6.2,7.9,"[Two of them cross a desk]"],
@@ -130,11 +130,11 @@
     [0.1,1.7,"[A train at full speed]"],
     [1.9,3.6,"[The brakes bite]"],
     [4.8,9.5,"[The rails clack more slowly]"],
-    [9.9,12.6,"[A glassy hum, one chime after another]"],
+    [9.9,12.6,"[A soft rush, then bouncing taps]"],
     [12.9,15.9,"[The tune climbs, note by note]"],
     [16,17.3,"[Harp and chimes]"],
     [17.9,19.9,"[Plucked strings, lighter now]"],
-    [20,22,"[Five ticks, then a lid shuts]"],
+    [20,22,"[Pins tick. A bolt snaps shut]"],
     [22.3,23.9,"[The rails clack on]"]
   ]
 }
