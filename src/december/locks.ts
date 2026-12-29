@@ -407,11 +407,15 @@ function pinned(c:C,stock:Stock,v:Lens,p:Pin,x:number,y:number,m:number,d:number
   }
   // Dusk from the far side along the edge that faces it, and the wave of light that runs over all.
   const more=.5*Math.exp(-Math.abs(x-l.hx)/(420*k))+.45*l.got
-  const sweep=l.waved*Math.exp(-(((p.z-l.wave)/5)**2)),toward=x<l.hx
+  const sweep=l.waved*Math.exp(-(((p.z-l.wave)/5)**2))
   const low=(low0+Math.min(1,more*.9+sweep))/most,up=Math.min(1,more*.7+sweep)
   all(base,1,1)
-  if(sweep>.04)all(toward?left:right,sweep*.8/most,sweep*.6/most,0)
-  all(toward?right:left,low,(up0+up)/most,(up0+1.1*Math.max(0,up-.14))/most)
+  // As we pass, a pin crosses the far keyhole. Its light wanders from one edge to the other, and right before it both shine.
+  const past=ease(-150*k,150*k,x-l.hx)
+  for(const [from,back,a] of [[right,left,1-past],[left,right,past]] as const)if(a>0){
+    if(sweep>.04)all(back,a*sweep*.8/most,a*sweep*.6/most,0)
+    all(from,a*low,a*(up0+up)/most,a*(up0+1.1*Math.max(0,up-.14))/most)
+  }
   // The line of light, seen from this pin.
   if(l.head>.1){
     const dx=p.x-gate.x,dz=p.z-gate.z,along=dx*l.dirX+dz*l.dirZ,off=dx*l.dirZ-dz*l.dirX

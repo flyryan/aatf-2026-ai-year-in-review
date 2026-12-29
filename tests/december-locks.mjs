@@ -121,3 +121,27 @@ test('No piece of a sheet is read past its edge',()=>{
   }
   strike()
 })
+test('The light goes round a pin that passes the far keyhole, and never changes sides at once',()=>{
+  // The second row of a sheet has the pins lit from the left, the third from the right.
+  const a=painting(),lit=(w,h,t)=>{
+    const all=[],p=paper(w,h),c=new Proxy(p.getContext('2d'),{get:(o,k)=>k!=='drawImage'?o[k]:(im,x,y,W,H,...to)=>{
+      const row=to.length?Math.floor(4*y/im.height+.01):0
+      if(row===1||row===2)all.push({row,cell:Math.round(9*x/im.width),x:to[0]+to[2]/2,w:to[2],y:to[1],a:o.globalAlpha})
+    }})
+    locks(stage(c,w,h,t,a));return all
+  }
+  for(const [w,h] of sizes){
+    let was,met=0  // From where we are through the keyhole until the first try.
+    for(let t=1.3;t<1.85;t+=1/60){
+      const now=lit(w,h,t)
+      // The same piece one picture earlier, and how strongly this side of it shone then.
+      if(was)for(const p of now)if(p.a>.2&&p.w>.03*w&&p.x>.1*w&&p.x<.9*w&&p.y>.2*h){
+        const same=was.filter(o=>o.row===p.row&&o.cell===p.cell&&Math.abs(o.w/p.w-1)<.08&&Math.hypot(o.x-p.x,o.y-p.y)<.02*w)
+        met++;assert.ok(same.some(o=>Math.abs(o.a-p.a)<.1),`${w}x${h} at ${t.toFixed(3)}: a side lights up at once, ${JSON.stringify(p)}`)
+      }
+      was=now
+    }
+    assert.ok(met>500)
+  }
+  strike()
+})
