@@ -42,7 +42,7 @@ All are called in `make` or in a step of `prepare()`; they return an object with
 | Builder | Call | Every frame |
 | --- | --- | --- |
 | Pane | `pane(kit,{picture,w=3.2,h?,depth=.05,clear?,raw?,stand:'rods'\|'none',height=1.55})` | `set({lit,edge,gold,show,painted})`, `picture(other)` |
-| Red line | `line(kit,{points:[x,y,z][],width=.017,unrest=1,sharp?,seed?})` | `set(to,from=0,gold=0,glow=1)` in metres, `length`, `at(metres)` |
+| Red line | `line(kit,{points:[x,y,z][],width=.017,unrest=1,sharp?,seed?,taken?})` | `set(to,from=0,gold=0,glow=1)` in metres, `length`, `at(metres)`. `taken(metres,at)` says how far each place goes when what it lies on moves, `carry(0..1)` how much of that has happened |
 | Note | `note(kit,{text,width,size=.2,rows?,align?})` | `set(u,gone=0,gold=0)` u 0..1 stroke by stroke, `tip(u)` gives `{at,down}` |
 | Label | `label(kit,{text,size,font='600 Jet',color,second,align,leading})` | `set(show,bright=1)`, below 1 it becomes see-through. `{…}` in the text uses the second colour (gold) |
 | Clock, counter | `clock(kit,{size,font,color,align})` | `set(moment(19,43),show)`; 24 letters at most: digits, `: , . + ×`, AM, PM, December, January |

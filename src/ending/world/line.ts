@@ -25,6 +25,9 @@ export interface LineOptions{
   grain?:number
   // A line so many times as wide has its wax and its unrest so many times as long.
   finer?:number
+  // Where the stroke goes when what it lies on is moved: how far each of its places
+  // is taken along, in metres. carry() says how much of that has happened.
+  taken?:(metres:number,at:Vector3)=>Vector3
 }
 export interface Line{
   readonly root:Group
@@ -34,13 +37,15 @@ export interface Line{
   // at the tip (0) and runs back to where the line began (1). Where it has
   // been, a gold thread stays. at(to-gold*(to-from)) is its place.
   set(to:number,from?:number,gold?:number,glow?:number):void
+  // How far it is taken along, 0 to 1, and how far down of that.
+  carry(along:number,down?:number):void
   // What stands before it hides it. 1 lets it through: a painting has covered all that.
   through(k:number):void
   // Where the stroke is after so many metres, in the line's own space.
   at(metres:number):Vector3
   dispose():void
 }
-export function line(kit:Kit,{points,width=.017,unrest=1,sharp=false,seed=1,press:lean,wakes,grain=46,finer=1}:LineOptions):Line{
+export function line(kit:Kit,{points,width=.017,unrest=1,sharp=false,seed=1,press:lean,wakes,grain=46,finer=1,taken}:LineOptions):Line{
   const given=points.map(p=>new Vector3(...p))
   const curve=new CatmullRomCurve3(given,false,'centripetal')
   const rough=sharp?given.slice(1).reduce((s,p,i)=>s+p.distanceTo(given[i]),0):curve.getLength()
@@ -64,7 +69,8 @@ export function line(kit:Kit,{points,width=.017,unrest=1,sharp=false,seed=1,pres
   const sums=[0];for(let i=1;i<path.length;i++)sums.push(sums[i-1]+path[i].distanceTo(path[i-1]))
   const length=sums[sums.length-1]
   const build=()=>{
-    const p:number[]=[],along:number[]=[],info:number[]=[],lit:number[]=[],index:number[]=[]
+    const p:number[]=[],along:number[]=[],info:number[]=[],lit:number[]=[],index:number[]=[],off:number[]=[],turn:number[]=[]
+    const to=taken&&path.map((v,i)=>taken(sums[i],v))
     path.forEach((v,i)=>{
       const a=path[Math.max(0,i-1)],b=path[Math.min(path.length-1,i+1)],t=b.clone().sub(a).normalize()
       const bend=i&&i<path.length-1?path[i+1].clone().sub(v).normalize().dot(v.clone().sub(a).normalize()):1
@@ -72,22 +78,27 @@ export function line(kit:Kit,{points,width=.017,unrest=1,sharp=false,seed=1,pres
       // it: from point to point its width may not change, or its light has teeth.
       const slow=lean?.(sums[i],length)??1,press=(.86+.2*Math.sin(sums[i]/finer*1.7+seed)+.14*Math.sin(sums[i]/finer*6.3+seed*4)+.5*Math.min(1,(1-bend)*18))*slow
       for(const s of [-1,1]){p.push(v.x,v.y,v.z);along.push(t.x,t.y,t.z);info.push(sums[i],s,press,slow);lit.push(wakes?.(sums[i],length)??1)}
+      if(to){
+        const m=Math.max(0,i-1),n=Math.min(path.length-1,i+1),d=to[n].clone().sub(to[m]).divideScalar(path[n].distanceTo(path[m]))
+        for(let k=0;k<2;k++){off.push(...to[i].toArray());turn.push(...d.toArray())}
+      }
       if(i)index.push(i*2-2,i*2-1,i*2,i*2,i*2-1,i*2+1)
     })
     const g=new BufferGeometry()
     g.setAttribute('position',new Float32BufferAttribute(p,3));g.setAttribute('along',new Float32BufferAttribute(along,3))
     g.setAttribute('info',new Float32BufferAttribute(info,4));g.setAttribute('lit',new Float32BufferAttribute(lit,1));g.setIndex(new Uint32BufferAttribute(index,1))
+    if(to){g.setAttribute('off',new Float32BufferAttribute(off,3));g.setAttribute('turn',new Float32BufferAttribute(turn,3))}
     return g
   }
   const geometry=build()
-  const u={drawn:{value:[0,0]},gold:{value:0},glow:{value:1},through:{value:0},half1:{value:width/2},finer:{value:finer},reach:kit.air.reach,now:kit.air.now,...typing(kit)}
+  const u={drawn:{value:[0,0]},gold:{value:0},glow:{value:1},through:{value:0},half1:{value:width/2},finer:{value:finer},...(taken?{carried:{value:[0,0,0]}}:{}),reach:kit.air.reach,now:kit.air.now,...typing(kit)}
   // The ribbon turns to whoever looks at it, and never gets thinner than the
   // picture can show.
   const vertex=(wide:number)=>/* glsl */`
-attribute vec3 along;attribute vec4 info;attribute float lit;uniform float half1;uniform float reach;
+attribute vec3 along;attribute vec4 info;attribute float lit;uniform float half1;uniform float reach;${taken?'attribute vec3 off;attribute vec3 turn;uniform vec3 carried;':''}
 varying vec3 k;varying float px;varying float wide1;varying float shines;${typedVertex}
 void main(){
-  vec4 p=modelMatrix*vec4(position,1.);vec3 t=normalize(mat3(modelMatrix)*along);
+  vec4 p=modelMatrix*vec4(position${taken?'+off*carried':''},1.);vec3 t=normalize(mat3(modelMatrix)*${taken?'(along+turn*carried)':'along'});
   // The floor's picture has half the pixels.
   soften(viewMatrix*p);if(veil<.5)coc=1.7;
   vec3 eye1=cameraPosition-p.xyz;float d=length(eye1);
@@ -159,6 +170,7 @@ void main(){
       u.drawn.value[0]=to;u.drawn.value[1]=from;u.gold.value=gold;u.glow.value=glow
       root.visible=to>from
     },
+    carry(along,down=along){if(u.carried)u.carried.value=[along,down,along]},
     through(k){u.through.value=k},
     at(m){
       if(m<=0)return path[0].clone()

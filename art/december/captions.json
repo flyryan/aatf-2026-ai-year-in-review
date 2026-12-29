@@ -281,10 +281,11 @@
     "stamp": "Opus 5.6  ·  December 21",
     "lines": [
       "Anthropic blocked",
-      "Opus 5.6 from helping",
-      "with research on",
-      "*pretraining large",
-      "*language models."
+      "Opus 5.6 from",
+      "helping with",
+      "*pretraining research.",
+      "+Internal models",
+      "+are exempt."
     ],
     "action": "The route marked pretraining closes. Work on a separate coding track continues."
   },

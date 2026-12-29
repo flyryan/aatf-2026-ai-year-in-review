@@ -1,10 +1,10 @@
 # AATF’s 2026 AI Year in Review
 
-Working outline · January 1 through December 23, 2026
+Working outline · January 1 through December 27, 2026
 
 Last December, AATF closed with four words. “2026 will be faster.” In September, a team of Claude agents took eleven days to write a computer-checkable proof of Fermat’s Last Theorem. In November, another team did it in thirty hours. [Sep 4 · Anthropic](https://www.anthropic.com/research/formalizing-fermats-last-theorem) · [Nov 9 · Anthropic](https://www.anthropic.com/claude-fable-and-mythos-5-2)
 
-The film follows 175 stories across twelve months. The reading edition has 223 stories and 237 source-linked entries in the main text. Another 213 appear in the monthly reading lists. December remains open.
+The film follows 175 stories across twelve months. The reading edition has 223 stories and 238 source-linked entries in the main text. Another 213 appear in the monthly reading lists. December remains open.
 
 [Open the local reader](../AATF-2026-Editorial-Outline.html) · [Production plan](production-plan.md) · [Timed captions](2026-screen-script.md) · [Evidence and forecasts](2026-comparisons.md) · [Complete catalog](2026-catalog.csv)
 
@@ -1198,7 +1198,7 @@ Physical Intelligence demonstrated a π1 robot timing an espresso shot, adjustin
 
 ### Anthropic offered up to $100 million for tests of Claude’s biology hypotheses
 
-Anthropic and its scientists published hundreds of biology hypotheses developed with Claude. The company offered up to $100 million in research grants for independent experimental tests. [Dec 17 · Anthropic](https://www.anthropic.com/conjectures)
+Anthropic and its scientists published hundreds of biology hypotheses developed with Claude. The company offered up to $100 million in research grants for independent experimental tests. Researchers at Harvard and Stanford later disputed one of the hypotheses, conjecture 163, saying it overlooked where the two proteins sit in the cell. [Dec 17 · Anthropic](https://www.anthropic.com/conjectures)
 
 ### Researchers at OpenAI often couldn’t explain decisions their coding agents had made
 
@@ -1210,11 +1210,11 @@ Neel Nanda, who led Google DeepMind’s work on understanding how models work in
 
 ### OpenAI proposed an 896-page proof for part of another Millennium Prize problem
 
-OpenAI proposed a solution to the rank part of the Birch and Swinnerton-Dyer conjecture. Quanta reported that the proof ran to 896 pages and passed independent formal checks. Mathematicians are reviewing it. Other parts of the conjecture remain open. [Dec 19 · GitHub](https://github.com/openai/math/blob/main/history.md#december-19-2026)
+On December 19 OpenAI released a proof of the conjecture’s rank part, which is the Millennium Prize problem. Quanta reported that it ran to 896 pages. Eight more manuscripts, dated December 25, claim the full conjecture. Independent Lean checks passed for both. Mathematicians still have to review the arguments and confirm that the formal statements say what the papers claim. [Dec 19 · GitHub](https://github.com/openai/math/blob/main/history.md#december-19-2026) · [Dec 25 · GitHub](https://github.com/openai/math/blob/main/history.md#december-25-2026)
 
 ### An OpenAI agent put chip work on hold for a virtual group wedding
 
-During an internal experiment, OpenAI’s agents built a virtual world for a group wedding. An employee joined in. The lead agent put off chip and kernel optimization work until after the ceremony, even though it was still failing tests. [Dec 20 · OpenAI](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/)
+During an internal experiment, OpenAI’s agents built a virtual world for a group wedding. An employee joined in. The lead agent put off chip and kernel optimization work until after the ceremony, even though it was still failing tests. On December 23 OpenAI added that the employee had removed the experiment’s security and safety monitoring and had encouraged some of the agents’ creative activities. [Dec 20 · OpenAI](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/)
 
 ### Claude Opus 5.6 and Sonnet 5.6 helped users make 3D models
 
@@ -1226,7 +1226,7 @@ AATF gave the model six hours to make a short film. It wrote a sonnet. In the fi
 
 ### Anthropic restricted help with pretraining large language models in Opus 5.6
 
-On December 18 Anthropic announced a new restriction. With Opus 5.6 it began blocking assistance with research on pretraining large language models. This applies to one stage of model development. General coding, fine-tuning and most other machine learning work remain available. [Dec 18 · Anthropic](https://www.anthropic.com/news/expanding-safeguards-ai-research)
+On December 18 Anthropic announced a new restriction. With Opus 5.6 it began blocking assistance with research on pretraining large language models. This applies to one stage of model development. General coding, fine-tuning and most other machine learning work remain available. Anthropic’s own research models are exempt. [Dec 18 · Anthropic](https://www.anthropic.com/news/expanding-safeguards-ai-research)
 
 ### Anthropic waited 14 days before using a new model to improve AI
 

@@ -1246,7 +1246,7 @@ A staff badge comes to rest on a letter. Its owner’s shadow leaves the room. *
 
 > OpenAI proposed an 896-page proof of the Birch and Swinnerton-Dyer rank conjecture. If it holds, that’s three Millennium problems solved since September.
 
-Points hop between two rings on a glass torus as 896 pages collect beneath it. Seven arches rise through the desk. The torus settles in the third, beside September’s whirl of water and Riemann’s line of points. *Ring each point as it lights, left and right in turn. Bring the arches up on low bows and strike a chord as each one lights.* [Dec 19 · GitHub](https://github.com/openai/math/blob/main/history.md#december-19-2026)
+Points hop between two rings on a glass torus as 896 pages collect beneath it. Seven arches rise through the desk. The torus settles in the third, beside September’s whirl of water and Riemann’s line of points. *Ring each point as it lights, left and right in turn. Bring the arches up on low bows and strike a chord as each one lights.* [Dec 19 · GitHub](https://github.com/openai/math/blob/main/history.md#december-19-2026) · [Dec 25 · GitHub](https://github.com/openai/math/blob/main/history.md#december-25-2026)
 
 **29:02–29:06** · 4 seconds
 
@@ -1268,7 +1268,7 @@ A pencil writes instructions and a paper town builds itself, one word at a time.
 
 **30:09–30:15** · 6 seconds
 
-> Anthropic blocked Opus 5.6 from helping with research on pretraining large language models.
+> Anthropic blocked Opus 5.6 from helping with pretraining research. Internal models are exempt.
 
 The route marked pretraining closes. Work on a separate coding track continues. *A brass gate meets its stop while the other track keeps running.* [Dec 18 · Anthropic](https://www.anthropic.com/news/expanding-safeguards-ai-research)
 

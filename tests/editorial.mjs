@@ -71,5 +71,6 @@ test('edition dates stay one day after the coverage date across the full archive
     assert.equal(day.date, iso(i))
     assert.equal(day.report, iso(i + 1))
   }
-  assert.equal(days.at(-1).date, catalog.summary.through)
+  // Sources can already tell of days whose covers aren't in the archive yet, never the other way round.
+  assert.ok(days.at(-1).date <= catalog.summary.through)
 })

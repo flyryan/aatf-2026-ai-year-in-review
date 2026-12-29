@@ -200,11 +200,12 @@ function rails(c:C,v:View,s:number,fast:number,blur:number){
   c.fill();c.globalAlpha=1
 }
 const spacing=4*joint,phase=joint+7,post=-2.7,height=6.3
-function posts(c:C,v:View,s:number){
+// Only the lamps that stand between `from` and `to` along the track.
+function posts(c:C,v:View,s:number,from:number,to:number){
   const {f}=v,first=Math.ceil((s+nearest-phase)/spacing)
   for(let i=first+10;i>=first;i--){
     const z=i*spacing+phase-s
-    if(z>300)continue
+    if(z>300||z+s<from||z+s>=to)continue
     const q=f/z,x=post*q,top=(eye-height)*q,fade=1-sat((z-120)/180)
     c.globalAlpha=fade
     spot(c,x+.5*q,eye*q,5*q,1.15*q,'#ffd38a9a','#ffb95430','#ffae4000')
@@ -377,8 +378,10 @@ function outside(c:C,v:View,s:Set,box:number[]){
   glow(c,0,.115*f,.23*f,.135*f,'#fff2cfb8','#ffe4ae52','#ffdc9a00')
   glow(c,0,.018*f,.2*f,.05*f,'#fff6df80','#ffe9bd2e','#ffe2a800')
   c.globalCompositeOperation='source-over'
-  posts(c,v,gonebyway)
+  // The lamps on this side of the gantry stand before it.
+  posts(c,v,gonebyway,gate,Infinity)
   plan(c,v,gonebyway,t)
+  posts(c,v,gonebyway,0,gate)
 }
 
 // --------------------------------------------------------------------- the glass
