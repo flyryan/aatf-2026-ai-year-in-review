@@ -3,14 +3,15 @@ import {robot} from './robot.ts'
 import {orbit} from './flight.ts'
 import {papers} from './ledger.ts'
 import {grids} from './board.ts'
-import {desktop} from './desktop.ts'
+import {qwen,edit} from './desktop.ts'
+import {locks} from './locks.ts'
 import {planet,waymo,light} from './night.ts'
 import {at,fade} from './timing.ts'
 import {type Shot,project,layer} from './projection.ts'
 
 const shots:Shot[]=[
   ['memory',robot,0],['orbit',orbit,.116],['hearing',papers,.215],
-  ['grids',grids,.19],['qwen',desktop,.18],['planet',planet,fade.planet],['waymo',waymo,fade.waymo]
+  ['grids',grids,.19],['qwen',qwen,.18],['locks',locks,.1],['edit',edit,.16],['planet',planet,fade.planet],['waymo',waymo,fade.waymo]
 ]
 const next=layer()
 export function opening(s:Set,carry=false,drawDesk?:Draw){

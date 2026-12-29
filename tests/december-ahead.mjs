@@ -53,6 +53,7 @@ const next=layer(),reel=[['lyria',lyria,fade.lyria],['agents',agents,fade.agents
 // The landing keeps the last scene running on Skunky's monitor.
 const scenes=[
   ['desktop',at.qwen+slicing,at.qwen+slicing+.4,['studio','tail','torso','head','arm'],opening],
+  ['locks',at.locks-.4,at.edit+.16,['lock-old','lock-close','lock-barrel','lock-front','lock-rail'],opening],
   ['planet',at.planet-fade.planet,at.waymo+fade.waymo,['sidereal','universe'],opening],
   ['lyria',at.lyria-fade.lyria,at.agents+fade.agents,['stage','case','postcard'],s=>project(s,reel,()=>next(s.w,s.h))],
   // The study is under the laboratory: it comes into sight before the cut.
@@ -66,9 +67,10 @@ const scenes=[
   ['slowdown',at.slowdown-.2,end+12,[...late.slowdown],s=>project(s,reel,()=>next(s.w,s.h))]
 ]
 // Where one follows straight after the other, the next is unpacked while this one is on screen.
-const pairs=[['oversight','bsd'],['bsd','wedding'],['chamber','quay'],['chamber','metr'],['quay','metr'],['metr','slowdown']],of=name=>scenes.find(s=>s[0]===name)[3]
+const pairs=[['desktop','locks'],['oversight','bsd'],['bsd','wedding'],['chamber','quay'],['chamber','metr'],['quay','metr'],['metr','slowdown']],of=name=>scenes.find(s=>s[0]===name)[3]
 const beside=name=>pairs.filter(p=>p[1]===name).flatMap(p=>of(p[0]))
-const after=name=>pairs.filter(p=>p[0]===name).flatMap(p=>of(p[1]))
+// The sheets of the locks are painted from these two, before their scene.
+const sheets=['lock-pins','lock-roof'],after=name=>[...pairs.filter(p=>p[0]===name).flatMap(p=>of(p[1])),...name==='desktop'?sheets:[]]
 for(const [name,from,to,keys,draw] of scenes)test('no frame of '+name+' waits for a picture to be unpacked',async()=>{
   open.clear();const art=painting(),c=paper(1920,1080).getContext('2d'),update=unpack(art)
   const reach=async t=>{update(t);await new Promise(setImmediate)}
@@ -91,7 +93,7 @@ for(const [name,from,to,keys,draw] of scenes)test('no frame of '+name+' waits fo
 test('December holds the pictures of one scene, or of two that follow each other',async()=>{
   const update=unpack(painting()),sets=scenes.map(s=>s[3])
   // What stays on screen of the one, with all of the other.
-  sets.push(['drafting-table','archive','torus'],['archive','torus','sidereal','chip'])
+  sets.push([...sheets,...of('locks')],['drafting-table','archive','torus'],['archive','torus','sidereal','chip'])
   for(let t=at.memory;t<at.pretraining;t+=1/20){
     update(t);await new Promise(setImmediate)
     const held=[...open].map(b=>b.of.key)

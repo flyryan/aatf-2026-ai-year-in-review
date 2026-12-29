@@ -6,6 +6,7 @@ import {guard} from '../overture/kept.ts'
 import {discard,lose,recover} from './layers.ts'
 import type {Art} from './stage.ts'
 import {hidden,shown} from './rollcall.ts'
+import {outside} from './locks.ts'
 import {type Id,at,near,fade,slicing,end} from './timing.ts'
 
 export const paintings=['archive','hearing','universe','coast','cafe','study','torus',
@@ -13,7 +14,7 @@ export const paintings=['archive','hearing','universe','coast','cafe','study','t
 export {strips,spares,pages}
 // These stories came later and keep their art in a folder of their own. A name
 // added here is loaded, waited for and shipped like every other plate.
-export const late={oversight:['night-desk','wastebasket','researcher'],vote:['chamber','chamber-light','quay','quay-light','bezel'],metr:['watchman','guard-desk','archway','paving','riser'],thousands:[],slowdown:['cab-night','cab-right','cab-middle','cab-left','cab-ember']} as const satisfies Record<string,readonly string[]>
+export const late={oversight:['night-desk','wastebasket','researcher'],locks:['lock-pins','lock-front','lock-close','lock-old','lock-roof','lock-barrel','lock-rail'],vote:['chamber','chamber-light','quay','quay-light','bezel'],metr:['watchman','guard-desk','archway','paving','riser'],thousands:[],slowdown:['cab-night','cab-right','cab-middle','cab-left','cab-ember']} as const satisfies Record<string,readonly string[]>
 export const latest=Object.entries<readonly string[]>(late).flatMap(([id,names])=>names.map(n=>'december/'+id+'/'+n))
 export const listens=['Music.flac','Places.flac'] as const
 // Claude's film borrows Skunky from the opening and his resting paw from
@@ -30,6 +31,7 @@ export const groups={
   august:['earth'],
   december:paintings,
   'december/oversight':late.oversight,
+  'december/locks':late.locks,
   'december/vote':late.vote,
   'december/metr':late.metr,
   'december/thousands':late.thousands,
@@ -52,6 +54,8 @@ const exposures:[Id,readonly string[],number?][]=[
   ['hearing',['hearing','drafting-table']],
   ['grids',['drafting-table']],
   ['qwen',['study','earth',...assets]],
+  ['locks',[...late.locks,...assets]],
+  ['edit',['study',...assets]],
   ['planet',['sidereal','universe']],
   ['waymo',['coast','robotaxi','robotaxi-nose','robotaxi-wheel']],
   ['astra',insert,.5],
@@ -94,6 +98,11 @@ export function unpack(a:Art){
   // The layers are not files: after a loss Skunky is cut again, as soon as he can be.
   guard(lose,recover)
   const update=ahead([
+    // When Skunky is cut, the locks are next. Their sheets are painted from the first two.
+    [at.locks-1.1,at.locks-1,a['lock-pins'],a['lock-roof']],
+    [at.locks-.4,at.locks+outside,a['lock-old'],a['lock-close'],a['lock-barrel']],
+    [at.locks-.1,at.edit+.16,a['lock-front'],a['lock-rail']],
+    [at.locks+8.7,at.edit+.16,a['lock-close'],a['lock-old']],
     [at.qwen+slicing,at.qwen+slicing+.8,a.studio,a.tail,a.torso,a.head,a.arm],
     [at.planet-fade.planet,at.waymo+fade.waymo,a.sidereal,a.universe],
     [at.lyria-fade.lyria,at.agents+fade.agents,a.stage,a.case,a.postcard],

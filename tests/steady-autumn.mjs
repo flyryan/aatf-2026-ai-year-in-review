@@ -102,8 +102,8 @@ test('the clock pulses on the chip fade in and out at the ends of their line',as
   assert.ok(gentle(96,99.3,.45,sum)>=1)
 })
 test('the light at the end of a growing bar comes and goes',async()=>{
-  const {desktop}=await import('../src/december/desktop.ts')
-  assert.ok(gentle(0,3,.45,t=>lamps(()=>desktop(set(t)),v=>v===84,v=>v===94).reduce((a,b)=>a+b,0))>.9)
+  const {qwen}=await import('../src/december/desktop.ts')
+  assert.ok(gentle(0,3,.45,t=>lamps(()=>qwen(set(t)),v=>v===84,v=>v===94).reduce((a,b)=>a+b,0))>.9)
 })
 test('the drawer of the robot brings its shade along',async()=>{
   const {robot}=await import('../src/december/robot.ts')

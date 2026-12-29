@@ -25,6 +25,7 @@ import {voyager} from './voyager.ts'
 import {cosmos,develop,clearDisks} from './universe.ts'
 import {vote,wire,unwire} from './vote.ts'
 import {metr,rehearse,build,strike} from './metr.ts'
+import {ahead as fit,strike as unfit} from './locks.ts'
 import {thousands,furnish,clearOut} from './thousands.ts'
 import {slowdown} from './slowdown.ts'
 
@@ -80,6 +81,9 @@ export class December{
     if(t<at.hearing-1||t>at.hearing+3)clearTable()
     // The picture card of reduced motion shows the binder only.
     else if(!this.low)lay({...stage(this.c,this.canvas.width,this.canvas.height,t-at.hearing,this.a)})
+    // From when the pictures for it are there (media.ts).
+    if(t>=at.locks-2.6&&t<at.edit+.3)fit(stage(this.c,this.canvas.width,this.canvas.height,t-at.locks,this.a))
+    else unfit()
     // The towers of December 15 come back for the last stories.
     if(t>=at.agents-2.1&&t<=at.espresso+.4||t>=at.metr-2.1&&t<=at.slowdown+.4)glaze(1)
     else forget()

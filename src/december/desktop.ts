@@ -1,5 +1,5 @@
 import {type C,type Set,edge,rect,brass,steel,enamel,bolt,cabinet,indicator,TAU,rand,spot,text,tint,halo,oval,
-  line,paint,pen,dissolve,locate,cover,track,camera,bench,mix,ease,gold,pearl,cyan,sheet,windowed,pulse,specks,sparkle} from './stage.ts'
+  line,paint,pen,dissolve,locate,camera,bench,mix,sat,ease,gold,pearl,cyan,windowed} from './stage.ts'
 import {picture,spread,warm} from './layers.ts'
 import type {Paints} from '../overture/paint.ts'
 import {slicing} from './timing.ts'
@@ -106,17 +106,31 @@ function prompt(s:Set,t:number){
     if(said)text(c,said,-260,140+i*43,39,pearl,'700 Gotham','left',562)
   })
 }
-// A single physical monitor survives the pull-back. It shows the actual
-// benchmark, then a film that goes to the model, then the scarf comparison.
-export function desktop(s:Set){
-  const {c,t}=s
-  const v=ease(3.72,6.21,t),join=ease(9.51,11.83,t),edit=t-11.2,open=spread(edit)
-  // Leave daylight between the last digit in Opus 4.6 and the bezel.
-  // Pulled back, the prompt stays clear of the headline's shade, and inside an
-  // upright frame.
-  const far=s.tall?.79:.875,z=far+(1.189-far)*(1-v)+(1.33-far)*join-.27*open+.9*ease(18.1,20.1,t)**2
-  const dx=(1-v+join)*168*z-46*open+(s.tall?0:20)*v*(1-join)
-  c.save();camera(s,z/.783,dx,5-11*z+26*open)
+// A single physical monitor stands here for both scenes. It shows the actual
+// benchmark and a film that goes to the model, and after the locks the scarf.
+// `edit` goes on with the clock of `qwen` where that one ends.
+const seen=11.2
+const smoother=(x:number)=>{x=sat(x);return x*x*x*(x*(6*x-15)+10)}
+// The computer's power lamp, in the monitor's units, and how large its brass rim
+// is there. It grows to `lock`, the size at which the next scene begins.
+const lamp={x:373,y:258,r:6*1.44}
+export const lock=330
+// Leave daylight between the last digit in Opus 4.6 and the bezel.
+// Pulled back, the prompt stays clear of the headline's shade, and inside an
+// upright frame.
+function lens(tall:boolean,t:number,joining:boolean){
+  const v=ease(3.72,6.21,t),join=joining?ease(9.51,11.83,t):0,open=joining?spread(t-seen):0
+  const far=tall?.79:.875,z=far+(1.189-far)*(1-v)+(1.33-far)*join-.27*open+(joining?.9*ease(18.1,20.1,t)**2:0)
+  return {z,dx:(1-v+join)*168*z-46*open+(tall?0:20)*v*(1-join),dy:5-11*z+26*open}
+}
+// Where the middle of the monitor stands in the picture of `edit`, and how large one of its units is.
+export function monitor(s:Pick<Set,'x'|'y'|'k'|'tall'>,t:number){
+  const {z,dx,dy}=lens(s.tall,seen+t,true)
+  return {x:s.x+s.k*(dx-168*z),y:s.y+s.k*dy,size:z*s.k}
+}
+function desk(s:Set,t:number,{z,dx,dy}:ReturnType<typeof lens>,screen:(path:Path2D)=>void){
+  const {c}=s
+  c.save();camera(s,z/.783,dx,dy)
   bench(s,'study',.724,134,.46,1.13)
   locate(s,.783)
   // Worktop, cable, and rubber feet stay together throughout the move.
@@ -130,15 +144,33 @@ export function desktop(s:Set){
   rect(c,-83,178,166,110,9,tint(c,-81,0,82,0,'#182633','#557282','#839794','#112633'),3,edge)
   rect(c,-154,273,308,32,12,steel(c,273,306),3,edge)
   cabinet(c,-355,-234,710,469,19)
+  screen(rect(c,-324,-203,648,406,8,'#030f1d',5,'#090f12'))
+  c.restore()
+}
+const shine=(c:C)=>pen(c,[[-315,-200],[-73,-200],[-309,124]],'#f1fcff0b')
+export function qwen(s:Set){
+  const {c,t}=s,v=lens(s.tall,t,false)
+  // At the end the camera goes into the computer's power lamp. Sizes multiply, so it moves
+  // along their logarithm, and the lamp comes to the middle of the stage as fast as it grows.
+  const full=lock/(lamp.r*v.z),Z=full**smoother((t-10.36)/.84),near=(1-1/Z)/(1-1/full)
+  const x=s.k*(v.dx+lamp.x*v.z),y=s.k*(v.dy+lamp.y*v.z)
   c.save()
-  const screen=rect(c,-324,-203,648,406,8,'#030f1d',5,'#090f12')
-  c.clip(screen)
-  if(t>slicing)warm(s.a as Paints)
-  if(t<5.4)compare(c,t)
-  dissolve(c,windowed(t,4.76,5.39,10.4,11.01),()=>prompt(s,t))
-  pen(c,[[-315,-200],[-73,-200],[-309,124]],'#f1fcff0b')
+  if(Z>1){c.translate(s.x+x*(1-near),s.y+y*(1-near));c.scale(Z,Z);c.translate(-s.x-x,-s.y-y)}
+  desk(s,t,v,path=>{
+    c.save();c.clip(path)
+    if(t>slicing)warm(s.a as Paints)
+    if(t<5.4)compare(c,t)
+    dissolve(c,ease(4.76,5.39,t),()=>prompt(s,t))
+    shine(c);c.restore()
+    indicator(c,309,218,6,1)
+  })
   c.restore()
-  indicator(c,309,218,6,1)
-  dissolve(c,ease(10.44,11,t),()=>picture(s,edit,screen))
-  c.restore()
+}
+export function edit(s:Set){
+  const {c}=s,t=seen+s.t
+  desk(s,t,lens(s.tall,t,true),path=>{
+    c.save();c.clip(path);shine(c);c.restore()
+    indicator(c,309,218,6,1)
+    dissolve(c,ease(10.44,11,t),()=>picture(s,s.t,path))
+  })
 }
