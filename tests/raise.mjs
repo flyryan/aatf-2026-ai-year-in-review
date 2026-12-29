@@ -8,6 +8,7 @@ const server=await createServer({server:{middlewareMode:true,hmr:false,watch:{ig
 const load=path=>server.ssrLoadModule(path)
 test.after(()=>server.close())
 
+const {Astra}=await load('/src/astra/feature.ts')
 const {Night}=await load('/src/astra/night.ts'),{raise}=await load('/src/december/raise.ts'),{early,late}=await load('/src/december/feature.ts')
 const night=()=>new Night(new Canvas().getContext('webgl2'),new Image(),new Image(),new Image())
 // Everything in the scene in its order, with where it stands and what it consists of.
@@ -45,4 +46,13 @@ test('Whoever jumps into the city has the rest of it at once',()=>{
     while(!work.next().done);
     alike(parts(whole),parts(city))
   }
+})
+
+// It held 102 MB until the end, for a canvas nobody drew on any more.
+test('Astra’s 3D canvas is one dot once her film is thrown away',()=>{
+  const city=night(),sized=()=>{const canvas=new Canvas();canvas.width=1902;canvas.height=1341;return {canvas}}
+  city.resize(1902,1341);assert.equal(city.canvas.width,1902)
+  const film=Object.assign(Object.create(Astra.prototype),{city,c:sized(),desk:sized(),cache:[{c:sized()}]})
+  film.dispose()
+  assert.deepEqual([city.canvas,film.desk.canvas,film.cache[0].c.canvas].map(c=>[c.width,c.height]),Array(3).fill([1,1]))
 })

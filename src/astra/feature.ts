@@ -211,6 +211,8 @@ export class Astra{
     this.city?.canvas.removeEventListener('webglcontextrestored',this.restored)
     this.reel?.dispose()
     this.city?.dispose()
+    // The canvas outlives its film, and at full size it would hold a hundred megabytes until the end.
+    if(this.city)this.city.canvas.width=this.city.canvas.height=1
     this.c.canvas.removeAttribute('data-astra-stills')
     for(const {c} of this.cache)c.canvas.width=c.canvas.height=1
     this.desk.canvas.width=this.desk.canvas.height=1
