@@ -1244,7 +1244,7 @@ A staff badge comes to rest on a letter. Its owner’s shadow leaves the room. *
 
 **28:49–29:02** · 13 seconds
 
-> OpenAI proposed a proof of the full Birch and Swinnerton-Dyer conjecture. If it holds, that’s three Millennium problems solved since September.
+> OpenAI proposed an 896-page proof of the Birch and Swinnerton-Dyer rank conjecture. If it holds, that’s three Millennium problems solved since September.
 
 Points hop between two rings on a glass torus as 896 pages collect beneath it. Seven arches rise through the desk. The torus settles in the third, beside September’s whirl of water and Riemann’s line of points. *Ring each point as it lights, left and right in turn. Bring the arches up on low bows and strike a chord as each one lights.* [Dec 19 · GitHub](https://github.com/openai/math/blob/main/history.md#december-19-2026) · [Dec 25 · GitHub](https://github.com/openai/math/blob/main/history.md#december-25-2026)
 

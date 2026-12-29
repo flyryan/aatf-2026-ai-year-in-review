@@ -227,18 +227,18 @@
     "action": "A staff badge comes to rest on a letter. Its owner’s shadow leaves the room."
   },
   "bsd": {
-    "stamp": "OpenAI  ·  December 19–25",
+    "stamp": "OpenAI  ·  December 19",
     "lines": [
-      "OpenAI proposed",
-      "a proof of the full",
+      "OpenAI proposed an",
+      "896-page proof of the",
       "*Birch and",
       "*Swinnerton-Dyer",
-      "*conjecture."
+      "rank conjecture."
     ],
     "action": "A glass donut turns above a growing stack of pages. An elliptic curve has this shape. Rational points light up one after another around it.",
     "follow": {
       "at": 6.4,
-      "stamp": "Lean-checked  ·  Under review",
+      "stamp": "Under review  ·  December 19",
       "lines": [
         "If it holds, that’s",
         "*three Millennium",
