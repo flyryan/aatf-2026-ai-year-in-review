@@ -582,7 +582,7 @@ const tests={
     for(const [width,height] of [[390,844],[320,568],[768,1024],[1024,1366]]){
       const p=last=await open('#t=1318',{viewport:{width,height},isMobile:true,hasTouch:true})
       await p.keyboard.press('k');await p.runs();await p.waitForTimeout(4200)
-      await p.evaluate(()=>{const r=document.querySelector('#position');r.value='2106.8';r.dispatchEvent(new Event('input'))});await p.waitForFunction(()=>document.querySelector('.beside.here'),null,{timeout:60000});await p.evaluate(()=>window.dispatchEvent(Object.assign(new Event('pointermove'),{pointerType:'mouse'})));await p.waitForTimeout(1000)
+      await p.evaluate(()=>{const r=document.querySelector('#position');r.value='2137.2';r.dispatchEvent(new Event('input'))});await p.waitForFunction(()=>document.querySelector('.beside.here'),null,{timeout:60000});await p.evaluate(()=>window.dispatchEvent(Object.assign(new Event('pointermove'),{pointerType:'mouse'})));await p.waitForTimeout(1000)
       const seen=await p.evaluate(()=>['#way button','.beside.here'].map(q=>{const e=document.querySelector(q),b=e.getBoundingClientRect(),hit=document.elementFromPoint(b.x+b.width/2,b.y+b.height/2);return [b.top,b.bottom,e.contains(hit)]}))
       if(process.env.SHOTS)await p.screenshot({path:process.env.SHOTS+'/beside-'+width+'.png'})
       assert.ok(seen.every(x=>x[2])&&(seen[0][1]<=seen[1][0]||seen[1][1]<=seen[0][0]),width+' '+JSON.stringify(seen))
@@ -644,7 +644,7 @@ const tests={
     assert.equal(await q.locator('#drawing input').inputValue(),'1000');await q.keyboard.press('ArrowLeft');await q.waitForTimeout(100);assert.equal(await q.locator('#drawing input').inputValue(),'980')
     assert.deepEqual(q.errors,[]);await q.context().close()
     // Nothing lies on anything else, in any shape of the page.
-    for(const [width,height] of [[1280,800],[1376,970],[970,1322],[844,390],[390,844],[320,568]])for(const t of [1512,2106.8]){
+    for(const [width,height] of [[1280,800],[1376,970],[970,1322],[844,390],[390,844],[320,568]])for(const t of [1512,2137.2]){
       const r=await open('#t='+t,{viewport:{width,height},hasTouch:true});if(t>2000)await r.waitForSelector('.beside.here',{timeout:60000})
       const lying=await r.evaluate(()=>{const r=[...document.querySelectorAll('#draw,#bar button,#bar time,#modes button,#now,.beside.here,#position')].filter(e=>e.checkVisibility({visibilityProperty:true})).map(e=>[e.id||e.className,e.getBoundingClientRect()]),d=r.find(([id])=>id==='draw')?.[1];return !d?['no button']:r.filter(([id,b])=>id!=='draw'&&d.left<b.right-1&&b.left<d.right-1&&d.top<b.bottom-1&&b.top<d.bottom-1).map(([id])=>id).concat(d.left<0||d.right>innerWidth||d.height<43.5?['out']:[])})
       assert.deepEqual(lying,[],width+'x'+height+' at '+t)
