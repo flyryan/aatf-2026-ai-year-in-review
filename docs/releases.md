@@ -60,9 +60,15 @@ One word in [src/ending/release.json](../src/ending/release.json) decides it. Th
 | `landing` | 32:34, the page with the three dots | `public/ending/landing.m4a` |
 | `credits` | 39:00, the morning after the credits | `public/ending/review.m4a` |
 
-Change the word and run `npm run peek -- 1800`. When the landing’s or December’s music changed, make the sound again: `print.py`, `join.py` and `alone.py` in [tools/ending/audio](../tools/ending/audio), in this order. When a station’s description changed, run `node tools/ending/says.mjs`. To try another end without changing the file, put `FILM_ENDS=credits` in front of any of these commands.
+Change the word and run `npm run peek -- 1800`. The sound of the finished film is described [below](#the-finished-sound). When a station’s description changed, run `node tools/ending/says.mjs`. To try another end without changing the file, put `FILM_ENDS=credits` in front of any of these commands.
 
 The ending waits in a script, a stylesheet and files of its own. The page fetches the script and the stylesheet about 170 seconds before December is over, if nothing else is loading, and uses them 20 seconds later, while the picture is almost still. The rest follows 75 seconds before the end of December, or when somebody jumps past that point. `tools/check-film.mjs` fails if anything of it comes earlier. `node tools/ending/hosted.mjs 4173` serves the built site on this computer by the Worker’s own rules.
+
+### The finished sound
+
+The film’s sound is one approved mix of 39 minutes. The effects and joins were made over again after the chapters had been printed, and laid into the lossless mix as signed changes. The files under `public/` were encoded from that. The scripts here made the mix underneath: running `print.py`, `join.py` or a month’s own mix script brings the older sound back.
+
+To change it, edit the lossless 39:00 and encode the chapters from it again. That master, the approved changes and the scripts that encoded them are too large for the repository. They are kept with the film’s working files, the changes under `working/sound-options/exports/Claude-39`.
 
 ### January 1: the day’s news on the monitor
 
