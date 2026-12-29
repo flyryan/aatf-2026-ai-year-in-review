@@ -572,7 +572,7 @@ function street(s:Set,real:number){
     let armed=false
     for(const p of list){
       if(!armed&&p.z<bar){armed=true;dissolve(c,light,()=>barrier(c,v,t))}
-      if(p.y>desk.y&&Math.abs(p.x-man.x)<.62)behind(s,v,p)
+      if(p.y>desk.y&&Math.abs(p.x-man.x)<.62+5.1*R)behind(s,v,p)
       else marble(c,p,t)
     }
     if(!armed)barrier(c,v,t)
@@ -600,16 +600,17 @@ function flakes(c:C,v:View,t:number){
   }
   c.globalAlpha=1
 }
-// On the far side of the watchman.
+// On the far side of the watchman. He hides the marble, and its glow with it.
 function behind(s:Set,v:View,p:Light){
   const {c,a,t}=s,size=Math.ceil(s.k*150),x=Math.round(p.X-size/2),y=Math.round(p.Y-size/2)
-  const q=sized('cut',size,size)
-  q.clearRect(0,0,size,size);q.translate(-x,-y)
-  glass(q,p,t)
-  q.globalCompositeOperation='destination-out';q.globalAlpha=1
-  watchman(q,v,a,t)
-  dissolve(c,.6,()=>aura(c,p))
-  c.drawImage(q.canvas,x,y)
+  const cut=(paint:(c:C)=>void)=>{
+    const q=sized('cut',size,size)
+    q.clearRect(0,0,size,size);q.translate(-x,-y);paint(q)
+    q.globalCompositeOperation='destination-out';q.globalAlpha=1
+    watchman(q,v,a,t);return q.canvas
+  }
+  c.save();c.globalCompositeOperation='lighter';c.drawImage(cut(q=>aura(q,p)),x,y);c.restore()
+  dissolve(c,p.seen,()=>c.drawImage(cut(q=>glass(q,p,t)),x,y))
 }
 function ascent(s:Set,v:View,go:Follow){
   const {c,w,h,t}=s,p=where(hero(),halt),m=scale(v,p.z)
