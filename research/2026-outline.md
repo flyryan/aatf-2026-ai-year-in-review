@@ -1,10 +1,10 @@
 # AATF’s 2026 AI Year in Review
 
-Working outline · January 1 through December 27, 2026
+Working outline · January 1 through December 28, 2026
 
 Last December, AATF closed with four words. “2026 will be faster.” In September, a team of Claude agents took eleven days to write a computer-checkable proof of Fermat’s Last Theorem. In November, another team did it in thirty hours. [Sep 4 · Anthropic](https://www.anthropic.com/research/formalizing-fermats-last-theorem) · [Nov 9 · Anthropic](https://www.anthropic.com/claude-fable-and-mythos-5-2)
 
-The film follows 175 stories across twelve months. The reading edition has 223 stories and 238 source-linked entries in the main text. Another 213 appear in the monthly reading lists. December remains open.
+The film follows 177 stories across twelve months. The reading edition has 225 stories and 241 source-linked entries in the main text. Another 212 appear in the monthly reading lists. December remains open.
 
 [Open the local reader](../AATF-2026-Editorial-Outline.html) · [Production plan](production-plan.md) · [Timed captions](2026-screen-script.md) · [Evidence and forecasts](2026-comparisons.md) · [Complete catalog](2026-catalog.csv)
 
@@ -1160,6 +1160,10 @@ The winning scores on the static ARC-AGI-2 competition were 24.03% in 2025 and 9
 
 On GPQA Diamond, a graduate-level science test, Qwen4-35B-A3B scored 88% against Claude Opus 4.6’s 91%. Qwen4 accepts video input and up to a million tokens. A developer ran a compressed version on a desktop PC with a 32 GB GeForce RTX 5090, with a context of about 262,000 tokens. Basalt’s developers reported that it also handled video on a 16 GB GeForce RTX 5060 Ti. The two scores refer to the original models. [Dec 4 · Hugging Face](https://huggingface.co/Qwen/Qwen4-35B-A3B)
 
+### AI models found weaknesses in cryptography that protects the internet
+
+While testing unreleased models, researchers at OpenAI and Anthropic separately found mathematical weaknesses in some of the cryptography that protects internet traffic. They told the US government and kept the methods to themselves. Both companies said there was no immediate threat to the public. In late December Google announced safeguards to keep Gemini from being used to weaken widely used cryptography. [Dec 5 · OpenAI](https://openai.com/index/joint-statement-recent-advances-cryptography/)
+
 ### Nano Banana 3 could change one object without redrawing the scene
 
 Google’s Nano Banana 3 lets creators select an object, change it and preserve the surrounding picture. Its tools can also separate an image into editable layers. [Dec 8 · Google](https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/)
@@ -1240,6 +1244,10 @@ OpenAI offered selected companies and researchers early access to GPT-Ada throug
 
 OpenAI and physicists described two preprints assisted by GPT-Ada. One proposed a simpler theoretical model for an accelerating universe in M-theory. The claim concerns the model. [Dec 21 · OpenAI](https://openai.com/index/gpt-ada-physics/)
 
+### The House voted 331 to 0 to tighten AI chip export controls
+
+The Senate passed the Export Controls Modernization Act on December 20 without a recorded vote. The House followed on December 21, with 331 votes for and none against. 101 members didn’t vote. The bill gives Congress a say over sales of advanced AI chips to China and requires exported chips to be traceable. On December 27 President Trump said he would let it become law without his signature. On December 28 Singapore charged Megaspeed, the company US investigators suspect of diverting NVIDIA chips to China, under its law on criminal proceeds. [Dec 21 · house.gov](https://clerk.house.gov/Votes/2026382) · [Dec 28 · The Guardian](https://www.theguardian.com/technology/2026/dec/28/singapore-charges-megaspeed-case-linked-nvidia-chips-china)
+
 ### METR staged 861 breakouts by Anthropic’s AI agents
 
 Two researchers from METR worked inside Anthropic from October 8 to December 11. They fed 861 staged transcripts of agents trying to escape the company’s monitoring into its live safeguards. The automatic blocks missed 735 of them, or 85%. Seventeen reached human reviewers, who flagged none.
@@ -1268,7 +1276,6 @@ This is Altman’s own statement. He gave no figure and no starting date. The da
 - **Dec 3** · Google released a version of MedGemma 2 that can run on phones. [Google](https://blog.google/innovation-and-ai/technology/health/medgemma-2/) · [AATF · Dec 4](https://news.aatf.ai/?date=2026-12-04&category=news#item-3e8eb0c2d23e)
 - **Dec 4** · OpenAI posted a counterexample to the smooth four-dimensional Poincaré conjecture. [OpenAI](https://github.com/openai/math/blob/main/history.md#december-4-2026) · [Clay’s problem list](https://www.claymath.org/millennium-problems/) · [AATF · Dec 5](https://news.aatf.ai/?date=2026-12-05&category=reddit#item-786b2947b601)
 - **Dec 4** · YouTube starts excluding fully AI-generated music from subscription payouts. [YouTube](https://blog.youtube/news-and-events/youtube-ai-music-artist-protections/) · [AATF · Dec 6](https://news.aatf.ai/?date=2026-12-06&category=news#item-012fa0db651a)
-- **Dec 5** · OpenAI and Anthropic reported mathematical weaknesses in internet encryption. [OpenAI](https://openai.com/index/joint-statement-recent-advances-cryptography/) · [AATF · Dec 6](https://news.aatf.ai/?date=2026-12-06&category=news#item-bb97e073ca33)
 - **Dec 8** · Four national flood agencies tested Google’s model against local river conditions. [Google Research](https://research.google/blog/global-models-local-rivers-our-flood-forecasting-pilot-with-the-wmo/) · [AATF · Dec 9](https://news.aatf.ai/?date=2026-12-09&category=research#item-8b84861a5cf5)
 - **Dec 9** · Sakana AI turns physical measurements into simulation code. [Sakana AI](https://pub.sakana.ai/autosim/) · [AATF · Dec 12](https://news.aatf.ai/?date=2026-12-12&category=news#item-7e461312bddb)
 - **Dec 10** · Getty Images loses its UK appeal over Stable Diffusion. [Court of Appeal](https://dmscdn.vuelio.co.uk/publicitem/69ce76ab-87eb-4ddb-b0c7-172082781af2) · [AATF · Dec 11](https://news.aatf.ai/?date=2026-12-11&category=news#item-70dffdc024e8)

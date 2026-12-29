@@ -14,7 +14,7 @@ OUT = 'AATF-2026-Editorial-Outline.html'
 WEB = HERE/'reader'
 print_name = book['title']
 origin = 'https://news.aatf.ai/'
-window = 'January 1 through December 27, 2026'
+window = 'January 1 through December 28, 2026'
 metadata = [
     ('What the counts mean',
      f'The 2025 timeline contained {stats["prior"]} bullets. The reading edition has {stats["scenes"]} stories drawing on {stats["inCopy"]} catalog entries. The film follows {stats["guidedScenes"]} of the stories. The dated lists add {stats["selected"]-stats["inCopy"]} more. Another {stats["stories"]-stats["selected"]} remain in the research file. A scene can cover several events. These editorial counts say how much we chose to cover. They cannot measure the speed of AI progress.'),

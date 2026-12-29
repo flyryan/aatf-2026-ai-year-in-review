@@ -76,6 +76,18 @@
       "action": "A developer ran a compressed copy on a desktop with a GeForce RTX 5090. On its screen a film clip is attached to a prompt. Qwen4 answers as it plays: “A plane flies over the ocean, then turns toward the sunrise.”"
     }
   },
+  "locks": {
+    "stamp": "OpenAI & Anthropic  ·  December 5",
+    "lines": [
+      "Testing unreleased AI,",
+      "both labs found",
+      "*weaknesses in cryptography",
+      "*that protects the internet.",
+      "+No immediate threat,",
+      "+they said."
+    ],
+    "action": "The power light of the computer goes into the keyhole of an old door. Inside, the pins of the lock stand like a range of brass mountains. A thin line of light finds a way between them to the other side. The door stays shut. Across the city, one window after another gets a new lock."
+  },
   "edit": {
     "stamp": "Google  ·  December 8",
     "lines": [
@@ -330,6 +342,16 @@
       "*universe."
     ],
     "action": "One light on the film becomes a galaxy. The spaces between galaxies grow faster and faster."
+  },
+  "vote": {
+    "stamp": "Washington  ·  December 21",
+    "lines": [
+      "The House voted",
+      "*331 to 0",
+      "to tighten AI chip",
+      "export controls."
+    ],
+    "action": "The galaxies settle into the lamps of a dark voting board. 331 of 432 lamps turn green, 101 stay dark. They go out, and a small red light starts to blink on a crate of computers on a quay."
   },
   "metr": {
     "stamp": "METR at Anthropic  ·  December 22",

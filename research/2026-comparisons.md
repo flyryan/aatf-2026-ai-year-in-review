@@ -1,6 +1,6 @@
 # AATF’s 2026 AI Year in Review · Evidence
 
-Editorial checks · January 1 through December 27, 2026
+Editorial checks · January 1 through December 28, 2026
 
 ## Comparisons worth showing
 
@@ -145,11 +145,11 @@ The verified statements have different scopes. Clay allows smooth external forci
 | September | 6 | 23 | 23 | 25 | 48 |
 | October | 6 | 30 | 31 | 26 | 68 |
 | November | 8 | 31 | 32 | 10 | 52 |
-| December | 14 | 30 | 30 | 21 | 58 |
-| **Year** | 99 | 223 | 238 | 213 | 506 |
+| December | 14 | 32 | 33 | 20 | 60 |
+| **Year** | 99 | 225 | 241 | 212 | 508 |
 
 **What the counts mean**  
-The 2025 timeline contained 99 bullets. The reading edition has 223 stories drawing on 238 catalog entries. The film follows 175 of the stories. The dated lists add 213 more. Another 55 remain in the research file. A scene can cover several events. These editorial counts say how much we chose to cover. They cannot measure the speed of AI progress.
+The 2025 timeline contained 99 bullets. The reading edition has 225 stories drawing on 241 catalog entries. The film follows 177 of the stories. The dated lists add 212 more. Another 55 remain in the research file. A scene can cover several events. These editorial counts say how much we chose to cover. They cannot measure the speed of AI progress.
 
 **How we built the file**  
 We indexed all four AI News Daily feeds for 357 consecutive coverage dates. Separate reviews covered models, software and media, science and medicine, and the businesses and communities affected. Further passes checked every four-month stretch for gaps, then checked the chapter copy against the evidence. We combined duplicate accounts of the same event and kept follow-up results with new evidence.
@@ -158,7 +158,7 @@ We indexed all four AI News Daily feeds for 357 consecutive coverage dates. Sepa
 The catalog uses the date of the release, announcement, paper or update described. When a later report revealed an earlier event, both dates appear where the difference matters. AATF links point to the edition that carried the story or relevant context. The January 2 through December 24 editions cover the preceding days in US Eastern time.
 
 **What a source means**  
-496 of 506 entries have matching AATF coverage. The remaining 10 come from public sources outside the index. “Firsthand” identifies an original report, release, filing, paper, verification record or participant. A company’s result can be firsthand and still await independent testing. “Reporting” identifies journalism. A few publishers require a subscription, sign-in or browser check.
+498 of 508 entries have matching AATF coverage. The remaining 10 come from public sources outside the index. “Firsthand” identifies an original report, release, filing, paper, verification record or participant. A company’s result can be firsthand and still await independent testing. “Reporting” identifies journalism. A few publishers require a subscription, sign-in or browser check.
 
 **Why the totals differ**  
 The index lists 563,622 item slots. The available files contain 563,618 rows and 545,774 distinct item IDs. Four feeds are one row short of their manifest totals. They are the January 13 social feed, the February 5 news and research feeds and the April 12 social feed. Reposts, repeated records and follow-ups mean even unique IDs overcount distinct events.

@@ -1,18 +1,18 @@
 {
   "summary": {
-    "inCopy": 238,
-    "selected": 451,
-    "stories": 506,
+    "inCopy": 241,
+    "selected": 453,
+    "stories": 508,
     "prior": 99,
-    "words": 13186,
-    "scenes": 223,
-    "daily": 496,
-    "links": 534,
-    "firsthand": 488,
-    "sources": 723,
-    "guidedScenes": 175,
-    "guidedSeconds": 1898,
-    "through": "2026-12-27"
+    "words": 13360,
+    "scenes": 225,
+    "daily": 498,
+    "links": 537,
+    "firsthand": 489,
+    "sources": 728,
+    "guidedScenes": 177,
+    "guidedSeconds": 1914,
+    "through": "2026-12-28"
   },
   "records": [
     {
@@ -9857,7 +9857,7 @@
       "archive": [
         "https://news.aatf.ai/?date=2026-12-06&category=news#item-bb97e073ca33"
       ],
-      "place": "More dates"
+      "place": "Chapter"
     },
     {
       "id": "w89",
@@ -10632,6 +10632,34 @@
       "place": "Chapter"
     },
     {
+      "id": "chip-vote",
+      "date": "2026-12-21",
+      "month": 12,
+      "topic": "People & policy",
+      "title": "The House voted 331 to 0 to tighten AI chip export controls",
+      "detail": "The Senate had passed the Export Controls Modernization Act a day earlier. The bill gives Congress a say over sales of advanced AI chips to China, limits chipmaking equipment and requires exported chips to be traceable. President Trump said on December 27 that he would let it become law without his signature.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "House Clerk, roll call 382",
+          "url": "https://clerk.house.gov/Votes/2026382"
+        },
+        {
+          "label": "What the bill requires",
+          "url": "https://www.gtlaw.com/en/insights/2026/12/us-congress-passes-sweeping-export-controls-modernization-act-of-2026-targeting-ai-chips-and-compute-but-impacting-all-exporters"
+        },
+        {
+          "label": "CNBC, December 27",
+          "url": "https://www.cnbc.com/2026/12/27/trump-chip-export-control-bill.html"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-12-22&category=news#item-fd5a7759068c",
+        "https://news.aatf.ai/?date=2026-12-28&category=news#item-a79100236e88"
+      ],
+      "place": "Chapter"
+    },
+    {
       "id": "metr-control",
       "date": "2026-12-22",
       "month": 12,
@@ -10778,6 +10806,29 @@
         "https://news.aatf.ai/?date=2026-12-29&category=news#item-07643c0a6bf3"
       ],
       "place": "Research"
+    },
+    {
+      "id": "megaspeed-charged",
+      "date": "2026-12-28",
+      "month": 12,
+      "topic": "People & policy",
+      "title": "Singapore charged Megaspeed in the NVIDIA chip case",
+      "detail": "US investigators suspect the company of diverting advanced NVIDIA chips to China. Singapore charged it under its law on the proceeds of serious crimes. Megaspeed has denied wrongdoing.",
+      "evidence": "Reporting",
+      "sources": [
+        {
+          "label": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2026/dec/28/singapore-charges-megaspeed-case-linked-nvidia-chips-china"
+        },
+        {
+          "label": "The charges",
+          "url": "https://www.qatar-tribune.com/article/271337/business/megaspeed-to-face-two-charges-in-singapore-amid-nvidia-chip-probe"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-12-29&category=news#item-7652fce639f1"
+      ],
+      "place": "Chapter"
     }
   ]
 }

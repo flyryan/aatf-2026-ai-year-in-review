@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 test('the picture over the scrubber waits for the film, except under a finger',async t=>{
   const fetched=[]
   class Node extends EventTarget{
-    style={setProperty(){}};classList={toggle(){}};textContent='';hidden=false;max='2309.6';valueAsNumber=900
+    style={setProperty(){}};classList={toggle(){}};textContent='';hidden=false;max='2325.6';valueAsNumber=900
     append(){}setAttribute(){}getContext(){return {drawImage(){},fillRect(){}}}
     getBoundingClientRect(){return {left:0,top:700,right:1000,bottom:730,width:1000,height:30}}
   }
