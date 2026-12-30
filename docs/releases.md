@@ -68,7 +68,7 @@ The ending waits in a script, a stylesheet and files of its own. The page fetche
 
 The film’s sound is one approved mix of 39:09.6. The effects and joins were made over again after the chapters had been printed, and laid into the lossless mix as signed changes. The files under `public/` were encoded from that. The scripts here made the mix underneath: running `print.py`, `join.py` or a month’s own mix script brings the older sound back.
 
-To change it, edit the lossless 39:09.6 and encode the chapters from it again. That master, the approved changes and the scripts that encoded them are too large for the repository. They are kept with the film’s working files, the changes under `working/sound-options/exports/Claude-39`.
+To change it, edit the lossless 39:09.6 and encode the chapters from it again. That master, the approved changes and the scripts that encoded them are too large for the repository. AATF keeps them, and a clone doesn’t have them.
 
 ### December 31: the page he looks at that evening
 
@@ -126,6 +126,17 @@ curl -fsSI https://2026.aatf.ai/ | grep -i '^x-review-commit:'
 ```
 
 The two commit IDs should match. A fresh clone usually calls the remote `origin`. To check playback again, build that commit locally and run `node tools/check-film.mjs https://2026.aatf.ai/`.
+
+## Refreshing the public copy
+
+This repository publishes the film and stays private. A second, public one has the same history without what we can’t pass on: Gotham, and the sound files cut from the Numberphile interview and the Twitter chirp. After a release, bring it up to date with one command. It needs [git-filter-repo](https://github.com/newren/git-filter-repo) and about 3 GB of room for a few minutes.
+
+```sh
+git fetch flyryan
+python3 tools/public-copy/make.py ../public-copy --repo owner/name --from flyryan/main
+```
+
+The command makes or updates the folder and reads every object in it for anything that must not be there. It pushes nothing and prints the command that would. In the copy, [a narrowed Montserrat](../tools/public-copy/stand-in/face.py) stands in for Gotham, so it installs, builds and passes its tests. If the script stops because words it expects are gone, change that line in [make.py](../tools/public-copy/make.py).
 
 ## If a release fails
 
