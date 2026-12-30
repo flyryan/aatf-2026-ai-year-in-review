@@ -465,38 +465,37 @@
             "action": "November’s four enamel tiles hang over the tracks behind glass. An employee’s badge turns a reader green and the glass goes up. Carbon and Hydrogen come off their mounts and fall onto a dark rail wagon. A hooded figure drives off with them into the snow, and the train passes below the two empty places.",
             "follow": {
               "at": 33.6,
-              "stamp": "Robert Langlands  ·  January 1967",
+              "stamp": "Letter to André Weil  ·  January 1967",
               "lines": [
-                "In a 17-page letter,",
-                "he proposed what’s",
-                "now called math’s",
-                "*grand unified theory."
+                "Langlands wrote",
+                "*17 pages.",
+                "+His idea became math’s",
+                "+“grand unified theory.”"
               ],
               "still": 35.9,
               "action": "A handwritten page has blown against the cab’s window. On a desk in 1967, seventeen pages land beside an empty waste basket. The ink drawing on the last one turns into a strait at night.",
               "follow": {
                 "at": 40,
-                "stamp": "GitHub  ·  December 29",
+                "stamp": "Signed “anonymous”  ·  December 29",
                 "lines": [
-                  "Someone posted",
+                  "Someone answered with",
                   "*18 million lines",
-                  "*of Lean",
-                  "that claim to prove",
-                  "part of it.",
-                  "+They didn’t leave a name."
+                  "*of Lean.",
+                  "+The files claim",
+                  "+to prove part of it."
                 ],
-                "still": 46.5,
+                "still": 47,
                 "action": "Twelve pairs of lamps on both shores stand at the same heights, joined by threads of light. Lines of code fall like snow on the threads and become a bridge. Nobody is there.",
                 "follow": {
-                  "at": 47.2,
+                  "at": 48,
                   "stamp": "Lean checks  ·  December 30",
                   "lines": [
                     "*Six of eight",
                     "*checks have passed.",
-                    "+Whether its definitions",
+                    "+Whether the definitions",
                     "+are right is still open."
                   ],
-                  "still": 51.6,
+                  "still": 52,
                   "action": "Eight lanterns hang on the bridge. Six of them light up and two stay dark, while a small hand lantern goes along the boards. Then we are back in the cab of the train."
                 }
               }
