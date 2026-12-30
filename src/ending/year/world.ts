@@ -119,7 +119,7 @@ export class World{
     yield 'work'
     const {width,height}=this.kit.renderer.domElement,small=upright(width,height)
     this.town=new Town(this.city,this.shared);this.towers=new Towers(this.shared);this.threads=new Threads(this.shared,small?3200:6000,small?10:14)
-    this.group.add(...this.town.meshes,...this.towers.meshes,...w.meshes,...this.threads.meshes)
+    this.group.add(...this.town.meshes,this.town.twin,...this.towers.meshes,...w.meshes,...this.threads.meshes)
     yield 'work'
     const way=route(),points=way.points.map(([x,z])=>[x,.05,z] as const)
     yield 'work'
