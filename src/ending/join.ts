@@ -45,8 +45,10 @@ export let sound='december/review.m4a'
 let capture=false
 function decide(there:boolean){
   if(!kind)return
+  // It goes by what was built, with graphics or without: a film in one file carries only this one.
+  sound=kind==='landing'?'ending/landing.m4a':'ending/review.m4a'
   if(!there){rail.max=String(december+lead);return}
-  extra=ends[kind];sound=kind==='landing'?'ending/landing.m4a':'ending/review.m4a'
+  extra=ends[kind]
   capture=new URLSearchParams(location.search).has('capture')
 }
 // How long the film is has to be known before the player starts. Nearly always it is known at
