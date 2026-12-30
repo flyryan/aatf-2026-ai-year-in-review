@@ -304,7 +304,7 @@ const tests={
       assert.deepEqual(lying,[],width+'x'+height)
     }
     // Where no story plays the button has another name, and the row still fits.
-    for(const [t,width,height] of [[40,320,568],[40,360,640],[40,390,844],[2170,320,568],[2170,360,640],[2170,375,667],[720,390,844]]){
+    for(const [t,width,height] of [[40,320,568],[40,360,640],[40,390,844],[2179.6,320,568],[2179.6,360,640],[2179.6,375,667],[720,390,844]]){
       await p.setViewportSize({width,height});await p.evaluate(t=>{location.hash='#t='+t},t);await p.still();await p.waitForTimeout(150)
       const row=await p.evaluate(()=>[...document.querySelectorAll('#play,#again,#elapsed,#info,#share')].map(e=>e.getBoundingClientRect()).map(b=>[Math.round(b.left),Math.round(b.right),Math.round(b.height)]))
       assert.ok(row.every(([a,b,h],i)=>a>=(i?row[i-1][1]-1:0)&&b<=width&&(i!==2||h<20)),width+' at '+t+' '+JSON.stringify(row))
@@ -582,7 +582,7 @@ const tests={
     for(const [width,height] of [[390,844],[320,568],[768,1024],[1024,1366]]){
       const p=last=await open('#t=1318',{viewport:{width,height},isMobile:true,hasTouch:true})
       await p.keyboard.press('k');await p.runs();await p.waitForTimeout(4200)
-      await p.evaluate(()=>{const r=document.querySelector('#position');r.value='2137.2';r.dispatchEvent(new Event('input'))});await p.waitForFunction(()=>document.querySelector('.beside.here'),null,{timeout:60000});await p.evaluate(()=>window.dispatchEvent(Object.assign(new Event('pointermove'),{pointerType:'mouse'})));await p.waitForTimeout(1000)
+      await p.evaluate(()=>{const r=document.querySelector('#position');r.value='2146.8';r.dispatchEvent(new Event('input'))});await p.waitForFunction(()=>document.querySelector('.beside.here'),null,{timeout:60000});await p.evaluate(()=>window.dispatchEvent(Object.assign(new Event('pointermove'),{pointerType:'mouse'})));await p.waitForTimeout(1000)
       const seen=await p.evaluate(()=>['#way button','.beside.here'].map(q=>{const e=document.querySelector(q),b=e.getBoundingClientRect(),hit=document.elementFromPoint(b.x+b.width/2,b.y+b.height/2);return [b.top,b.bottom,e.contains(hit)]}))
       if(process.env.SHOTS)await p.screenshot({path:process.env.SHOTS+'/beside-'+width+'.png'})
       assert.ok(seen.every(x=>x[2])&&(seen[0][1]<=seen[1][0]||seen[1][1]<=seen[0][0]),width+' '+JSON.stringify(seen))
@@ -643,8 +643,16 @@ const tests={
     const q=await open('#t=1512',{reducedMotion:'reduce'});await q.click('#draw');await q.waitForSelector('#drawing');await q.waitForTimeout(900)
     assert.equal(await q.locator('#drawing input').inputValue(),'1000');await q.keyboard.press('ArrowLeft');await q.waitForTimeout(100);assert.equal(await q.locator('#drawing input').inputValue(),'980')
     assert.deepEqual(q.errors,[]);await q.context().close()
+    // The last picture of the credits is one surface on the graphics card. Whoever asks is told so,
+    // at once, and it isn't prepared again for that.
+    const last=await open('#t='+(await p.evaluate(()=>+document.querySelector('#position').max)-6)),box=last.locator('#status')
+    await last.evaluate(()=>{window.again=0;addEventListener('backdropready',()=>window.again++,true)})
+    await last.waitForTimeout(600);await last.keyboard.press('d')
+    await last.waitForFunction(()=>document.querySelector('#status').textContent,null,{timeout:4000}).catch(()=>assert.fail('nobody says why nothing is drawn'))
+    assert.match(await box.textContent(),/painted in one go/);assert.equal(await last.evaluate(()=>window.again),0);assert.equal(await last.locator('#draw').isVisible(),false)
+    assert.deepEqual(last.errors,[]);await last.context().close()
     // Nothing lies on anything else, in any shape of the page.
-    for(const [width,height] of [[1280,800],[1376,970],[970,1322],[844,390],[390,844],[320,568]])for(const t of [1512,2137.2]){
+    for(const [width,height] of [[1280,800],[1376,970],[970,1322],[844,390],[390,844],[320,568]])for(const t of [1512,2146.8]){
       const r=await open('#t='+t,{viewport:{width,height},hasTouch:true});if(t>2000)await r.waitForSelector('.beside.here',{timeout:60000})
       const lying=await r.evaluate(()=>{const r=[...document.querySelectorAll('#draw,#bar button,#bar time,#modes button,#now,.beside.here,#position')].filter(e=>e.checkVisibility({visibilityProperty:true})).map(e=>[e.id||e.className,e.getBoundingClientRect()]),d=r.find(([id])=>id==='draw')?.[1];return !d?['no button']:r.filter(([id,b])=>id!=='draw'&&d.left<b.right-1&&b.left<d.right-1&&d.top<b.bottom-1&&b.top<d.bottom-1).map(([id])=>id).concat(d.left<0||d.right>innerWidth||d.height<43.5?['out']:[])})
       assert.deepEqual(lying,[],width+'x'+height+' at '+t)

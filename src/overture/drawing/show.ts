@@ -82,8 +82,10 @@ export async function show(host:Host):Promise<Drawing|Refusal|undefined>{
     let ms:number|undefined=takes(host),drew=false
     tape=record(root,()=>{drew=film.again()})
     if(!drew)return fail('fails')
-    if(working(tape)<4){
+    if(working(tape)<4&&!tape.sheets[tape.root]?.gl){
       // Some scenes keep a finished picture and only lay it down. In another size they draw it anew.
+      // The graphics card keeps none. The last picture of the credits is one surface there, and
+      // another size would only have it prepared again, each time somebody tries.
       const {width,height}=root
       ms=undefined
       film.again(width+2,height)
