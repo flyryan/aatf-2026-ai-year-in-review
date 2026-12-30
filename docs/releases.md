@@ -144,6 +144,8 @@ git fetch flyryan
 python3 tools/public-copy/make.py ../public-copy --from flyryan/main
 ```
 
+It also needs a private list of internal details to change in every commit. The list is in `.git/info/public-copy.txt` of the maintainer’s checkout, or wherever `--private` points, and the command stops without it.
+
 The command makes or updates the folder and reads every object in it for anything that must not be there. It pushes nothing and prints the command that would. In the copy, [a narrowed Montserrat](../tools/public-copy/stand-in/face.py) stands in for Gotham, so it installs, builds and passes its tests. If the script stops because words it expects are gone, change that line in [make.py](../tools/public-copy/make.py).
 
 ## If a release fails
