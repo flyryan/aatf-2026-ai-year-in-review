@@ -66,10 +66,10 @@ export const turn=(card:Card,t:number)=>({show:sat((t-card.from+.08)/.30),gone:s
   if(Math.abs(t-lasts.names)>.01)console.error('The cards do not fill the station')
 }
 // Sizes of type on the first three cards, in units of the picture, and the red
-// line's thickness in metres. The person's own card stays quiet: the name is a
-// little smaller than those of the two models.
+// line's thickness in metres, and how wide the company's mark is. The person's own
+// card stays quiet: the name is about half as large as those of the two models.
 export const sizes={
-  ryan:{wide:{name:68,role:17,title:20,red:.032},phone:{name:36,role:14.5,title:16.5,red:.023}},
+  ryan:{wide:{name:40,role:17,title:20,red:.022,logo:122},phone:{name:25,role:14.5,title:16.5,red:.017,logo:88}},
   model:{wide:{name:80,by:21,line:25},phone:{name:42,by:16,line:18}}
 }
 // Capitals of a maker's wordmark, in parts of `by`. In type they would be .73, and
@@ -134,15 +134,15 @@ export function* paintCard(card:Card,w:number,h:number,{badge,logo,makers:wordma
   let under:Painted['under'],mark:Painted|undefined
   if(card.id==='ryan'){
     const size=sizes.ryan[phone?'phone':'wide'],big=size.name*u,small=size.title*u,y=h*(phone?.255:.292)
-    const wide=put('Ryan Duff',mid,y,'900 Gotham',big,cream,'center',-.018)
+    const wide=put('Ryan Duff',mid,y,'700 Gotham',big,cream,'center',-.01)
     const words=phone?['Idea, choice of stories,','direction, final word']:[card.head!.role]
-    words.forEach((s,i)=>put(s,mid,y-big*1.18-(words.length-1-i)*size.role*u*1.5,'500 Jet',size.role*u,gold))
+    words.forEach((s,i)=>put(s,mid,y-big*.73-(phone?15:23)*u-(words.length-1-i)*size.role*u*1.5,'500 Jet',size.role*u,gold))
     under=[mid-wide*.5,mid+wide*.5,y+big*.30,size.red]
     const rows=phone?even(c,title,font('500 Work',small)):[title]
     let v=y+big*.30+(phone?35:39)*u
     for(const r of rows){put(r,mid,v,'500 Work',small,cream);v+=small*1.42}
     // The company's own mark, as it is, with air around it.
-    const across=wide*(phone?.50:.38),tall=across*190/935,m=document.createElement('canvas'),pad=2
+    const across=size.logo*u,tall=across*190/935,m=document.createElement('canvas'),pad=2
     m.width=Math.ceil(across)+2*pad;m.height=Math.ceil(tall)+2*pad
     const left=Math.round(mid-across/2)-pad,top=Math.round(v-small*1.42+tall*1.05+(phone?8:10)*u)
     m.getContext('2d')!.drawImage(logo,pad,pad,across,tall)
