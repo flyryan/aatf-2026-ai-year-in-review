@@ -8,6 +8,7 @@ import type {Art} from './stage.ts'
 import {hidden,shown} from './rollcall.ts'
 import {outside} from './locks.ts'
 import {seen} from './lineside.ts'
+import {cues as story} from './strait.ts'
 import {type Id,at,near,fade,slicing,end} from './timing.ts'
 
 export const paintings=['archive','hearing','universe','coast','cafe','study','torus',
@@ -15,7 +16,7 @@ export const paintings=['archive','hearing','universe','coast','cafe','study','t
 export {strips,spares,pages}
 // These stories came later and keep their art in a folder of their own. A name
 // added here is loaded, waited for and shipped like every other plate.
-export const late={oversight:['night-desk','wastebasket','researcher'],locks:['lock-pins','lock-front','lock-close','lock-old','lock-roof','lock-barrel','lock-rail'],vote:['chamber','chamber-light','quay','quay-light','bezel'],metr:['watchman','guard-desk','archway','paving','riser'],thousands:[],slowdown:['cab-night','cab-right','cab-middle','cab-left','cab-ember']} as const satisfies Record<string,readonly string[]>
+export const late={oversight:['night-desk','wastebasket','researcher'],locks:['lock-pins','lock-front','lock-close','lock-old','lock-roof','lock-barrel','lock-rail'],vote:['chamber','chamber-light','quay','quay-light','bezel'],metr:['watchman','guard-desk','archway','paving','riser'],thousands:[],slowdown:['cab-night','cab-right','cab-middle','cab-left','cab-ember','strait-desk','strait','strait-ink','strait-checker']} as const satisfies Record<string,readonly string[]>
 export const latest=Object.entries<readonly string[]>(late).flatMap(([id,names])=>names.map(n=>'december/'+id+'/'+n))
 export const listens=['Music.flac','Places.flac'] as const
 // Claude's film borrows Skunky from the opening and his resting paw from
@@ -121,7 +122,10 @@ export function unpack(a:Art){
     // What stands by the track is there only while we come towards it.
     [at.slowdown+seen.glass[0],at.slowdown+seen.glass[1],a.torus],
     [at.slowdown+seen.gate[0],at.slowdown+seen.gate[1],a['lock-old'],a['lock-pins']],
-    [at.slowdown-.2,end+12,...late.slowdown.map(n=>a[n])]
+    // The desk goes when the strait is there, and the strait when the train is back.
+    [at.slowdown+story.fills-.2,at.slowdown+story.sinks[1]+.3,a['strait-desk'],a['strait-ink']],
+    [at.slowdown+story.sinks[0],at.slowdown+story.back,a.strait,a['strait-checker']],
+    [at.slowdown-.2,end+12,...late.slowdown.filter(n=>n.startsWith('cab')).map(n=>a[n])]
   ])
   return (t:number)=>{
     if(t<at.qwen||t>=at.planet+fade.planet)discard()

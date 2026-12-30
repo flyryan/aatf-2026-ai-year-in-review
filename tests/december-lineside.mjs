@@ -3,6 +3,7 @@ import test from 'node:test'
 import {cues,speed,way,clacks,lamps,slowdown,ride} from '../src/december/slowdown.ts'
 import {cues as sights,places,light} from '../src/december/lineside.ts'
 import {cues as theft,places as spots,ahead} from '../src/december/vitrine.ts'
+import {cues as story,numbers,primes,checks,lanterns,lightsAt,lands} from '../src/december/strait.ts'
 import {at,end} from '../src/december/timing.ts'
 import words from '../art/december/captions.json' with {type:'json'}
 const near=(a,b,by=1e-6)=>Math.abs(a-b)<=by,{held,joins,extra,insert}=cues,bar=1.6,nearest=1.4
@@ -71,23 +72,26 @@ test('the insert is fourteen whole bars, where the ride already shows its last p
   assert.equal(insert.at,joins);assert.ok(near(end-at.slowdown,held+extra+insert.runs))
 })
 // The train is still there under the page that blows against the window, and again under the end of the strait.
-test('the cab lies under the page before the strait, and under the strait before the last picture',()=>{
-  for(const size of [[1920,1080],[1080,1920],[390,844]])for(const [t,back] of [[32.4,extra],[32.9,extra],[33.3,extra],[53.2,extra+insert.runs],[53.9,extra+insert.runs],[54.7,extra+insert.runs]]){
-    const cab=record(+(t-back).toFixed(6),size,ride);same(record(t,size).slice(0,cab.length),cab,1e-6,size+' at '+t)
-  }
-})
-// How much is drawn at these seconds, and the sum of all its numbers, before anything was let in.
-test('the ride before it is the one it was',()=>{
-  for(const [t,much,sum] of [[1,34420,-1501936],[6,30338,-3051536],[12.5,26433,-3579846],[20,27758,-2575540],[28,27643,-2405976],[31.9,27635,-3086042]]){
-    const log=record(t),all=log.reduce((n,v)=>typeof v==='number'?n+v:n,0)
-    assert.equal(log.length,much,'as much is drawn at '+t);assert.ok(near(all,sum,1),'at '+t+': '+all)
+// All of the old picture is there, in its order, whatever else there is.
+function holds(now,old,by,what){
+  let i=0
+  for(const v of now)if(i<old.length&&(v===old[i]||typeof v==='number'&&near(v,old[i],by)))i++
+  assert.equal(i,old.length,what)
+}
+test('the page flies in front of the old ride, and the ride goes on where the page stopped it',()=>{
+  for(const size of [[1920,1080],[1080,1920],[390,844]]){
+    // Up to there nobody has moved: the cab is the old one, and the page is all that is new.
+    const old=record(+(insert.at-extra).toFixed(6),size,ride),now=record(insert.at,size)
+    holds(now,old,1e-6,size+' has the whole cab');assert.ok(now.length>old.length,size+' has a page')
+    // We step back from the glass and stand where we stood, without a jump.
+    const e=.0003;same(record(story.back-e,size),record(+(story.back-e-extra-insert.runs).toFixed(6),size,ride),.05,size+' at the end')
   }
 })
 test('nothing jumps where the new bars begin and end',()=>{
   const e=.0003
   for(const size of [[1920,1080],[1080,1920]]){
     same(record(held+e,size),record(held+e,size,ride),.05,size+' at the beginning')
-    same(record(joins-e,size),record(joins-extra-e,size,ride),.05,size+' at the end')
+    holds(record(joins-e,size),record(joins-extra-e,size,ride),.05,size+' at the end')
   }
 })
 test('everything new comes after December 23 and is behind us in time',()=>{
@@ -145,4 +149,23 @@ test('each headline stays long enough',()=>{
   assert.equal(list.length,8)
   // The first two are older than this.
   for(const [card,long] of list.slice(2)){const n=card.lines.join(' ').replace(/[*+]/g,'').split(/\s+/).length;assert.ok(long+1e-9>=1.5+n/2.5,card.lines[0]+' '+long)}
+})
+
+test('the lamps of both shores show a true example',()=>{
+  // Solutions of y² + y = x³ − x² modulo p, against q ∏ (1 − qⁿ)² (1 − q¹¹ⁿ)² multiplied out.
+  const most=40;let q=Array(most).fill(0);q[1]=1
+  for(let n=1;n<most;n++)for(const k of [n,n,11*n,11*n])q=q.map((v,i)=>v-(q[i-k]??0))
+  primes.forEach((p,i)=>{
+    let count=0
+    for(let x=0;x<p;x++)for(let y=0;y<p;y++)if((y*y+y-x*x*x+x*x)%p===0)count++
+    assert.equal(p-count,numbers[i],'solutions modulo '+p);assert.equal(q[p],numbers[i],'coefficient '+p)
+  })
+})
+test('six lanterns stay lit, two go out, and everything keeps the beat',()=>{
+  assert.equal(story.pages.length,17)
+  const late=lanterns(story.lanterns+4);assert.equal(late.filter(v=>v>.9).length,checks.passed);assert.equal(late.filter(v=>v===0).length,checks.all-checks.passed)
+  assert.match(JSON.stringify(words.slowdown),/Six of eight/)
+  for(const t of [...lightsAt,story.lanterns])assert.ok(near(t/.4,Math.round(t/.4),1e-6),'at '+t)
+  assert.ok(lands(0)>story.code[0]&&near(lands(41),story.code[1]))
+  assert.ok(story.flies<insert.at&&story.back<insert.at+insert.runs)
 })

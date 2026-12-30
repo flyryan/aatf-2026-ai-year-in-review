@@ -1,0 +1,27 @@
+{
+  "provider": "OpenRouter",
+  "model": "google/gemini-nano-banana-3",
+  "use_case": "film_story",
+  "masters": [
+    {
+      "id": "desk",
+      "sha256": "50be49a5530ad1b7c23c7f1bb46167e2f3fb78753f9bee3f5ef8eef0994205ba",
+      "prompt": "USE: a painted background plate for a 2D animated feature film. Hand-painted gouache with soft dark ink outlines on the props, the same painter as the reference.\n\nVIEW: straight down from the ceiling, a true top view with no perspective tilt, 16:9.\n\nSCENE: the study of a mathematician at night in January 1967. A large walnut desk fills the left and middle of the picture and ends in a straight vertical front edge at 80% of the width. To the right of that edge one sees the dark floor boards and a worn rug far below, and on them, close to the desk, a round woven waste basket seen from directly above, empty, its dark round opening clearly visible, center at 90% of the width and 62% of the height.\n\nON THE DESK: at the top edge a green glass banker's lamp seen from above, throwing a warm round pool of light on the middle of the desk. Beside it an ink bottle with its cap off, a black fountain pen lying diagonally at the right near the desk's edge, a cup of coffee on a saucer at the top left, a slide rule at the left edge. The middle of the desk, from 30% to 74% of the width and from 22% to 96% of the height, is EMPTY bare wood in the lamp's light.\n\nCOLORS: warm amber light in the middle, deep blue-brown shadow toward the corners.\n\nNO paper, no books, no writing, no letters, no numbers, no text, no people, no hands, no animals, no watermark, no border, no computer."
+    },
+    {
+      "id": "strait",
+      "sha256": "4eda938dfd7414281ed654be231811466c32a80a6be6397df3403f454aad72c0",
+      "prompt": "USE: a painted background plate for a 2D animated feature film. Hand-painted gouache with soft dark ink outlines on the solid things, the same painter as the reference. A real place at night, deep space, physically right perspective.\n\nSCENE: we stand on a snowy stone quay and look straight out over a wide, calm, dark strait to the far shore. Strictly symmetrical one-point view, camera level, vanishing point exactly in the middle of the picture's width.\n\nLAYOUT, 16:9:\n- Horizon, where the water meets the far shore, at 44% of the height from the top.\n- Far shore: a low, long band of land across the whole width, 44% down, with snowy hills and a small sleeping old town of domes and gables in the middle, all dark silhouettes in blue with snow on the roofs. Not one light is on.\n- Sky: deep night blue #0a1430 at the top to #27406b near the horizon, small stars, one faint band of the milky way, thin clouds low above the hills.\n- Water: from the far shore down to 86% of the height. Calm, dark blue #10203f, soft long horizontal ripples, a pale reflection of the sky just below the far shore.\n- Near shore: the lowest 14% of the picture is the flat snowy top of a stone quay with a dark granite edge toward the water, running straight and level across the whole width. Snow untouched, no footprints.\n\nNOTHING ELSE: no bridge, no boats, no lamps, no posts, no lit windows, no moon, no people, no animals, no text, no letters, no watermark, no border."
+    },
+    {
+      "id": "ink",
+      "sha256": "980d82c1fa1aaec46e15c161e5fdb0e153e1fb09740b4c1c20442e412d6a5ced",
+      "prompt": "USE: a small pen drawing on letter paper for an animated film. It has to lie exactly over the reference painting.\n\nREDRAW the reference as a quick, confident fountain pen sketch: dark blue-black ink #1d2440 lines on plain cream writing paper #f2e8d0. Same composition to the pixel: the horizon, the outline of the hills, every roof, the dome and the church spire of the town, the edge of the stone quay with its joints, the clouds and a few stars stay at exactly the same places and sizes as in the reference.\n\nSTYLE: single pen lines of slightly varying weight, sparse hatching under the roofs and on the quay, a few long loose lines for the ripples of the water. Most of the paper stays empty. No gray wash, no shading, no color, no dark sky.\n\nNo text, no letters, no numbers, no signature, no border, no frame, no paper edge, no shadows, no pen, no hand."
+    },
+    {
+      "id": "checker",
+      "sha256": "0f0d23fc1d5f83ece34f53e1734a672bb5ece1bf77a66bf20aebdaa83a1d3c1a",
+      "prompt": "USE: a cut-out character for a 2D animated feature film, painted in the reference's style: gouache with soft dark ink outlines.\n\nSUBJECT: one adult seen exactly from behind, walking away from us, upright. A long dark navy winter overcoat that reaches down to the ankles, a thick scarf, a plain wool cap, dark boots just visible under the hem. The left arm hangs down. The right arm is held a little out to the side, bent, the gloved fist closed at the height of the hip as if around the ring of a lantern, but the hand holds NOTHING. Cold blue moonlight from above, and a warm amber rim of light along the right side of the coat.\n\nFRAMING: full figure from cap to boots, centered, about 88% of the picture's height, portrait picture.\n\nBACKGROUND: perfectly flat, uniform pure green #00ff00, no shadow on it, no ground, no gradient.\n\nNo face, no lantern, no bag, no hat brim, no text, no logo, no watermark, no other people, no animals."
+    }
+  ]
+}
