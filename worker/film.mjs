@@ -65,7 +65,13 @@ async function lasting(request,bucket,file,ctx){
     !request.headers.has('if-none-match')
   if(cacheable){
     const hit=await caches.default.match(url.href)
-    if(hit)return hit
+    if(hit){
+      if(!listed.has(file.name))return hit
+      // A cover kept before the film was opened to search engines still says noindex.
+      const open=new Response(hit.body,hit)
+      open.headers.delete('X-Robots-Tag')
+      return open
+    }
   }
   const response=await read(request,bucket,file,null,false)
   if(cacheable&&response.status===200)ctx.waitUntil(caches.default.put(url.href,response.clone()))

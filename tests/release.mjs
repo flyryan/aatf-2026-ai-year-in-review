@@ -168,6 +168,20 @@ test('Search engines may list the film and its cover, but none of the files behi
   for(const path of ['/licenses.txt',at('5','august/wave.avif'),at('6','assets/december-A1.js')])assert.match(await said(path),/^noindex/,path)
 })
 
+test('A cover that the edge has kept since before loses its noindex too, and no other file does',async()=>{
+  const at=(n,name)=>'https://2026.aatf.ai/film/'+n.repeat(64)+'/'+name,old=globalThis.caches
+  const said={'X-Robots-Tag':'noindex, nofollow, noarchive, noimageindex','Cache-Control':'public, max-age=31536000, immutable, no-transform',ETag:'"x"'}
+  globalThis.caches={default:{match:async url=>new Response('kept '+url,{headers:said}),put(){throw Error('It was there already')}}}
+  const bucket={get(){throw Error('No need to read it')},head(){throw Error('No need to read it')}}
+  try{
+    for(const [url,open] of [[at('2','cover.jpg'),true],[at('4','robots.txt'),true],[at('3','licenses.txt')],[at('7','index-br.txt')],[at('5','august/wave.avif')],[at('6','assets/december-A1.js')],[at('8','brand/cover.jpg')]]){
+      const reply=await film.fetch(new Request(url),{RELEASES:bucket},{waitUntil(){}}),{'x-robots-tag':robots,...rest}=Object.fromEntries(reply.headers)
+      assert.equal(robots,open?undefined:said['X-Robots-Tag'],url)
+      assert.deepEqual([reply.status,rest['cache-control'],rest.etag,await reply.text()],[200,said['Cache-Control'],'"x"','kept '+url])
+    }
+  }finally{globalThis.caches=old}
+})
+
 test('Both the staged page and the homepage prohibit edge injection and keep the CSP',async()=>{
   const entry='/film/'+'f'.repeat(64)+'/index.html'
   const bucket={get:async()=>({body:'test',size:4,httpEtag:'"page"',customMetadata:{entry,commit:job.commit}})}
