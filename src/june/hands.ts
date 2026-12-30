@@ -51,7 +51,7 @@ const rest=(side:Side)=>onCloth({x:300,y:603},grips[side].across,grips[side].alo
 // painted pose, over the table (`ground`) and with the lift of the hand. The heel
 // leaves the cloth first and the fingertips last. They hang a little while they
 // are in the air, touch down again, and the heel settles after them.
-export function poseAt(side:Side,t:number,s:Cloth){
+export function poseAt(side:Side,t:number,s:Cloth,shape=1){
   const grip=gripAt(side,t),{lift:p}=grip
   // The left hand pulls the finished piece out. The right one lets go of it and
   // goes back to her lap.
@@ -62,8 +62,8 @@ export function poseAt(side:Side,t:number,s:Cloth){
   const up=(from:number,full:number,down:number,flat:number)=>Math.max(windowed(p,from,full,down,flat),1-held)
   const heel=21*up(0,.31,.6,1),middle=23*up(.07,.38,.6,.95),tip=11*up(.21,.45,.59,.85)
   const back=lag(t)*(p?1-windowed(p,0,.21,.79,1):1),curl=8*up(.18,.45,.6,.86)
-  // An upright picture sees far down her sleeves.
-  const reach=side==='right'?[100,140]:[-24,36]
+  // An upright picture sees far down her sleeves, and the narrowest phones farther still.
+  const far=ease(.45,.41,shape),reach=side==='right'?[100+80*far,140+150*far]:[-24-45*far,36+110*far]
   const press=2.4*grip.smooth*(1-ease(76.22,76.5,t))
   const r=arms[side].turn*Math.PI/180
   // From the fingertip towards the knuckles.
@@ -113,9 +113,9 @@ function arm(c:C,im:HTMLImageElement,side:Side,pose:Pose,shade=0){
     c.restore()
   }
 }
-export function hands(c:C,t:number,s:Cloth,a:JuneArt){
+export function hands(c:C,t:number,s:Cloth,a:JuneArt,shape:number){
   for(const side of sides){
-    const pose=poseAt(side,t,s),high=pose.lift[1]/23
+    const pose=poseAt(side,t,s,shape),high=pose.lift[1]/23
     // The dark line under the hand goes as soon as it leaves the cloth. The wide
     // shadow stays, moves away and pales.
     for(const [far,dark] of [[2.1,.3-.08*high],[.62,.34*(1-.8*high)]]){
