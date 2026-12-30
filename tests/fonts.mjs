@@ -61,3 +61,16 @@ test('no scene draws a letter that the film’s own fonts lack',()=>{
   assert.deepEqual(missing('≈ π ő'),[])
   assert.deepEqual(missing('⊕ GPT‑6'),['⊕','‑'])
 })
+
+// Georgia is on no Android phone. The film's own typewriter face stood in for it there, on every newspaper.
+test('where a device has no Georgia, its own book face stands in',async()=>{
+  const {type,beside}=await import('../src/overture/paint.ts'),{label}=await import('../src/november/workshop/stage.ts')
+  const fonts=[],c={globalAlpha:1,save(){},restore(){},fillText(){},measureText:()=>({width:0}),set font(f){fonts.push(f)}}
+  type(c,'AI News Daily',0,0,54,'#000','bold Georgia');label(c,'Paris Call',0,0,29,'#000','bold Georgia');type(c,'AATF',0,0,20,'#000','700 Gotham')
+  assert.deepEqual(fonts,['bold 54px Georgia,serif,Jet','bold 29px Georgia,serif,Jet','700 20px Gotham,Jet,sans-serif'])
+  assert.equal(beside('italic Georgia'),',serif,Jet')
+  // Nobody asks for it past those two without naming what follows it.
+  for(const f of readdirSync('src',{recursive:true}).filter(f=>f.endsWith('.ts')&&!f.endsWith('faces.ts')))
+    for(const line of readFileSync('src/'+f,'utf8').split('\n'))
+      if(/\.font=.*px[^']*Georgia/.test(line))assert.match(line,/Georgia,\s*["\w ,]*serif/,f)
+})
