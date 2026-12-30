@@ -374,23 +374,29 @@ function night(c:C,s:Set,t:number,p:Place){
 // The whole picture between the page that covers it and the snow that takes it back.
 export function strait(s:Set){
   const {c,w,h,t,a}=s,p=place(w,h),[from,to]=cues.sinks
-  if(t>=to+.25){night(c,s,t,p);return}
+  if(t>=to+.2){night(c,s,t,p);return}
   if(t<from){desk(c,s,t);return}
   const q=sinking(s,t,p)
-  c.save();c.translate(q.fx,q.fy);c.scale(q.z,q.z);c.translate(-q.fx,-q.fy)
-  desk(c,s,t);c.restore()
   // The night runs out of the ink like water, from the far shore to the edges.
   const spreads=ease(from+.45,to+.1,t)
   const X=(x:number)=>q.fx+(x-q.fx)*q.z,Y=(y:number)=>q.fy+(y-q.fy)*q.z,W=q.A*q.z,H=W*9/16,L=X(q.ax),T=Y(q.ay)
-  if(spreads>0){
-    // It never reaches an edge of the painting that is still in the picture.
-    const room=(gap:number,past:number)=>gap+40*Math.max(0,past)
-    const g=layer(w,h),R=Math.min(Math.hypot(w,h)*1.25*spreads**1.5+1,room(W/2,-L),room(W/2,L+W-w),room(H*.503/.8,-T),room(H*.497/.8,T+H-h))
-    if(t<to){g.drawImage(source(a.strait),L,T,W,H)}else night(g,s,t,p)
+  // It never reaches an edge of the painting that is still in the picture.
+  const room=(gap:number,past:number)=>gap+40*Math.max(0,past)
+  const R=Math.min(Math.hypot(w,h)*3.6*spreads**2.4+1,room(W/2,-L),room(W/2,L+W-w),room(H*.503/.8,-T),room(H*.497/.8,T+H-h))
+  // A third of the way out it is all night. When the corners are, nothing else has to be drawn.
+  const mx=L+W/2,my=T+H*.503,all=[0,w].every(x=>[0,h].every(y=>Math.hypot(x-mx,(y-my)/.8)<R/3))
+  const paint=(g:CanvasRenderingContext2D)=>{if(t<to)g.drawImage(source(a.strait),L,T,W,H);else night(g,s,t,p)}
+  if(all)paint(c)
+  else{
+    c.save();c.translate(q.fx,q.fy);c.scale(q.z,q.z);c.translate(-q.fx,-q.fy)
+    desk(c,s,t);c.restore()
+  }
+  if(spreads>0&&!all){
+    const g=layer(w,h);paint(g)
     g.globalCompositeOperation='destination-in'
-    g.translate(L+W/2,T+H*.503);g.scale(R,R*.8)
+    g.translate(mx,my);g.scale(R,R*.8)
     const soft=g.createRadialGradient(0,0,0,0,0,1);[1,1,.7,0].forEach((k,i)=>soft.addColorStop(i/3,`rgba(0,0,0,${k})`))
-    g.fillStyle=soft;g.fillRect(-1e4,-1e4,2e4,2e4);g.setTransform(1,0,0,1,0,0)
+    g.fillStyle=soft;g.fillRect(-mx/R,-my/R/.8,w/R,h/R/.8);g.setTransform(1,0,0,1,0,0)
     g.globalCompositeOperation='source-over'
     c.drawImage(g.canvas,0,0)
   }
