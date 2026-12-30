@@ -8,7 +8,10 @@ export const seen=(alpha:number)=>alpha>0&&alpha<least?0:alpha
 export const legible=.001
 
 type Writer=(...args:unknown[])=>void
-export function faintless(kinds:{prototype:object}[]=[CanvasRenderingContext2D,...typeof OffscreenCanvasRenderingContext2D==='undefined'?[]:[OffscreenCanvasRenderingContext2D]]){
+// A test, and an older Safari, may not have both kinds of canvas.
+const canvases=()=>[typeof CanvasRenderingContext2D!=='undefined'&&CanvasRenderingContext2D,
+  typeof OffscreenCanvasRenderingContext2D!=='undefined'&&OffscreenCanvasRenderingContext2D].filter(kind=>!!kind)
+export function faintless(kinds:{prototype:object}[]=canvases()){
   for(const {prototype} of kinds){
     const own=Object.getOwnPropertyDescriptor(prototype,'globalAlpha')
     if(!own?.set||!own.configurable)continue
