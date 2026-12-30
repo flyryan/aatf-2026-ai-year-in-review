@@ -35,4 +35,8 @@ export const cue={
 // How many metres of the river's line are still to go for its tail. From far in front it
 // comes quickly, and seen from here always at much the same pace.
 export const homeward=(t:number)=>{const left=Math.max(0,cue.homeEnd-t);return left*(3.8+10*left)}
+// How much of the city is there, 0 to 1. Its sky, its houses and their windows come out of the
+// dark of the hall together, while the hall's floor still covers nearly all of their image. All
+// three have to be done in the same picture (`arrival` takes .999 for all of it).
+export const comes=(t:number)=>{const k=smooth(-1.6,-.5,t);return k<.999?k:1}
 export {sat,smooth}

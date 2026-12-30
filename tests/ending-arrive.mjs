@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {Texture,NoBlending,CustomBlending} from 'three'
+import {Texture,NoBlending,CustomBlending,NormalBlending,DoubleSide} from 'three'
 import {pane} from '../src/ending/world/pane.ts'
 import {arrival} from '../src/ending/world/arrive.ts'
 import {opened,filled} from '../src/ending/pool/whirl.ts'
@@ -76,22 +76,41 @@ test('the prints in the pool come and go in steps',()=>{
   const s=readFileSync(new URL('../src/ending/pool/index.ts',import.meta.url),'utf8')
   assert.match(s,/fades:true/);assert.match(s,/share=smooth\(0,\.25,e\)\*stays/);assert.match(s,/show:share\}/);assert.doesNotMatch(s,/show:show\?1:0/)
 })
-// 37:22 of the film: the dark houses of the year stood in the hall at once, before its windows.
-test('the houses of the year come little by little, with their depth',async()=>{
-  const {Town}=await import('../src/ending/year/town.ts'),{build}=await import('../src/ending/year/city.ts')
-  const town=new Town(build(),{}),[image,houses]=town.meshes,there=houses.material.uniforms.there
+// 37:22 of the film: the dark houses of the year stood in the hall at once, before its windows. On a
+// phone their unlit windows and the sky behind them still did, above the fireworks.
+test('the city of the year comes little by little, with its depth',async()=>{
+  const {Town}=await import('../src/ending/year/town.ts'),{Windows}=await import('../src/ending/year/windows.ts'),{build}=await import('../src/ending/year/city.ts')
+  const city=build(),town=new Town(city,{}),windows=new Windows(city,{}),[image,houses,sky]=town.meshes,[paneImage,,panes]=windows.meshes
+  const there=m=>m.material.uniforms.there.value,all=[image,houses,sky,paneImage,panes],set=t=>{town.set(t);windows.set(t)}
+  const right=(t,much)=>{
+    for(const m of all){
+      assert.ok(Math.abs(there(m)-much)<1e-9,'one is ahead at '+t);assert.equal(there(m),there(houses))
+      assert.match(m.material.fragmentShader,/uniform float there;/);assert.match(m.material.fragmentShader,/,there\);\s*}$/)
+    }
+    const done=there(houses)===1
+    both(houses,town.twin,there(houses),'houses')
+    // Panes leave the depth to their houses, are drawn over them, and both before every light.
+    assert.equal(panes.material.depthWrite,done);assert.ok(panes.renderOrder>town.twin.renderOrder&&town.twin.renderOrder>houses.renderOrder)
+    assert.equal(houses.renderOrder,done?9:-80);assert.equal(panes.renderOrder,done?10:-79)
+    for(const m of [houses,panes])assert.equal(m.material.transparent,!done)
+    // What lies behind keeps its place among the solid things, and is blended there.
+    for(const m of [image,sky,paneImage]){assert.equal(m.material.transparent,false);assert.equal(m.material.blending,done?NormalBlending:CustomBlending)}
+    for(const m of [image,paneImage])assert.equal(m.material.depthWrite,done)
+    assert.equal(sky.material.depthWrite,false)
+  }
+  // Nothing of this makes three.js build a shader anew while the film plays.
+  const versions=()=>[...all,town.twin].map(m=>m.material.version).join(),before=versions()
   let old=0
   for(let t=-1.6;t<=0;t+=1/60){
-    town.set(t);const much=there.value
+    set(t);const much=there(houses)
     if(t===-1.6)assert.equal(much,0)
-    assert.ok(much>=old&&much-old<.03,'a step at '+t);old=much
-    both(houses,town.twin,much,'houses');assert.equal(houses.material.transparent,much<1)
-    assert.equal(image.material.uniforms.there.value,1);assert.equal(image.material.transparent,false)
+    assert.ok(much>=old&&much-old<.03,'a step at '+t);old=much;right(t,much)
   }
   assert.equal(old,1)
   // Backwards, or after a jump, it is the same.
-  for(const [t,much] of [[-.3,1],[-1.05,.5],[-1.6,0],[3,1],[-1.05,.5]]){town.set(t);assert.ok(Math.abs(there.value-much)<1e-9);both(houses,town.twin,there.value,'houses');assert.equal(houses.material.transparent,much<1)}
+  for(const [t,much] of [[-.3,1],[-1.05,.5],[-1.6,0],[3,1],[-1.05,.5]]){set(t);right(t,much)}
+  assert.equal(versions(),before);for(const m of [houses,panes])assert.ok(m.material.side!==DoubleSide||m.material.forceSinglePass)
   for(const k of ['polygonOffset','polygonOffsetFactor','polygonOffsetUnits'])assert.equal(town.twin.material[k],houses.material[k],k)
   assert.equal(town.twin.layers.mask,houses.layers.mask)
-  town.dispose()
+  town.dispose();windows.dispose()
 })

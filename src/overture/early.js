@@ -31,6 +31,7 @@
   // script that is only slow changes nothing here. The words are the player's own (player.ts).
   const script=document.querySelector('script[type="module"]')
   const lost=()=>{
+    document.body.classList.add('lost')
     button.querySelector('.invitation').textContent='Reload film'
     button.disabled=false
     button.onclick=()=>location.reload()

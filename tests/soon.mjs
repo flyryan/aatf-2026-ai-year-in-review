@@ -194,13 +194,13 @@ test('An early press wakes the sound at once and leaves the button loading',()=>
 // The hosted page while the film's script is on its way.
 function waiting(hash='',{calm=false,stuck=false}={}){
   const words={firstChild:{data:'Loading film'},textContent:'Loading film'},status={textContent:''},script={src:'https://2026.aatf.ai/film/1/assets/december-A1.js'}
-  const button={disabled:true,dataset:{},querySelector:()=>words},sound={play:async()=>{},pause(){}},heard=new Set(),reloads=[]
+  const marks=new Set(),button={disabled:true,dataset:{},querySelector:()=>words},sound={play:async()=>{},pause(){}},heard=new Set(),reloads=[]
   const page={URLSearchParams,window:{addEventListener:(name,f)=>{assert.equal(name,'error');heard.add(f)},removeEventListener:(name,f)=>heard.delete(f)},location:{hash,pathname:'/',search:'',reload:()=>reloads.push(1)},addresses:[],matchMedia:()=>({matches:calm}),
     history:{state:{film:true},replaceState(state,_,to){if(stuck)throw Error('Too often');page.addresses.push([state,to])}},
-    document:{getElementById:id=>({start:button,soundtrack:sound,status,position:{max:'2349.6'}})[id],querySelector:s=>s==='script[type="module"]'?script:null}}
+    document:{body:{classList:marks},getElementById:id=>({start:button,soundtrack:sound,status,position:{max:'2349.6'}})[id],querySelector:s=>s==='script[type="module"]'?script:null}}
   runInNewContext(readFileSync('src/overture/early.js','utf8'),page)
   const mistake=name=>runInNewContext('new '+name+'("no")',page)
-  return {words,status,script,button,heard,reloads,addresses:page.addresses,error:(filename,name='SyntaxError')=>{for(const f of [...heard])f({filename,error:mistake(name)})}}
+  return {words,status,script,button,marks,heard,reloads,addresses:page.addresses,error:(filename,name='SyntaxError')=>{for(const f of [...heard])f({filename,error:mistake(name)})}}
 }
 
 test('The link to #play presses Play by itself, once: the address has forgotten it before anything else',()=>{
@@ -227,16 +227,26 @@ test('A film’s script that never comes, or that the browser can’t read, leav
     fail(p)
     assert.equal(p.words.textContent,'Reload film');assert.equal(p.button.disabled,false)
     assert.equal(p.status.textContent,'The film couldn’t load. Try reloading the page.')
+    assert.deepEqual([...p.marks],['lost'])
     assert.deepEqual(p.reloads,[]);p.button.onclick();assert.deepEqual(p.reloads,[1])
   }
   // The player says the same when the film can't start.
   const player=readFileSync('src/overture/player.ts','utf8')
   for(const words of ['Reload film','The film couldn’t load. Try reloading the page.'])assert.ok(player.includes("'"+words+"'"))
+  // Its settings have no pictures then: the page puts them away, by the same mark from both.
+  assert.ok(player.includes("document.body.classList.add('lost')"))
+})
+
+test('Without the film nothing stands on the cover that needs it',()=>{
+  const css=readFileSync('src/overture/opening.css','utf8')
+  assert.match(css,/\n\.lost #modes\{visibility:hidden\}\n@media\(scripting:none\)\{#modes,#start\{visibility:hidden\}\}\n/)
+  // The server allows no style in the page itself.
+  assert.match(readFileSync('worker/film.mjs','utf8'),/default-src 'self'/);assert.doesNotMatch(readFileSync('december.html','utf8'),/<style/)
 })
 
 test('A film’s script that is only slow, and mistakes elsewhere, change nothing on the page',()=>{
   const p=waiting(),press=p.button.onclick
-  const same=()=>{assert.equal(p.button.onclick,press);assert.equal(p.words.textContent,'Loading film');assert.equal(p.status.textContent,'')}
+  const same=()=>{assert.equal(p.button.onclick,press);assert.equal(p.words.textContent,'Loading film');assert.equal(p.status.textContent,'');assert.equal(p.marks.size,0)}
   // Another script, and a mistake while the film's own runs.
   p.error('https://2026.aatf.ai/film/2/assets/controls-B2.js');p.error('');p.error(p.script.src,'TypeError');same()
   // It has come at last. From then on nobody listens any more.

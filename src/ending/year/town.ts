@@ -1,9 +1,9 @@
 import {InstancedBufferAttribute,InstancedBufferGeometry,BoxGeometry,Mesh,PlaneGeometry,ShaderMaterial,type IUniform} from 'three'
 import {noise} from '../world/glsl.ts'
-import {arrival} from '../world/arrive.ts'
+import {arrival,behind} from '../world/arrive.ts'
 import type {City,House} from './city.ts'
 import {centre} from './city.ts'
-import {cue,smooth} from './time.ts'
+import {comes,cue} from './time.ts'
 import {nightSky} from './sky.ts'
 
 // The houses behind the windows: dark glass and iron. They show themselves
@@ -95,21 +95,23 @@ export class Town{
       const mesh=new Mesh(g,m);mesh.frustumCulled=false;mesh.layers.set(1);mesh.renderOrder=flip<0?-61:9
       this.meshes.push(mesh);this.materials.push(m)
       if(flip>0){
-        this.solid=arrival(mesh,'there','uniform float there;varying vec3 w;','if(w.y<0.)discard;')
+        // Meanwhile they are drawn right after the floor, or they would cover the sparks before them.
+        this.solid=arrival(mesh,'there','uniform float there;varying vec3 w;','if(w.y<0.)discard;',-80)
         const {twin}=this.solid;twin.layers.set(1);Object.assign(twin.material,{polygonOffset:true,polygonOffsetFactor:1.5,polygonOffsetUnits:12})
       }
     }
-    const sky=new ShaderMaterial({uniforms:{},depthWrite:false,depthTest:false,
+    const sky=new ShaderMaterial({uniforms:{there:{value:1}},depthWrite:false,depthTest:false,
       vertexShader:`varying vec3 ray;void main(){vec4 q=inverse(projectionMatrix*viewMatrix)*vec4(position.xy*2.,1.,1.);ray=q.xyz/q.w-cameraPosition;gl_Position=vec4(position.xy*2.,.9999,1.);}`,
-      fragmentShader:`varying vec3 ray;${nightSky}void main(){gl_FragColor=vec4(behind1(normalize(ray)),1.);}`})
+      fragmentShader:`uniform float there;varying vec3 ray;${nightSky}void main(){gl_FragColor=vec4(behind1(normalize(ray)),there);}`})
     const back=new Mesh(new PlaneGeometry(),sky);back.frustumCulled=false;back.layers.set(1);back.renderOrder=-80
     this.meshes.push(back);this.materials.push(sky)
   }
   set(t:number){
     for(const m of this.meshes.slice(0,2))m.visible=t<cue.pull+1.8
-    // They come out of the dark of the hall while its floor still covers their image below.
-    const there=smooth(-1.6,-.5,t),m=this.materials[1]
+    const there=comes(t),[image,m,sky]=this.materials
     m.uniforms.there.value=there;m.transparent=there<1;this.solid.set(there)
+    // A strip of their image shows beyond the far edge of the floor.
+    behind(image,there);behind(sky,there,false)
   }
   dispose(){this.solid.dispose();this.geometry.dispose();(this.meshes[2].geometry).dispose();for(const m of this.materials)m.dispose()}
 }
