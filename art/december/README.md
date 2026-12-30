@@ -40,7 +40,7 @@ The chapter alone starts at 26:12 on the full film’s clock, including the 32-s
 
 ## Rebuilding the sound
 
-First print [Astra’s stereo master](../astra/README.md) and the November mix. The December mixer reads `working/december/astra/audio/Concert.wav`, `working/november/review.wav` and `working/november/audio/December-Pickup.wav`. It shares the players and hall from Astra. It needs FFmpeg 9.0, because the web soundtrack keeps November’s AAC packets and 9.1 encodes differently. [mix.py](../../tools/december-audio/mix.py) stops with any other version. The [recording list](foley/README.md) covers the additional effects.
+First print [Astra’s stereo master](../astra/README.md) and the November mix. The December mixer reads `working/december/astra/audio/Concert.wav`, `working/november/review.wav` and `working/november/audio/December-Pickup.wav`. It shares the players and hall from Astra. It needs FFmpeg 9.0, because the web soundtrack keeps November’s AAC packets and 9.1 encodes differently. [mix.py](../../tools/december-audio/mix.py) stops with any other version. The [recording list](foley/README.md) covers the additional effects. The last command replaces `public/december/review.m4a`, the finished sound, with an [earlier mix](../../docs/releases.md#the-finished-sound). `git restore public/december/review.m4a` brings it back.
 
 ```sh
 uv run --python 3.10 tools/december-audio/score.py

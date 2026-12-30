@@ -63,7 +63,7 @@ uv run --offline --with playwright python tests/may.py
 ENGINE=webkit PLAYWRIGHT_BROWSERS_PATH="$PWD/working/qa/browsers" uv run --offline --with playwright python tests/may.py
 ```
 
-The video render uses `working/may/score.wav`. To make that file from the April WAV, run `uv run --offline tools/may-score.py`. The assembly step joins the chapter to the film through April in the same orientation, which isn’t kept. Make that [first](../april/README.md#video-exports). It checks all 11,220 frame timestamps and compares both picture streams and the score against their inputs.
+The video render uses `working/may/score.wav`. To make that file from the April WAV, run `uv run --offline tools/may-score.py`. This also replaces `public/may/score.m4a`, the finished sound, with an [earlier mix](../../docs/releases.md#the-finished-sound). `git restore public/may/score.m4a` brings it back. The assembly step joins the chapter to the film through April in the same orientation, which isn’t kept. Make that [first](../april/README.md#video-exports). It checks all 11,220 frame timestamps and compares both picture streams and the score against their inputs.
 
 ```sh
 uv run --offline --with playwright python tools/overture-render.py --may --chapter --threads 4
