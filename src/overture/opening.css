@@ -76,7 +76,8 @@ button svg{display:block}
 .away #modes:not(:has(:focus-visible)),.away #bar:not(:has(:focus-visible)){opacity:0;pointer-events:none}
 .away #theater{cursor:none}
 #bar:has(input:active){opacity:1;pointer-events:auto}
-#status{position:absolute;z-index:1;bottom:21%;left:50%;transform:translateX(-50%);background:var(--dusk);padding:.55rem 1rem;max-width:85%;width:max-content;pointer-events:none}
+/* Without JavaScript the page says so in the same place. */
+#status,noscript{position:absolute;z-index:1;bottom:21%;left:50%;transform:translateX(-50%);background:var(--dusk);padding:.55rem 1rem;max-width:85%;width:max-content;pointer-events:none}
 #status:empty{display:none}
 #replay{width:94px;font:700 15px Gotham,sans-serif;background:var(--honey);color:var(--dusk);border-radius:4px}
 #notes{width:min(90%,560px);padding:38px 40px 29px;border:0;color:var(--dusk);background:#fff7e5}
@@ -119,14 +120,14 @@ button svg{display:block}
   #modes{gap:1px}
   #notes{font-size:16px;padding:30px 24px}
   body:not([data-state=poster]) #modes{top:auto;bottom:calc(89px + env(safe-area-inset-bottom));right:var(--pad);z-index:1}
-  #status{bottom:max(21%,calc(144px + env(safe-area-inset-bottom)))}
+  #status,noscript{bottom:max(21%,calc(144px + env(safe-area-inset-bottom)))}
 }
 /* A notice stands above whatever buttons share its part of the screen. Each of them gives
    its name while it is there, so the notice moves with them. A browser that doesn't know
    these names keeps to the usual place. */
 :is(#chapters,.beside,#after.foot ul){anchor-name:--row}
 @media(max-aspect-ratio:28/25){#start,body:not([data-state=poster]) #modes{anchor-name:--buttons}}
-#status{bottom:max(21%,anchor(--buttons top,0px) + 11px,anchor(--row top,0px) + 11px)}
+#status,noscript{bottom:max(21%,anchor(--buttons top,0px) + 11px,anchor(--row top,0px) + 11px)}
 /* Keep the rail and the controls clear of the notebook and printed date. */
 @media(min-width:530px) and (max-aspect-ratio:28/25){
   body:not([data-state=poster]) #modes{bottom:max(env(safe-area-inset-bottom),12px);right:4vw}
