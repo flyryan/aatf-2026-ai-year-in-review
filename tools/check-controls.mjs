@@ -444,6 +444,36 @@ const tests={
     await go('#t=800');await p.waitForFunction(()=>document.body.dataset.state==='paused'&&+document.querySelector('#position').value>=800,null,{timeout:60000})
     return p
   },
+  async play(){
+    // The link on AI News Daily: the film starts by itself, once. Nobody has touched this page, so
+    // Chrome keeps the sound back, and the first press brings it in.
+    if(alone)return
+    const offer=p=>p.waitForFunction(()=>document.querySelector('#quiet button')&&+document.querySelector('#position').value>1&&!document.querySelector('#screen').hasAttribute('aria-busy'),null,{timeout:60000}),hash=p=>p.evaluate(()=>location.hash)
+    const p=await open('#play');await offer(p)
+    assert.equal(await hash(p),'');assert.equal(await p.state(),'playing');assert.equal(await p.evaluate(()=>track.paused),true)
+    assert.equal(await p.locator('#sound').getAttribute('aria-label'),'Enable sound')
+    await p.mouse.click(640,400);await p.runs();assert.equal(await p.locator('#quiet button').count(),0);assert.equal(await p.locator('#sound').getAttribute('aria-label'),'Mute')
+    await p.waitForTimeout(700);near(await p.t(),await p.evaluate(()=>track.currentTime),.1,'picture and sound')
+    await p.mouse.click(640,400);assert.equal(await p.state(),'paused')
+    // Clicked once more where the film is open, it starts anew. Reloaded, the page waits for a click.
+    await p.evaluate(()=>{window.old=true;location.hash='#play'});await p.waitForFunction(()=>!window.old&&document.body.dataset.state==='playing',null,{timeout:60000});assert.ok(await p.t()<5);assert.equal(await hash(p),'')
+    await p.reload();await p.waitForFunction(()=>!document.body.classList.contains('loading'));await p.waitForTimeout(1500);assert.equal(await p.state(),'poster')
+    const calm=await open('#play',{reducedMotion:'reduce'});await calm.waitForTimeout(1500);assert.equal(await calm.state(),'poster');assert.equal(await hash(calm),'');assert.deepEqual(calm.errors,[]);await calm.context().close()
+    // By keyboard the button is one like any other, and the film has the focus afterwards.
+    const k=await open('#play');await offer(k);await k.locator('#quiet button').focus();await k.keyboard.press('Enter');await k.runs();assert.equal(await k.evaluate(()=>document.activeElement.id),'theater');assert.equal(await k.state(),'playing');assert.deepEqual(k.errors,[]);await k.context().close()
+    // It lies on nothing else, in any shape of the page, also with the way back and a notice.
+    for(const [width,height] of [[1440,810],[1024,600],[844,390],[667,375],[390,844],[375,667],[320,568],[600,900],[820,1180]]){
+      const r=await open('#play',{viewport:{width,height},hasTouch:true},p=>p.addInitScript(()=>localStorage.setItem('aatf-2026-place','1300.4')));await offer(r);await r.waitForSelector('#way:not([hidden])')
+      const lying=await r.evaluate(()=>{
+        const out=[],q=document.querySelector('#quiet button'),a=q.getBoundingClientRect(),status=document.querySelector('#status');document.body.classList.remove('away')
+        status.textContent='Loading January'
+        for(const e of document.querySelectorAll('button,a,#position,#bar time,#status')){const b=e.getBoundingClientRect();if(e!==q&&e.checkVisibility({visibilityProperty:true})&&Math.min(a.right,b.right)>Math.max(a.left,b.left)&&Math.min(a.bottom,b.bottom)>Math.max(a.top,b.top))out.push(e.id||e.textContent.trim())}
+        if(a.left<0||a.right>innerWidth||a.height<43.5)out.push('out')
+        return out})
+      assert.deepEqual(lying,[],width+'x'+height);assert.deepEqual(r.errors,[]);await r.context().close()
+    }
+    return p
+  },
   async edges(){
     const p=await open('#t=1318'),open_=()=>p.evaluate(()=>document.querySelectorAll('dialog[open],#guide:not([hidden])').length),focus=()=>p.evaluate(()=>document.activeElement.id)
     await p.keyboard.press('k');await p.runs()

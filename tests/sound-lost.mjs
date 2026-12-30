@@ -7,7 +7,8 @@ class Node extends EventTarget{
   style={setProperty(){}};dataset={};classList={add(){},remove(){},toggle(){}}
   textContent='';clientWidth=640;clientHeight=360
   getContext(){return {}}
-  setAttribute(){}removeAttribute(){}append(){}remove(){}focus(){}
+  attributes={};setAttribute(k,v){this.attributes[k]=v}removeAttribute(){}append(){}remove(){}focus(){}
+  before(){}contains(){return false}replaceChildren(){this.innerHTML=''}closest(){return null}matches(){return false}
 }
 const refuse=name=>Promise.reject(new DOMException('no',name))
 // As the standard has it: one with an error refuses to play, and a load
@@ -36,9 +37,10 @@ class Sound extends Node{
     if(this.currentTime>=this.breaks)this.fail()
   }
 }
-let now=0,frames=new Map(),timers=new Map(),sound,ids=0,dialog=null,awake=0
+let now=0,frames=new Map(),timers=new Map(),sound,ids=0,dialog=null,awake=0,first
+const made=[]
 const elements=new Map(),get=id=>elements.get(id)??elements.set(id,new Node()).get(id)
-const page=Object.assign(new Node(),{body:new Node(),hidden:false,fullscreenEnabled:false,getElementById:get,createElement:()=>new Node(),querySelectorAll:()=>[],
+const page=Object.assign(new Node(),{body:new Node(),hidden:false,fullscreenEnabled:false,getElementById:get,createElement:()=>{made.push(new Node());return made.at(-1)},querySelectorAll:()=>[],
   querySelector:s=>s.includes('film-audio')?{content:'score.m4a'}:s==='.invitation'?get(s):s==='dialog[open]'?dialog:null})
 Object.assign(globalThis,{document:page,location:{search:'',hash:'#t=3'},devicePixelRatio:1,matchMedia:()=>Object.assign(new Node(),{matches:false}),
   Audio:function(){return sound},HTMLButtonElement:Node,requestAnimationFrame:f=>{frames.set(++ids,f);return ids},cancelAnimationFrame:id=>frames.delete(id)})
@@ -60,10 +62,13 @@ const body=()=>{
 }
 globalThis.fetch=async()=>{asked++;if(!sound.online)throw new TypeError('no connection');return {ok:true,body:body()}}
 
-async function start(t,options){
-  speed=Infinity;sound=new Sound();frames=new Map();timers=new Map();elements.clear();page.body=new Node();awake=0
+// `asks`: who has pressed Play before the film could start, and `allowed`: whether the browser lets it sound.
+async function start(t,{asks,allowed=true,...options}={}){
+  speed=Infinity;sound=Object.assign(new Sound(),{allowed});location.hash=asks===undefined?'#t=3':'';frames=new Map();timers=new Map();elements.clear();made.length=0;page.body=new Node();awake=0;if(asks!==undefined)get('start').dataset.pressed=asks
   globalThis.window=Object.assign(new Node(),{document:page,navigator:{maxTouchPoints:0},setTimeout:(f,ms=0)=>{timers.set(++ids,[now+ms,f]);return ids},clearTimeout:id=>timers.delete(id)})
   globalThis.clearTimeout=globalThis.window.clearTimeout
+  const {window}=globalThis;first=new EventTarget()
+  for(const way of ['addEventListener','removeEventListener']){const usual=window[way];window[way]=(type,f,o)=>o?.capture?first[way](type,f,o):usual.call(window,type,f,o)}
   const {player}=await import((process.env.PLAYER??'../src/overture/player.ts')+'?'+encodeURIComponent(t.name))
   const drawn=[]
   player({length:200,cues:[[0,'First']],playLabel:'Play',score:'',load:async()=>({resize(){},prepare(){},frameAt(time){drawn.push(time)}}),...options})
@@ -251,6 +256,62 @@ test('a refusal asks for a tap, but never stops a film that already runs in sile
   sound.allowed=true;await view.press('play');sound.whole=false;sound.fail();await view.run(8)
   sound.whole=true;sound.allowed=false;const at=view.at();await view.run(25)
   assert.equal(view.state(),'playing');assert.ok(view.at()-at>24)
+})
+// ---- a film that a link has started (early.js), where nobody has touched the page yet
+// Node knows no capture: those who listen first are kept apart (`start`), and hear it first here.
+const press=(type,target,more={})=>{
+  const e=Object.assign(new Event(type,{cancelable:true}),more);let stopped=false
+  Object.defineProperty(e,'target',{value:target});e.stopImmediatePropagation=()=>{stopped=true}
+  first.dispatchEvent(e);if(!stopped)globalThis.window.dispatchEvent(e)
+  return !stopped
+}
+const offered=()=>made.some(e=>/Turn on sound/.test(e.innerHTML)),label=()=>get('sound').attributes['aria-label']
+test('a link starts the film with its sound where the browser allows it',async t=>{
+  const view=await start(t,{asks:'link'});await view.run(2,together(view))
+  assert.equal(view.state(),'playing');assert.ok(Math.abs(view.at()-2)<.05);assert.equal(offered(),false);assert.equal(label(),'Mute')
+})
+test('where it doesn’t, the film runs in silence and says so, and the first press brings only the sound',async t=>{
+  for(const [n,[type,target,more]] of [['click','screen'],['click','play'],['keydown','theater',{key:' '}],['keydown','theater',{key:'m'}]].entries()){
+    const before=asked,view=await start({name:t.name+n},{asks:'link',allowed:false});await view.run(20)
+    assert.equal(view.state(),'playing');assert.ok(Math.abs(view.at()-20)<.05,'it is at '+view.at());assert.equal(offered(),true);assert.equal(label(),'Enable sound')
+    assert.equal(asked,before,'nobody looks for a lost connection');assert.deepEqual([...view.said].filter(Boolean),[])
+    sound.allowed=true;get('play').closest=()=>get('play')
+    assert.equal(press(type,get(target),more),false);await view.run(1,together(view))
+    assert.equal(view.state(),'playing');assert.equal(sound.paused,false);assert.equal(sound.muted,false)
+    assert.ok(Math.abs(sound.currentTime-21)<.05,'the sound is at '+sound.currentTime);assert.equal(offered(),false);assert.equal(label(),'Mute')
+    // From then on a press is what it always was.
+    assert.equal(press(type,get(target),more),true)
+  }
+})
+test('any other press does its work and brings the sound as well, but not one that belongs to the browser',async t=>{
+  const view=await start(t,{asks:'link',allowed:false});await view.run(2);sound.allowed=true
+  for(const more of [{key:'Tab'},{key:'Escape'},{key:'Shift'},{key:'r',metaKey:true}]){assert.equal(press('keydown',get('theater'),more),true);assert.equal(offered(),true)}
+  // On a button Enter is followed by a click.
+  const button=Object.assign(new Node(),{closest:s=>s.includes('button')?button:null});press('keydown',button,{key:'Enter'});assert.equal(offered(),true)
+  assert.equal(press('keydown',get('theater'),{key:'x'}),true);await view.run(1,together(view));assert.equal(offered(),false);assert.ok(view.at()>2.9)
+})
+test('a press that the browser doesn’t count leaves the film running, and the next one is asked for',async t=>{
+  const view=await start(t,{asks:'link',allowed:false});await view.run(2);press('click',get('screen'));await view.run(2)
+  assert.equal(view.state(),'playing');assert.ok(Math.abs(view.at()-4)<.05);assert.equal(offered(),true);assert.ok(!view.said.has('Press Play to continue with sound.'))
+  sound.allowed=true;press('click',get('screen'));await view.run(1,together(view));assert.equal(offered(),false);assert.ok(Math.abs(view.at()-5)<.05)
+})
+test('in a tab behind the others the film waits until it is seen',async t=>{
+  page.hidden=true;t.after(()=>{page.hidden=false})
+  const view=await start(t,{asks:'link'});await view.run(5);assert.equal(view.state(),undefined);assert.equal(sound.paused,true)
+  page.hidden=false;page.dispatchEvent(new Event('visibilitychange'));await view.run(1,together(view))
+  assert.equal(view.state(),'playing');assert.ok(Math.abs(view.at()-1)<.05)
+  // Once. Whoever leaves later finds it paused, as always, and Play has the sound again.
+  page.hidden=true;page.dispatchEvent(new Event('visibilitychange'));page.hidden=false;page.dispatchEvent(new Event('visibilitychange'));await view.run(1);assert.equal(view.state(),'paused')
+})
+test('a film left in silence comes back paused, and Play starts it with its sound',async t=>{
+  const view=await start(t,{asks:'link',allowed:false});await view.run(2)
+  page.hidden=true;page.dispatchEvent(new Event('visibilitychange'));page.hidden=false;page.dispatchEvent(new Event('visibilitychange'));await view.run(1);assert.equal(view.state(),'paused')
+  sound.allowed=true;get('play').closest=()=>get('play');assert.equal(press('click',get('play')),true);await view.press('play');await view.run(1,together(view))
+  assert.equal(view.state(),'playing');assert.equal(offered(),false);assert.ok(Math.abs(view.at()-3)<.05)
+})
+test('whoever pressed Play on the cover is still asked for another press if the sound may not start',async t=>{
+  const view=await start(t,{asks:'',allowed:false});await view.run(1)
+  assert.equal(view.state(),'paused');assert.match(view.says(),/Press Play/);assert.equal(offered(),false)
 })
 // The last one: its scene stays on the list of the loader, which all of them share.
 test('a scene that still loads holds sound and picture, and is not taken for a stop from outside',async t=>{

@@ -103,6 +103,8 @@ test('a link to a moment needs none of them',async t=>{
   for(const [hash,state] of [['#t=700',{film:true}],['#t='],['#t=soon'],['#town'],['']])go(p,hash,state)
   assert.equal(p.heard.length,1);p.asked[0].come();await tick();go(p,'#t=5');assert.deepEqual(p.heard.slice(-2),[['shut'],['seek',5]]);assert.equal(p.film.reloads,0)
   const q=await page(t,{});q.own.join(q.film);go(q,'#t=905');assert.equal(q.film.reloads,1);assert.deepEqual(q.heard,[])
+  // One to the film from its beginning opens it anew wherever it is, and going back to it doesn't.
+  for(const state of ['playing','poster']){const r=await page(t,{state});r.own.join(r.film);go(r,'#play',{film:true});assert.equal(r.film.reloads,0);go(r,'#play');assert.equal(r.film.reloads,1);assert.deepEqual(r.heard,[])}
 })
 test('a browser that can’t run them asks less and less often',async t=>{
   const error=console.error;console.error=()=>{};t.after(()=>{console.error=error})
