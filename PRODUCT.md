@@ -8,7 +8,7 @@ web
 
 ## Users
 
-Write for people who work in AI and read AATF’s AI News Daily. They know the field. An engineer who builds agents may be new to analytic number theory, and a researcher may never have deployed a robot. Give each the one piece of context that makes the result legible. Readers outside TrendAI will also have access.
+Write for people who work in AI and read AATF’s AI News Daily. They know the field. An engineer who builds agents may be new to analytic number theory, and a researcher may never have deployed a robot. Give each the one piece of context that makes the result legible. The film is public, so readers outside TrendAI see it too.
 
 ## Product Purpose
 
@@ -20,21 +20,21 @@ AATF has a year of day-by-day reporting, Skunky illustrations and links back to 
 
 ## Operating Context
 
-A public browser experience linked from AI News Daily. The intended destination is a subdomain of aatf.ai on Cloudflare. The 2025 review sets the coverage benchmark. Publication is a later step.
+A public browser experience at [2026.aatf.ai](https://2026.aatf.ai/), served by Cloudflare. [Publishing the film](docs/releases.md) describes how a cut goes live. AATF’s review of 2025 set the benchmark for coverage.
 
 ## Capabilities and Constraints
 
-Use public sources for public claims. Identify the date of the event separately from the date of the next news edition. Preserve the difference between a demonstration, a release, a scientific result and independent verification. Keep evidence and technical details available. The research cutoff and runtime remain open until the year closes and the outline is agreed.
+Use public sources for public claims. Identify the date of the event separately from the date of the next news edition. Preserve the difference between a demonstration, a release, a scientific result and independent verification. Keep evidence and technical details available. The stories run through December 29, 2026, and the film lasts 39:09.
 
 ## Brand Commitments
 
-Use the actual AATF and TrendAI marks in distinct placements. Skunky is an active participant with a reason for each gesture. Keep his smile free of visible teeth, including tiny fangs. Give him a headset only when the action calls for it. Generate any new stills with Nano Banana 3 through the AATF OpenRouter account. The reference artifact illustrates a desired emotional effect. The title belongs to AATF.
+Use the actual AATF and TrendAI marks in distinct placements. Skunky is an active participant with a reason for each gesture. Keep his smile free of visible teeth, including tiny fangs. Give him a headset only when the action calls for it. Generate any new stills with Nano Banana 3. The title belongs to AATF.
 
 ## Evidence on Hand
 
-- The public archive at [AI News Daily](https://news.aatf.ai/) and its data provide dated coverage, images and source links.
-- An earlier page contains the previous review.
-- The existing browser cut, the approved marks in `public/brand` and the daily art in `public/days` document the first iteration. Its selection of stories and its pacing are being reconsidered.
+- The public archive at [AI News Daily](https://news.aatf.ai/) provides dated coverage, images and source links.
+- The [research file](research/README.md) holds the catalog, the outline and the comparisons behind each story.
+- The approved marks are in `public/brand` and the daily covers in `public/days`.
 
 ## Product Principles
 
