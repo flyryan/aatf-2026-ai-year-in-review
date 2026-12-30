@@ -44,13 +44,19 @@ function writing(c:C,top:number,bottom:number,formulas:[number,string][]){
 }
 // ^ sets the next sign or the next {group} higher, _ lower.
 function formula(c:C,text:string,y:number){
-  const parts=[...text.matchAll(/([\^_])(?:\{([^}]*)\}|(.))|([^\^_]+)/g)].map(([,how,group,one,plain])=>({text:plain??group??one,how:how??''}))
+  const parts=[...text.matchAll(/([\^_])(?:\{([^}]*)\}|(.))|([^\^_PS]+|[PS])/g)].map(([,how,group,one,plain])=>({text:plain??group??one,how:how??''}))
   const font=(how:string)=>`700 ${how?25:42}px Caveat`
   let long=0
-  for(const q of parts){c.font=font(q.how);long+=c.measureText(q.text).width}
+  // The film's handwriting has no Greek, so the pen makes P(roduct) and S(um) itself.
+  const greek:Record<string,[wide:number,line:string]>={P:[31,'M2-27C9-28 19-27.5 29-28.5M8-27C8.5-18 7.5-9 7 0M23-28C22.5-18 23.5-9 23.5 0'],S:[27,'M24-25C24-27 23.5-28 22-28L4-27.5C8-23 12-18.5 14.5-14.5C11-10 6.5-5 2.5-.5C9-1 17-1 24-1.5L24.5-5']}
+  const wide=(q:{text:string})=>greek[q.text.trim()]?.[0]??c.measureText(q.text).width
+  for(const q of parts){c.font=font(q.how);long+=wide(q)}
   let x=(page.wide-long)/2
   c.fillStyle=ink;c.textAlign='left';c.textBaseline='alphabetic'
-  for(const q of parts){c.font=font(q.how);c.fillText(q.text,x,y+(q.how==='^'?-14:q.how?8:0));x+=c.measureText(q.text).width}
+  for(const q of parts){c.font=font(q.how);const own=greek[q.text.trim()]
+    if(own){c.save();c.translate(x,y);c.strokeStyle=ink;c.lineWidth=3.1;c.lineCap=c.lineJoin='round';c.stroke(new Path2D(own[1]));c.restore()}
+    else c.fillText(q.text,x,y+(q.how==='^'?-14:q.how?8:0))
+    x+=wide(q)}
 }
 let kept:C|undefined
 export const drop=()=>{gone(kept);kept=undefined}
@@ -66,8 +72,8 @@ export function letter(){
     // Fibers.
     for(let k=0;k<420;k++){c.fillStyle=k%2?'#8f6c3a16':'#fffbe930';c.fillRect(between(0,840),between(0,1092),between(3,22),1)}
     if(i===0)writing(c,82,1040,[[352,'y^2 + y = x^3 − x^2'],[742,'a_p = p − N_p']])
-    if(i===1)writing(c,82,1040,[[232,'q Π (1 − q^n)^2 (1 − q^{11n})^2'],[652,'Σ a_n n^{−s}']])
-    if(i===2)writing(c,82,440,[[202,'Π (1 − a_p p^{−s} + p^{1−2s})^{−1}']])
+    if(i===1)writing(c,82,1040,[[232,'q P(1 − q^n)^2 (1 − q^{11n})^2'],[652,'S a_n n^{−s}']])
+    if(i===2)writing(c,82,440,[[202,'P(1 − a_p p^{−s} + p^{1−2s})^{−1}']])
     c.restore()
   }
   return (kept=c).canvas
