@@ -8,6 +8,7 @@
 import type {Remote} from '../player.ts'
 import {type Tape,CardDraw,Paint,record} from './tape.ts'
 import {type Facts,Reel} from './reel.ts'
+import {same} from './same.ts'
 
 const long=9000,rests=2600
 const number=(n:number)=>n.toLocaleString('en-US')
@@ -38,24 +39,13 @@ function takes({film,shown}:Host){
   dot.width=dot.height=0
   return times.sort((a,b)=>a-b)[3]
 }
-// The same picture, but for a few dots at the edges of shapes that a card may round differently. A
-// stroke that is missing is further off than that.
-function same(a:HTMLCanvasElement,b:HTMLCanvasElement){
-  if(a.width!==b.width||a.height!==b.height)return false
-  const read=(c:HTMLCanvasElement,y:number,h:number)=>{
-    const el=document.createElement('canvas');el.width=c.width;el.height=h
-    const q=el.getContext('2d',{alpha:false,willReadFrequently:true})!
-    q.drawImage(c,0,-y)
-    const {data}=q.getImageData(0,0,c.width,h);el.width=el.height=0
-    return data
-  }
-  let off=0
-  // In strips, for a tablet has little room for two whole pictures more.
-  for(let y=0;y<a.height;y+=256){
-    const h=Math.min(256,a.height-y),p=read(a,y,h),q=read(b,y,h)
-    for(let i=0;i<p.length;i++)if(Math.abs(p[i]-q[i])>24)off++
-  }
-  return off<a.width*a.height/20000
+// A piece of a picture, as numbers.
+const reader=(c:HTMLCanvasElement)=>(top:number,rows:number)=>{
+  const el=document.createElement('canvas');el.width=c.width;el.height=rows
+  const q=el.getContext('2d',{alpha:false,willReadFrequently:true})!
+  q.drawImage(c,0,-top)
+  const {data}=q.getImageData(0,0,c.width,rows);el.width=el.height=0
+  return data
 }
 const working=(tape:Tape)=>tape.calls.reduce((n,c)=>n+Number(c.kind===Paint||c.kind===CardDraw),0)
 
@@ -109,7 +99,7 @@ export async function show(host:Host):Promise<Drawing|Refusal|undefined>{
     if(fresh||host.gone())return fail()
     for(const _ of reel.measure()){await frame();if(fresh||host.gone())return fail()}
     reel.show(1)
-    if(!same(view,cover))return fail('fails')
+    if(view.width!==cover.width||view.height!==cover.height||!same(reader(view),reader(cover),cover.width,cover.height))return fail('fails')
     return open(host,reel,view,cover,root,ms,free)
   }catch(e){
     console.warn('This picture can’t be shown being drawn',e)

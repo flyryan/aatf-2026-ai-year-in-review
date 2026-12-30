@@ -651,6 +651,27 @@ const tests={
     await last.waitForFunction(()=>document.querySelector('#status').textContent,null,{timeout:4000}).catch(()=>assert.fail('nobody says why nothing is drawn'))
     assert.match(await box.textContent(),/painted in one go/);assert.equal(await last.evaluate(()=>window.again),0);assert.equal(await last.locator('#draw').isVisible(),false)
     assert.deepEqual(last.errors,[]);await last.context().close()
+    // At the calendar's rims a card rounds differently the second time, and it is shown all the same.
+    // Without one of its dots, dark or pale, without its thin line, or with something 2 dots further it is not.
+    for(const viewport of [{width:1280,height:800},{width:390,height:844}])for(const harm of ['none','dot','pale','line','dot aside','seven aside']){
+      const r=await open('#t=628',{viewport})
+      await r.evaluate(harm=>{
+        const own=CanvasRenderingContext2D.prototype,fill=own.fill,ink={dot:'#286465',pale:'#cca577',line:'#bc854c',seven:'#88362b'}[harm.split(' ')[0]];window.harmed=0
+        let last
+        own.fill=function(...a){
+          // The first of the dots alone, each time the picture is played.
+          const first=last!==this.fillStyle;if(this.canvas.classList?.contains('drawn'))last=this.fillStyle
+          if(!this.canvas.classList?.contains('drawn')||this.fillStyle!==ink||!first)return fill.apply(this,a)
+          window.harmed++
+          if(!harm.endsWith('aside'))return
+          const {a:m,b,c,d,e,f}=this.getTransform();this.save();this.setTransform(m,b,c,d,e+2,f);fill.apply(this,a);this.restore()
+        }
+      },harm)
+      await r.waitForTimeout(600);await r.keyboard.press('d')
+      const is=await r.waitForFunction(()=>document.querySelector('#drawing')?'shown':document.querySelector('#status').textContent,null,{timeout:9000}).then(h=>h.jsonValue())
+      if(harm==='none')assert.equal(is,'shown',viewport.width+'');else assert.match(is,/can’t be shown/,viewport.width+' '+harm)
+      assert.equal(await r.evaluate(()=>window.harmed>0),harm!=='none',harm);assert.deepEqual(r.errors,[]);await r.context().close()
+    }
     // Nothing lies on anything else, in any shape of the page.
     for(const [width,height] of [[1280,800],[1376,970],[970,1322],[844,390],[390,844],[320,568]])for(const t of [1512,2146.8]){
       const r=await open('#t='+t,{viewport:{width,height},hasTouch:true});if(t>2000)await r.waitForSelector('.beside.here',{timeout:60000})
