@@ -1,8 +1,8 @@
 # AATF’s 2026 AI Year in Review · June
 
-Open the [local player](../../AATF-2026-June.html). **Play June** runs 2:04. **Play from the beginning** runs 8:18. Both start with sound when the viewer presses play. The local player also works offline.
+Run `npm run june` from the project root to build the offline player, `AATF-2026-June.html`. **Play June** runs 2:04. **Play from the beginning** runs 8:18. Both start with sound when the viewer presses play. The local player also works offline.
 
-[June in landscape](../../AATF-2026-June-Only.mp4) · [June in portrait](../../AATF-2026-June-Only-Portrait.mp4) · [Full film in landscape](../../AATF-2026-June.mp4) · [Full film in portrait](../../AATF-2026-June-Portrait.mp4) · [The last 35 seconds at 60 fps](../../AATF-2026-June-Window.mp4)
+The player and the video exports, wide and upright, aren’t kept in Git.
 
 ## Where the pace changes
 

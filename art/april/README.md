@@ -1,6 +1,6 @@
 # AATF’s 2026 AI Year in Review · April
 
-Open the [standalone player](../../AATF-2026-April.html) and select **Play April** for the 69-second chapter. **Play from the beginning** runs 3 minutes 58 seconds. **Sources** pauses on the current story. Select any dated timestamp to jump back into the film. The April panel has five scenes and 25 more reports. **Windmill game** opens March’s puzzle when the film ends.
+Run `npm run april` from the project root to build the offline player, `AATF-2026-April.html`. It isn’t kept in Git. **Play April** runs the 69-second chapter. **Play from the beginning** runs 3 minutes 58 seconds. **Sources** pauses on the current story. Select any dated timestamp to jump back into the film. The April panel has five scenes and 25 more reports. **Windmill game** opens March’s puzzle when the film ends.
 
 ## Watch the five scenes
 
@@ -56,9 +56,9 @@ The [catch study](catch.webp) sets the colors for Skunky’s paw. A five-second 
 
 ## Video exports
 
-The 11-second [Ace clip](../../AATF-2026-April-Ace.mp4) and [portrait version](../../AATF-2026-April-Ace-Portrait.mp4) start at the first exchange. The final return leaves the red paddle at 3.58 seconds. Skunky catches it at 4.04.
+The 11-second Ace clip and its portrait version start at the first exchange. The final return leaves the red paddle at 3.58 seconds. Skunky catches it at 4.04.
 
-The [April video](../../AATF-2026-April-Only.mp4) and [portrait video](../../AATF-2026-April-Only-Portrait.mp4) run at 1080p and 30 fps. All previews include the stereo score. Watch Glasswing at 60 fps in [landscape](../../AATF-2026-April-Glasswing.mp4) or [portrait](../../AATF-2026-April-Glasswing-Portrait.mp4). For a 60 fps look at the movement from the formation through the scorecard, use the [widescreen detail](../../AATF-2026-April-Rally.mp4) or the [portrait detail](../../AATF-2026-April-Rally-Portrait.mp4). The [full widescreen film](../../AATF-2026-April.mp4) and [full portrait film](../../AATF-2026-April-Portrait.mp4) include the opening through April.
+The video exports aren’t kept in Git. The commands below make them, wide and upright, with the stereo score. The April video and the full film from the opening through April run at 1080p and 30 fps. `--glasswing` prints Glasswing at 60 fps, and `--rally` the movement from the formation through the scorecard.
 
 ```sh
 uv run --offline --with playwright python tools/overture-render.py --april --chapter --threads 4
