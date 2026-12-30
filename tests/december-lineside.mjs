@@ -75,7 +75,7 @@ test('the insert is fourteen whole bars, where the ride already shows its last p
 // All of the old picture is there, in its order, whatever else there is.
 function holds(now,old,by,what){
   let i=0
-  for(const v of now)if(i<old.length&&(v===old[i]||typeof v==='number'&&near(v,old[i],by)))i++
+  for(const v of now)if(i<old.length&&(typeof v==='number'?near(v,old[i],by):even(v)===even(old[i])))i++
   assert.equal(i,old.length,what)
 }
 test('the page flies in front of the old ride, and the ride goes on where the page stopped it',()=>{

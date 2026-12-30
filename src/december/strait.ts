@@ -1,4 +1,5 @@
 import {type C,type Point,type Set,ease,mix,sat,rand,sheet,spot,oval,rect,line,pen,tint,paint,text,dissolve,portrait,TAU} from './stage.ts'
+import {glow} from '../overture/paint.ts'
 import {source} from '../overture/plates.ts'
 import {emptied,gone} from '../overture/kept.ts'
 import {letter,page,drop} from './letter.ts'
@@ -108,7 +109,7 @@ function desk(c:C,s:Set,t:number){
 }
 // Where the strait lies on the picture, and what stands in it.
 export function place(w:number,h:number){
-  const up=portrait(w,h),cx=w*(up?.5:.68),W=Math.max(2*Math.max(cx,w-cx)*1.004,1.09*h*16/9),H=W*9/16
+  const up=portrait(w,h),cx=w*(up?.5:.68),W=Math.max(2*Math.max(cx,w-cx)*1.06,1.15*h*16/9),H=W*9/16
   const y=Math.min(0,h*.9-.828*H),shore=y+.503*H,quay=h*.905,m=Math.min(w,1.6*h),end=6.5
   const eye=quay+(shore-quay)/(1-1/end)
   // The bridge starts at our right and leads to the middle of the town, so that we see it from the side.
@@ -165,7 +166,7 @@ function lamp(c:C,[x,y]:Point,[tx,ty]:Point,r:number,on:number,kind:'gold'|'cyan
   line(c,[x-r*.1,y],[tx-r*.1,ty],Math.max(.5,r*.14),kind==='gold'?'#8fa3cc':'#7088b8')
   if(on>0)dissolve(c,on,()=>{
     c.save();c.globalCompositeOperation='lighter'
-    spot(c,tx,ty,r*7,r*7,kind==='gold'?'#ffb95a90':'#5fe8dc88',kind==='gold'?'#ff9a3a2c':'#38b8c42c','#00000000')
+    glow(c,tx,ty,r*7,r*7,kind==='gold'?'#ffb95a90':'#5fe8dc88',kind==='gold'?'#ff9a3a2c':'#38b8c42c','#00000000')
     c.restore()
   })
   oval(c,tx,ty,r,r,on>.02?mixed(kind,on):'#24345e',0,Math.max(.7,r*.2),'#080d1e')
@@ -282,8 +283,8 @@ function lantern(c:C,p:Place,n:number,t:number){
   dissolve(c,show,()=>{
     if(on>0){
       c.save();c.globalCompositeOperation='lighter';c.globalAlpha*=Math.min(1,on)
-      spot(c,x,Y,r*8,r*8,'#ffc061a8','#ff9c3c38','#00000000')
-      spot(c,x-side*r,y,r*7,r*1.7,'#ffb65370','#00000000');c.restore()
+      glow(c,x,Y,r*8,r*8,'#ffc061a8','#ff9c3c38','#00000000')
+      glow(c,x-side*r,y,r*7,r*1.7,'#ffb65370','#00000000');c.restore()
     }
     line(c,[x,Y-r*2.1],[x,Y-r*1.2],Math.max(.7,r*.14),'#0a1024')
     paint(c,new Path2D(`M${x-r*.5} ${Y-r*1.2}L${x+r*.5} ${Y-r*1.2}L${x+r*.95} ${Y-r*.75}L${x-r*.95} ${Y-r*.75}Z`),'#2c4270',Math.max(.7,r*.12),'#070c1c')
@@ -303,10 +304,10 @@ function checker(c:C,s:Set,p:Place,t:number){
   const x=across(p,z,.1)+wide*.035*Math.sin(step)*walks,y=down(p,z)-high*.012*Math.abs(Math.sin(step))*walks
   const hx=x+wide*.47,hy=y-high*.6,drop=high*mix(.13,.4,ease(.8,1,u)),swing=.12*Math.sin(step+.6)*walks+.03*Math.sin(t*2.3),r=high*.033
   const lx=hx+drop*Math.sin(swing),ly=hy+drop*Math.cos(swing)
-  c.save();c.globalCompositeOperation='lighter';spot(c,lx,y,high*.7,high*.15,'#ffc46ab8','#ff9a3a30','#00000000');c.restore()
+  c.save();c.globalCompositeOperation='lighter';glow(c,lx,y,high*.7,high*.15,'#ffc46ab8','#ff9a3a30','#00000000');c.restore()
   spot(c,x,y,wide*.5,high*.03,'#040818b0','#04081800')
   c.drawImage(im,x-wide/2,y-high,wide,high)
-  c.save();c.globalCompositeOperation='lighter';spot(c,lx,ly,high*.3,high*.3,'#ffc46a60','#ff9a3a10','#00000000');c.restore()
+  c.save();c.globalCompositeOperation='lighter';glow(c,lx,ly,high*.3,high*.3,'#ffc46a60','#ff9a3a10','#00000000');c.restore()
   line(c,[hx,hy],[lx,ly-r*1.4],Math.max(.6,r*.16),'#0a1024')
   rect(c,lx-r*.72,ly-r*1.4,r*1.44,r*2.4,r*.3,'#ffe0a0',Math.max(.7,r*.2),'#1a1420')
 }
@@ -317,10 +318,12 @@ function night(c:C,s:Set,t:number,p:Place){
   const z=1+.045*sat((t-cues.sinks[1])/17)**1.35
   c.save();c.translate(p.cx,p.eye);c.scale(z,z);c.translate(-p.cx,-p.eye)
   c.drawImage(source(a.strait),p.x,p.y,p.W,p.H)
+  // The posts and the snow come when the pen's lines are gone.
+  const there=ease(cues.sinks[1],cues.sinks[1]+.45,t)
   const all=posts(p),built=ease(...cues.code,t)
   for(let i=0;i<12;i++)glitter(c,all[i].far[0],p.shore+p.H*.008,p.H*(.05+.007*(all[i].n+2)),p.H*.0036,'#7fece0',.75*Math.min(1,on(i)),t)
   // The threads: from both ends at once.
-  c.save();c.globalCompositeOperation='lighter';c.lineCap='round'
+  c.save();c.lineCap='round'
   for(let i=0;i<12;i++){
     const u=ease(.02,.42,t-lamps[i].lights);if(u<=0)continue
     const {tip,top}=all[i],mx=(tip[0]+top[0])/2,my=(tip[1]+top[1])/2+p.H*.045
@@ -333,10 +336,10 @@ function night(c:C,s:Set,t:number,p:Place){
     c.globalAlpha=.8*calm;c.lineWidth=Math.max(.9,p.m*.0013);c.stroke(path)
     // What one shore says runs over to the other.
     const run=((t-lamps[i].lights)*.42+i*.137)%1,[x,y]=at(run)
-    if(u===1){c.globalAlpha=.75*calm*Math.sin(run*Math.PI);spot(c,x,y,p.m*.007*(1-.5*run),p.m*.007*(1-.5*run),'#ffffff','#ffe9b060','#00000000')}
+    if(u===1){c.globalAlpha=.75*calm*Math.sin(run*Math.PI);glow(c,x,y,p.m*.007*(1-.5*run),p.m*.007*(1-.5*run),'#ffffff','#ffe9b060','#00000000')}
   }
   c.restore()
-  for(let i=0;i<12;i++)lamp(c,all[i].far,all[i].top,p.H*.0034,on(i),'cyan')
+  dissolve(c,there,()=>all.forEach((l,i)=>lamp(c,l.far,l.top,p.H*.0034,on(i),'cyan')))
   // Code falls everywhere, and only some of it is needed for the deck.
   const falls=ease(40.2,41.2,t)*(1-ease(45.4,46.6,t))
   if(falls>0)for(let i=0;i<46;i++){
@@ -356,14 +359,14 @@ function night(c:C,s:Set,t:number,p:Place){
   }
   all.forEach((l,i)=>{
     const b=Math.min(1,on(i))
-    if(b>0){c.save();c.globalCompositeOperation='lighter';c.globalAlpha=b;spot(c,l.near[0],p.quay+p.H*.02,p.m*.05,p.H*.022,'#ffb0504c','#00000000');c.restore()}
-    lamp(c,l.near,l.tip,p.m*.0062,on(i),'gold')
+    if(b>0){c.save();c.globalCompositeOperation='lighter';c.globalAlpha=b;glow(c,l.near[0],p.quay+p.H*.02,p.m*.05,p.H*.022,'#ffb0504c','#00000000');c.restore()}
+    dissolve(c,there,()=>lamp(c,l.near,l.tip,p.m*.0062,on(i),'gold'))
     // Its number, on a plate on the post.
     const size=p.m*(p.up?.026:.0135),y=p.quay+p.H*.012+size*1.25
     dissolve(c,ease(cues.sinks[1],37.9,t),()=>text(c,String(l.n).replace('-','−'),l.near[0],y,size,b>.5?'#ffe3a6':'#8b9cc4','700 Jet','center'))
   })
   c.restore()
-  flakes(c,w,h,t,ease(cues.snows-.9,cues.snows+.6,t))
+  dissolve(c,there,()=>flakes(c,w,h,t,ease(cues.snows-.9,cues.snows+.6,t)))
   // For a moment there is hardly more than snow.
   const white=.62*ease(cues.snows+.15,cues.snows+.8,t);if(white>0){c.fillStyle=`rgba(148,170,214,${white})`;c.fillRect(0,0,w,h)}
 }
@@ -380,7 +383,9 @@ export function strait(s:Set){
   const spreads=ease(from+.45,to+.1,t)
   const X=(x:number)=>q.fx+(x-q.fx)*q.z,Y=(y:number)=>q.fy+(y-q.fy)*q.z,W=q.A*q.z,H=W*9/16,L=X(q.ax),T=Y(q.ay)
   if(spreads>0){
-    const g=layer(w,h),R=Math.hypot(w,h)*1.25*spreads**1.5+1
+    // It never reaches an edge of the painting that is still in the picture.
+    const room=(gap:number,past:number)=>gap+40*Math.max(0,past)
+    const g=layer(w,h),R=Math.min(Math.hypot(w,h)*1.25*spreads**1.5+1,room(W/2,-L),room(W/2,L+W-w),room(H*.503/.8,-T),room(H*.497/.8,T+H-h))
     if(t<to){g.drawImage(source(a.strait),L,T,W,H)}else night(g,s,t,p)
     g.globalCompositeOperation='destination-in'
     g.translate(L+W/2,T+H*.503);g.scale(R,R*.8)
