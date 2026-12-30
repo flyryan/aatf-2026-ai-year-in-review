@@ -41,7 +41,7 @@ The film took fifteen days, from the first message on December 16 to the finishe
 | --- | --- |
 | **Ryan Duff** | The idea, the choice of stories, the direction and the final word |
 | **GPT-6.3 Astra**, OpenAI | Film, code, animation and score, from the opening to December’s first full cut |
-| **Claude Opus 5.6**, Anthropic | From December 22: June’s railway yard, eight December stories, the New Year’s Eve scene and the credits |
+| **Claude Opus 5.6**, Anthropic | From December 22: June’s railway yard, nine December stories, the New Year’s Eve scene and the credits |
 | **Nano Banana 3**, Google | The paintings. June’s railway yard is by **GPT Image 2.5**, OpenAI |
 | **Seedance 2.5 and 2.6**, ByteDance | Short motion studies, watched for timing and movement. The making-of shows single frames of them |
 | **Blender** | Camera plans, the windmill’s mechanism and the mesh of the whale |
