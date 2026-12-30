@@ -2,9 +2,10 @@
 // early is heard: the button says so and goes on loading, and the player starts the film by
 // itself. The sound is woken within the press, because phones don't let it start later on its own.
 (()=>{
-  // "Play the film" on AI News Daily leads to #play, and the film starts by itself. That counts for
-  // this one click: the address forgets it at once, before anybody can reload, copy or keep it.
-  const link=location.hash==='#play'
+  // "Play the film" on AI News Daily leads to #play, and the film starts by itself, with #play&t=1213
+  // where somebody left it. That counts for this one click: the address forgets it at once, before
+  // anybody can reload, copy or keep it.
+  const link=/^#play(&|$)/.test(location.hash),at=new URLSearchParams(location.hash.slice(1)).get('t')
   if(link)try{history.replaceState(history.state,'',location.pathname+location.search)}catch{/* It stays there. */}
   const button=document.getElementById('start'),sound=document.getElementById('soundtrack')
   button.disabled=false
@@ -20,6 +21,8 @@
     button.disabled=true
     press('')
   }
+  // A second that the film doesn't have counts for nothing.
+  if(link&&/^\d+(\.\d+)?$/.test(at)&&Number(at)>0&&Number(at)<Number(document.getElementById('position').max))button.dataset.at=at
   // The button stays: whoever presses it while the film loads has its sound for certain. Those who
   // ask for less motion start the film themselves.
   if(link&&!matchMedia('(prefers-reduced-motion:reduce)').matches)press('link')

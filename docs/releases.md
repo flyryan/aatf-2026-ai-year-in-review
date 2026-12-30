@@ -54,6 +54,8 @@ The cover needs the player and the look back at 2025, and nothing else. So the m
 
 Chrome only lets the sound start there if the click came from a page of the same site and the link sends its referrer. So the link may have `rel="noopener"`, but not `noreferrer`. Where a browser holds the sound back, the film runs in silence with the button “Turn on sound”, and the first press anywhere brings the sound in.
 
+`#play&t=1213` starts at that second. News Daily knows it from the cookie `yir2026`, which the film leaves for all of `aatf.ai` whenever it keeps somebody’s place (`src/overture/left.ts`): `1213.2349.11` is the second, the film’s length and the month, `done` means that somebody has reached the ending. It is written on `aatf.ai` and its subdomains only. `node tools/check-controls.mjs banner` checks both sides on this machine and needs OpenSSL.
+
 ### Where the film ends
 
 The complete film goes live in one piece as soon as it is ready: the last three stories of December, the landing and the credits. That is `credits` below. Nothing waits for December 31. That day is only the announcement.

@@ -2,6 +2,7 @@
 // before the film can start, so the cover doesn't wait for them. Whoever presses one of their keys
 // earlier has it fetched at once, and the key does its work a moment later.
 import {busy,streaming} from './stream.ts'
+import {leadsTo} from './link.ts'
 import type {Controls,Remote} from './player.ts'
 
 export interface Late{
@@ -74,8 +75,8 @@ export function later(bring:(before:number)=>Promise<()=>Late>,apart=streaming){
   window.addEventListener('hashchange',()=>{
     const to=new URLSearchParams(location.hash.slice(1)),t=to.get('t'),known=history.state?.film
     mark()
-    // The film from its beginning, just as in a new tab (early.js).
-    if(!known&&location.hash==='#play'){location.reload();return}
+    // The film that starts by itself, just as in a new tab (early.js).
+    if(!known&&/^#play(&|$)/.test(location.hash)){location.reload();return}
     if(known||!t?.trim()||!Number.isFinite(Number(t))||to.has('town'))return
     // On the cover, or before the film is there: just what the link does in a new tab.
     if(!film||poster()){location.reload();return}
@@ -85,7 +86,7 @@ export function later(bring:(before:number)=>Promise<()=>Late>,apart=streaming){
 
   // The cover first, then the pictures behind Play. Whoever presses Play or came with a link sees
   // the bar next, and has them at once.
-  const linked=!!Number(new URLSearchParams(location.hash.slice(1)).get('t'))
+  const linked=!!Number(leadsTo())
   const early=()=>!film||!linked&&poster()&&(page.classList.contains('loading')||busy())
   ;(async()=>{
     while(apart&&!tries&&early())await rest(60)
@@ -103,6 +104,7 @@ export function later(bring:(before:number)=>Promise<()=>Late>,apart=streaming){
           if(own)own.second(t)
           else rail.setAttribute('aria-valuetext',Math.floor(t)+' seconds of '+remote.length)
         },
+        stopped(){own?.stopped?.()},
         moved(from,to){again();own?.moved(from,to)}
       }
     }

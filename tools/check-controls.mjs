@@ -4,7 +4,12 @@
 import {chromium} from 'playwright'
 import sharp from 'sharp'
 import assert from 'node:assert/strict'
-import {writeFileSync} from 'node:fs'
+import {mkdtempSync,readFileSync,rmSync,writeFileSync} from 'node:fs'
+import {createServer} from 'node:https'
+import {request} from 'node:http'
+import {execFileSync} from 'node:child_process'
+import {tmpdir} from 'node:os'
+import {join} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {hosted} from './ending/hosted.mjs'
 // The staged site by default, or the page or file named with FILM_URL.
@@ -446,10 +451,15 @@ const tests={
   },
   async play(){
     // The link on AI News Daily: the film starts by itself, once. Nobody has touched this page, so
-    // Chrome keeps the sound back, and the first press brings it in.
+    // the browser keeps the sound back, and the first press brings it in. Playwright's questions to a
+    // page count as a touch in Chrome, so the page itself is as strict here as Safari.
     if(alone)return
+    const strict=p=>p.addInitScript(()=>{
+      let touched=false;for(const type of ['click','keydown'])window.addEventListener(type,e=>{touched||=e.isTrusted},true)
+      const {play}=HTMLMediaElement.prototype;HTMLMediaElement.prototype.play=function(){return touched?play.call(this):Promise.reject(new DOMException('Not yet','NotAllowedError'))}
+    })
     const offer=p=>p.waitForFunction(()=>document.querySelector('#quiet button')&&+document.querySelector('#position').value>1&&!document.querySelector('#screen').hasAttribute('aria-busy'),null,{timeout:60000}),hash=p=>p.evaluate(()=>location.hash)
-    const p=await open('#play');await offer(p)
+    const p=await open('#play',{},strict);await offer(p)
     assert.equal(await hash(p),'');assert.equal(await p.state(),'playing');assert.equal(await p.evaluate(()=>track.paused),true)
     assert.equal(await p.locator('#sound').getAttribute('aria-label'),'Enable sound')
     await p.mouse.click(640,400);await p.runs();assert.equal(await p.locator('#quiet button').count(),0);assert.equal(await p.locator('#sound').getAttribute('aria-label'),'Mute')
@@ -459,11 +469,14 @@ const tests={
     await p.evaluate(()=>{window.old=true;location.hash='#play'});await p.waitForFunction(()=>!window.old&&document.body.dataset.state==='playing',null,{timeout:60000});assert.ok(await p.t()<5);assert.equal(await hash(p),'')
     await p.reload();await p.waitForFunction(()=>!document.body.classList.contains('loading'));await p.waitForTimeout(1500);assert.equal(await p.state(),'poster')
     const calm=await open('#play',{reducedMotion:'reduce'});await calm.waitForTimeout(1500);assert.equal(await calm.state(),'poster');assert.equal(await hash(calm),'');assert.deepEqual(calm.errors,[]);await calm.context().close()
+    // In the middle of the film the sound joins just the same.
+    const m=await open('#play&t=1213',{},strict);await m.waitForFunction(()=>document.querySelector('#quiet button')&&+document.querySelector('#position').value>1215,null,{timeout:60000});assert.equal(await m.evaluate(()=>track.paused),true);assert.equal(await hash(m),'')
+    await m.click('#quiet button');await m.runs();await m.waitForTimeout(700);const sung=await m.evaluate(()=>track.currentTime);assert.ok(sung>1215&&sung<1225,'the sound is at '+sung);near(await m.t(),sung,.1,'picture and sound');assert.equal(await m.state(),'playing');assert.deepEqual(m.errors,[]);await m.context().close()
     // By keyboard the button is one like any other, and the film has the focus afterwards.
-    const k=await open('#play');await offer(k);await k.locator('#quiet button').focus();await k.keyboard.press('Enter');await k.runs();assert.equal(await k.evaluate(()=>document.activeElement.id),'theater');assert.equal(await k.state(),'playing');assert.deepEqual(k.errors,[]);await k.context().close()
+    const k=await open('#play',{},strict);await offer(k);await k.locator('#quiet button').focus();await k.keyboard.press('Enter');await k.runs();assert.equal(await k.evaluate(()=>document.activeElement.id),'theater');assert.equal(await k.state(),'playing');assert.deepEqual(k.errors,[]);await k.context().close()
     // It lies on nothing else, in any shape of the page, also with the way back and a notice.
     for(const [width,height] of [[1440,810],[1024,600],[844,390],[667,375],[390,844],[375,667],[320,568],[600,900],[820,1180]]){
-      const r=await open('#play',{viewport:{width,height},hasTouch:true},p=>p.addInitScript(()=>localStorage.setItem('aatf-2026-place','1300.4')));await offer(r);await r.waitForSelector('#way:not([hidden])')
+      const r=await open('#play',{viewport:{width,height},hasTouch:true},async p=>{await strict(p);await p.addInitScript(()=>localStorage.setItem('aatf-2026-place','1300.4'))});await offer(r);await r.waitForSelector('#way:not([hidden])')
       const lying=await r.evaluate(()=>{
         const out=[],q=document.querySelector('#quiet button'),a=q.getBoundingClientRect(),status=document.querySelector('#status');document.body.classList.remove('away')
         status.textContent='Loading January'
@@ -473,6 +486,47 @@ const tests={
       assert.deepEqual(lying,[],width+'x'+height);assert.deepEqual(r.errors,[]);await r.context().close()
     }
     return p
+  },
+  async banner(){
+    // AI News Daily reads where somebody left the film. The film and a page that stands in for the news
+    // on two hosts of aatf.ai, which this browser looks for on this machine, as it does every other.
+    if(alone)return
+    const keys=mkdtempSync(join(tmpdir(),'keys-'));execFileSync('openssl',['req','-x509','-newkey','rsa:2048','-nodes','-days','2','-subj','/CN=aatf.ai','-keyout',keys+'/key','-out',keys+'/cert'],{stdio:'ignore'})
+    const server=createServer({key:readFileSync(keys+'/key'),cert:readFileSync(keys+'/cert')},(req,res)=>{
+      if(req.headers.host.startsWith('news.')){res.writeHead(200,{'content-type':'text/html'});res.end('<title>News</title>');return}
+      req.pipe(request(new URL(req.url,site.url),{method:req.method,headers:req.headers},r=>{res.writeHead(r.statusCode,r.headers);r.pipe(res)}).on('error',()=>res.destroy()))
+    })
+    rmSync(keys,{recursive:true});await new Promise(go=>server.listen(0,'127.0.0.1',go))
+    const own=await chromium.launch({channel:'chrome',args:['--host-resolver-rules=MAP * 127.0.0.1','--ignore-certificate-errors']})
+    try{
+      const c=await own.newContext({viewport:{width:1280,height:800}}),news=await c.newPage(),at=name=>`https://${name}.aatf.ai:${server.address().port}/`,film=at('film')
+      await news.goto(at('news'));const told=()=>news.evaluate(()=>document.cookie)
+      const p=await c.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message))
+      const go=async(hash='')=>{await p.goto('about:blank');await p.goto(film+hash);await p.waitForFunction(()=>!document.body.classList.contains('loading')&&!document.querySelector('#screen').hasAttribute('aria-busy'),null,{timeout:60000})}
+      const t=()=>p.evaluate(()=>+document.querySelector('#position').value),kept=()=>p.evaluate(()=>localStorage.getItem('aatf-2026-place')),state=()=>p.evaluate(()=>document.body.dataset.state)
+      const seek=async t=>{await p.evaluate(t=>{const r=document.querySelector('#position');r.value=String(t);r.dispatchEvent(new Event('input'))},t);await p.waitForTimeout(500)}
+      await go();const whole=Math.floor(await p.evaluate(()=>+document.querySelector('#position').max));await p.waitForTimeout(1500);assert.equal(await told(),'','a cover tells nothing')
+      // Kept by an earlier release.
+      await p.evaluate(()=>localStorage.setItem('aatf-2026-place','1300.4'));await go();assert.equal(await told(),`yir2026=1300.${whole}.11`)
+      const [{expires,...rest}]=await c.cookies(film);assert.deepEqual(rest,{name:'yir2026',value:`1300.${whole}.11`,domain:'.aatf.ai',path:'/',httpOnly:false,secure:true,sameSite:'Lax'});near(expires,Date.now()/1000+30*86400,60)
+      // Its link starts the film there by itself, once, and nothing asks for another place.
+      await c.clearCookies();await p.evaluate(()=>localStorage.clear());await go('#play&t=1213');await p.waitForFunction(()=>+document.querySelector('#position').value>=1214)
+      assert.equal(await p.evaluate(()=>location.hash),'');assert.ok(await t()<1218,'at '+await t());assert.equal(await state(),'playing');assert.equal(await told(),'')
+      // Kept and told are the same while it plays, at a stop and after a jump.
+      const same=async month=>{const k=await kept();assert.equal(await told(),`yir2026=${Math.floor(k)}.${whole}.${month}`);near(Number(k),await t(),6);return Number(k)}
+      await p.waitForFunction(()=>+document.querySelector('#position').value>=1231);await same(11)
+      await p.mouse.click(640,400);if(await state()==='playing')await p.mouse.click(640,400);near(await same(11),await t(),.01);await seek(1573);near(await same(12),1573,.02)
+      // The end is reached, and before January nothing changes.
+      await p.keyboard.press('End');await p.waitForTimeout(500);assert.equal(await told(),'yir2026=done');assert.equal(await kept(),null)
+      await seek(20);assert.equal(await told(),'yir2026=done');await seek(100);near(await same(1),100,.02)
+      // From the beginning, also with a place that is kept. Then the film offers that place itself.
+      await go('#play');await p.waitForSelector('#way:not([hidden])');assert.ok(await t()<8);assert.match(await p.locator('#way').innerText(),/^Continue from 1:40/);assert.equal(await told(),`yir2026=100.${whole}.1`)
+      await go('#play&t=20');await p.waitForFunction(()=>+document.querySelector('#position').value>=22);assert.equal(await p.locator('#way').isHidden(),true)
+      await go('#play&t=99999');await p.waitForFunction(()=>+document.querySelector('#position').value>1);assert.ok(await t()<8);assert.equal(await p.evaluate(()=>location.hash),'')
+      await go('#t=1213');await p.waitForTimeout(800);assert.equal(await state(),'paused');near(await t(),1213,.01);assert.deepEqual(errors,[])
+    }finally{await own.close();server.closeAllConnections();server.close()}
+    // On any other host there is no cookie.
+    const p=await open('',{},p=>p.addInitScript(()=>localStorage.setItem('aatf-2026-place','1300.4')));assert.equal(await p.locator('#resume').count(),1);assert.equal(await p.evaluate(()=>document.cookie),'');return p
   },
   async edges(){
     const p=await open('#t=1318'),open_=()=>p.evaluate(()=>document.querySelectorAll('dialog[open],#guide:not([hidden])').length),focus=()=>p.evaluate(()=>document.activeElement.id)
