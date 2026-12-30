@@ -78,7 +78,13 @@ const seeds=Array.from({length:team},(_,i)=>({
   hash:rand(i*710+7),orbit:rand(i*891+3)
 }))
 const bank=(w:number,h:number):Point=>[w*(portrait(w,h)?.5:.709),h*(portrait(w,h)?.636:.52)]
-function sunburst(c:C,t:number){
+// The coin starts above the picture, however tall that is. `above` is how far the
+// top edge is from the middle of the bill. The end of the fall is always the same.
+function coinAt(t:number,above:number){
+  const landed=ease(129.72,130.34,t),higher=Math.max(0,above-343)
+  return (1-landed)*-413-higher*(1-ease(129.72,130.2,t))-29*Math.sin(ease(130.34,130.84,t)*Math.PI)
+}
+function sunburst(c:C,t:number,above:number){
   const fly=ease(128.28,130.32,t),open=ease(130.78,134.78,t)
   const turn=ease(135.68,137.33,t)
   const t1=t-130
@@ -117,8 +123,7 @@ function sunburst(c:C,t:number){
   const landed=ease(129.72,130.34,t)
   if(landed>0){
     const flip=3.95*(1-landed)+3.11*turn
-    const cy=(1-landed)*-413-29*Math.sin(ease(130.34,130.84,t)*Math.PI)
-    c.save();c.translate(0,cy)
+    c.save();c.translate(0,coinAt(t,above))
     c.scale(Math.max(.064,Math.abs(Math.cos(flip))),1)
     const r=58-28*opening+213*turn
     spot(c,0,0,r*1.4,r*1.4,'#492000d3','#57290b00')
@@ -201,7 +206,7 @@ export const library:Shot=(c,w,h,t,a)=>{
   const k=portrait(w,h)?Math.min(.00176*w,.000891*h):Math.min(.001005*w,.00152*h)
   c.save();c.translate(x,y);c.scale(k,k)
   flecks(c,t,0,0,681,688,116)
-  if(t<137.69)alpha(c,1-ease(136.44,137.38,t),()=>sunburst(c,t))
+  if(t<137.69)alpha(c,1-ease(136.44,137.38,t),()=>sunburst(c,t,y/k))
   if(t>137.24)rebuild(c,t)
   c.restore()
 }
