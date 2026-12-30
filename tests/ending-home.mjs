@@ -141,3 +141,23 @@ test('a jump shows the same line as playing',()=>{
     for(const f of [150,-170,-60,96,97,-21,30,53,55,120,149])assert.deepEqual(film(w,h)(f/60),shown.get(f),w+'x'+h+' at '+f/60)
   }
 })
+
+// 33:29 of the film: the red line beside the first note was there in one picture and gone in the next.
+test('between two stations the line has run into its end before it is no longer drawn',async()=>{
+  const drawn=[],c=Object.create(Credits.prototype),place=(id,station)=>({id,matrix:new T.Matrix4(),station,ready:true})
+  const line={length:10,root:new T.Group(),set:(to,from)=>drawn.push([to,from]),at:()=>new T.Vector3()}
+  for(const [a,b,late,until] of [['open','snow',1.6,.2],['pool','films',1.2,.8],['films','lamp',2.9,.8],['lamp','year',3.2,-1.2]]){
+    const p=place(a,{late,red:{leave:[0,0,0],from:lasts[a]-2}}),next=place(b,{red:{enter:[0,0,-9],until}})
+    Object.assign(c,{links:new Map([[a,line]]),lights:{spark:none}})
+    // It is drawn for half a second after its tip has arrived, at least.
+    const shown=Math.max(late,until+.5);let old
+    for(let f=0;f/60<shown;f++){
+      drawn.length=0;c.lead(p,next,at[b]+f/60);const [[to,from]]=drawn,left=to-from
+      if(f/60>until)assert.equal(to,10,a+': its tip is there')
+      if(f/60<shown-.91)assert.equal(from,0,a+': all of it is there at '+f/60)
+      if(old!==undefined&&f/60>until+.02)assert(left<=old&&old-left<.35,a+': it goes at once, '+(old-left)+' at '+f/60)
+      old=left
+    }
+    assert(old<.02,a+': '+old+' is left of it at its last picture')
+  }
+})

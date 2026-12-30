@@ -310,6 +310,8 @@ export class Credits{
     position.applyMatrix4(p.matrix);target.applyMatrix4(p.matrix)
     return {position,ahead:target.sub(position).normalize(),fov:v.fov,roll:v.roll??0,focus,blur:v.blur??.35,hall:p.station!.hall?.(f)??1,plain:v.plain??0}
   }
+  // Until when the line between two stations is drawn.
+  private gone(a:Place,b:Place){return at[b.id]+Math.max(a.station!.late??over,runs(b.station!))}
   // From the end of one station to the start of the next the line runs on by
   // itself, low over the floor.
   private lead(a:Place,b:Place,time:number){
@@ -328,7 +330,9 @@ export class Credits{
       lift(l.root);this.links.set(a.id,l);this.scene.add(l.root)
     }
     const t0=at[a.id]+(from.from??lasts[a.id]-2),t1=at[b.id]+(to.until??0),k=sat((time-t0)/Math.max(.1,t1-t0)),run=k*k*(3-2*k)*.6+k*.4
-    l.set(l.length*run,0,0,1)
+    // Its tail follows it into its end, or it would be gone from one picture to the next.
+    const gone=this.gone(a,b)
+    l.set(l.length*run,l.length*soft((time-gone+.9)/.9),0,1)
     if(k>0&&k<1)this.lights.spark(l.at(l.length*run),[1.4,.16,.06],.55)
   }
   // Into a painted place it does not stay behind: all of it runs into its end there.
@@ -437,7 +441,7 @@ export class Credits{
     for(const l of this.links.values())l.root.visible=false
     if(!alone)this.places.forEach((p,i)=>{
       const next=this.places[i+1]
-      if(p.ready&&next?.ready&&time>at[next.id]-lasts[p.id]&&time<at[next.id]+Math.max(p.station!.late??over,runs(next.station!)))this.lead(p,next,time)
+      if(p.ready&&next?.ready&&time>at[next.id]-lasts[p.id]&&time<this.gone(p,next))this.lead(p,next,time)
     })
     a.eye.value.copy(c.position);a.reach.value=Math.tan(c.fov*Math.PI/360)
     const shown=sat(look.hall)
