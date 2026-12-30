@@ -10,6 +10,7 @@ import {lookAround} from './look.ts'
 import type {Make} from '../station.ts'
 import type {Visit} from '../credits.ts'
 import {upright} from '../shape.ts'
+import {away,link} from '../../code.ts'
 
 // What the page itself lays over the credits: the address as a real link, the
 // way into both companions while their films stand, and the end of the film.
@@ -18,7 +19,6 @@ export interface Film{linger?(seconds:number):boolean|void,visit?(make:Make,onSt
 type Room=Box&{middle?:number,only?:string}
 const waves='<svg viewBox="0 0 48 32" aria-hidden="true" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M3 14v4m7-8v12m7-17v22m7-16v10m7-18v26m7-19v12m7-8v4"/></svg>'
 const house='<svg viewBox="0 0 48 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 29q21-9 42 0M13 24V13.5l11-9.5 11 9.5V24M20 22v-7h8v7"/></svg>'
-const away='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18L18 6M9 6h9v9"/></svg>'
 const scored='How Astra scored its film',built='How Claude built its town'
 // Where there is little room, a long name stands on two lines: `on` is the second one.
 const two=(name:string,on:string)=>`<span class="two">${name.replace(on,`<span>${on}</span>`)}</span>`
@@ -36,10 +36,11 @@ export function after(film:Film,{length,credits,part='credits'}:{length:number,c
 
   const address=make<HTMLAnchorElement>(`<a id="address" href="${news}" target="_blank" rel="noopener noreferrer" aria-label="news.aatf.ai, AI News Daily (opens in a new tab)" hidden></a>`)
   const beside=stands.map(([kind,text,icon])=>make<HTMLButtonElement>(`<button class="beside" data-${kind} aria-haspopup="dialog" hidden>${icon}<span>${text}</span></button>`))
+  const code=link('Code on GitHub')
   const end=make<HTMLElement>(`<nav id="after" aria-label="After the film" hidden>
     <a class="today" href="${news}" target="_blank" rel="noopener noreferrer">${two('Read today’s AI News Daily','AI News Daily')}${away}<span class="sr"> (opens in a new tab)</span></a>
     <ul><li><button class="large" data-look hidden>Look around</button></li><li><button class="large" data-again>Play again</button></li></ul>
-    <ul><li><button data-listen aria-haspopup="dialog">${two(scored,'scored its film')}</button></li><li><button data-town aria-haspopup="dialog">${two(built,'built its town')}</button></li><li><button data-sources aria-haspopup="dialog">Sources</button></li></ul>
+    <ul><li><button data-listen aria-haspopup="dialog">${two(scored,'scored its film')}</button></li><li><button data-town aria-haspopup="dialog">${two(built,'built its town')}</button></li><li><button data-sources aria-haspopup="dialog">Sources</button></li>${code&&`<li>${code}</li>`}</ul>
   </nav>`)
   screen.after(address,...beside,end)
   // Sources: everything by name, always one click away.
@@ -102,7 +103,8 @@ export function after(film:Film,{length,credits,part='credits'}:{length:number,c
   // First every row whole, then with broken rows, as a column, or with the long names on
   // two lines. A phone on its side has room for one narrow column beside the lamp, and the
   // first line stands beside the icons. Where there is no such place at all, the others run
-  // along the foot of the picture. After the credits no way on is ever left out.
+  // along the foot of the picture. After the credits no way on is ever left out, but for the
+  // code where it alone would send the others down there.
   function stand(w:number,h:number){
     const from=screen.getBoundingClientRect(),places:Room[]=(part==='credits'?morning:paper)(w,h)
     const [today,...rows]=[...end.children] as HTMLElement[],icons=()=>document.getElementById('modes')?.getBoundingClientRect()
@@ -133,12 +135,18 @@ export function after(film:Film,{length,credits,part='credits'}:{length:number,c
       const across=side?Math.max(...rows.map(r=>r.scrollWidth)):end.scrollWidth
       return end.offsetHeight<=foot-top+1&&across<=wide+1&&(broken||whole)
     })
-    const all=part==='credits',high=upright(w,h)
-    for(const size of [1,.92,.85])if(fits(size,false))return
-    for(const size of [1,.92,.85,.8])if(size>.8&&fits(size,true)||all&&(size>.8&&fits(size,true,'column')||high&&fits(size,true,'tight')))return
-    if(!all)for(const size of [1,.92,.85])if(fits(size,true,'least'))return
-    if(all&&!high)for(const size of [1,.92,.85])if(fits(size,true,'tight'))return
-    if(all&&!high)for(const size of [1,.92,.85])if(fits(size,true,'side')||fits(size,true,'side low'))return first()
+    const all=part==='credits',high=upright(w,h),way=end.querySelector<HTMLElement>('[data-code]')
+    const stands=()=>{
+      for(const size of [1,.92,.85])if(fits(size,false))return true
+      for(const size of [1,.92,.85,.8])if(size>.8&&fits(size,true)||all&&(size>.8&&fits(size,true,'column')||high&&fits(size,true,'tight')))return true
+      if(!all)for(const size of [1,.92,.85])if(fits(size,true,'least'))return true
+      if(all&&!high)for(const size of way&&!way.hidden?[1,.92,.85,.8]:[1,.92,.85])if(fits(size,true,'tight'))return true
+      if(all&&!high)for(const size of [1,.92,.85])if((way&&!way.hidden?['side low','side']:['side','side low']).some(kind=>fits(size,true,kind))){first();return true}
+      return false
+    }
+    if(way)way.hidden=false
+    if(stands())return
+    if(way){way.hidden=true;if(stands())return;way.hidden=false}
     end.className='foot';end.style.setProperty('--size',w<1000?'.85':'1')
     const {edge,floor}=bar()
     end.style.setProperty('--edge',edge+'px');end.style.setProperty('--floor',floor+'px')

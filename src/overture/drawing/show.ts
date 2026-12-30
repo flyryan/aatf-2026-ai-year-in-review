@@ -9,6 +9,7 @@ import type {Remote} from '../player.ts'
 import {type Tape,CardDraw,Paint,record} from './tape.ts'
 import {type Facts,Reel} from './reel.ts'
 import {same} from './same.ts'
+import {link} from '../../code.ts'
 
 const long=9000,rests=2600
 const number=(n:number)=>n.toLocaleString('en-US')
@@ -150,7 +151,7 @@ function open(host:Host,reel:Reel,view:HTMLCanvasElement,cover:HTMLCanvasElement
     if(going){
       // A picture that took long doesn't make the drawing jump.
       at=Math.min(1,at+Math.min(100,now-was)/long);was=now
-      if(at>=1){going=false;if(!touched)rest=window.setTimeout(()=>{if(!box.contains(document.activeElement)||!document.activeElement!.matches(':focus-visible'))shut()},rests)}
+      if(at>=1){going=false;if(!touched)rest=window.setTimeout(()=>{if(!box.querySelector(':focus-visible,a:hover'))shut()},rests)}
     }
     paint();if(done)return
     icon()
@@ -192,7 +193,7 @@ function open(host:Host,reel:Reel,view:HTMLCanvasElement,cover:HTMLCanvasElement
   // A headset's button, say, can start the film from outside.
   const plays=new MutationObserver(()=>{if(film.playing())shut()})
   plays.observe(document.body,{attributeFilter:['data-state']})
-  facts.innerHTML=line(reel.facts,ms).map(s=>'<span>'+s+'</span>').join(' ')
+  facts.innerHTML=[...line(reel.facts,ms).map(s=>'<span>'+s+'</span>'),link('Read the code on GitHub')].join(' ').trim()
   film.stay(true)
   document.body.classList.add('drawing')
   theater.append(box)
