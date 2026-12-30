@@ -1276,9 +1276,9 @@ Most of the checks passed with two patches from the authors. A Lean check doesn�
 
 ### Google added safeguards to keep Gemini from helping break encryption
 
-Google DeepMind began adding dedicated safeguards to its latest Gemini models, Carbon and Neon. They are meant to stop anyone from using Gemini to break or weaken widely used cryptography. Google also wrote the ban into its usage policy. Defensive security work, teaching and mathematical proofs stay allowed.
+Google DeepMind began adding dedicated safeguards to its latest Gemini models, Carbon and Neon. They are meant to stop anyone from using Gemini to break or weaken widely used cryptography. Google said it would also spell out the ban in its usage policy. Defensive security work, teaching and mathematical proofs stay allowed.
 
-Google named recent progress in cryptanalysis with AI as the reason. It reported no finding of its own and said the safeguards can sometimes refuse harmless requests. [Dec 27 · Google DeepMind](https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/) · [TechCrunch](https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/) · [AATF · Dec 28 news](https://news.aatf.ai/?date=2026-12-28&category=news#item-ada124030844) · [AATF · Dec 28 news](https://news.aatf.ai/?date=2026-12-28&category=news#item-99cfc17fa9f4)
+Google named recent progress in cryptanalysis with AI as the reason. It reported no finding of its own and said the safeguards can sometimes refuse harmless requests. [Dec 27 · Google DeepMind](https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/) · [TechCrunch](https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/) · [Usage policy from January 5, 2027](https://policies.google.com/terms/generative-ai/use-policy/update) · [AATF · Dec 28 news](https://news.aatf.ai/?date=2026-12-28&category=news#item-ada124030844) · [AATF · Dec 28 news](https://news.aatf.ai/?date=2026-12-28&category=news#item-99cfc17fa9f4)
 
 ### Google said an attacker copied code from two Gemini 4 models
 

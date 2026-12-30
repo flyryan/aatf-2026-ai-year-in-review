@@ -4,12 +4,12 @@
     "selected": 455,
     "stories": 510,
     "prior": 99,
-    "words": 13624,
+    "words": 13628,
     "scenes": 228,
     "daily": 500,
-    "links": 540,
+    "links": 541,
     "firsthand": 491,
-    "sources": 733,
+    "sources": 735,
     "guidedScenes": 180,
     "guidedSeconds": 1938,
     "through": "2026-12-29"
@@ -10790,7 +10790,7 @@
       "month": 12,
       "topic": "Security & safety",
       "title": "Anthropic switched off a hidden device check in Claude Desktop",
-      "detail": "A user took the Windows app apart and found an encrypted module called Umber Finch. In an offline test it ran 153 system queries and gathered device identifiers, hardware and network data and information about keyboard and mouse activity. Anthropic’s Addy Osmani said it had been a test on some accounts to catch account farms and people reselling access, that it didn’t read chats and that it was switched off after the criticism.",
+      "detail": "A user took the Windows app apart and found an encrypted module called Umber Finch. In an offline test it ran 153 system queries and gathered device identifiers, hardware and network data and information about keyboard and mouse activity. Anthropic’s Addy Osmani said it had been a test to catch account farms and people reselling access, and that it didn’t read chats. Anthropic switched it off, apologized and said it was deleting the data. It had run on fewer than 10% of personal accounts using the app.",
       "evidence": "Firsthand",
       "sources": [
         {
@@ -10800,10 +10800,15 @@
         {
           "label": "The Decoder",
           "url": "https://the-decoder.com/anthropic-faces-criticism-over-hidden-data-collection-in-claude-apps/"
+        },
+        {
+          "label": "Anthropic’s support page",
+          "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
         }
       ],
       "archive": [
-        "https://news.aatf.ai/?date=2026-12-29&category=news#item-07643c0a6bf3"
+        "https://news.aatf.ai/?date=2026-12-29&category=news#item-07643c0a6bf3",
+        "https://news.aatf.ai/?date=2026-12-30&category=news#item-f00e5d8bfab7"
       ],
       "place": "Research"
     },
@@ -10813,7 +10818,7 @@
       "month": 12,
       "topic": "Security & safety",
       "title": "Google added safeguards to keep Gemini from helping break encryption",
-      "detail": "Google DeepMind began adding dedicated safeguards to Gemini Carbon and Neon. They are meant to stop anyone from using the models to break or weaken widely used cryptography. Google also updated its usage policy. Defensive security work, teaching and mathematical proofs stay allowed.",
+      "detail": "Google DeepMind began adding dedicated safeguards to Gemini Carbon and Neon. They are meant to stop anyone from using the models to break or weaken widely used cryptography. Google said it would also spell out the ban in its usage policy. Defensive security work, teaching and mathematical proofs stay allowed.",
       "evidence": "Firsthand",
       "sources": [
         {
@@ -10823,6 +10828,10 @@
         {
           "label": "TechCrunch",
           "url": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/"
+        },
+        {
+          "label": "Usage policy from January 5, 2027",
+          "url": "https://policies.google.com/terms/generative-ai/use-policy/update"
         }
       ],
       "archive": [
@@ -10850,7 +10859,7 @@
         }
       ],
       "archive": [
-        "https://news.aatf.ai/?date=2026-12-29&category=news#item-7652fce639f1"
+        "https://news.aatf.ai/?date=2026-12-30&category=news#item-724d9d4ebb74"
       ],
       "place": "Chapter"
     },

@@ -511,7 +511,7 @@
     },
     {
       "title": "Google added safeguards to keep Gemini from helping break encryption",
-      "copy": "Google DeepMind began adding dedicated safeguards to its latest Gemini models, Carbon and Neon. They are meant to stop anyone from using Gemini to break or weaken widely used cryptography. Google also wrote the ban into its usage policy. Defensive security work, teaching and mathematical proofs stay allowed.",
+      "copy": "Google DeepMind began adding dedicated safeguards to its latest Gemini models, Carbon and Neon. They are meant to stop anyone from using Gemini to break or weaken widely used cryptography. Google said it would also spell out the ban in its usage policy. Defensive security work, teaching and mathematical proofs stay allowed.",
       "refs": [
         "gemini-crypto"
       ],
