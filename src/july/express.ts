@@ -93,11 +93,12 @@ export function trainPose(w:number,h:number,t:number,from?:Point){
   return {d,nose:nose+dx,line:line+dy,scale,post,dx,dy}
 }
 
-function gantry(c:C,w:number,h:number,t:number){
+export function gantry(c:C,w:number,h:number,t:number){
   // The lower and upper braces cross the lens at different distances.
   for(const [at,d] of [[5.69,.029],[6.82,.062]]){
     const x=w*(.5-(t-at)*1.6),width=d*w
-    if(x< -width*3||x>w+width*3)continue
+    // The brace leans: its foot comes into the picture before the post, and its head leaves after it.
+    if(x< -width-.14*h||x>w+width+.36*h)continue
     c.save();c.translate(x,0)
     c.fillStyle=tint(c,-width,0,width,0,'#141a2600','#17202bdb','#131e29','#1f2a36','#24384700')
     c.fillRect(-width,-h,2*width,h*3)
