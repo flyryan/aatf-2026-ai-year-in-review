@@ -230,10 +230,13 @@ const page=html.replace('<script type="module"', `<meta name="film-cels" content
   <meta name="film-ending-style" content="./${rest.style}">`:''}
   <script type="module"`)
 if(/atlassian\.net|sharepoint\.com|\/Users\/|working\/|localhost|sk-or-v1-|OPENROUTER_API_KEY|\.env\b/i.test(page))throw Error('Private reference in public page')
-const whole=page.replace('</head>',metadata+'\n</head>')
+// Search engines may list the film. Every other cut stays out of them.
+const unlisted=/\s*<meta name="robots" content="noindex,nofollow">/
+if(!unlisted.test(page))throw Error('Expected an unlisted page')
+const whole=(film?page.replace(unlisted,''):page).replace('</head>',metadata+(film?'\n  <link rel="canonical" href="https://2026.aatf.ai/">':'')+'\n</head>')
 if(film)writeFileSync(dest('assets/early.js'),(await transformWithEsbuild(readFileSync('src/overture/early.js','utf8'),'early.js',{minify:true})).code)
 writeFileSync(dest('index.html'),film?soon(whole,scoreFile,'assets/early.js'):whole)
-writeFileSync(dest('robots.txt'),'User-agent: *\nDisallow: /\n')
+writeFileSync(dest('robots.txt'),'User-agent: *\n'+(film?'Allow':'Disallow')+': /\n')
 writeFileSync(dest('_headers'),`/*
   X-Robots-Tag: noindex, nofollow, noarchive, noimageindex
   Referrer-Policy: no-referrer

@@ -58,7 +58,7 @@ test('Hosted November cels keep their player keys and use single-directory URLs'
   }
   writeFileSync(join(root,'index.html'),`<meta name="film-cels" content='${JSON.stringify(cels)}'>
     <meta name="film-audio" content="./audio/test.m4a"><meta name="film-rewind">
-    <meta name="robots" content="noindex,nofollow"><button aria-label="Play from August"></button>`)
+    <link rel="canonical" href="https://2026.aatf.ai/"><button aria-label="Play from August"></button>`)
   const {files,release}=filmFiles(root)
   const hosted=JSON.parse(files.get(release.entry).toString().match(/name="film-cels" content='([^']+)'/)[1])
   assert.equal(asset(release.packed).name,'index-br.txt')
@@ -151,6 +151,16 @@ test('An incomplete upload or an older run cannot replace a working film',async(
   assert.equal((await send('activate',{...job,attempt:'0'})).status,409)
   bucket.put=async()=>null
   assert.equal((await send('activate')).status,409)
+})
+
+test('Search engines may list the film and its cover, but none of the files behind it',async()=>{
+  const at=(n,name)=>'/film/'+n.repeat(64)+'/'+name
+  const named={entry:at('1','index.html'),cover:at('2','cover.jpg'),licenses:at('3','licenses.txt'),robots:at('4','robots.txt')}
+  const item={body:'test',size:4,httpEtag:'"x"',customMetadata:{...named,commit:job.commit}}
+  const bucket={get:async()=>item,head:async()=>item}
+  const said=async path=>(await film.fetch(new Request('https://2026.aatf.ai'+path,{method:'HEAD'}),{RELEASES:bucket},{waitUntil(){}})).headers.get('x-robots-tag')
+  for(const path of ['/','/index.html','/cover.jpg','/robots.txt',named.cover])assert.equal(await said(path),null,path)
+  for(const path of ['/licenses.txt',at('5','august/wave.avif'),at('6','assets/december-A1.js')])assert.match(await said(path),/^noindex/,path)
 })
 
 test('Both the staged page and the homepage prohibit edge injection and keep the CSP',async()=>{

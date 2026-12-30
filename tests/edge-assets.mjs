@@ -32,7 +32,7 @@ test('every file that goes along with the Worker is small enough for Cloudflare,
 test('the list of what stays behind is no part of a release',t=>{
   const root=site(t,{'brand/aatf.webp':10,'cover.jpg':10,'licenses.txt':10,'robots.txt':10,'audio/score.m4a':10})
   writeFileSync(join(root,'index.html'),`<meta name="film-cels" content='{}'><meta name="film-audio" content="./audio/score.m4a"><meta name="film-rewind">
-    <meta name="robots" content="noindex,nofollow"><button aria-label="Play from August"></button>`)
+    <link rel="canonical" href="https://2026.aatf.ai/"><button aria-label="Play from August"></button>`)
   edgeAssets(root)
   const names=[...filmFiles(root).files.keys()].map(path=>asset(path).name)
   assert.ok(names.includes('audio/score.m4a'))

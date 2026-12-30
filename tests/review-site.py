@@ -112,7 +112,9 @@ def check_site(p):
           const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))
           return [r.status,r.headers.get('x-robots-tag'),Array.from(hash,v=>v.toString(16).padStart(2,'0')).join('')]
         }""",path)
-        assert s==200 and 'noindex' in (directives or '') and digest==sha256(f.read_bytes()).hexdigest(),(path,s,digest)
+        # Search engines may list the page and show its cover. Nothing else.
+        listed=path in ('','cover.jpg','robots.txt')
+        assert s==200 and listed!=('noindex' in (directives or '')) and digest==sha256(f.read_bytes()).hexdigest(),(path,s,directives,digest)
     for f in (site/'audio').glob('*.m4a'):
         data=f.read_bytes()
         assert data==(Path('public')/months[-1].lower()/('review.m4a' if september else 'score.m4a')).read_bytes()
@@ -239,7 +241,7 @@ with sync_playwright() as pw:
     }""")
     opened=monotonic()
     r=p.goto(base,wait_until='commit')
-    assert r.status==200 and 'noindex' in r.headers.get('x-robots-tag','')
+    assert r.status==200 and 'noindex' not in r.headers.get('x-robots-tag','')
     assert "default-src 'self'" in r.headers.get('content-security-policy','')
     ready(p)
     print(kind,host,'ready',round(monotonic()-opened,2),'s',flush=True)
