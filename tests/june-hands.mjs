@@ -91,16 +91,28 @@ test('The pieces of an arm meet along the knuckles and the wrist',()=>{
 })
 
 test('The cut end of a sleeve never shows',()=>{
-  const ends={left:[[0,1207],[640,1287]],right:[[926,1343],[702,1789]]}
-  for(const [w,h] of [...shapes,[412,924],[360,840],[344,882],[344,912]])for(let t=68;t<80.6;t+=1/20){
+  // The right sleeve is cut on two sides, which meet in a corner.
+  const ends={left:[[[0,1207],[640,1287]]],right:[[[926,1343],[702,1789]],[[543,1708],[705,1787]]]}
+  for(const [w,h] of [...shapes,[430,932],[393,852],[360,780],[412,915],[360,800],[412,924],[360,840],[344,882],[344,912]])for(let t=68;t<80.6;t+=1/20){
     const f=sewingFrame(w,h,t),high=f.width*h/w
-    for(const side of sides){
-      const pose=poseAt(side,t,sewingAt(t),w/h),[[a,b],[p,q]]=ends[side]
-      for(let u=0;u<=1;u+=.1){
+    for(const side of sides)for(const [[a,b],[p,q]] of ends[side]){
+      const pose=poseAt(side,t,sewingAt(t),w/h)
+      for(let u=0;u<=1;u+=.02){
         const [x,y]=place(side,pose,a+(p-a)*u,b+(q-b)*u)
         assert.ok(x<f.left||x>f.left+f.width||y<f.top||y>f.top+high,`${w}x${h} ${side} at ${t.toFixed(2)}`)
       }
     }
+  }
+})
+
+test('A narrow picture moves only her sleeves, never a hand, and a wide one nothing',()=>{
+  for(const side of sides)for(let t=68;t<80.6;t+=.1){
+    const s=sewingAt(t),usual=poseAt(side,t,s)
+    for(const shape of [.37,.42,.45,.4615,.475]){
+      const pose=poseAt(side,t,s,shape)
+      assert.deepEqual([pose.ground.slice(0,3),pose.lift,pose.x,pose.y],[usual.ground.slice(0,3),usual.lift,usual.x,usual.y])
+    }
+    for(const shape of [.48,9/16,3/4,4/3,16/9])assert.deepEqual(poseAt(side,t,s,shape),usual)
   }
 })
 
