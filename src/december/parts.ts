@@ -13,7 +13,7 @@ const pieces:Record<StationId,string>={
   pool:'The camera through the pool',
   films:'Two films by two AIs',
   lamp:'The lamp and the pressed word',
-  year:'Eight days of work',
+  year:'Fifteen days of work',
   names:'Credits',
   dawn:'New Year’s morning'
 }

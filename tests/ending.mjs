@@ -256,6 +256,24 @@ test('year: a running time is seen only above the name of its day, and whole whe
     }
   }
 })
+test('year: no new window crosses the running time of the last tower',()=>{
+  const {chartOf,heightOf,flight,later,whole,raised,seen,days}=year
+  for(const [w,h] of [[1920,1080],[1376,970],[970,1322],[844,390],[390,844],[320,568],[390,664],[1680,720],[1024,768]]){
+    const ratio=w/h,phone=w<h,c=chartOf(ratio),middle=c.first+(days-1)*c.step,u=phone?Math.min(w/390,h/740):Math.min(w/1280,h/720)
+    const size=Math.min((phone?14:25)*u,c.column*w/3.1),half=size*1.5,wide=c.wide/c.columns
+    for(let n=0;n<later-whole;n++)for(let way=0;way<1;way+=1/48){
+      const t=flight.from+n*flight.step+way*flight.lasts,k=(1-way)**2.4,slot=whole+n,s=1+(flight.larger-1)*k,roll=flight.rolls*k
+      const foot=seen(t,ratio,[middle,heightOf(c,whole)+(heightOf(c,later)-heightOf(c,whole))*raised(t),c.z+.05]),line=foot[1]*h-(phone?6:9)*u
+      // The same as in days.ts, as high as chance can take it.
+      for(const right of flight.right)for(const near of flight.near){
+        const x=middle+((slot%c.columns)+.5)*wide-c.wide/2+right*k,y=c.foot+(Math.floor(slot/c.columns)+.5)*c.high+flight.above[1]*k**flight.sinks,z=c.z+.03+near*k
+        if(seen(t,ratio,[x-wide*s/2,y,z])[0]*w>foot[0]*w+half)continue
+        const top=seen(t,ratio,[x,y+(wide*Math.sin(roll)+c.high*Math.cos(roll))*s/2,z])[1]*h
+        assert.ok(top>=line,'window '+n+' at '+t.toFixed(2)+' on '+w+'x'+h)
+      }
+    }
+  }
+})
 test('year: no picture flies over the date',()=>{
   const {build,chartOf,seen,look,cue}=year,city=build(),mix=(a,b,k)=>a+(b-a)*k,eye=new T.PerspectiveCamera(),v=new T.Vector3()
   for(const [w,h] of [[390,844],[390,740],[768,1024],[1280,720],[1920,950],[2560,1080],[1024,768]]){

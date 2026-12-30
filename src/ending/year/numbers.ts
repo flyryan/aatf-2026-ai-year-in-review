@@ -1,4 +1,6 @@
 import book from '../../../art/ending/year/windows.json' with {type:'json'}
+import past from '../../previously/times.json' with {type:'json'}
+import {length} from '../timing.ts'
 
 // Every number that `year` and `names` show, in one place.
 //
@@ -13,6 +15,11 @@ export const made={
   until:{day:24,minutes:6*60+36},
   lengths:[169,498,673,1118,1204,1572,1868,2164]
 } as const
+// Work went on after that cut, until the release: it is announced on December 31, before
+// 1:57 PM, and so inside the fifteenth day. If that date moves, this is the one place for it.
+export const released={day:15,says:'Fifteen days'} as const
+// How long the film is today, with the look back it begins with. Never typed in.
+export const today=length+past.lead
 export const days=made.lengths.length
 export const minutes=Math.floor(made.lengths[days-1]/60)
 export const long=(seconds:number)=>Math.floor(seconds/60)+':'+String(Math.floor(seconds)%60).padStart(2,'0')

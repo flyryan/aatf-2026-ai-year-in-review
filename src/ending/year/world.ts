@@ -1,7 +1,8 @@
-import {Group,Vector3,Vector4,type DataTexture,type IUniform} from 'three'
+import {Group,Vector3,Vector4,type DataTexture,type IUniform,type Texture} from 'three'
 import type {Kit,Step} from '../station.ts'
 import {upright} from '../shape.ts'
 import {line,type Line} from '../world/line.ts'
+import {lift} from '../world/type.ts'
 import {build,route,type City} from './city.ts'
 import {thread} from './swirl.ts'
 import {Runner} from './runner.ts'
@@ -46,6 +47,7 @@ export class World{
   private readonly pages=new Pages()
   private readonly shared:Record<string,IUniform>
   private table?:DataTexture
+  private later?:Texture
   private threads?:Threads
   // Four strokes that take over from each other: through the streets, past the
   // eight days, through the swirl, and down the middle of the river.
@@ -69,7 +71,7 @@ export class World{
   constructor(private readonly kit:Kit){
     this.city=build()
     this.shared={now:{value:0},fogs:{value:new Vector4(1/126,.0052,.0118,.0225)},hush:{value:new Vector3(1,1,1)},
-      flow:{value:null},pageA:{value:this.pages.sheets[0]},pageB:{value:this.pages.sheets[1]},pageC:{value:this.pages.sheets[2]},close1:{value:this.pages.close},chart:{value:new Vector4()},chart2:{value:new Vector4()},riverAt:{value:new Vector4()},goalA:{value:new Vector3()},goalB:{value:new Vector3()},
+      flow:{value:null},pageA:{value:this.pages.sheets[0]},pageB:{value:this.pages.sheets[1]},pageC:{value:this.pages.sheets[2]},close1:{value:this.pages.close},later:{value:null},chart:{value:new Vector4()},chart2:{value:new Vector4()},riverAt:{value:new Vector4()},goalA:{value:new Vector3()},goalB:{value:new Vector3()},
       reach:kit.air.reach,size:kit.air.size}
   }
   // The river's line, for whoever draws it on.
@@ -87,14 +89,17 @@ export class World{
   arrange(ratio:number){
     if(this.shape===ratio||!this.red)return
     this.shape=ratio
-    const chart=chartOf(ratio),{points,from,to}=pass(chart,ratio);setChart(chart,this.shared)
+    const chart=chartOf(ratio),{points,ring,from,to}=pass(chart,ratio);setChart(chart,this.shared)
     if(this.past){this.group.remove(this.past.root);this.past.dispose()}
-    const past=this.past=line(this.kit,{points:points.map(([x,z])=>[x,.05,z] as const),width:.19,unrest:0})
+    const past=this.past=line(this.kit,{points:[...points.map(([x,z])=>[x,.05,z] as const),...ring],width:.19,unrest:0})
+    // A station is lifted once, when it is built. This line may come later, with a new shape of the picture.
+    lift(past.root)
     this.group.add(past.root)
-    // How far along it the first day begins and the last one ends.
-    // Counted back from its end, and no farther than its bend.
-    const reach=(x:number,k:number)=>{let m=past.length;while(m>k&&past.at(m).x>x&&past.at(m-k).x<past.at(m).x)m-=k;return m}
-    this.pastFrom=reach(from,.1);this.pastTo=reach(to,.1)
+    // How far along it the last day ends, just before the ring, and the first one begins:
+    // counted back from there, and no farther than its bend.
+    let m=0;while(m<past.length&&past.at(m).x<to-chart.step*.14)m+=.1
+    this.pastTo=m;while(m>.1&&past.at(m).x>from&&past.at(m-.1).x<past.at(m).x)m-=.1
+    this.pastFrom=m
   }
   static of(kit:Kit){
     const world=kept.get(kit)??new World(kit)
@@ -115,11 +120,13 @@ export class World{
     this.table=this.shared.flow.value=yield* flowTable()
     yield 'work'
     yield* this.pages.load(this.kit)
+    // Its pixels as they are: the towers mix them like those of the pages.
+    this.later=this.shared.later.value=yield* this.kit.texture('ending/year/later.avif',{color:'',aniso:1})
     const w=this.windows=new Windows(this.city,this.shared)
     yield 'work'
     const {width,height}=this.kit.renderer.domElement,small=upright(width,height)
     this.town=new Town(this.city,this.shared);this.towers=new Towers(this.shared);this.threads=new Threads(this.shared,small?3200:6000,small?10:14)
-    this.group.add(...this.town.meshes,...this.towers.meshes,...w.meshes,...this.threads.meshes)
+    this.group.add(...this.town.meshes,...this.towers.meshes,...this.towers.coming,...w.meshes,...this.threads.meshes)
     yield 'work'
     const way=route(),points=way.points.map(([x,z])=>[x,.05,z] as const)
     yield 'work'
@@ -155,9 +162,9 @@ export class World{
     to+=(this.straight-to)*smooth(cue.streets,cue.streetsEnd,t)
     const over=t>=cue.pulled+.05
     this.red!.set(over?0:to,0,0,.9)
-    // Past the eight days, one every three beats. Then home, its end first.
+    // Past the eight days, one every three beats. Then once round the last one, and home, its end first.
     const past=this.past!,gone=(t-cue.days[0])/(cue.day*days)
-    const at=t<cue.days[0]?this.pastFrom*smooth(cue.streetsEnd-.1,cue.days[0]+.12,t):this.pastFrom+(this.pastTo-this.pastFrom)*sat(gone)+(past.length-this.pastTo)*smooth(1,1.06,gone)
+    const at=t<cue.days[0]?this.pastFrom*smooth(cue.streetsEnd-.1,cue.days[0]+.12,t):this.pastFrom+(this.pastTo-this.pastFrom)*sat(gone)+(past.length-this.pastTo)*(.5*smooth(cue.circle,cue.circled,t)+.5*sat((t-cue.circle)/(cue.circled-cue.circle)))
     past.set(at*(1-smooth(cue.pull,cue.pulled,t)),0,0,.9)
     // Into the swirl with the windows, and up.
     const second=this.second!,run=sat((t-cue.pulled-.3)/4.4),begin=this.straight/second.length
@@ -167,7 +174,7 @@ export class World{
   release(){
     if(--this.users>0)return
     kept.delete(this.kit);this.steps?.return(undefined)
-    this.windows?.dispose();this.town?.dispose();this.threads?.dispose();this.table?.dispose()
+    this.windows?.dispose();this.town?.dispose();this.threads?.dispose();this.table?.dispose();this.later?.dispose()
     this.runner?.dispose();this.towers?.dispose();this.past?.dispose();this.red?.dispose();this.second?.dispose();this.third?.dispose();this.pages.dispose()
   }
 }

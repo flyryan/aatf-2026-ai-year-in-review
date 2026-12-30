@@ -2,20 +2,21 @@ import {cue,lasts} from './time.ts'
 import {look,spot} from './moves.ts'
 import {gold,paintSign,type Sign} from './letters.ts'
 import {upright} from '../shape.ts'
+import {released} from './numbers.ts'
 
 // The words over the city, and where they stand in the picture.
 const statement='900 Gotham',plain='700 Gotham'
 export const address='news.aatf.ai'
 export const every='A new edition is generated every morning.'
-export const days='Made in eight days',how='from the first message to the first full cut, 36 minutes long'
-export type Name='source'|'made'
-export const names=['source','made'] as const
+export const cut='The first full cut',days=released.says,how='from the first message to this release'
+export type Name='source'|'made'|'released'
+export const names=['source','made','released'] as const
 // Far behind the city, so that the lake in its middle mirrors them. Centre and
 // width as parts of the picture, seen at this second.
 export const places=(phone:boolean):Record<Name,{at:readonly [number,number],wide:number,depth:number,when:number}>=>phone?{
-  source:{at:[.5,.222],wide:.86,depth:126,when:9.4},made:{at:[.5,.185],wide:.88,depth:110,when:24}
+  source:{at:[.5,.222],wide:.86,depth:126,when:9.4},made:{at:[.5,.165],wide:.88,depth:110,when:24},released:{at:[.5,.185],wide:.88,depth:110,when:26.6}
 }:{
-  source:{at:[.5,.215],wide:.47,depth:128,when:9.4},made:{at:[.5,.175],wide:.80,depth:110,when:24}
+  source:{at:[.5,.215],wide:.47,depth:128,when:9.4},made:{at:[.5,.150],wide:.80,depth:110,when:24},released:{at:[.5,.182],wide:.80,depth:110,when:26.6}
 }
 const sub=(text:string,size:number,gap:number)=>({runs:[{text}],size,gap})
 export const signs=(phone:boolean,badge?:HTMLImageElement):Record<Name,Sign>=>phone?{
@@ -23,14 +24,18 @@ export const signs=(phone:boolean,badge?:HTMLImageElement):Record<Name,Sign>=>ph
     {runs:[{text:'Every story in this film'}],size:.0755,gap:.035},{runs:[{text:'comes from AI News Daily.'}],size:.0755,gap:.012},
     {runs:[{text:address,font:statement,color:gold}],size:.151,gap:.035},sub('A new edition is generated',.066,.04),sub('every morning.',.066,.010)]},
   // Upright the red line crosses the water where these words would lie.
-  made:{mirror:.14,rows:[{runs:[{text:'Made in',font:statement,color:gold}],size:.168},{runs:[{text:'eight days',font:statement,color:gold}],size:.168,gap:.002},
-    sub('from the first message',.066,.036),sub('to the first full cut,',.066,.008),sub('36 minutes long',.066,.008)]}
+  made:{mirror:.14,rows:[{runs:[{text:'The first',font:statement,color:gold}],size:.178},{runs:[{text:'full cut',font:statement,color:gold}],size:.178,gap:.002}]},
+  released:{mirror:.14,rows:[{runs:[{text:days,font:statement,color:gold}],size:.142},sub('from the first message',.070,.036),sub('to this release',.070,.010)]}
 }:{
   source:{badge,rows:[{runs:[{text:'',font:plain}],size:.125,gap:.008,badge:.142},{runs:[{text:'Every story in this film comes from AI News Daily.'}],size:.0405,gap:.016},
     {runs:[{text:address,font:statement,color:gold}],size:.152,gap:.022},{runs:[{text:every}],size:.0405,gap:.026}]},
-  made:{rows:[{runs:[{text:days,font:statement,color:gold}],size:.1},sub(how,.0282,.016)]}
+  made:{rows:[{runs:[{text:cut,font:statement,color:gold}],size:.1}]},
+  released:{rows:[{runs:[{text:days,font:statement,color:gold}],size:.118},sub(how,.034,.018)]}
 }
-export const times:Record<Name,readonly [number,number,number,number]>={source:[cue.sentence,cue.address,cue.clear,cue.clear+.9],made:[cue.made-.35,cue.made+.75,cue.madeEnd-.2,cue.madeEnd+.5]}
+// The second of the two over the towers takes the place of the first in one sweep, on the chord:
+// wherever a letter of the new one lights up, those of the old one have just gone.
+export const times:Record<Name,readonly [number,number,number,number]>={source:[cue.sentence,cue.address,cue.clear,cue.clear+.9],
+  made:[cue.made-.3,cue.made+.25,cue.again-.28,cue.again+.22],released:[cue.again-.17,cue.again+.45,cue.madeEnd+.1,cue.madeEnd+.6]}
 // Beyond 16:9, and upright on a tablet, a sign keeps its height: there is no
 // more room above it.
 export const widthOf=(name:Name,ratio:number)=>places(upright(ratio))[name].wide*Math.min(1,(upright(ratio)?.5:16/9)/ratio)
