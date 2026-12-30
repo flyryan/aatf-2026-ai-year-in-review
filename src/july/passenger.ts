@@ -108,7 +108,10 @@ export function carriageWindow(c:C,w:number,h:number,t:number,low:boolean,image:
   // Carry the painted cross-section of the sill down to the frame
   // edge. Its upper moulding drops 48.4 units per 100 left of the paw.
   const plate=source(image)
-  c.save();c.transform(1,-.484,0,1,0,1.54)
+  // It reaches further to the left than all the rest. So it is pushed in from beyond the
+  // edge, and has joined the frame before that comes into the picture.
+  const late=low?0:213*(1-ease(0,.146,arrive))
+  c.save();c.translate(late,0);c.transform(1,-.484,0,1,0,1.54)
   c.drawImage(plate,0,plate.height*.75,plate.width*6/820,plate.height*.25,
               -328,615,332,205)
   c.fillStyle=tint(c,-236,0,0,0,'#3b1c128f','#371a1100')
