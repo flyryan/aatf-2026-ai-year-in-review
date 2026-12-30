@@ -1,83 +1,157 @@
 # AATF’s 2026 AI Year in Review
 
-[**Watch the film**](https://2026.aatf.ai/) · Through December 29 · 39:09 · [Start December at 26:12](https://2026.aatf.ai/#t=1572) · [Run it locally](#run-it-locally)
+An animated film about AI in 2026, drawn live in your browser. It runs 39:09, and code in this repository draws every scene while you watch.
 
-The [first 32 seconds](https://2026.aatf.ai/#t=1) take us back to the last line of our 2025 review. “2026 will be faster.” Skunky copies the prediction into his notebook. You can still see it there when he starts counting agents.
+**[Watch the film at 2026.aatf.ai](https://2026.aatf.ai/)** · [How it was made](#how-it-was-made) · [Run it](#run-it) · [Read the code](#read-the-code)
 
-In January, Boris Cherny ran five Claude Code sessions at once in his terminal. In the opening scene, Skunky counts them as five terminal windows light up, each with its own note. By July, a harp and a piano play those five notes as a train pulls out of the station.
+[![Skunky, a skunk with a red scarf, stands on the golden prow of an airship. Across the water a city climbs to a white tower, with gold rings turning around its top and the sun behind it.](docs/pictures/city.webp)](https://2026.aatf.ai/#t=1482.6)
 
-This browser film follows 2026 through the stories we covered in [AI News Daily](https://news.aatf.ai/). Open **Sources** during playback to pause on a story, check the reporting or jump to another date.
+Skunky takes you through the year one month at a time. He starts in January with five Claude Code sessions in a terminal and ends on New Year’s morning, asleep at his desk. The stories come from [AI News Daily](https://news.aatf.ai/), which AATF, the AI Acceleration Task Force at TrendAI, publishes every day. Open **Sources** at any moment to read the story on screen and the reporting behind it.
 
-[![Skunky types at a wooden desk. On the monitor, snow falls around a windmill.](art/may/typing.webp)](https://2026.aatf.ai/#t=330)
+Each picture on this page is a frame of the film. Click one to go to that second.
 
-## How Skunky learned to type
+<table>
+<tr>
+<td width="50%" valign="top"><a href="https://2026.aatf.ai/#t=117.6"><img src="docs/pictures/mars.webp" alt="A white rover follows a dashed line across red dunes. The headline reads: Claude helped plan 456 meters of driving on Mars."></a><br><b>1:57, January.</b> Perseverance drives a route that Claude helped plan.</td>
+<td width="50%" valign="top"><a href="https://2026.aatf.ai/#t=770.9"><img src="docs/pictures/navier-stokes.webp" alt="A blue and green whirlpool seen from above, with a gold light at its center."></a><br><b>12:50, September.</b> The way down into the Navier–Stokes whirlpool.</td>
+</tr>
+<tr>
+<td valign="top"><a href="https://2026.aatf.ai/#t=941.1"><img src="docs/pictures/library.webp" alt="Hundreds of sheets of paper swirl through a round library under a glass dome."></a><br><b>15:41, October.</b> OpenAI released 722 math papers by one AI model. There is a sheet for each.</td>
+<td valign="top"><a href="https://2026.aatf.ai/#t=1423"><img src="docs/pictures/lean.webp" alt="A cathedral made of small blue lights around a glowing rose window. The text reads: Claude used Lean to check its work. The published proof spanned over 17 million lines. One light for each of the 175,187 files."></a><br><b>23:43, November.</b> The Lean proof of the Riemann hypothesis, with one light for each file.</td>
+</tr>
+<tr>
+<td valign="top"><a href="https://2026.aatf.ai/#t=1691.4"><img src="docs/pictures/whale.webp" alt="A blue whale flies over snowy roofs at night with a lit castle on its back."></a><br><b>28:11, December.</b> “The City That Answered”. GPT-6.3 Astra had six hours to make it on its own.</td>
+<td valign="top"><a href="https://2026.aatf.ai/#t=1824.6"><img src="docs/pictures/snow.webp" alt="Snow falls on a small town folded from handwritten paper while Skunky looks on, chin on his paw. The text reads: Now snow. And let the snow take all its time."></a><br><b>30:24, December.</b> “Fourteen Lines”. Claude Opus 5.6 had six hours to make it on its own.</td>
+</tr>
+</table>
 
-[Watch the shot at 5:30](https://2026.aatf.ai/#t=330). Skunky types “Make it snow.” As he presses Enter, his eyes turn to the screen a fraction of a second before his head follows.
+## Watch a picture being drawn
 
-In the first version, his arms disappeared below the frame. The paws at the keyboard looked like they belonged to someone else. We pulled the camera back until we could see both arms from shoulder to fingertip. The camera stays there for the whole shot.
+Pause anywhere and press **D**, or choose **Watch it being drawn**. The player repeats every call that made the picture, in order, and you can drag through them.
 
-- **Drawing.** We used Nano Banana 3 through OpenRouter for the [desk and character studies](art/may/README.md). The [taller painting](public/may/typing-room.webp) gives phones more room above the lamp and below the desk.
-- **Motion.** A five-second Seedance 2.5 study helped us time the glance at the keys and the smile after Enter. The [face animation](src/may/typingFace.ts) follows that timing.
-- **Keystrokes.** The [keyboard map](src/may/keyboard.ts) assigns each letter to a finger. The browser draws [both paws](src/may/paws.ts) and depresses the keys in time with the sound.
+<a href="https://2026.aatf.ai/#t=535"><img src="docs/pictures/drawn.webp" alt="The player draws a frame step by step: a city at sunset, the rails, a signal, a teal steam engine named Fable 5, its carriage and last the headline. A counter runs to 1,030 of 1,030 steps."></a>
 
-[See the commit that joined the pieces](https://github.com/flyryan/2026-ai-year-in-review/commit/c84a9c3b84ece0d8c3de41737a4f7d8aed2cff5e).
+This is [8:55](https://2026.aatf.ai/#t=535): 1,030 steps and three painted pieces. Under the picture, the player says how many milliseconds the film needs for it on your device.
 
-## Follow a detail through the film
+## How it was made
 
-**The windmill.** At [3:10](https://2026.aatf.ai/#t=190) a marble leaves its cup. The puzzle returns in April, [July](https://2026.aatf.ai/#t=601), [August](https://2026.aatf.ai/#t=670) and [September](https://2026.aatf.ai/#t=725), always starting where the marble last stopped. Ring both bells to open the bridge. In [November](https://2026.aatf.ai/#t=1293), the marble crosses on its 24th move and the sails turn. The [rules and shortest solution](research/windmill.md) explain how it works and what an ARC-AGI-3 score measures.
+The film took fifteen days, from the first message on December 16 to the finished cut on December 30. One person directed. AI painted, coded and composed.
 
-**The music.** Listen to the [opening](https://2026.aatf.ai/#t=38), then [July’s train](https://2026.aatf.ai/#t=530). The [lead sheet](art/july/July.abc) gives the tune. The [cue sheet](art/july/music.md) marks the moment the cellos take over the rhythm of the wheels.
+| Who or what | Did what |
+| --- | --- |
+| **Ryan Duff** | The idea, the choice of stories, the direction and the final word |
+| **GPT-6.3 Astra**, OpenAI | Film, code, animation and score, from the opening to December’s first full cut |
+| **Claude Opus 5.6**, Anthropic | From December 22: June’s railway yard, eight December stories, the New Year’s Eve scene and the credits |
+| **Nano Banana 3**, Google | The paintings. June’s railway yard is by **GPT Image 2.5**, OpenAI |
+| **Seedance 2.5 and 2.6**, ByteDance | Short motion studies, watched for timing and movement. The making-of shows single frames of them |
+| **Blender** | Camera plans, the windmill’s mechanism and the mesh of the whale |
+| **GPT-6.3 Astra with OpenAI Sound** | Sound design, Foley and the remastering of the score |
 
-**The greeting.** At [10:44](https://2026.aatf.ai/#t=644) a woman signs “Nice to meet you.” The phone translates, then Skunky waves. The [reference notes](art/august/README.md#the-greeting-at-1012) and [animation tests](tests/august.mjs) cover palm direction, fingertip contact and the pause before he answers.
+No scene is generated video. The paintings are cut into layers, which code moves, lights and combines. The whale, the paper town and the hall of the making-of are built in 3D. The one piece of footage is a clip from Numberphile’s interview with Terence Tao, at [22:19](https://2026.aatf.ai/#t=1339).
 
-**The observatory.** At [12:52](https://2026.aatf.ai/#t=772), the camera rises out of a pool and swings around Skunky. Compare the [Blender camera study](tools/navier-blender.py) with the [browser animation](src/september/witness.ts). The [flow notes](art/september/flow.md) describe how the lights trace the vortex.
+The film tells this story itself, with the first attempts and the notes that changed them, from [33:11](https://2026.aatf.ai/#t=1991.2).
 
-## Run it locally
+### How Skunky learned to type
 
-Use Node.js 24, npm, Google Chrome and FFmpeg (including `ffprobe`). Run these commands from the repository root.
+<table>
+<tr>
+<td width="50%" valign="top"><a href="https://2026.aatf.ai/#t=338"><img src="docs/pictures/typing.webp" alt="Skunky types at a wooden desk under a brass lamp. On the monitor snow falls around a windmill above the words: Make it snow."></a><br><b>5:38.</b> The finished shot.</td>
+<td width="50%" valign="top"><a href="https://2026.aatf.ai/#t=2034.6"><img src="docs/pictures/bones.webp" alt="The same desk in a dark hall. Skunky’s arms and face are painted, and the rest of him is still a gold outline."></a><br><b>33:54.</b> The making-of: fur grows over the drawing.</td>
+</tr>
+</table>
+
+Skunky types “Make it snow.” As he presses Enter, his eyes turn to the screen a fraction of a second before his head follows.
+
+In the first version, his arms disappeared below the frame, and the paws at the keyboard looked like they belonged to someone else. We pulled the camera back until both arms were visible from shoulder to fingertip. The camera stays there for the whole shot.
+
+- **Drawing.** Nano Banana 3 painted the [desk and character studies](art/may/README.md). A [taller painting](public/may/typing-room.webp) gives phones more room above the lamp and below the desk.
+- **Motion.** A five-second Seedance study helped us time the glance at the keys and the smile after Enter. The [face animation](src/may/typingFace.ts) follows that timing.
+- **Keystrokes.** The [keyboard map](src/may/keyboard.ts) assigns each letter to a finger. The browser draws [both paws](src/may/paws.ts) and presses the keys in time with the sound.
+
+The shot was in the film 90 minutes after the note about the first paws.
+
+### The windmill
+
+[![A wooden box with nine brass gears over painted water, two bells and a windmill. A red marble sits on a gear, and a cursor points at the next one.](docs/pictures/windmill.webp)](https://2026.aatf.ai/#t=731.5)
+
+The film explains ARC-AGI-3 with a puzzle of its own. At [3:10](https://2026.aatf.ai/#t=190) a marble leaves its cup. The puzzle returns in April, [July](https://2026.aatf.ai/#t=601), [August](https://2026.aatf.ai/#t=670) and [September](https://2026.aatf.ai/#t=725), always where the marble last stopped. In [November](https://2026.aatf.ai/#t=1293) the marble crosses the bridge on its 24th move, and the sails turn. To play it yourself, choose **Windmill game** on the last screen of the film and ring both bells to open the bridge. The [windmill notes](research/windmill.md) have the rules, the shortest solution and what an ARC-AGI-3 score measures.
+
+### Three more to look for
+
+- **Five notes.** In the [opening](https://2026.aatf.ai/#t=38) five terminal windows light up, each with its own note. A harp and a piano play the same notes as [July’s train](https://2026.aatf.ai/#t=530) leaves the station. Read the [lead sheet](art/july/July.abc) and the [cue sheet](art/july/music.md).
+- **The greeting.** At [10:44](https://2026.aatf.ai/#t=644) a woman signs “Nice to meet you” in ASL. The phone translates, then Skunky waves. The [notes](art/august/README.md#the-greeting-at-1012) and the [tests](tests/august.mjs) cover palm direction, fingertip contact and the pause before he answers.
+- **The observatory.** At [12:52](https://2026.aatf.ai/#t=772) the camera rises out of a pool and swings around Skunky. Compare the [Blender study](tools/navier-blender.py) with the [animation in the browser](src/september/witness.ts). The [flow notes](art/september/flow.md) show how the lights follow the velocity field of the Navier–Stokes paper, and where the picture takes liberties.
+
+## Run it
+
+You need Node.js 24 and npm. The shallow clone below is about half a gigabyte, and the full history a little over one gigabyte.
+
+<!-- ADDRESS: the public repository’s own name belongs in the two lines below. -->
 
 ```sh
+git clone --depth 1 https://github.com/flyryan/2026-ai-year-in-review.git
+cd 2026-ai-year-in-review
 npm ci
+npm run dev
+```
+
+Open <http://127.0.0.1:5173/december.html> for the film, or a single month such as `/august.html`. These pages start at Skunky’s desk, so a scene comes 32 seconds earlier than on the site.
+
+The film is set in Gotham, which we can’t give away. A build from this repository uses Montserrat in its place unless you put your own `Gotham-Bold.otf` and `Gotham-Black.otf` in `public/fonts/`.
+
+To get the whole film as one file that plays offline, install Google Chrome and FFmpeg as well, then build and check it:
+
+```sh
 npm run review:site
 node tools/check-film.mjs
 ```
 
-Open `AATF-2026-Film.html` to watch offline. The artwork, fonts and score are in the file. Links to the original reporting need an internet connection.
+The result is `AATF-2026-Film.html`, about 240 MB with the artwork and the score inside.
 
-To work on a chapter, switch to `dev` and run `npm run dev`. Open `/august.html` or `/september.html` on the local server. Those editing cuts start at Skunky’s desk. Add 32 seconds to find the same shot in the public film.
+## Read the code
 
-Run `npm run november:guide` with the November landscape export to build the [private scene guide](tools/scene-guide/README.md). Press **N** to pause and leave a note at the current time.
+TypeScript, Canvas 2D and WebGL 2, with [three.js](https://threejs.org/) for the 3D scenes. There is no animation library. Every scene is a function of the time in the film, so the player can jump to any second and draw it.
 
-Run `node art/ending/landing/seams.mjs 1920x1080` after a change to a movement, a drawing or the camera in the closing. It finds pictures that leap although their neighbours move calmly. Run it as `1080x1920` too.
+Good places to start:
 
-## Release a cut
+- [src/overture/player.ts](src/overture/player.ts): the player, with its clock, sound, seeking and captions
+- [src/december/reel.ts](src/december/reel.ts): December’s scenes in order, after the eleven months before them
+- [src/overture/drawing/tape.ts](src/overture/drawing/tape.ts): recording every canvas and WebGL call of a frame to play it back
+- [src/overture/vortex.ts](src/overture/vortex.ts): the window lights that spiral out of the city in the opening
+- [src/windmill/puzzle.ts](src/windmill/puzzle.ts): the rules of the windmill
+- [src/september/streamlines.ts](src/september/streamlines.ts): streamlines of the Navier–Stokes paper’s reference field
+- [src/riemann/lightfield.ts](src/riemann/lightfield.ts): the cathedral’s 175,187 lights
+- [src/astra/body.ts](src/astra/body.ts): the whale, from Blender’s rings to a moving body
+- [src/opus/paper.ts](src/opus/paper.ts): the shaders of the handwritten paper town
+- [src/ending/station.ts](src/ending/station.ts): the contract between the making-of hall and its rooms
+- [worker/film.mjs](worker/film.mjs): the Cloudflare Worker that serves the film
 
-Work on [dev](https://github.com/flyryan/2026-ai-year-in-review/tree/dev). The [release script](tools/review.mjs) selects the last approved month. Run `node tools/review.mjs --check-preview` to build and check a newer cut when one is available. Change the selected month only when that cut is ready for the site.
+Each month has a folder in `src/`, with its working notes, scores and image prompts in `art/` and the files it loads in `public/`. `art/briefs/` holds 430 image prompts. `tools/` has the scripts that paint, mix, measure and build. See the [guide to the notes](docs/README.md) for more.
 
-Open a pull request from `dev` to `main`. [GitHub Actions](https://github.com/flyryan/2026-ai-year-in-review/actions/workflows/film.yml) runs the tests and opens the film in Chrome. After the merge, it stages the build on Cloudflare, checks playback and audio seeking there, then switches the live homepage. An interrupted upload leaves the previous release in place.
-
-See the [release notes for maintainers](docs/releases.md) for verification and rollback.
-
-## Browse the production history
-
-We started with [three pitches](2026-creative-directions.html) and a four-minute prototype. By August, the film was almost three times as long. [Fourteen tagged versions](https://github.com/flyryan/2026-ai-year-in-review/tags) show the production from the first sketches to the September work in progress.
-
-To inspect April in a separate directory while keeping your current checkout open, run this from the repository root.
+## Tests
 
 ```sh
-git worktree add --detach ../april-cut review/08-april
-cd ../april-cut
-npm ci
-npm run april
+npm run check
+npm test
 ```
 
-<details>
-<summary>How we reconstructed the early commits</summary>
+The first command runs the TypeScript compiler. The second tests the scenes, timing, captions, player and Worker, in about four minutes on a fast PC. The [workflow](.github/workflows/film.yml) runs them for every pull request and plays the built film in Chrome. [Publishing the film](docs/releases.md) describes a release.
 
-The first Git snapshot bundled 797 files. We split it into 50 steps so you can follow one decision at a time. We recovered 13 earlier file versions from recorded Codex edits, including drafts of the vortex, paper planes and windmill. Search the log for `Recorded-Draft` to find those edits. The early steps share the snapshot date. We ordered them by how the pieces fit together, so the timestamps cannot tell you how long a shot took.
+## Where the news comes from
 
-In the original history, the April player and its HTML appeared one commit before the code they needed. We grouped them with that code and paired a Firefox headline change with its matching reader update. From the second original commit onward, all 208 file trees matched their originals. Look for `Original-Commit` in each replayed commit message to trace it back.
+In the film, **Sources** (key **S**) lists every story with links to the original reporting. The research behind it is in [research/](research/README.md): the [catalog](research/2026-catalog.json) of candidate stories, the [outline](research/outline) for each month, and the [checks](research/checks) that say why a story was chosen and what its claim rests on.
 
-The original signatures, private session records and reference footage stay in a separate archive.
+## How the repository grew
 
-</details>
+It starts with [three pitches](2026-creative-directions.html), and fourteen tags mark the way from the first sketches to September. The [production history](docs/history.md) shows how to build an old cut and how the early commits were put together.
+
+## Credits and license
+
+The film names every recording, work and typeface under **Sources**, and [THIRD-PARTY.md](THIRD-PARTY.md) lists them with their terms. Among them:
+
+- Orchestra and solo violin: [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE), CC0. Drums: [Karoryfer Big Rusty Drums](https://github.com/sfzinstruments/karoryfer.big-rusty-drums), CC0.
+- Choir: [VocalSet: A Singing Voice Dataset](https://doi.org/10.5281/zenodo.1442513) by Wilkins, Seetharaman, Wahl and Pardo (2018), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), via [Epic Choir](https://github.com/thepok/epic-choir) by thepok, CC BY 4.0. Modified: retuned, layered, sequenced and mixed for this film.
+- Whale calls: NOAA PMEL and the National Park Service. Field recordings: 86 from Freesound and BigSoundBank, all CC0.
+- 3D: [three.js](https://github.com/mrdoob/three.js), MIT.
+
+The code is under the [MIT License](LICENSE). The artwork, Skunky, the film, the score and the texts belong to the AATF, all rights reserved. Third-party material keeps its own terms, and the Trend logo and TrendAI’s marks belong to Trend Micro. [NOTICE.md](NOTICE.md) has the details.
