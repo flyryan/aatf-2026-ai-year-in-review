@@ -184,11 +184,44 @@ test('What only the months can open says so until they are there',async()=>{
 
 test('An early press wakes the sound at once and leaves the button loading',()=>{
   const words={data:'Loading film'},heard=[],button={disabled:true,dataset:{},querySelector:s=>s==='.invitation'?{firstChild:words}:null},sound={play:async()=>{heard.push('play')},pause(){heard.push('pause')}}
-  runInNewContext(readFileSync('src/overture/early.js','utf8'),{document:{getElementById:id=>({start:button,soundtrack:sound})[id]}})
+  runInNewContext(readFileSync('src/overture/early.js','utf8'),{window:{addEventListener(){}},document:{getElementById:id=>({start:button,soundtrack:sound})[id],querySelector:()=>({})}})
   assert.equal(button.disabled,false);assert.deepEqual(heard,[]);assert.equal(words.data,'Loading film')
   button.onclick()
   assert.equal(words.data,'Starting film')
   assert.deepEqual(heard,['play','pause']);assert.equal(button.disabled,true);assert.ok('pressed' in button.dataset)
+})
+
+// The hosted page while the film's script is on its way.
+function waiting(){
+  const words={firstChild:{data:'Loading film'},textContent:'Loading film'},status={textContent:''},script={src:'https://2026.aatf.ai/film/1/assets/december-A1.js'}
+  const button={disabled:true,dataset:{},querySelector:()=>words},sound={play:async()=>{},pause(){}},heard=new Set(),reloads=[]
+  const page={window:{addEventListener:(name,f)=>{assert.equal(name,'error');heard.add(f)},removeEventListener:(name,f)=>heard.delete(f)},location:{reload:()=>reloads.push(1)},
+    document:{getElementById:id=>({start:button,soundtrack:sound,status})[id],querySelector:s=>s==='script[type="module"]'?script:null}}
+  runInNewContext(readFileSync('src/overture/early.js','utf8'),page)
+  const mistake=name=>runInNewContext('new '+name+'("no")',page)
+  return {words,status,script,button,heard,reloads,error:(filename,name='SyntaxError')=>{for(const f of [...heard])f({filename,error:mistake(name)})}}
+}
+
+test('A film’s script that never comes, or that the browser can’t read, leaves a way to reload',()=>{
+  for(const fail of [p=>p.script.onerror(),p=>p.error(p.script.src)])for(const pressed of [false,true]){
+    const p=waiting();if(pressed)p.button.onclick()
+    fail(p)
+    assert.equal(p.words.textContent,'Reload film');assert.equal(p.button.disabled,false)
+    assert.equal(p.status.textContent,'The film couldn’t load. Try reloading the page.')
+    assert.deepEqual(p.reloads,[]);p.button.onclick();assert.deepEqual(p.reloads,[1])
+  }
+  // The player says the same when the film can't start.
+  const player=readFileSync('src/overture/player.ts','utf8')
+  for(const words of ['Reload film','The film couldn’t load. Try reloading the page.'])assert.ok(player.includes("'"+words+"'"))
+})
+
+test('A film’s script that is only slow, and mistakes elsewhere, change nothing on the page',()=>{
+  const p=waiting(),press=p.button.onclick
+  const same=()=>{assert.equal(p.button.onclick,press);assert.equal(p.words.textContent,'Loading film');assert.equal(p.status.textContent,'')}
+  // Another script, and a mistake while the film's own runs.
+  p.error('https://2026.aatf.ai/film/2/assets/controls-B2.js');p.error('');p.error(p.script.src,'TypeError');same()
+  // It has come at last. From then on nobody listens any more.
+  p.script.onload();assert.equal(p.heard.size,0);p.error(p.script.src);same()
 })
 
 test('The page hears a press before the film’s script runs, and names the sound once',()=>{
