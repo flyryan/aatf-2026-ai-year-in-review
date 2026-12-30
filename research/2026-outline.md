@@ -1,10 +1,10 @@
 # AATF’s 2026 AI Year in Review
 
-Working outline · January 1 through December 28, 2026
+Working outline · January 1 through December 29, 2026
 
 Last December, AATF closed with four words. “2026 will be faster.” In September, a team of Claude agents took eleven days to write a computer-checkable proof of Fermat’s Last Theorem. In November, another team did it in thirty hours. [Sep 4 · Anthropic](https://www.anthropic.com/research/formalizing-fermats-last-theorem) · [Nov 9 · Anthropic](https://www.anthropic.com/claude-fable-and-mythos-5-2)
 
-The film follows 179 stories across twelve months. The reading edition has 227 stories and 242 source-linked entries in the main text. Another 212 appear in the monthly reading lists. December remains open.
+The film follows 180 stories across twelve months. The reading edition has 228 stories and 243 source-linked entries in the main text. Another 212 appear in the monthly reading lists. December remains open.
 
 [Open the local reader](../AATF-2026-Editorial-Outline.html) · [Production plan](production-plan.md) · [Timed captions](2026-screen-script.md) · [Evidence and forecasts](2026-comparisons.md) · [Complete catalog](2026-catalog.csv)
 
@@ -1212,7 +1212,7 @@ At OpenAI, 94 researchers answered 540 questions in all about decisions their Co
 
 Neel Nanda, who led Google DeepMind’s work on understanding how models work internally, announced his resignation. He argued that AI capabilities were advancing faster than people’s ability to understand and control them. [Dec 18 · The Guardian](https://www.theguardian.com/commentisfree/2026/dec/18/google-deepmind-ai-development)
 
-### OpenAI proposed an 896-page proof for part of another Millennium Prize problem
+### OpenAI proposed an 896-page proof for another Millennium Prize problem
 
 On December 19 OpenAI released a proof of the conjecture’s rank part, which is the Millennium Prize problem. Quanta reported that it ran to 896 pages. Independent Lean checks passed. Mathematicians still have to review the arguments and confirm that the formal statements say what the papers claim. [Dec 19 · GitHub](https://github.com/openai/math/blob/main/history.md#december-19-2026)
 
@@ -1276,9 +1276,15 @@ Most of the checks passed with two patches from the authors. A Lean check doesn�
 
 ### Google added safeguards to keep Gemini from helping break encryption
 
-Google DeepMind began adding dedicated safeguards to its latest Gemini models, Carbon and Neon. They are meant to stop anyone from using Gemini to break or weaken widely used cryptography. Google also wrote the ban into its usage policy. Defensive security work, teaching and mathematical proofs stay allowed.
+Google DeepMind began adding dedicated safeguards to its latest Gemini models, Carbon and Neon. They are meant to stop anyone from using Gemini to break or weaken widely used cryptography. Google said it would also spell out the ban in its usage policy. Defensive security work, teaching and mathematical proofs stay allowed.
 
-Google named recent progress in cryptanalysis with AI as the reason. It reported no finding of its own and said the safeguards can sometimes refuse harmless requests. [Dec 27 · Google DeepMind](https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/) · [TechCrunch](https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/) · [AATF · Dec 28 news](https://news.aatf.ai/?date=2026-12-28&category=news#item-ada124030844) · [AATF · Dec 28 news](https://news.aatf.ai/?date=2026-12-28&category=news#item-99cfc17fa9f4)
+Google named recent progress in cryptanalysis with AI as the reason. It reported no finding of its own and said the safeguards can sometimes refuse harmless requests. [Dec 27 · Google DeepMind](https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/) · [TechCrunch](https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/) · [Usage policy from January 5, 2027](https://policies.google.com/terms/generative-ai/use-policy/update) · [AATF · Dec 28 news](https://news.aatf.ai/?date=2026-12-28&category=news#item-ada124030844) · [AATF · Dec 28 news](https://news.aatf.ai/?date=2026-12-28&category=news#item-99cfc17fa9f4)
+
+### Google said an attacker copied code from two Gemini 4 models
+
+Alphabet told the SEC on December 29 that an attacker had got into a separate cloud testing environment on December 24 and 25. Code from versions of Gemini 4 Hydrogen and Gemini 4 Carbon was copied. The way in was a vulnerability involving an employee credential. Google has blocked the access and is working with law enforcement.
+
+Google spoke of code. It hasn’t said whether model weights were taken, who did it or how much was copied. It found no sign of tampering, or that customer, user or training data was reached. [Dec 29 · SEC filing](https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000091/goog-20261224.htm) · [Google Security Blog](https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/) · [CyberScoop](https://cyberscoop.com/google-sec-disclosure-gemini-4-carbon-hydrogen-code-theft-breach/) · [AATF · Dec 30](https://news.aatf.ai/?date=2026-12-30&category=news#item-e2c0a4f3d05f)
 
 ### More from December
 

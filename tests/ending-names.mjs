@@ -5,14 +5,17 @@ import {registerHooks} from 'node:module'
 import {above,cards,edges,makers,markAt,modelAt,paintCard,plan,roll,sizes,sourceAt,turn,title,company,promise,unit} from '../src/ending/names/cards.ts'
 import {closing,course,onCards,parse,parts,place,said,stops} from '../src/ending/names/roll.ts'
 import {credits,field,rows,writers} from '../src/ending/after/sources.ts'
-import {all,apart,december,each,ending,long,made,minutes,pictures,seconds,span} from '../src/ending/year/numbers.ts'
+import {all,apart,days as towers,december,each,ending,long,made,minutes,pictures,released,seconds,span,today} from '../src/ending/year/numbers.ts'
 import {build} from '../src/ending/year/city.ts'
-import {address,days as statement,every,how,names,signs} from '../src/ending/year/signs.ts'
-import {clockAt,lengthAt} from '../src/ending/year/days.ts'
+import {address,cut,days as statement,every,how,names,signs,times} from '../src/ending/year/signs.ts'
+import {clockAt,counted,later,lengthAt,raised,whole} from '../src/ending/year/days.ts'
+import {cells,fresh,noted,size} from '../src/ending/year/later.ts'
 import {cue,lasts as year} from '../src/ending/year/time.ts'
 import {moment} from '../src/ending/world/moment.ts'
-import {lasts} from '../src/ending/timing.ts'
-import {releasePage} from '../tools/previously-film.mjs'
+import {lasts,length} from '../src/ending/timing.ts'
+import {lead,releasePage} from '../tools/previously-film.mjs'
+import {parts as chapters} from '../src/december/parts.ts'
+import sharp from 'sharp'
 
 const read=file=>JSON.parse(readFileSync(new URL('../'+file,import.meta.url),'utf8'))
 const recordings=read('src/ending/after/recordings.json'),town=read('src/ending/after/writers.json'),book=read('art/ending/year/windows.json')
@@ -269,7 +272,7 @@ test('A new row, name and licence in Sources would come on the screen by itself'
 test('Eight days, 24 hours each, up to the first full cut',()=>{
   assert.deepEqual(made.lengths.map(long),['2:49','8:18','11:13','18:38','20:04','26:12','31:08','36:04'])
   assert.equal(minutes,36)
-  assert.equal(statement,'Made in eight days');assert.equal(how,'from the first message to the first full cut, 36 minutes long')
+  assert.equal(cut,'The first full cut');assert.equal(statement,'Fifteen days');assert.equal(how,'from the first message to this release')
   assert.equal(every,'A new edition is generated every morning.')
   const at=t=>moment(made.from.day,made.from.minutes+clockAt(t).minutes)
   assert.equal(at(cue.days[0]-1),'December 16, 1:57 PM')
@@ -278,8 +281,46 @@ test('Eight days, 24 hours each, up to the first full cut',()=>{
   cue.days.forEach((t,i)=>assert.equal(long(lengthAt(i,t+cue.day)),long(made.lengths[i])))
   for(const phone of [true,false])for(const name of names){
     const words=signs(phone)[name].rows.map(r=>r.runs.map(x=>x.text).join('')).join(' ').trim()
-    assert.equal(words,name==='made'?statement+' '+how:'Every story in this film comes from AI News Daily. '+address+' '+every)
+    assert.equal(words,name==='made'?cut:name==='released'?statement+' '+how:'Every story in this film comes from AI News Daily. '+address+' '+every)
   }
+})
+
+test('The day and the length at the release come from their sources',()=>{
+  // Day 15 runs from December 30, 1:57 PM, to December 31, 1:57 PM. The release is announced in it.
+  const begins=k=>moment(made.from.day,made.from.minutes+(k-1)*1440)
+  assert.equal(begins(released.day),'December 30, 1:57 PM');assert.equal(begins(released.day+1),'December 31, 1:57 PM')
+  const count=['Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen'][released.day-8]
+  assert.equal(released.says,count+' days');assert.equal(statement,released.says)
+  assert.equal(chapters(lead,0,{ending:0,landing:0,whole:0,station:{year:0}},{astra:0,opus:0}).find(p=>/ of work$/.test(p.name)).name,released.says+' of work')
+  // As long as the player says the film is.
+  assert.equal(today,lead+length)
+  const page=releasePage(readFileSync(new URL('../december.html',import.meta.url),'utf8'))
+  assert.ok(page.includes('max="'+ +today.toFixed(3)+'"'),'the scrubber of the released page ends at '+today)
+  // What is counted under and over the last tower begins at the first full cut and is there on the last chord.
+  assert.equal(counted(cue.again),0);assert.equal(counted(cue.grown),1);assert.equal(raised(cue.again),0);assert.equal(raised(cue.grown),1)
+  assert.ok(towers===8&&cue.grown<cue.madeEnd)
+  const said=read('src/ending/says.json').year.map(([,text])=>text).join(' ')
+  assert.ok(said.includes('day '+released.day+', '+long(today)+'. '+statement+', '+how+'.'),'node tools/ending/says.mjs')
+  assert.doesNotMatch(said+statement+cut+how,/eight days/i)
+})
+
+test('The last tower has a real picture for every new window',async()=>{
+  assert.equal(later,Math.ceil(today/each),'later.ts has too few pictures for the length of the film: art/ending/year/later.mjs')
+  assert.equal(later-whole,fresh);assert.equal(cells,noted.length+fresh)
+  // Those with a note were there already when the last day began: they do not fly.
+  assert.ok(noted.every((n,i)=>n<Math.ceil(made.lengths.at(-2)/each)&&(!i||n>noted[i-1])))
+  const {width,height}=await sharp(new URL('../public/ending/year/later.avif',import.meta.url).pathname).metadata()
+  assert.deepEqual([width,height],[...size])
+})
+
+test('The second sign takes the place of the first on the chord, and neither lies over the other',()=>{
+  const [,,go,gone]=times.made,[come,there]=times.released
+  // As in letters.ts: a letter's place in the sweep, 0 to 1, when it has gone and when the next one lights up.
+  for(let o=0;o<=1;o+=.05){
+    const off=go+(o+.2)/1.25*(gone-go),on=come+(o+.03)/1.55*(there-come)
+    assert.ok(on>=off-.02&&on<off+.12,'at '+o.toFixed(2)+': gone at '+off.toFixed(2)+', there at '+on.toFixed(2))
+  }
+  assert.ok(come<cue.again&&there>cue.again)
 })
 
 test('The city is built from the first full cut, however long the film is today',()=>{

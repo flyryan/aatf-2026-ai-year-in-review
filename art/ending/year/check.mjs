@@ -34,7 +34,8 @@ const say=(ok,text)=>{if(!ok)failed++;console.log((ok?'ok      ':'FAILED  ')+tex
   })
   let both=0;for(let t=0;t<last;t+=.004)if(cards.filter(c=>{const {show,gone}=turn(c,t);return show>0&&gone<1}).length>1)both++
   say(!both,'never two cards at once')
-  const need={source:5.5,made:4.8}
+  // The two over the towers are few words, and stand from one chord to the next.
+  const need={source:5.5,made:2.8,released:2.2}
   for(const [name,[a,b,c]] of Object.entries(times)){const n=c-(a+.742*(b-a));say(n>=need[name]-.005,'sign '+name+': whole for '+n.toFixed(2)+' s')}
 }
 try{
@@ -87,8 +88,10 @@ try{
     const tight=[]
     for(const t of shown){
       const {data}=await sharp(await shot(t)).removeAlpha().raw().toBuffer({resolveWithObject:true}),mx=Math.round(w*.025),my=Math.round(h*.02)
+      // The red circle is no type. It may come nearer, but stays whole.
+      const rim=Math.ceil(w*.005),red=i=>data[i]-data[i+1]>80&&data[i+2]<110
       let lit=0,top=h,bottom=0
-      for(let y=0;y<h*(id==='year'?.36:.62);y++)for(let x=0;x<w;x++)if(y<my||x<mx||x>=w-mx){const i=3*(y*w+x);if(Math.max(data[i],data[i+1],data[i+2])>150){lit++;top=Math.min(top,y);bottom=Math.max(bottom,y)}}
+      for(let y=0;y<h*(id==='year'?.36:.62);y++)for(let x=0;x<w;x++)if(y<my||x<mx||x>=w-mx){const i=3*(y*w+x);if(Math.max(data[i],data[i+1],data[i+2])>150&&(x<rim||x>=w-rim||!red(i))){lit++;top=Math.min(top,y);bottom=Math.max(bottom,y)}}
       if(lit>w*h*2e-5)tight.push(t+' ('+lit+' points, '+Math.round(top/h*100)+' to '+Math.round(bottom/h*100)+' % down)')
     }
     say(!tight.length,name+': type clear of the edges'+(tight.length?', not at '+tight.join(', '):''))

@@ -263,6 +263,19 @@ export const observatory:Shot=(c,w,h,t,a)=>{
 }
 // The instrument lifts clear of the desk. On its return the Neon lid
 // tips over, revealing June's original package at the same scale.
+// The rack by itself, as it stands on the bench, and one of its tiles.
+export function shelf(c:C,missing:number[]=[]){
+  const face=tint(c,-172,-304,243,267,...metal)
+  cut(c,252,31,face,3.1);cut(c,247,27,null,1.8,'#ffdb8e')
+  cut(c,242,24,tint(c,-205,-248,212,233,'#1b292e','#1e3543','#0d1c28','#152132'),2.61)
+  for(const d of [-1,1])for(const s of [-1,1])screw(c,d*227,s*227,6.91)
+  screw(c,0,0,12.5)
+  for(let i=0;i<4;i++){
+    mount(c,i);if(missing.includes(i))continue
+    c.save();c.translate(...center(i));enamel(c,i,2.1);c.restore()
+  }
+}
+export {center as slot,enamel as element}
 export const rack:Shot=(c,w,h,t,a)=>{
   const f=focus(w,h),g=rackView(w,h,t)
   const neon=t>80

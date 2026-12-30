@@ -1,6 +1,7 @@
 import cues from '../../../art/ending/landing/cues.json' with {type:'json'}
 import {ease,mix} from '../../overture/paint.ts'
 import {rand} from '../../stage/math.ts'
+import eve from './eve.json' with {type:'json'}
 
 export {cues}
 export type Tone='green'|'gold'|'rose'
@@ -60,7 +61,7 @@ export function screen(t:number){
   const on=ease(cues.keys,cues.keys+.6,t),g=golden(t),d=t-cues.digit.lands,full=on*(1+.55*g*Math.exp(-Math.max(0,d)/.7)+.03*Math.sin(t*2.1))
   return ([[.17,1.02],[.33,.66],[.52,.27]] as const).map(([cool,gold])=>mix(cool,gold,g)*full)
 }
-// The last news stands on the tube until the lamp goes off. Then it goes to sleep as well:
+// The day's front page stands on the tube until the lamp goes off. Then it goes to sleep as well:
 // the picture falls into a line, the line into a point. How bright, how wide, how high, and
 // how bright line and point are.
 export function asleep(t:number){
@@ -72,7 +73,7 @@ export function asleep(t:number){
 export const own=(t:number)=>ease(cues.page.over-1.2,cues.page.dot+.3,t)
 // What a screen reader hears.
 export const says=[
-  [.6,'The last news shrinks into an old monitor on Skunky’s desk. He sits at the keyboard, watches it and taps with a red pencil.'],
+  [.6,'The last news shrinks into an old monitor on Skunky’s desk. He sits at the keyboard, watches it and taps with a red pencil. He presses a key, and it shows AI News Daily, '+eve.date+': “'+eve.headline.replace(/[^.?!]$/,'$&.')+'”'],
   [5.2,'He looks at the pad beside him and slides over to it on his stool.'],
   [8.8,'On the top sheet stands last year’s line, “2026 will be faster.”, its last word in red pencil. He turns the leaf over to the left and rubs it flat. Below it is a new one: “2027 will be”, and after it faint dents, where the pencil went through last year.'],
   [12.2,'With his left paw he sets the pencil on the paper, and writes nothing.'],

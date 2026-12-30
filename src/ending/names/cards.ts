@@ -49,7 +49,7 @@ export const edges=(phone:boolean)=>phone?[.066,.115,.845,.905] as const:[.066,.
 const what:Record<string,Omit<Card,'id'|'from'|'to'>>={
   ryan:{head:{role:'Idea, choice of stories, direction, final word',name:'Ryan Duff'}},
   astra:{head:{role:'',name:'GPT-6.3 Astra',by:'OpenAI'},lines:['Film, code, animation and score,|from the opening through December’s first full cut','“The City That Answered”,|given six hours to make it on its own']},
-  claude:{head:{role:'',name:'Claude Opus 5.6',by:'Anthropic'},lines:['From December 22 on, including June’s railway yard|and six longer December stories','“Fourteen Lines”,|given six hours to make it on its own','Landing and credits']},
+  claude:{head:{role:'',name:'Claude Opus 5.6',by:'Anthropic'},lines:['From December 22 on, including June’s railway yard|and eight December stories','“Fourteen Lines”,|given six hours to make it on its own','Landing and credits']},
   tools:{columns:2,entries:[{role:'Paintings',name:'Nano Banana 3',by:'Google'},{role:'June’s railway yard',name:'GPT Image 2.5',by:'OpenAI'},
     {role:'Motion studies',name:'Seedance 2.5 and 2.6',by:'ByteDance'},{role:'Camera plans, windmill mechanism, whale',name:'Blender'}],
     foot:{role:'Optimization',name:'GPT-6.3 Astra|and Claude Opus 5.6'}},

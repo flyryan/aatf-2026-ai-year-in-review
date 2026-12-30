@@ -56,19 +56,41 @@ One word in [src/ending/release.json](../src/ending/release.json) decides it. Th
 
 | `ends` | The film runs to | Its sound |
 | --- | --- | --- |
-| `december` | 32:12 | `public/december/review.m4a` |
-| `landing` | 33:04, the page with the three dots | `public/ending/landing.m4a` |
-| `credits` | 39:00, the morning after the credits | `public/ending/review.m4a` |
+| `december` | 32:21 | `public/december/review.m4a` |
+| `landing` | 33:14, the page with the three dots | `public/ending/landing.m4a` |
+| `credits` | 39:09, the morning after the credits | `public/ending/review.m4a` |
 
-Change the word and run `npm run peek -- 1800`. The sound of the finished film is described [below](#the-finished-sound). When a station’s description changed, run `node tools/ending/says.mjs`. To try another end without changing the file, put `FILM_ENDS=credits` in front of any of these commands.
+Change the word and run `npm run peek -- 1800`. The sound of the finished film is described [below](#the-finished-sound). When a station’s description changed, run `node tools/ending/says.mjs`; also when the film got longer or shorter, because the last of the eight towers says how long it is. The day of the release is `released` in `src/ending/year/numbers.ts`. When the film has room for another eight seconds, that tower needs one more picture: `src/ending/year/later.ts`. To try another end without changing the file, put `FILM_ENDS=credits` in front of any of these commands.
 
 The ending waits in a script, a stylesheet and files of its own. The page fetches the script and the stylesheet about 170 seconds before December is over, if nothing else is loading, and uses them 20 seconds later, while the picture is almost still. The rest follows 75 seconds before the end of December, or when somebody jumps past that point. `tools/check-film.mjs` fails if anything of it comes earlier. `node tools/ending/hosted.mjs 4173` serves the built site on this computer by the Worker’s own rules.
 
 ### The finished sound
 
-The film’s sound is one approved mix of 39 minutes. The effects and joins were made over again after the chapters had been printed, and laid into the lossless mix as signed changes. The files under `public/` were encoded from that. The scripts here made the mix underneath: running `print.py`, `join.py` or a month’s own mix script brings the older sound back.
+The film’s sound is one approved mix of 39:09.6. The effects and joins were made over again after the chapters had been printed, and laid into the lossless mix as signed changes. The files under `public/` were encoded from that. The scripts here made the mix underneath: running `print.py`, `join.py` or a month’s own mix script brings the older sound back.
 
-To change it, edit the lossless 39:00 and encode the chapters from it again. That master, the approved changes and the scripts that encoded them are too large for the repository. They are kept with the film’s working files, the changes under `working/sound-options/exports/Claude-39`.
+To change it, edit the lossless 39:09.6 and encode the chapters from it again. That master, the approved changes and the scripts that encoded them are too large for the repository. They are kept with the film’s working files, the changes under `working/sound-options/exports/Claude-39`.
+
+### December 31: the page he looks at that evening
+
+In the first seconds of the landing, at 32:24.4, Skunky presses a key and the old monitor changes from the last news to the front page of AI News Daily of December 31, 2026. It stays until the lamp goes off. [src/ending/landing/eve.json](../src/ending/landing/eve.json) holds its date and headline. It has no test card: until that edition is out, the front page of December 30 is there with its own date. A test fails with any older one, so that can’t be released.
+
+The edition is usually out by half past three in the morning, US Eastern. When it is on [AI News Daily](https://news.aatf.ai/?date=2026-12-31), run this on `dev`:
+
+```sh
+node art/ending/dawn/edition.mjs --eve  # fetches cover, date and headline
+node art/ending/lamp/closing.mjs        # the same page on the leaf “In the film”, at 36:41
+node tools/ending/says.mjs              # the headline for screen readers
+node tools/ending/shoot.mjs --at 2.8:3.2:.05,3.6,5,22 --size 1920x1080 --out working/eve/wide
+node tools/ending/shoot.mjs --at 2.8:3.2:.05,3.6,5,22 --size 590x1280 --out working/eve/phone
+npm run peek -- 1944 1964               # one sheet above the scrubber
+npm test
+```
+
+Look at the pictures in `working/eve`. Date and headline should stand well on the glass, with no letter missing. For other words, run the first command again with `--headline "…"`, then the others.
+
+The second command needs a graphics card and takes about two minutes. When the ending explains the lamp, his monitor is seen once more, on a leaf of glass cut from the closing. A test fails while that leaf shows another page than the closing. Look at `public/ending/lamp/film.avif` and `lever.avif`: 32 and 20 small pictures, with the new page on the monitor until the lamp goes off.
+
+The first command writes nothing if the edition isn’t there yet. These files change: `src/ending/landing/eve.json`, `public/ending/landing/eve.webp`, `public/ending/lamp/film.avif`, `public/ending/lamp/lever.avif`, `art/ending/lamp/closing.json`, `src/ending/says.json`, `public/peek/16.avif` and `art/peek/pictures.json`. Commit them and open a pull request into `main` as above. The film’s length and its sound stay the same, and so does the morning.
 
 ### January 1: the day’s news on the monitor
 
@@ -88,7 +110,7 @@ npm test
 
 The headline is the edition’s first topic. Look at both pictures in `working/dawn`: it should stand well on the glass, with no letter missing. For other words, run the first command again with `--headline "…"`, then `says.mjs`, the pictures and `peek`.
 
-The first command writes nothing if the edition isn’t there yet. These files change: `edition.json`, `edition.webp` and `town.webp` for the monitor, `src/ending/says.json`, `public/peek/18.avif` and `art/peek/pictures.json`. Commit them and open a pull request into `main` as above. Merging it publishes the new picture.
+The first command writes nothing if the edition isn’t there yet. These files change: `edition.json`, `edition.webp` and `town.webp` for the monitor, `src/ending/says.json`, `public/peek/19.avif` and `art/peek/pictures.json`. Commit them and open a pull request into `main` as above. Merging it publishes the new picture.
 
 To go back to the test card, run `node art/ending/dawn/edition.mjs --waiting` and `git checkout <commit> -- public/ending/dawn/town.webp` with a commit that still has it, then `says.mjs` and `peek`.
 
@@ -116,6 +138,8 @@ To undo a published change, revert the release pull request into a new branch fr
 The `aatf-2026-ai-review` Worker fronts a private R2 bucket. Only the designated GitHub-hosted job from this repository’s `main` branch can publish the site. It presents a short-lived GitHub identity. The Worker validates the signature, audience, owner, repository, ref, event and workflow. Every file has a SHA-256 address and R2 verifies the bytes during upload.
 
 Site releases have no account token and cannot modify the Worker. Changes to the Worker itself or its bindings need a separate infrastructure rollout by a Cloudflare maintainer. Build the current approved cut first, run `npx wrangler deploy --dry-run -c wrangler.opening.jsonc`, then stage a version with `npx wrangler versions upload -c wrangler.opening.jsonc`. Check the static assets and the private `RELEASES` binding before routing traffic to that version in Cloudflare. Keep the `--dry-run` on `deploy`: without it the Worker goes live at once, and `versions upload --dry-run` doesn’t check the size of the files. To try it on the real address first, run `npx wrangler versions deploy -c wrangler.opening.jsonc` with the new version at 0% and the previous one at 100%, then send requests with the header `Cloudflare-Workers-Version-Overrides: aatf-2026-ai-review="<version id>"`. Nobody without the header reaches the new version. Keep the previous Worker version available for rollback. Normal film releases only need the GitHub merge.
+
+Search engines may list the film from December 31, 2026. The build leaves the `noindex` tag out of the page and opens `robots.txt`, and the Worker leaves its `X-Robots-Tag` off the page, the cover and `robots.txt`. The files behind the film keep theirs. All three have to agree, so roll out the Worker together with that release and check `curl -sI https://2026.aatf.ai/`.
 
 The site build writes a `.assetsignore` that leaves the sound out of the static assets, because Cloudflare turns down the whole upload if one file is larger than 25 MiB. Viewers get the sound from the bucket. The build stops if any other file is too large. Instead of building the site again, you can fetch the published one for a day after its release, as the artifact `film` of its workflow run. GitHub leaves hidden files out of it, so write the line `/audio/` into `working/overture/site/.assetsignore` again.
 

@@ -2,14 +2,14 @@
   "start": 1540,
   "bpm": 150,
   "beats": 4,
-  "bars": 225,
-  "duration": 360.0,
-  "through": "2026-12-27",
+  "bars": 231,
+  "duration": 369.6,
+  "through": "2026-12-29",
   "slots": [
     {
       "id": "late",
       "after": "slowdown",
-      "from": "2026-12-28",
+      "from": "2026-12-30",
       "through": "2026-12-31"
     }
   ],
@@ -297,7 +297,7 @@
       "id": "slowdown",
       "start": 336,
       "bar": 210,
-      "bars": 15,
+      "bars": 21,
       "option": 54,
       "day": "23",
       "hold": 8.4

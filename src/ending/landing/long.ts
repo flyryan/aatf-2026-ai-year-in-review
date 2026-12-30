@@ -144,7 +144,8 @@ void main(){
   // What the tube shows, while the camera is on its way.
   if(shows.x>0.){
     vec2 m=p-vec2(399.,220.),e=(m/shows.yz+vec2(399.,220.)-tubeBox.xy)/tubeBox.zw;vec4 k=look(tube,e,tubeBox.zw)*within(e);
-    k*=shows.x;c=c*(1.-k.a)+k.rgb;
+    // Pressed into a line, it is read from a small copy, and there it would reach past the glass.
+    k*=shows.x*mix(1.,1.-smoothstep(118.,121.,abs(m.x)/shows.y),smoothstep(.5,.15,shows.z));c=c*(1.-k.a)+k.rgb;
     // The line that is left of it, and then a point.
     if(shows.w>0.){float r=length(vec2(max(0.,abs(m.x)-100.*shows.y),m.y));c+=shows.w*(vec3(.80,.93,1.)*1.4*exp(-r*r*.30)+vec3(.20,.42,.75)*.55*exp(-r*r*.012));}
   }

@@ -58,7 +58,7 @@ test('Hosted November cels keep their player keys and use single-directory URLs'
   }
   writeFileSync(join(root,'index.html'),`<meta name="film-cels" content='${JSON.stringify(cels)}'>
     <meta name="film-audio" content="./audio/test.m4a"><meta name="film-rewind">
-    <meta name="robots" content="noindex,nofollow"><button aria-label="Play from August"></button>`)
+    <link rel="canonical" href="https://2026.aatf.ai/"><button aria-label="Play from August"></button>`)
   // A robot that reads only the start of the page finds the picture for its preview there.
   const right=readFileSync(join(root,'index.html'),'utf8')
   writeFileSync(join(root,'index.html'),right+'<meta property="og:image" content="https://2026.aatf.ai/cover.jpg">')
@@ -156,6 +156,30 @@ test('An incomplete upload or an older run cannot replace a working film',async(
   assert.equal((await send('activate',{...job,attempt:'0'})).status,409)
   bucket.put=async()=>null
   assert.equal((await send('activate')).status,409)
+})
+
+test('Search engines may list the film and its cover, but none of the files behind it',async()=>{
+  const at=(n,name)=>'/film/'+n.repeat(64)+'/'+name
+  const named={entry:at('1','index.html'),cover:at('2','cover.jpg'),licenses:at('3','licenses.txt'),robots:at('4','robots.txt')}
+  const item={body:'test',size:4,httpEtag:'"x"',customMetadata:{...named,commit:job.commit}}
+  const bucket={get:async()=>item,head:async()=>item}
+  const said=async path=>(await film.fetch(new Request('https://2026.aatf.ai'+path,{method:'HEAD'}),{RELEASES:bucket},{waitUntil(){}})).headers.get('x-robots-tag')
+  for(const path of ['/','/index.html','/cover.jpg','/robots.txt',named.cover])assert.equal(await said(path),null,path)
+  for(const path of ['/licenses.txt',at('5','august/wave.avif'),at('6','assets/december-A1.js')])assert.match(await said(path),/^noindex/,path)
+})
+
+test('A cover that the edge has kept since before loses its noindex too, and no other file does',async()=>{
+  const at=(n,name)=>'https://2026.aatf.ai/film/'+n.repeat(64)+'/'+name,old=globalThis.caches
+  const said={'X-Robots-Tag':'noindex, nofollow, noarchive, noimageindex','Cache-Control':'public, max-age=31536000, immutable, no-transform',ETag:'"x"'}
+  globalThis.caches={default:{match:async url=>new Response('kept '+url,{headers:said}),put(){throw Error('It was there already')}}}
+  const bucket={get(){throw Error('No need to read it')},head(){throw Error('No need to read it')}}
+  try{
+    for(const [url,open] of [[at('2','cover.jpg'),true],[at('4','robots.txt'),true],[at('3','licenses.txt')],[at('7','index-br.txt')],[at('5','august/wave.avif')],[at('6','assets/december-A1.js')],[at('8','brand/cover.jpg')]]){
+      const reply=await film.fetch(new Request(url),{RELEASES:bucket},{waitUntil(){}}),{'x-robots-tag':robots,...rest}=Object.fromEntries(reply.headers)
+      assert.equal(robots,open?undefined:said['X-Robots-Tag'],url)
+      assert.deepEqual([reply.status,rest['cache-control'],rest.etag,await reply.text()],[200,said['Cache-Control'],'"x"','kept '+url])
+    }
+  }finally{globalThis.caches=old}
 })
 
 test('Both the staged page and the homepage prohibit edge injection and keep the CSP',async()=>{

@@ -9,6 +9,8 @@ const safe={
   'X-Content-Type-Options':'nosniff',
   'Content-Security-Policy':"default-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
 }
+// Search engines may list the film and show its cover. The single files behind it stay out of the results.
+const listed=new Set(['index.html','cover.jpg','robots.txt'])
 const absent=()=>new Response(null,{status:404,headers:safe})
 
 const timed=file=>file.type==='audio/mp4'||file.type==='video/mp4'
@@ -20,6 +22,7 @@ async function read(request,bucket,file,entry,alias){
   const item=entry||(head||range?await bucket.head(file.key):await bucket.get(file.key))
   if(!item)return absent()
   const headers=new Headers(safe)
+  if(listed.has(file.name))headers.delete('X-Robots-Tag')
   headers.set('Content-Type',file.type)
   headers.set('ETag',item.httpEtag)
   // Preserve the same HTML policy as the original static build. Edge
@@ -62,7 +65,13 @@ async function lasting(request,bucket,file,ctx){
     !request.headers.has('if-none-match')
   if(cacheable){
     const hit=await caches.default.match(url.href)
-    if(hit)return hit
+    if(hit){
+      if(!listed.has(file.name))return hit
+      // A cover kept before the film was opened to search engines still says noindex.
+      const open=new Response(hit.body,hit)
+      open.headers.delete('X-Robots-Tag')
+      return open
+    }
   }
   const response=await read(request,bucket,file,null,false)
   if(cacheable&&response.status===200)ctx.waitUntil(caches.default.put(url.href,response.clone()))

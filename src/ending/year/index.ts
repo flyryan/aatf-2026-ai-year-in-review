@@ -1,13 +1,13 @@
 import {Group} from 'three'
 import type {Frame,Kit,Make,Station,Step,View} from '../station.ts'
 import {upright} from '../shape.ts'
-import {long,made as film} from './numbers.ts'
+import {long,made as film,released,today} from './numbers.ts'
 import {Count} from './count.ts'
 import {World} from './world.ts'
 import {cue,lasts,smooth,sat} from './time.ts'
 import {look} from './moves.ts'
 import {letters,type Letters} from './letters.ts'
-import {days,every,how,names,signs,stand,times,widthOf} from './signs.ts'
+import {cut,days,every,how,names,signs,stand,times,widthOf} from './signs.ts'
 
 export const make:Make=(kit:Kit):Station=>{
   const group=new Group(),world=World.of(kit),count=new Count();group.add(count.root)
@@ -33,8 +33,9 @@ export const make:Make=(kit:Kit):Station=>{
     group,early:1.6,late:0,
     red:{enter:[-.62,.05,6],until:cue.enter},
     says:[[cue.sentence,'Every story in this film comes from AI News Daily, news.aatf.ai. '+every],
-      [cue.days[0],'How long the film was after each day: '+film.lengths.map((l,i)=>'day '+(i+1)+', '+long(l)).join('; ')+'.'],[cue.made,days+', '+how+'.']],
-    stills:[[0,2.4],[cue.light,8.6],[cue.days[0]-.6,cue.days[3]+1.18],[cue.days[4],cue.days[6]+1.1],[cue.made,25],[cue.lift,31.8]],
+      [cue.days[0],'How long the film was after each day: '+film.lengths.map((l,i)=>'day '+(i+1)+', '+long(l)).join('; ')+'.'],[cue.made,cut+'. The red pencil circles it, and windows go dark.'],
+      [cue.again,'They light up again, and new ones are added: day '+released.day+', '+long(today)+'. '+days+', '+how+'.']],
+    stills:[[0,2.4],[cue.light,8.6],[cue.days[0]-.6,cue.days[3]+1.18],[cue.days[4],cue.days[6]+1.1],[cue.made,25],[cue.again,27.6],[cue.lift,31.8]],
     *prepare():Generator<Step>{
       yield* world.prepare()
       let failed:unknown

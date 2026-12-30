@@ -77,7 +77,7 @@ test('the server that is already there hands out every file of the ending',async
   put('assets/december-a_1.js','export const a=1');put('assets/ending-b2.js','import{a}from"./december-a_1.js";export const b=a');put('assets/ending-c3.css','#after{color:red}')
   put('index.html',`<meta name="film-cels" content='${JSON.stringify(cels)}'><meta name="film-audio" content="./audio/test.m4a"><meta name="film-rewind">
     <meta name="film-ending" content="./assets/ending-b2.js"><meta name="film-ending-style" content="./assets/ending-c3.css"><script type="module" crossorigin src="./assets/december-a_1.js"></script>
-    <meta name="robots" content="noindex,nofollow"><button aria-label="Play from August"></button>`)
+    <link rel="canonical" href="https://2026.aatf.ai/"><button aria-label="Play from August"></button>`)
   const {files:sent,release}=filmFiles(root),html=sent.get(release.entry).toString()
   const hosted=JSON.parse(html.match(/name="film-cels" content='([^']+)'/)[1])
   const bucket={head:async key=>sent.has('/'+key)?{size:sent.get('/'+key).length,httpEtag:'"x"'}:null}

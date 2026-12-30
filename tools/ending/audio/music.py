@@ -1076,7 +1076,7 @@ def year(s):
     roll(p, days[-1], edge[-1]-.05, 45, -34, -22, .16)
     p.swell(edge[-1], -26, 1.)
     p.swell(edge[-1]-.1, -29, .75, -.45)
-    # "Made in eight days." The summit. `o` is its first beat.
+    # "The first full cut." The summit. `o` is its first beat.
     o = round(cue["made"]/beat)
     q = o
     p.boom(q, -17, 7, damping=1.6)

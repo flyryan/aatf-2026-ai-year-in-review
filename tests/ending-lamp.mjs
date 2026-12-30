@@ -83,6 +83,10 @@ test('every picture of the leaves is there, belongs to one shape or both, and is
     assert.deepEqual(plan.filter(p=>p.from-p.lead<4.9&&p.to>-1.6).map(p=>p.id),['study'])
   }
 })
+test('the leaf “In the film” shows the page that his monitor shows in the closing',()=>{
+  const read=file=>JSON.parse(readFileSync(file,'utf8'))
+  assert.deepEqual(read('art/ending/lamp/closing.json'),read('src/ending/landing/eve.json'),'run node art/ending/lamp/closing.mjs')
+})
 test('after a jump the files from there on come first, and what lies before it at the end',()=>{
   const all=Object.entries(files).flatMap(([id,names])=>names.map(name=>({id,name}))),order=t=>{const left=[...all],ids=[];while(left.length){const f=next(left,t,16/9);if(!f)break;left.splice(left.indexOf(f),1);if(ids.at(-1)!==f.id)ids.push(f.id)}return ids}
   // Whoever watches from the start gets them as they are written down.

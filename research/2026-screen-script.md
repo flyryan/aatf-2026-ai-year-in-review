@@ -1,6 +1,6 @@
 # AATF’s 2026 AI Year in Review · Screen script
 
-Proposed uninterrupted runtime of 32:08. Each quotation is a proposed caption. The paragraph below it describes the picture. Use the source links for evidence and the full reading edition for context.
+Proposed uninterrupted runtime of 32:18. Each quotation is a proposed caption. The paragraph below it describes the picture. Use the source links for evidence and the full reading edition for context.
 
 Allow 0.8 seconds to settle in the November montage and 1.5 seconds elsewhere. After that, no caption requires more than 150 words per minute. Longer pauses, reading a source or trying an interaction extend the running time.
 
@@ -164,7 +164,7 @@ Show the Firefox headline above the idle press for a second. The butterfly glint
 
 **03:47–03:58** · 11 seconds
 
-> Sony’s robot Ace lost both matches against table tennis pros. By the time Nature published the results, Ace had beaten four pros.
+> Sony’s robot Ace lost both matches against table tennis pros. When Nature published the results, Sony said Ace beat four pros.
 
 Ace drives the second return toward the camera. Skunky catches the ball, then turns his paw to show it. Roll April 2025 forward one year to the publication date as the scorecard turns to the later wins. Bring both back in June. *Four racket hits, three bounces, a catch and the scorecard turning.* [Apr 22 · Sony AI](https://ai.sony/archive/sony-ai-announces-breakthrough-research-in-real-world-artificial-intelligence-and-robotics)
 
@@ -376,7 +376,7 @@ Follow a line of ink off the page into an illuminated circuit. A shorter route c
 
 **09:29–09:40** · 11 seconds
 
-> Letting GPT-5.6 Sol keep its reasoning between moves raised its ARC-AGI-3 score from 13.3% to 38.3%.
+> Saving its reasoning and recapping moves raised GPT-5.6 Sol’s ARC-AGI-3 score from 13.3% to 38.3%.
 
 Pick up the marble on the first wheel. Show seven taps. When it reaches the upper track, go straight through its glass to the viaduct, where the train is pulling away. *The gears turn in time with the strings. Behind the glass the train lets off steam and pulls away as the planes pass overhead.* [Jul 29 · OpenAI](https://openai.com/index/how-two-settings-tripled-our-arc-agi-3-scores/)
 
@@ -492,7 +492,7 @@ Planes carrying packages converge on a sorting station. More than 18 million peo
 
 **11:33–11:43** · 10 seconds
 
-> GPT-6 Astra’s ARC-AGI-3 score rose from 62.7% to 98.6% when it kept its reasoning between moves.
+> GPT-6 Astra’s ARC-AGI-3 score jumped from 62.7% to 98.6% with summaries of earlier moves and saved reasoning.
 
 Keep the same semi-private games and maximum reasoning effort in both runs. Start from August’s first bell. The marble rings the second and stops at the open bridge. The sails stay still. *Answer the first bell with a higher note. Leave room for the gate to swing open.* [Sep 3 · ARC Prize](https://arcprize.org/blog/astra)
 
@@ -1332,17 +1332,23 @@ The train rolls on into the snow. An arcade stands across the tracks, and in its
 
 A gate carries the brass lock from December 5 over the tracks. A small light flies ahead to its keyhole and gets in. Then a steel cover swings shut in front of it. Far ahead the dashed signal bridge draws itself once more. *Thin the tune out to plucked strings. Shut the cover on the bar line.* [Dec 27 · Google DeepMind](https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/)
 
+**31:40–31:50** · 10 seconds
+
+> Google said an attacker copied code from two Gemini 4 models. It hasn’t said if weights were taken.
+
+November’s four enamel tiles hang over the tracks in a glass case. An employee’s badge turns the reader green, and the glass goes up. Carbon and Hydrogen come off their mounts, fall and land on a dark rail wagon. It drives off with them into the snow. The train passes below the two empty places. *Let the badge, the glass and each tile land with its weight. Take the wagon’s rails away faster than ours.* [Dec 29 · SEC filing](https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000091/goog-20261224.htm)
+
 ## End credits
 
-**31:40–31:46** · 6 seconds
+**31:50–31:56** · 6 seconds
 
 The January chime returns. Skunky’s paw reaches the mute key before the fifth light comes on.
 
-**31:46–31:56** · 10 seconds
+**31:56–32:06** · 10 seconds
 
 Pull back through the same windows. This time they resolve into the actual daily covers. Make the change in unit clear. Each picture is one day of reporting.
 
-**31:56–32:08** · 12 seconds
+**32:06–32:18** · 12 seconds
 
 > Explore AI News Daily
 

@@ -19,8 +19,9 @@ export const cue={
   // The first picture of a day lands so long after the line has reached it, the
   // last one `landing` later. Each is `flies` on its way.
   lands:.22,landing:.80,flies:1.05,
-  // All of it stands, and so do the words.
-  made:22.4,madeEnd:28,
+  // The first full cut stands. Then the red line goes once round it, and on the surprise in the
+  // harmony the work goes on: until `grown` the last tower is as high as the film is long today.
+  made:22.4,circle:23.3,circled:25,again:25.6,grown:27.2,madeEnd:28,
   // The line comes home, a held breath, then the windows leave.
   pull:28,pulled:29,lift:29.2,full:30.4,release:33.8,
   // The river takes over. Its first picture passes the visitor at `river`.

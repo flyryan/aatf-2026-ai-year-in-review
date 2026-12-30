@@ -59,7 +59,7 @@ test('The hosted film gives the room addresses its server already allows',t=>{
     const cels=Object.fromEntries([...names,...more].map(n=>[n,[createHash('sha256').update(n).digest('hex').slice(0,16),n.length]]))
     writeFileSync(join(root,'index.html'),`<meta name="film-cels" content='${JSON.stringify(cels)}'>
       <meta name="film-audio" content="./audio/test.m4a"><meta name="film-town" content="./assets/town-Ab_1-x.js"><meta name="film-rewind">
-      <meta name="robots" content="noindex,nofollow"><button aria-label="Play from August"></button>`)
+      <link rel="canonical" href="https://2026.aatf.ai/"><button aria-label="Play from August"></button>`)
   }
   for(const name of [...names,'brand/aatf.webp','cover.jpg','licenses.txt','robots.txt','audio/test.m4a','assets/town-Ab_1-x.js','opus/spare/a.webp','opus/notes.json'])put(name)
   stage([])
