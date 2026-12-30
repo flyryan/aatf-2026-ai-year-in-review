@@ -5,6 +5,7 @@ import {Tube,onGlass} from './tube.ts'
 import {watch} from '../may/typingFace.ts'
 import {Writing} from './inscription.ts'
 import {Article} from './article.ts'
+import {byline} from './byline.ts'
 import at from './times.json' with {type:'json'}
 
 type Room={ 'typing-room':HTMLImageElement, 'empty-keys':HTMLImageElement }
@@ -37,7 +38,8 @@ export class Reading {
       return
     }
   }
-  constructor(private article:Article,private stills:Room,private art:Paints){
+  // `tells`: the page can show how a picture is drawn, and the opening says so.
+  constructor(private article:Article,private stills:Room,private art:Paints,private tells=false){
     this.page=new Paper(art,undefined,'look back')
   }
   resize(c:C,w:number,h:number){
@@ -50,6 +52,7 @@ export class Reading {
       ?(time<at.exit+1.5?at.exit:time<at.look+.3?at.room:time<at.book+1.5?at.book:at.overhead):time
     if(t<=at.exit){
       this.article.opening(c,w,h,t,low)
+      if(this.tells)byline(c,w,h,t,low)
       // The sentence is marked and the page stands still.
       if(!low&&t>at.exit-.6){
         this.tube.ahead(w,h)

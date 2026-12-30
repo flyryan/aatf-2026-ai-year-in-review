@@ -6,6 +6,9 @@ import {filmCover,lead,pages,releasePage} from '../tools/previously-film.mjs'
 import {withRewind} from '../src/previously/timeline.ts'
 import {landing,start} from '../src/ending/timing.ts'
 import october from '../art/october/cues.json' with {type:'json'}
+import {byline,says} from '../src/previously/byline.ts'
+import {titles} from '../src/astra/titles.ts'
+import {byline as verse} from '../src/opus/words.ts'
 import article from '../src/previously/article.json' with {type:'json'}
 
 test('The rewind includes only selected article text and individual illustrations',()=>{
@@ -41,6 +44,35 @@ test('All public playback controls and accessible cues use the joined score cloc
   }
   const cues=withRewind([[0,'The book'],[6.78,'January 2'],[12.15,'The five']])
   assert.deepEqual(cues.slice(-4).map(([time])=>time),[32,38.78,43.34,44.15])
+  // The line in the opening is told once, and only where the page can show how a picture is drawn.
+  const told=lines=>lines.filter(([,text])=>text.includes(says.join(' '))).map(([t])=>t)
+  assert.deepEqual(told(cues),[]);assert.deepEqual(told(withRewind([[0,'The book']],true)),[0])
+})
+
+test('The line in the opening has the guest films’ type, place and ground, and leaves second 0 alone',()=>{
+  // Everything that is painted, with what it is painted with.
+  const paper=(width,height)=>{
+    const done=[],kept=[];let now={globalAlpha:1,shadowBlur:0,shadowOffsetY:0,shadowColor:''}
+    const c=new Proxy({canvas:{width,height},done,save(){kept.push({...now})},restore(){now=kept.pop()},measureText:()=>({width:10}),
+      createLinearGradient:(...at)=>{const g=[at];return {g,addColorStop:(...stop)=>g.push(stop)}},
+      fillRect:(...at)=>done.push(['ground',at,now.fillStyle.g,now.globalAlpha]),
+      fillText:(text,...at)=>done.push([text,at,now.font,now.fillStyle,now.textAlign,now.shadowColor,now.shadowBlur,now.shadowOffsetY,now.globalAlpha])},
+    {get:(o,k)=>k in o?o[k]:now[k],set:(o,k,v)=>{now[k]=v;return true}})
+    return c
+  }
+  for(const [w,h] of [[1920,1080],[1376,970],[970,1322],[844,390],[390,844],[320,568]]){
+    const own=(t,low=false)=>{const c=paper(w,h);byline(c,w,h,t,low);return c.done},plain=list=>list.map(([text,...rest])=>[text==='ground',...rest])
+    const astra=paper(w,h),opus=paper(w,h);titles(astra,6.5);verse(opus,2,false)
+    assert.deepEqual(plain(own(5)),plain(astra.done),w+'x'+h);assert.deepEqual(plain(own(5)),plain(opus.done))
+    assert.deepEqual(own(5).slice(1).map(([text])=>text),w/h<1.2?[...says]:[says.join(' ')])
+    // The cover, the first picture and all that comes after it are as they were.
+    for(const low of [false,true])for(const t of [-1,0,.5,8.42,9,18])assert.deepEqual(own(t,low),[])
+    // It is all there from 1.2 to 7.5 seconds. Its ground goes last.
+    for(const t of [1.2,4,7.5])assert.deepEqual(own(t),own(5))
+    for(let t=0;t<9;t+=.01){const [ground,...words]=own(t);if(ground)for(const text of words)assert.ok(text.at(-1)<=ground.at(-1))}
+    // “Previously” and the line under it end above the ground.
+    const size=Math.min(w*.124,h*.129);assert.ok(own(3)[0][1][1]>h*.5+size*.26+size*.17+size*.46)
+  }
 })
 
 test('After December there is one place for the ending, on the cover and in Sources',()=>{

@@ -14,7 +14,8 @@ type Months=Film&{descriptions?:Lines}
 type Own=Omit<Options,'load'>&{load(canvas:HTMLCanvasElement):Promise<Months>}
 
 export function player(options:Own){
-  const lead=rewind?at.lead:0
+  // Only this page's own controls can show how a picture is drawn.
+  const lead=rewind?at.lead:0,tells=!!options.controls
   let film:Film|undefined,excerpt:Options['excerpt'],size:[number,number]|undefined,ready=false,within=false
   let tell:((lines:Lines)=>void)|undefined,told:Lines=[]
   async function months(canvas:HTMLCanvasElement){
@@ -29,14 +30,14 @@ export function player(options:Own){
   const describe:Options['ready']=(jump,how)=>{options.ready?.(jump,how);tell=how;how(told)}
   if(!rewind)return play({...options,ready:describe,async load(canvas){await months(canvas);return film!}})
   play({
-    ...options,excerpt:undefined,length:options.length+lead,cues:withRewind(options.cues),ready:describe,
+    ...options,excerpt:undefined,length:options.length+lead,cues:withRewind(options.cues,tells),ready:describe,
     startAt:options.startAt?options.startAt+lead:0,
     async load(canvas){
       // A single file and a dev server have everything at once.
       if(!streaming)await months(canvas)
       const [art,room,pages]=await Promise.all([loadArt(),loadCels('may',['typing-room','empty-keys'] as const),loadArticle()])
       const ctx=canvas.getContext('2d',{alpha:false})!
-      const article=new Article(pages),reading=new Reading(article,room,art)
+      const article=new Article(pages),reading=new Reading(article,room,art,tells)
       prependScenes(lead)
       const photo=pages['happy-new-year']
       scene(-1,[photo])
