@@ -43,11 +43,11 @@ test('The credits name the maker and both AIs first, and AI News Daily last',()=
   assert.ok(roll.to<=cards.at(-1).from+.1,'the roll has gone when it comes')
 })
 
-test('Ryan’s own card is no louder than those of the two models, and still readable',()=>{
+test('Ryan’s own card is quieter than those of the two models, and still readable',()=>{
   for(const shape of ['wide','phone']){
     const own=sizes.ryan[shape],model=sizes.model[shape]
-    assert.ok(own.name<=model.name,`${shape}: his name ${own.name}, theirs ${model.name}`)
-    assert.ok(own.name>=own.title*2,shape+': the name leads its own card')
+    assert.ok(own.name<=model.name*.6,`${shape}: the name ${own.name}, theirs ${model.name}`)
+    assert.ok(own.name>=own.title*1.5,shape+': the name leads its own card')
     assert.ok(Math.min(own.role,own.title)>=(shape==='phone'?14:17),shape+': type too small')
   }
 })
