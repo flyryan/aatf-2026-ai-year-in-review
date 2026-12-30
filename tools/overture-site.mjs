@@ -233,7 +233,8 @@ if(/atlassian\.net|sharepoint\.com|\/Users\/|working\/|localhost|sk-or-v1-|OPENR
 // Search engines may list the film. Every other cut stays out of them.
 const unlisted=/\s*<meta name="robots" content="noindex,nofollow">/
 if(!unlisted.test(page))throw Error('Expected an unlisted page')
-const whole=(film?page.replace(unlisted,''):page).replace('</head>',metadata+(film?'\n  <link rel="canonical" href="https://2026.aatf.ai/">':'')+'\n</head>')
+// Right behind the title: the robots that make a link's preview read only the start of a page.
+const whole=(film?page.replace(unlisted,''):page).replace('</title>','</title>\n'+metadata+(film?'\n  <link rel="canonical" href="https://2026.aatf.ai/">':''))
 if(film)writeFileSync(dest('assets/early.js'),(await transformWithEsbuild(readFileSync('src/overture/early.js','utf8'),'early.js',{minify:true})).code)
 writeFileSync(dest('index.html'),film?soon(whole,scoreFile,'assets/early.js'):whole)
 writeFileSync(dest('robots.txt'),'User-agent: *\n'+(film?'Allow':'Disallow')+': /\n')

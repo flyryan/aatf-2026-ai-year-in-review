@@ -53,7 +53,7 @@ export function filmFiles(root='working/overture/site'){
     .replace(/\b(src|href|srcset|content)="\.\/([^"]+)"/g,(_,key,name)=>key+'="'+add(name)+'"')
     .replace('https://2026.aatf.ai/cover.jpg','https://2026.aatf.ai'+cover)
   if(!page.includes('name="film-audio" content="/film/')||!page.includes('name="film-rewind"')||
-     page.includes('noindex')||!page.includes('rel="canonical"')||!page.includes('aria-label="Play from August"')||
+     page.includes('noindex')||!page.includes('rel="canonical"')||page.indexOf('og:image')>page.indexOf('name="film-cels"')||!page.includes('aria-label="Play from August"')||
      /\b(?:src|href|srcset|content)="\.\//.test(page))throw Error('Incomplete hosted film')
   const whole=Buffer.from(page),entry=add('index.html',whole)
   // Once more, packed as small as it gets, for every browser that takes Brotli.
