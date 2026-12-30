@@ -163,7 +163,7 @@ The catalog uses the date of the release, announcement, paper or update describe
 **Why the totals differ**  
 The index lists 563,622 item slots. The available files contain 563,618 rows and 545,774 distinct item IDs. Four feeds are one row short of their manifest totals. They are the January 13 social feed, the February 5 news and research feeds and the April 12 social feed. Reposts, repeated records and follow-ups mean even unique IDs overcount distinct events.
 
-**What still needs review**  
-December is open. The final pass needs December 24–31 coverage and the January 1 edition. Recheck the mathematical statements and errata, independent reviews, legal outcomes, access conditions, financial disclosures and final figures before publication. The verification notes describe public records. We did not rerun the mathematical proofs locally.
+**What is still open**  
+The file ends on December 29, so it leaves out the last two days of the year. Independent reviews, court cases and some of the mathematical proofs were still pending then. Check the linked sources for later errata, outcomes and final figures. The verification notes describe public records. We did not rerun the mathematical proofs locally.
 
 [Source manifest](https://news.aatf.ai/data/index.json) · [Mathematics notes](checks/math.md) · [Measurement notes](checks/scorecard.md) · [Catalog](2026-catalog.csv)
