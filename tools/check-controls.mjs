@@ -171,14 +171,19 @@ const tests={
       MediaSession.prototype.setActionHandler=function(name,f){hands[name]=f;return set.call(this,name,f)}
     }))
     const says=()=>p.evaluate(()=>{const m=navigator.mediaSession.metadata;return m&&[m.title,m.artist,m.album,m.artwork[0]?.src]}),press=(name,more={})=>p.evaluate(([name,more])=>hands[name]({action:name,...more}),[name,more])
-    await p.keyboard.press('k');await p.runs();await p.waitForFunction(()=>navigator.mediaSession.metadata)
+    await p.keyboard.press('k');await p.runs();await p.waitForFunction(()=>navigator.mediaSession.metadata?.artwork.length)
+    await p.evaluate(()=>{window.card=navigator.mediaSession.metadata})
     const [title,artist,album,art]=await says()
     assert.deepEqual([title,artist,album],['AI agents cut robot training time from over 90 minutes to about 40','AATF’s 2026 AI Year in Review','Jun 18'])
     assert.equal((await p.request.get(art)).headers()['content-type'],'image/jpeg');assert.ok(art.startsWith(site.url),art)
+    // Cars and lock screens want it square.
+    assert.deepEqual(await p.evaluate(async src=>{const i=new Image();i.src=src;await i.decode();return [i.naturalWidth,i.naturalHeight,card.artwork[0].sizes]},art),[768,768,'768x768'])
     // Browsers play and pause by themselves, so those keys are left to them.
     assert.deepEqual(await p.evaluate(()=>Object.keys(hands).sort()),['nexttrack','previoustrack','seekbackward','seekforward','seekto'])
     let t=await p.t();await press('seekbackward');await p.waitForTimeout(300);assert.ok(Math.abs(await p.t()-t+10)<1.5);await p.runs()
     await press('nexttrack');await p.waitForFunction(()=>navigator.mediaSession.metadata.album!=='Jun 17');t=await p.t()
+    // The next story changes the words and leaves the picture where it is.
+    assert.equal(await p.evaluate(()=>navigator.mediaSession.metadata===card&&card.artwork.length),1)
     await press('seekto',{seekTime:1000});await p.waitForFunction(()=>Math.abs(document.querySelector('#position').value-1000)<3);await p.runs()
     // A film that stands goes on standing, and nothing asks for sound.
     await p.keyboard.press('k');assert.equal(await p.state(),'paused')

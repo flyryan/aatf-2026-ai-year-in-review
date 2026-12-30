@@ -80,7 +80,7 @@ rmSync(site,{recursive:true,force:true})
 for(const file of [...bundled,...[...town,...controls,...drawing].map(f=>'assets/'+f),...rest?Object.values(rest):[]])copy(bundle,file)
 if(film)for(const file of pages)copy('public',file)
 for(const file of [
-  'brand/aatf.webp','brand/favicon.png','brand/icon.png','brand/trendai.svg',
+  'brand/aatf.webp','brand/favicon.png','brand/icon.png','brand/square.jpg','brand/trendai.svg',
   'fonts/Gotham-Black.otf','fonts/Gotham-Bold.otf','fonts/work.woff2','fonts/jetbrains.woff2',
   // The crest is the brand's own file, above.
   ...assets.filter(name=>name!=='crest').map(name=>'overture/'+name+'.webp'),
@@ -213,6 +213,7 @@ const metadata=`  <meta name="description" content="${description}">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="${film?'Skunky celebrates under fireworks spelling 2027.':'Skunky at his desk in the AI News Daily newsroom.'}">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="film-square" content="./brand/square.jpg">
   <link rel="apple-touch-icon" href="./brand/icon.png">
   <meta name="apple-mobile-web-app-title" content="2026 in AI">
   <meta name="apple-mobile-web-app-capable" content="yes">`
