@@ -8,7 +8,7 @@
 //   node --experimental-strip-types art/ending/year/later.mjs
 export const noted=[5,10,12,23,45,51,60,61,70,73,76,109,118,137,145,171,201,211,215,219,223,225] as const
 // How many windows of new seconds the sheet has.
-export const fresh=23
+export const fresh=26
 export const cell={w:128,h:72,g:4,across:9} as const
 export const cells=noted.length+fresh,down=Math.ceil(cells/cell.across)
 export const size=[cell.across*(cell.w+2*cell.g),down*(cell.h+2*cell.g)] as const

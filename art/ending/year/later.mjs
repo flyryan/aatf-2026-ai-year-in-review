@@ -14,7 +14,7 @@ const scene=(id,s)=>lead+start+december[id]+s,evenly=(from,to,n)=>Array.from({le
 // Up to November the film's clock is still the one of the notes. December has moved since.
 const again=[42.8,84.2,98.5,191.4,364,414.6,484.5,491,561.4,585,612,877.5,944,1096.8,1160.2,1372.6,
   scene('qwen',7.6),scene('scanner',1),scene('agents',2.2),scene('oversight',7.6),scene('opus',2.6),scene('opus',23.3)]
-const ending=lead+over,news=[scene('locks',4),...evenly(scene('vote',0),ending,8),...evenly(ending,ending+landing,6),
+const ending=lead+over,news=[scene('locks',4),...evenly(scene('vote',0),ending,11),...evenly(ending,ending+landing,6),
   ...evenly(ending+landing+station.lamp,ending+landing+station.lamp+lasts.lamp,8)]
 if(again.length!==noted.length||news.length!==fresh)throw Error('later.ts counts other windows')
 const root=new URL('../../../',import.meta.url).pathname,folder=root+'working/ending/build/names/later/',times=[...again,...news].map(t=>+t.toFixed(2))
