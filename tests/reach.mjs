@@ -1,7 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import {browser,written} from './lib/graphics.mjs'
 import {retrieve,upper,lower,bin,stand,contact,release,impact} from '../src/september/reach.ts'
 
+browser(()=>[1600,900])
+const {milk}=await import('../src/september/kitchen.ts')
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-7, a+' vs '+b)
 
@@ -38,4 +41,16 @@ test('the object releases over an open bin and accelerates until it reaches the 
     near(carton[1]-start.carton[1],(end.carton[1]-start.carton[1])*(i/32)**2)
   }
   assert.equal(retrieve(174).lid,0)
+})
+
+test('the falling carton is drawn until the front of the bin hides it, and never below the bin',()=>{
+  let last
+  for(let t=release;t<impact+.1;t+=1/600){
+    const p=retrieve(t),turn=([x,y])=>p.carton[1]+x*Math.sin(p.angle)+y*Math.cos(p.angle)
+    const {c,marks}=written(100,100);milk(c,p)
+    if(marks.length){last=t;assert.ok(turn([-3,19])<bin[1]+66,'it comes out below the bin at '+t.toFixed(3))}
+    // The front of the rim hangs nine below its middle.
+    else assert.ok(turn([6,-24])>bin[1]+9&&turn([-8,-23])>bin[1]+9,'it goes while it can be seen at '+t.toFixed(3))
+  }
+  assert.ok(last>release+.4)
 })
