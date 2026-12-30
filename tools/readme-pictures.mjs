@@ -6,7 +6,7 @@
 import {createServer} from 'vite'
 import {chromium} from 'playwright'
 import sharp from 'sharp'
-import {mkdirSync,readFileSync} from 'node:fs'
+import {mkdirSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
 import {releasePage,filmCover} from './previously-film.mjs'
 import {hosted} from './ending/hosted.mjs'
@@ -15,8 +15,8 @@ const frames={
   city:[1482.6,2000,84],mars:[117.6,1200,80],'navier-stokes':[770.9,1200,80],library:[941.1,1200,80],lean:[1423,1200,80],
   whale:[1691.4,1200,80],snow:[1824.6,1200,80],typing:[338,1200,80],bones:[2034.6,1200,80],windmill:[731.5,1600,80]
 }
-// The player's own view of a picture being drawn, and the picture for sharing links.
-const drawn=535,shared=1480.2
+// The player's own view of a picture being drawn. The picture for sharing links, social.jpg, is painted: see docs/pictures/social.txt.
+const drawn=535
 const out='docs/pictures/',only=process.argv.slice(2),wanted=name=>!only.length||only.includes(name)
 mkdirSync(out,{recursive:true})
 const browser=await chromium.launch({channel:'chrome',args:['--mute-audio','--enable-gpu','--enable-unsafe-swiftshader']})
@@ -47,15 +47,6 @@ async function stills(){
     }
     for(const [name,[t,width,quality]] of Object.entries(frames))if(wanted(name))
       told(name,await sharp(await draw(t,2400,1350)).resize(width).webp({quality,effort:6,smartSubsample:true}).toFile(out+name+'.webp'))
-    if(!wanted('social'))return
-    // 1280 × 640, uploaded by hand under Settings, Social preview.
-    const uri=(type,data)=>`url(data:${type};base64,${data.toString('base64')})`
-    const card=await browser.newPage({viewport:{width:1280,height:640}})
-    await card.setContent(`<style>@font-face{font-family:Title;src:${uri('font/otf',readFileSync('public/fonts/Gotham-Bold.otf'))}}*{margin:0}
-      body{height:640px;background:${uri('image/png',await draw(shared,2560,1280))} 0 0/1280px 640px}
-      h1{font:700 62px/1.06 Title;letter-spacing:-.02em;color:#0a1923;position:absolute;left:56px;top:46px}</style><h1>AATF’s 2026<br>AI Year in Review</h1>`)
-    await card.evaluate(()=>document.fonts.ready.then(()=>{}))
-    told('social',await sharp(await card.screenshot()).jpeg({quality:90,chromaSubsampling:'4:4:4',mozjpeg:true}).toFile(out+'social.jpg'))
   }finally{await server.close()}
 }
 
