@@ -19,21 +19,23 @@ export function session({story,by,to}:Ways){
   const meta=(name:string)=>document.querySelector<HTMLMetaElement>('meta['+name+']')?.content
   const own=meta('name="film-square"'),wide=meta('property="og:image"')
   const src=own?new URL(own,location.href).href:wide&&location.origin+new URL(wide,location.href).pathname
-  const artwork=src&&/^https?:$/.test(location.protocol)?[own?{src,sizes:'768x768',type:'image/jpeg'}:{src,sizes:'1200x630',type:'image/jpeg'}]:[]
+  const artwork=src&&/^https?:$/.test(location.protocol)?[own?{src,sizes:'512x512',type:'image/jpeg'}:{src,sizes:'1200x630',type:'image/jpeg'}]:[]
   // One card for the whole film. With a new one for every story, Safari drops the picture and fetches it again under
-  // the same number, and a car that has seen the empty card never asks for it again. So the picture is handed over
-  // once, when the browser has it, and after that only the words change.
-  let card:MediaMetadata|undefined
-  const show=()=>{card!.artwork=artwork}
-  let told=''
+  // the same number, and a car that has seen the empty card never asks for it again. So there is one, it is made
+  // with its picture while the cover still stands, and after that only the words change.
+  let card:MediaMetadata|undefined,told=''
+  let says={title:'AATF’s 2026 AI Year in Review',artist:'AATF',album:''}
+  const make=()=>{card??=keys.metadata=new MediaMetadata({...says,artwork})}
+  if(artwork.length){
+    const picture=new Image();picture.fetchPriority='low';picture.src=artwork[0].src
+    picture.decode().then(make,make)
+  }
   return (title:string,part:string)=>{
     if(told===title+part)return
     told=title+part
-    const says={title:title||'AATF’s 2026 AI Year in Review',artist:title?'AATF’s 2026 AI Year in Review':'AATF',album:part}
-    if(card){Object.assign(card,says);return}
-    keys.metadata=card=new MediaMetadata(says)
-    if(!artwork.length)return
-    const picture=new Image();picture.fetchPriority='low';picture.src=artwork[0].src
-    picture.decode().then(show,show)
+    says={title:title||'AATF’s 2026 AI Year in Review',artist:title?'AATF’s 2026 AI Year in Review':'AATF',album:part}
+    if(card)Object.assign(card,says)
+    // Whoever is faster than the picture gets the words with it, or alone if it takes too long.
+    else setTimeout(make,artwork.length?2000:0)
   }
 }
