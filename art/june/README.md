@@ -2,7 +2,7 @@
 
 Run `npm run june` from the project root to build the offline player, `AATF-2026-June.html`. **Play June** runs 2:04. **Play from the beginning** runs 8:18. Both start with sound when the viewer presses play. The local player also works offline.
 
-The player and the video exports, wide and upright, aren’t kept in Git.
+The player isn’t kept in Git, and no video is kept. The commands at the end of this page make them.
 
 ## Where the pace changes
 
@@ -63,7 +63,7 @@ uv run --offline --with playwright python -B tests/june.py
 PLAYWRIGHT_BROWSERS_PATH="$PWD/working/qa/browsers" ENGINE=webkit uv run --offline --with playwright python -B tests/june.py
 ```
 
-The film exports also require the local WAV master, FFmpeg and the approved May movies. The assembler checks every frame timestamp and verifies that both input video streams and the full soundtrack survive the join unchanged.
+The film exports also require the local WAV master, FFmpeg and the film through May in both orientations. It isn’t kept, so make it [first](../may/README.md#build-and-verify-locally). The assembler checks every frame timestamp and verifies that both input video streams and the full soundtrack survive the join unchanged.
 
 ```sh
 uv run --offline --with playwright python -B tools/overture-render.py --june --chapter --threads 2

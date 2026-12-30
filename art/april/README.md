@@ -56,9 +56,11 @@ The [catch study](catch.webp) sets the colors for Skunky’s paw. A five-second 
 
 ## Video exports
 
-The 11-second Ace clip and its portrait version start at the first exchange. The final return leaves the red paddle at 3.58 seconds. Skunky catches it at 4.04.
+No video is kept. The commands below make them, wide and upright, with the stereo score.
 
-The video exports aren’t kept in Git. The commands below make them, wide and upright, with the stereo score. The April video and the full film from the opening through April run at 1080p and 30 fps. `--glasswing` prints Glasswing at 60 fps, and `--rally` the movement from the formation through the scorecard.
+`--ace` prints the last 11 seconds, from the first exchange. The final return leaves the red paddle at 3.58 seconds. Skunky catches it at 4.04.
+
+The April video and the full film from the opening through April run at 1080p and 30 fps. `--glasswing` prints Glasswing at 60 fps, and `--rally` the movement from the formation through the scorecard.
 
 ```sh
 uv run --offline --with playwright python tools/overture-render.py --april --chapter --threads 4
@@ -68,4 +70,4 @@ uv run --offline --with playwright python tools/overture-render.py --april --ral
 uv run --offline --with playwright python tools/overture-render.py --april --ace --threads 4
 ```
 
-Repeat these commands with `--portrait` for vertical video. Assembly verifies both video streams, all 7,140 frame timestamps and the full audio track against the inputs. It uses the March video and the April chapter without re-encoding. For a clean render of all chapters, run `uv run --offline --with playwright python tools/overture-render.py --april --threads 4`.
+Repeat these commands with `--portrait` for vertical video. Assembly verifies both video streams, all 7,140 frame timestamps and the full audio track against the inputs. It joins the film through March and the April chapter without re-encoding, so make the March film first. For a clean render of all chapters, run `uv run --offline --with playwright python tools/overture-render.py --april --threads 4`.

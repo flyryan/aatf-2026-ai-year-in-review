@@ -51,7 +51,7 @@ Run `node tools/march-art.mjs` only to reprocess the local image masters. Run `u
 
 ## Video
 
-The video exports aren’t kept in Git. The 38-second chapter runs at 1080p and 30 fps, the transition at 720p and 60 fps, and the combined film includes the earlier chapters. Each has a portrait version.
+No video is kept. These commands make the 38-second chapter at 1080p and 30 fps, the transition at 720p and 60 fps, and the film from the opening through March. The last one joins the chapter to the film through February, so render that first with `--february`.
 
 ```sh
 uv run --offline --with playwright python tools/overture-render.py --march --chapter --threads 3

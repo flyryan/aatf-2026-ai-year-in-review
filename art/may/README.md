@@ -2,7 +2,7 @@
 
 [Watch May online](https://2026.aatf.ai/#t=270), or run `npm run may` from the project root to build the local player, `AATF-2026-May.html`. **Play May** runs 2:16. **Play from the beginning** runs 6:14. Sound starts with playback.
 
-The player and the video exports, wide and upright, aren’t kept in Git.
+The player isn’t kept in Git, and no video is kept. The commands [below](#build-and-verify-locally) make them.
 
 ## Watch the twelve scenes
 
@@ -63,7 +63,7 @@ uv run --offline --with playwright python tests/may.py
 ENGINE=webkit PLAYWRIGHT_BROWSERS_PATH="$PWD/working/qa/browsers" uv run --offline --with playwright python tests/may.py
 ```
 
-The video render uses `working/may/score.wav`. To make that file from the April WAV, run `uv run --offline tools/may-score.py`. The assembly step uses the approved April video of the matching orientation. It checks all 11,220 frame timestamps and compares both picture streams and the score against their inputs.
+The video render uses `working/may/score.wav`. To make that file from the April WAV, run `uv run --offline tools/may-score.py`. The assembly step joins the chapter to the film through April in the same orientation, which isn’t kept. Make that [first](../april/README.md#video-exports). It checks all 11,220 frame timestamps and compares both picture streams and the score against their inputs.
 
 ```sh
 uv run --offline --with playwright python tools/overture-render.py --may --chapter --threads 4

@@ -1,6 +1,6 @@
 # Local scene review
 
-Open `AATF-2026-October-Scenes.html` beside `AATF-2026-October-Only.mp4`.
+The guide and the movie beside it aren’t kept. [Make them](#regenerating-the-guide) first, then open `AATF-2026-October-Scenes.html`. It plays `AATF-2026-October-Only.mp4` from the same folder.
 The outline uses the October film’s own clock. The first frame is 0:00.
 
 - Press **N** or choose **Add note**. The film pauses. An unsaved draft stays on this tab if you reload.
@@ -49,7 +49,7 @@ npm run november:guide
 npm run november:guide:check
 ```
 
-For the 1080 × 1920 phone movie, add `--portrait` to the renderer and both Python checks. Both orientations use 60 fps. The guide uses the landscape movie, `AATF-2026-November-Only.mp4`. Open `AATF-2026-November-Scenes.html` beside it. The printable outline lives in `working/november/output/pdf/`. To save notes locally, run `npm run review:notes -- november`. The private notes file is `working/feedback/november.json`.
+For the 1080 × 1920 phone movie, add `--portrait` to the renderer and both Python checks. Both orientations use 60 fps. The guide uses the landscape movie, `AATF-2026-November-Only.mp4`. Both come out of the commands above. Open `AATF-2026-November-Scenes.html` beside the movie. The printable outline lives in `working/november/output/pdf/`. To save notes locally, run `npm run review:notes -- november`. The private notes file is `working/feedback/november.json`.
 
 Each entry in `art/november/guide.json` needs `title`, `detail` and a thumbnail time `at` in seconds from the start of the scene. The Riemann sequence fills one 170-second entry with its own captions. Without `section` headings the printer groups up to four scenes per page by date. To choose page breaks, add a `section` title to the first scene of each page and use up to five scenes per page.
 
@@ -68,4 +68,4 @@ python3 tests/december-prints.py --portrait
 
 For a sound or chapter-only revision, run the render commands again with `--remux` and repeat the checks. For an interrupted render with unchanged picture code and art, `--reuse` keeps each finished stretch of the film. Omit that flag after changing the animation.
 
-Open `AATF-2026-December-Scenes.html` beside `AATF-2026-December-Only.mp4`. Use **N** to pause and write at any moment. To save notes directly to the project, run `npm run review:notes -- december` locally. The browser can also export the notes. The printable outline in `working/december/output/pdf/` includes the source of each story.
+When both are made, open `AATF-2026-December-Scenes.html` beside `AATF-2026-December-Only.mp4`. Use **N** to pause and write at any moment. To save notes directly to the project, run `npm run review:notes -- december` locally. The browser can also export the notes. The printable outline in `working/december/output/pdf/` includes the source of each story.
