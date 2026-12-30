@@ -1,17 +1,17 @@
 {
   "summary": {
-    "inCopy": 243,
-    "selected": 455,
-    "stories": 510,
+    "inCopy": 244,
+    "selected": 456,
+    "stories": 511,
     "prior": 99,
-    "words": 13628,
-    "scenes": 228,
-    "daily": 500,
-    "links": 541,
-    "firsthand": 491,
-    "sources": 735,
-    "guidedScenes": 180,
-    "guidedSeconds": 1938,
+    "words": 13871,
+    "scenes": 229,
+    "daily": 501,
+    "links": 542,
+    "firsthand": 492,
+    "sources": 739,
+    "guidedScenes": 181,
+    "guidedSeconds": 1960,
     "through": "2026-12-29"
   },
   "records": [
@@ -10860,6 +10860,37 @@
       ],
       "archive": [
         "https://news.aatf.ai/?date=2026-12-30&category=news#item-724d9d4ebb74"
+      ],
+      "place": "Chapter"
+    },
+    {
+      "id": "langlands-lean",
+      "date": "2026-12-29",
+      "month": 12,
+      "topic": "Mathematics",
+      "title": "An anonymous account posted 18 million lines of Lean for part of the Langlands program",
+      "detail": "A GitHub account that signs as “anonymous” published 129,496 Lean files that claim to prove reciprocity for GL(n) over number fields, a part of the Langlands program. MIT mathematician Andrew Sutherland put them through eight checks. By December 30, six had passed and two had given no verdict. The checks don’t answer whether the statements say what their names suggest.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "The Lean files",
+          "url": "https://github.com/constantterm/gln"
+        },
+        {
+          "label": "Andrew Sutherland’s checks",
+          "url": "https://math.mit.edu/~drew/gln/"
+        },
+        {
+          "label": "Langlands’s cover note to Weil, 1967",
+          "url": "https://publications.ias.edu/sites/default/files/covering-letter-ltw-hc_rpl.pdf"
+        },
+        {
+          "label": "The Decoder",
+          "url": "https://the-decoder.com/someone-may-have-proved-part-of-the-grand-unified-theory-of-mathematics-with-ai/"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-12-30&category=news#item-0f39a9b6dd13"
       ],
       "place": "Chapter"
     },

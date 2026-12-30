@@ -4,7 +4,7 @@ Working outline · January 1 through December 29, 2026
 
 Last December, AATF closed with four words. “2026 will be faster.” In September, a team of Claude agents took eleven days to write a computer-checkable proof of Fermat’s Last Theorem. In November, another team did it in thirty hours. [Sep 4 · Anthropic](https://www.anthropic.com/research/formalizing-fermats-last-theorem) · [Nov 9 · Anthropic](https://www.anthropic.com/claude-fable-and-mythos-5-2)
 
-The film follows 180 stories across twelve months. The reading edition has 228 stories and 243 source-linked entries in the main text. Another 212 appear in the monthly reading lists. The file ends on December 29.
+The film follows 181 stories across twelve months. The reading edition has 229 stories and 244 source-linked entries in the main text. Another 212 appear in the monthly reading lists. The file ends on December 29.
 
 [Open the local reader](../AATF-2026-Editorial-Outline.html) · [Production plan](production-plan.md) · [Timed captions](2026-screen-script.md) · [Evidence and forecasts](2026-comparisons.md) · [Complete catalog](2026-catalog.csv)
 
@@ -1285,6 +1285,16 @@ Google named recent progress in cryptanalysis with AI as the reason. It reported
 Alphabet told the SEC on December 29 that an attacker had got into a separate cloud testing environment on December 24 and 25. Code from versions of Gemini 4 Hydrogen and Gemini 4 Carbon was copied. The way in was a vulnerability involving an employee credential. Google has blocked the access and is working with law enforcement.
 
 Google spoke of code. It hasn’t said whether model weights were taken, who did it or how much was copied. It found no sign of tampering, or that customer, user or training data was reached. [Dec 29 · SEC filing](https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000091/goog-20261224.htm) · [Google Security Blog](https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/) · [CyberScoop](https://cyberscoop.com/google-sec-disclosure-gemini-4-carbon-hydrogen-code-theft-breach/) · [AATF · Dec 30](https://news.aatf.ai/?date=2026-12-30&category=news#item-e2c0a4f3d05f)
+
+### An anonymous account posted 18 million lines of Lean for part of the Langlands program
+
+In January 1967, Robert Langlands sent André Weil a handwritten letter of 17 pages. The idea in it became the Langlands program, which is often called a grand unified theory of mathematics. On December 29, 2026, a GitHub account that signs as “anonymous” published 129,496 Lean files with 18,164,373 lines. Among other results, they claim to prove a part of it: reciprocity for GL(n) over number fields.
+
+MIT mathematician Andrew Sutherland put the files through eight checks. When we read his page on December 30, six had passed and two had given no verdict. None had rejected the files. He writes that the checks don’t answer whether the statements say what their names suggest. So it is still open whether the definitions are right.
+
+The twelve pairs of lamps show an example that was known long before 2026. It isn’t the new result. One number of each pair counts the solutions of y² + y = x³ − x² modulo p, for the twelve primes p from 2 to 37. The other is the coefficient of q to the power p in q∏(1 − qⁿ)²(1 − q¹¹ⁿ)². Take the solutions away from p, and you get that coefficient every time.
+
+The page in the film is our own illustration, and so is the drawing on it. Neither is by Langlands. His cover note to Weil is linked below. [Dec 29 · GitHub](https://github.com/constantterm/gln) · [Andrew Sutherland’s checks](https://math.mit.edu/~drew/gln/) · [Langlands’s cover note to Weil, 1967](https://publications.ias.edu/sites/default/files/covering-letter-ltw-hc_rpl.pdf) · [The Decoder](https://the-decoder.com/someone-may-have-proved-part-of-the-grand-unified-theory-of-mathematics-with-ai/) · [AATF · Dec 30](https://news.aatf.ai/?date=2026-12-30&category=news#item-0f39a9b6dd13)
 
 ### More from December
 
