@@ -1,5 +1,6 @@
 import {smooth as ease, mix} from '../stage/math.ts'
 import {guard,painted} from './kept.ts'
+import {faintless} from './faint.ts'
 export {ease,mix}
 export type C = CanvasRenderingContext2D
 export type Ink = string | CanvasGradient | CanvasPattern
@@ -64,6 +65,7 @@ export function type(c:C,txt:string,x:number,y:number,size:number,color:string,f
 }
 type Picture=HTMLImageElement|HTMLCanvasElement
 export const safari=typeof navigator!=='undefined'&&/^Apple/.test(navigator.vendor)
+if(safari)faintless()
 // Draw a cut of a picture that may reach past the picture's edge. A browser has to
 // shorten the place it goes to by as much as the cut. Safari on an iPad left the
 // place as it was, and all of October's meadow stood twice as tall. So Safari is
