@@ -197,7 +197,7 @@ function waiting(hash='',{calm=false,stuck=false}={}){
   const marks=new Set(),button={disabled:true,dataset:{},querySelector:()=>words},sound={play:async()=>{},pause(){}},heard=new Set(),reloads=[]
   const page={URLSearchParams,window:{addEventListener:(name,f)=>{assert.equal(name,'error');heard.add(f)},removeEventListener:(name,f)=>heard.delete(f)},location:{hash,pathname:'/',search:'',reload:()=>reloads.push(1)},addresses:[],matchMedia:()=>({matches:calm}),
     history:{state:{film:true},replaceState(state,_,to){if(stuck)throw Error('Too often');page.addresses.push([state,to])}},
-    document:{body:{classList:marks},getElementById:id=>({start:button,soundtrack:sound,status,position:{max:'2349.6'}})[id],querySelector:s=>s==='script[type="module"]'?script:null}}
+    document:{body:{classList:marks},getElementById:id=>({start:button,soundtrack:sound,status,position:{max:'2372'}})[id],querySelector:s=>s==='script[type="module"]'?script:null}}
   runInNewContext(readFileSync('src/overture/early.js','utf8'),page)
   const mistake=name=>runInNewContext('new '+name+'("no")',page)
   return {words,status,script,button,marks,heard,reloads,addresses:page.addresses,error:(filename,name='SyntaxError')=>{for(const f of [...heard])f({filename,error:mistake(name)})}}
@@ -213,7 +213,7 @@ test('The link to #play presses Play by itself, once: the address has forgotten 
   assert.equal(waiting('#play',{stuck:true}).button.dataset.pressed,'link')
   for(const hash of ['','#t=905','#t=905&play','#town','#player']){const other=waiting(hash);assert.deepEqual(other.addresses,[]);assert.equal('pressed' in other.button.dataset,false)}
   // A second to start at. One that the film doesn't have, or that is none, means its beginning.
-  for(const [hash,at] of [['#play&t=1213','1213'],['#play&t=1213.5','1213.5'],...['','0','-5','2349.6','99999','soon','1e3','NaN'].map(t=>['#play&t='+t]),['#play&other=1']]){
+  for(const [hash,at] of [['#play&t=1213','1213'],['#play&t=1213.5','1213.5'],...['','0','-5','2372','99999','soon','1e3','NaN'].map(t=>['#play&t='+t]),['#play&other=1']]){
     const there=waiting(hash);assert.equal(there.button.dataset.at,at,hash);assert.equal(there.button.dataset.pressed,'link');assert.equal(there.addresses[0][1],'/',hash)
   }
   const still=waiting('#play&t=1213',{calm:true});assert.equal(still.button.dataset.at,'1213');assert.equal('pressed' in still.button.dataset,false)

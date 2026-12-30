@@ -358,7 +358,10 @@ try{
     assert.match(await seek(december+at.slowdown+9),/how smart AI can get/)
     assert.match(await seek(december+at.slowdown+9.7),/full Birch and Swinnerton-Dyer conjecture/)
     assert.match(await seek(december+at.slowdown+20),/Gemini from helping break encryption/)
-    assert.match(await seek(december+end-.5),/attacker copied code from two Gemini 4 models/)
+    assert.match(await seek(december+at.slowdown+33),/attacker copied code from two Gemini 4 models/)
+    assert.match(await seek(december+at.slowdown+34),/Langlands wrote 17 pages/)
+    assert.match(await seek(december+at.slowdown+45),/18 million lines of Lean/)
+    assert.match(await seek(december+end-.5),/Six of eight checks have passed/)
     // Claude's film has a hard cut at each end. The description, the art and
     // the entry in Sources change on the same frame as the picture.
     const {cues:film}=await import('../src/opus/cues.ts')
