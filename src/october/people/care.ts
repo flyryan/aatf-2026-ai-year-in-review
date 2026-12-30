@@ -2,7 +2,7 @@ import type {Shot} from '../art.ts'
 import {type C,ease,mix,oval,paint,pulse,spot,tint,type as label} from '../../overture/paint.ts'
 import {sat,rand,fract} from '../../stage/math.ts'
 import {alpha,box,edge} from '../../august/stage.ts'
-import {room,rectClip,sprite,brass,screw,tau,ebony,milk,blue,gilt,windowView} from './stage.ts'
+import {room,sprite,brass,screw,tau,ebony,milk,blue,gilt,windowView} from './stage.ts'
 
 function reader(c:C,im:HTMLImageElement,t:number){
   spot(c,780,581,192,34,'#3b2719b8','#42271400')
@@ -41,14 +41,30 @@ function reader(c:C,im:HTMLImageElement,t:number){
   c.restore()
 }
 
+// The three panes, measured on the painted window. Their edges lean a little.
+export const panes=[
+  [[745.4,116.2],[912.8,112.2],[912.8,167.7],[745.7,170.3]],
+  [[745.4,181.2],[824.5,180],[824.4,367.6],[745.7,366.8]],
+  [[835.9,179.4],[913.1,178.4],[913.6,367.6],[835.9,367.6]]
+]
+// Each leaf starts above the glass and ends below it. The bars and the post
+// stand in front of it on the way.
+export function leaf(i:number,t:number){
+  const p=fract(t*(.14+rand(i+13)*.16)+rand(i)+.02)-.02
+  return {x:759+rand(i+21)*128+15*Math.sin(p*11+i),y:112+267*p,
+    rx:5.5,ry:1.5+Math.abs(Math.sin(p*18+i)),angle:Math.sin(p*15+i)}
+}
 function leaves(c:C,t:number){
   c.save()
-  rectClip(c,745,115,167,252)
+  c.beginPath()
+  for(const pane of panes){
+    pane.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y))
+    c.closePath()
+  }
+  c.clip()
   for(let i=0;i<10;i++){
-    const p=fract(t*(.14+rand(i+13)*.16)+rand(i))
-    const y=112+267*p,x=759+rand(i+21)*128+15*Math.sin(p*11+i)
-    if((y>163&&y<184)||(x>818&&x<838&&y>183))continue
-    oval(c,x,y,5.5,1.5+Math.abs(Math.sin(p*18+i)),i%2?'#cf7326':'#ffba38',Math.sin(p*15+i))
+    const {x,y,rx,ry,angle}=leaf(i,t)
+    oval(c,x,y,rx,ry,i%2?'#cf7326':'#ffba38',angle)
   }
   c.restore()
 }
