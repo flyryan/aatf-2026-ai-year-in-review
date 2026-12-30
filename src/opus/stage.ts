@@ -22,7 +22,7 @@ import {depot,leaves,poem,railAt,ride} from './berth.ts'
 import {Arrival,type Next} from './arrival.ts'
 import {Reach,type Seat} from './reach.ts'
 
-export type View={eye:Vector3,at:Vector3,fov:number,roll:number,look:Look,plate:number,wood?:boolean,pencil?:boolean,thread?:[number,number],beat?:number,
+export type View={eye:Vector3,at:Vector3,fov:number,roll:number,look:Look,plate:number,wood?:boolean,pencil?:boolean,lot?:number,thread?:[number,number],beat?:number,
   // The arm he holds out: the moment, and where he sits in the picture.
   arm?:{b:number,seat:Seat},
   // For the room. A piece of a larger picture: its size, then where the piece
@@ -524,6 +524,8 @@ export class Stage{
     if(this.someone.mesh.visible&&!v.again)this.someone.stand([this.runner.x,this.runner.y,this.runner.z],this.stature,v.eye,-1)
     // Out of the shot, it takes its shadow along.
     this.pencil.visible&&=v.pencil!==false
+    // One cottage goes up on the spot this camera looks from. It waits for the next shot.
+    if(v.lot!==undefined)this.cottages[v.lot].root.visible=false
     // The arm's shadow goes with the arm, in a second picture of the same town too.
     const armed=this.reach?.casts
     if(this.reach){this.reach.root.visible=!!v.arm&&!v.bare;if(v.arm)this.reach.pose(c,v.arm.b,v.arm.seat,Math.abs(v.plate))}
