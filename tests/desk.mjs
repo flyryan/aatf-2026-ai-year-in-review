@@ -21,7 +21,7 @@ function canvas(width=1,height=1){
     save(){kept.push({...state})},restore(){state=kept.pop()??state},
     translate:(x,y)=>turn(1,0,0,1,x,y),scale:(x,y)=>turn(x,0,0,y,0,0),rotate:a=>turn(Math.cos(a),Math.sin(a),-Math.sin(a),Math.cos(a),0,0),transform:turn,
     setTransform(...m){state.m=m},resetTransform(){state.m=[1,0,0,1,0,0]},
-    getTransform(){const [a,b,c,d,e,f]=state.m;return {a,b,c,d,e,f}},
+    getTransform(){const [a,b,c,d,e,f]=state.m;return {a,b,c,d,e,f,transformPoint:p=>({x:a*p.x+c*p.y+e,y:b*p.x+d*p.y+f})}},
     beginPath(){path=new Path2D()},rect(){},
     clip(p){state.clips=[...state.clips,p instanceof Path2D?p:path]},
     clearRect(x,y,w,h){if(w>=width&&h>=height)empty()},
@@ -185,5 +185,12 @@ test('However tall the page, his resting paw lies on the desk',()=>{
     // The body was cut at the edge of the desk, and that cut runs along it.
     const [[a,b],[u,v]]=drawn.find(d=>/^M604 342/.test(d.what)).clips.at(-1).points,edge=b+(v-b)*(x-a)/(u-a)
     assert.ok(y-edge>0,`the fingertip ends ${(edge-y).toFixed(1)} above the desk: ${when}`)
+  }
+})
+test('The glass sinks into the colour of the water, and the wall behind it does not',()=>{
+  for(const size of [wide,upright])for(let t=4.13;t<4.6;t+=1/60){
+    const tint=scenes.September(size,t).filter(d=>d.how==='shade'&&d.ink?.startsWith('#154a56'))
+    assert.equal(tint.length,1)
+    assert.ok(tint[0].clips.some(p=>p.d?.startsWith('M-64 0')),'it covers more than the glass at '+t.toFixed(2))
   }
 })
