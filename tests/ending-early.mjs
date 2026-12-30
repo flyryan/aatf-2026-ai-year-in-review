@@ -35,6 +35,18 @@ test('script and styles come ahead, are put to use in the still moment, and only
   film.prepareNext(from+.01);await pause(20);assert.equal(globalThis.ran,1);assert.deepEqual(worn,['ending.css'])
   await play(from+.02,to+30,.5);assert.deepEqual([asked,globalThis.ran,worn.length],[2,1,1])
 })
+test('where a sheet can be made it is made on the way there, and no link is needed',async t=>{
+  answer=undefined;let made=0
+  globalThis.CSSStyleSheet=class{replaceSync(text){made++;this.text=text}};document.adoptedStyleSheets=[]
+  t.after(()=>{delete globalThis.CSSStyleSheet;delete document.adoptedStyleSheets})
+  const {calm:[from],film,play}=await visit()
+  await play(from-20,from-.01,.5);assert.deepEqual([asked,made,document.adoptedStyleSheets.length],[2,1,0])
+  film.prepareNext(from+.01);await pause(20);assert.deepEqual([globalThis.ran,worn.length,document.adoptedStyleSheets.map(s=>s.text)],[1,0,['x']])
+  // Whoever jumps over that moment gets them the same way, once.
+  document.adoptedStyleSheets=[];const jump=await visit(),told=console.error;console.error=()=>{}
+  try{jump.film.prepareNext(start-74);await pause(30)}finally{console.error=told}
+  assert.deepEqual([worn.length,document.adoptedStyleSheets.length],[0,1])
+})
 test('whoever comes later, or has a slow line, has it run where it always did',async()=>{
   const late=await visit(),[from,to]=late.calm
   await late.play(to,to+40);assert.deepEqual([asked,globalThis.ran,worn.length],[0,0,0])
