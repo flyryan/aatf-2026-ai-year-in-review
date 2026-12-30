@@ -33,7 +33,7 @@ body:has(.beside.here) #draw{bottom:calc(var(--clear) + 62px)}
 #draws{margin-left:-9px}
 #drawing button:focus-visible{outline-offset:1px}
 #drawing output{font:600 15px/1.3 Work,sans-serif;font-variant-numeric:tabular-nums}
-#undraw{margin-left:auto;padding:0 14px;border-radius:4px;background:var(--honey);color:var(--dusk);font:700 15px/1.2 Work,sans-serif;white-space:nowrap}
+#undraw{flex:none;margin-left:auto;padding:0 14px;border-radius:4px;background:var(--honey);color:var(--dusk);font:700 15px/1.2 Work,sans-serif;white-space:nowrap}
 #drawing p{display:flex;flex-wrap:wrap;gap:2px 22px;margin:4px 0 0;font:500 14px/1.45 Work,sans-serif;font-variant-numeric:tabular-nums;color:#e5dcc8}
 @media(hover:hover){#draws:hover{color:var(--honey)}#undraw:hover{background:#fff0c5}}
 /* A phone held sideways has little height, so the numbers go beside the count. */
