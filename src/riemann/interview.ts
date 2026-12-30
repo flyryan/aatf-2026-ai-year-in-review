@@ -39,7 +39,9 @@ export function recollection(c:C,v:View,art:Art,s:number,low:boolean){
     c.translate(x,y);c.scale(k,k*tilt)
     oval(c,0,0,356,356,'#051526')
     c.save()
-    c.beginPath();c.arc(0,0,306,0,TAU);c.clip()
+    // The rim drawn last covers this cut. A cut exactly as wide as the square
+    // picture let its edge show past the ring as a thin line in some runs.
+    c.beginPath();c.arc(0,0,305,0,TAU);c.clip()
     if(s<excerpt.at){
       c.save();c.scale(306/glass.rx,306/glass.ry);c.translate(-glass.x,-glass.y)
       c.drawImage(art.vault,0,0,1000,750)
