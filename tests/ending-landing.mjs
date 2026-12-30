@@ -279,12 +279,62 @@ test('the lower a light stands over the page, the more it shows of the word',asy
   }
 })
 
+test('on New Year’s Eve the monitor shows the front page of December 31, 2026',async()=>{
+  // The site may only show the real edition of that day. Until it is out this test fails, and nothing else
+  // does: art/ending/dawn/edition.mjs --eve brings it, as docs/releases.md says under "December 31".
+  const {evening}=await load('/src/ending/landing/eve.ts')
+  assert.equal(evening.date,'December 31, 2026','a stand-in: this must not go live')
+})
+
+test('the front page of New Year’s Eve has all its parts, and its cover is small',async()=>{
+  const {evening}=await load('/src/ending/landing/eve.ts')
+  assert.deepEqual(Object.keys(evening).sort(),['cover','date','headline','shows']);assert.equal(evening.shows,'edition')
+  assert.match(evening.date,/^December \d{1,2}, 2026$/);assert.ok(evening.headline.trim().length>8)
+  assert.equal(evening.cover,'ending/landing/eve.webp')
+  const {format,width,height}=await sharp('public/'+evening.cover).metadata()
+  assert.equal(format,'webp');assert(width<=1024&&width>height);assert(readFileSync('public/'+evening.cover).length<2e5)
+})
+
+test('he presses a key on a beat, and only then the page takes the place of the train and stays until the lamp goes off',async()=>{
+  const {at,stands,roll,press}=await load('/src/ending/landing/eve.ts'),{gap}=await load('/src/ending/landing/bend.ts'),{asleep}=await load('/src/ending/landing/times.ts')
+  assert(Math.abs(at/.4-Math.round(at/.4))<1e-9,'off the beat')
+  assert.deepEqual([roll(at)[0],roll(at)[1]],[0,0]);assert(roll(at-.5)[0]===0)
+  // While his eyes are on it, for as long as it takes to read date and name.
+  assert(cues.looksOver-stands>1.9);assert(stands-at<=.4)
+  let was=roll(at)
+  for(let t=at;t<cues.lampOff;t+=1/60){
+    const now=roll(t);assert(now[0]>=was[0]-1e-9&&now[2]>=was[2]-1e-9,'it goes back at '+t.toFixed(2))
+    // Never a leap in its light: every place gets the page once, and the page only gets brighter.
+    assert(now[2]-was[2]<.03);if(t>=stands)assert(now[0]>=1+gap&&Math.abs(now[1])<1e-9);was=now
+  }
+  assert.equal(was[2],1);assert(!asleep(cues.lampOff))
+  // The finger is at its lowest right after the beat, never leaps, and lies as before in the end.
+  let low=9,when=0,last=0
+  for(let t=cues.eve.lifts-.1;t<cues.eve.lets+.1;t+=1/240){const y=press(t);assert(Math.abs(y-last)<.75,'the paw jumps at '+t.toFixed(3));last=y;if(y<low){low=y;when=t}}
+  assert(Math.abs(when-at)<.09&&low<0);assert.equal(press(cues.eve.lifts),0);assert.equal(press(cues.eve.lets),0);assert.equal(press(30),0)
+})
+
+test('the page is on the card before he presses the key, and the film draws no picture for later',async()=>{
+  const {Eve,at}=await load('/src/ending/landing/eve.ts'),{plan,rate}=await load('/src/ending/landing/bend.ts')
+  const [[from,to]]=new Eve({}).goods({},false).uses
+  assert(from<=at&&to>=cues.lampOff+.42,'it has to be there while the picture falls into a point')
+  const last=Math.round(at*rate);let held,drawn
+  for(let i=0;i<=60*(at+.3);i++){
+    const t=Math.min(at,i/60),p=plan(t,922,692,held,drawn,last)
+    if(p.draw!==undefined){assert(p.draw<=last,'picture '+p.draw+' is never seen');drawn={slot:p.draw,w:922,h:692}}
+    if(p.send)held=drawn
+  }
+  assert.equal(held.slot,last)
+})
+
 test('a screen reader hears the landing in order, each line while its picture is on',async()=>{
-  const {says}=await load('/src/ending/landing/times.ts'),lasts=cues.end
+  const {says}=await load('/src/ending/landing/times.ts'),{evening}=await load('/src/ending/landing/eve.ts'),lasts=cues.end
+  assert(says[0][1].includes(evening.date)&&says[0][1].includes(evening.headline))
   says.forEach(([t,line],i)=>{
     // Time enough to say the one before: three words a second.
     assert.ok(t>=0&&t<lasts-3&&(!i||t-says[i-1][0]>=Math.min(3,says[i-1][1].split(' ').length/3)),line)
-    assert.ok(!/[!]| — /.test(line),line)
+    // The headline is the paper's own.
+    assert.ok(!/[!]| — /.test(line.replace(evening.headline,'')),line)
   })
   // Dots, lamp and word are named once they are there.
   const at=word=>says.find(([,line])=>line.includes(word))[0]

@@ -5,7 +5,8 @@ import {Calendar} from '../../previously/calendar.ts'
 import type {Article} from '../../previously/article.ts'
 import {upright} from '../shape.ts'
 import {cues,lamp,golden} from './times.ts'
-import {type Bend,fine} from './bend.ts'
+import {type Bend,fine,rate} from './bend.ts'
+import {at as presses,roll,stands} from './eve.ts'
 
 // The room of film 0:23, in the same thousand units as May's painting. The camera's
 // place and the desk in metres are in space.ts, the paintings in long.ts.
@@ -160,11 +161,12 @@ export class Room{
   shows=(t:number)=>t<=cues.lampOff||t>=cues.keys
   glass(c:C,w:number,h:number,t:number,zoom:number,{left,top,right,bottom}:Edges,low:boolean,film:(seconds:number,w:number,h:number)=>HTMLCanvasElement){
     const back=t>=cues.keys,u=back?1:ease(.1,2.9,t)
-    if(back)this.newYear(w,h,1.7-1.25*Math.max(0,Math.min(1,(t-cues.digit.start)/(cues.digit.lands-cues.digit.start))),low,c.getTransform(),low?1:Math.min(1,(t-cues.keys)/.45))
+    if(!back&&t>=stands&&this.bend)this.bend.turn(roll(t),zoom)
+    else if(back)this.newYear(w,h,1.7-1.25*Math.max(0,Math.min(1,(t-cues.digit.start)/(cues.digit.lands-cues.digit.start))),low,c.getTransform(),low?1:Math.min(1,(t-cues.keys)/.45))
     else{
       const r=this.news(w,h,t,{left,top,right,bottom},u),share=r.w*zoom/w,s=share>.52?1:.5
       const W=Math.round(w*s),H=Math.round(h*s)
-      if(this.bend){const m=c.getTransform();this.bend.show(film,t,W,H,r,m.e,m.f,u===0&&r.x<left+3.5&&r.y<top+3.5&&r.x+r.w>right-3.5&&r.y+r.h>bottom-3.5)}
+      if(this.bend){const m=c.getTransform();this.bend.show(film,Math.min(t,presses),W,H,r,m.e,m.f,u===0&&r.x<left+3.5&&r.y<top+3.5&&r.x+r.w>right-3.5&&r.y+r.h>bottom-3.5,Math.round(presses*rate));if(t>presses)this.bend.turn(roll(t),zoom)}
       else{const frame=film(t,W,H);this.doc.show=(g,put)=>{put(r);g.drawImage(frame,0,0,1,1)}}
     }
     // A hair of focus keeps the tube from holding one frame for good.

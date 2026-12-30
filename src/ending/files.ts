@@ -8,7 +8,7 @@ const numbered=(name:string,n:number)=>Array.from({length:n},(_,i)=>name+(i+1))
 const many=(folder:string,names:readonly string[],type='webp')=>names.map(n=>'ending/'+folder+'/'+n+'.'+type)
 export const files={
   landing:[...many('landing',['room','room-night','sky','above','floor','lever','near','desk',
-    'paw-left','paw-right','arm-pencil','slides','pulls','pulls-2','returns',
+    'paw-left','paw-right','arm-pencil','slides','pulls','pulls-2','returns','eve',
     ...['room','him','key','parts','eyes','lids','eye-map','glint','shade','panes'].map(n=>'close-'+n),'k-keys-night']),
     // How the paintings of him are bent while he moves.
     ...many('landing',['slides','pulls','returns'],'bin')],
@@ -20,7 +20,7 @@ export const files={
   films:many('films',['score','town'].flatMap(n=>['wide','phone'].map(k=>n+'-'+k))),
   lamp:many('lamp',['study','figure','figure-moves','hook','hook-moves','hook-near','film','film-moves','lever','lever-moves',
     ...['wide','phone'].flatMap(k=>['push-'+k,'push-moves-'+k,'light-'+k,'window-'+k])],'avif'),
-  year:many('year',[...[0,1,2].flatMap(p=>[0,1,2,3].map(s=>'w'+p+s)),...[0,1,2,3,4,5].map(n=>'near'+n)],'avif'),
+  year:many('year',[...[0,1,2].flatMap(p=>[0,1,2,3].map(s=>'w'+p+s)),...[0,1,2,3,4,5].map(n=>'near'+n),'later'],'avif'),
   // The company's mark and those of the two makers, each with a size of its own. Some browsers paint a drawing without one as nothing.
   names:many('names',['trendai','openai','anthropic'],'svg'),
   dawn

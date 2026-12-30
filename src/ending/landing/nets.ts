@@ -4,11 +4,14 @@ import type {Glass,Texture} from '../../glass/glass.ts'
 import {through} from './through.ts'
 import {levers,leverShape} from './lever.ts'
 import {whole} from '../surely.ts'
+import {press} from './eve.ts'
 
 // Skunky while he moves. Every part of him is painted on a net, and the nets are bent anew for
 // every picture: record.py and pack.py wrote down how. A net's ways are a few shapes that are
 // added up, each with a number for every picture, sixty a second; between two pictures the
 // numbers go evenly. Units are pixels of his drawings, seen from the front of the stool's seat.
+// Where his right paw lies on the keys, in the units of the room: left of the first his fingers go all the way, right of the second nothing moves.
+const wrist=[572,652] as const
 type Head={
   sheets:[number,number][],lengths:number[]
   pieces:{n:number,ways:number,step:number,rows:number,ink?:number,size?:[number,number],cells?:string,box?:[x:number,y:number,w:number,h:number],page?:1,tint?:number[],tone?:1,whole?:1,behind?:1}[]
@@ -108,7 +111,7 @@ export class Nets{
   private at=new Float32Array(0)
   private raw?:ArrayBuffer
   private again=Infinity
-  constructor(private glass:Glass,private file:string,private apart:readonly number[]=[]){this.ask()}
+  constructor(private glass:Glass,private file:string,private apart:readonly number[]=[],private keys?:number){this.ask()}
   // Lost on its way, the file is asked for again, every two seconds, for as long as somebody needs him.
   // One that falls silent without an error is asked for again when somebody presses Play or jumps.
   private ask(){
@@ -210,9 +213,17 @@ export class Nets{
         at.set(q,base);o=base+p.n*4
       }
     }
+    const [x,y,scale]=this.seat(tall,light,t),high=this.keys===undefined?0:press(t),paw=high?which.subarray(from,to).indexOf(this.keys!):-1
+    if(paw>=0){
+      // He presses a key: the fingers go up and down, the wrist lies still, the thumb hardly moves.
+      const [a,b]=wrist,n=pieces[this.keys!].n*2,first=starts[paw]
+      for(let c=first;c<first+n;c+=2){
+        const u=Math.max(0,Math.min(1,(b-x-at[c]*scale)/(b-a))),low=Math.max(0,Math.min(1,(y+at[c+1]*scale-446)/16))
+        at[c+1]-=high*u*u*(3-2*u)*(1-.75*low)/scale
+      }
+    }
     gl.bindBuffer(gl.ARRAY_BUFFER,this.moving!);gl.bufferData(gl.ARRAY_BUFFER,at.subarray(0,o),gl.DYNAMIC_DRAW)
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,this.index!)
-    const [x,y,scale]=this.seat(tall,light,t)
     // All pictures with every piece: `use` hands out their places anew each time.
     const one=(k:number,mask:boolean)=>{
       const p=pieces[which[k]],j=then[k-from],mix=(v:Int16Array)=>j<0?v[k]/255:(v[k]+(v[j]-v[k])*u)/255,m=Math.abs(cut[k])
