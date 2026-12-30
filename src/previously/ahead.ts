@@ -1,4 +1,5 @@
 import {address,fetched,streaming} from '../overture/stream.ts'
+import {leadsTo} from '../overture/link.ts'
 import {still} from './timeline.ts'
 import at from './times.json' with {type:'json'}
 import article from './article.json' with {type:'json'}
@@ -7,7 +8,7 @@ import article from './article.json' with {type:'json'}
 // first pictures behind Play, the head of the sound, and then the script with the months.
 const named=typeof document==='undefined'?undefined:document.querySelector<HTMLMetaElement>('meta[name="film-months"]')?.content
 export const script=named&&new URL(named,location.href).href
-const linked=streaming&&!!Number(new URLSearchParams(location.hash.slice(1)).get('t'))
+const linked=streaming&&!!Number(leadsTo())
 
 const rest=(ms=60)=>new Promise(go=>setTimeout(go,ms))
 const playing=()=>document.body.dataset.state==='playing'

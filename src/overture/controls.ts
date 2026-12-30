@@ -9,6 +9,7 @@ import {reading} from './moment/story.ts'
 import {moment} from './moment/index.ts'
 import {session} from './moment/keys.ts'
 import {drawing} from './drawing/offer.ts'
+import {leadsTo} from './link.ts'
 import type {Remote,Controls} from './player.ts'
 import type {small} from './peek.ts'
 import type {emptied} from './kept.ts'
@@ -286,7 +287,7 @@ export function controls(parts:readonly Part[],{small,emptied}:Own){
             // Only somebody who starts at the beginning is asked, and only once.
             asked=true
             const before=place(recall(),first,last)
-            if(t<first&&before!==undefined&&!new URLSearchParams(location.hash.slice(1)).has('t'))offer('Continue from',before,12)
+            if(t<first&&before!==undefined&&leadsTo()===null)offer('Continue from',before,12)
           }
           const finished=page.dataset.state==='end'
           if(!way.hidden&&(Math.abs(t-since)>=60||finished))withdraw()

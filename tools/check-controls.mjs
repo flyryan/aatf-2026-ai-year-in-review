@@ -446,10 +446,15 @@ const tests={
   },
   async play(){
     // The link on AI News Daily: the film starts by itself, once. Nobody has touched this page, so
-    // Chrome keeps the sound back, and the first press brings it in.
+    // the browser keeps the sound back, and the first press brings it in. Playwright's questions to a
+    // page count as a touch in Chrome, so the page itself is as strict here as Safari.
     if(alone)return
+    const strict=p=>p.addInitScript(()=>{
+      let touched=false;for(const type of ['click','keydown'])window.addEventListener(type,e=>{touched||=e.isTrusted},true)
+      const {play}=HTMLMediaElement.prototype;HTMLMediaElement.prototype.play=function(){return touched?play.call(this):Promise.reject(new DOMException('Not yet','NotAllowedError'))}
+    })
     const offer=p=>p.waitForFunction(()=>document.querySelector('#quiet button')&&+document.querySelector('#position').value>1&&!document.querySelector('#screen').hasAttribute('aria-busy'),null,{timeout:60000}),hash=p=>p.evaluate(()=>location.hash)
-    const p=await open('#play');await offer(p)
+    const p=await open('#play',{},strict);await offer(p)
     assert.equal(await hash(p),'');assert.equal(await p.state(),'playing');assert.equal(await p.evaluate(()=>track.paused),true)
     assert.equal(await p.locator('#sound').getAttribute('aria-label'),'Enable sound')
     await p.mouse.click(640,400);await p.runs();assert.equal(await p.locator('#quiet button').count(),0);assert.equal(await p.locator('#sound').getAttribute('aria-label'),'Mute')
@@ -459,11 +464,14 @@ const tests={
     await p.evaluate(()=>{window.old=true;location.hash='#play'});await p.waitForFunction(()=>!window.old&&document.body.dataset.state==='playing',null,{timeout:60000});assert.ok(await p.t()<5);assert.equal(await hash(p),'')
     await p.reload();await p.waitForFunction(()=>!document.body.classList.contains('loading'));await p.waitForTimeout(1500);assert.equal(await p.state(),'poster')
     const calm=await open('#play',{reducedMotion:'reduce'});await calm.waitForTimeout(1500);assert.equal(await calm.state(),'poster');assert.equal(await hash(calm),'');assert.deepEqual(calm.errors,[]);await calm.context().close()
+    // In the middle of the film the sound joins just the same.
+    const m=await open('#play&t=1213',{},strict);await m.waitForFunction(()=>document.querySelector('#quiet button')&&+document.querySelector('#position').value>1215,null,{timeout:60000});assert.equal(await m.evaluate(()=>track.paused),true);assert.equal(await hash(m),'')
+    await m.click('#quiet button');await m.runs();await m.waitForTimeout(700);const sung=await m.evaluate(()=>track.currentTime);assert.ok(sung>1215&&sung<1225,'the sound is at '+sung);near(await m.t(),sung,.1,'picture and sound');assert.equal(await m.state(),'playing');assert.deepEqual(m.errors,[]);await m.context().close()
     // By keyboard the button is one like any other, and the film has the focus afterwards.
-    const k=await open('#play');await offer(k);await k.locator('#quiet button').focus();await k.keyboard.press('Enter');await k.runs();assert.equal(await k.evaluate(()=>document.activeElement.id),'theater');assert.equal(await k.state(),'playing');assert.deepEqual(k.errors,[]);await k.context().close()
+    const k=await open('#play',{},strict);await offer(k);await k.locator('#quiet button').focus();await k.keyboard.press('Enter');await k.runs();assert.equal(await k.evaluate(()=>document.activeElement.id),'theater');assert.equal(await k.state(),'playing');assert.deepEqual(k.errors,[]);await k.context().close()
     // It lies on nothing else, in any shape of the page, also with the way back and a notice.
     for(const [width,height] of [[1440,810],[1024,600],[844,390],[667,375],[390,844],[375,667],[320,568],[600,900],[820,1180]]){
-      const r=await open('#play',{viewport:{width,height},hasTouch:true},p=>p.addInitScript(()=>localStorage.setItem('aatf-2026-place','1300.4')));await offer(r);await r.waitForSelector('#way:not([hidden])')
+      const r=await open('#play',{viewport:{width,height},hasTouch:true},async p=>{await strict(p);await p.addInitScript(()=>localStorage.setItem('aatf-2026-place','1300.4'))});await offer(r);await r.waitForSelector('#way:not([hidden])')
       const lying=await r.evaluate(()=>{
         const out=[],q=document.querySelector('#quiet button'),a=q.getBoundingClientRect(),status=document.querySelector('#status');document.body.classList.remove('away')
         status.textContent='Loading January'

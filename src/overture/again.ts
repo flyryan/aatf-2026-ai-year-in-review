@@ -1,11 +1,12 @@
 // The second choice on the cover: on from where somebody left the film on this device. It is made
 // here with its styles, so that everybody else's cover has nothing of it.
 import {clock,place,recall} from './left.ts'
+import {leadsTo} from './link.ts'
 
 export function again(dress:()=>void){
   const row=document.getElementById('chapters'),start=document.getElementById('start')
   // A link to a moment passes the cover by.
-  if(!row||!start||new URLSearchParams(location.hash.slice(1)).has('t'))return
+  if(!row||!start||leadsTo()!==null)return
   // The cover's own row has the months and where each begins.
   const all=[...row.querySelectorAll<HTMLButtonElement>('[data-jump]')],end=all.find(b=>'ending' in b.dataset)
   const months=all.filter(b=>b!==end).map(b=>({at:Number(b.dataset.jump),name:b.textContent!.trim()}))
