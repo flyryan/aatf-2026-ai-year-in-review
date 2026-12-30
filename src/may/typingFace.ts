@@ -1,5 +1,7 @@
 import {source} from '../overture/plates.ts'
-import {type C,keys,mix,oval,paint,pulse,spot,tint,windowed} from '../overture/paint.ts'
+import {type C,keys,mix,oval,paint,pulse,sheet,spot,tint,windowed} from '../overture/paint.ts'
+import {emptied} from '../overture/kept.ts'
+import {whole} from '../stage/whole.ts'
 import {drawRoom} from './typingFrame.ts'
 
 // Trace the original cel in its own coordinates. The neck turns behind the
@@ -30,13 +32,37 @@ function chin(d:number){
   return line
 }
 
+// Says whether the eye came from a sheet of its own.
 function gaze(c:C,t:number,down:number,shine:number,blinks:number[]){
   // The eyelids lead the turn, and the pupil starts looking up at Enter
   // while the nose is still pointing at the keyboard.
   const close=Math.max(...[.936,4.47,5.304,8.78,...blinks].map(x=>windowed(t,x-.085,x-.019,x+.049,x+.153)))
+  const there=Math.min(1,down*7+close*12)
+  if(there<=0)return false
+  if(there===1){eyeball(c,down,shine,close);return false}
+  // For a picture or two it is only half there. Laid on stroke by stroke, the white would
+  // shine through the pupil. So it is painted whole on a sheet of its own, dot on dot.
+  const {a,b,c:g,d,e,f}=c.getTransform(),[x,y,w,h]=socket
+  const left=Math.floor(e+a*x+g*y+Math.min(0,a*w)+Math.min(0,g*h)),top=Math.floor(f+b*x+d*y+Math.min(0,b*w)+Math.min(0,d*h))
+  const wide=Math.ceil(Math.abs(a*w)+Math.abs(g*h))+2,high=Math.ceil(Math.abs(b*w)+Math.abs(d*h))+2
+  const q=spare??=sheet(wide,high),{canvas}=q
+  if(canvas.width<wide||canvas.height<high){canvas.width=Math.max(wide,canvas.width);canvas.height=Math.max(high,canvas.height)}
+  q.resetTransform();q.clearRect(0,0,canvas.width,canvas.height)
+  q.setTransform(a,b,g,d,e-left,f-top)
+  eyeball(q,down,shine,close)
+  c.save();c.resetTransform();c.globalAlpha=there
+  c.drawImage(canvas,left,top)
+  c.restore()
+  return true
+}
+
+// All that eyeball() paints lies in here.
+const socket=[644,178,66,87] as const
+let spare:C|undefined
+emptied(()=>{spare=undefined})
+function eyeball(c:C,down:number,shine:number,close:number){
   const lid=1-close
-  c.save()
-  c.globalAlpha=Math.min(1,down*7+close*12)
+  c.save();c.globalAlpha=1
   paint(c,'M648 227 Q655 180 670 183 Q701 188 703 230 L698 247 Q670 252 654 261Z',
     tint(c,677,189,687,247,'#f1e1c3','#f8eed7','#fcf2da','#fff8e1'))
   const a=659.6-1.66*close,bt=254-6*close
@@ -118,9 +144,10 @@ export function watch(c:C,t:number,room:HTMLImageElement,empty:HTMLImageElement,
   jaw.lineTo(920,364);jaw.lineTo(920,39);jaw.lineTo(555,39);jaw.lineTo(555,311)
   jaw.lineTo(630,310);jaw.closePath();c.clip(jaw)
   drawRoom(c,room)
-  gaze(c,t,look,.83*cold+.47*pulse(t,5,.49),blinks)
+  const laid=gaze(c,t,look,.83*cold+.47*pulse(t,5,.49),blinks)
   smile(c,down)
   c.globalAlpha=.148*cold
   spot(c,602,260,134,191,'#99ceff','#c5e2ff00')
   c.restore()
+  if(laid)whole(c)
 }
