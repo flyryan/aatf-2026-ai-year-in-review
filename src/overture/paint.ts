@@ -1,5 +1,6 @@
 import {smooth as ease, mix} from '../stage/math.ts'
 import {guard,painted} from './kept.ts'
+import {faintless} from './faint.ts'
 export {ease,mix}
 export type C = CanvasRenderingContext2D
 export type Ink = string | CanvasGradient | CanvasPattern
@@ -48,20 +49,23 @@ export function oval(c:C,x:number,y:number,rx:number,ry:number,fill:Ink,angle=0,
   path.ellipse(x,y,rx,ry,angle,0,TAU)
   return paint(c,path,fill,weight,stroke)
 }
+// Jet carries the few signs that Gotham and Work lack. Georgia is the device's own, and a phone
+// with Android has none: there its own book face comes first, or a newspaper looks typewritten.
+export const beside=(font:string)=>font.endsWith(' Georgia')?',serif,Jet':',Jet,sans-serif'
 export function type(c:C,txt:string,x:number,y:number,size:number,color:string,font='900 Gotham',align:CanvasTextAlign='left',limit?:number) {
   // WebKit can cache the first invisible glyph run through the entire
   // fade until a layout pass. Draw text only once it has visible ink.
   if(c.globalAlpha<.001)return
   c.save()
   c.fillStyle=color;c.textAlign=align;c.textBaseline='alphabetic'
-  // Jet carries the few signs that Gotham and Work lack.
-  c.font=font.replace(' ', ' '+size+'px ')+', Jet, sans-serif'
+  c.font=font.replace(' ', ' '+size+'px ')+beside(font)
   if(limit && c.measureText(txt).width>limit)c.fillText(txt,x,y,limit)
   else c.fillText(txt,x,y)
   c.restore()
 }
 type Picture=HTMLImageElement|HTMLCanvasElement
 export const safari=typeof navigator!=='undefined'&&/^Apple/.test(navigator.vendor)
+if(safari)faintless()
 // Draw a cut of a picture that may reach past the picture's edge. A browser has to
 // shorten the place it goes to by as much as the cut. Safari on an iPad left the
 // place as it was, and all of October's meadow stood twice as tall. So Safari is
