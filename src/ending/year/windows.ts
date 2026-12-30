@@ -2,9 +2,10 @@ import {InstancedBufferAttribute,InstancedBufferGeometry,Float32BufferAttribute,
 import book from '../../../art/ending/year/windows.json' with {type:'json'}
 import {tone} from '../world/glsl.ts'
 import {cells,near} from './pages.ts'
+import {behind} from '../world/arrive.ts'
 import {whirl} from './swirl.ts'
 import {centre,seconds,tip,type City} from './city.ts'
-import {cue,smooth} from './time.ts'
+import {comes,cue,smooth} from './time.ts'
 import {all,december,picture,pictures,replaced} from './numbers.ts'
 import {tower} from './days.ts'
 
@@ -181,7 +182,7 @@ void main(){
 }`
 const fragmentShader=/* glsl */`
 precision highp float;precision highp int;
-uniform float now;uniform float flipY;uniform float gain;uniform vec4 fogs;uniform vec3 hush;
+uniform float now;uniform float flipY;uniform float gain;uniform float there;uniform vec4 fogs;uniform vec3 hush;
 varying vec2 q;varying vec2 span;varying vec4 which;varying vec4 cut;varying vec3 meanA;varying vec3 meanB;
 varying vec4 state;varying vec4 gold;varying vec3 world;varying vec3 slide;varying vec3 eyeAt;varying float large;varying vec2 calm;
 ${tone}${cells}${replaced}
@@ -235,7 +236,7 @@ void main(){
   c*=hush.x*mix(1.,hush.y,calm.y);
   float fog=exp(-pow(d*fogs.x,1.6)*(1.-.75*state.w));
   c=mix(fogs.yzw,c,fog);
-  gl_FragColor=vec4(clamp(c,0.,8.),1.);
+  gl_FragColor=vec4(clamp(c,0.,8.),there);
 }`
 // What a lit window throws into the air around it, in its own colour.
 const haloVertex=motion+/* glsl */`
@@ -287,7 +288,7 @@ export class Windows{
     g.instanceCount=city.count
     this.uniforms={...shared,gain:{value:1.12}}
     for(const flip of [-1,1]){
-      const uniforms={...this.uniforms,flipY:{value:flip}}
+      const uniforms={...this.uniforms,flipY:{value:flip},there:{value:1}}
       const glass=new Mesh(g,new ShaderMaterial({uniforms,vertexShader,fragmentShader,side:DoubleSide}))
       const halo=new Mesh(g,new ShaderMaterial({uniforms,vertexShader:haloVertex,fragmentShader:haloFragment,transparent:true,depthWrite:false,blending:AdditiveBlending}))
       glass.renderOrder=flip<0?-60:10;halo.renderOrder=flip<0?-59:30
@@ -295,6 +296,13 @@ export class Windows{
     }
     // Its mirror image is its own: the hall's floor need not draw it again.
     for(const m of this.meshes){m.frustumCulled=false;m.layers.set(1)}
+  }
+  // Even an unlit window keeps a little of its cover. So they come with their houses, and leave
+  // the depth to them until all of it is there: each has its wall or its roof right behind it.
+  set(t:number){
+    const there=comes(t),[image,,glass]=this.meshes,m=glass.material as ShaderMaterial
+    m.uniforms.there.value=there;m.transparent=there<1;m.depthWrite=there>=1;glass.renderOrder=there<1?-79:10
+    behind(image.material as ShaderMaterial,there)
   }
   dispose(){
     this.geometry.dispose()

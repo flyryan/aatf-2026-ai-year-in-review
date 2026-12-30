@@ -1,4 +1,4 @@
-import {Mesh,ShaderMaterial,type BufferGeometry} from 'three'
+import {Mesh,ShaderMaterial,CustomBlending,NormalBlending,OneFactor,SrcAlphaFactor,OneMinusSrcAlphaFactor,type BufferGeometry} from 'three'
 
 // The air between us and a thing ends at the thing, and the lens reads from the depth where
 // that is. Clear glass that is only just coming would cut off all the air behind it at once: a
@@ -26,4 +26,11 @@ export function arrival(of:Mesh<BufferGeometry,ShaderMaterial>,share:string,decl
     },
     dispose(){twin.material.dispose()}
   }
+}
+// For what lies behind the floor and all solid things. Called see-through, it would be drawn after
+// them and cover them. So it keeps its place among the solid ones and is blended there.
+export function behind(m:ShaderMaterial,much:number,depth=true){
+  m.uniforms.there.value=much;m.depthWrite=depth&&much>=1
+  m.blending=much<1?CustomBlending:NormalBlending
+  m.blendSrc=SrcAlphaFactor;m.blendSrcAlpha=OneFactor;m.blendDst=m.blendDstAlpha=OneMinusSrcAlphaFactor
 }
