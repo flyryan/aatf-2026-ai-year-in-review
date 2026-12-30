@@ -1,12 +1,12 @@
 # Third-party material
 
-The film, its code, paintings, music and texts were made for AATF. This file lists what came from others, with its source, its licence and where it is used. The film names the same people in its credits and under **Sources**, from [src/ending/after/sources.ts](src/ending/after/sources.ts). Keep the two in step.
+The code is under the [MIT License](LICENSE). The film, its artwork, Skunky, the score and the texts belong to the AATF, as [NOTICE.md](NOTICE.md) says. This file lists what came from others, with its source, its license and where it is used. The film names the same people in its credits and under **Sources**, from [src/ending/after/sources.ts](src/ending/after/sources.ts). Keep the two in step.
 
 ## Typefaces
 
-| Typeface | Files | Notice | Licence |
+| Typeface | Files | Notice | License |
 | --- | --- | --- | --- |
-| Gotham Black, Gotham Bold | `public/fonts/Gotham-*.otf`. Embedded in `AATF-2026-Editorial-Outline.html`. Letter outlines in `art/august/ink.json`. | Copyright © 2000, 2007 Hoefler & Frere-Jones. Gotham is a trademark of Hoefler & Frere-Jones. | Commercial. The [foundry’s terms](https://www.typography.com/) apply. Anyone who uses it elsewhere needs a licence of their own. |
+| Gotham Black, Gotham Bold | `public/fonts/Gotham-*.otf`. Embedded in `AATF-2026-Editorial-Outline.html`. Letter outlines in `art/august/ink.json`. | Copyright © 2000, 2007 Hoefler & Frere-Jones. Gotham is a trademark of Hoefler & Frere-Jones. | Commercial. The [foundry’s terms](https://www.typography.com/) apply. Anyone who uses it elsewhere needs a license of their own. |
 | Work Sans | [work.woff2](public/fonts/work.woff2) | Copyright 2019 The Work Sans Project Authors (https://github.com/weiweihuanghuang/Work-Sans) | [SIL OFL 1.1](public/fonts/work.txt) |
 | JetBrains Mono | [jetbrains.woff2](public/fonts/jetbrains.woff2) | Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono) | [SIL OFL 1.1](public/fonts/jetbrains.txt) |
 | Newsreader | [newsreader.woff2](public/fonts/newsreader.woff2) | Copyright 2020 The Newsreader Project Authors (http://github.com/productiontype/Newsreader) | [SIL OFL 1.1](public/fonts/newsreader.txt) |
@@ -15,11 +15,11 @@ The film, its code, paintings, music and texts were made for AATF. This file lis
 | Barlow Condensed | [title.woff2](public/fonts/title.woff2), and embedded in `2026-creative-directions.html` | Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) | [SIL OFL 1.1](public/fonts/barlowcondensed.txt) |
 | DM Sans | Embedded in `2026-creative-directions.html` | Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts) | [SIL OFL 1.1](docs/licenses/dm-sans.txt) |
 
-The paper town of “Fourteen Lines” is written in 51 handwriting typefaces. The repository holds pictures of the writing, not the font files. [Their list](art/opus/writing-sources.txt) gives the copyright, licence and source of each. 50 are under the SIL OFL 1.1 and Homemade Apple is under the Apache License 2.0. The same list names the authors, works and sources of the 152 quoted lines.
+The paper town of “Fourteen Lines” is written in 51 handwriting typefaces. The repository holds pictures of the writing, not the font files. [Their list](art/opus/writing-sources.txt) gives the copyright, license and source of each. 50 are under the SIL OFL 1.1 and Homemade Apple is under the Apache License 2.0. The same list names the authors, works and sources of the 152 quoted lines.
 
 ## Music, voices and instruments
 
-| Source | Used for | Licence |
+| Source | Used for | License |
 | --- | --- | --- |
 | [Versilian Studios Chamber Orchestra 2, Community Edition](https://github.com/sgossner/VSCO-2-CE), commit `440300901dfe9275fd84e0b7763af1f8443ae62e` | The orchestra from June on, and the solo violin of the ending | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | [Karoryfer Big Rusty Drums](https://github.com/sfzinstruments/karoryfer.big-rusty-drums) | Drums | CC0 1.0 |
@@ -130,7 +130,7 @@ The paper town of “Fourteen Lines” is written in 51 handwriting typefaces. T
 
 ## Pictures and data
 
-| Source | Used for | Licence |
+| Source | Used for | License |
 | --- | --- | --- |
 | Charles Melville Scammon, [*The Marine Mammals of the North-western Coast of North America*, plate VII](https://commons.wikimedia.org/wiki/File%3AThe_marine_mammals_of_the_north-western_coast_of_North_America_%28Plate_VII%29_BHL16226136.jpg), 1874 | The whale plate in [“The City That Answered”](art/astra/film.md) | Public domain. Scan by the Biodiversity Heritage Library, via Wikimedia Commons. |
 | [Natural Earth 1:110m land](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/) | June’s globe, [land.json](src/june/land.json) | Public domain |
@@ -156,7 +156,7 @@ The prompts are in [art/briefs](art/briefs), the receipts in the `usage.json` fi
 | [fflate](https://github.com/101arrowz/fflate), as part of three.js | Unpacking one file in the ending | Copyright © Arjun Barrett. MIT License. |
 | [jose](https://github.com/panva/jose) 6.3.1 | Checking the publisher’s identity in the [Worker](worker/publish.mjs) | Copyright © 2018 Filip Skokan. MIT License. |
 
-The film is built and tested with Vite, TypeScript, Playwright, sharp and the Fontsource packages. [package-lock.json](package-lock.json) names their versions and licences. None of their code is in the repository.
+The film is built and tested with Vite, TypeScript, Playwright, sharp and the Fontsource packages. [package-lock.json](package-lock.json) names their versions and licenses. None of their code is in the repository.
 
 The MIT License:
 
@@ -168,4 +168,4 @@ The MIT License:
 
 ## Names and marks
 
-The TrendAI marks (`public/brand/trendai.svg`, `public/ending/names/trendai.svg`) and the AATF crest (`public/brand/aatf.webp`, `icon.png`, `favicon.png`) belong to Trend Micro. The OpenAI and Anthropic wordmarks (`public/ending/names/openai.svg`, `anthropic.svg`) and the Claude logo (`src/march/claude-slate.json`, from [Anthropic’s press kit](https://www.anthropic.com/press-kit)) belong to their companies. They name the makers of the models. Other companies’ names and products appear in the film because the news is about them. None of the other companies endorses the film by appearing in it.
+The Trend logo and TrendAI’s marks (`public/brand/trendai.svg`, `public/ending/names/trendai.svg`) belong to Trend Micro. The AATF crest (`public/brand/aatf.webp`, `icon.png`, `favicon.png`) belongs to the AATF, and the name TrendAI in it to Trend Micro. The OpenAI and Anthropic wordmarks (`public/ending/names/openai.svg`, `anthropic.svg`) and the Claude logo (`src/march/claude-slate.json`, from [Anthropic’s press kit](https://www.anthropic.com/press-kit)) belong to their companies. They name the makers of the models. Other companies’ names and products appear in the film because the news is about them. None of the other companies endorses the film by appearing in it.
