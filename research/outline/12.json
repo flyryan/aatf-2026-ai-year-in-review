@@ -527,6 +527,25 @@
         "move": "A gate carries the brass lock from December 5 over the tracks. A small light flies ahead to its keyhole and gets in. Then a steel cover swings shut in front of it. Far ahead the dashed signal bridge draws itself once more.",
         "sound": "Thin the tune out to plucked strings. Shut the cover on the bar line."
       }
+    },
+    {
+      "title": "Google said an attacker copied code from two Gemini 4 models",
+      "copy": "Alphabet told the SEC on December 29 that an attacker had got into a separate cloud testing environment on December 24 and 25. Code from versions of Gemini 4 Hydrogen and Gemini 4 Carbon was copied. The way in was a vulnerability involving an employee credential. Google has blocked the access and is working with law enforcement.",
+      "refs": [
+        "gemini-code"
+      ],
+      "notes": [
+        "Google spoke of code. It hasn’t said whether model weights were taken, who did it or how much was copied. It found no sign of tampering, or that customer, user or training data was reached."
+      ],
+      "film": {
+        "order": 35,
+        "option": 66,
+        "within": 24,
+        "seconds": 10,
+        "line": "Google said an attacker copied code from two Gemini 4 models. It hasn’t said if weights were taken.",
+        "move": "November’s four enamel tiles hang over the tracks in a glass case. An employee’s badge turns the reader green, and the glass goes up. Carbon and Hydrogen come off their mounts, fall and land on a dark rail wagon. It drives off with them into the snow. The train passes below the two empty places.",
+        "sound": "Let the badge, the glass and each tile land with its weight. Take the wagon’s rails away faster than ours."
+      }
     }
   ],
   "feature": "m111",
@@ -534,9 +553,9 @@
   "summary": "In a few days, an AI learned a microfilm scanner, a robot adjusted its espresso grinder and physicists used GPT-Ada to model an accelerating universe. Then Sam Altman said OpenAI had slowed down.",
   "caption": "Skunky taps a glass. Bells, a train and a whale play the tune back. The film runs through a scanner into the next discovery.",
   "spot": "m111",
-  "seconds": 360,
+  "seconds": 370,
   "montage": true,
-  "shot": "Move from November’s pipette into a gripper. Carry the block beyond the lab into orbit. At night a headlight finds Skunky. Run the projector into a scanner and follow the last light out to the galaxies. Let them settle into the lamps of a voting board, and let the last one light a street, and end in the cab of a slowing train that rolls on under a glass donut and past a shut lock.",
+  "shot": "Move from November’s pipette into a gripper. Carry the block beyond the lab into orbit. At night a headlight finds Skunky. Run the projector into a scanner and follow the last light out to the galaxies. Let them settle into the lamps of a voting board, and let the last one light a street, and end in the cab of a slowing train that rolls on under a glass donut, past a shut lock and below a glass case.",
   "direction": "Keep 150 beats a minute underneath the action. Build the rush with overlapping sounds and objects in motion while each headline stays still.",
   "also": [
     "m108",

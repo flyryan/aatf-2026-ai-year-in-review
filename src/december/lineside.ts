@@ -23,7 +23,7 @@ const eye=3.4,near=1.4
 export type Look={f:number,x:number,y:number,s:number}
 export type Scene={c:C,v:Look,s:number,t:number,a:Set['a']}
 // How bright a thing stands in our headlamp.
-const lamp=(z:number)=>Math.min(1,34/Math.max(8,z))**1.6
+export const lamp=(z:number)=>Math.min(1,34/Math.max(8,z))**1.6
 
 // ------------------------------------------------------------------- the arcade
 const pitch=16.2,half=6.5,spring=7.4,rise=7.6,wall=18.4,ends=[-2.5*pitch-1.6,4.5*pitch+1.6] as const
@@ -181,12 +181,9 @@ const keyhole=(p:Path2D,R:number,wide=1)=>{
 }
 const fall=(t:number,at:number)=>{const u=(t-at+.16)/.16;return u<=0?0:u<1?u*u:1-.16*Math.abs(Math.sin((u-1)*2.4))*Math.exp(-(u-1)*.9)}
 const pins=[[-12,8.5],[-10.2,7.3],[-8.4,8.9],[-6.6,7.5],[-4.8,8.2],[4.8,7.6],[6.5,8.8]] as const
-export function gate({c,v,s,t,a}:Scene){
-  const z=places.gate-s
-  if(z<near)return
-  const {f}=v,q=f/z,r=f/(z+1.6),lit=.35+.65*lamp(z),glow=ease(cues.gate[0]+.3,cues.gate[1]+.2,t)
-  const X=(x:number)=>x*q,Y=(y:number)=>(eye-y)*q
-  const steel=(y:number,h:number)=>tint(c,0,Y(y+h),0,Y(y),'#5b6a8c','#33405f','#1b2540')
+// A signal bridge of steel lattice, with snow on it, `z` meters ahead.
+export function gantry(c:C,f:number,z:number,[a,b]:readonly [number,number],low:number,high:number){
+  const legs=[a,b],q=f/z,r=f/(z+1.6),X=(x:number)=>x*q,Y=(y:number)=>(eye-y)*q
   // Legs and beam, first the side that is further away.
   for(const [k,color] of [[r,'#10182d'],[q,'']] as const){
     const lines=new Path2D()
@@ -202,6 +199,13 @@ export function gate({c,v,s,t,a}:Scene){
   }
   rect(c,X(legs[0]-1),Y(high+.42),X(legs[1]-legs[0]+2),.42*q,.2*q,'#d3e2f5')
   for(const x of legs)rect(c,X(x-1.3),Y(.8),2.6*q,.9*q,.1*q,'#4a5470',.1*q,'#0b1020')
+}
+export function gate({c,v,s,t,a}:Scene){
+  const z=places.gate-s
+  if(z<near)return
+  const {f}=v,q=f/z,lit=.35+.65*lamp(z),glow=ease(cues.gate[0]+.3,cues.gate[1]+.2,t)
+  const X=(x:number)=>x*q,Y=(y:number)=>(eye-y)*q
+  gantry(c,f,z,legs,low,high)
   // The pins of the lock, on their springs. One after the other falls into line.
   const art=source(a['lock-pins']),cell=232,size=1.62*q
   pins.forEach(([x,rest],i)=>{

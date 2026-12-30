@@ -5,6 +5,7 @@ import {gauge} from '../september/carriage.ts'
 import {lever} from '../september/throttle.ts'
 import {rush,travelled,speed as pace} from './thousands.ts'
 import {emptied,gone as free} from '../overture/kept.ts'
+import {vitrine,wagon,ahead as away,places as spots,cues as theft,under,ready,past as cleared} from './vitrine.ts'
 import {arcade,glass,gate as closed,flier,below,apart,past,shine,places,type Scene,cues as sights} from './lineside.ts'
 
 // September's cab at night. Everything outside the glass stands still in one
@@ -18,9 +19,9 @@ export const cues={
   // The third of top speed that it keeps, and where the needle rests for it.
   rest:1/3,needle:.4,
   plan:4.4,
-  // Up to `held` it is December 23. Then the same train takes us past two more stories.
+  // Up to `held` it is December 23. Then the same train takes us past three more stories.
   // From `joins` on every picture is the one of `extra` seconds before.
-  held:9.6,joins:22.8,extra:14.4
+  held:9.6,joins:32.4,extra:24
 }
 const [from,to]=cues.brake,joint=8,often=7.5,sag=1.75
 const left=(t:number)=>1-sat((t-from)/(to-from))
@@ -36,7 +37,7 @@ function joints(t:number){
 }
 export const way=(t:number)=>joint*joints(t)
 function when(n:number){
-  let a=0,b=28
+  let a=0,b=16+cues.extra
   for(let i=0;i<44;i++){const m=(a+b)/2;if(joints(m)<n)a=m;else b=m}
   return +((a+b)/2).toFixed(4)
 }
@@ -65,7 +66,7 @@ function read(list:Float32Array,t:number){
   return mix(list[i],list[i+1],x-i)
 }
 
-// Nine bars at an even speed are a whole number of lamps, joints and sleepers, but not of
+// Fifteen bars at an even speed are a whole number of lamps, joints and sleepers, but not of
 // everything that trembles, falls or blows. Each of those makes up its difference on the
 // way, too slowly to be seen. So the train arrives in exactly the picture it had left.
 type Way={t:number,k:number}
@@ -102,13 +103,13 @@ type View=ReturnType<typeof view>
 
 // ------------------------------------------------------------- out of the window
 const eye=3.4,night='#071021'
-type House={x:number,z:number,long:number,wide:number,high:number,seed:number}
+type House={row:number,x:number,z:number,long:number,wide:number,high:number,seed:number}
 const houses:House[]=[]
 for(let row=0;row<3;row++){
   const side=row===2?1:-1
   for(let z=-30,i=0;z<[405,520,430][row];i++){
     const seed=row*211+i*7+5,long=[24,40,30][row]*(.8+.6*rand(seed))
-    houses.push({x:side*([15,44,17][row]+9*rand(seed+1)),z,long,wide:[16,34,20][row],
+    houses.push({row,x:side*([15,44,17][row]+9*rand(seed+1)),z,long,wide:[16,34,20][row],
       high:[13,34,20][row]*(.65+.95*rand(seed+2)),seed})
     z+=long+[5,12,14][row]*(.4+1.6*rand(seed+3))
   }
@@ -117,16 +118,22 @@ houses.sort((a,b)=>b.z-a.z||Math.abs(b.x)-Math.abs(a.x))
 const far=Array.from({length:70},(_,i):[number,number,number]=>[(rand(i*3+2)-.62)*900,2+7*rand(i*5+1)**3,i%5])
 const nearest=1.4
 
-// `veiled`: the houses that stand beside us in the last picture come out of the snowfall while
-// we are still far away. The others of them we have passed by then.
-function street(c:C,v:View,s:number,blur:number,edge:number,veiled=false){
+// The same street stands along the track three times. The last one is `later` meters on, so that
+// the last picture has the houses of the first. Of it we see those that stand beside us then, and
+// the street between fills each row up to them. Both come out of the snowfall far ahead of us.
+const second=way(cues.held+14.4)-way(cues.held)
+// A house of the row further off is out of the window long before it is beside us.
+const last=(b:House)=>b.z+b.long>=soon+(b.row===1?20:0)
+const first=[0,1,2].map(row=>Math.min(...houses.filter(b=>b.row===row&&last(b)).map(b=>b.z)))
+const middle=(b:House)=>b.z+b.long>=soon&&b.z+b.long+second<=first[b.row]+later
+function street(c:C,v:View,s:number,blur:number,edge:number,only?:(b:House)=>boolean,k=1){
   const {f}=v,floor=3.6,room=4.3
   for(const b of houses){
     const z0=b.z-s,z1=z0+b.long
-    if(z1<nearest+.4||z0>430||veiled&&b.z+b.long<soon)continue
+    if(z1<nearest+.4||z0>430||only&&!only(b))continue
     const a=Math.max(nearest,z0),q=f/a,r=f/z1,X=b.x*q,Y=(eye-b.high)*q
     if(b.x<0?b.x*r< -v.x-20:b.x*r>edge)continue
-    const haze=sat(z0/430),top=eye-b.high,there=veiled?1-sat((z0-214)/24):1
+    const haze=sat(z0/430),top=eye-b.high,there=only?k*(1-sat((z0-214)/24)):1
     if(there<=0)continue
     c.globalAlpha=there
     // The front looks at us, the side runs along the track.
@@ -411,11 +418,12 @@ function outside(c:C,v:View,s:Set,box:number[]){
     grain.moveTo(x*q,eye*q);grain.lineTo(x*p,eye*p)
   }
   c.strokeStyle='#a9c3e2';c.globalAlpha=.3;c.lineWidth=.0022*f;c.stroke(grain);c.globalAlpha=1
-  if(v.m)street(c,v,gonebyway-later,blur,r,true)
+  // The last one comes only when the lock is behind us.
+  if(v.m){street(c,v,gonebyway-later,blur,r,last,ease(22,23,t));street(c,v,gonebyway-second,blur,r,middle)}
   street(c,v,gonebyway,blur,r)
   rails(c,v,gonebyway,fast,blur)
   const scene={c,v,s:gonebyway,t,a:s.a}
-  if(v.m)below(scene)
+  if(v.m){below(scene);under(scene)}
   // The headlamp lies on the snow ahead of us.
   c.globalCompositeOperation='screen'
   glow(c,0,.115*f,.23*f,.135*f,'#fff2cfb8','#ffe4ae52','#ffdc9a00')
@@ -433,9 +441,17 @@ function outside(c:C,v:View,s:Set,box:number[]){
 // asked for, and draws itself once more.
 function passing(scene:Scene,box:number[]){
   const {c,v,s,t}=scene as Scene&{v:View},edges=box as [number,number,number,number],again=cues.plan+t-(cues.joins-1.45)
-  posts(c,v,s,gate+later,Infinity)
-  plan(c,v,s-later,again,t-cues.extra)
-  posts(c,v,s,places.gate,gate+later)
+  // Out of the case over the track and onto the wagon, which leaves before we get there.
+  ready(t)
+  // A street lamp stands just where it waits, on this side of it.
+  const cart=away(t)+s,there=t>theft.case[0]
+  const stops:[number,()=>void][]=[
+    [gate+later,()=>plan(c,v,s-later,again,t-cues.extra)],
+    ...there?[[cart+.01,()=>wagon(scene)],[spots.case,()=>{if(s<spots.case-nearest)apart(c,edges,ease(...theft.case,t),g=>vitrine({...scene,c:g}))}]] as [number,()=>void][]:[]
+  ]
+  let end=Infinity
+  for(const [z,draw] of stops.sort((a,b)=>b[0]-a[0])){posts(c,v,s,z,end);draw();end=z}
+  posts(c,v,s,places.gate,end)
   if(s<places.gate-nearest)apart(c,edges,ease(...sights.gate,t),g=>closed({...scene,c:g}))
   posts(c,v,s,places.glass,places.gate)
   if(s<places.arcade+places.deep-nearest)apart(c,edges,ease(...sights.arcade,t),g=>{const one={...scene,c:g};arcade(one);glass(one)},hides(v,s,places.arcade))
@@ -509,7 +525,7 @@ function controls(c:C,v:View,t:number,light:number,burn:number){
   // The dial's sweep is 4.5, and September's needle turns 2.516 for one.
   const v0=.955,turn=(v0-cues.needle)/(1-cues.rest),shown=v0-turn*(1-speed(t-.07))
   // Its needle trembles 17 and 39 times in two pi seconds, so that is a whole number of both.
-  gauge(q,t-(v.m?v.m.k*(cues.extra-2*TAU):0),(1.575+2.25-4.5*shown)/2.516)
+  gauge(q,t-(v.m?v.m.k*(cues.extra-4*TAU):0),(1.575+2.25-4.5*shown)/2.516)
   lever(q,105.16+Math.max(0,t-cues.lever[0]))
   q.globalCompositeOperation='source-atop'
   q.fillStyle=tint(q,250,0,470,0,`rgba(7,14,34,${mix(.34-.2*light-.08*burn,.8,dusk)})`,`rgba(9,14,30,${mix(.42-.22*light,.86,dusk)})`);q.fillRect(x,y,w,h)
@@ -560,7 +576,7 @@ function gleam(c:C,t:number){
 
 export function slowdown(s:Set){
   // Rounded, so that a sleeper at the edge of the window falls on the same side as before.
-  if(s.t>=cues.joins){past();warm();ride({...s,t:+(s.t-cues.extra).toFixed(6)})}
+  if(s.t>=cues.joins){past();cleared();warm();ride({...s,t:+(s.t-cues.extra).toFixed(6)})}
   else ride(s,between(s.t))
 }
 // Without `on` it is December 23, for the two seconds as well that the monitor of the ending shows.

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import {cues,speed,way,clacks,lamps,slowdown,ride} from '../src/december/slowdown.ts'
 import {cues as sights,places,light} from '../src/december/lineside.ts'
+import {cues as theft,places as spots,ahead} from '../src/december/vitrine.ts'
 import words from '../art/december/captions.json' with {type:'json'}
 const near=(a,b,by=1e-6)=>Math.abs(a-b)<=by,{held,joins,extra}=cues,bar=1.6,nearest=1.4
 
@@ -33,10 +34,12 @@ function record(t,[w,h]=[1920,1080],draw=slowdown){
   finally{for(const [k,v] of own)if(v===undefined)delete globalThis[k];else globalThis[k]=v}
   return log
 }
+// The numbers in a written path may differ in their last digit.
+const even=v=>typeof v==='string'?v.replace(/-?\d+\.\d{9,}/g,n=>String(+(+n).toFixed(9))):v
 function same(a,b,by,what){
   assert.equal(a.length,b.length,what+': as much is drawn')
   let most=0
-  a.forEach((v,i)=>{if(typeof v==='number')most=Math.max(most,Math.abs(v-b[i]));else assert.equal(v,b[i],what)})
+  a.forEach((v,i)=>{if(typeof v==='number')most=Math.max(most,Math.abs(v-b[i]));else assert.equal(even(v),even(b[i]),what)})
   assert.ok(most<=by,what+': off by '+most)
 }
 // How far ahead the next lamps stand. The nearest is drawn until it is beside us.
@@ -50,7 +53,7 @@ test('from the end of the braking on it goes at one speed, for whole bars',()=>{
   for(let t=4.8;t<held+extra+2.4;t+=.1){
     assert.ok(near(speed(t),1/3,1e-12));assert.ok(near(way(t+.1)-way(t),2,1e-9),'at '+t.toFixed(1))
   }
-  assert.ok(near(extra/bar,9,1e-9))
+  assert.ok(near(extra/bar,15,1e-9))
   // Lamps, joints and sleepers stand where they stood.
   for(const apart of [32,8,2])assert.ok(near((way(held+extra)-way(held))/apart%1,0,1e-9))
   const after=clacks.filter(t=>t>4.79);after.forEach((t,i)=>assert.ok(near(t,4.8+.4*i,.001)));assert.ok(after.at(-1)>=held+extra+2.4)
@@ -58,7 +61,7 @@ test('from the end of the braking on it goes at one speed, for whole bars',()=>{
 })
 // And so are those after the cut, which the monitor of the ending shows.
 test('the last picture is the one December 23 ended with',()=>{
-  for(const size of [[1920,1080],[1080,1920],[390,844]])for(const t of [joins,23.4,held+extra,24.8,26.39])same(record(t,size),record(+(t-extra).toFixed(6),size,ride),1e-6,size+' at '+t)
+  for(const size of [[1920,1080],[1080,1920],[390,844]])for(const t of [joins,33,held+extra,34.4,35.99])same(record(t,size),record(+(t-extra).toFixed(6),size,ride),1e-6,size+' at '+t)
 })
 test('nothing jumps where the new bars begin and end',()=>{
   const e=.0003
@@ -74,8 +77,14 @@ test('everything new comes after December 23 and is behind us in time',()=>{
   // The cover shuts on a bar line, the pins and tries fall on the half beats.
   assert.ok(near(sights.shut/bar%1,0,1e-9))
   for(const t of [...sights.drops,...sights.tries,...sights.strikes])assert.ok(near(t/.2,Math.round(t/.2),1e-6),'at '+t)
-  // No lamp stands in either of them.
+  // The case comes out of the snow behind the gate, and we are below it before the last picture.
+  assert.ok(theft.case[0]>when(places.gate)&&theft.falls[1][2]<when(spots.case)&&when(spots.case)<joins)
+  for(const t of [theft.badge,theft.open[0],theft.leaves,theft.dark])assert.ok(near(t/.4,Math.round(t/.4),1e-6),'at '+t)
+  // The wagon is never beside us, and it is gone before the last picture.
+  for(let t=theft.case[0];t<joins;t+=1/60)assert.ok(ahead(t)>20,'ahead of us at '+t.toFixed(2))
+  // No lamp stands in any of them.
   for(const z of [places.arcade,places.arcade+places.deep,places.gate])assert.ok(Math.abs((z-15)/32-Math.round((z-15)/32))*32>5)
+  assert.ok(Math.abs((spots.case-15)/32-Math.round((spots.case-15)/32))*32>2.5)
   // The light never flies faster than it can be followed, and never back past us.
   for(let t=sights.leaves;t<sights.shut+1;t+=1/60)assert.ok(light(t)[2]>way(t)+2,'ahead of us at '+t.toFixed(2))
 })
@@ -93,23 +102,27 @@ test('a street lamp stands before whatever is further away, and behind whatever 
     if(t>sights.arcade[1]&&t<sights.shut)assert.ok(whole.length>1,'one of them is in sight at '+t.toFixed(1))
     const things={
       signal:[at('#c9fbf2'),t<17?gate:gate+way(held+extra)-way(held)],pegs:[at('#ff7b2b'),t<17?gate:gate+way(held+extra)-way(held)],
-      arcade:[t>sights.gate[0]?whole[2]??[]:whole[1]??[],places.arcade],lock:[t>sights.gate[0]?whole[1]??[]:[],places.gate]
+      arcade:[t>sights.gate[0]?whole[2]??[]:whole[1]??[],places.arcade],lock:[t>sights.gate[0]&&t<theft.case[0]?whole[1]??[]:[],places.gate],
+      // The case is one picture too. The wagon, known by the snow on its deck, waits just behind a lamp.
+      case:[t>theft.case[1]?whole[1]??[]:[],spots.case],
+      wagon:[t>theft.case[1]?at('#c4d6ee'):[],t<theft.leaves?ahead(t)+s+.5:ahead(t)+s]
     }
     for(const [name,[marks,z]] of Object.entries(things)){
       if(!marks.length)continue
       for(const [i,q] of posts){
         const nearer=s+f/q<z
+        if(name==='wagon'&&t>=theft.leaves&&near(s+f/q,z,.1))continue
         for(const m of marks)assert.equal(i>m,nearer,name+' and the lamp at '+(s+f/q).toFixed(0)+' m, '+size+' at '+t.toFixed(1))
         const k=name+(t<17?1:2)+(nearer?' behind a lamp':' before a lamp');seen[k]=(seen[k]??0)+1
       }
     }
   }
-  for(const name of ['signal1','signal2','pegs1','pegs2','arcade1','lock2'])for(const side of [' behind a lamp',' before a lamp'])assert.ok(seen[name+side]>20,name+side+' '+seen[name+side])
+  for(const name of ['signal1','signal2','pegs1','pegs2','arcade1','lock2','case2','wagon2'])for(const side of [' behind a lamp',' before a lamp'])assert.ok(seen[name+side]>20,name+side+' '+seen[name+side])
 })
 test('each headline stays long enough',()=>{
   const list=[];let c=words.slowdown,from=0
   while(c){const end=c.follow?.at??held+extra;list.push([c,end-from]);from=end;c=c.follow}
-  assert.equal(list.length,4)
+  assert.equal(list.length,5)
   // The first two are older than this.
   for(const [card,long] of list.slice(2)){const n=card.lines.join(' ').replace(/[*+]/g,'').split(/\s+/).length;assert.ok(long+1e-9>=1.5+n/2.5,card.lines[0]+' '+long)}
 })

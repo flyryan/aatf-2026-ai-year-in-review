@@ -450,7 +450,20 @@
             "*break encryption."
           ],
           "still": 20.95,
-          "action": "A gate carries the brass lock from December 5 over the tracks. A small light flies ahead to its keyhole and gets in twice. Then a steel cover swings shut in front of it. Far ahead the signal bridge is drawn once more, still in dashed lines."
+          "action": "A gate carries the brass lock from December 5 over the tracks. A small light flies ahead to its keyhole and gets in twice. Then a steel cover swings shut in front of it. Far ahead the signal bridge is drawn once more, still in dashed lines.",
+          "follow": {
+            "at": 24,
+            "stamp": "Alphabet  ·  December 29",
+            "lines": [
+              "Google said an",
+              "attacker copied",
+              "code from two",
+              "*Gemini 4 models.",
+              "+It hasn’t said if weights were taken."
+            ],
+            "still": 29.4,
+            "action": "November’s four enamel tiles hang over the tracks behind glass. An employee’s badge turns a reader green and the glass goes up. Carbon and Hydrogen come off their mounts and fall onto a dark rail wagon. A hooded figure drives off with them into the snow, and the train passes below the two empty places."
+          }
         }
       }
     }

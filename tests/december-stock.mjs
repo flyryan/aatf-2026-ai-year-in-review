@@ -61,7 +61,7 @@ test('December only includes stories with a matching AI News Daily item',()=>{
     const record=dec.find(r=>r.id===(id[1]==='opus'?'claude56':id[1]))
     assert.ok(record.archive.some(url=>url.startsWith('https://news.aatf.ai/?date=')&&url.includes('#item-')),id[1])
   }
-  assert.equal(html.match(/id="story-/g)?.length,34)
+  assert.equal(html.match(/id="story-/g)?.length,35)
   assert.doesNotMatch(html,/Lost Voice Choir/i)
 })
 test('Sources can jump to both cuts around Claude’s film',()=>{

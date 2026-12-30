@@ -1,6 +1,6 @@
 # AATF’s 2026 AI Year in Review · Screen script
 
-Proposed uninterrupted runtime of 32:08. Each quotation is a proposed caption. The paragraph below it describes the picture. Use the source links for evidence and the full reading edition for context.
+Proposed uninterrupted runtime of 32:18. Each quotation is a proposed caption. The paragraph below it describes the picture. Use the source links for evidence and the full reading edition for context.
 
 Allow 0.8 seconds to settle in the November montage and 1.5 seconds elsewhere. After that, no caption requires more than 150 words per minute. Longer pauses, reading a source or trying an interaction extend the running time.
 
@@ -1332,17 +1332,23 @@ The train rolls on into the snow. An arcade stands across the tracks, and in its
 
 A gate carries the brass lock from December 5 over the tracks. A small light flies ahead to its keyhole and gets in. Then a steel cover swings shut in front of it. Far ahead the dashed signal bridge draws itself once more. *Thin the tune out to plucked strings. Shut the cover on the bar line.* [Dec 27 · Google DeepMind](https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/)
 
+**31:40–31:50** · 10 seconds
+
+> Google said an attacker copied code from two Gemini 4 models. It hasn’t said if weights were taken.
+
+November’s four enamel tiles hang over the tracks in a glass case. An employee’s badge turns the reader green, and the glass goes up. Carbon and Hydrogen come off their mounts, fall and land on a dark rail wagon. It drives off with them into the snow. The train passes below the two empty places. *Let the badge, the glass and each tile land with its weight. Take the wagon’s rails away faster than ours.* [Dec 29 · SEC filing](https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000091/goog-20261224.htm)
+
 ## End credits
 
-**31:40–31:46** · 6 seconds
+**31:50–31:56** · 6 seconds
 
 The January chime returns. Skunky’s paw reaches the mute key before the fifth light comes on.
 
-**31:46–31:56** · 10 seconds
+**31:56–32:06** · 10 seconds
 
 Pull back through the same windows. This time they resolve into the actual daily covers. Make the change in unit clear. Each picture is one day of reporting.
 
-**31:56–32:08** · 12 seconds
+**32:06–32:18** · 12 seconds
 
 > Explore AI News Daily
 
