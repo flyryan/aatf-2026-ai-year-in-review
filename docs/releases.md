@@ -57,7 +57,7 @@ One word in [src/ending/release.json](../src/ending/release.json) decides it. Th
 | `ends` | The film runs to | Its sound |
 | --- | --- | --- |
 | `december` | 32:21 | `public/december/review.m4a` |
-| `landing` | 32:43, the page with the three dots | `public/ending/landing.m4a` |
+| `landing` | 33:14, the page with the three dots | `public/ending/landing.m4a` |
 | `credits` | 39:09, the morning after the credits | `public/ending/review.m4a` |
 
 Change the word and run `npm run peek -- 1800`. The sound of the finished film is described [below](#the-finished-sound). When a station’s description changed, run `node tools/ending/says.mjs`; also when the film got longer or shorter, because the last of the eight towers says how long it is. The day of the release is `released` in `src/ending/year/numbers.ts`. When the film has room for another eight seconds, that tower needs one more picture: `src/ending/year/later.ts`. To try another end without changing the file, put `FILM_ENDS=credits` in front of any of these commands.
