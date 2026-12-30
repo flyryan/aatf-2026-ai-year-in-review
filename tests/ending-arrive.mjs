@@ -76,3 +76,22 @@ test('the prints in the pool come and go in steps',()=>{
   const s=readFileSync(new URL('../src/ending/pool/index.ts',import.meta.url),'utf8')
   assert.match(s,/fades:true/);assert.match(s,/share=smooth\(0,\.25,e\)\*stays/);assert.match(s,/show:share\}/);assert.doesNotMatch(s,/show:show\?1:0/)
 })
+// 37:22 of the film: the dark houses of the year stood in the hall at once, before its windows.
+test('the houses of the year come little by little, with their depth',async()=>{
+  const {Town}=await import('../src/ending/year/town.ts'),{build}=await import('../src/ending/year/city.ts')
+  const town=new Town(build(),{}),[image,houses]=town.meshes,there=houses.material.uniforms.there
+  let old=0
+  for(let t=-1.6;t<=0;t+=1/60){
+    town.set(t);const much=there.value
+    if(t===-1.6)assert.equal(much,0)
+    assert.ok(much>=old&&much-old<.03,'a step at '+t);old=much
+    both(houses,town.twin,much,'houses');assert.equal(houses.material.transparent,much<1)
+    assert.equal(image.material.uniforms.there.value,1);assert.equal(image.material.transparent,false)
+  }
+  assert.equal(old,1)
+  // Backwards, or after a jump, it is the same.
+  for(const [t,much] of [[-.3,1],[-1.05,.5],[-1.6,0],[3,1],[-1.05,.5]]){town.set(t);assert.ok(Math.abs(there.value-much)<1e-9);both(houses,town.twin,there.value,'houses');assert.equal(houses.material.transparent,much<1)}
+  for(const k of ['polygonOffset','polygonOffsetFactor','polygonOffsetUnits'])assert.equal(town.twin.material[k],houses.material[k],k)
+  assert.equal(town.twin.layers.mask,houses.layers.mask)
+  town.dispose()
+})

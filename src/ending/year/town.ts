@@ -1,8 +1,9 @@
 import {InstancedBufferAttribute,InstancedBufferGeometry,BoxGeometry,Mesh,PlaneGeometry,ShaderMaterial,type IUniform} from 'three'
 import {noise} from '../world/glsl.ts'
+import {arrival} from '../world/arrive.ts'
 import type {City,House} from './city.ts'
 import {centre} from './city.ts'
-import {cue} from './time.ts'
+import {cue,smooth} from './time.ts'
 import {nightSky} from './sky.ts'
 
 // The houses behind the windows: dark glass and iron. They show themselves
@@ -38,7 +39,7 @@ void main(){
   if(sink>.999||melt>(month<0.?.999:.95))gl_Position=vec4(-3.,0.,0.,1.);
 }`
 const fragmentShader=/* glsl */`
-uniform vec4 fogs;uniform vec3 hush;uniform float flipY;uniform float glow;varying vec3 eyeAt;
+uniform vec4 fogs;uniform vec3 hush;uniform float flipY;uniform float glow;uniform float there;varying vec3 eyeAt;
 varying vec3 o;varying vec3 size;varying vec3 n;varying vec3 w;varying float on;varying float id;varying float sink;varying float melt;
 ${noise}${nightSky}
 void main(){
@@ -73,12 +74,15 @@ void main(){
   c*=mix(1.,hush.x,.6);
   c=mix(nightAt(vec3(ray.x,abs(ray.y)*.0,ray.z)),c,exp(-pow(d*fogs.x,1.6)));
   if(melt>0.)c=mix(c,behind1(ray),melt);
-  gl_FragColor=vec4(clamp(c,0.,1.),1.);
+  gl_FragColor=vec4(clamp(c,0.,1.),there);
 }`
 export class Town{
   readonly meshes:Mesh[]=[]
   private readonly geometry=new InstancedBufferGeometry()
   private readonly materials:ShaderMaterial[]=[]
+  private solid!:ReturnType<typeof arrival>
+  // The depth of the houses while they come. It hides nothing by itself.
+  get twin(){return this.solid.twin}
   constructor(city:City,shared:Record<string,IUniform>){
     const box=new BoxGeometry(),g=this.geometry,all:House[]=[...city.houses,...city.dark]
     g.setAttribute('position',box.getAttribute('position'));g.setAttribute('normal',box.getAttribute('normal'));g.setIndex(box.index)
@@ -86,10 +90,14 @@ export class Town{
     put('site',4,h=>[h.x,0,h.z,h.turn]);put('shape',4,h=>[h.h,h.empty,h.w,h.d]);put('calm',2,h=>[h.month,h.month<0?(Math.sin(h.x*7.1+h.z*3.3)+1)*.5:h.order])
     g.instanceCount=all.length
     for(const flip of [-1,1]){
-      const m=new ShaderMaterial({uniforms:{...shared,flipY:{value:flip},glow:{value:1}},vertexShader,fragmentShader,polygonOffset:true,polygonOffsetFactor:1.5,polygonOffsetUnits:12})
+      const m=new ShaderMaterial({uniforms:{...shared,flipY:{value:flip},glow:{value:1},there:{value:1}},vertexShader,fragmentShader,polygonOffset:true,polygonOffsetFactor:1.5,polygonOffsetUnits:12})
       if(flip<0)m.side=1
       const mesh=new Mesh(g,m);mesh.frustumCulled=false;mesh.layers.set(1);mesh.renderOrder=flip<0?-61:9
       this.meshes.push(mesh);this.materials.push(m)
+      if(flip>0){
+        this.solid=arrival(mesh,'there','uniform float there;varying vec3 w;','if(w.y<0.)discard;')
+        const {twin}=this.solid;twin.layers.set(1);Object.assign(twin.material,{polygonOffset:true,polygonOffsetFactor:1.5,polygonOffsetUnits:12})
+      }
     }
     const sky=new ShaderMaterial({uniforms:{},depthWrite:false,depthTest:false,
       vertexShader:`varying vec3 ray;void main(){vec4 q=inverse(projectionMatrix*viewMatrix)*vec4(position.xy*2.,1.,1.);ray=q.xyz/q.w-cameraPosition;gl_Position=vec4(position.xy*2.,.9999,1.);}`,
@@ -97,6 +105,11 @@ export class Town{
     const back=new Mesh(new PlaneGeometry(),sky);back.frustumCulled=false;back.layers.set(1);back.renderOrder=-80
     this.meshes.push(back);this.materials.push(sky)
   }
-  set(t:number){for(const m of this.meshes.slice(0,2))m.visible=t<cue.pull+1.8}
-  dispose(){this.geometry.dispose();(this.meshes[2].geometry).dispose();for(const m of this.materials)m.dispose()}
+  set(t:number){
+    for(const m of this.meshes.slice(0,2))m.visible=t<cue.pull+1.8
+    // They come out of the dark of the hall while its floor still covers their image below.
+    const there=smooth(-1.6,-.5,t),m=this.materials[1]
+    m.uniforms.there.value=there;m.transparent=there<1;this.solid.set(there)
+  }
+  dispose(){this.solid.dispose();this.geometry.dispose();(this.meshes[2].geometry).dispose();for(const m of this.materials)m.dispose()}
 }
