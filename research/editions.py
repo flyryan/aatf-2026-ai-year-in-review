@@ -18,7 +18,7 @@ def textfile(name, entries):
 def outline():
     doc = ['# '+book['title'],f'Working outline · {window}',
            book['intro']+' '+refs('s46 s56'),
-           f'The film follows {stats["guidedScenes"]} stories across twelve months. The reading edition has {stats["scenes"]} stories and {stats["inCopy"]} source-linked entries in the main text. Another {stats["selected"]-stats["inCopy"]} appear in the monthly reading lists. December remains open.',
+           f'The film follows {stats["guidedScenes"]} stories across twelve months. The reading edition has {stats["scenes"]} stories and {stats["inCopy"]} source-linked entries in the main text. Another {stats["selected"]-stats["inCopy"]} appear in the monthly reading lists. The file ends on December 29.',
            '[Open the local reader](../AATF-2026-Editorial-Outline.html) · [Production plan](production-plan.md) · [Timed captions](2026-screen-script.md) · [Evidence and forecasts](2026-comparisons.md) · [Complete catalog](2026-catalog.csv)',
            '## The year at a glance',
            '| Month | Lead | What else happened |\n| --- | --- | --- |\n'+'\n'.join(
@@ -41,7 +41,7 @@ def outline():
 
 def production():
     doc=['# '+book['title']+' · Production plan',
-         f'The timed script runs **{stamp_clock(duration)}**. Give viewers time to read each headline and follow the action. Opening the sources or playing the puzzle pauses the clock. [Watch through September](../AATF-2026-September.html).',
+         f'The timed script runs **{stamp_clock(duration)}**. Give viewers time to read each headline and follow the action. Opening the sources or playing the puzzle pauses the clock. The plan was written before the film was finished. [The film](https://2026.aatf.ai/) runs 39:09, with a look back at 2025 in front and a longer ending.',
          book['sub'],'[Timed script for the entire sequence](2026-screen-script.md) · [Shot list for editing](2026-shot-list.csv)',
          '## How to pace the year',
          'Give the year’s biggest developments enough time to show what changed, who had access and what happened next. Readers can pause to explore the rest of each chapter. Keep one sentence or one numerical comparison in focus at a time. Read mode retains context, limitations, dates and evidence. Pause for interaction or reading, and resume at the same instant.',
@@ -50,7 +50,7 @@ def production():
     for time,title,line,move,sound,src in book['opening']:
         doc.extend(['### '+time+' · '+title,'> '+line,move,'*'+sound+'*'+(' '+refs(src) if src else '')])
     doc.extend(['## Chapter plan','Times are targets for the uninterrupted path. Leave the final frame of each chapter available until the reader moves on in manual mode. Each quotation below is a possible chapter line. The full running order is in the timed script.'])
-    doc.append('**Next edit for ARC-AGI-3** · [Windmill route and chapter handoffs](windmill.md). Keep the marble where the last shot left it. Replace the March, July and August puzzle shots together.')
+    doc.append('**ARC-AGI-3** · [Windmill route and chapter handoffs](windmill.md). Keep the marble where the last shot left it. Change the puzzle shots of March, July and August together.')
     for m,period in shots():
         doc.extend(['### '+period+' · '+m['name']+' · '+m['indexTitle'],
                     '> '+m['caption'],m['shot'],m['direction']+' '+refs(m['spot']),

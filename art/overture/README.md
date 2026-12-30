@@ -6,7 +6,7 @@ The [desktop](wide.webp), [phone](phone.webp) and [city](field.webp) mockups set
 
 His far arm is a painted puppet. The [poses](arm-poses.webp) set how it rests, rises, opens and points, and the [parts](arm-parts.webp) are the straight pieces it is made of. `uv run tools/overture-arm.py` gives the parts their thickness and packs them into `public/overture/arm.webp`. In every frame `src/overture/far-arm.ts` bends them along the bones of the arm and its four digits, on the way from one pose to the next. He points at the terminals with it here, and at the red plane in January. It rests on the workshop table in February.
 
-Open [the offline player](../../AATF-2026-Opening.html), or run `npm run dev` from the project root and visit `/opening.html`. The earlier full review prototype remains at `/`. The player’s sources panel explains the two stories and distinguishes the illustrated details from the reports.
+Run `npm run opening` from the project root to build the offline player, `AATF-2026-Opening.html`, which isn’t kept in Git. Or run `npm run dev` and visit `/opening.html`. The earlier full review prototype remains at `/`. The player’s sources panel explains the two stories and distinguishes the illustrated details from the reports.
 
 ## Public preview through August
 

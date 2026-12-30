@@ -1,7 +1,8 @@
-"""Join the new chapter to the approved video with no re-encoding.
+"""Join the new chapter to the video before it with no re-encoding.
 
 Run python3 tools/overture-assemble.py May [--portrait] after rendering
-the chapter. The new full-length score replaces the audio on both clips.
+the chapter. It needs the film through the month before, which isn't kept:
+render that first with tools/overture-render.py. The new full-length score replaces the audio on both clips.
 If the video formats differ, use the full render in overture-render.py.
 """
 from argparse import ArgumentParser

@@ -40,4 +40,4 @@ npm test
 npm run august:site
 ```
 
-Open `AATF-2026-August.html` for the self-contained version. The staged site in `working/august/site` uses the same scene code with streamed sound and artwork. Playback begins on a viewer action. In the player, the August link starts at 9:40. See [the score notes](music.md) for the audio build.
+The last command builds `AATF-2026-August.html`, the self-contained version, and the staged site in `working/august/site`. Neither is kept in Git. The site uses the same scene code with streamed sound and artwork. Playback begins on a viewer action. In the player, the August link starts at 9:40. See [the score notes](music.md) for the audio build.

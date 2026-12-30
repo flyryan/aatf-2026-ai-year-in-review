@@ -1,6 +1,6 @@
 # AATF’s 2026 AI Year in Review · February
 
-Open the [offline player](../../AATF-2026-February.html). **Play February** starts at 1:32 and runs 39 seconds. **Play from the beginning** includes the opening and January. **Sources** pauses playback at the current story. Select Opening, January or February to browse other reports. Selecting a date plays the corresponding scene.
+Run `npm run february` from the project root to build the offline player, `AATF-2026-February.html`. It isn’t kept in Git. **Play February** starts at 1:32 and runs 39 seconds. **Play from the beginning** includes the opening and January. **Sources** pauses playback at the current story. Select Opening, January or February to browse other reports. Selecting a date plays the corresponding scene.
 
 | Film time | Chapter time | What to look for |
 | --- | --- | --- |
@@ -19,7 +19,7 @@ Skunky follows the pieces with his eyes. He leans in for the first sail and lift
 
 ## The visual puzzle
 
-[Watch the last 18 seconds](../../AATF-2026-February-Puzzle.mp4) or [view the portrait cut](../../AATF-2026-February-Puzzle-Portrait.mp4). In [the puzzle animation](../../src/february/mosaic.ts), 117 enamel tiles turn over in the lid. Eleven colored squares form the first sail. Each additional sail follows the same quarter-turn rule. AATF designed this illustration. [ARC Prize’s guide](https://arcprize.org/guide/1) shows how the actual puzzles work.
+In [the puzzle animation](../../src/february/mosaic.ts), 117 enamel tiles turn over in the lid. Eleven colored squares form the first sail. Each additional sail follows the same quarter-turn rule. AATF designed this illustration. [ARC Prize’s guide](https://arcprize.org/guide/1) shows how the actual puzzles work.
 
 [Google’s model card](https://deepmind.google/models/model-cards/gemini-3-1-pro/) lists the ARC Prize verified results at the High reasoning setting. [Gemini 3 Pro launched on November 18, 2025](https://blog.google/products/gemini/gemini-3/). [Gemini 3.1 Pro launched on February 19, 2026](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-1-pro/). The underlines show 31.1% and 77.1% on the same scale. The numbers stay fixed during the animation. Gemini 3 Pro fills 18 positions in the finished 45-tile windmill. That reflects the ratio between the two scores. Gemini 3.1 Pro fills the other 27.
 

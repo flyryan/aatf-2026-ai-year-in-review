@@ -4,6 +4,8 @@ December 11, story [#08](../../research/checks/december-selection.md). Skunky pl
 
 ## Versions
 
+None of these files is in Git. The commands under [Rebuilding](#rebuilding) make them.
+
 | Local file | Runtime | Use |
 | --- | --- | --- |
 | `AATF-2026-Astra-Loop.mp4` | 0:59.2 | Standalone screening. The last bar carries the first image of Skunky back into the frame. |
