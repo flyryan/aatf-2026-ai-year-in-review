@@ -19,7 +19,7 @@ const {roll}=await import('../src/april/roll.ts')
 const {backdrop}=await import('../src/february/desk.ts')
 const {drawNight}=await import('../src/march/night.ts')
 const {volume}=await import('../src/may/folio.ts')
-const {yard}=await import('../src/june/yard.ts')
+const {yard,noseAt}=await import('../src/june/yard.ts')
 const {yardCues:cues}=await import('../src/june/timing.ts')
 const drawn=make=>{fills=[];make();return fills}
 const rgba=color=>color.slice(1).match(/../g).map(v=>parseInt(v,16))
@@ -36,6 +36,19 @@ test('the haze in the yard goes from hour to hour without a jump, and the headla
       was=now
       assert.equal(all.filter(f=>f.stops[0]==='#ffe7a4a0').length,4,w+' at '+t.toFixed(2))
     }
+  }
+})
+test('the windows of the coaches stay lit when the engine has passed the lens',()=>{
+  const art=new Proxy({},{get:(_,name)=>({name,width:1062,height:887})})
+  for(const [w,h] of [[1920,1080],[1376,970],[390,844]]){
+    let was,open=0
+    for(let t=cues.lamp;t<cues.to;t+=1/60){
+      const c=pen(w,h),now=drawn(()=>yard(c,w,h,t,false,art)).filter(f=>f.stops[0]==='#ffcf6a8c').length
+      if(was!==undefined)assert.ok(was-now<3,w+' at '+t.toFixed(2)+': '+was+' > '+now)
+      was=now
+      if(noseAt(t)<2.5)open++
+    }
+    assert.ok(was>8&&open>9)
   }
 })
 test('the shadow under the list of fixes grows with the first fold',()=>{
