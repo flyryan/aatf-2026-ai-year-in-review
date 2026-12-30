@@ -79,6 +79,11 @@ button svg{display:block}
 /* Without JavaScript the page says so in the same place. */
 #status,noscript{position:absolute;z-index:1;bottom:21%;left:50%;transform:translateX(-50%);background:var(--dusk);padding:.55rem 1rem;max-width:85%;width:max-content;pointer-events:none}
 #status:empty{display:none}
+/* If the film couldn't load, its settings would be three empty circles. Without JavaScript Play can't
+   do anything either, and would say "Loading film" for good. Their places stay, for the rest of the
+   cover is laid out around them. The server allows no style in the page itself, so this stands here. */
+.lost #modes{visibility:hidden}
+@media(scripting:none){#modes,#start{visibility:hidden}}
 #replay{width:94px;font:700 15px Gotham,sans-serif;background:var(--honey);color:var(--dusk);border-radius:4px}
 /* "Turn on sound", where a browser holds the sound back after a link to #play (player.ts). It stands
    below the settings, and upright above them, so that both can be there. */
