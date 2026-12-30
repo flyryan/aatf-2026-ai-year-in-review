@@ -130,6 +130,20 @@ test('a sound nobody can play lets the film go on, says so, and joins in when it
   assert.ok(Math.abs(joined-sound.currentTime)<.05);assert.equal(sound.muted,false)
   await view.run(1,together(view));assert.ok(Math.abs(view.at()-joined-1)<.05)
 })
+// Without WebGL 2 the film ends with December, and its sound would go on for six minutes.
+test('a film that ends before its sound takes that out softly, and has it back when somebody plays again',async t=>{
+  const view=await start(t,{length:12}),heard=[];sound.duration=60;sound.volume=1
+  await view.press('play');await view.run(8);assert.ok(view.at()>10.9&&view.at()<11.4);assert.equal(sound.volume,1)
+  await view.run(3,()=>{if(!sound.paused)heard.push(sound.volume)})
+  assert.equal(view.at(),12);assert.equal(sound.paused,true);assert.ok(heard.at(-1)<.05,'it stops at '+heard.at(-1))
+  assert.ok(heard.every((v,i)=>!i||heard[i-1]-v<.05&&v<=heard[i-1]),'a step in it');assert.ok(heard.filter(v=>v<1).length<32)
+  await view.press('replay');await view.run(1);assert.equal(sound.paused,false);assert.equal(sound.volume,1)
+})
+test('a sound as long as the film, or on a phone that keeps its volume, is left alone',async t=>{
+  const view=await start(t,{length:12});let set=0;sound.duration=12.4;Object.defineProperty(sound,'volume',{get:()=>1,set(){set++}})
+  await view.press('play');await view.run(12);assert.equal(view.at(),12);assert.equal(set,0)
+  sound.duration=60;await view.press('replay');await view.run(13);assert.equal(view.at(),12);assert.ok(set<32)
+})
 test('a viewer who had muted the film finds it muted when the sound returns',async t=>{
   const view=await start(t);await view.press('play');await view.press('sound');await view.run(1)
   sound.whole=false;sound.fail();await view.run(8);sound.whole=true;await view.run(12)
