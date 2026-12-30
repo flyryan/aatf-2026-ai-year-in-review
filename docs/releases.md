@@ -48,6 +48,12 @@ The cover needs the player and the look back at 2025, and nothing else. So the m
 
 `src/previously/ahead.ts` decides when, and `tools/ending/apart.mjs` makes the files. Whatever the cover imports ends up in the first file, so import a month only in `src/december/months.ts`. `npm test` fails when one script leans on another that comes later.
 
+### The link that starts the film
+
+`https://2026.aatf.ai/#play` is the address behind “Play the film” on AI News Daily. The film starts by itself, once: `src/overture/early.js` takes the marker out of the address before anything else, so a reload, a copied address or a bookmark shows the cover. In a tab that opens behind the others it waits until somebody looks. Whoever asks for less motion gets the cover.
+
+Chrome only lets the sound start there if the click came from a page of the same site and the link sends its referrer. So the link may have `rel="noopener"`, but not `noreferrer`. Where a browser holds the sound back, the film runs in silence with the button “Turn on sound”, and the first press anywhere brings the sound in.
+
 ### Where the film ends
 
 The complete film goes live in one piece as soon as it is ready: the last three stories of December, the landing and the credits. That is `credits` below. Nothing waits for December 31. That day is only the announcement.
