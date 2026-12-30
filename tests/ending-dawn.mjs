@@ -8,7 +8,7 @@ globalThis.Path2D??=class{moveTo(){}lineTo(){}closePath(){}quadraticCurveTo(){}b
 const server=await createServer({server:{middlewareMode:true,hmr:false,watch:null},appType:'custom',optimizeDeps:{noDiscovery:true},logLevel:'error'})
 const load=path=>server.ssrLoadModule(path)
 test.after(()=>server.close())
-const {make,free,share,sunAt}=await load('/src/ending/dawn/index.ts'),place=await load('/src/ending/dawn/place.ts'),{today,pictures}=await load('/src/ending/dawn/edition.ts')
+const {make,framed,free,share,sunAt}=await load('/src/ending/dawn/index.ts'),place=await load('/src/ending/dawn/place.ts'),{today,pictures}=await load('/src/ending/dawn/edition.ts')
 const json=f=>JSON.parse(readFileSync(f,'utf8')),cues=json('art/ending/dawn/dawn.json'),room=json('art/ending/dawn/room.json')
 const read=v=>typeof v==='number'?[v]:Array.isArray(v)?v.flatMap(x=>x.toArray()):v?.toArray?.()??[]
 const screens=[[1280,720],[2520,1080],[1844,1383],[590,1280],[1383,1844]]
@@ -42,6 +42,28 @@ test('page, dots and pencil lie where the landing left them',async()=>{
       const a=night.to(theirs,X,Y),b=place.through(onDesk(phone),X,Y),off=Math.hypot(a[0]-b[0],a[1]-b[1])
       assert.ok(off<.5,(phone?'upright ':'wide ')+name+' is '+off.toFixed(2)+' off')
     }
+  }
+})
+
+// 39:00 of the film, in a window a little wider than high: the page with its dots was left of the picture.
+test('the three dots and the line above them are in the picture in every shape, and no shape jumps',async()=>{
+  const {dots,dotSize,line}=await load('/src/ending/landing/page.ts'),{onDesk}=await load('/src/ending/dawn/paint.ts'),{upright}=await load('/src/ending/shape.ts')
+  const cuts=[.74,1.01]
+  let old
+  for(let a=.42;a<4.2;a+=.004)for(const t of [cues.dots[0],40]){
+    const w=a*1000,phone=upright(w,1000),[x,y,W,H]=framed(t,w,1000),r=dotSize(phone)/2,at=(X,Y)=>{const [u,v]=place.through(onDesk(phone),X,Y);return [(u-x)/W,(v-y)/H]}
+    for(const [X,Y] of dots(phone))for(const [u,v] of [at(X-r,Y),at(X+r,Y),at(X,Y+r)])assert(u>.03&&u<.97&&v>.03&&v<.97,'a dot at '+u.toFixed(3)+', '+v.toFixed(3)+' in '+a.toFixed(3))
+    if(a<1.333||a>1.34)assert(at(phone?33:48,line(phone).y)[0]>-.002,'the line begins outside in '+a.toFixed(3))
+    if(!phone){const [l,t1,wide,high]=[563,197,257,190];assert(l>x&&l+wide<x+W&&t1+high<y+H,'his face in '+a.toFixed(3));if(a<3.7)assert(t1>y,'his hair in '+a.toFixed(3))}
+    if(t===40){
+      const now=[x,y,W,H]
+      if(old&&!cuts.some(c=>old.a<c&&a>=c))now.forEach((v,i)=>assert(Math.abs(v-old.now[i])<18,'a step at '+a.toFixed(3)))
+      old={a,now}
+    }
+  }
+  // Where nothing was lost it stays the frame it was.
+  for(const a of [4/3,1376/970,16/9,844/390,2520/1080])for(const t of [0,5,40]){
+    const [x,,W]=framed(t,a*1000,1000);assert.equal(x,1172-W/2-W/2)
   }
 })
 

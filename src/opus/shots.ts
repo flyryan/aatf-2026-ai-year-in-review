@@ -15,7 +15,7 @@ type Cam=[beat:number,ex:number,ey:number,ez:number,ax:number,ay:number,az:numbe
 type Plate=[beat:number,x:number,y:number,width:number,duck?:number]
 export type Shot={
   id:string,from:number,cam:Cam[],tall:Cam[],plate:Plate[],tallPlate:Plate[],
-  far?:number|((b:number)=>number),wood?:boolean,aperture?:number|((b:number)=>number),widest?:number|((b:number)=>number),near?:number,bloom?:number,focus?:(b:number)=>V,who?:'none'|Cel,pencil?:boolean,desk?:boolean
+  far?:number|((b:number)=>number),wood?:boolean,aperture?:number|((b:number)=>number),widest?:number|((b:number)=>number),near?:number,bloom?:number,focus?:(b:number)=>V,who?:'none'|Cel,pencil?:boolean,lot?:number,desk?:boolean
 }
 type V=[number,number,number]
 // Through every mark without stopping, still at both ends.
@@ -70,7 +70,7 @@ export const shots:Shot[]=[
     cam:[[41.5,.8,2.1,4.7,-1.9,1.75,-3.4,34,.02],[43.6,.5,2.2,4,-1.9,1.95,-3.4,33,.02]],
     tall:[[41.5,.6,2.6,7,-1.4,2.2,-3.4,42],[43.6,.4,2.7,6.2,-1.4,2.3,-3.4,41]],
     plate:[[41.5,470,250,620],[43.6,478,250,600]],tallPlate:[[41.5,560,240,360],[43.6,566,240,350]]},
-  {id:'bakery',from:43.5,far:40,aperture:.07,widest:.02,pencil:false,
+  {id:'bakery',from:43.5,far:40,aperture:.07,widest:.02,pencil:false,lot:3,
     cam:[[43.5,10,2.2,9.4,12.1,1.62,1.9,32,-.02],[46,10.3,1.95,8.1,12.05,1.72,1.9,30.5,-.025],[47.7,10.5,1.9,7.7,12.05,1.78,1.9,30,-.025]],
     tall:[[43.5,10.4,3,11.6,12.7,1.9,1.9,40],[47.7,10.9,2.4,9.4,12.8,1.8,1.9,38]],
     plate:[[43.5,300,300,520],[47.7,308,298,490]],tallPlate:[[43.5,330,300,320],[47.7,336,300,300]]},
@@ -128,6 +128,6 @@ export function view(b:number,aspect:number):{view:View,frame:Frame,shot:Shot}{
     const e=new Vector3(...last.eye)
     at.lerp(new Vector3(e.x,e.y,e.z-15),settle);eye.lerp(e,settle)
   }
-  return {shot:s,frame:{x,y,width:width*Math.max(1,aspect/(tall?.5625:1.7778)),desk:s.desk,duck},view:{eye,at,fov:last?mix(lens,last.fov,settle):lens,roll,look,plate:of(s.far??50),wood:s.wood,pencil:s.pencil!==false}}
+  return {shot:s,frame:{x,y,width:width*Math.max(1,aspect/(tall?.5625:1.7778)),desk:s.desk,duck},view:{eye,at,fov:last?mix(lens,last.fov,settle):lens,roll,look,plate:of(s.far??50),wood:s.wood,pencil:s.pencil!==false,lot:s.lot}}
 }
 export {bump,track}

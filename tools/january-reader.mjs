@@ -63,7 +63,7 @@ const primary={
   m41:'OpenAI’s deployment company',m42:'Thinking Machines Lab’s demonstration',s23:'Formal Conjectures project',
   m39:'Ramp’s AI Index',w34:'Cerebras share sale',b1:'Reporting from Western Australia',w35:'Verdict coverage',
   m44:'Google’s Flow announcement',m40:'Gemini at Google I/O',m43:'Gemini 3.5 Flash in Search',b2:'Standard Chartered’s investor presentation',
-  b3:'Communications Workers Union',s24:'OpenAI’s explanation and proof',sawin:'Will Sawin’s preprint',s25:'Randomized study',
+  b3:'Communication Workers Union',s24:'OpenAI’s explanation and proof',sawin:'Will Sawin’s preprint',s25:'Randomized study',
   s26:'ObsCast paper',s27:'AutoformBot paper',b4:'Waymo’s announcement',w36:'Anthropic’s Series H announcement',
   m45:'Anthropic’s Opus 4.8 announcement',m47:'StepFun’s model card','rubin-ramp':'NVIDIA production update',
   instant:'OpenAI’s GPT-5.5 Instant announcement',daybreak:'OpenAI’s launch announcement','nexus-preprint':'AlphaProof Nexus preprint',
@@ -165,10 +165,13 @@ function links(r,related=[]){
       const query=new URL(url).searchParams
       const suffix=r.id==='gtig-may'||r.id==='w63'?(query.get('category')==='news'?' · News':' · Social'):
         item.archive.length>1?' ('+(i+1)+')':''
-      archive.push(link(url,'AATF · '+day(query.get('date'))+suffix))
+      archive.push([url,'AATF · '+day(query.get('date'))+suffix])
     }
   }
-  return '<p class="references">'+[...sources,...archive].join(' · ')+'</p>'
+  // Two stories told as one can share an edition. Their links are numbered too.
+  const same=label=>archive.filter(([,l])=>l===label)
+  const editions=archive.map(entry=>link(entry[0],same(entry[1]).length>1?entry[1]+' ('+(same(entry[1]).indexOf(entry)+1)+')':entry[1]))
+  return '<p class="references">'+[...sources,...editions].join(' · ')+'</p>'
 }
 
 // How a guest film was made, folded under its entry in Sources. The note

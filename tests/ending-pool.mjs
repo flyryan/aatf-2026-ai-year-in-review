@@ -304,3 +304,13 @@ test('the calmer light finds its places in the water of the film, and stays off 
   for(const m of seen)assert.match(m.fragmentShader,/max\(fwidth\(fine\+\.107\*crest\),0\.2000\*length\(pace\)\)/)
   s.dispose()
 })
+// Its bow was a row of straight pieces once, with a corner at every one of eight points.
+test('the red arrow is one smooth sweep, and only its head has corners',async()=>{
+  const {arrow}=await load('/src/ending/pool/index.ts'),turns=arrow.slice(1,-1).map((p,i)=>{
+    const [a,b]=[[p,arrow[i]],[arrow[i+2],p]].map(([to,from])=>Math.atan2(to[1]-from[1],to[0]-from[0]));return Math.abs(Math.atan2(Math.sin(b-a),Math.cos(b-a)))
+  })
+  assert.equal(turns.filter(a=>a>.12).length,3);assert.ok(turns.slice(-3).every(a=>a>.8))
+  // Start, tip and head are where they were: the study picture has 1280 by 720 dots.
+  const at=([x,y])=>[Math.round((x/3.3+.5)*1280),Math.round((.5-y/1.856)*720)]
+  assert.deepEqual([arrow[0],...arrow.slice(-4)].map(at),[[820,548],[446,606],[424,520],[446,606],[520,556]])
+})

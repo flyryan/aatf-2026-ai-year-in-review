@@ -1,7 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
-import {mkdirSync,mkdtempSync,rmSync,writeFileSync} from 'node:fs'
+import {mkdirSync,mkdtempSync,rmSync,writeFileSync,readFileSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {dirname,join} from 'node:path'
 import {filmFiles} from '../tools/film-files.mjs'
@@ -59,6 +59,11 @@ test('Hosted November cels keep their player keys and use single-directory URLs'
   writeFileSync(join(root,'index.html'),`<meta name="film-cels" content='${JSON.stringify(cels)}'>
     <meta name="film-audio" content="./audio/test.m4a"><meta name="film-rewind">
     <meta name="robots" content="noindex,nofollow"><button aria-label="Play from August"></button>`)
+  // A robot that reads only the start of the page finds the picture for its preview there.
+  const right=readFileSync(join(root,'index.html'),'utf8')
+  writeFileSync(join(root,'index.html'),right+'<meta property="og:image" content="https://2026.aatf.ai/cover.jpg">')
+  assert.throws(()=>filmFiles(root),/Incomplete/)
+  writeFileSync(join(root,'index.html'),right)
   const {files,release}=filmFiles(root)
   const hosted=JSON.parse(files.get(release.entry).toString().match(/name="film-cels" content='([^']+)'/)[1])
   assert.equal(asset(release.packed).name,'index-br.txt')

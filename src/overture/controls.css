@@ -75,7 +75,7 @@ body:has(#way:not([hidden])):not(:has(#peek:not([hidden]))) #status{bottom:max(2
 @media(min-width:530px) and (max-aspect-ratio:28/25){
   body:not([data-state=end]) #bar .buttons{padding-right:193px}
 }
-@media(min-width:530px) and (max-width:560px) and (max-aspect-ratio:28/25){body:not([data-state=end]) #bar time{margin-left:0}}
+@media(min-width:530px) and (max-width:599px) and (max-aspect-ratio:28/25){body:not([data-state=end]) #bar .buttons{gap:0}#bar time{margin-left:0;font-size:13px}body:not([data-state=end]) #info{padding-inline:2px}}
 /* On a phone the month stands above the rail, where the settings leave their row free. */
 @media(max-width:699px) and (max-aspect-ratio:28/25){
   body{--clear:calc(129px + max(12px,env(safe-area-inset-bottom)))}
@@ -85,10 +85,12 @@ body:has(#way:not([hidden])):not(:has(#peek:not([hidden]))) #status{bottom:max(2
 }
 @media(max-width:529px) and (max-aspect-ratio:28/25){body{--clear:calc(141px + env(safe-area-inset-bottom))}}
 /* The narrowest phones have the time, the story and the share button in one line. */
-@media(max-width:374px) and (max-aspect-ratio:28/25){body:not([data-state=end]) #bar .buttons{gap:0}#bar time{margin-left:4px;font-size:13px;white-space:nowrap}}
+@media(max-width:374px) and (max-aspect-ratio:28/25){body:not([data-state=end]) #bar .buttons{gap:0}#bar time{margin-left:4px;font-size:13px}}
 @media(max-width:350px) and (max-aspect-ratio:28/25){#bar time{margin-left:2px}body:not([data-state=end]) #info{padding-inline:2px;font-size:13px}}
+/* A tablet held upright has the month in this row too. */
+@media(min-width:700px) and (max-width:799px) and (max-aspect-ratio:28/25){body:not([data-state=end]) #bar .buttons{gap:2px}#bar time{margin-left:3px}}
 /* Where the row is short, one word of it stands for all three. */
-@media(max-width:529px) and (max-aspect-ratio:28/25),(max-width:900px) and (min-aspect-ratio:28/25) and (max-height:689px){#info .long{display:none}#info .brief{display:inline}}
+@media(max-width:639px) and (max-aspect-ratio:28/25),(min-width:700px) and (max-width:759px) and (max-aspect-ratio:28/25),(max-width:900px) and (min-aspect-ratio:28/25) and (max-height:689px){#info .long{display:none}#info .brief{display:inline}}
 @media(max-width:350px) and (max-aspect-ratio:28/25){#now .suffix{display:none}}
 @media(max-width:529px) and (max-height:660px) and (orientation:portrait){
   body{--clear:calc(128px + env(safe-area-inset-bottom))}

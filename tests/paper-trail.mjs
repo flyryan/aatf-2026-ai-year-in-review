@@ -21,3 +21,14 @@ test('The trail of the papers is a smooth curve',()=>{
   }
   assert.ok(seen>10,'the trail is drawn')
 })
+test('The coin comes in from above the picture, however tall that is, and always lands alike',()=>{
+  const landings=[]
+  for(const [w,h] of [[1920,1080],[1376,970],[1024,768],[768,1024],[390,844],[344,912]]){
+    // The inner ring of the coin has a line of its own weight. The coin itself has a radius of 50.
+    const coin=t=>{const {c,marks}=written(w,h);library(c,w,h,t,new Proxy({},{get:()=>picture}));return marks.find(m=>m.how==='stroke'&&m.width===1.36).m}
+    const [,,,size,,y]=coin(129.721),middle=coin(130.34)[5]
+    assert.ok(y+52*size<0,`${w} by ${h}: ${(y+52*size).toFixed(0)} pixels of it at once`)
+    landings.push([130.2,130.25,130.3].map(t=>Math.round((coin(t)[5]-middle)/size*1e6)))
+  }
+  for(const one of landings)assert.deepEqual(one,landings[0])
+})

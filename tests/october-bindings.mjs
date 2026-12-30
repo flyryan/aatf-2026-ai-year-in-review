@@ -1,11 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {orbit,rows,annotated,bindings,folio,thickness,height,width,axis,release,original,leave,tab,response} from '../src/october/bindings.ts'
+import {orbit,rows,annotated,bindings,folio,thickness,height,width,axis,release,original,leave,tab,response,pitch} from '../src/october/bindings.ts'
 import {origins,pace,answer,timeFor,pennant,center,rise} from '../src/october/ribbons.ts'
 import {at} from '../src/september/stage.ts'
 import {glass} from '../src/october/cupola.ts'
 import {doorway} from '../src/october/comparison.ts'
-import {jacket} from '../src/october/cases.ts'
+import {jacket,register} from '../src/october/cases.ts'
 import {margin} from '../src/october/margins.ts'
 import {bloom,ring} from '../src/october/resonance.ts'
 import {folioPose} from '../src/october/folio.ts'
@@ -176,4 +176,36 @@ test('the camera climbs three tiers to the reaction without moving either book',
     assert.ok(start.arc(v.x,v.top,0).y>h)
     assert.equal(start.reaction,true)
   }
+})
+
+// The way three corners of a cut turn on screen tells which of its two
+// faces the camera sees. Only what stands on that side may cover the rest.
+test('every volume is painted before its neighbour towards the camera, wherever the camera goes',()=>{
+  const turned=(p,q,r)=>(q.x-p.x)*(r.y-p.y)-(q.y-p.y)*(r.x-p.x)
+  let cuts=0
+  for(const [w,h] of screens)for(let t=163.02;t<184;t+=.11){
+    const cam=orbit(w,h,t),{list,bodies}=register(cam)
+    assert.equal(new Set(bodies).size,list.length)
+    const turn=new Map(bodies.map((b,i)=>[b.v,i]))
+    let above=[]
+    for(const {sections,shelf} of rows){
+      const seen=sections.flat().filter(v=>turn.has(v))
+      for(const [i,b] of seen.entries()){
+        const a=seen[i-1]
+        if(!a)continue
+        const x=(a.x+a.width/2+b.x-b.width/2)/2
+        const side=turned(cam.arc(x,b.base,7),cam.arc(x,b.base,-128),cam.arc(x,b.top,7))
+        assert.equal(turn.get(a)<turn.get(b),side<0,[w,h,t,x].join(' '))
+        cuts++
+      }
+      if(above.length&&seen.length){
+        const y=shelf-pitch
+        const side=turned(cam.arc(axis,y,7),cam.arc(axis,y,-128),cam.arc(axis+80,y,7))
+        const [high,low]=[above,seen].map(row=>row.map(v=>turn.get(v)))
+        assert.ok(side<0?Math.max(...high)<Math.min(...low):Math.max(...low)<Math.min(...high),[w,h,t,y].join(' '))
+      }
+      above=seen
+    }
+  }
+  assert.ok(cuts>100000)
 })

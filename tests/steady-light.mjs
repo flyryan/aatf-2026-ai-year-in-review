@@ -19,7 +19,8 @@ const {roll}=await import('../src/april/roll.ts')
 const {backdrop}=await import('../src/february/desk.ts')
 const {drawNight}=await import('../src/march/night.ts')
 const {volume}=await import('../src/may/folio.ts')
-const {yard}=await import('../src/june/yard.ts')
+const {yard,noseAt}=await import('../src/june/yard.ts')
+const {studyRoom}=await import('../src/may/study.ts')
 const {yardCues:cues}=await import('../src/june/timing.ts')
 const drawn=make=>{fills=[];make();return fills}
 const rgba=color=>color.slice(1).match(/../g).map(v=>parseInt(v,16))
@@ -36,6 +37,19 @@ test('the haze in the yard goes from hour to hour without a jump, and the headla
       was=now
       assert.equal(all.filter(f=>f.stops[0]==='#ffe7a4a0').length,4,w+' at '+t.toFixed(2))
     }
+  }
+})
+test('the windows of the coaches stay lit when the engine has passed the lens',()=>{
+  const art=new Proxy({},{get:(_,name)=>({name,width:1062,height:887})})
+  for(const [w,h] of [[1920,1080],[1376,970],[390,844]]){
+    let was,open=0
+    for(let t=cues.lamp;t<cues.to;t+=1/60){
+      const c=pen(w,h),now=drawn(()=>yard(c,w,h,t,false,art)).filter(f=>f.stops[0]==='#ffcf6a8c').length
+      if(was!==undefined)assert.ok(was-now<3,w+' at '+t.toFixed(2)+': '+was+' > '+now)
+      was=now
+      if(noseAt(t)<2.5)open++
+    }
+    assert.ok(was>8&&open>9)
   }
 })
 test('the shadow under the list of fixes grows with the first fold',()=>{
@@ -55,6 +69,20 @@ test('the shade under the ceiling comes with the distance the camera has gone pa
     assert.ok(shade-was<.03,top+': '+was+' > '+shade);was=shade
   }
   assert.equal(was,1)
+})
+test('the shade at the sides of his study comes with the distance the camera has gone past them',()=>{
+  const im={naturalWidth:2000,naturalHeight:2000}
+  for(const side of [-1,1]){
+    let was=0
+    for(let past=-5;past<60;past+=.5){
+      const left=side<0?-past:100+past,width=900
+      const shade=drawn(()=>studyRoom(pen(),im,{w:1920,h:1080,width,left,top:0})).filter(f=>f.stops[0]==='#08192900')
+      assert.ok(shade.length<2)
+      const now=shade[0]?.alpha??0
+      assert.ok(now>=was&&now-was<.03,past+': '+was+' > '+now);was=now
+    }
+    assert.equal(was,1)
+  }
 })
 test('the shade at the top of the evening window comes and goes with the camera',()=>{
   const any=new Proxy({},{get:(_,k)=>k===Symbol.toPrimitive?()=>0:{width:1000,height:1000}}),im={width:1000,height:1000}

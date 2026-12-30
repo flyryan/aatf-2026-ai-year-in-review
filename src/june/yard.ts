@@ -396,14 +396,16 @@ function consist(c:C,a:JuneArt,f:Frame,t:number,tone:string){
   c.save();c.setTransform(1,0,0,1,0,0);c.drawImage(layer.canvas,0,0);c.restore()
 }
 function lights(c:C,f:Frame,t:number,dim:number){
-  const nose=noseAt(t);if(nose<2.5)return
+  const nose=noseAt(t)
   c.save();c.globalCompositeOperation='screen'
   // Carriage windows, then the headlamp and its light along the track.
   for(const back of coaches)for(let j=0;j<8;j++){
     const z=nose+back+3+j*1.95,d=depth(8.7,z);if(d<6)continue
-    const [u,v]=project(8.7,2.85,z);if(u<f.left-50||u>f.left+f.width+50)continue
+    const [u,v]=project(8.7,2.85,z);if(u<f.left-50||u>f.left+f.width+1500/d)continue
     c.globalAlpha=.3+.6*dim;spot(c,u,v,1500/d,2100/d,'#ffcf6a8c','#ffa01d00')
   }
+  // The coaches are still in the picture when the engine has passed the lens.
+  if(nose<2.5){c.restore();return}
   const shift=nose-near,[u,v]=carry(engine,2182,926,shift),m=depth(10.4,near)/depth(10.4,nose)
   c.globalAlpha=.55+.45*dim
   spot(c,u,v,240*m,240*m,'#fff3c6e8','#ffc55a5e','#ff9d2400')

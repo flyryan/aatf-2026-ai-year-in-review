@@ -237,7 +237,7 @@ export function factory(c:C,w:number,h:number,t:number,low:boolean,a:JuneArt){
   wheel(c,s.turn)
   cotton(c,s.turn)
   cloth(c,t,s)
-  hands(c,t,s,a)
+  hands(c,t,s,a,w/h)
   presser(c,t,s)
   // Neutral fluorescent light. The workroom stays subdued when the
   // recording indicator comes on.

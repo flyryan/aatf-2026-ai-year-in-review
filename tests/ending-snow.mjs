@@ -172,13 +172,15 @@ for(const n of ['closePath','ellipse','addPath','arc','rect'])Path.prototype[n]=
 for(const n of ['moveTo','lineTo','bezierCurveTo','quadraticCurveTo'])Path.prototype[n]=function(...a){this.points.push(a.slice(-2))}
 test('his head turns as in the film',async()=>{
   globalThis.Path2D??=Path
+  // The sheet his half-drawn eye is painted on.
+  globalThis.document??={createElement:()=>({getContext(){return new Proxy({canvas:this},{get:(o,k)=>o[k]??(()=>({addColorStop(){}}))})}})}
   const [{nod},{watch}]=await Promise.all([import('../src/ending/snow/live.ts'),import('../src/may/typingFace.ts')])
   const on=([a,b,c,d,e,f],[x,y])=>[a*x+c*y+e,b*x+d*y+f]
   for(let t=0;t<11;t+=.07){
     // The first turn after the scarf's clip is the head's.
     const seen=[];let m=[1,0,0,1,0,0]
     const pen=new Proxy({globalAlpha:1,canvas:{},
-      save(){},restore(){},
+      save(){},restore(){},getTransform:()=>({a:1,b:0,c:0,d:1,e:0,f:0}),
       translate(x,y){if(seen.length<3){m=[m[0],m[1],m[2],m[3],...on(m,[x,y])];seen.push(m)}},
       rotate(r){if(seen.length<3){const [a,b,c,d,e,f]=m,p=Math.cos(r),q=Math.sin(r);m=[a*p+c*q,b*p+d*q,c*p-a*q,d*p-b*q,e,f];seen.push(m)}}
     },{get:(o,k)=>k in o?o[k]:()=>String(k).startsWith('create')?{addColorStop(){}}:undefined})

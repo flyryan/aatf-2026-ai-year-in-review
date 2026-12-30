@@ -58,8 +58,8 @@ export function drawing(theater:HTMLElement,film:()=>Remote|undefined,clear:()=>
       })
       let got=await ask()
       for(let i=0;got==='new'&&i<8&&!gone();i++){await new Promise(go=>setTimeout(go,250));got=await ask()}
-      if(got==='new')got=undefined
-      if(got==='few')refuse('This picture is painted in one go. There is nothing to watch.')
+      if(got==='new'){if(!gone())f.message('This picture isn’t ready yet. Press again in a moment.')}
+      else if(got==='few')refuse('This picture is painted in one go. There is nothing to watch.')
       else if(got==='fails')refuse('This picture can’t be shown being drawn on this device.')
       else now=got
     }catch{failed++;if(!gone())f.message('That didn’t load. Press again to retry.')}

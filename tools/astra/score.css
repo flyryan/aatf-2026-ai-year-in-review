@@ -140,14 +140,15 @@ dialog b,dialog a{color:var(--day)}
   #signature{display:none}
   #info{font-size:.91em}
   .controls{display:grid;grid-template-columns:46px 46px auto 1fr auto;gap:.28em}
-  .length{display:block}
+  .length{display:block;margin:0 0 0 .03em;white-space:nowrap}
   fieldset{grid-row:2;grid-column:1/-1;margin-inline:0;justify-content:space-between}
   label{flex-grow:1}
+  #loop{gap:.4em;padding-inline:.25em}
   #loop span{display:inline;font-size:.9em}
   .clefs{display:none}
   #expand{bottom:1px;right:1px;background:none;text-shadow:0 1px 3px black}
 }
-@media(max-width:365px){
+@media(max-width:374px){
   #loop span,.length{display:none}
   #loop{grid-column:5}
   h1{max-width:10em}

@@ -55,8 +55,11 @@ function outer(t:number,phone:boolean){
 }
 
 // It came out over there, on the floor on our side of the rail.
-const arrow:Point[]=[[820,548],[806,470],[748,404],[662,384],[572,412],[500,484],[458,570],[446,606],[424,520],[446,606],[520,556]]
-  .map(([x,y]):Point=>[(x/1280-.5)*3.3,(.5-y/720)*1.856,.045])
+// One sweep of the hand down to the tip, and then the two short strokes of its head, with their corners.
+const inked=(points:number[][])=>points.map(([x,y]):Point=>[(x/1280-.5)*3.3,(.5-y/720)*1.856,.045])
+const bow=inked([[820,548],[806,470],[748,404],[662,384],[572,412],[500,484],[458,570],[446,606]])
+export const arrow:Point[]=[...new T.CatmullRomCurve3(bow.map(p=>new T.Vector3(...p)),false,'centripetal').getPoints(112).map((v):Point=>[v.x,v.y,v.z]),
+  ...inked([[424,520],[446,606],[520,556]])]
 // The night of December 19, on Astra's own clock: the note, the plan, the first version.
 // It changes once for each of them: a running clock would flicker beside words that have to be read.
 const hours=[[-9,137],[9.8,152],[14.1,169]]

@@ -13,4 +13,18 @@
     sound.play().catch(()=>{})
     sound.pause()
   }
+  // If the film's script doesn't arrive, or the browser is too old to read it, it never runs, and
+  // the page would wait for good. The browser says either just once, instead of running it, so a
+  // script that is only slow changes nothing here. The words are the player's own (player.ts).
+  const script=document.querySelector('script[type="module"]')
+  const lost=()=>{
+    button.querySelector('.invitation').textContent='Reload film'
+    button.disabled=false
+    button.onclick=()=>location.reload()
+    document.getElementById('status').textContent='The film couldn’t load. Try reloading the page.'
+  }
+  const unread=e=>{if(e.filename===script.src&&e.error instanceof SyntaxError)lost()}
+  script.onerror=lost
+  script.onload=()=>window.removeEventListener('error',unread)
+  window.addEventListener('error',unread)
 })()

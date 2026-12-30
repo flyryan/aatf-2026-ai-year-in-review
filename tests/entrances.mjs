@@ -14,13 +14,17 @@ const {hearings,handStamp,press}=await import('../src/september/records.ts')
 const {voice}=await import('../src/november/workshop/voice.ts')
 const {pledge}=await import('../src/november/workshop/pledge.ts')
 const {filing}=await import('../src/october/filing.ts')
+const {gantry}=await import('../src/july/express.ts')
+const {carriageWindow}=await import('../src/july/passenger.ts')
 const picture={complete:true,naturalWidth:2060,naturalHeight:1159,width:2060,height:1159}
 const art=new Proxy({},{get:()=>picture})
 function pen(seen,width,height){
   const stack=[],gradient={addColorStop(){}}
   let m=[1,0,0,1,0,0]
   const times=([a,b,c,d,e,f],[g,h,i,j,k,l])=>[a*g+c*h,b*g+d*h,a*i+c*j,b*i+d*j,a*k+c*l+e,b*k+d*l+f]
+  const area=(x,y,w,h)=>{seen.push({corners:[[x,y],[x+w,y],[x+w,y+h],[x,y+h]].map(([x,y])=>[m[0]*x+m[2]*y+m[4],m[1]*x+m[3]*y+m[5]])})}
   const known={
+    fillRect:area,drawImage(_,...at){if(at.length>=4)area(...at.slice(-4))},
     save(){stack.push([m,own.globalAlpha])},restore(){[m,own.globalAlpha]=stack.pop()},
     translate(x,y){m=times(m,[1,0,0,1,x,y])},scale(x,y){m=times(m,[x,0,0,y,0,0])},
     rotate(a){m=times(m,[Math.cos(a),Math.sin(a),-Math.sin(a),Math.cos(a),0,0])},
@@ -109,4 +113,35 @@ test('the light that goes into the monitor takes its trail in before it fills th
 
 test('the Paris page has its title from the start',()=>{
   for(const t of [30.3,30.6,30.9,33,35.7])assert.equal(said(drawn(pledge,1280,720,t),'Paris Call')[0].alpha,1,'title at '+t)
+})
+
+// How much of the picture a rectangle covers, whichever way it leans: 0 to 1.
+function covered(corners,w,h){
+  let shape=corners
+  for(const [k,edge,side] of [[0,0,1],[0,w,-1],[1,0,1],[1,h,-1]])shape=shape.flatMap((p,i)=>{
+    const q=shape[(i+1)%shape.length],a=(p[k]-edge)*side,b=(q[k]-edge)*side,cut=()=>[0,1].map(n=>p[n]+(q[n]-p[n])*a/(a-b))
+    return a>=0?b>=0?[p]:[p,cut()]:b>0?[cut()]:[]
+  })
+  return Math.abs(shape.reduce((sum,[x,y],i)=>{const [u,v]=shape[(i+1)%shape.length];return sum+x*v-u*y},0))/2/w/h
+}
+const upright=[...shapes,[768,1024],[390,844],[344,912],[2560,1080]]
+test('the leaning braces of July pass the lens from edge to edge, and none is suddenly there',()=>{
+  for(const [w,h] of upright){
+    const seen=t=>drawn((c,w,h,t)=>gantry(c,w,h,t),w,h,t).reduce((sum,s)=>sum+covered(s.corners,w,h),0)
+    let last=seen(4.5)
+    assert.equal(last,0)
+    for(let t=4.5;t<8.5;t+=1/600){const now=seen(t);assert.ok(Math.abs(now-last)<.004,w+'x'+h+' at '+t+': '+(now-last));last=now}
+    assert.ok(seen(6.82)>.1);assert.equal(last,0)
+  }
+})
+test('the train window comes in from beyond the edge, its sill as well, and stands as before',()=>{
+  const at=(w,h,arrive)=>drawn((c,w,h)=>carriageWindow(c,w,h,80,false,picture,arrive),w,h,0).filter(s=>s.corners)
+  for(const [w,h] of upright){
+    assert.ok(at(w,h,.0001).every(s=>covered(s.corners,w,h)<1e-4),'in the picture '+w+'x'+h)
+    // The frame begins at the right edge when a seventh of the way is done. By then the sill is joined to it.
+    const size=Math.min(w*(w/h<1.12?.796:.401),h*.716),end=at(w,h,1)[0].corners[0]
+    for(const arrive of [.146,.2,.6]){
+      const [x,y]=at(w,h,arrive)[0].corners[0];assert.ok(Math.abs(x-end[0]-(1-arrive)*size)<.01&&Math.abs(y-end[1])<.01,'at '+arrive)
+    }
+  }
 })

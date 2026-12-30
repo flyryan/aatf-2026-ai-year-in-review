@@ -172,7 +172,7 @@ test('a held key sends one question, and another only when Chrome would look aft
 test('on a link into the film, Play asks again for one that has fallen silent',async t=>{
   const {asked,document:its}=browser(url=>url==='bold.otf'&&'silent'),sent=line(t)
   Object.assign(globalThis,{CSSFontFaceRule:Rule,HTMLImageElement:class{}});t.after(()=>{delete globalThis.CSSFontFaceRule;delete globalThis.HTMLImageElement})
-  const view=page(t,{document:{baseURI:its.baseURI,styleSheets:its.styleSheets,fonts:its.fonts,querySelector:key=>key.includes('film-audio')?{content:'./audio/score.m4a'}:key.startsWith('.')?document.getElementById(key):null}})
+  const view=page(t,{document:{baseURI:its.baseURI,styleSheets:its.styleSheets,fonts:its.fonts,querySelector:key=>key.includes('film-audio')?{content:'./audio/score.m4a'}:key.startsWith('script')?{}:key.startsWith('.')?document.getElementById(key):null}})
   // The hosted page's few lines, which hear the first press before the player is there.
   const button=document.getElementById('start');button.querySelector=()=>({firstChild:{}})
   document.getElementById('soundtrack').play=async()=>{};document.getElementById('soundtrack').pause=()=>{}

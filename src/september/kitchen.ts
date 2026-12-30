@@ -77,8 +77,9 @@ function shell(c:C,a:Point,b:Point,thick:number,fore=false){
   c.restore()
 }
 
-function milk(c:C,p:Move){
-  if(p.fall===1)return
+export function milk(c:C,p:Move){
+  // Behind the front of the bin nothing of it is seen, and it falls lower than the floor.
+  if(p.carton[1]>bin[1]+34)return
   c.save();c.translate(...p.carton);c.rotate(p.angle)
   paint(c,'M-11-12L4-13L11-10V18L-3 19L-11 16Z',tint(c,-12,0,12,0,'#d09963','#f7d698','#fffcde'),.84,ink)
   paint(c,'M-11-11L-4-9V19L-11 16Z','#a66c47',.6,ink)
