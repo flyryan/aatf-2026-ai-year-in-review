@@ -155,7 +155,7 @@ export class World{
     shared.hush.value.y=1-.62*smooth(cue.clear,cue.days[0],t)
     this.arrange(this.kit.renderer.domElement.width/this.kit.renderer.domElement.height)
     shared.riverAt.value.set(this.half,-20,phone?13:19,phone?3.8:2.7)
-    this.threads!.set(t);this.town!.set(t);this.towers!.set(t);this.runner!.set(t)
+    this.threads!.set(t);this.town!.set(t);this.windows!.set(t);this.towers!.set(t);this.runner!.set(t)
     // Out through all the streets, and back to the square, its end first.
     const m=this.marks,i=Math.max(1,m.findIndex(([at])=>at>t)),[a,b]=t>=m[m.length-1][0]?[m[m.length-1],m[m.length-1]]:[m[i-1],m[i]]
     let to=t<=m[0][0]?0:a===b?a[1]:a[1]+(b[1]-a[1])*sat((t-a[0])/(b[0]-a[0]))

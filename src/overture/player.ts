@@ -887,6 +887,7 @@ export function player(options:Options){
   }
   start().catch(err=>{
     console.error(err)
+    document.body.classList.add('lost')
     document.querySelector('.invitation')!.textContent='Reload film'
     button('start').disabled=false
     button('start').onclick=()=>location.reload()
