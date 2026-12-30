@@ -3,8 +3,11 @@ import test from 'node:test'
 import {cues,speed,way,clacks,lamps,slowdown,ride} from '../src/december/slowdown.ts'
 import {cues as sights,places,light} from '../src/december/lineside.ts'
 import {cues as theft,places as spots,ahead} from '../src/december/vitrine.ts'
+import {at,end} from '../src/december/timing.ts'
 import words from '../art/december/captions.json' with {type:'json'}
-const near=(a,b,by=1e-6)=>Math.abs(a-b)<=by,{held,joins,extra}=cues,bar=1.6,nearest=1.4
+const near=(a,b,by=1e-6)=>Math.abs(a-b)<=by,{held,joins,extra,insert}=cues,bar=1.6,nearest=1.4
+// The page and the strait were let into the ride at `insert.at`. What came there before comes `runs` later.
+const shown=t=>t<insert.at?t:+(t+insert.runs).toFixed(6)
 
 // A stage that writes down whatever leaves something on the picture: what is painted, with
 // which ink, how strongly, and where the camera stands then.
@@ -61,7 +64,24 @@ test('from the end of the braking on it goes at one speed, for whole bars',()=>{
 })
 // And so are those after the cut, which the monitor of the ending shows.
 test('the last picture is the one December 23 ended with',()=>{
-  for(const size of [[1920,1080],[1080,1920],[390,844]])for(const t of [joins,33,held+extra,34.4,35.99])same(record(t,size),record(+(t-extra).toFixed(6),size,ride),1e-6,size+' at '+t)
+  for(const size of [[1920,1080],[1080,1920],[390,844]])for(const t of [54.8,55,56,56.8,58.39])same(record(t,size),record(+(t-extra-insert.runs).toFixed(6),size,ride),1e-6,size+' at '+t)
+})
+test('the insert is fourteen whole bars, where the ride already shows its last pictures',()=>{
+  assert.deepEqual(insert,{at:32.4,runs:22.4});assert.ok(near(insert.runs/bar,14,1e-9))
+  assert.equal(insert.at,joins);assert.ok(near(end-at.slowdown,held+extra+insert.runs))
+})
+// The train is still there under the page that blows against the window, and again under the end of the strait.
+test('the cab lies under the page before the strait, and under the strait before the last picture',()=>{
+  for(const size of [[1920,1080],[1080,1920],[390,844]])for(const [t,back] of [[32.4,extra],[32.9,extra],[33.3,extra],[53.2,extra+insert.runs],[53.9,extra+insert.runs],[54.7,extra+insert.runs]]){
+    const cab=record(+(t-back).toFixed(6),size,ride);same(record(t,size).slice(0,cab.length),cab,1e-6,size+' at '+t)
+  }
+})
+// How much is drawn at these seconds, and the sum of all its numbers, before anything was let in.
+test('the ride before it is the one it was',()=>{
+  for(const [t,much,sum] of [[1,34420,-1501936],[6,30338,-3051536],[12.5,26433,-3579846],[20,27758,-2575540],[28,27643,-2405976],[31.9,27635,-3086042]]){
+    const log=record(t),all=log.reduce((n,v)=>typeof v==='number'?n+v:n,0)
+    assert.equal(log.length,much,'as much is drawn at '+t);assert.ok(near(all,sum,1),'at '+t+': '+all)
+  }
 })
 test('nothing jumps where the new bars begin and end',()=>{
   const e=.0003
@@ -92,7 +112,7 @@ test('a street lamp stands before whatever is further away, and behind whatever 
   const cut=l=>{const o=[];for(const v of l){if(/^(fill|stroke|drawImage|fillRect|fillText)$/.test(v))o.push([]);o.at(-1).push(v)}return o}
   const seen={},gate=way(12)+80
   for(const size of [[1920,1080],[1080,1920],[390,844],[970,1322]])for(let t=held-.6;t<held+extra+2.4;t+=.1){
-    const list=cut(record(t,size)),s=way(t),at=ink=>list.flatMap((r,i)=>r[9]===ink?[i]:[])
+    const list=cut(record(shown(t),size)),s=way(t),at=ink=>list.flatMap((r,i)=>r[9]===ink?[i]:[])
     // Every lamp, from the far end to us, and how large it is drawn.
     const posts=at('#fffbe6').flatMap(i=>{const r=list[i],k=r.indexOf('ellipse');return k>0?[[i,r[k+3]*Math.hypot(r[3],r[4])]]:[]})
     const first=Math.min(...lampsFrom(s)),f=posts.at(-1)[1]*first
@@ -121,8 +141,8 @@ test('a street lamp stands before whatever is further away, and behind whatever 
 })
 test('each headline stays long enough',()=>{
   const list=[];let c=words.slowdown,from=0
-  while(c){const end=c.follow?.at??held+extra;list.push([c,end-from]);from=end;c=c.follow}
-  assert.equal(list.length,5)
+  while(c){const to=c.follow?.at??end-at.slowdown;list.push([c,to-from]);from=to;c=c.follow}
+  assert.equal(list.length,8)
   // The first two are older than this.
   for(const [card,long] of list.slice(2)){const n=card.lines.join(' ').replace(/[*+]/g,'').split(/\s+/).length;assert.ok(long+1e-9>=1.5+n/2.5,card.lines[0]+' '+long)}
 })
