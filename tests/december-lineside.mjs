@@ -3,7 +3,7 @@ import test from 'node:test'
 import {cues,speed,way,clacks,lamps,slowdown,ride} from '../src/december/slowdown.ts'
 import {cues as sights,places,light} from '../src/december/lineside.ts'
 import {cues as theft,places as spots,ahead} from '../src/december/vitrine.ts'
-import {cues as story,numbers,primes,checks,lanterns,lightsAt,lands} from '../src/december/strait.ts'
+import {cues as story,numbers,primes,checks,lanterns,lightsAt,lands,clear} from '../src/december/strait.ts'
 import {at,end} from '../src/december/timing.ts'
 import words from '../art/december/captions.json' with {type:'json'}
 const near=(a,b,by=1e-6)=>Math.abs(a-b)<=by,{held,joins,extra,insert}=cues,bar=1.6,nearest=1.4
@@ -168,4 +168,9 @@ test('six lanterns stay lit, two go out, and everything keeps the beat',()=>{
   for(const t of [...lightsAt,story.lanterns])assert.ok(near(t/.4,Math.round(t/.4),1e-6),'at '+t)
   assert.ok(lands(0)>story.code[0]&&near(lands(41),story.code[1]))
   assert.ok(story.flies<insert.at&&story.back<insert.at+insert.runs)
+})
+test('all eight lanterns can be counted, whatever the shape of the screen',()=>{
+  for(const [w,h] of [[1920,1080],[1911,1335],[1024,768],[2732,2048],[2560,1080],[3440,1440],[844,390],[1180,820],[600,600],[1080,1920],[390,844],[430,932],[768,1024],[970,1322]]){
+    const free=clear(w,h);assert.equal(free.length,checks.all);assert.ok(Math.min(...free)>.2,w+'x'+h+' '+free.map(v=>v.toFixed(2)))
+  }
 })

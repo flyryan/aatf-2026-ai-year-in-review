@@ -113,7 +113,7 @@ export function place(w:number,h:number){
   const y=Math.min(0,h*.9-.828*H),shore=y+.503*H,quay=h*.905,m=Math.min(w,1.6*h),end=6.5
   const eye=quay+(shore-quay)/(1-1/end)
   // The bridge starts at our right and leads to the middle of the town, so that we see it from the side.
-  const near=w*(up?.7:.806),far=w*(up?.47:.605),off=(near-far)/(1-1/end)
+  const near=w*(up?.7275:.8335),far=w*(up?.4475:.5825),off=(near-far)/(1-1/end)
   return {up,cx,x:cx-W/2,y,W,H,shore,quay,eye,end,vx:near-off,off,half:up?.12*w:Math.min(.074*w,.12*h),high:up?.4*h:.6*h,m,w}
 }
 type Place=ReturnType<typeof place>
@@ -154,7 +154,7 @@ function posts(p:Place){
   const u=p.H*.0135,v=p.H*.0062
   // Nine stand at the left of the bridge and three at its right.
   const row=(i:number,[a,b,c,d]:readonly number[])=>p.w*(i<9?mix(a,b,i/8):mix(c,d,(i-9)/2))
-  const front=p.up?[.045,.525,.865,.965]:[.4,.708,.9,.975],back=p.up?[.13,.415,.525,.62]:[.465,.576,.632,.68]
+  const front=p.up?[.045,.525,.88,.968]:[.4,.725,.925,.982],back=p.up?[.13,.4,.525,.62]:[.45,.56,.632,.68]
   return lamps.map((l,i)=>{
     const x=row(i,front),X=row(i,back)
     return {...l,near:[x,p.quay+p.H*.012] as Point,tip:[x,p.quay-p.H*.03-u*(l.n+2)] as Point,
@@ -198,7 +198,7 @@ function flakes(c:C,w:number,h:number,t:number,much:number){
 }
 
 // The deck runs from the quay (z = 1) to the far shore, everything in it at 1/z.
-const stands=[1.2,2.2,3.6,5.5]
+const stands=[1.15,1.8,2.9,4.9]
 function deck(c:C,p:Place,t:number){
   const dz=(p.end-1)/planks
   for(let i=planks-1;i>=0;i--){
@@ -274,11 +274,40 @@ const burns=(n:number,t:number)=>{
   // One try, and it goes out.
   return .55*ease(0,.07,s)*(1-ease(.1,.34,s))
 }
+// Where on its beam each lantern hangs: no post and no lantern of a nearer tower may stand in front
+// of it, because all eight are there to be counted. Nearest tower first, left and right.
+const size=(p:Place,z:number)=>p.m*.015/z**.72
+let hung:{of:string,at:[number,number][]}|undefined
+export function hangs(p:Place){
+  const of=[p.w,p.half,p.high,p.m].join()
+  if(hung?.of===of)return hung.at
+  const before:[number,number][]=[],at=stands.map((z):[number,number]=>{
+    const r=size(p,z),wide=p.m*.0085/z,own=[-1,1].map((s):[number,number]=>{const x=across(p,z,s*1.07);return [x-wide,x+wide]}),all=[...before,...own]
+    const free=Array.from({length:99},(_,i)=>{const x=across(p,z,(i-49)/46);return [x,Math.min(...all.map(([a,b])=>Math.max(a-x,x-b)))/r-1,(i-49)/46]})
+    let best=-Infinity,pair:[number,number]=[own[0][1]+1.6*r,own[1][0]-1.6*r]
+    for(const [a,left,i] of free)for(const [b,right,k] of free){
+      if(b-a<2.4*r)continue
+      const v=100*Math.min(left,right,.3)-Math.abs(i+.75)-Math.abs(k-.75)
+      if(v>best){best=v;pair=[a,b]}
+    }
+    before.push(...own,...pair.map((x):[number,number]=>[x-r,x+r]))
+    return pair
+  })
+  hung={of,at};return at
+}
+// How much of each lantern's half width is free beside it, for the tests.
+export const clear=(w:number,h:number)=>{
+  const p=place(w,h),at=hangs(p)
+  return stands.flatMap((z,i)=>at[i].map(x=>{
+    const r=size(p,z),before=stands.slice(0,i+1).flatMap((n,k)=>[...[-1,1].map(s=>[across(p,n,s*1.07),p.m*.0085/n]),...k<i?at[k].map(X=>[X,size(p,n)]):[]])
+    return Math.min(...before.map(([X,half])=>Math.abs(X-x)-half-r))/r
+  }))
+}
 export const lanterns=(t:number)=>Array.from({length:checks.all},(_,n)=>burns(n,t))
 function lantern(c:C,p:Place,n:number,t:number){
   const i=3-(n>>1),z=stands[i],side=n%2?1:-1,up=risen(i,t)
   if(up<1)return
-  const on=burns(n,t),y=down(p,z),r=p.m*.015/z**.72,x=across(p,z,side*1.07)-side*(r*1.6+p.m*.009/z),Y=y-p.high/z*.8+p.m*.0108/z+r*1.9
+  const on=burns(n,t),y=down(p,z),r=size(p,z),x=hangs(p)[i][n%2],Y=y-p.high/z*.8+p.m*.0108/z+r*1.9
   const show=ease(cues.towers[i]+.9,cues.towers[i]+1.2,t)
   dissolve(c,show,()=>{
     if(on>0){
@@ -295,13 +324,16 @@ function lantern(c:C,p:Place,n:number,t:number){
     rect(c,x-r*.95,Y+r*.95,r*1.9,r*.3,r*.1,'#2c4270',Math.max(.7,r*.12),'#070c1c')
   })
 }
-// Somebody goes out on it with a light of their own and looks at the boards.
+// Somebody goes out on it with a light of their own and looks at the boards, on the side where
+// no post hides them.
+function walked(t:number){
+  const [a,b]=cues.walks,u=sat((t-a+.35)/(b-a+.35))
+  return {u,z:u>0?grow(.52,1.5,1-(1-u)**1.5):0}
+}
 function checker(c:C,s:Set,p:Place,t:number){
-  const [a,b]=cues.walks
-  if(t<a-.35)return
-  const u=sat((t-a+.35)/(b-a+.35)),z=grow(.52,2.05,1-(1-u)**1.5),walks=1-ease(.86,1,u)
+  const {u,z}=walked(t),walks=1-ease(.86,1,u)
   const im=source(s.a['strait-checker']),high=p.high*.4/z,wide=high*im.width/im.height,step=t*7.4
-  const x=across(p,z,.1)+wide*.035*Math.sin(step)*walks,y=down(p,z)-high*.012*Math.abs(Math.sin(step))*walks
+  const x=across(p,z,.5)+wide*.035*Math.sin(step)*walks,y=down(p,z)-high*.012*Math.abs(Math.sin(step))*walks
   const hx=x+wide*.47,hy=y-high*.6,drop=high*mix(.13,.4,ease(.8,1,u)),swing=.12*Math.sin(step+.6)*walks+.03*Math.sin(t*2.3),r=high*.033
   const lx=hx+drop*Math.sin(swing),ly=hy+drop*Math.cos(swing)
   c.save();c.globalCompositeOperation='lighter';glow(c,lx,y,high*.7,high*.15,'#ffc46ab8','#ff9a3a30','#00000000');c.restore()
@@ -347,6 +379,7 @@ function night(c:C,s:Set,t:number,p:Place){
     const x=((rand(i*7+2)*1.1+.01*Math.sin(t+i))%1.1-.1)*w,Y=y*p.quay,wide=high*long(n)/row.high
     dissolve(c,falls*mix(.2,.62,deep)*(1-ease(.78,.98,y)),()=>c.drawImage(script(),0,n*row.high,long(n),row.high,x,Y,wide,high))
   }
+  const walks=walked(t).z
   if(t>cues.code[0]-.5){
     for(let n=0;n<8;n++){const i=3-(n>>1),z=stands[i],b=burns(n,t);if(b>0)glitter(c,across(p,z,n%2?1.2:-1.2),down(p,z)+p.H*.06/z,p.H*.2/z,p.H*.008/z**.8,'#ffbe62',.6*Math.min(1,b),t)}
     deck(c,p,t)
@@ -354,8 +387,9 @@ function night(c:C,s:Set,t:number,p:Place){
     for(let i=3;i>=0;i--){
       tower(c,p,i,t)
       lantern(c,p,2*(3-i),t);lantern(c,p,2*(3-i)+1,t)
-      if(i===1)checker(c,s,p,t)
+      if(i===1&&walks>=stands[0])checker(c,s,p,t)
     }
+    if(walks>=1&&walks<stands[0])checker(c,s,p,t)
   }
   all.forEach((l,i)=>{
     const b=Math.min(1,on(i))
@@ -365,6 +399,8 @@ function night(c:C,s:Set,t:number,p:Place){
     const size=p.m*(p.up?.026:.0135),y=p.quay+p.H*.012+size*1.25
     dissolve(c,ease(cues.sinks[1],37.9,t),()=>text(c,String(l.n).replace('-','−'),l.near[0],y,size,b>.5?'#ffe3a6':'#8b9cc4','700 Jet','center'))
   })
+  // Before the quay's edge the person is nearer to us than the lamps.
+  if(walks>0&&walks<1)checker(c,s,p,t)
   c.restore()
   dissolve(c,there,()=>flakes(c,w,h,t,ease(cues.snows-.9,cues.snows+.6,t)))
   // For a moment there is hardly more than snow.
