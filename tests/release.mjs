@@ -31,7 +31,10 @@ test('Only the production workflow on the owner’s main branch can publish',asy
   for(const change of [
     {ref:'refs/heads/dev'},{event_name:'pull_request'},{repository_id:'1'},{repository_owner_id:'1'},
     {workflow_ref:'another.yml'},{job_workflow_ref:'a/reusable/workflow'},{workflow_sha:'b'.repeat(40)},
-    {repository:'a/fork'},{runner_environment:'self-hosted'}
+    {repository:'a/fork'},{runner_environment:'self-hosted'},
+    // The public copy has the same workflow and the same owner.
+    {repository:'flyryan/aatf-2026-ai-year-in-review'},
+    {repository:'flyryan/aatf-2026-ai-year-in-review',repository_id:'1',workflow_ref:'flyryan/aatf-2026-ai-year-in-review/.github/workflows/film.yml@refs/heads/main'}
   ])assert.equal(await identity(await token(change),publicKey),null)
   await assert.rejects(identity(await token({aud:'another site'}),publicKey))
   await assert.rejects(identity(await token({iss:'another issuer'}),publicKey))

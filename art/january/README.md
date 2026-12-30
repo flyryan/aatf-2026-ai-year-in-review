@@ -1,6 +1,6 @@
 # AATF’s 2026 AI Year in Review · January
 
-Open the [offline player](../../AATF-2026-January.html). **Play January** runs the 40-second chapter. **From the beginning** includes the approved 52-second opening. Sources pauses the film and opens the report for the current shot. Each date jumps back to the start of its scene.
+Run `npm run january` from the project root to build the offline player, `AATF-2026-January.html`. It isn’t kept in Git. **Play January** runs the 40-second chapter. **From the beginning** includes the approved 52-second opening. Sources pauses the film and opens the report for the current shot. Each date jumps back to the start of its scene.
 
 The four composition studies and six painting elements came from Nano Banana 3 through OpenRouter. The [receipts](usage.json) record the model, original dimensions, hash and cost. Briefs are in `art/briefs/january-*.json`. The film uses the opening’s Skunky rig, fonts and brand marks. It draws the scene text, paper planes, smoke, windmill and rover in the browser.
 

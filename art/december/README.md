@@ -4,11 +4,13 @@ The cut through December 29 runs **6:09.6**. [Each shot](cues.json) starts on a 
 
 ## Claude’s film
 
-Claude Opus 5.6 made *Fourteen Lines* in the gap between its own introduction and Anthropic’s pretraining restrictions. It runs 35 bars, 56 seconds, after one bar in which the page can be read. The shot goes from **3:40.8** to **4:38.4**. Its picture is in [src/opus](../../src/opus), its data in [art/opus](../opus) and its tools in [tools/opus](../../tools/opus). See [the original brief](claude-brief.md) for the assignment and [the December editor’s handoff](../../docs/december-handoff.md) for the scene map and checks.
+Claude Opus 5.6 made *Fourteen Lines* in the gap between its own introduction and Anthropic’s pretraining restrictions. It runs 35 bars, 56 seconds, after one bar in which the page can be read. The shot goes from **3:40.8** to **4:38.4**. Its picture is in [src/opus](../../src/opus), its data in [art/opus](../opus) and its tools in [tools/opus](../../tools/opus). See [the original brief](claude-brief.md) for the assignment. [guide.json](guide.json) describes every shot of the chapter and [cues.json](cues.json) says when it starts.
 
 The photo of the agents’ wedding folds into an airplane as Claude 5.6 is introduced. The plane flies clear of its headline and the film starts on a cut. At the other end the station folds up around the film’s paper train out of its own painting, and a painted cover stretches back over the engine while it moves. The film plays on over the cut for 0.62 seconds, until the two pictures are the same, and clears in the last 0.2. [berth.ts](../../src/opus/berth.ts) holds the shared geometry, [arrival.ts](../../src/opus/arrival.ts) the folding and [platform.ts](../../src/december/platform.ts) what the film borrows from the station. [guest.ts](../../src/december/guest.ts) builds the film six seconds ahead, once its art and typefaces have loaded, and frees its graphics memory a second after it ends. The film keeps its own clock, with zero on the poem’s first beat and the bar before it from -1.6. The chapter draws no headline or shade over it.
 
 Its descriptions come from [cues.ts](../../src/opus/cues.ts), its sound captions from [sounds.ts](../../src/opus/sounds.ts). Sources lists the writers in `art/opus/lines.json`. A note in `art/opus/making.txt` appears above them, with a blank line between paragraphs. A recording credit in `art/opus/credit.txt` appears below them, and goes into the soundtrack and the prints. Run `node tools/january-reader.mjs --december` after changing any of the three.
+
+If the film’s length ever changes, keep it a whole number of bars. Then update the later starts in [cues.json](cues.json), the outline and the exact lengths asserted in [guest.py](../../tools/december-audio/guest.py) and the tests. `tests/december.mjs`, `tests/december-stock.mjs` and `tests/december-guest.mjs` cover a frame either side of both cuts, and `tests/opus-berth.mjs` says whether the film and the station still meet.
 
 Two tools draw it without playing the chapter. Times are seconds in the film, or beats with `--beats`.
 
@@ -38,7 +40,7 @@ The chapter alone starts at 26:12 on the full film’s clock, including the 32-s
 
 ## Rebuilding the sound
 
-First print [Astra’s stereo master](../astra/README.md) and the November mix. The December mixer reads `working/december/astra/audio/Concert.wav`, `working/november/review.wav` and `working/november/audio/December-Pickup.wav`. It shares the players and hall from Astra. The [recording list](foley/README.md) covers the additional effects.
+First print [Astra’s stereo master](../astra/README.md) and the November mix. The December mixer reads `working/december/astra/audio/Concert.wav`, `working/november/review.wav` and `working/november/audio/December-Pickup.wav`. It shares the players and hall from Astra. It needs FFmpeg 9.0, because the web soundtrack keeps November’s AAC packets and 9.1 encodes differently. [mix.py](../../tools/december-audio/mix.py) stops with any other version. The [recording list](foley/README.md) covers the additional effects.
 
 ```sh
 uv run --python 3.10 tools/december-audio/score.py

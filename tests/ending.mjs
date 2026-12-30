@@ -63,7 +63,7 @@ test('the released film takes one small file of the ending, which fetches the re
     for(const e of readdirSync(new URL(dir,root),{withFileTypes:true}))e.isDirectory()?dir+e.name!=='src/ending'&&files(dir+e.name+'/',out):/\.(ts|css)$/.test(e.name)&&out.push(dir+e.name)
     return out
   }
-  const pages=readdirSync(root).filter(f=>f.endsWith('.html')&&f!=='ending.html'),code=files('src/')
+  const pages=readdirSync(root).filter(f=>f.endsWith('.html')&&f!=='ending.html'&&!f.startsWith('AATF-')),code=files('src/')
   assert.ok(pages.length&&code.length>100)
   for(const f of pages)assert.doesNotMatch(read(f),/src\/ending|public\/ending/,f)
   const taken=(f,where)=>[...read(f).matchAll(/^(?:import|export)(?! type)(?:[^'"=]*\bfrom)?\s*['"]([^'"]+)['"]/gm)].map(m=>m[1]).filter(p=>where.test(p))

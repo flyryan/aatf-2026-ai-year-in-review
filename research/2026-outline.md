@@ -4,7 +4,7 @@ Working outline · January 1 through December 29, 2026
 
 Last December, AATF closed with four words. “2026 will be faster.” In September, a team of Claude agents took eleven days to write a computer-checkable proof of Fermat’s Last Theorem. In November, another team did it in thirty hours. [Sep 4 · Anthropic](https://www.anthropic.com/research/formalizing-fermats-last-theorem) · [Nov 9 · Anthropic](https://www.anthropic.com/claude-fable-and-mythos-5-2)
 
-The film follows 180 stories across twelve months. The reading edition has 228 stories and 243 source-linked entries in the main text. Another 212 appear in the monthly reading lists. December remains open.
+The film follows 180 stories across twelve months. The reading edition has 228 stories and 243 source-linked entries in the main text. Another 212 appear in the monthly reading lists. The file ends on December 29.
 
 [Open the local reader](../AATF-2026-Editorial-Outline.html) · [Production plan](production-plan.md) · [Timed captions](2026-screen-script.md) · [Evidence and forecasts](2026-comparisons.md) · [Complete catalog](2026-catalog.csv)
 

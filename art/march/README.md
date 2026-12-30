@@ -1,8 +1,8 @@
 # AATF’s 2026 AI Year in Review · March
 
-[Watch the public cut](https://2026.aatf.ai/) or [start at March](https://2026.aatf.ai/#t=131). The [release record](../../working/qa/hosted/release.md) includes the live checks.
+[Watch the public cut](https://2026.aatf.ai/) or [start at March](https://2026.aatf.ai/#t=163). The times below leave out the 32-second look back at 2025 that the public film starts with.
 
-Open the [standalone player](../../AATF-2026-March.html) and select **Play March** for 38 seconds. **Play from the beginning** includes the opening, January and February for 2 minutes 49 seconds. **Sources** pauses on the current story. The March section includes the four scenes and 28 other reports. Select the time above any of the four headlines to play that scene.
+Run `npm run march` from the project root to build the offline player, `AATF-2026-March.html`. It isn’t kept in Git. **Play March** runs 38 seconds. **Play from the beginning** includes the opening, January and February for 2 minutes 49 seconds. **Sources** pauses on the current story. The March section includes the four scenes and 28 other reports. Select the time above any of the four headlines to play that scene.
 
 | Film time | March time | What happens |
 | --- | --- | --- |
@@ -11,7 +11,6 @@ Open the [standalone player](../../AATF-2026-March.html) and select **Play March
 | 2:29–2:38 | 0:18–0:27 | The cup stays beside Skunky. He asks Claude to open his windmill photo. The camera follows the request from his phone into the next room, where the cursor opens the file on his Mac. |
 | 2:38–2:49 | 0:27–0:38 | The coast in the photo turns over in tiles. January’s windmill lands on the island. One tap releases the marble onto the first wheel. The bridge stays closed and the sails stay still. |
 
-The [comparison](../../working/qa/march/anatomy/before-after.jpg) pairs the earlier and revised frames at the same timestamps.
 
 The night desk, kitchen and Dispatch room use square paintings with space below the desk. The camera can reveal the front edge and cabinetry on a taller display without bending the grain or changing the relative size of the props. The window and computer still align with the original sky and screen animation.
 
@@ -32,7 +31,7 @@ Ring both bells to open the bridge. Cross it to start the sails. The [shortest r
 
 [OpenRouter receipts](usage.json) cover seven visual studies and nine production elements from Nano Banana 3. The [night](night.webp), [tea](tea.webp), [phone](dispatch.webp), [alternate framing](pocket.webp) and [tabletop](harbor.webp) studies established the shots. The first [handset](handset.webp) and the [pointing pose](arms-phone.webp) stay here for reference. The film keeps the original AATF and TrendAI marks. Skunky has no teeth or headset.
 
-In the night scene, Skunky rests his chin on [folded forearms](../../public/march/arms-rest.webp). His shoulders rise slightly while both elbows stay on the desk. In the Dispatch scene, one paw cradles [the phone](../../public/march/cradle.webp). The other follows a two-joint reach. At [2:31.45](https://2026.aatf.ai/#t=151.45), his fingertip presses the Send button. The phone and grip are 32% smaller in the [new framing](../../working/qa/march/proportions/before-after.jpg), which brings the fingers on both paws to the same scale. Skunky’s head, eyes and tail follow the action in both shots.
+In the night scene, Skunky rests his chin on [folded forearms](../../public/march/arms-rest.webp). His shoulders rise slightly while both elbows stay on the desk. In the Dispatch scene, one paw cradles [the phone](../../public/march/cradle.webp). The other follows a two-joint reach. At [2:31.45](https://2026.aatf.ai/#t=183.45), his fingertip presses the Send button. The phone and grip are 32% smaller in the new framing, which brings the fingers on both paws to the same scale. Skunky’s head, eyes and tail follow the action in both shots.
 
 The photo and the game share January’s windmill and limewash. March shows it head-on with the axle, windows and doorway in line. The tower stays upright as the photo turns into the game. The [score notes](music.md) include cue times and the handoff to April.
 
@@ -52,7 +51,7 @@ Run `node tools/march-art.mjs` only to reprocess the local image masters. Run `u
 
 ## Video
 
-The [38-second video](../../AATF-2026-March-Only.mp4) and [portrait version](../../AATF-2026-March-Only-Portrait.mp4) run at 1080p and 30 fps. The [transition](../../AATF-2026-March-Bridge.mp4) and [portrait transition](../../AATF-2026-March-Bridge-Portrait.mp4) run at 720p and 60 fps. The [combined film](../../AATF-2026-March.mp4) and [portrait film](../../AATF-2026-March-Portrait.mp4) include the earlier chapters.
+No video is kept. These commands make the 38-second chapter at 1080p and 30 fps, the transition at 720p and 60 fps, and the film from the opening through March. The last one joins the chapter to the film through February, so render that first with `--february`.
 
 ```sh
 uv run --offline --with playwright python tools/overture-render.py --march --chapter --threads 3

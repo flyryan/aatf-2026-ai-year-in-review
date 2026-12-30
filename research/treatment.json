@@ -95,7 +95,7 @@
     [
       "The marble’s route to the windmill",
       "m19 arc m62 avo m78 arc-win",
-      "For the next edit, keep one windmill game across ARC-AGI-3 stories. March ends on the first wheel. July reaches the junction. The bells ring in August and September. Save the crossing for the return to Skunky’s desk. Each score belongs to its own test."
+      "Keep one windmill game across ARC-AGI-3 stories. March ends on the first wheel. July reaches the junction. The bells ring in August and September. Save the crossing for the return to Skunky’s desk. Each score belongs to its own test."
     ],
     [
       "How many people can check a proof?",
@@ -136,7 +136,7 @@
   "cast": [
     [
       "Start with a performance test",
-      "Before the next showcase build, commission a wide and a phone mockup in Nano Banana 3 through AATF’s OpenRouter account. Use the approved mascot reference. In the opening, one ear leads, the eyes focus, then the torso turns. Stage the pencil hand and the resting paw at different depths."
+      "Before a showcase build, make a wide and a phone mockup with Nano Banana 3. Use the approved mascot reference. In the opening, one ear leads, the eyes focus, then the torso turns. Stage the pencil hand and the resting paw at different depths."
     ],
     [
       "Keep the character on model",
@@ -181,12 +181,12 @@
       "Load the current scene and prepare only the next. Support pause, resume, previous scene, next scene, a direct link to every month and a full text view. Pause when a source opens. Honor reduced motion with stills, no automated camera travel and manual advancement. Make replay deterministic after a seek."
     ],
     [
-      "Finish December before calling it a year",
-      "Review remaining coverage dates from December 16 through 31, including the January 1 edition. Recheck errata, totals, late reports and any revised proof status. Keep the cutoff visible until that work is complete. Then test the final assets on desktop and phone, with motion off, keyboard only, audio off and WebGL unavailable."
+      "Keep the file open to corrections",
+      "The file covers events through December 29. Recheck errata, totals, late reports and any revised proof status, and keep the cutoff visible. After a change, test the final assets on desktop and phone, with motion off, keyboard only, audio off and WebGL unavailable."
     ],
     [
-      "Public handoff",
-      "The proposed destination is 2026.aatf.ai. Prepare a self-contained static site for Cloudflare and a link from AI News Daily. Keep private research, internal reference links, account data and model calls outside the public bundle. Deployment and the news-site link come after the editorial and visual review."
+      "Publish",
+      "The film lives at 2026.aatf.ai, a self-contained static site on Cloudflare. Keep account data and model calls outside the public bundle. A cut goes live after the editorial and visual review."
     ]
   ]
 }

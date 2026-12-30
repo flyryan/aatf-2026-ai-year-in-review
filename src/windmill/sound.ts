@@ -31,8 +31,7 @@ export function cues(step: Step, immediate = false): Cue[] {
   return notes
 }
 
-// The film's 24 moves, replayed at the interactive durations by
-// tools/sound-options/windmill_bank.py. The samples are embedded so even
+// The film's 24 moves, printed at the interactive durations. The samples are embedded so even
 // the first tap works offline, without waiting for an audio decoder.
 const keyOf = (s: Step) => signature(s.before) + '/' + s.move
 const printed = new Map(sequence.map((s, i) => [keyOf(s), i]))

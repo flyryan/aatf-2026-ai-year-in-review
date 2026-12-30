@@ -1,6 +1,6 @@
 # AATF’s 2026 AI Year in Review · Production plan
 
-The timed script runs **32:18**. Give viewers time to read each headline and follow the action. Opening the sources or playing the puzzle pauses the clock. [Watch through September](../AATF-2026-September.html).
+The timed script runs **32:18**. Give viewers time to read each headline and follow the action. Opening the sources or playing the puzzle pauses the clock. The plan was written before the film was finished. [The film](https://2026.aatf.ai/) runs 39:09, with a look back at 2025 in front and a longer ending.
 
 Start with a single desk and keep returning to it. Each time, let the reader recognize a job, a question or an object from an earlier month. The changes will be easier to feel when the view stays familiar.
 
@@ -79,7 +79,7 @@ Skunky rolls the pencil clear and lifts the corner of the sheet. The underlined 
 
 Times are targets for the uninterrupted path. Leave the final frame of each chapter available until the reader moves on in manual mode. Each quotation below is a possible chapter line. The full running order is in the timed script.
 
-**Next edit for ARC-AGI-3** · [Windmill route and chapter handoffs](windmill.md). Keep the marble where the last shot left it. Replace the March, July and August puzzle shots together.
+**ARC-AGI-3** · [Windmill route and chapter handoffs](windmill.md). Keep the marble where the last shot left it. Change the puzzle shots of March, July and August together.
 
 ### 00:52–01:32 · January · GPT-5.2 Pro and Aristotle solved an open Erdős problem about factorials
 
@@ -216,7 +216,7 @@ Return to the desk. Skunky slips his notes into the 2026 folder, opens a fresh n
 
 **The marble’s route to the windmill**
 
-For the next edit, keep one windmill game across ARC-AGI-3 stories. March ends on the first wheel. July reaches the junction. The bells ring in August and September. Save the crossing for the return to Skunky’s desk. Each score belongs to its own test. [Mar 5 · OpenAI](https://openai.com/index/introducing-gpt-5-4/) · [Mar 25 · ARC Prize](https://arcprize.org/blog/arc-agi-3-launch) · [Jul 29 · OpenAI](https://openai.com/index/how-two-settings-tripled-our-arc-agi-3-scores/) · [Aug 21 · NVIDIA](https://developer.nvidia.com/blog/nvidia-avo-reaches-100-on-arc-agi-3-demonstrating-a-frontier-level-general-purpose-architecture-for-long-horizon-autonomous-agents) · [Sep 3 · ARC Prize](https://arcprize.org/blog/astra) · [Dec 4 · ARC Prize](https://arcprize.org/blog/arc-prize-2026-results-analysis)
+Keep one windmill game across ARC-AGI-3 stories. March ends on the first wheel. July reaches the junction. The bells ring in August and September. Save the crossing for the return to Skunky’s desk. Each score belongs to its own test. [Mar 5 · OpenAI](https://openai.com/index/introducing-gpt-5-4/) · [Mar 25 · ARC Prize](https://arcprize.org/blog/arc-agi-3-launch) · [Jul 29 · OpenAI](https://openai.com/index/how-two-settings-tripled-our-arc-agi-3-scores/) · [Aug 21 · NVIDIA](https://developer.nvidia.com/blog/nvidia-avo-reaches-100-on-arc-agi-3-demonstrating-a-frontier-level-general-purpose-architecture-for-long-horizon-autonomous-agents) · [Sep 3 · ARC Prize](https://arcprize.org/blog/astra) · [Dec 4 · ARC Prize](https://arcprize.org/blog/arc-prize-2026-results-analysis)
 
 **How many people can check a proof?**
 
@@ -249,7 +249,7 @@ Follow the machine from January’s announcement to production, rented capacity 
 ## Animation tests
 
 **Start with a performance test**  
-Before the next showcase build, commission a wide and a phone mockup in Nano Banana 3 through AATF’s OpenRouter account. Use the approved mascot reference. In the opening, one ear leads, the eyes focus, then the torso turns. Stage the pencil hand and the resting paw at different depths.
+Before a showcase build, make a wide and a phone mockup with Nano Banana 3. Use the approved mascot reference. In the opening, one ear leads, the eyes focus, then the torso turns. Stage the pencil hand and the resting paw at different depths.
 
 **Keep the character on model**  
 Preserve the white stripe, dark muzzle outline, red neckerchief and circuit paths. Use a closed smile or a dark mouth with a small pink tongue. Keep teeth and fangs out of every pose. Leave the ears bare except when a headset has a clear job. Keep real lettering and both approved marks outside generated art.
@@ -286,10 +286,10 @@ Listen to each finished chapter with the picture, first in stereo and then in mo
 5. **Build in chapters**  
    Load the current scene and prepare only the next. Support pause, resume, previous scene, next scene, a direct link to every month and a full text view. Pause when a source opens. Honor reduced motion with stills, no automated camera travel and manual advancement. Make replay deterministic after a seek.
 
-6. **Finish December before calling it a year**  
-   Review remaining coverage dates from December 16 through 31, including the January 1 edition. Recheck errata, totals, late reports and any revised proof status. Keep the cutoff visible until that work is complete. Then test the final assets on desktop and phone, with motion off, keyboard only, audio off and WebGL unavailable.
+6. **Keep the file open to corrections**  
+   The file covers events through December 29. Recheck errata, totals, late reports and any revised proof status, and keep the cutoff visible. After a change, test the final assets on desktop and phone, with motion off, keyboard only, audio off and WebGL unavailable.
 
-7. **Public handoff**  
-   The proposed destination is 2026.aatf.ai. Prepare a self-contained static site for Cloudflare and a link from AI News Daily. Keep private research, internal reference links, account data and model calls outside the public bundle. Deployment and the news-site link come after the editorial and visual review.
+7. **Publish**  
+   The film lives at 2026.aatf.ai, a self-contained static site on Cloudflare. Keep account data and model calls outside the public bundle. A cut goes live after the editorial and visual review.
 
 [Evidence, comparisons and limits](2026-comparisons.md) · [All research](2026-catalog.csv)

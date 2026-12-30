@@ -26,8 +26,8 @@ metadata = [
      f'{stats["daily"]} of {stats["stories"]} entries have matching AATF coverage. The remaining {stats["stories"]-stats["daily"]} come from public sources outside the index. “Firsthand” identifies an original report, release, filing, paper, verification record or participant. A company’s result can be firsthand and still await independent testing. “Reporting” identifies journalism. A few publishers require a subscription, sign-in or browser check.'),
     ('Why the totals differ',
      'The index lists 563,622 item slots. The available files contain 563,618 rows and 545,774 distinct item IDs. Four feeds are one row short of their manifest totals. They are the January 13 social feed, the February 5 news and research feeds and the April 12 social feed. Reposts, repeated records and follow-ups mean even unique IDs overcount distinct events.'),
-    ('What still needs review',
-     'December is open. The final pass needs December 24–31 coverage and the January 1 edition. Recheck the mathematical statements and errata, independent reviews, legal outcomes, access conditions, financial disclosures and final figures before publication. The verification notes describe public records. We did not rerun the mathematical proofs locally.')
+    ('What is still open',
+     'The file ends on December 29, so it leaves out the last two days of the year. Independent reviews, court cases and some of the mathematical proofs were still pending then. Check the linked sources for later errata, outcomes and final figures. The verification notes describe public records. We did not rerun the mathematical proofs locally.')
 ]
 names = {
     'openai.com':'OpenAI','claude.com':'Anthropic','anthropic.com':'Anthropic','deepmind.google':'Google DeepMind',

@@ -1,8 +1,8 @@
 # AATF’s 2026 AI Year in Review · May
 
-Open the [local player](../../AATF-2026-May.html) or [jump to May online](https://2026.aatf.ai/#t=238). **Play May** runs 2:16. **Play from the beginning** runs 6:14. Sound starts with playback.
+[Watch May online](https://2026.aatf.ai/#t=270), or run `npm run may` from the project root to build the local player, `AATF-2026-May.html`. **Play May** runs 2:16. **Play from the beginning** runs 6:14. Sound starts with playback.
 
-[May in landscape](../../AATF-2026-May-Only.mp4) · [May in portrait](../../AATF-2026-May-Only-Portrait.mp4) · [Full film in landscape](../../AATF-2026-May.mp4) · [Full film in portrait](../../AATF-2026-May-Portrait.mp4)
+The player isn’t kept in Git, and no video is kept. The commands [below](#build-and-verify-locally) make them.
 
 ## Watch the twelve scenes
 
@@ -48,7 +48,7 @@ The [production record](usage.json) covers 42 Nano Banana 3 images generated thr
 
 [Divisors](paper.webp) · [Towel fold](fold.webp) · [Colossus 1](colossus.webp) · [Winter](winter.webp) · [Typing](typing.webp) · [Paws and keys](keys.webp) · [Compass](compass.webp) · [Pins](hinge.webp) · [Glasswing](return.webp) · [Business page](funding.webp) · [Bun](workflows.webp) · [Separate volumes](editions.webp) · [Newswire](wire.webp) · [Simulation](range.webp) · [Operating system](parallel.webp) · [Proofs](atlas.webp)
 
-The [typing shot](../../AATF-2026-May-Typing.mp4) keeps the composition of the [original drawing](typing.webp). The camera stays still on [phones](../../AATF-2026-May-Typing-Portrait.mp4) and desktops. The [extended painting](../../public/may/typing-room.webp) fills the space above and below the desk. A five-second Seedance 2.5 study of the same drawing guided the [glance at the keys and the smile after Enter](../../src/may/typingFace.ts). The browser draws both [paws](../../src/may/paws.ts) and depresses the [keys](../../src/may/keyboard.ts) in time with the score. The player contains no reference footage.
+The typing shot keeps the composition of the [original drawing](typing.webp). The camera stays still on phones and desktops. The [extended painting](../../public/may/typing-room.webp) fills the space above and below the desk. A five-second Seedance 2.5 study of the same drawing guided the [glance at the keys and the smile after Enter](../../src/may/typingFace.ts). The browser draws both [paws](../../src/may/paws.ts) and depresses the [keys](../../src/may/keyboard.ts) in time with the score. The player contains no reference footage.
 
 The [score and cue sheet](music.md) explains where the piano enters under April’s closing chord. The browser uses a continuous stereo track. The earlier masters and the public April audio remain unchanged.
 
@@ -63,7 +63,7 @@ uv run --offline --with playwright python tests/may.py
 ENGINE=webkit PLAYWRIGHT_BROWSERS_PATH="$PWD/working/qa/browsers" uv run --offline --with playwright python tests/may.py
 ```
 
-The video render uses `working/may/score.wav`. To make that file from the April WAV, run `uv run --offline tools/may-score.py`. The assembly step uses the approved April video of the matching orientation. It checks all 11,220 frame timestamps and compares both picture streams and the score against their inputs.
+The video render uses `working/may/score.wav`. To make that file from the April WAV, run `uv run --offline tools/may-score.py`. The assembly step joins the chapter to the film through April in the same orientation, which isn’t kept. Make that [first](../april/README.md#video-exports). It checks all 11,220 frame timestamps and compares both picture streams and the score against their inputs.
 
 ```sh
 uv run --offline --with playwright python tools/overture-render.py --may --chapter --threads 4
