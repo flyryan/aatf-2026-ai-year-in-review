@@ -39,27 +39,33 @@ function gaze(c:C,t:number,down:number,shine:number,blinks:number[]){
   const close=Math.max(...[.936,4.47,5.304,8.78,...blinks].map(x=>windowed(t,x-.085,x-.019,x+.049,x+.153)))
   const there=Math.min(1,down*7+close*12)
   if(there<=0)return false
-  if(there===1){eyeball(c,down,shine,close);return false}
-  // For a picture or two it is only half there. Laid on stroke by stroke, the white would
-  // shine through the pupil. So it is painted whole on a sheet of its own, dot on dot.
-  const {a,b,c:g,d,e,f}=c.getTransform(),[x,y,w,h]=socket
+  return laid(c,socket,there,c=>eyeball(c,down,shine,close))
+}
+
+// All that eyeball() and grin() paint lies in here.
+const socket=[644,178,66,87] as const
+const mouth=[630,268,96,100] as const
+let spare:C|undefined
+emptied(()=>{spare=undefined})
+
+// Lays a drawing over the painted face, `there` of it. For a picture or two it is only half there. Laid on
+// stroke by stroke, one stroke would shine through the next, the white of the eye through its pupil. So it is
+// painted whole on a sheet of its own, dot on dot. Says whether it came from that sheet.
+function laid(c:C,[x,y,w,h]:readonly [number,number,number,number],there:number,draw:(c:C)=>void){
+  if(there===1){draw(c);return false}
+  const {a,b,c:g,d,e,f}=c.getTransform()
   const left=Math.floor(e+a*x+g*y+Math.min(0,a*w)+Math.min(0,g*h)),top=Math.floor(f+b*x+d*y+Math.min(0,b*w)+Math.min(0,d*h))
   const wide=Math.ceil(Math.abs(a*w)+Math.abs(g*h))+2,high=Math.ceil(Math.abs(b*w)+Math.abs(d*h))+2
   const q=spare??=sheet(wide,high),{canvas}=q
   if(canvas.width<wide||canvas.height<high){canvas.width=Math.max(wide,canvas.width);canvas.height=Math.max(high,canvas.height)}
   q.resetTransform();q.clearRect(0,0,canvas.width,canvas.height)
   q.setTransform(a,b,g,d,e-left,f-top)
-  eyeball(q,down,shine,close)
+  draw(q)
   c.save();c.resetTransform();c.globalAlpha=there
   c.drawImage(canvas,left,top)
   c.restore()
   return true
 }
-
-// All that eyeball() paints lies in here.
-const socket=[644,178,66,87] as const
-let spare:C|undefined
-emptied(()=>{spare=undefined})
 function eyeball(c:C,down:number,shine:number,close:number){
   const lid=1-close
   c.save();c.globalAlpha=1
@@ -99,8 +105,14 @@ function eyeball(c:C,down:number,shine:number,close:number){
   c.restore()
 }
 
+// The drawn mouth is a little narrower than the painted one. It comes over it in the first few pictures of
+// the nod, and leaves in the last few.
 function smile(c:C,down:number){
-  if(down<.001)return
+  const there=Math.min(1,down/.16)
+  return there>0&&laid(c,mouth,there*there*(3-2*there),c=>grin(c,down))
+}
+
+function grin(c:C,down:number){
   // As he concentrates the open grin closes into a smaller upturned
   // smile. Keep the corner on the cheek and the tongue inside the mouth.
   c.save()
@@ -111,13 +123,13 @@ function smile(c:C,down:number){
   paint(c,'M641 306 Q660 304 675 281 L710 290 L720 343 L641 356Z',cheek)
   paint(c,chin(down),null,3.9,'#241718')
   const y=mix(329.4,305,down)
-  const mouth=new Path2D()
-  mouth.moveTo(639.6,306)
-  mouth.quadraticCurveTo(661,302,676,280)
-  mouth.bezierCurveTo(mix(678,671,down),mix(299,287,down),mix(664,658,down),mix(328,302,down),mix(650,643,down),y)
-  mouth.quadraticCurveTo(mix(650,643,down),mix(316,305,down),639.6,306)
-  paint(c,mouth,'#38181b',2.22*(1-down),'#281719')
-  c.clip(mouth)
+  const lips=new Path2D()
+  lips.moveTo(639.6,306)
+  lips.quadraticCurveTo(661,302,676,280)
+  lips.bezierCurveTo(mix(678,671,down),mix(299,287,down),mix(664,658,down),mix(328,302,down),mix(650,643,down),y)
+  lips.quadraticCurveTo(mix(650,643,down),mix(316,305,down),639.6,306)
+  paint(c,lips,'#38181b',2.22*(1-down),'#281719')
+  c.clip(lips)
   paint(c,'M650 331 Q653 303 679 299 L668 327Z',
     tint(c,657,303,663,323,'#943836','#e57869'),1.37,'#401917')
   c.restore()
@@ -144,10 +156,9 @@ export function watch(c:C,t:number,room:HTMLImageElement,empty:HTMLImageElement,
   jaw.lineTo(920,364);jaw.lineTo(920,39);jaw.lineTo(555,39);jaw.lineTo(555,311)
   jaw.lineTo(630,310);jaw.closePath();c.clip(jaw)
   drawRoom(c,room)
-  const laid=gaze(c,t,look,.83*cold+.47*pulse(t,5,.49),blinks)
-  smile(c,down)
+  const eye=gaze(c,t,look,.83*cold+.47*pulse(t,5,.49),blinks),lips=smile(c,down)
   c.globalAlpha=.148*cold
   spot(c,602,260,134,191,'#99ceff','#c5e2ff00')
   c.restore()
-  if(laid)whole(c)
+  if(eye||lips)whole(c)
 }

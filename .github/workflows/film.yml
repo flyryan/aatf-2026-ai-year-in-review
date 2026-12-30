@@ -34,10 +34,7 @@ jobs:
       - name: Install dependencies and verify the media tools
         run: |
           npm ci
-          if ! command -v ffmpeg || ! command -v ffprobe; then
-            sudo apt-get -qq update
-            sudo apt-get -qq install -y --no-install-recommends ffmpeg
-          fi
+          bash tools/ffmpeg.sh
           google-chrome --version
       - run: node --experimental-strip-types --test --test-shard=${{ matrix.part }}/4 tests/*.mjs
 
@@ -56,10 +53,7 @@ jobs:
       - name: Install dependencies and verify the media tools
         run: |
           npm ci
-          if ! command -v ffmpeg || ! command -v ffprobe; then
-            sudo apt-get -qq update
-            sudo apt-get -qq install -y --no-install-recommends ffmpeg
-          fi
+          bash tools/ffmpeg.sh
           google-chrome --version
       - run: npm run review:site
       - name: Check the offline film in Chrome

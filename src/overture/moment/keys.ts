@@ -15,13 +15,27 @@ export function session({story,by,to}:Ways){
   on('previoustrack',()=>story(-1));on('nexttrack',()=>story(1))
   on('seekbackward',d=>by(-(d.seekOffset||10)));on('seekforward',d=>by(d.seekOffset||10))
   on('seekto',d=>{if(d.seekTime!==undefined)to(d.seekTime)})
-  // The page's own picture, at the address where this release has it.
-  const cover=document.querySelector<HTMLMetaElement>('meta[property="og:image"]')?.content
-  const artwork=cover&&/^https?:$/.test(location.protocol)?[{src:location.origin+new URL(cover,location.href).pathname,sizes:'1200x630',type:'image/jpeg'}]:[]
-  let told=''
+  // A square picture: lock screens and cars have no room for a wide one. Without it, the picture people get with a link.
+  const meta=(name:string)=>document.querySelector<HTMLMetaElement>('meta['+name+']')?.content
+  const own=meta('name="film-square"'),wide=meta('property="og:image"')
+  const src=own?new URL(own,location.href).href:wide&&location.origin+new URL(wide,location.href).pathname
+  const artwork=src&&/^https?:$/.test(location.protocol)?[own?{src,sizes:'512x512',type:'image/jpeg'}:{src,sizes:'1200x630',type:'image/jpeg'}]:[]
+  // One card for the whole film. With a new one for every story, Safari drops the picture and fetches it again under
+  // the same number, and a car that has seen the empty card never asks for it again. So there is one, it is made
+  // with its picture while the cover still stands, and after that only the words change.
+  let card:MediaMetadata|undefined,told=''
+  let says={title:'AATF’s 2026 AI Year in Review',artist:'AATF',album:''}
+  const make=()=>{card??=keys.metadata=new MediaMetadata({...says,artwork})}
+  if(artwork.length){
+    const picture=new Image();picture.fetchPriority='low';picture.src=artwork[0].src
+    picture.decode().then(make,make)
+  }
   return (title:string,part:string)=>{
     if(told===title+part)return
     told=title+part
-    keys.metadata=new MediaMetadata({title:title||'AATF’s 2026 AI Year in Review',artist:title?'AATF’s 2026 AI Year in Review':'AATF',album:part,artwork})
+    says={title:title||'AATF’s 2026 AI Year in Review',artist:title?'AATF’s 2026 AI Year in Review':'AATF',album:part}
+    if(card)Object.assign(card,says)
+    // Whoever is faster than the picture gets the words with it, or alone if it takes too long.
+    else setTimeout(make,artwork.length?2000:0)
   }
 }
