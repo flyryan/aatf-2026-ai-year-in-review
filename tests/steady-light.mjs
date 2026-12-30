@@ -20,6 +20,7 @@ const {backdrop}=await import('../src/february/desk.ts')
 const {drawNight}=await import('../src/march/night.ts')
 const {volume}=await import('../src/may/folio.ts')
 const {yard,noseAt}=await import('../src/june/yard.ts')
+const {studyRoom}=await import('../src/may/study.ts')
 const {yardCues:cues}=await import('../src/june/timing.ts')
 const drawn=make=>{fills=[];make();return fills}
 const rgba=color=>color.slice(1).match(/../g).map(v=>parseInt(v,16))
@@ -68,6 +69,20 @@ test('the shade under the ceiling comes with the distance the camera has gone pa
     assert.ok(shade-was<.03,top+': '+was+' > '+shade);was=shade
   }
   assert.equal(was,1)
+})
+test('the shade at the sides of his study comes with the distance the camera has gone past them',()=>{
+  const im={naturalWidth:2000,naturalHeight:2000}
+  for(const side of [-1,1]){
+    let was=0
+    for(let past=-5;past<60;past+=.5){
+      const left=side<0?-past:100+past,width=900
+      const shade=drawn(()=>studyRoom(pen(),im,{w:1920,h:1080,width,left,top:0})).filter(f=>f.stops[0]==='#08192900')
+      assert.ok(shade.length<2)
+      const now=shade[0]?.alpha??0
+      assert.ok(now>=was&&now-was<.03,past+': '+was+' > '+now);was=now
+    }
+    assert.equal(was,1)
+  }
 })
 test('the shade at the top of the evening window comes and goes with the camera',()=>{
   const any=new Proxy({},{get:(_,k)=>k===Symbol.toPrimitive?()=>0:{width:1000,height:1000}}),im={width:1000,height:1000}

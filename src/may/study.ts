@@ -31,7 +31,10 @@ export function studyRoom(c:C,im:HTMLImageElement,cam:Frame){
     const outer=near?-151:134,inner=near?171:-65
     c.fillStyle=tint(c,x+inner,0,x+outer,0,'#08192900','#07162548','#081726c4','#081725')
     const from=near?l:x+inner
+    // The shade reaches into the painting. The camera may cross the edge, so it comes with the distance.
+    c.save();c.globalAlpha*=Math.min(1,(near?-left:right-1000)/40)
     c.fillRect(from,top-1,(near?x+inner:r)-from,bottom-top+2)
+    c.restore()
   }
   if(top<0){
     // Continue the vertical wall above the picture under the title gradient.
