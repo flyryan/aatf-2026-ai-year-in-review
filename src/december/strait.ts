@@ -326,12 +326,23 @@ function lantern(c:C,p:Place,n:number,t:number){
 }
 // Somebody goes out on it with a light of their own and looks at the boards, on the side where
 // no post hides them.
-function walked(t:number){
+// How far out they stop: as far as they can and still be seen whole between the posts of the first
+// tower, or just before it. The picture of them is 335 dots wide and 720 high.
+export function stops(p:Place){
+  const free=(z:number)=>{
+    if(z<stands[0])return true
+    const x=across(p,z,.5),half=p.high*.4/z*335/720/2,post=p.m*.0085/stands[0]
+    return x-half>across(p,stands[0],-1.07)+post&&x+half<across(p,stands[0],1.07)-post
+  }
+  let z=1.5;while(z>1.08&&!free(z))z-=.01
+  return z
+}
+function walked(p:Place,t:number){
   const [a,b]=cues.walks,u=sat((t-a+.35)/(b-a+.35))
-  return {u,z:u>0?grow(.52,1.5,1-(1-u)**1.5):0}
+  return {u,z:u>0?grow(.52,stops(p),1-(1-u)**1.5):0}
 }
 function checker(c:C,s:Set,p:Place,t:number){
-  const {u,z}=walked(t),walks=1-ease(.86,1,u)
+  const {u,z}=walked(p,t),walks=1-ease(.86,1,u)
   const im=source(s.a['strait-checker']),high=p.high*.4/z,wide=high*im.width/im.height,step=t*7.4
   const x=across(p,z,.5)+wide*.035*Math.sin(step)*walks,y=down(p,z)-high*.012*Math.abs(Math.sin(step))*walks
   const hx=x+wide*.47,hy=y-high*.6,drop=high*mix(.13,.4,ease(.8,1,u)),swing=.12*Math.sin(step+.6)*walks+.03*Math.sin(t*2.3),r=high*.033
@@ -379,7 +390,7 @@ function night(c:C,s:Set,t:number,p:Place){
     const x=((rand(i*7+2)*1.1+.01*Math.sin(t+i))%1.1-.1)*w,Y=y*p.quay,wide=high*long(n)/row.high
     dissolve(c,falls*mix(.2,.62,deep)*(1-ease(.78,.98,y)),()=>c.drawImage(script(),0,n*row.high,long(n),row.high,x,Y,wide,high))
   }
-  const walks=walked(t).z
+  const walks=walked(p,t).z
   if(t>cues.code[0]-.5){
     for(let n=0;n<8;n++){const i=3-(n>>1),z=stands[i],b=burns(n,t);if(b>0)glitter(c,across(p,z,n%2?1.2:-1.2),down(p,z)+p.H*.06/z,p.H*.2/z,p.H*.008/z**.8,'#ffbe62',.6*Math.min(1,b),t)}
     deck(c,p,t)

@@ -3,7 +3,7 @@ import test from 'node:test'
 import {cues,speed,way,clacks,lamps,slowdown,ride} from '../src/december/slowdown.ts'
 import {cues as sights,places,light} from '../src/december/lineside.ts'
 import {cues as theft,places as spots,ahead} from '../src/december/vitrine.ts'
-import {cues as story,numbers,primes,checks,lanterns,lightsAt,lands,clear} from '../src/december/strait.ts'
+import {cues as story,numbers,primes,checks,lanterns,lightsAt,lands,clear,place,stops} from '../src/december/strait.ts'
 import {at,end} from '../src/december/timing.ts'
 import words from '../art/december/captions.json' with {type:'json'}
 const near=(a,b,by=1e-6)=>Math.abs(a-b)<=by,{held,joins,extra,insert}=cues,bar=1.6,nearest=1.4
@@ -172,5 +172,12 @@ test('six lanterns stay lit, two go out, and everything keeps the beat',()=>{
 test('all eight lanterns can be counted, whatever the shape of the screen',()=>{
   for(const [w,h] of [[1920,1080],[1911,1335],[1024,768],[2732,2048],[2560,1080],[3440,1440],[844,390],[1180,820],[600,600],[1080,1920],[390,844],[430,932],[768,1024],[970,1322]]){
     const free=clear(w,h);assert.equal(free.length,checks.all);assert.ok(Math.min(...free)>.2,w+'x'+h+' '+free.map(v=>v.toFixed(2)))
+  }
+})
+test('the person on the bridge stops where they can be seen',()=>{
+  for(const [w,h] of [[1920,1080],[1911,1335],[1024,768],[1600,900],[2560,1080],[3440,1440],[844,390],[600,600],[1080,1920],[390,844],[768,1024]]){
+    const p=place(w,h),z=stops(p),at=(z,x)=>p.vx+(p.off+x*p.half)/z,half=p.high*.4/z*335/720/2,post=p.m*.0085/1.15,name=w+'x'+h+' '+z.toFixed(2)
+    assert.ok(z>1.05&&z<=1.5,name)
+    if(z>=1.15){assert.ok(at(z,.5)-half>at(1.15,-1.07)+post,name);assert.ok(at(z,.5)+half<at(1.15,1.07)-post,name)}
   }
 })
