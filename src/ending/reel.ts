@@ -124,7 +124,7 @@ export class Ending{
     if(load)return this.opening=load().then(({make})=>{
       this.page.width=this.w;this.page.height=this.h
       const kit:LandingKit={canvas:this.page,picture:picture(this.surely=new Surely()),film:this.film,alone:this.until==='landing',soon:()=>this.soon}
-      this.first=make(kit);this.first.resize(this.w,this.h);this.warming=this.first.prepare(Math.max(0,this.last-start))
+      this.first=make(kit);this.first.resize(this.w,this.h);this.warming=this.first.prepare(Math.max(0,this.last-start),this.last-start<-15)
       this.tell(0,this.first.says)
     },e=>console.error('Landing',e))
   }

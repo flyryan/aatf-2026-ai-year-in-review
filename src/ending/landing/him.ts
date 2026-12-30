@@ -99,9 +99,9 @@ export class Him{
   private nets={} as Record<Way,Nets>
   private targets?:{w:number,h:number,day:Target,dark:Target,masks:Target}
   constructor(readonly glass:Glass){}
-  compile(){
+  compile(early=false){
     this.glass.compile('body',body);Nets.compile(this.glass)
-    for(const n of names)this.nets[n]=new Nets(this.glass,himNets[names.indexOf(n)],apart[n],on[n])
+    for(const n of names)this.nets[n]=new Nets(this.glass,himNets[names.indexOf(n)],apart[n],on[n],early?500*names.indexOf(n):0)
   }
   goods(pictures:Record<string,HTMLImageElement>):Good[]{
     const {glass,at,nets}=this;this.clear=blankOn(glass)

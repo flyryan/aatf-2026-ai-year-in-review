@@ -111,17 +111,21 @@ export class Nets{
   private at=new Float32Array(0)
   private raw?:ArrayBuffer
   private again=Infinity
-  constructor(private glass:Glass,private file:string,private apart:readonly number[]=[],private keys?:number){this.ask()}
+  constructor(private glass:Glass,private file:string,private apart:readonly number[]=[],private keys?:number,after=0){
+    // With time to spare the files come one after another: all at once they hold up a frame.
+    if(after)setTimeout(()=>{if(!this.asked)this.ask()},after);else this.ask()
+  }
   // Lost on its way, the file is asked for again, every two seconds, for as long as somebody needs him.
   // One that falls silent without an error is asked for again when somebody presses Play or jumps.
+  private asked=false
   private ask(){
-    this.again=Infinity
+    this.asked=true;this.again=Infinity
     whole(address(this.file)).then(b=>unpacked(new Response(b))).then(b=>{this.raw=b},()=>{this.again=performance.now()+2000})
   }
   get here(){return this.ready}
   *bring(sheets:readonly HTMLImageElement[]):Generator<Step>{
     if(!this.streams.size){
-      while(!this.raw){if(performance.now()>=this.again)this.ask();yield 'wait'}
+      while(!this.raw){if(!this.asked||performance.now()>=this.again)this.ask();yield 'wait'}
       yield* this.read(this.raw);this.raw=undefined
     }
     const {gl}=this.glass
