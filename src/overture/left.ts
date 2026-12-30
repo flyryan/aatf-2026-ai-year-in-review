@@ -23,6 +23,8 @@ const kept='aatf-2026-place'
 export const recall=()=>{try{return localStorage.getItem(kept)}catch{return null}}
 // The end of the film is no place to go on from: 0.
 export const remember=(t:number,length:number,month:number)=>{try{
-  if(t)localStorage.setItem(kept,t.toFixed(2));else localStorage.removeItem(kept)
-  share(t,length,month)
+  // Both from the same number: 1230.996 is kept as 1231.00, and the banner has to say that second too.
+  const at=t.toFixed(2)
+  if(t)localStorage.setItem(kept,at);else localStorage.removeItem(kept)
+  share(Number(at),length,month)
 }catch{/* Then it begins at the beginning. */}}

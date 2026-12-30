@@ -23,6 +23,8 @@ test('on our own domain the place is told to the sites beside it, in whole secon
     // The end is no place, and the next one takes its turn again.
     remember(0,2349.6,0);assert.equal(jar.at(-1),'yir2026=done'+rules);assert.equal(recall(),null)
     remember(84,2349.6,1);assert.equal(jar.at(-1),'yir2026=84.2349.1'+rules)
+    // What is kept and what is told are the same second, also just before a full one.
+    remember(1230.996,2349.6,11);assert.equal(recall(),'1231.00');assert.equal(jar.at(-1),'yir2026=1231.2349.11'+rules)
   }
 })
 test('anywhere else, and in the film in one file, no cookie is left or wanted',t=>{
