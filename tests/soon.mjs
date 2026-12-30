@@ -184,7 +184,7 @@ test('What only the months can open says so until they are there',async()=>{
 
 test('An early press wakes the sound at once and leaves the button loading',()=>{
   const words={data:'Loading film'},heard=[],button={disabled:true,dataset:{},querySelector:s=>s==='.invitation'?{firstChild:words}:null},sound={play:async()=>{heard.push('play')},pause(){heard.push('pause')}}
-  runInNewContext(readFileSync('src/overture/early.js','utf8'),{location:{hash:''},window:{addEventListener(){}},document:{getElementById:id=>({start:button,soundtrack:sound})[id],querySelector:()=>({})}})
+  runInNewContext(readFileSync('src/overture/early.js','utf8'),{URLSearchParams,location:{hash:''},window:{addEventListener(){}},document:{getElementById:id=>({start:button,soundtrack:sound})[id],querySelector:()=>({})}})
   assert.equal(button.disabled,false);assert.deepEqual(heard,[]);assert.equal(words.data,'Loading film')
   button.onclick()
   assert.equal(words.data,'Starting film')
@@ -195,9 +195,9 @@ test('An early press wakes the sound at once and leaves the button loading',()=>
 function waiting(hash='',{calm=false,stuck=false}={}){
   const words={firstChild:{data:'Loading film'},textContent:'Loading film'},status={textContent:''},script={src:'https://2026.aatf.ai/film/1/assets/december-A1.js'}
   const button={disabled:true,dataset:{},querySelector:()=>words},sound={play:async()=>{},pause(){}},heard=new Set(),reloads=[]
-  const page={window:{addEventListener:(name,f)=>{assert.equal(name,'error');heard.add(f)},removeEventListener:(name,f)=>heard.delete(f)},location:{hash,pathname:'/',search:'',reload:()=>reloads.push(1)},addresses:[],matchMedia:()=>({matches:calm}),
+  const page={URLSearchParams,window:{addEventListener:(name,f)=>{assert.equal(name,'error');heard.add(f)},removeEventListener:(name,f)=>heard.delete(f)},location:{hash,pathname:'/',search:'',reload:()=>reloads.push(1)},addresses:[],matchMedia:()=>({matches:calm}),
     history:{state:{film:true},replaceState(state,_,to){if(stuck)throw Error('Too often');page.addresses.push([state,to])}},
-    document:{getElementById:id=>({start:button,soundtrack:sound,status})[id],querySelector:s=>s==='script[type="module"]'?script:null}}
+    document:{getElementById:id=>({start:button,soundtrack:sound,status,position:{max:'2349.6'}})[id],querySelector:s=>s==='script[type="module"]'?script:null}}
   runInNewContext(readFileSync('src/overture/early.js','utf8'),page)
   const mistake=name=>runInNewContext('new '+name+'("no")',page)
   return {words,status,script,button,heard,reloads,addresses:page.addresses,error:(filename,name='SyntaxError')=>{for(const f of [...heard])f({filename,error:mistake(name)})}}
@@ -212,6 +212,11 @@ test('The link to #play presses Play by itself, once: the address has forgotten 
   const calm=waiting('#play',{calm:true});assert.equal(calm.addresses.length,1);assert.equal('pressed' in calm.button.dataset,false);assert.equal(calm.words.firstChild.data,'Loading film')
   assert.equal(waiting('#play',{stuck:true}).button.dataset.pressed,'link')
   for(const hash of ['','#t=905','#t=905&play','#town','#player']){const other=waiting(hash);assert.deepEqual(other.addresses,[]);assert.equal('pressed' in other.button.dataset,false)}
+  // A second to start at. One that the film doesn't have, or that is none, means its beginning.
+  for(const [hash,at] of [['#play&t=1213','1213'],['#play&t=1213.5','1213.5'],...['','0','-5','2349.6','99999','soon','1e3','NaN'].map(t=>['#play&t='+t]),['#play&other=1']]){
+    const there=waiting(hash);assert.equal(there.button.dataset.at,at,hash);assert.equal(there.button.dataset.pressed,'link');assert.equal(there.addresses[0][1],'/',hash)
+  }
+  const still=waiting('#play&t=1213',{calm:true});assert.equal(still.button.dataset.at,'1213');assert.equal('pressed' in still.button.dataset,false)
   // And if the film doesn't arrive, there is a way to reload.
   p.script.onerror();assert.equal(p.words.textContent,'Reload film');assert.equal(p.button.disabled,false)
 })

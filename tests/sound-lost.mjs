@@ -63,8 +63,8 @@ const body=()=>{
 globalThis.fetch=async()=>{asked++;if(!sound.online)throw new TypeError('no connection');return {ok:true,body:body()}}
 
 // `asks`: who has pressed Play before the film could start, and `allowed`: whether the browser lets it sound.
-async function start(t,{asks,allowed=true,...options}={}){
-  speed=Infinity;sound=Object.assign(new Sound(),{allowed});location.hash=asks===undefined?'#t=3':'';frames=new Map();timers=new Map();elements.clear();made.length=0;page.body=new Node();awake=0;if(asks!==undefined)get('start').dataset.pressed=asks
+async function start(t,{asks,from,allowed=true,...options}={}){
+  speed=Infinity;sound=Object.assign(new Sound(),{allowed});location.hash=asks===undefined?'#t=3':'';frames=new Map();timers=new Map();elements.clear();made.length=0;page.body=new Node();awake=0;if(asks!==undefined)Object.assign(get('start').dataset,{pressed:asks,...from&&{at:from}})
   globalThis.window=Object.assign(new Node(),{document:page,navigator:{maxTouchPoints:0},setTimeout:(f,ms=0)=>{timers.set(++ids,[now+ms,f]);return ids},clearTimeout:id=>timers.delete(id)})
   globalThis.clearTimeout=globalThis.window.clearTimeout
   const {window}=globalThis;first=new EventTarget()
@@ -282,6 +282,24 @@ test('where it doesn’t, the film runs in silence and says so, and the first pr
     // From then on a press is what it always was.
     assert.equal(press(type,get(target),more),true)
   }
+})
+test('a link with a second starts the film there, by the same rules',async t=>{
+  let view=await start({name:t.name+1},{asks:'link',from:'120'});await view.run(1,together(view));assert.equal(view.state(),'playing');assert.ok(Math.abs(view.at()-121)<.05)
+  view=await start({name:t.name+2},{asks:'link',from:'120',allowed:false});await view.run(1);assert.equal(offered(),true);assert.ok(Math.abs(view.at()-121)<.05)
+  sound.allowed=true;press('click',get('screen'));await view.run(1,together(view));assert.equal(view.state(),'playing');assert.ok(Math.abs(sound.currentTime-122)<.05)
+  page.hidden=true;t.after(()=>{page.hidden=false})
+  view=await start({name:t.name+3},{asks:'link',from:'120'});await view.run(3);assert.equal(view.state(),'paused');assert.equal(view.at(),120)
+  page.hidden=false;page.dispatchEvent(new Event('visibilitychange'));await view.run(1,together(view));assert.ok(Math.abs(view.at()-121)<.05)
+})
+test('a phone that fetches the sound only after the press has it in the middle of the film too',async t=>{
+  const view=await start(t,{asks:'link',from:'120',allowed:false});Object.assign(sound,{readyState:0,currentTime:0});await view.run(2)
+  assert.ok(Math.abs(view.at()-122)<.05);Object.assign(sound,{allowed:true,due:.4});press('click',get('screen'));await view.run(.3)
+  assert.ok(Math.abs(view.at()-122)<.05,'the picture waits, at '+view.at());await view.run(1,together(view))
+  assert.equal(view.state(),'playing');assert.equal(sound.paused,false);assert.ok(sound.currentTime>122.5&&sound.currentTime<123.2,'the sound is at '+sound.currentTime)
+})
+test('the other controls hear of every stop, but not of the cover',async t=>{
+  let stops=0;const controls=()=>({second(){},moved(){},stopped(){stops++}}),cover=await start({name:t.name+1},{asks:'link',controls});assert.equal(stops,0)
+  await cover.run(1);await cover.press('play');assert.equal(stops,1)
 })
 test('any other press does its work and brings the sound as well, but not one that belongs to the browser',async t=>{
   const view=await start(t,{asks:'link',allowed:false});await view.run(2);sound.allowed=true

@@ -1,5 +1,6 @@
 import {start,landing,at,stations,ends,type Ends,length} from './timing.ts'
 import {busy,fetched,scene,settle,streaming} from '../overture/stream.ts'
+import {leadsTo} from '../overture/link.ts'
 import {hurry} from '../overture/rate.ts'
 import {rewind} from '../previously/timeline.ts'
 import times from '../previously/times.json' with {type:'json'}
@@ -38,7 +39,7 @@ const lead=rewind?times.lead:0
 // Where its pieces begin, for the list of the film.
 export const pieces={ending:start,landing,whole:length,station:at}
 // The place in the link that the page was opened with. Its clock says 0 until it is there.
-export const linked=(hash:string)=>Number(new URLSearchParams(hash.slice(1)).get('t'))||0
+export const linked=(hash:string)=>Number(leadsTo(hash))||0
 export let extra=0
 // Two versions of the ending's sound: after the landing alone the last note rings out.
 export let sound='december/review.m4a'

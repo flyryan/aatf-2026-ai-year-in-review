@@ -6,6 +6,7 @@ import {screenKeeper} from './awake.ts'
 import {wholePage} from './whole-page.ts'
 import {sideOf,taps} from './taps.ts'
 import {fewer} from './shape.ts'
+import {leadsTo} from './link.ts'
 
 interface Film {
   resize(w:number,h:number):void
@@ -35,6 +36,7 @@ export interface Remote {
 }
 export interface Controls {
   second(time:number):void
+  stopped?():void
   moved(from:number,to:number):void
 }
 interface Options {
@@ -344,6 +346,7 @@ export function player(options:Options){
     if(!playing)showControls()
     keepAwake(playing)
     if(ended)controls?.second(time)
+    if(!playing&&!poster)controls?.stopped?.()
   }
   const label=(t:number)=>Math.floor(t/60)+':'+String(Math.floor(t)%60).padStart(2,'0')
   function position(at:number){
@@ -600,10 +603,10 @@ export function player(options:Options){
   // A link asks for the film, not a press on this page. In a tab behind the others it waits to be seen.
   function follow(){
     if(document.hidden){document.addEventListener('visibilitychange',follow,{once:true});return}
-    if(!poster)return
     linked=true
     grab('status').before(quiet)
-    play(true,options.startAt)
+    if(poster)play(true,options.startAt)
+    else if(!playing)play()
   }
 
   function toggle(){
@@ -817,7 +820,7 @@ export function player(options:Options){
     else audio.addEventListener('loadedmetadata',schedule,{once:true})
   }
   async function start(){
-    const at=new URLSearchParams(location.hash.slice(1)).get('t')
+    const at=leadsTo()
     const direct=at!==null&&Number.isFinite(Number(at))
     if(streaming)invitation.append(progress)
     film=await options.load(el)
@@ -836,7 +839,7 @@ export function player(options:Options){
         if(first){
           start.disabled=false
           start.onclick=e=>{
-            if('pressed' in start.dataset)void insist()
+            if(start.dataset.pressed==='')void insist()
             else{first.call(start,e);start.disabled=false}
           }
         }
@@ -862,7 +865,8 @@ export function player(options:Options){
     if(direct){
       // To open a link is no jump: there is no way back from it.
       poster=false;time=Math.max(0,Math.min(length,Number(at)));seek(time);state()
-      if(pressed)play()
+      if(by==='link')follow()
+      else if(pressed)play()
     }else if(pressed&&by!=='link')play(true,options.startAt)
     else{
       frame=requestAnimationFrame(tick)

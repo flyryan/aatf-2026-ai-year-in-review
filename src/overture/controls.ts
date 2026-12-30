@@ -9,6 +9,7 @@ import {reading} from './moment/story.ts'
 import {moment} from './moment/index.ts'
 import {session} from './moment/keys.ts'
 import {drawing} from './drawing/offer.ts'
+import {leadsTo} from './link.ts'
 import type {Remote,Controls} from './player.ts'
 import type {small} from './peek.ts'
 import type {emptied} from './kept.ts'
@@ -207,13 +208,14 @@ export function controls(parts:readonly Part[],{small,emptied}:Own){
   }
 
   // Somebody was here once the film has played for ten seconds in one piece. A link that only
-  // opened the page leaves no place behind.
-  let run=0,watched=0,been=false,heard=-1,ended=false
+  // opened the page leaves no place behind. It is kept every few seconds, at every stop, after a
+  // jump and when somebody leaves.
+  let run=0,watched=0,been=false,heard=-1,ended=false,settling=0
   const leave=()=>{
     const t=film?.time()??0
     if(!been)return
-    if(t>=last)remember(0)
-    else if(t>=first)remember(t)
+    if(t>=last)remember(0,length,0)
+    else if(t>=first)remember(t,length,indexAt(year,t))
   }
   window.addEventListener('pagehide',leave)
   document.addEventListener('visibilitychange',()=>{if(document.hidden)leave()})
@@ -279,6 +281,7 @@ export function controls(parts:readonly Part[],{small,emptied}:Own){
           if(playing&&t-watched>0&&t-watched<=3){
             if(++run>=10)been=true
             if(run>=enough)lost.played(t)
+            if(Math.floor(t)%5===0)leave()
           }else run=0
           watched=t
           if(over&&over.el===guide?.el)guide.second(t)
@@ -286,7 +289,7 @@ export function controls(parts:readonly Part[],{small,emptied}:Own){
             // Only somebody who starts at the beginning is asked, and only once.
             asked=true
             const before=place(recall(),first,last)
-            if(t<first&&before!==undefined&&!new URLSearchParams(location.hash.slice(1)).has('t'))offer('Continue from',before,12)
+            if(t<first&&before!==undefined&&leadsTo()===null)offer('Continue from',before,12)
           }
           const finished=page.dataset.state==='end'
           if(!way.hidden&&(Math.abs(t-since)>=60||finished))withdraw()
@@ -294,7 +297,9 @@ export function controls(parts:readonly Part[],{small,emptied}:Own){
           if(finished&&!ended){if(guide)rest(guide.el);rest(menu);shut(false)}
           ended=finished
         },
+        stopped:leave,
         moved(from,to){
+          clearTimeout(settling);settling=window.setTimeout(leave,300)
           if(quiet||from===to)return
           run=0
           const origin=lost.after(to)
