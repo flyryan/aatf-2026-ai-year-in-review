@@ -104,6 +104,7 @@ export function later(bring:(before:number)=>Promise<()=>Late>,apart=streaming){
           if(own)own.second(t)
           else rail.setAttribute('aria-valuetext',Math.floor(t)+' seconds of '+remote.length)
         },
+        stopped(){own?.stopped?.()},
         moved(from,to){again();own?.moved(from,to)}
       }
     }

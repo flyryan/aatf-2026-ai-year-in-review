@@ -28,6 +28,14 @@ test('everybody else has the cover as it is',t=>{
     const {made,classes}=cover(t,o);assert.deepEqual([made,classes],[[],[]],JSON.stringify(o))
   }
 })
+test('a place from before there was a cookie is told once, when the page opens',t=>{
+  const host='2026.aatf.ai'
+  for(const hash of ['','#t=20'])assert.deepEqual(cover(t,{kept:'1300.4',host,hash}).jar,['yir2026=1300.2349.11'])
+  // The cover says the same, and nobody else is told anything.
+  for(const o of [{kept:null},{kept:'20'},{kept:'1950'},{kept:'<b>'},{}])assert.deepEqual(cover(t,{...o,host}).jar,[],JSON.stringify(o))
+  assert.deepEqual(cover(t,{kept:'1300.4'}).jar,[])
+  for(const there of ['yir2026=done','yir2026=90.2349.1'])assert.deepEqual(cover(t,{kept:'1300.4',host,jar:['a=b',there]}).jar,['a=b',there])
+})
 test('a film that starts by itself at a second has no way on beside Play',t=>{
   assert.deepEqual(cover(t,{kept:'1300.4',at:'1213'}).made,[])
 })

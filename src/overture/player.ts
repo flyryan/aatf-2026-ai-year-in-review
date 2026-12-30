@@ -36,6 +36,7 @@ export interface Remote {
 }
 export interface Controls {
   second(time:number):void
+  stopped?():void
   moved(from:number,to:number):void
 }
 interface Options {
@@ -345,6 +346,7 @@ export function player(options:Options){
     if(!playing)showControls()
     keepAwake(playing)
     if(ended)controls?.second(time)
+    if(!playing&&!poster)controls?.stopped?.()
   }
   const label=(t:number)=>Math.floor(t/60)+':'+String(Math.floor(t)%60).padStart(2,'0')
   function position(at:number){

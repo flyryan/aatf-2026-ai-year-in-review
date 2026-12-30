@@ -297,6 +297,10 @@ test('a phone that fetches the sound only after the press has it in the middle o
   assert.ok(Math.abs(view.at()-122)<.05,'the picture waits, at '+view.at());await view.run(1,together(view))
   assert.equal(view.state(),'playing');assert.equal(sound.paused,false);assert.ok(sound.currentTime>122.5&&sound.currentTime<123.2,'the sound is at '+sound.currentTime)
 })
+test('the other controls hear of every stop, but not of the cover',async t=>{
+  let stops=0;const controls=()=>({second(){},moved(){},stopped(){stops++}}),cover=await start({name:t.name+1},{asks:'link',controls});assert.equal(stops,0)
+  await cover.run(1);await cover.press('play');assert.equal(stops,1)
+})
 test('any other press does its work and brings the sound as well, but not one that belongs to the browser',async t=>{
   const view=await start(t,{asks:'link',allowed:false});await view.run(2);sound.allowed=true
   for(const more of [{key:'Tab'},{key:'Escape'},{key:'Shift'},{key:'r',metaKey:true}]){assert.equal(press('keydown',get('theater'),more),true);assert.equal(offered(),true)}
