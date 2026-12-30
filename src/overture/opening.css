@@ -66,7 +66,7 @@ button[aria-pressed=true]{color:var(--honey)}
 button svg{display:block}
 #bar{bottom:0;width:100%;padding:30px max(4vw,env(safe-area-inset-right)) max(env(safe-area-inset-bottom),12px) max(4vw,env(safe-area-inset-left));background:linear-gradient(transparent,#06131dbf 43%,#05131de8)}
 #bar .buttons{display:flex;align-items:center;gap:6px}
-#bar time{font:500 14px/1 Jet,monospace;font-variant-numeric:tabular-nums;margin-left:10px}
+#bar time{font:500 14px/1 Jet,monospace;font-variant-numeric:tabular-nums;margin-left:10px;white-space:nowrap}
 #position{width:100%;appearance:none;background:transparent;height:30px;display:block;--amount:0%;margin:0;touch-action:none}
 #position::-webkit-slider-runnable-track{height:4px;background:linear-gradient(to right,var(--honey) var(--amount),#fff7e460 var(--amount))}
 #position::-moz-range-track{height:4px;background:linear-gradient(to right,var(--honey) var(--amount),#fff7e460 var(--amount))}
