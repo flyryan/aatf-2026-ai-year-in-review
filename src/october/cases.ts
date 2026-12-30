@@ -71,9 +71,22 @@ export function marked(pic:HTMLImageElement){
   return skin(pic)[edition]
 }
 export type Visible={v:Volume,k:number,anchor:Mark,dt:number,z:number,lean:number,stress:number,face:[Mark,Mark,Mark,Mark]}
-function register(c:Orbit){
-  const list:Visible[]=[]
-  for(const {sections} of rows){
+// Upright cuts between neighbours, and the boards between shelves, divide
+// the wall. Nothing on the camera’s side of a cut can be hidden by what
+// stands beyond it, so paint from both ends towards the camera.
+export function inwards<T>(row:T[],eye:number,middle:(item:T)=>number,width:(item:T)=>number){
+  const out:T[]=[]
+  let i=0,j=row.length-1
+  while(i<=j){
+    const a=row[i],b=row[j]
+    out.push(eye-middle(a)-width(a)/2>middle(b)-width(b)/2-eye?row[i++]:row[j--])
+  }
+  return out
+}
+export function register(c:Orbit){
+  const list:Visible[]=[],shelves:{y:number,volumes:Visible[]}[]=[]
+  for(const {sections,shelf} of rows){
+    const volumes:Visible[]=[]
     for(const section of sections){
       for(const v of section){
         if(v.index===original||(v.index===center&&c.t>=leave))continue
@@ -83,12 +96,16 @@ function register(c:Orbit){
         const k=c.focal/anchor.depth,x=anchor.x,y=anchor.y
         if(x<-168*k||x>c.w+168*k||y<-193*k||y>c.h+193*k)continue
         const x1=v.x-v.width/2,x2=v.x+v.width/2,{lean,z}=value
-        list.push({v,k,anchor,dt:value.dt,z,lean,stress:value.stress,
+        volumes.push({v,k,anchor,dt:value.dt,z,lean,stress:value.stress,
           face:[c.arc(x1+lean,v.top,z),c.arc(x2+lean,v.top,z),c.arc(x2,v.base,z),c.arc(x1,v.base,z)]})
       }
     }
+    list.push(...volumes)
+    if(volumes.length)shelves.push({y:shelf-pitch/2,volumes})
   }
-  return list.sort((a,b)=>b.anchor.depth-a.anchor.depth)
+  const bodies=inwards(shelves,c.eyeY,s=>s.y,()=>pitch)
+    .flatMap(s=>inwards(s.volumes,c.eyeX,b=>b.v.x,b=>b.v.width))
+  return {list:list.sort((a,b)=>b.anchor.depth-a.anchor.depth),bodies}
 }
 function binding(c:C,cam:Orbit,item:Visible,textures?:HTMLCanvasElement[]){
   const {v,z,lean,k,stress,face:[a,b,d,e]}=item
@@ -96,7 +113,7 @@ function binding(c:C,cam:Orbit,item:Visible,textures?:HTMLCanvasElement[]){
   if(!textures){
     const A=cam.arc(x1+lean,v.top,z-128),B=cam.arc(x2+lean,v.top,z-128)
     const body=v.index===center?'#71241c':leather[v.skin]
-    // Top and side ink are occluded by each closer spine in draw order.
+    // Top and side ink are occluded by the next volume towards the camera.
     if(cam.eyeY<v.top){
       facet(c,[point(A),point(B),point(b),point(a)],'#805331',k*1.24,'#271319')
       const off=Math.min(3.2*k,.18*(b.x-a.x))
@@ -174,11 +191,11 @@ function moulding(c:C,cam:Orbit){
   }
 }
 export function cases(c:C,cam:Orbit,pic:HTMLImageElement){
-  const textures=skin(pic),list=register(cam)
+  const textures=skin(pic),{list,bodies}=register(cam)
   const {w,h,cx,cy}=cam
   c.fillStyle='#140d14';c.fillRect(0,0,w,h)
   spot(c,cx,cy,h*1.18,h*.84,'#67352a','#33171b91','#1a101900')
-  for(const item of list)binding(c,cam,item)
+  for(const item of bodies)binding(c,cam,item)
   for(const item of list)binding(c,cam,item,textures)
   moulding(c,cam)
   c.fillStyle='#110c232f';c.fillRect(0,0,w,h)
