@@ -18,10 +18,10 @@ function canvas(width=1,height=1){
   return {c,drawn}
 }
 globalThis.Path2D=class{constructor(){for(const k of ['moveTo','lineTo','bezierCurveTo','quadraticCurveTo','closePath','ellipse','arc','rect'])this[k]=()=>{}}}
-globalThis.document={createElement:()=>canvas().c.canvas}
-const hooks=registerHooks({load:(url,context,next)=>/\/src\/overture\/\w+\.ts$/.test(url)?{format:'module',shortCircuit:true,
+globalThis.document={createElement:()=>canvas().c.canvas,querySelector:()=>null}
+const hooks=registerHooks({load:(url,context,next)=>/\/src\/(overture|stage)\/\w+\.ts$/.test(url)?{format:'module',shortCircuit:true,
   source:stripTypeScriptTypes(readFileSync(new URL(url),'utf8'),{mode:'transform'})}:next(url,context)})
-const {drawArm,resting}=await import('../src/overture/far-arm.ts')
+const {drawArm,resting}=await import('../src/overture/far-arm.ts'),{pose}=await import('../src/overture/studio.ts')
 hooks.deregister()
 const image={complete:true,width:1130,height:592,naturalWidth:1130,naturalHeight:592}
 
@@ -35,4 +35,15 @@ test('Behind the strips of his forearm, the next drawing reaches across the pict
     // Under a clip the card would keep to the clip, and the points must add nothing.
     for(const d of points)assert.deepEqual([d.clips,d.mode,d.color],[0,'lighter','#00000001'])
   }
+})
+
+// As he bends over the page he breathes shallower. That used to begin in one frame, at 1:10.9, and end in one at 1:14.4.
+test('His head never jolts, and he still breathes over the page',()=>{
+  const at=t=>pose(t,false),still=[]
+  for(let t=30;t<45;t+=1/60){
+    const a=at(t),b=at(t+1/60)
+    assert.ok(Math.hypot(b.headX-a.headX,b.headY-a.headY)<.8,'at '+t.toFixed(3)+': '+Math.hypot(b.headX-a.headX,b.headY-a.headY))
+    if(t>39.7&&t<42.1)still.push(a.headY)
+  }
+  const deep=Math.max(...still)-Math.min(...still);assert.ok(deep>.8&&deep<1.3,'he breathes '+deep)
 })

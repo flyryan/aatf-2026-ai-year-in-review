@@ -10,14 +10,15 @@ import {decode} from './stream.ts'
 import {whole} from '../stage/whole.ts'
 import {emptied} from './kept.ts'
 
-function pose(t:number,reduced:boolean){
+export function pose(t:number,reduced:boolean){
   const rest=t<0, rt=reduced?0:t
   const hear=windowed(t,7.33,7.86,10.29,10.73),second=windowed(t,10.28,10.88,11.22,11.74)
   const curious=rest?.21:windowed(t,16.35,18.98,38.5,39.63)
   const lean=rest?.09:windowed(t,36.8,39.25,42.15,44.28)
   const listen=windowed(t,7.27,7.88,11.25,11.87)
   const awake=t<0?.3:1-ease(11.19,11.77,t)+windowed(t,17.04,17.8,42.98,44)
-  const breath=(Math.sin(rt*2.53)+.18*Math.sin(rt*4.31))*(lean>.95?.5:1.85)
+  // Bent over the page he breathes shallower, and the change is spread over half a second.
+  const breath=(Math.sin(rt*2.53)+.18*Math.sin(rt*4.31))*mix(1.85,.5,ease(.9,1,lean))
   const dx=breath*.28-hear*16+second*17-lean*32-curious*9
   const dy=breath-listen*13+lean*13-curious*10
   const turn=hear*9-second*7+lean*7
