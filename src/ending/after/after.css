@@ -23,7 +23,7 @@
 #after[data-part=landing]{flex-flow:row wrap}
 #after[data-part=landing] ul:last-of-type{flex-basis:100%}
 /* Without the credits the smallest screens keep three ways on. Sources opens the two companions as well. */
-#after.least li:has(>:is([data-listen],[data-town])){display:none}
+#after.least li:has(>:is([data-listen],[data-town],[data-code])){display:none}
 #after.least{flex-flow:row wrap}
 #after.least ul{gap:0 8px}
 #after.least ul:last-of-type{flex-basis:auto}
@@ -31,7 +31,7 @@
 #after button,#after a{display:flex;align-items:center;gap:10px;min-height:44px;padding:0;color:inherit;background:none;border:0;font:inherit;white-space:nowrap;text-align:left;text-decoration:underline 1px;text-underline-offset:.34em}
 #after .today,#after .large{min-height:var(--tall);text-decoration:none}
 #after .today{padding:0 1.2em;border-radius:4px;color:var(--ivory);background:var(--dusk);font:700 calc(clamp(17px,min(1.55vw,2.7vh),26px)*var(--size,1))/1.15 Gotham,sans-serif}
-#after .today svg{width:.85em}
+#after a svg{width:.85em}
 #after ul:first-of-type{gap:10px}
 #after .large{padding:0 1.05em;border:2px solid currentColor;border-radius:4px;background:#071722a6;font:700 calc(clamp(17px,min(1.45vw,2.5vh),24px)*var(--size,1))/1.2 Gotham,sans-serif}
 #after :focus-visible{outline:3px solid var(--honey);outline-offset:4px}
@@ -44,13 +44,18 @@
 #after .two>span{white-space:nowrap}
 #after.tight .today .two{white-space:nowrap;width:auto}
 #after.tight ul:last-of-type{flex-wrap:nowrap}
+#after.tight ul:has([data-code]:not([hidden])){flex-wrap:wrap}
 #after.tight ul:last-of-type :is(a,button){padding:0 .6em}
 /* A phone on its side: a narrow column on the wall, and the first line beside the icons. */
 #after.side{--tall:44px;align-items:stretch}
 #after.side,#after.side ul:last-of-type,#after.side ul:first-of-type{flex-flow:column;gap:4px}
 #after.side.low ul:first-of-type{flex-flow:row}
 #after.side.low ul:first-of-type li{flex:auto}
-#after.side button{width:100%;padding:0 .75em}
+#after.side ul :is(a,button){width:100%;padding:0 .75em}
+#after.side.low ul:has([data-code]:not([hidden])){display:grid;grid-template-columns:auto 1fr}
+#after.side.low li:has(>:is([data-listen],[data-town])){grid-column:1/-1}
+#after.side.low ul [data-sources]{padding-right:.3em}
+#after.side.low ul [data-code]{padding-left:.3em;gap:6px}
 #after.side .large{font:inherit}
 #after.side .today{position:absolute;padding:0 .9em;font-size:15px}
 #after.foot{width:100%;height:100%;pointer-events:none}
@@ -78,7 +83,7 @@
 
 @media(hover:hover){
   .beside:hover{background:#071722e0;color:var(--honey)}
-  #after button:not(.large):hover{text-decoration-thickness:2px}
+  #after :is(button:not(.large),[data-code]):hover{text-decoration-thickness:2px}
   #after .large:hover{color:var(--dusk);background:var(--ivory);border-color:var(--ivory);text-shadow:none}
   #after .today:hover{background:#14303d;color:#fff}
 }

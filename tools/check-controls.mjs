@@ -12,6 +12,7 @@ import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {hosted} from './ending/hosted.mjs'
+import {code} from '../src/code.ts'
 // The staged site by default, or the page or file named with FILM_URL.
 const site=process.env.FILM_URL?{url:process.env.FILM_URL,close(){}}:await hosted(0,fileURLToPath(new URL('../working/overture/site',import.meta.url)))
 const only=process.argv[2],alone=site.url.startsWith('file:')
@@ -689,6 +690,47 @@ const tests={
     }
     await p.fill('#guide input','year turns');await p.keyboard.press('Enter');await p.runs()
     assert.equal(await p.locator('#now').innerText(),'Ending');return p
+  },
+  async code(){
+    // The way to the code, at the end and beside a picture being drawn. Without an address (src/code.ts)
+    // there is none, and nothing in its place. GitHub itself isn't asked.
+    const link='[data-code]',shape=q=>q.evaluate(()=>{
+      const all=[...document.querySelectorAll('#drawing :is(a,button,input)')].filter(e=>e.checkVisibility()).map(e=>[e.id||e.tagName,e.getBoundingClientRect()]),bad=[]
+      all.forEach(([a,r],i)=>{
+        if(r.left<0||r.top<0||r.right>innerWidth+.5||r.bottom>innerHeight+.5)bad.push(a+' is cut off')
+        if(a==='A'&&r.height<44)bad.push('the link is only '+r.height+' high')
+        for(const [b,s] of all.slice(i+1))if(Math.min(r.right,s.right)-Math.max(r.left,s.left)>1&&Math.min(r.bottom,s.bottom)-Math.max(r.top,s.top)>1)bad.push(a+' over '+b)
+      })
+      return bad
+    })
+    const leads=async(q,at)=>{
+      const [tab]=await Promise.all([q.context().waitForEvent('page'),at.click()]);await tab.waitForLoadState()
+      assert.equal(tab.url(),code);assert.equal(await tab.evaluate(()=>window.opener),null);await tab.close()
+    }
+    let last
+    for(const [width,height] of [[1280,800],[550,950],[390,844],[375,667],[844,390],[320,568]]){
+      const phone=Math.min(width,height)<500,where=width+'x'+height,q=await open('#t=535',{viewport:{width,height},isMobile:phone,hasTouch:phone,reducedMotion:'reduce'})
+      if(code)await q.context().route(code,r=>r.fulfill({contentType:'text/html',body:'<title>The code</title>'}))
+      await q.waitForTimeout(600);await q.keyboard.press('d');await q.waitForSelector('#drawing')
+      assert.equal(await q.locator('#drawing a').count(),code?1:0);assert.deepEqual(await shape(q),[],where)
+      if(process.env.SHOTS)await q.screenshot({path:process.env.SHOTS+'/drawn-'+where+'.png'})
+      if(code){
+        assert.match(await q.locator('#drawing p').innerText(),/ ms on this device\s+Read the code on GitHub/)
+        const at=q.locator('#drawing '+link);await q.locator('#undraw').focus();await q.keyboard.press('Tab')
+        assert.equal(await at.evaluate(e=>e===document.activeElement&&getComputedStyle(e).outlineStyle),'solid','the focus is seen')
+        await leads(q,at);assert.equal(await q.state(),'paused');near(await q.t(),535,.01)
+      }else assert.match(await q.locator('#drawing p').innerHTML(),/ ms on this device<\/span>$/)
+      if(await q.locator('#undraw').count())await q.click('#undraw')
+      await q.waitForSelector('#drawing',{state:'detached'})
+      await q.evaluate(()=>{const p=document.querySelector('#position');p.value=p.max;p.dispatchEvent(new Event('input'))})
+      await q.waitForSelector('#after:not([hidden])',{timeout:90000});await q.still();await q.waitForTimeout(1200)
+      assert.equal(await q.locator('#after ul:last-of-type>li').count(),code?4:3)
+      if(process.env.SHOTS)await q.screenshot({path:process.env.SHOTS+'/end-'+where+'.png'})
+      if(code){await leads(q,q.locator('#after '+link));assert.equal(await q.state(),'end')}
+      if(last)assert.deepEqual(last.errors,[]),await last.context().close()
+      last=q
+    }
+    return last
   },
   async drawing(){
     // The paused picture is drawn once more, and afterwards it is the same to the last dot.
