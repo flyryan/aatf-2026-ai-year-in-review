@@ -65,7 +65,8 @@ function beam(c:C,t:number,r:number){
     c.restore()
   }
 }
-function origami(c:C,im:HTMLCanvasElement,t:number,angle:number){
+// The sheet's panels in the order they are painted, the furthest first.
+export function pile(t:number,angle:number){
   const folds=foldProgress(t)
   const bank=ease(1.4,3.42,t)
   const pitch=.51*ease(.23,1.1,t)-.49*ease(1.1,1.89,t)+bank*(.81+.29*Math.sin(3.7*t))
@@ -90,13 +91,22 @@ function origami(c:C,im:HTMLCanvasElement,t:number,angle:number){
     if(!centers.has(panel))centers.set(panel,view(...point(leaf,[-211,side*(active[2]?123:31)],folds))[2])
     if(!inner&&!outer)centers.set(panel,z)
     const crease=active.reduce((acc,on,i)=>Math.max(acc,on?folds[i]:0),0)
-    return {uv,dest,back,side,layer,above,panel,z,index,crease,active}
-  }).sort((a,b)=>{
+    return {uv,world:p,dest,back,side,layer,above,panel,z,index,crease,active}
+  })
+  faces.sort((a,b)=>{
     if(t>=1.69&&a.panel!==b.panel)return centers.get(a.panel)!-centers.get(b.panel)!
     if(t>=1.69)return (a.layer-b.layer)*(a.above?1:-1)
     if(t>=.83&&t<1.69&&a.active[1]===b.active[1])return (a.layer-b.layer)*(a.above?1:-1)
     return a.z-b.z
   })
+  // Towards the end of a fold the panels it turns come down on the others.
+  // Their depths no longer tell them apart, but they belong on top.
+  const turn=t<.83?0:1
+  if(t<1.69&&folds[turn]>.87)faces.sort((a,b)=>Number(a.active[turn])-Number(b.active[turn]))
+  return faces
+}
+function origami(c:C,im:HTMLCanvasElement,t:number,angle:number){
+  const folds=foldProgress(t),faces=pile(t,angle)
   if(t<1.75){
     c.save();c.translate(-9-31*folds[0],11+36*folds[0])
     c.globalAlpha=.45*(1-ease(.7,1.75,t))
