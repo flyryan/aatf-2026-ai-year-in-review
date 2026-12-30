@@ -328,12 +328,12 @@ function night(c:C,s:Set,t:number,p:Place){
     const u=ease(.02,.42,t-lamps[i].lights);if(u<=0)continue
     const {tip,top}=all[i],mx=(tip[0]+top[0])/2,my=(tip[1]+top[1])/2+p.H*.045
     const at=(v:number):Point=>[(1-v)**2*tip[0]+2*v*(1-v)*mx+v*v*top[0],(1-v)**2*tip[1]+2*v*(1-v)*my+v*v*top[1]]
-    const g=c.createLinearGradient(...tip,...top);g.addColorStop(0,gold);g.addColorStop(1,sea)
+    const g=c.createLinearGradient(...tip,...top);g.addColorStop(0,gold);g.addColorStop(.5,'#fdf6df');g.addColorStop(1,sea)
     const path=new Path2D(),n=20
     for(const [from,to] of [[0,.5*u],[1,1-.5*u]])for(let k=0;k<=n;k++){const q=at(mix(from,to,k/n));if(k)path.lineTo(...q);else path.moveTo(...q)}
     c.strokeStyle=g;const calm=1-.45*built
-    c.globalAlpha=.16*calm;c.lineWidth=p.m*.0062;c.stroke(path)
-    c.globalAlpha=.8*calm;c.lineWidth=Math.max(.9,p.m*.0013);c.stroke(path)
+    c.globalAlpha=.13*calm;c.lineWidth=p.m*.0062;c.stroke(path)
+    c.globalAlpha=calm;c.lineWidth=Math.max(1,p.m*.0014);c.stroke(path)
     // What one shore says runs over to the other.
     const run=((t-lamps[i].lights)*.42+i*.137)%1,[x,y]=at(run)
     if(u===1){c.globalAlpha=.75*calm*Math.sin(run*Math.PI);glow(c,x,y,p.m*.007*(1-.5*run),p.m*.007*(1-.5*run),'#ffffff','#ffe9b060','#00000000')}
