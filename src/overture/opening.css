@@ -80,6 +80,12 @@ button svg{display:block}
 #status,noscript{position:absolute;z-index:1;bottom:21%;left:50%;transform:translateX(-50%);background:var(--dusk);padding:.55rem 1rem;max-width:85%;width:max-content;pointer-events:none}
 #status:empty{display:none}
 #replay{width:94px;font:700 15px Gotham,sans-serif;background:var(--honey);color:var(--dusk);border-radius:4px}
+/* "Turn on sound", where a browser holds the sound back after a link to #play (player.ts). It stands
+   below the settings, and upright above them, so that both can be there. */
+#quiet{position:absolute;z-index:2;top:calc(max(env(safe-area-inset-top),var(--edge)) + 54px);right:max(env(safe-area-inset-right),3.6vw)}
+#quiet button{display:flex;gap:9px;align-items:center;padding:0 16px 0 12px;border-radius:4px;background:var(--honey);color:var(--dusk);font:700 15px Gotham,sans-serif;white-space:nowrap}
+#quiet button:focus-visible{outline-color:var(--ivory);box-shadow:0 0 0 4px var(--dusk)}
+#quiet:empty,body:not([data-state=playing]) #quiet{display:none}
 #notes{width:min(90%,560px);padding:38px 40px 29px;border:0;color:var(--dusk);background:#fff7e5}
 #notes::backdrop{background:#071520c7}
 #notes h2,#notes h3{font:700 1.75rem/1.14 Gotham,sans-serif;margin:0 32px 18px 0}
@@ -106,7 +112,7 @@ button svg{display:block}
 @media(hover:hover){
   #start:hover .seal{transform:scale(1.1);background:#fff0c5}
   #bar button:hover,#modes button:hover{color:var(--honey)}
-  #bar #replay:hover{background:#fff0c5;color:var(--dusk)}
+  #bar #replay:hover,#quiet button:hover{background:#fff0c5;color:var(--dusk)}
 }
 @media(max-aspect-ratio:28/25){
   #poster{background:linear-gradient(#091822ee 0%,#0a1924ae 26%,transparent 47%,transparent 70%,#091822c4 84%,#071723f5)}
@@ -120,6 +126,8 @@ button svg{display:block}
   #modes{gap:1px}
   #notes{font-size:16px;padding:30px 24px}
   body:not([data-state=poster]) #modes{top:auto;bottom:calc(89px + env(safe-area-inset-bottom));right:var(--pad);z-index:1}
+  #quiet{top:auto;bottom:calc(var(--clear,141px) + 55px);right:var(--pad);anchor-name:--buttons}
+  @media(max-width:529px){body:not(:has(#way:not([hidden]))) #quiet{bottom:var(--clear,141px)}}
   #status,noscript{bottom:max(21%,calc(144px + env(safe-area-inset-bottom)))}
 }
 /* A notice stands above whatever buttons share its part of the screen. Each of them gives

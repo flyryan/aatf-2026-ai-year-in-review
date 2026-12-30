@@ -53,6 +53,8 @@ body{--clear:calc(110px + max(12px,env(safe-area-inset-bottom)))}
 body:has(#peek:not([hidden]),.menu:not([hidden])) #way{visibility:hidden}
 /* What the player has to say stands above it. */
 body:has(#way:not([hidden])):not(:has(#peek:not([hidden]))) #status{bottom:max(21%,calc(var(--clear) + var(--lift,0px) + 55px))}
+/* Upright, "Turn on sound" (player.ts) stands between the two. */
+@media(max-aspect-ratio:28/25){body:has(#way:not([hidden])):has(#quiet:not(:empty)) #status{bottom:max(21%,calc(var(--clear) + 110px))}}
 /* Upright, the way into the page of a guest film stands at the same edge (after.css). */
 @media(max-aspect-ratio:1/1){body:has(.beside.here){--lift:75px}body:has(.beside.here) #way{left:max(var(--pad,4vw),env(safe-area-inset-left))}}
 @media(hover:hover){

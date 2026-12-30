@@ -74,6 +74,8 @@ export function later(bring:(before:number)=>Promise<()=>Late>,apart=streaming){
   window.addEventListener('hashchange',()=>{
     const to=new URLSearchParams(location.hash.slice(1)),t=to.get('t'),known=history.state?.film
     mark()
+    // The film from its beginning, just as in a new tab (early.js).
+    if(!known&&location.hash==='#play'){location.reload();return}
     if(known||!t?.trim()||!Number.isFinite(Number(t))||to.has('town'))return
     // On the cover, or before the film is there: just what the link does in a new tab.
     if(!film||poster()){location.reload();return}
