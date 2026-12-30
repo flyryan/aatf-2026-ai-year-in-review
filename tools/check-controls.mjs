@@ -41,7 +41,7 @@ const tests={
     await p.keyboard.press('ArrowRight');await p.still();near(await p.t(),1209)
     assert.equal(await p.state(),'paused')
     const whole=Math.floor(await p.evaluate(()=>+document.querySelector('#position').max)+1e-6)
-    assert.equal(await p.locator('#position').getAttribute('aria-valuetext'),`20 minutes 9 seconds of ${Math.floor(whole/60)} minutes ${whole%60} seconds, November`)
+    assert.equal(await p.locator('#position').getAttribute('aria-valuetext'),`20 minutes 9 seconds of ${Math.floor(whole/60)} minutes${whole%60?` ${whole%60} seconds`:''}, November`)
     return p
   },
   async list(){
