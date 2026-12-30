@@ -28,6 +28,8 @@ python3 -B tools/july-samples.py
 uv run tools/july-mix.py --master
 ```
 
+The second command also replaces `public/july/score.m4a`, the finished sound, with an [earlier mix](../../docs/releases.md#the-finished-sound). `git restore public/july/score.m4a` brings it back.
+
 The recording uses the [VSCO 2 Community Edition](https://versilian-studios.com/vsco-community/) instruments, [June’s railway recordings](../june/music.md#railway-recordings) and [23 short sound excerpts](foley/README.md). The [effects mix](../../tools/july-foley.py) follows the picture independently of the orchestra. The browser plays one finished soundtrack.
 
 The separate music and effects files in `working/july/mix` start at the first frame of July. `bridge.wav` holds the two seconds that overlap June. The mix leaves the earlier film unchanged through 8:16.70.
