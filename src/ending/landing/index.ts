@@ -167,6 +167,8 @@ class Film implements LandingFilm{
     this.cast.compile();yield 'work'
     let open=0
     for(const name of Object.keys(files) as Name[]){
+      // Thirty pictures that arrive together stop Safari for a third of a second.
+      while(early&&open>1)yield 'wait'
       open++
       this.kit.picture(files[name]).then(im=>{this.art[name]=im;open--})
     }
