@@ -77,8 +77,9 @@ export function player(options:Options){
     const b=button(id)
     b.setAttribute('aria-label',label)
     b.title=label+(key?' ('+key+')':'')
-    b.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="'+(name==='play'?'currentColor':'none')+'" stroke="currentColor" stroke-width="'+(name==='pause'?4:1.85)+'" stroke-linejoin="round" stroke-linecap="round" d="'+glyph[name]+'"/></svg>'
+    b.innerHTML=sketch(name)
   }
+  const sketch=(name:keyof typeof glyph)=>'<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="'+(name==='play'?'currentColor':'none')+'" stroke="currentColor" stroke-width="'+(name==='pause'?4:1.85)+'" stroke-linejoin="round" stroke-linecap="round" d="'+glyph[name]+'"/></svg>'
   const motionPreference=matchMedia('(prefers-reduced-motion:reduce)')
   let reduced=motionPreference.matches
   let muted=false,playing=false,poster=true,time=0,epoch=0,frame=0,last=-1,hiddenAt=0
@@ -185,8 +186,49 @@ export function player(options:Options){
   function refused(e:DOMException){
     // Anything else shows as an error on the sound, and the clock sees to it.
     if(e.name!=='NotAllowedError'||!playing||silent)return
+    if(linked&&!sung){hush();return}
     pause()
     message('Press Play to continue with sound.')
+  }
+  // A film that a link has started (early.js) may have to be silent until somebody does something
+  // on this page. It goes on without its sound then, and says so. The first press brings the sound
+  // in at the picture's place. One that would have paused the film or muted it does nothing else.
+  let linked=false,hushing=false
+  const quiet=document.createElement('div')
+  quiet.id='quiet';quiet.setAttribute('role','status')
+  function hush(){
+    hushing=silent=true
+    quiet.innerHTML='<span class="sr">The film plays without sound.</span><button>'+sketch('mute')+'Turn on sound</button>'
+    for(const event of ['click','keydown'])window.addEventListener(event,wake,{capture:true})
+    syncIcons()
+  }
+  function unhush(){
+    if(!hushing)return
+    hushing=silent=false
+    // Whoever pressed the button goes on from the film.
+    const theater=el.parentElement!
+    if(quiet.contains(document.activeElement)){theater.tabIndex=-1;theater.focus({preventScroll:true})}
+    quiet.replaceChildren()
+    for(const event of ['click','keydown'])window.removeEventListener(event,wake,{capture:true})
+    syncIcons()
+  }
+  function wake(e:Event){
+    const at=e.target as Element
+    let own=at===el||!!at.closest?.('#play,#sound,#quiet')
+    if(e.type==='keydown'){
+      const {key,altKey,metaKey,ctrlKey}=e as KeyboardEvent
+      // These belong to the browser, or lead to a button, which then hears a click of its own.
+      if(altKey||metaKey||ctrlKey||['Tab','Escape','Shift','Alt','Meta','Control','CapsLock'].includes(key)||at.closest?.('button,a')&&[' ','Enter'].includes(key))return
+      own=[' ','k','m'].includes(key.toLowerCase())
+    }
+    // A film that has stopped meanwhile hears the press too, and starts again with its sound.
+    if(playing&&own){e.preventDefault();e.stopImmediatePropagation()}
+    unhush()
+    if(muted)mute()
+    if(playing&&audio.readyState>0)audio.currentTime=time
+    sing()
+    // Where the picture stands still, the sound only had to be woken within the press.
+    if(buffering||!playing)audio.pause()
   }
   function sing(afresh=false){
     alive=performance.now();gone=false
@@ -278,7 +320,8 @@ export function player(options:Options){
     icon('sound',muted?'mute':'sound',muted?'Enable sound':'Mute','M')
   }
   function syncIcons(){
-    icon('sound',muted?'mute':'sound',muted?'Enable sound':'Mute','M')
+    const off=muted||hushing
+    icon('sound',off?'mute':'sound',off?'Enable sound':'Mute','M')
     icon('play',playing?'pause':'play',playing?'Pause':'Play','Space')
     button('reduce').setAttribute('aria-pressed',String(reduced))
   }
@@ -445,7 +488,7 @@ export function player(options:Options){
       // After a sleep or a frozen page the sound has not been silent, only unwatched.
       if(step||now-ticked>1000){was=audio.currentTime;alive=now}
       ticked=now
-      if(!audio.ended&&lost(now))recover(now)
+      if(!audio.ended&&!hushing&&lost(now))recover(now)
       if(audio.ended){
         time=length
       }else if(!silent||ready&&step>0&&step<1){
@@ -554,6 +597,15 @@ export function player(options:Options){
     run()
   }
 
+  // A link asks for the film, not a press on this page. In a tab behind the others it waits to be seen.
+  function follow(){
+    if(document.hidden){document.addEventListener('visibilitychange',follow,{once:true});return}
+    if(!poster)return
+    linked=true
+    grab('status').before(quiet)
+    play(true,options.startAt)
+  }
+
   function toggle(){
     if(playing)pause()
     else if(poster||time>=length)play(true,replayAt)
@@ -640,7 +692,7 @@ export function player(options:Options){
   // A screen reader's click comes without a finger, and Safari's doesn't tell.
   const tap=taps({playing:()=>playing,toggle,free:()=>sung,hold,skip,mark})
   let sung=false,finger=false
-  audio.addEventListener('playing',()=>{sung=true})
+  audio.addEventListener('playing',()=>{sung=true;unhush()})
   el.addEventListener('pointerdown',e=>{finger=e.pointerType==='touch'})
   // A finger that turns into a scroll or a system gesture never becomes a click.
   el.addEventListener('pointercancel',()=>{finger=false})
@@ -806,13 +858,16 @@ export function player(options:Options){
     })
     // Play was pressed before the film could start (early.js). Whoever has left the page since
     // finds it ready when they come back.
-    const pressed='pressed' in button('start').dataset&&!document.hidden
+    const by=button('start').dataset.pressed,pressed=by!==undefined&&!document.hidden
     if(direct){
       // To open a link is no jump: there is no way back from it.
       poster=false;time=Math.max(0,Math.min(length,Number(at)));seek(time);state()
       if(pressed)play()
-    }else if(pressed)play(true,options.startAt)
-    else frame=requestAnimationFrame(tick)
+    }else if(pressed&&by!=='link')play(true,options.startAt)
+    else{
+      frame=requestAnimationFrame(tick)
+      if(by==='link')follow()
+    }
     if(captured){
       cancelAnimationFrame(frame)
       const capture=(t:number,w?:number,h?:number,low=false)=>{

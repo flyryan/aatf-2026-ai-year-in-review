@@ -2,17 +2,27 @@
 // early is heard: the button says so and goes on loading, and the player starts the film by
 // itself. The sound is woken within the press, because phones don't let it start later on its own.
 (()=>{
+  // "Play the film" on AI News Daily leads to #play, and the film starts by itself. That counts for
+  // this one click: the address forgets it at once, before anybody can reload, copy or keep it.
+  const link=location.hash==='#play'
+  if(link)try{history.replaceState(history.state,'',location.pathname+location.search)}catch{/* It stays there. */}
   const button=document.getElementById('start'),sound=document.getElementById('soundtrack')
   button.disabled=false
-  button.onclick=()=>{
-    button.disabled=true
-    button.dataset.pressed=''
+  const press=by=>{
+    button.dataset.pressed=by
     // Only the words. The player's progress bar may hang there already, and it names the button
     // anew when the film is ready.
     button.querySelector('.invitation').firstChild.data='Starting film'
     sound.play().catch(()=>{})
     sound.pause()
   }
+  button.onclick=()=>{
+    button.disabled=true
+    press('')
+  }
+  // The button stays: whoever presses it while the film loads has its sound for certain. Those who
+  // ask for less motion start the film themselves.
+  if(link&&!matchMedia('(prefers-reduced-motion:reduce)').matches)press('link')
   // If the film's script doesn't arrive, or the browser is too old to read it, it never runs, and
   // the page would wait for good. The browser says either just once, instead of running it, so a
   // script that is only slow changes nothing here. The words are the player's own (player.ts).
