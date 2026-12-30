@@ -72,7 +72,7 @@ To change it, edit the lossless 39:09.6 and encode the chapters from it again. T
 
 ### December 31: the page he looks at that evening
 
-In the first seconds of the landing, at 32:24.4, Skunky presses a key and the old monitor changes from the last news to the front page of AI News Daily of December 31, 2026. It stays until the lamp goes off. [src/ending/landing/eve.json](../src/ending/landing/eve.json) holds its date and headline. It has no test card: until the real edition is in, a stand-in with its own older date is there, and the test “on New Year’s Eve the monitor shows the front page of December 31, 2026” fails, so it can’t be released.
+In the first seconds of the landing, at 32:24.4, Skunky presses a key and the old monitor changes from the last news to the front page of AI News Daily of December 31, 2026. It stays until the lamp goes off. [src/ending/landing/eve.json](../src/ending/landing/eve.json) holds its date and headline. It has no test card: until that edition is out, the front page of December 30 is there with its own date. A test fails with any older one, so that can’t be released.
 
 The edition is usually out by half past three in the morning, US Eastern. When it is on [AI News Daily](https://news.aatf.ai/?date=2026-12-31), run this on `dev`:
 

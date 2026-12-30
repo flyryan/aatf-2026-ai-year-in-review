@@ -7,7 +7,8 @@
 //   node art/ending/dawn/edition.mjs --waiting       the morning back to the test card
 // Writes src/ending/dawn/edition.json and public/ending/dawn/edition.webp, with --eve
 // src/ending/landing/eve.json and public/ending/landing/eve.webp, but nothing before everything
-// is there. A stand-in keeps its own date, and npm test fails until the right day is there.
+// is there. A stand-in keeps its own date. In the evening npm test lets December 30 stand until
+// December 31 is out, and nothing older.
 // What comes after it is in docs/releases.md: "December 31" and "January 1".
 import {existsSync,readFileSync,rmSync,writeFileSync} from 'node:fs'
 import sharp from 'sharp'

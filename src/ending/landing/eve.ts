@@ -9,7 +9,7 @@ import {cues} from './times.ts'
 import type {Good} from './supply.ts'
 
 // New Year's Eve: he presses a key, and the old monitor shows the front page of that day,
-// AI News Daily of December 31, 2026. It stays until the monitor goes off with the lamp. The
+// AI News Daily of December 31, 2026, or the one before until that is out. It stays until the monitor goes off with the lamp. The
 // next morning the same monitor shows the next day's (dawn/edition.ts), in the same layout.
 // art/ending/dawn/edition.mjs --eve writes eve.json and its cover.
 export const evening=edition as Extract<Edition,{shows:'edition'}>

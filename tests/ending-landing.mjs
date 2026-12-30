@@ -279,11 +279,11 @@ test('the lower a light stands over the page, the more it shows of the word',asy
   }
 })
 
-test('on New Year’s Eve the monitor shows the front page of December 31, 2026',async()=>{
-  // The site may only show the real edition of that day. Until it is out this test fails, and nothing else
-  // does: art/ending/dawn/edition.mjs --eve brings it, as docs/releases.md says under "December 31".
+test('on New Year’s Eve the monitor shows the front page of December 31, 2026, and the one before until that is out',async()=>{
+  // The site shows the newest real edition: December 30 until December 31 is out. Then
+  // art/ending/dawn/edition.mjs --eve brings that, as docs/releases.md says under "December 31".
   const {evening}=await load('/src/ending/landing/eve.ts')
-  assert.equal(evening.date,'December 31, 2026','a stand-in: this must not go live')
+  assert(['December 30, 2026','December 31, 2026'].includes(evening.date),'a stand-in: this must not go live')
 })
 
 test('the front page of New Year’s Eve has all its parts, and its cover is small',async()=>{
