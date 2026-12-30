@@ -32,6 +32,8 @@ export function orbit(w:number,h:number,t:number){
   const distance=focal*frame.width/w
   const sy=Math.sin(yaw),by=Math.cos(yaw),sx=Math.sin(tilt),bx=Math.cos(tilt)
   const eyeY=look-distance*sx
+  // The camera’s own place along the curve, measured like the books’.
+  const eyeX=axis+radius*Math.atan2(distance*bx*sy,radius-distance*bx*by)
   // Project true 3D positions separately from points on the curve.
   function flat(x:number,y:number,z:number):Mark{
     x-=axis;y-=look
@@ -44,7 +46,7 @@ export function orbit(w:number,h:number,t:number){
     const angle=(x-axis)/radius
     return flat(axis+(radius-z)*Math.sin(angle),y,radius-(radius-z)*Math.cos(angle))
   }
-  return {w,h,frame,cx,cy,t,focal,distance,eyeY,yaw,tilt,reaction,arc,flat}
+  return {w,h,frame,cx,cy,t,focal,distance,eyeX,eyeY,yaw,tilt,reaction,arc,flat}
 }
 export type Orbit=ReturnType<typeof orbit>
 export type Volume={
