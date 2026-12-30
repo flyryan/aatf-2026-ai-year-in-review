@@ -86,11 +86,9 @@ The film explains ARC-AGI-3 with a puzzle of its own. At [3:10](https://2026.aat
 
 You need Node.js 24 and npm. The shallow clone below is about half a gigabyte, and the full history a little over one gigabyte.
 
-<!-- ADDRESS: the public repository’s own name belongs in the two lines below. -->
-
 ```sh
-git clone --depth 1 https://github.com/flyryan/2026-ai-year-in-review.git
-cd 2026-ai-year-in-review
+git clone --depth 1 https://github.com/flyryan/aatf-2026-ai-year-in-review.git
+cd aatf-2026-ai-year-in-review
 npm ci
 npm run dev
 ```

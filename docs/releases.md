@@ -135,11 +135,11 @@ The two commit IDs should match. A fresh clone usually calls the remote `origin`
 
 ## Refreshing the public copy
 
-This repository publishes the film and stays private. A second, public one has the same history without what we can’t pass on: Gotham, and the sound files cut from the Numberphile interview and the Twitter chirp. After a release, bring it up to date with one command. It needs [git-filter-repo](https://github.com/newren/git-filter-repo) and about 3 GB of room for a few minutes.
+This repository publishes the film and stays private. A second, public one, `flyryan/aatf-2026-ai-year-in-review`, has the same history without what we can’t pass on: Gotham, and the sound files cut from the Numberphile interview and the Twitter chirp. After a release, bring it up to date with one command. It needs [git-filter-repo](https://github.com/newren/git-filter-repo) and about 3 GB of room for a few minutes.
 
 ```sh
 git fetch flyryan
-python3 tools/public-copy/make.py ../public-copy --repo owner/name --from flyryan/main
+python3 tools/public-copy/make.py ../public-copy --from flyryan/main
 ```
 
 The command makes or updates the folder and reads every object in it for anything that must not be there. It pushes nothing and prints the command that would. In the copy, [a narrowed Montserrat](../tools/public-copy/stand-in/face.py) stands in for Gotham, so it installs, builds and passes its tests. If the script stops because words it expects are gone, change that line in [make.py](../tools/public-copy/make.py).
