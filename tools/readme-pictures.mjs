@@ -13,7 +13,7 @@ import {hosted} from './ending/hosted.mjs'
 
 const frames={
   city:[1482.6,2000,84],mars:[117.6,1200,80],'navier-stokes':[770.9,1200,80],library:[941.1,1200,80],lean:[1423,1200,80],
-  whale:[1691.4,1200,80],snow:[1824.6,1200,80],typing:[338,1200,80],bones:[2034.6,1200,80],windmill:[731.5,1600,80]
+  whale:[1691.4,1200,80],snow:[1824.6,1200,80],typing:[338,1200,80],bones:[2057,1200,80],windmill:[731.5,1600,80]
 }
 // The player's own view of a picture being drawn. The picture for sharing links, social.jpg, is painted: see docs/pictures/social.txt.
 const drawn=535

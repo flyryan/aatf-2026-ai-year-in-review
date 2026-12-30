@@ -1,6 +1,6 @@
 # AATF’s 2026 AI Year in Review
 
-An animated film about AI in 2026, drawn live in your browser. It runs 39:09, and code in this repository draws every scene while you watch.
+An animated film about AI in 2026, drawn live in your browser. It runs 39:32, and code in this repository draws every scene while you watch.
 
 **[Watch the film at 2026.aatf.ai](https://2026.aatf.ai/)** · [How it was made](#how-it-was-made) · [Run it](#run-it) · [Read the code](#read-the-code)
 
@@ -49,14 +49,14 @@ The film took fifteen days, from the first message on December 16 to the finishe
 
 No scene is generated video. The paintings are cut into layers, which code moves, lights and combines. The whale, the paper town and the hall of the making-of are built in 3D. The one piece of footage is a clip from Numberphile’s interview with Terence Tao, at [22:19](https://2026.aatf.ai/#t=1339).
 
-The film tells this story itself, with the first attempts and the notes that changed them, from [33:11](https://2026.aatf.ai/#t=1991.2).
+The film tells this story itself, with the first attempts and the notes that changed them, from [33:33](https://2026.aatf.ai/#t=2013.6).
 
 ### How Skunky learned to type
 
 <table>
 <tr>
 <td width="50%" valign="top"><a href="https://2026.aatf.ai/#t=338"><img src="docs/pictures/typing.webp" alt="Skunky types at a wooden desk under a brass lamp. On the monitor snow falls around a windmill above the words: Make it snow."></a><br><b>5:38.</b> The finished shot.</td>
-<td width="50%" valign="top"><a href="https://2026.aatf.ai/#t=2034.6"><img src="docs/pictures/bones.webp" alt="The same desk in a dark hall. Skunky’s arms and face are painted, and the rest of him is still a gold outline."></a><br><b>33:54.</b> The making-of: fur grows over the drawing.</td>
+<td width="50%" valign="top"><a href="https://2026.aatf.ai/#t=2057"><img src="docs/pictures/bones.webp" alt="The same desk in a dark hall. Skunky’s arms and face are painted, and the rest of him is still a gold outline."></a><br><b>34:17.</b> The making-of: fur grows over the drawing.</td>
 </tr>
 </table>
 
