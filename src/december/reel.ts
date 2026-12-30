@@ -23,7 +23,9 @@ import {pretraining} from './railway.ts'
 import {platform} from './platform.ts'
 import {voyager} from './voyager.ts'
 import {cosmos,develop,clearDisks} from './universe.ts'
+import {vote,wire,unwire} from './vote.ts'
 import {metr,rehearse,build,strike} from './metr.ts'
+import {ahead as fit,strike as unfit} from './locks.ts'
 import {thousands,furnish,clearOut} from './thousands.ts'
 import {slowdown} from './slowdown.ts'
 
@@ -59,7 +61,7 @@ export class December{
       ['lyria',lyria,fade.lyria],['agents',agents,fade.agents],['espresso',espresso,.21],
       ['grants',grants,.184],['oversight',oversight,0],['bsd',bsd,.19],
       ['wedding',wedding,fade.wedding],['pretraining',pretraining,0],['voyager',voyager,.205],['cosmos',cosmos,.24],
-      ['metr',metr,.24],['thousands',thousands,.2],['slowdown',slowdown,.2]
+      ['vote',vote,0],['metr',metr,0],['thousands',thousands,.2],['slowdown',slowdown,.2]
     ]
     this.warm=unpack(a)
     for(const item of stock){
@@ -79,6 +81,9 @@ export class December{
     if(t<at.hearing-1||t>at.hearing+3)clearTable()
     // The picture card of reduced motion shows the binder only.
     else if(!this.low)lay({...stage(this.c,this.canvas.width,this.canvas.height,t-at.hearing,this.a)})
+    // From when the pictures for it are there (media.ts).
+    if(t>=at.locks-2.6&&t<at.edit+.3)fit(stage(this.c,this.canvas.width,this.canvas.height,t-at.locks,this.a))
+    else unfit()
     // The towers of December 15 come back for the last stories.
     if(t>=at.agents-2.1&&t<=at.espresso+.4||t>=at.metr-2.1&&t<=at.slowdown+.4)glaze(1)
     else forget()
@@ -86,10 +91,12 @@ export class December{
     // kept, and a slow device has twelve seconds for it.
     if(t>=at.metr-12)rehearse()
     // From when the bitmaps of both stones are there (media.ts).
-    if(t>=at.metr-1.9&&t<at.thousands+.3)build(this.a)
+    if(t>=at.metr-1.45&&t<at.thousands+.3)build(this.a)
     else strike()
-    if(t>=at.cosmos-3&&t<at.metr+2)develop()
+    if(t>=at.cosmos-3&&t<at.vote+1.25)develop()
     else clearDisks()
+    if(t>=at.vote-1.9&&t<at.metr)wire(this.a,t-at.vote)
+    else unwire()
     if(t>=at.thousands-2.5&&t<at.slowdown+.6)furnish()
     else clearOut()
   }

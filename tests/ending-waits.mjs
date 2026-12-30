@@ -73,12 +73,14 @@ test('after a jump out of the year its months hear once that it is over, on eith
   for(const t of [start-1,start,start+.1,start-90,start+20])f.prepareNext(t)
   assert.deepEqual(heard,[start-1,start,start-90,start+20])
 })
-test('whoever jumps to just before the year waits for it there, and whoever plays into it doesn’t',()=>{
-  const c=hall(()=>{}),lamp=c.places.find(p=>p.id==='lamp'),jump=t=>{c.stood=NaN;return c.whole(t)}
-  lamp.ready=true;lamp.station={dispose(){}}
-  assert.ok(jump(at.year-12));assert.ok(!jump(at.year-6));assert.ok(!jump(at.year-3))
-  c.stood=at.year-6.01;assert.ok(c.whole(at.year-6),'the film plays on')
-  const year=c.places.find(p=>p.id==='year');year.ready=true;year.station={dispose(){}};assert.ok(jump(at.year-6))
+test('whoever jumps to just before the year or the films waits for them there, and whoever plays into them doesn’t',()=>{
+  for(const id of ['year','films']){
+    const c=hall(()=>{}),before=c.places[c.places.findIndex(p=>p.id===id)-1],jump=t=>{c.stood=NaN;return c.whole(t)}
+    before.ready=true;before.station={dispose(){}}
+    assert.ok(jump(at[id]-12));assert.ok(!jump(at[id]-6));assert.ok(!jump(at[id]-3))
+    c.stood=at[id]-6.01;assert.ok(c.whole(at[id]-6),'the film plays on')
+    const place=c.places.find(p=>p.id===id);place.ready=true;place.station={dispose(){}};assert.ok(jump(at[id]-6))
+  }
 })
 test('behind the landing only the credits are fetched and built, and a landing half built rests',()=>{
   const {film:f}=film();let opened=0,landed=0;const stepped=[]

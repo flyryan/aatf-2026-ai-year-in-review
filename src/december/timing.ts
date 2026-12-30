@@ -18,8 +18,8 @@ export const cards:Record<Id,Copy>=words
 export const at=Object.fromEntries(shots.map(s=>[s.id,s.start])) as Record<Id,number>
 // How long before its cut a scene starts to fade in.
 export const fade={planet:.23,waymo:.23,lyria:.18,agents:.22,wedding:.22}
-// This far into the desktop scene, Skunky's portrait is cut into its layers.
-export const slicing=8
+// This far into `qwen`, Skunky's portrait for `edit` is cut into its layers.
+export const slicing=6.3
 export const beat=60/clock.bpm
 export const bar=beat*clock.beats
 export const shotAt=(t:number)=>Math.max(0,shots.findLastIndex(s=>t+1e-9>=s.start))

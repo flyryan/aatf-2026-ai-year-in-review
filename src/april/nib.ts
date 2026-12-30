@@ -57,16 +57,48 @@ export function pencilAt(t:number){
   return {tip:[mix(from[0],212,out),mix(from[1],760,out)-19*Math.sin(Math.PI*Math.sqrt(out))] as Point,lift:ease(at,at+.22,t)}
 }
 // The painted arm: its size, the graphite tip, the lower end of the painting, and
-// the elbow, which bends between two rows of plain fur. His paw is as large on the
-// sheet as in the closing, so little more than a short forearm fits below it, and
-// his elbow points out to the left.
-export const pen={width:1070,height:1935,tip:[1061,111],foot:[291,841],elbow:{x:222,from:1040,to:1340}} as const
+// the two joints. Each bends between two rows of plain fur. His paw is as large on
+// the sheet as in the closing.
+export const pen={width:1070,height:1935,tip:[1061,111],foot:[291,841],size:.356,
+  wrist:{x:650,from:480,to:700},elbow:{x:222,from:1040,to:1340}} as const
+export const joint=(j:{x:number,from:number,to:number}):Point=>[j.x,(j.from+j.to)/2]
+const [carpus,cubitus]=[joint(pen.wrist),joint(pen.elbow)],middle=(pen.foot[0]+pen.foot[1])/2
+const angle=(from:Point,to:Point)=>Math.atan2(to[1]-from[1],to[0]-from[0])
+// How his forearm and his upper arm lie in the painting.
+const fore=angle(carpus,cubitus),upper=angle(cubitus,[middle,pen.height])
+export const bones=[Math.hypot(cubitus[0]-carpus[0],cubitus[1]-carpus[1])*pen.size,330] as const
+// Where his arm is going. It doesn't follow every turn of the pencil.
+function aim(t:number):Point{
+  let x=0,y=0,sum=0
+  for(let i=-6;i<=6;i++){
+    const k=Math.exp(-i*i/12),p=pencilAt(Math.max(0,t+i*.03)).tip
+    x+=k*p[0];y+=k*p[1];sum+=k
+  }
+  return [x/sum,y/sum]
+}
+// His body is below the page. He leans in to reach the 6 and sits back as he leaves. His
+// shoulder gives way to a quick stroke, or the elbow would twitch.
+export function shoulderAt(t:number):Point{
+  const [x,y]=aim(t),{tip}=pencilAt(t),back=y-330
+  return [180+.35*(x-240)+.7*(tip[0]-x),902+.8*back+.3*Math.hypot(back,60)+.7*(tip[1]-y)]
+}
+// The pencil leads. The wrist makes the small strokes, and the elbow opens and folds
+// between a paw that has to be at the tip and a shoulder that stays with his body.
 export function penAt(t:number){
-  const {tip:[x,y],lift}=pencilAt(t)
-  // He sits below the page. For the 6 he reaches up and his arm opens. The further
-  // down he writes, the more it folds, for his shoulder doesn't sink with his paw.
-  const bend=.06-.16*Math.tanh((y-95)/170)+.0003*(x-230)
-  return {x,y,lift,size:.356*(1+.04*lift),turn:.03+.0004*(x-242)+.0002*(y-105)+.07*lift+.009*Math.sin(9*t),bend}
+  const {tip:[x,y],lift}=pencilAt(t),[u,v]=aim(t),[X,Y]=shoulderAt(t)
+  const size=pen.size*(1+.04*lift),[a,b]=bones
+  const flick=.55*((x-u)*.76+(y-v)*.65)/225
+  let turn=0,arm=0,reach=0
+  for(let i=0;i<8;i++){
+    turn=.35*arm+flick+.05*lift
+    const c=Math.cos(turn),s=Math.sin(turn),dx=(carpus[0]-pen.tip[0])*size,dy=(carpus[1]-pen.tip[1])*size
+    const wrist:Point=[x+c*dx-s*dy,y+s*dx+c*dy],far=Math.hypot(X-wrist[0],Y-wrist[1])
+    reach=Math.min(.985*(a+b),Math.max(1.2*Math.abs(b-a)+60,far))
+    // The elbow points out to the left, away from his body.
+    arm=angle(wrist,[X,Y])+Math.acos((a*a+reach*reach-b*b)/(2*a*reach))-fore
+  }
+  const open=Math.acos((a*a+b*b-reach*reach)/(2*a*b))
+  return {x,y,lift,size,turn,wrist:arm-turn,bend:fore-Math.PI+open-upper,open}
 }
 export const factors=[
   {n:2,at:5.18,start:[209,145],end:[125,276],label:[131,197],color:'#b3311e'},

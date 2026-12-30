@@ -75,3 +75,39 @@ export function note(track,key) {
   }
   return 20*Math.log10(loudest)
 }
+
+// Keep one band of a passage, 12 dB an octave outside it.
+export function band(track,lo,hi) {
+  const out=new Float32Array(track)
+  for(const [edge,high] of [[lo,true],[hi,false]]) {
+    const w=2*Math.PI*edge/rate,cos=Math.cos(w),q=Math.sin(w)/Math.SQRT2,k=1+q
+    const b0=(high?1+cos:1-cos)/2/k,b1=(high?-1-cos:1-cos)/k,a1=-2*cos/k,a2=(1-q)/k
+    for(let ch=0;ch<channels;ch++) {
+      let x1=0,x2=0,y1=0,y2=0
+      for(let i=ch;i<out.length;i+=channels) {
+        const x=out[i],y=b0*x+b1*x1+b0*x2-a1*y1-a2*y2
+        x2=x1;x1=x;y2=y1;y1=y
+        out[i]=y
+      }
+    }
+  }
+  return out
+}
+
+// The level of one band between two times. The filter settles before a.
+export const bandLevel=(track,a,b,lo,hi)=>level(band(slice(track,a-.1,b),lo,hi).subarray(frame(.1)))
+
+// The steepest rise in a band around t: 8 ms against the 22 ms before them.
+// It finds a soft contact under the strings, and says how far from t it is.
+export function onset(track,t,[lo,hi],reach=.045) {
+  const lead=.15,part=band(slice(track,t-lead,t+.09),lo,hi)
+  const sum=new Float64Array(part.length/channels+1)
+  for(let i=0;i<sum.length-1;i++) sum[i+1]=sum[i]+part[channels*i]**2+part[channels*i+1]**2
+  const at=s=>Math.round(s*rate),mean=(a,b)=>(sum[b]-sum[a])/(b-a)+1e-10
+  let best={offset:0,rise:-Infinity}
+  for(let i=at(lead-reach);i<=at(lead+reach);i+=12) {
+    const rise=10*Math.log10(mean(i,i+at(.008))/mean(i-at(.024),i-at(.002)))
+    if(rise>best.rise) best={offset:i/rate-lead,rise}
+  }
+  return best
+}

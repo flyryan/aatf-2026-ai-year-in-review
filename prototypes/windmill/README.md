@@ -57,7 +57,7 @@ The stops are editorial choices. No benchmark score determines an action count. 
 
 To share the pointer with a film shot, render the board at the desired pre-action position, then call `tapHighlight(context, camera, sequence[moveNumber - 1], phase, reducedMotion)`. Use the same canvas transform as the call to `render`. The caller sets the duration. Phases 0 and 1 leave the board clear. The pointer touches down at 0.8. Reduced motion holds a stationary cue. `tapPoint(step)` returns the target in board coordinates.
 
-[sound.ts](../../src/windmill/sound.ts) keeps the demo’s audio independent. For a future soundtrack, each `sequence` entry has a start time, travel duration and settling time. Bell contact happens at `begin + duration`. The gear clicks follow the rotation curve. For a segment from stop A to stop B, an event at replay time t lands at `0.1 + 0.8 * (t - timeOf(A)) / (timeOf(B) - timeOf(A))` of the shot. The last D and the first movement of the sails follow the final crossing.
+[sound.ts](../../src/windmill/sound.ts) plays the same 24 contacts as the five film scenes in take C. [windmill_bank.py](../../tools/sound-options/windmill_bank.py) prints the selected recordings at game speed and verifies the sources, filters, gain and room against the five cues. Free play reuses the corresponding contact for a turn, roll or first visit to a bell. Each `sequence` entry has a start time, travel duration and settling time. Bell contact happens at `begin + duration`. The gear clicks follow the rotation curve. For a segment from stop A to stop B, an event at replay time t lands at `0.1 + 0.8 * (t - timeOf(A)) / (timeOf(B) - timeOf(A))` of the shot. The last D and the first movement of the sails follow the final crossing.
 
 ## Verification
 

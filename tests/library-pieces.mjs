@@ -1,5 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import {setFlagsFromString} from 'node:v8'
+import {runInNewContext} from 'node:vm'
 import {createServer} from 'vite'
 import {building,Library} from '../src/september/library.ts'
 
@@ -50,8 +52,11 @@ test('The library is the same whether it is built in pieces or whole',()=>{
 
 test('No piece is a large part of the whole',()=>{
   // The best of several runs: other programs share this computer.
-  const best=[]
+  // The library of the run before is cleared away first, or the next one's first piece pays for it.
+  setFlagsFromString('--expose-gc')
+  const best=[],clear=runInNewContext('gc')
   for(let k=0;k<7;k++){
+    clear()
     const work=building(book)
     for(let i=0,done=false;!done;i++){const a=performance.now();done=work.next().done;best[i]=Math.min(best[i]??1e9,performance.now()-a)}
   }

@@ -16,7 +16,7 @@ HERE = ROOT / 'research'
 ARCHIVE = ROOT / 'working' / 'research' / '2026.sqlite'
 NAMES = list(calendar.month_name)
 LABELS = list(calendar.month_abbr)
-LAST = dt.date(2026, 12, 27)
+LAST = dt.date(2026, 12, 28)
 OPENING, CLOSING = 52, 28
 PREFIX = {'early-additions':'a', 'middle-additions':'b', 'late-additions':'c',
           'science':'s', 'world':'w', 'models':'m'}
@@ -151,6 +151,21 @@ def compile_outline():
         times = [point['start']+at for point,at in cues]+[cursor]
         for (point,at),shown,until in zip(cues,times,times[1:]):
             point.setdefault('shown',[]).append((shown,until))
+        # December cuts between whole seconds, so the rounded times can take most of a second from
+        # a shot. Its cue sheet says how long each one really stands.
+        if month == 12:
+            sheet = json.loads((ROOT / 'art/december/cues.json').read_text())
+            # Several stories can share the last long shot. `within` says how far into the
+            # shot of the story before it each further one starts.
+            starts,cuts = iter(s['start'] for s in sheet['shots']),[]
+            for scene in sequence:
+                inside = scene['film'].get('within')
+                cuts.append(shot+inside if inside else (shot := next(starts)))
+            assert next(starts,None) is None
+            cuts.append(sheet['duration'])
+            for scene,a,b in zip(sequence,cuts,cuts[1:]):
+                point = scene['film']
+                point['shown'] = [(point['start'],max(point['end'],round(point['start']+b-a,6)))]
         for scene in sequence:
             assert readable(scene['film'], .8 if m.get('montage') else 1.5), scene['film']
         m['sequence'] = sequence

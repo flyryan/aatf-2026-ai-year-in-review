@@ -20,15 +20,30 @@ seconds = starts['pretraining']-starts['opus']
 length = frames(seconds)
 prelude = frames(json.loads((root/'art/opus/sonnet.json').read_text())['prelude'])
 poem = length-prelude
-assert (cut, prelude, poem) == (132*frames(bar), frames(bar), 35*frames(bar))
+assert (cut, prelude, poem) == (138*frames(bar), frames(bar), 35*frames(bar))
 
-# The band's own clock, with no pause for the film.
-played = {k:round(t-seconds,6) if t >= starts['pretraining'] else t
-          for k,t in starts.items() if k != 'opus'}
-through = round(sheet['duration']-seconds,6)
+# The band's own clock. It has no pause for the film, and none for the two
+# scenes and the longer train that between.py and ride.py let into the finished print.
+order = [e['id'] for e in sheet['shots']]
+later = {k:round(starts[order[order.index(k)+1]]-starts[k],6) for k in ('locks','vote')}
+opens = {k:starts[k] for k in later}
+# The train brakes for three bars. All bars above six are let in after that.
+if (more := round(sheet['duration']-starts['slowdown']-9.6,6)) > 0:
+    later['ride'],opens['ride'] = more,starts['slowdown']+4.8
+breaks = dict(later,opus=seconds)
+opens['opus'] = starts['opus']
+
+
+def recorded(t):
+    return round(t-sum(gap for k,gap in breaks.items() if t > opens[k]+gap/2),6)
+
+
+played = {k:recorded(t) for k,t in starts.items() if k not in breaks}
+through = recorded(sheet['duration'])
 
 lead, tail = frames(bar), frames(2*bar)     # the overlaps in Handles.wav, around the poem
 edge = frames(.008)
+before, after = frames(.25), frames(2.6)      # the joins of a passage: bows that start early, and the hall
 ceiling = .731
 
 
@@ -113,6 +128,42 @@ def insert(run, film, handles=None, dry=False):
     assert np.array_equal(mix[e+late+margin:],run[b+late+margin:])
     print(f'Claude’s film enters at sample {cut}. The band returns {length} samples later',flush=True)
     return mix
+
+
+def fades(length):
+    """How the old bar leaves and how a passage comes and goes, both from `before` on."""
+    n = before+after
+    end = ramp(np.arange(n),n-1,n-frames(.4))[:,None]
+    passage = ramp(np.arange(n+length),0,before)[:,None]
+    passage[-n:] *= end
+    return end,passage
+
+
+def let_in(run, loud, c, length, ringing, fresh, limiter):
+    """Open the band's print at sample c for a passage of its own.
+
+    `loud` is the old sound around the cut before the limiter, `ringing` the part
+    of it that belongs to the bar before the cut. That part rings out over the
+    passage, and the passage rings out over what comes after it. Outside of
+    these two joins every sample is the old one.
+    """
+    n = before+after
+    assert loud.shape == (n+2*before,2) and ringing.shape == (n,2) and fresh.shape == (n+length,2)
+    end,passage = fades(length)
+    ringing = ringing*end
+    fresh = fresh*passage
+    wide = np.zeros((len(fresh)+2*before,2))
+    wide[:before] = loud[:before]
+    wide[-before:] = loud[-before:]
+    here = wide[before:-before]
+    here += fresh
+    here[:n] += ringing
+    here[-n:] += loud[before:-before]-ringing
+    # The old notes after the cut begin a moment early. Before that moment the
+    # difference is only the rounding of two prints.
+    limiter(wide)
+    a = c-before
+    return np.concatenate((run[:a],here.astype('f4'),run[c+after:]))
 
 
 def default_film():

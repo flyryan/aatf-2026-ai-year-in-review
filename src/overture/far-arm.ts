@@ -1,6 +1,6 @@
 import {emptied,guard} from './kept.ts'
 import {source} from './plates.ts'
-import {type C,type Point,ease,mix,paint,piece,safari,sheet,spot,tint,windowed} from './paint.ts'
+import {type C,type Point,ease,mix,paint,piece,safari,sheet,spot,tint} from './paint.ts'
 import {sat} from '../stage/math.ts'
 import {startTimes} from './terminals.ts'
 import {whole} from '../stage/whole.ts'
@@ -518,29 +518,23 @@ export function gesture(rest:Arm,to:Arm,k:(late:number)=>number,home:boolean):Ar
   }
 }
 
-// He follows the terminals with his finger, held well back from the row. He reaches
-// out only once, and the last one lights as the tip touches its edge.
-const beats=startTimes.slice(1)
+// The terminals light one by one, and his paw is on its way up all the while. It arrives
+// as the last one lights: one tap on its edge, and it goes straight home again.
+const beats=startTimes.slice(1),last=beats[3]
 export function counting(rest:Arm,t:number,tile:(i:number)=>Point):{arm:Arm,light:number}{
-  if(t<7.35||t>11.95)return {arm:rest,light:0}
-  const home=t>10.42
-  const way=(late:number)=>home?1-ease(10.44,11.76,t-late):ease(7.44,8.17,t-late)
-  // How many of the terminals are on that light while his arm is up.
-  const on=beats.reduce((n,at)=>n+ease(at-.095,at+.084,t),0),last=beats[3]
-  // The aim glides along the row. A push with every beat looked like a tap on the
-  // fifth each time, because that is where the finger ends.
-  const touch=ease(last-.36,last-.04,t),n=1+2*ease(beats[0],last-.3,t)+touch
-  // Before he reaches out he draws back a little, and at the end he lets go before he sinks.
-  const back=windowed(t,last-.62,last-.38,last-.36,last-.1),off=ease(last+.2,last+.44,t)
-  const to=(n:number)=>{
-    const i=Math.min(3,Math.floor(n)),[x,y]=between(tile(i),tile(i+1),sat(n-i))
-    // The further the terminal, the more the finger points over its middle.
-    return [x,y-8-4.5*(4-n)] as Point
-  }
+  if(t<8.1||t>11.95)return {arm:rest,light:0}
+  const home=t>last+.12
+  // The bow itself starts and ends softly. An even pace along it keeps the paw moving
+  // until the tap, where an eased one would let it wait in the air.
+  const pace=(from:number,to:number,late:number)=>sat((t-late-from)/(to-from))**1.12
+  const way=(late:number)=>home?1-pace(last+.17,11.72,late):pace(8.15,last-.08,late)
+  // The finger is drawn back a little on its way. The tap closes that gap, and the glass
+  // sends it back before the arm follows.
+  const back=1-ease(last-.2,last-.01,t)+ease(last+.05,last+.3,t)
+  const on=beats.reduce((n,at)=>n+ease(at-.095,at+.084,t),0)
   // His shoulder rises with the arm.
-  const shoulder=plus(rest.shoulder,[0,-(13+13*(1-ease(2,4,n)))*way(-.05)])
-  const length=.775-.023*(n-1)-.032*back
-  const point=pointing(shoulder,to(n),length,touch,.03*(1-touch),plus(to(4),[9*off,1.5*off]))
+  const shoulder=plus(rest.shoulder,[0,-13*way(-.05)])
+  const edge=tile(4),point=pointing(shoulder,[edge[0],edge[1]-8],1,1,0,plus(edge,[13*back,2*back]))
   // Every terminal that is on lights his paw a little more, and the last one,
   // right at the fingertip, the most.
   const light=(.6+.07*on+.12*ease(3,4,on)*(1-ease(10.4,10.9,t)))*way(.05)**1.5

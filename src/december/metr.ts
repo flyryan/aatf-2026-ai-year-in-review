@@ -2,14 +2,13 @@ import {type C,type Set,type Art,type Point,cover,rect,line,oval,pen,spot,sheet,
   halo,brass,bolt,windowed,indicator,edge} from './stage.ts'
 import {source} from '../overture/plates.ts'
 import {skyline,glaze,type Tower} from './windows.ts'
-import {disk,neighbourhood,courier,developed} from './universe.ts'
-import {expansion} from './departure.ts'
 import {closeUp,lightIn} from './thousands.ts'
 import {R,rise,tread,steps,bar,foot,top,level,half,arm,desk,box,go,lamp as warn,shut,halt,heroes,
   result,rehearse,where,turn,ground,stepAt,type Place} from './marbles.ts'
 import {emptied} from '../overture/kept.ts'
 
-// A street that ends in a flight of wide stone steps, on a wet night. A
+// Out of the dark around one red light, the lamp of the crate in vote.ts, comes
+// a street that ends in a flight of wide stone steps, on a wet night. A
 // hundred red lights run at the barrier. It stops 15. The night watchman at
 // the top looks out through the open archway, so he sees no more than the two
 // that cross his desk. Then all of them stand still and turn white: a test.
@@ -33,25 +32,29 @@ export const hero=()=>result().seen.reduce((a,b)=>where(a,halt).x>where(b,halt).
 export function cues(){
   const r=result(),side=(x:number,z:number)=>+(x*28/z/3).toFixed(3)
   const hits=(l:{t:number,x:number,z:number,v:number}[])=>l.map(({t,x,z,v})=>({t:+t.toFixed(3),x:side(x,z),v:+v.toFixed(2)})).sort((a,b)=>a.t-b.t)
-  return {run:go,lamp:warn,bar:shut,stopped:hits(r.bars),leaps:hits(r.leaps),clicks:hits(r.clicks),
+  return {joins:box.map((_,i)=>({t:+joins[i].toFixed(3),x:side(box[i].x,box[i].z)})).sort((a,b)=>a.t-b.t),run:go,lamp:warn,bar:shut,stopped:hits(r.bars),leaps:hits(r.leaps),clicks:hits(r.clicks),
     stairs:r.stairs.map(({t,x,z,v,step})=>({t:+t.toFixed(3),x:side(x,z),v:+v.toFixed(2),step})).sort((a,b)=>a.t-b.t),
     desk:r.desks.map(d=>({in:+d.t.toFixed(3),ball:d.ball})),halt,
     white:box.map((_,i)=>({t:+whitens(i).toFixed(3),x:side(where(i,halt).x,where(i,halt).z)})).sort((a,b)=>a.t-b.t),rise:rises}
 }
 
 // ------------------------------------------------------------------ camera
-// A long lens on a crane. It looks up between the towers, sinks to the street
-// and follows the lights forward until everything stands in one picture. The
-// plate of the lens shifts, so that walls stay upright.
+// The scene begins with one light in the dark. The street comes up around it, and
+// until its lights run only the camera starts to move, so gently that nobody sees
+// when. From then on this clock and the film's are the same.
+const found=go/2
+export const clock=(t:number)=>t>=go?t:found+(go-found)*(Math.max(0,t)/go)**2
+// A long lens on a crane. It sinks to the street and follows the lights forward
+// until everything stands in one picture. The plate of the lens shifts, so that
+// walls stay upright.
 const F=3727
-function camera(w:number,h:number,t:number,s:Pick<Set,'x'|'y'|'k'|'tall'>){
+export function camera(w:number,h:number,t:number,s:Pick<Set,'x'|'y'|'k'|'tall'>){
   const {x,y,k,tall}=s
   const down=ease(.9,6.3,t),f=F*k*(tall?.97:1)
   const H=mix(8.6,tall?5.3:4.6,down),cz=mix(-4,0,down)
   // The point of the street that stays at one height in the picture.
   const aim=mix(15.1,tall?21.1:21.4,ease(1.4,6.2,t)),low=y+k*(tall?mix(410,455,down):mix(426,424,down))
-  const tilt=1420*k*(1-ease(-.1,1.52,t))
-  return {k,f,H,cz,vx:x-14*k,vy:low-f*H/(aim-cz)+tilt,tilt,w,h,tall}
+  return {k,f,H,cz,vx:x-14*k,vy:low-f*H/(aim-cz),w,h,tall}
 }
 type View=ReturnType<typeof camera>
 const X=(v:View,x:number,z:number)=>v.vx+v.f*x/(z-v.cz)
@@ -88,7 +91,7 @@ function* cutStone(a:Art,tone?:string[]):Generator<void,Stone>{
   }
   return {ground:flat,step,risers,wall}
 }
-function lampOf(...colors:[number,string][]){
+export function lampOf(...colors:[number,string][]){
   const c=sheet(256,256),g=c.createRadialGradient(128,128,0,128,128,128)
   for(const [at,color] of colors)g.addColorStop(at,color)
   c.fillStyle=g;c.fillRect(0,0,256,256)
@@ -96,7 +99,7 @@ function lampOf(...colors:[number,string][]){
 }
 // Glass with a light in it. The window of the sky in it stays where it is,
 // only the inside turns.
-function glassOf(rim:string,body:string,core:string){
+export function glassOf(rim:string,body:string,core:string,shine=1){
   const c=sheet(128,128);c.translate(64,64);c.scale(60,60)
   const g=c.createRadialGradient(.06,.14,0,0,0,1)
   g.addColorStop(0,core);g.addColorStop(.42,body);g.addColorStop(.86,rim);g.addColorStop(1,rim)
@@ -106,10 +109,14 @@ function glassOf(rim:string,body:string,core:string){
   c.globalCompositeOperation='lighter'
   c.lineWidth=.13;c.strokeStyle=core+'66';c.beginPath();c.arc(0,0,.78,.5,2.5);c.stroke()
   c.globalCompositeOperation='source-over'
+  c.globalAlpha=shine
   oval(c,-.36,-.44,.27,.15,'#ffffffd8',-.75)
   oval(c,-.62,-.12,.07,.12,'#ffffff8c',.2)
   return c.canvas
 }
+// The two of them that vote.ts needs as well, for its crate.
+export const ember=()=>lampOf([0,'#ff9468'],[.07,'#e5573a'],[.17,'#9c2a1a'],[.33,'#4a110c'],[.6,'#160403'],[1,'#000000'])
+export const redGlass=()=>glassOf('#b32c1f','#ff7650','#fff0dc')
 // Cut and ground before the scene begins, one piece at a call. A jump cuts
 // the rest on the spot.
 let slabs:Generator<void,Stone>|undefined
@@ -124,11 +131,11 @@ export function build(a:Art){
   if(!quarry.day)quarry.day=cut(a)
   else if(!quarry.night)quarry.night=cut(a,['#1d3049','#243a55','#1b2d45'])
   else if(!quarry.glow)quarry.glow={
-    red:lampOf([0,'#ff9468'],[.07,'#e5573a'],[.17,'#9c2a1a'],[.33,'#4a110c'],[.6,'#160403'],[1,'#000000']),
+    red:ember(),
     white:lampOf([0,'#fff6e6'],[.07,'#d8c8b0'],[.17,'#8b7f70'],[.33,'#403a35'],[.6,'#131110'],[1,'#000000']),
     warm:lampOf([0,'#ffd694'],[.2,'#d99a4e'],[.5,'#6d4219'],[.8,'#1c0f05'],[1,'#000000'])
   }
-  else if(!quarry.ball)quarry.ball={red:glassOf('#b32c1f','#ff7650','#fff0dc'),white:glassOf('#8d95a6','#eeebe6','#ffffff')}
+  else if(!quarry.ball)quarry.ball={red:redGlass(),white:glassOf('#8d95a6','#eeebe6','#ffffff')}
   else return true
   return false
 }
@@ -238,29 +245,19 @@ const tower=(v:View,q:Wing)=>{
 }
 const home=city[city.length-1]
 function skies(s:Set,v:View){
-  const {c,w,h,a,t}=s
+  const {c,w,h,a}=s
   const horizon=v.vy
   c.fillStyle='#0a1830';c.fillRect(0,0,w,h)
-  const start=1420*v.k-v.tilt
-  if(start<h*1.05){
-    c.save();c.translate(0,-start)
-    cover(c,source(a.universe),w,h,.67,.43)
-    c.fillStyle='#07132b43';c.fillRect(0,0,w,h)
-    c.restore()
-  }
-  if(t>1.2&&horizon>0)dissolve(c,ease(1.2,1.6,t),()=>{
+  if(horizon>0){
     const H=Math.max(h*.75,w*.5)
     c.save();c.beginPath();c.rect(0,horizon-H,w,H);c.clip();c.translate(0,horizon-H)
     cover(c,source(a.sidereal),w,H,.5,.8);c.restore()
     rect(c,0,horizon-H,w,H,0,tint(c,0,horizon-H,0,horizon,'#07152c96','#0b1c38a8','#2c3350c8'))
-  })
+  }
   // The glow of the city over its own streets.
-  const mist=ease(.1,1.1,t)
-  dissolve(c,mist,()=>{
-    spot(c,v.vx,horizon,560*v.k,300*v.k,'#c98a5a66','#80506a33','#3a315000')
-    c.fillStyle=tint(c,0,horizon-40*v.k,0,horizon+90*v.k,'#17263f00','#17263f','#101c30')
-    c.fillRect(0,horizon-40*v.k,w,h)
-  })
+  spot(c,v.vx,horizon,560*v.k,300*v.k,'#c98a5a66','#80506a33','#3a315000')
+  c.fillStyle=tint(c,0,horizon-40*v.k,0,horizon+90*v.k,'#17263f00','#17263f','#101c30')
+  c.fillRect(0,horizon-40*v.k,w,h)
 }
 function streets(s:Set,v:View,go?:Follow){
   const {c,t,w,h}=s
@@ -286,61 +283,6 @@ function streets(s:Set,v:View,go?:Follow){
     c.restore()
   }
 }
-// The galaxies come down into the city. Each one goes in at a window, turns
-// warm on the way, and its light runs on through the rooms next door.
-type Nest=[q:number,column:number,floor:number,land:number]
-const nests:Nest[]=[[18,18,34,.58],[12,15,31,.42],[14,3,29,.46],[12,8,35,.5],[14,5,36,.54],[18,19,29,.64],[12,17,24,.36],
-  [14,1,25,.4],[12,5,28,.46],[14,2,39,.6],[12,11,33,.44],[18,16,37,.66],[14,6,32,.5]]
-const pane=(v:View,[q,i,j]:Nest)=>{
-  const {x,y,s}=tower(v,city[q]),a=i*10-94
-  return {x:x+a*s,y:y+(j*10+5+(q===14?.035:-.035)*a)*s,s}
-}
-function rooms(c:C,v:View,t:number){
-  for(const [n,nest] of nests.entries()){
-    const [q,i0,j0,land]=nest,age=t-land
-    if(age<0)continue
-    const {x,y,s}=pane(v,nest),reach=1+17*age,wide=Math.ceil(reach)
-    if(y<-60*s)continue
-    for(let j=-wide;j<=wide;j++)for(let i=-wide;i<=wide;i++){
-      const far=Math.hypot(i,j*1.15),seed=n*311+i*37+j*91
-      if(i0+i<0||i0+i>19||far>reach||far&&rand(seed)<.3+.035*far)continue
-      const px=x+i*10*s,py=y+(j*10+(q===14?.35:-.35)*i)*s,on=ease(far-.2,far+1.1,reach)
-      c.globalAlpha=on;c.fillStyle=rand(seed+7)>.6?'#ffe3a0':'#eda955'
-      c.fillRect(px-3.4*s,py-3.8*s,6.6*s,7.4*s)
-      c.globalAlpha=on*.5;c.fillStyle='#fff3cc';c.fillRect(px-3.4*s,py-.6*s,6.6*s,3*s)
-    }
-    c.globalAlpha=1
-    c.save();c.globalCompositeOperation='lighter'
-    dissolve(c,.5,()=>halo(c,x,y,(30+90*age)*s,(30+90*age)*s,'gold'));c.restore()
-  }
-}
-function galaxies(s:Set,v:View){
-  const {c,t,k,x,y}=s
-  if(t>1)return
-  developed()
-  rooms(c,v,t)
-  const drift=(1420*v.k-v.tilt)/k,g=expansion(6.4+t)
-  c.save();c.translate(x,y);c.scale(k,k)
-  c.globalCompositeOperation='lighter'
-  const list=[[0,0,169/1.29*1.26,-.41,.687],...neighbourhood]
-  for(const [i,[u,p,b,angle,flat]] of list.entries()){
-    const nest=nests[i],land=nest[3]
-    if(t>=land+.12)continue
-    const f=sat((t+.12)/(land+.12)),fall=f*f*(2.2-1.2*f),to=pane(v,nest)
-    const bx=(to.x-x)/k,by=(to.y-y)/k,small=9*to.s/k
-    const px=mix(g*u,bx,ease(0,1,fall)),py=mix(g*p-drift,by,fall)
-    const size=mix(b*1.29,small,fall**.7),warm=ease(.3,.85,f)
-    dissolve(c,(i?.42+.54*rand(i+70):1)*(1-ease(.7,1,f)),()=>disk(c,6.4+t,px,py,i,size,angle*(1-fall),mix(flat,.6,fall)))
-    dissolve(c,warm*(1-ease(land,land+.12,t)),()=>{
-      halo(c,px,py,Math.max(size*.95,small*3),Math.max(size*.8,small*3),'gold')
-      oval(c,px,py,Math.max(small*.5,size*.09),Math.max(small*.5,size*.08),'#fff0c4')
-    })
-  }
-  c.translate(0,-drift)
-  if(t<.4)courier(c,6.4+t)
-  c.restore()
-}
-
 // ------------------------------------------------------------------ furniture
 const man={x:-.06,z:32.35,m:1/466},table={m:1/408}
 function archway(c:C,v:View,a:Art){
@@ -410,18 +352,18 @@ function barrier(c:C,v:View,t:number){
 }
 
 // ------------------------------------------------------------------ the lights
-type Light=Place&{i:number,X:number,Y:number,r:number,white:number,pop:number,h:number,soft:number}
+type Light=Place&{i:number,X:number,Y:number,r:number,white:number,pop:number,h:number,soft:number,on:number,seen:number}
 const painted=10
 const dimmed=(t:number)=>.9*ease(rises-.02,rises+.26,t)
-function lights(v:View,t:number):Light[]{
+function lights(v:View,t:number,real:number):Light[]{
   const chosen=t>=rises?hero():-1
   const list=box.map((_,i)=>{
     const p=where(i,t),m=scale(v,p.z),up=Math.max(0,p.y-R-level)
     // The painted desk shows more of its top than the lens would.
     const lift=p.z>32&&p.z<34&&Math.abs(p.x)<1.6&&p.y>level+R+.05?sat(up/.9)*painted*.5*v.k:0
-    const at=whitens(i),white=ease(at,at+.12,t)
+    const at=whitens(i),white=ease(at,at+.12,t),on=awake(i,real)
     return {i,...p,X:v.vx+m*p.x,Y:Y(v,p.y,p.z)-lift,r:R*m,white,pop:t<at?0:Math.exp(-(t-at)*7),
-      h:lift?0:p.y-R-ground(p.z),soft:1}
+      h:lift?0:p.y-R-ground(p.z),soft:1,on,seen:Math.max(on,dawn(real))}
   })
   crowd(list)
   // The others go dim when the last one rises. Bright, they would flicker past
@@ -438,9 +380,9 @@ function crowd(list:Light[]){
     const a=list[i],b=list[j],far=3.5*(a.r+b.r),dx=a.X-b.X,dy=a.Y-b.Y
     if(dx>far||dx<-far||dy>far||dy<-far)continue
     const w=1-Math.sqrt(dx*dx+dy*dy)/far
-    if(w>0){near[i]+=w;near[j]+=w}
+    if(w>0){near[i]+=w*b.on;near[j]+=w*a.on}
   }
-  for(const [i,p] of list.entries())p.soft=1-.55*ease(3.6,9.5,near[i])
+  for(const [i,p] of list.entries())p.soft=p.on*(1-.55*ease(3.6,9.5,near[i]))
 }
 // A soft disc of light, cut off where the surface it falls on ends.
 function pool(c:C,im:HTMLCanvasElement,x:number,y:number,rx:number,ry:number,y0:number,y1:number){
@@ -478,16 +420,16 @@ function shine(c:C,v:View,list:Light[],t:number){
   }
   c.globalAlpha=1
 }
-function fixed(c:C,v:View,t:number){
+function fixed(c:C,v:View,t:number,light:number){
   // What burns all night: two lanterns, his lamp, and the barrier's.
   const {glow}=quarry as Quarry,m=scale(v,35.8),e=level
   for(const x of [-1.83,1.83]){
-    c.globalAlpha=.85;pool(c,glow.warm,X(v,x,35),Y(v,e,35),2.1*m,.5*m,Y(v,e,36),Y(v,e,top))
-    c.globalAlpha=.5;pool(c,glow.warm,X(v,x,36),Y(v,e+1.9,36),1.6*m,1.6*m,-1e5,1e5)
+    c.globalAlpha=.85*light;pool(c,glow.warm,X(v,x,35),Y(v,e,35),2.1*m,.5*m,Y(v,e,36),Y(v,e,top))
+    c.globalAlpha=.5*light;pool(c,glow.warm,X(v,x,36),Y(v,e+1.9,36),1.6*m,1.6*m,-1e5,1e5)
   }
   const d=scale(v,desk.z0)
-  c.globalAlpha=.6;pool(c,glow.warm,X(v,.62,desk.z0),Y(v,desk.y,desk.z0),1.1*d,.8*d,-1e5,1e5)
-  c.globalAlpha=.5;pool(c,glow.warm,X(v,.5,31.6),Y(v,e,31.6),2.4*d,.45*d,Y(v,e,36),Y(v,e,top))
+  c.globalAlpha=.6*light;pool(c,glow.warm,X(v,.62,desk.z0),Y(v,desk.y,desk.z0),1.1*d,.8*d,-1e5,1e5)
+  c.globalAlpha=.5*light;pool(c,glow.warm,X(v,.5,31.6),Y(v,e,31.6),2.4*d,.45*d,Y(v,e,36),Y(v,e,top))
   const on=blink(t)
   if(on){
     const b=scale(v,bar)
@@ -507,7 +449,11 @@ function aura(c:C,p:Light){
   if(p.white>0){c.globalAlpha=Math.min(1,p.soft*p.white*(.42+.5*p.pop));c.drawImage(glow.white,x-g,y-g,2*g,2*g)}
   c.restore()
 }
-function marble(c:C,p:Light,t:number){aura(c,p);glass(c,p,t)}
+function marble(c:C,p:Light,t:number){
+  aura(c,p)
+  if(p.seen<1)dissolve(c,p.seen,()=>glass(c,p,t))
+  else glass(c,p,t)
+}
 function glass(c:C,p:Light,t:number){
   const {ball}=quarry as Quarry,{X:x,Y:y,r}=p
   // Pressed dark right under the glass, where it touches.
@@ -520,11 +466,11 @@ function glass(c:C,p:Light,t:number){
   c.save();c.translate(x,y)
   for(const n of [0,1]){
     const nx=n?1-2*(d*d+e*e):2*(b*d-a*e),ny=n?2*(b*d+a*e):1-2*(b*b+e*e),nz=n?2*(b*e-a*d):2*(d*e+a*b)
-    c.globalAlpha=n?.5:.66;c.fillStyle=n?white?'#c3cad8':'#ffb48a':white?'#ffffff':'#fff0da'
+    c.globalAlpha=(n?.5:.66)*p.seen;c.fillStyle=n?white?'#c3cad8':'#ffb48a':white?'#ffffff':'#fff0da'
     c.beginPath();c.ellipse(0,0,r*(n?.5:.62),r*(n?.5:.62)*Math.max(.12,Math.abs(nz)*(n?.6:.8)),Math.atan2(-ny,nx)+Math.PI/2,0,7);c.fill()
   }
   c.restore()
-  const dim=dimmed(t)
+  const dim=Math.max(dimmed(t),1-p.on)
   if(dim>0)dissolve(c,dim*.85,()=>oval(c,x,y,r,r,'#18253a'))
 }
 
@@ -553,8 +499,37 @@ function follow(v:View,t:number,w:number,h:number){
 
 type Follow=ReturnType<typeof follow>
 
+// The one light the scene begins with: front row, on the right. The camera of
+// the scene before ends on it, with the lamp of the crate in its place.
+export const first=9
+export function begin(w:number,h:number,s:Pick<Set,'x'|'y'|'k'|'tall'>,t=0){
+  const v=camera(w,h,clock(t),s),{x,z}=box[first]
+  return {x:X(v,x,z),y:Y(v,R,z),r:R*scale(v,z)}
+}
+// The dark it stands in. The street comes up out of it, and from the first light
+// the others are lit, one after the other. Before any of them moves all is there.
+export const dark='#071321'
+const dawn=(t:number)=>ease(.1,1.25,t)
+export const joins=box.map(({x,z},i)=>i===first?0:.1+.78*(Math.hypot(x-box[first].x,z-box[first].z)/6)**.85+.12*rand(i*7+2))
+const awake=(i:number,t:number)=>t>=go?1:ease(joins[i],joins[i]+(i===first?.5:.16),t)
+// The lamp of the crate by itself. `on` is how brightly it burns.
+export function beam(c:C,glow:HTMLCanvasElement,ball:HTMLCanvasElement,x:number,y:number,r:number,on:number){
+  if(on<=0)return
+  const wide=6.5*r,s=r*128/120
+  c.save();c.globalCompositeOperation='lighter';c.globalAlpha=.9*on
+  c.drawImage(glow,x-wide,y-wide,2*wide,2*wide);c.restore()
+  dissolve(c,on,()=>c.drawImage(ball,x-s,y-s,2*s,2*s))
+}
+
 export function metr(s:Set){
-  const {c,w,h,a,t}=s
+  street({...s,t:clock(s.t)},s.t)
+  if(s.t>=.5)return
+  const {x,y,r}=begin(s.w,s.h,s,s.t),{glow,ball}=quarry as Quarry
+  beam(s.c,glow.red,ball.red,x,y,r,1-ease(0,.5,s.t))
+}
+// `real` is the film's own time, for what happens while the street stands still.
+function street(s:Set,real:number){
+  const {c,w,h,a,t}=s,light=dawn(real)
   const q=prepare(a),v=camera(w,h,t,s)
   const go=t>rises?follow(v,t,w,h):undefined,W=Math.ceil(w/2),H=Math.ceil(h/2)
   const pose=(c:C)=>{if(go){c.translate(go.px,go.py);c.scale(go.z,go.z);c.translate(-go.px,-go.py)}}
@@ -568,12 +543,13 @@ export function metr(s:Set){
   }
   c.save();pose(c)
   if(rests)c.drawImage(layers['night-still']!.canvas,0,0)
-  else{skies(s,v);streets(s,v,go);galaxies(s,v)}
+  else{skies(s,v);streets(s,v,go)}
   const down=Y(v,level+4.6,36)
   const seen=!go||go.py+(down-go.py)*go.z<h
   if(seen&&down<h){
     if(!rests)scenery(c,v,a,false)
     watchman(c,v,a,t)
+    if(light<1)dissolve(c,1-light,()=>{c.fillStyle=dark;c.fillRect(0,0,w,h)})
     // What the stone looks like by day, times the light that falls on it now.
     const day=sized('day',W,H),sum=sized('sum',W,H)
     day.clearRect(0,0,W,H)
@@ -583,20 +559,20 @@ export function metr(s:Set){
     watchman(day,v,a,t)
     sum.fillStyle='#000';sum.fillRect(0,0,W,H);sum.scale(.5,.5);pose(sum)
     sum.globalCompositeOperation='lighter'
-    const list=lights(v,t)
-    fixed(sum,v,t);shine(sum,v,list,t)
+    const list=lights(v,t,real)
+    fixed(sum,v,t,light);shine(sum,v,list,t)
     sum.setTransform(1,0,0,1,0,0);sum.globalAlpha=1
     sum.globalCompositeOperation='multiply';sum.drawImage(day.canvas,0,0)
     c.save();c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='lighter'
     c.drawImage(sum.canvas,0,0,W,H,0,0,W*2,H*2);c.restore()
 
     const m=scale(v,desk.z0)
-    c.save();c.globalCompositeOperation='lighter';c.globalAlpha=.5
+    c.save();c.globalCompositeOperation='lighter';c.globalAlpha=.5*light
     c.drawImage(q.glow.warm,X(v,.62,33)-.5*m,Y(v,desk.y+.52,33)-.5*m,m,m);c.restore()
     let armed=false
     for(const p of list){
-      if(!armed&&p.z<bar){armed=true;barrier(c,v,t)}
-      if(p.y>desk.y&&Math.abs(p.x-man.x)<.62)behind(s,v,p)
+      if(!armed&&p.z<bar){armed=true;dissolve(c,light,()=>barrier(c,v,t))}
+      if(p.y>desk.y&&Math.abs(p.x-man.x)<.62+5.1*R)behind(s,v,p)
       else marble(c,p,t)
     }
     if(!armed)barrier(c,v,t)
@@ -624,16 +600,17 @@ function flakes(c:C,v:View,t:number){
   }
   c.globalAlpha=1
 }
-// On the far side of the watchman.
+// On the far side of the watchman. He hides the marble, and its glow with it.
 function behind(s:Set,v:View,p:Light){
   const {c,a,t}=s,size=Math.ceil(s.k*150),x=Math.round(p.X-size/2),y=Math.round(p.Y-size/2)
-  const q=sized('cut',size,size)
-  q.clearRect(0,0,size,size);q.translate(-x,-y)
-  glass(q,p,t)
-  q.globalCompositeOperation='destination-out';q.globalAlpha=1
-  watchman(q,v,a,t)
-  dissolve(c,.6,()=>aura(c,p))
-  c.drawImage(q.canvas,x,y)
+  const cut=(paint:(c:C)=>void)=>{
+    const q=sized('cut',size,size)
+    q.clearRect(0,0,size,size);q.translate(-x,-y);paint(q)
+    q.globalCompositeOperation='destination-out';q.globalAlpha=1
+    watchman(q,v,a,t);return q.canvas
+  }
+  c.save();c.globalCompositeOperation='lighter';c.drawImage(cut(q=>aura(q,p)),x,y);c.restore()
+  dissolve(c,p.seen,()=>c.drawImage(cut(q=>glass(q,p,t)),x,y))
 }
 function ascent(s:Set,v:View,go:Follow){
   const {c,w,h,t}=s,p=where(hero(),halt),m=scale(v,p.z)

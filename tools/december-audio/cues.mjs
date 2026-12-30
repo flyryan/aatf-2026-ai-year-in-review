@@ -1,6 +1,6 @@
 // Run the drawing functions on the exposure clock. Events stay tied to
 // contact and changing speed if the editorial holds change in the future.
-import {at,end,beat,bar} from '../../src/december/timing.ts'
+import {at,end,beat,bar,shots} from '../../src/december/timing.ts'
 import {pose} from '../../src/december/robot.ts'
 import {guests,hops,placed,flash} from '../../src/december/ceremony.ts'
 import {silicon} from '../../src/december/flight.ts'
@@ -42,11 +42,13 @@ const feet=guests.flatMap((_,i)=>list(hops(i),k=>{
 })).sort((a,b)=>a[0]-b[0])
 const scan=list(7*hz+1,i=>advance(i/hz).speed/stride)
 const film=[false,true].map(fast=>list(10*hz+1,i=>distance(i/hz,fast)/pitch))
-// The band and the effects were recorded straight through. guest.py opens
-// that print at the plane to let Claude's film in, so their clock skips it.
-const gap=at.pretraining-at.opus
-const run=t=>Math.round((t<at.pretraining?t:t-gap)*1e6)/1e6
-const played=Object.fromEntries(Object.entries(at).filter(([id])=>id!=='opus').map(([id,t])=>[id,run(t)]))
+// The band and the effects were recorded straight through. Claude's film and
+// some later scenes were let into that print, so their clock skips them.
+const skipped=['opus','locks','vote'].map(id=>[at[id],at[shots[shots.findIndex(s=>s.id===id)+1].id]-at[id]])
+// Nine bars more of the train, let in where it has finished braking.
+if(end-at.slowdown>9.6)skipped.push([at.slowdown+4.8,end-at.slowdown-9.6])
+const run=t=>Math.round(skipped.reduce((u,[from,gap])=>t>from+gap/2?u-gap:u,t)*1e6)/1e6
+const played=Object.fromEntries(Object.entries(at).filter(([id])=>!['opus','locks','vote'].includes(id)).map(([id,t])=>[id,run(t)]))
 const cue={at:played,end:run(end),beat,bar,hz,travel,feet,flash,
   dressed:guests.map((_,i)=>placed(i,0).change).sort((a,b)=>a-b),
   scan,film,pickup,

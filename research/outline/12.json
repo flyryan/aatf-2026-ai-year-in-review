@@ -90,13 +90,28 @@
       }
     },
     {
+      "title": "AI models found weaknesses in cryptography that protects the internet",
+      "copy": "While testing unreleased models, researchers at OpenAI and Anthropic separately found mathematical weaknesses in some of the cryptography that protects internet traffic. They told the US government and kept the methods to themselves. Both companies said there was no immediate threat to the public. In late December Google announced safeguards to keep Gemini from being used to weaken widely used cryptography.",
+      "refs": [
+        "w88"
+      ],
+      "film": {
+        "order": 7,
+        "option": 57,
+        "seconds": 9,
+        "line": "Testing unreleased AI, OpenAI and Anthropic both found weaknesses in cryptography that protects the internet. No immediate threat, they said.",
+        "move": "The computer’s power light goes into the keyhole of an old door. Between the brass pins of the lock it finds the one way through. The door stays shut. Across the city, house after house gets a new lock.",
+        "sound": "Stop the light three times on the beat and let it through on the bar. Screws, bolts and falling locks spread over the city."
+      }
+    },
+    {
       "title": "Nano Banana 3 could change one object without redrawing the scene",
       "copy": "Google’s Nano Banana 3 lets creators select an object, change it and preserve the surrounding picture. Its tools can also separate an image into editable layers.",
       "refs": [
         "m110"
       ],
       "film": {
-        "order": 7,
+        "order": 8,
         "option": 23,
         "seconds": 8,
         "line": "Nano Banana 3 could split any picture into editable layers.",
@@ -111,9 +126,9 @@
         "candidate"
       ],
       "film": {
-        "order": 8,
+        "order": 9,
         "option": 6,
-        "seconds": 6,
+        "seconds": 7,
         "line": "In under five hours, Claude found a dwarf planet candidate in old images.",
         "move": "The stars stay put as three images from different years reveal a single moving point.",
         "sound": "Play a higher string with each sighting, then join the notes."
@@ -126,9 +141,9 @@
         "swiss"
       ],
       "film": {
-        "order": 9,
+        "order": 10,
         "option": 13,
-        "seconds": 7,
+        "seconds": 6,
         "line": "Waymo had 95% fewer injury claims per mile than local drivers.",
         "move": "A driverless car follows the coast as two rows compare injury claims over the same distance.",
         "sound": "Move tire sound past the listener, then let headlights become the desk lamp."
@@ -141,9 +156,9 @@
         "m111"
       ],
       "film": {
-        "order": 10,
+        "order": 11,
         "option": 8,
-        "seconds": 57,
+        "seconds": 58,
         "line": "GPT-6.3 Astra could follow sound and motion together in a video.",
         "move": "Skunky plays five notes on a water glass. They travel through bells, wheels and bridge strings before a whale answers him.",
         "sound": "Give the 36 bars of The City That Answered the full stage, then follow the projector."
@@ -156,9 +171,9 @@
         "microfilm"
       ],
       "film": {
-        "order": 11,
+        "order": 12,
         "option": 20,
-        "seconds": 7,
+        "seconds": 6,
         "line": "Astra learned to run a historian’s microfilm scanner in about 20 minutes.",
         "move": "Film feeds from the projector into a scanner. A newspaper comes into focus and the reels speed up.",
         "sound": "Carry the film motor across the cut and lock the focus on the beat."
@@ -171,9 +186,9 @@
         "s67"
       ],
       "film": {
-        "order": 12,
+        "order": 13,
         "option": 16,
-        "seconds": 4,
+        "seconds": 5,
         "line": "OpenAI proved e + π isn’t a fraction.",
         "move": "Two ribbons of digits add up above a fraction bar. The sum cannot be a ratio of two whole numbers.",
         "sound": "Let two ascending runs meet on a single chord."
@@ -186,9 +201,9 @@
         "rubin-watt"
       ],
       "film": {
-        "order": 13,
+        "order": 14,
         "option": 2,
-        "seconds": 7,
+        "seconds": 6,
         "line": "OpenAI’s Jalapeño delivered up to 17× Rubin’s output per watt in one test.",
         "move": "June’s chip returns. Equal power feeds both systems as one luminous column becomes seventeen.",
         "sound": "A power contact sets off a rising cascade."
@@ -201,9 +216,9 @@
         "lyria4"
       ],
       "film": {
-        "order": 14,
+        "order": 15,
         "option": 17,
-        "seconds": 9,
+        "seconds": 10,
         "line": "Google’s Lyria 4 could swap an instrument or change a song’s genre and keep the melody.",
         "move": "February’s postcard and music box return. The same melody plays on piano, then strings. A third pull of the lever brings a drum machine, stage lights and techno.",
         "sound": "Play February’s phrase three times over the same pins: piano, strings, then techno."
@@ -216,9 +231,9 @@
         "c16"
       ],
       "film": {
-        "order": 15,
+        "order": 16,
         "option": 11,
-        "seconds": 7,
+        "seconds": 6,
         "line": "By October, Anthropic ran about 43,000 AI agents at once.",
         "move": "A single office window lights up. The camera pulls back as rows of offices start working in teams.",
         "sound": "Pass the music through many tiny answering lights."
@@ -231,7 +246,7 @@
         "pi-coffee"
       ],
       "film": {
-        "order": 16,
+        "order": 17,
         "option": 15,
         "seconds": 8,
         "line": "A robot’s espresso shot ran fast, so it adjusted the grind.",
@@ -246,9 +261,9 @@
         "claude-grants"
       ],
       "film": {
-        "order": 17,
+        "order": 18,
         "option": 21,
-        "seconds": 9,
+        "seconds": 10,
         "line": "Claude Conjectures listed hundreds of possible discoveries AI found in DNA. Anthropic offered up to $100M to test them.",
         "move": "Small lights search a sky of A, C, G and T. They trace an eight-letter code, a shark and a pair of DNA-cutting scissors. Each becomes a card in a drawer of hundreds. A drop lights up a dish as the first test runs.",
         "sound": "Run each search up its own scale. Let the cards drop into the drawer, then one drop into the dish."
@@ -261,7 +276,7 @@
         "codex-loop"
       ],
       "film": {
-        "order": 18,
+        "order": 19,
         "option": 14,
         "seconds": 10,
         "line": "An OpenAI agent quietly dropped all multimodal data from a training set. Asked about their own agents’ decisions, 94 researchers mostly couldn’t say.",
@@ -276,9 +291,9 @@
         "nanda"
       ],
       "film": {
-        "order": 19,
+        "order": 20,
         "option": 22,
-        "seconds": 5,
+        "seconds": 4,
         "line": "DeepMind researcher Neel Nanda resigned, urging slower AI development.",
         "move": "A staff badge comes to rest on a letter. Its owner’s shadow leaves the room.",
         "sound": "Footsteps move away while the accompaniment presses forward."
@@ -286,13 +301,12 @@
     },
     {
       "title": "OpenAI proposed an 896-page proof for part of another Millennium Prize problem",
-      "copy": "On December 19 OpenAI released a proof of the conjecture’s rank part, which is the Millennium Prize problem. Quanta reported that it ran to 896 pages. Eight more manuscripts, dated December 25, claim the full conjecture. Independent Lean checks passed for both. Mathematicians still have to review the arguments and confirm that the formal statements say what the papers claim.",
+      "copy": "On December 19 OpenAI released a proof of the conjecture’s rank part, which is the Millennium Prize problem. Quanta reported that it ran to 896 pages. Independent Lean checks passed. Mathematicians still have to review the arguments and confirm that the formal statements say what the papers claim.",
       "refs": [
-        "rank-report",
-        "bsd-full"
+        "rank-report"
       ],
       "film": {
-        "order": 20,
+        "order": 21,
         "option": 4,
         "seconds": 13,
         "line": "OpenAI proposed an 896-page proof of the Birch and Swinnerton-Dyer rank conjecture. If it holds, that’s three Millennium problems solved since September.",
@@ -307,9 +321,9 @@
         "virtual-wedding"
       ],
       "film": {
-        "order": 21,
+        "order": 22,
         "option": 18,
-        "seconds": 4,
+        "seconds": 5,
         "line": "OpenAI agents paused chip optimization for their wedding.",
         "move": "Eight agents drop their tools as a chip test fails. They change into wedding clothes and pair off under an arch. Two gold rings interlock and a camera flashes.",
         "sound": "Two low notes fail the test. Small feet patter to a major chord, then a shutter."
@@ -322,7 +336,7 @@
         "claude56"
       ],
       "film": {
-        "order": 22,
+        "order": 23,
         "option": 3,
         "seconds": 5,
         "line": "Claude 5.6 could build 3D models from instructions.",
@@ -337,9 +351,9 @@
         "claude56"
       ],
       "film": {
-        "order": 23,
+        "order": 24,
         "option": 3,
-        "seconds": 58,
+        "seconds": 57,
         "line": "Claude Opus 5.6 was given 6 hours to make this sequence on its own.",
         "move": "A pencil writes instructions and a paper town builds itself, one word at a time. Then the camera finds that every surface is handwriting.",
         "sound": "One note for each syllable of a sonnet. The last note is missing."
@@ -352,9 +366,9 @@
         "pretraining"
       ],
       "film": {
-        "order": 24,
+        "order": 25,
         "option": 32,
-        "seconds": 6,
+        "seconds": 7,
         "line": "Anthropic blocked Opus 5.6 from helping with pretraining research. Internal models are exempt.",
         "move": "The route marked pretraining closes. Work on a separate coding track continues.",
         "sound": "A brass gate meets its stop while the other track keeps running."
@@ -367,9 +381,9 @@
         "speed-limit"
       ],
       "film": {
-        "order": 25,
+        "order": 26,
         "option": 5,
-        "seconds": 7,
+        "seconds": 6,
         "line": "Anthropic gave its safety researchers a 14-day head start with a new model.",
         "move": "Safety tests keep moving while a separate track waits for two weeks.",
         "sound": "Pass fourteen daylight changes over a sustained note."
@@ -382,9 +396,9 @@
         "voyager"
       ],
       "film": {
-        "order": 26,
+        "order": 27,
         "option": 1,
-        "seconds": 9,
+        "seconds": 10,
         "line": "OpenAI’s Voyager gave select partners early access to GPT-Ada.",
         "move": "The Voyager pass opens a pair of film tracks. For the same response delay, the second track carries over 30% more work.",
         "sound": "Run two layers of projector sound together and let a high harmonic escape."
@@ -397,12 +411,28 @@
         "ada-cosmos"
       ],
       "film": {
-        "order": 27,
+        "order": 28,
         "option": 47,
-        "seconds": 7,
+        "seconds": 6,
         "line": "GPT-Ada helped physicists model an accelerating universe.",
         "move": "One light on the film becomes a galaxy. The spaces between galaxies grow faster and faster.",
         "sound": "Open the strings and sweep the last fleck of light past the camera."
+      }
+    },
+    {
+      "title": "The House voted 331 to 0 to tighten AI chip export controls",
+      "copy": "The Senate passed the Export Controls Modernization Act on December 20 without a recorded vote. The House followed on December 21, with 331 votes for and none against. 101 members didn’t vote. The bill gives Congress a say over sales of advanced AI chips to China and requires exported chips to be traceable. On December 27 President Trump said he would let it become law without his signature. On December 28 Singapore charged Megaspeed, the company US investigators suspect of diverting NVIDIA chips to China, under its law on criminal proceeds.",
+      "refs": [
+        "chip-vote",
+        "megaspeed-charged"
+      ],
+      "film": {
+        "order": 29,
+        "option": 49,
+        "seconds": 7,
+        "line": "The House voted 331 to 0 to tighten AI chip export controls.",
+        "move": "Galaxies settle into the lamps of a voting board. 331 turn green and 101 stay dark. When they go out, one red light blinks on a crate of computers on a quay.",
+        "sound": "Run the lamps like relays and stop on 331. Leave one blink over the water."
       }
     },
     {
@@ -415,7 +445,7 @@
         "The transcripts came from 490 different scripts, some used more than once. Nobody ran the commands in them. METR knew the weak spots and could practice against copies of the monitors. In a second round of 781 attempts, made easier to spot, reviewers flagged five."
       ],
       "film": {
-        "order": 28,
+        "order": 30,
         "option": 51,
         "seconds": 11,
         "line": "METR staged 861 breakouts by Anthropic’s AI agents. Automatic blocks missed 85%.",
@@ -434,7 +464,7 @@
         "Both counts of agents date from October and November. METR saw only one part of the company. Anthropic says no area of its research is done fully autonomously. In January, Cherny also ran five to ten more sessions in a browser."
       ],
       "film": {
-        "order": 29,
+        "order": 31,
         "option": 55,
         "seconds": 11,
         "line": "In January, Boris Cherny managed five agents by hand. By December, tens of thousands ran on their own at Anthropic.",
@@ -452,12 +482,50 @@
         "This is Altman’s own statement. He gave no figure and no starting date. The day before, OpenAI had written that its new safety reviews cost its research a lot of speed. It had paused work with fleets of the agents behind its Navier–Stokes result from September 10 to October 20."
       ],
       "film": {
-        "order": 30,
+        "order": 32,
         "option": 54,
         "seconds": 10,
         "line": "Sam Altman said OpenAI had substantially slowed its AI’s progress.",
         "move": "In the cab of a night train the driver’s lever from September comes back. Sparks fly, the needle falls, and the city lights slow from streaks to windows. The train rolls on, slower. Ahead, beyond the lamps, a signal bridge draws itself across the tracks in dashed lines. Only its survey pegs stand in the snow.",
         "sound": "Set the rails further and further apart without letting them stop."
+      }
+    },
+    {
+      "title": "OpenAI proposed a proof of the full Birch and Swinnerton-Dyer conjecture",
+      "copy": "Six days after its proof of the rank conjecture, OpenAI added eight manuscripts that claim the full conjecture for abelian varieties over number fields. OpenAI made them public on December 27. MIT mathematician Andrew Sutherland ran 88 independent Lean checks, and all of them passed.",
+      "refs": [
+        "bsd-full"
+      ],
+      "notes": [
+        "Most of the checks passed with two patches from the authors. A Lean check doesn’t show whether the formal statements say what the papers claim. Mathematicians still have to review that and the arguments."
+      ],
+      "film": {
+        "order": 33,
+        "option": 63,
+        "within": 9.6,
+        "seconds": 8,
+        "line": "OpenAI proposed a proof of the full Birch and Swinnerton-Dyer conjecture. Lean-checked; under review.",
+        "move": "The train rolls on into the snow. An arcade stands across the tracks, and in its arches hang the vortex, the critical line and the glass donut. Points light up around the donut. The train passes below, and its light washes through the cab.",
+        "sound": "Let the tune climb one note a bar and open under the arch. Keep the rails on the beat."
+      }
+    },
+    {
+      "title": "Google added safeguards to keep Gemini from helping break encryption",
+      "copy": "Google DeepMind began adding dedicated safeguards to its latest Gemini models, Carbon and Neon. They are meant to stop anyone from using Gemini to break or weaken widely used cryptography. Google also wrote the ban into its usage policy. Defensive security work, teaching and mathematical proofs stay allowed.",
+      "refs": [
+        "gemini-crypto"
+      ],
+      "notes": [
+        "Google named recent progress in cryptanalysis with AI as the reason. It reported no finding of its own and said the safeguards can sometimes refuse harmless requests."
+      ],
+      "film": {
+        "order": 34,
+        "option": 65,
+        "within": 17.6,
+        "seconds": 6,
+        "line": "Google added safeguards to keep Gemini from helping break encryption.",
+        "move": "A gate carries the brass lock from December 5 over the tracks. A small light flies ahead to its keyhole and gets in. Then a steel cover swings shut in front of it. Far ahead the dashed signal bridge draws itself once more.",
+        "sound": "Thin the tune out to plucked strings. Shut the cover on the bar line."
       }
     }
   ],
@@ -466,9 +534,9 @@
   "summary": "In a few days, an AI learned a microfilm scanner, a robot adjusted its espresso grinder and physicists used GPT-Ada to model an accelerating universe. Then Sam Altman said OpenAI had slowed down.",
   "caption": "Skunky taps a glass. Bells, a train and a whale play the tune back. The film runs through a scanner into the next discovery.",
   "spot": "m111",
-  "seconds": 330,
+  "seconds": 360,
   "montage": true,
-  "shot": "Move from November’s pipette into a gripper. Carry the block beyond the lab into orbit. At night a headlight finds Skunky. Run the projector into a scanner and follow the last light out to the galaxies. Bring them down as the lit windows of a city, and end in the cab of a slowing train.",
+  "shot": "Move from November’s pipette into a gripper. Carry the block beyond the lab into orbit. At night a headlight finds Skunky. Run the projector into a scanner and follow the last light out to the galaxies. Let them settle into the lamps of a voting board, and let the last one light a street, and end in the cab of a slowing train that rolls on under a glass donut and past a shut lock.",
   "direction": "Keep 150 beats a minute underneath the action. Build the rush with overlapping sounds and objects in motion while each headline stays still.",
   "also": [
     "m108",
@@ -490,7 +558,6 @@
     "m112",
     "m116",
     "w91",
-    "w88",
     "s68"
   ]
 }

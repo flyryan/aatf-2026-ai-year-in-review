@@ -349,13 +349,15 @@ try{
     for(const [scene,phrase] of [
       ['memory',/drawer/],['orbit',/satellites/],['qwen',/Opus 4.6/],['astra',/given 6 hours/],
       ['scanner',/microfilm/],['lyria',/Lyria 4/],['agents',/43,000/],['claude',/3D/],
-      ['pretraining',/pretraining/],['wait',/14-day head start/],['voyager',/early access/],['cosmos',/universe/],
+      ['pretraining',/pretraining/],['wait',/14-day head start/],['voyager',/early access/],['cosmos',/universe/],['locks',/weaknesses in cryptography/],['vote',/331 to 0/],
       ['metr',/861 breakouts/],['thousands',/five agents by hand/],['slowdown',/substantially slowed/]
     ])assert.match(await seek(december+at[scene]+.74),phrase)
     // One scene hands over twice.
     assert.match(await seek(december+at.thousands+4),/tens of thousands/)
     assert.match(await seek(december+at.thousands+8),/under 3%/)
-    assert.match(await seek(december+end-.5),/how smart AI can get/)
+    assert.match(await seek(december+at.slowdown+9),/how smart AI can get/)
+    assert.match(await seek(december+at.slowdown+9.7),/full Birch and Swinnerton-Dyer conjecture/)
+    assert.match(await seek(december+end-.5),/Gemini from helping break encryption/)
     // Claude's film has a hard cut at each end. The description, the art and
     // the entry in Sources change on the same frame as the picture.
     const {cues:film}=await import('../src/opus/cues.ts')

@@ -1,8 +1,10 @@
 // Standalone game only. The drawing code and film sampler are silent.
-import {MILL} from './puzzle.ts'
+import {center} from './geometry.ts'
+import contacts from './contacts.json' with {type:'json'}
+import {CUP, MILL, signature} from './puzzle.ts'
 import {sequence, type Step} from './replay.ts'
 
-export const rate = 24000
+export const rate = contacts.rate
 const tau = 2 * Math.PI
 export type Cue = {at: number, pitch: number, duration: number, gain: number}
 
@@ -29,23 +31,46 @@ export function cues(step: Step, immediate = false): Cue[] {
   return notes
 }
 
+// The film's 24 moves, replayed at the interactive durations by
+// tools/sound-options/windmill_bank.py. The samples are embedded so even
+// the first tap works offline, without waiting for an audio decoder.
+const keyOf = (s: Step) => signature(s.before) + '/' + s.move
+const printed = new Map(sequence.map((s, i) => [keyOf(s), i]))
+const turns = sequence.flatMap((s,i) => s.move === 'turn' ? [i] : [])
+const rolls = sequence.flatMap((s,i) => s.move !== 'turn' && s.before.bells === s.after.bells &&
+  s.before.at !== CUP && s.move !== MILL ? [i] : [])
+
+export function contactIndex(step: Step) {
+  const exact = printed.get(keyOf(step))
+  if (exact !== undefined) return exact
+  // Free play can take other paths, visit a bell twice, or ring the
+  // lower bell first. A latched bell is a socket on every later visit.
+  if (step.before.at === CUP) return 0
+  if (step.move === MILL) return sequence.length - 1
+  if (step.before.bells !== step.after.bells) return step.after.at === 0 ? 10 : 16
+  const choices = step.move === 'turn' ? turns : rolls
+  return choices[(step.before.at * 7 + step.after.at + step.before.wheels[step.before.at]) % choices.length]
+}
+
 export function samples(step: Step, immediate = false) {
   const length = immediate ? (step.move === MILL ? 2.63 : step.settle) : step.duration + step.settle
   const pcm = new Float32Array(Math.ceil(rate*length))
-  if (!immediate && step.move !== 'turn') {
-    let seed = 41, rough = 0, phase = 0
-    for (let i=0; i<step.duration*rate; i++) {
-      const u = i/(step.duration*rate), speed = 4*u*(1-u)
-      seed = (Math.imul(seed,1664525) + 1013904223) >>> 0
-      rough = .76*rough + .24*(seed/2147483648 - 1)
-      phase += tau * (169 + 98*speed) / rate
-      const seam = 1 + .29*Math.sin(tau*4*u*u*(3-2*u))
-      pcm[i] = (.023*rough + .004*Math.sin(phase))*speed*seam
-    }
+  const bytes = atob(contacts.clips[contactIndex(step)])
+  // In reduced motion, skip straight to the actual arrival transient.
+  const first = immediate ? Math.round((step.duration - .014) * rate) : 0
+  const n = Math.min(pcm.length, bytes.length / 2 - first)
+  for (let i = 0; i < n; i++) {
+    const j = (first + i) * 2
+    const sample = (bytes.charCodeAt(j) | (bytes.charCodeAt(j+1) << 8)) << 16 >> 16
+    pcm[i] = sample * contacts.level / 32768
+    if (immediate) pcm[i] *= Math.min(1, i/48, (n-1-i)/192)
   }
-  for (const cue of cues(step,immediate)) {
+  // Keep the game's own five-note victory phrase. All mechanical sounds,
+  // including the two bells, are already in the recording.
+  if (step.move !== MILL) return pcm
+  for (const cue of cues(step,immediate).slice(-5)) {
     const start = Math.round(cue.at*rate)
-    for (let i=0; i<cue.duration*rate; i++) {
+    for (let i=0; i<cue.duration*rate && start+i<pcm.length; i++) {
       const t = i/rate, p = tau*t*cue.pitch
       const env = Math.min(1,t*750)*Math.exp(-7*t/cue.duration)
       pcm[start+i] += env*cue.gain*(Math.sin(p)+.36*Math.sin(2.01*p)+.19*Math.sin(4.18*p))
@@ -69,12 +94,23 @@ export class Sound {
     this.voices.clear()
   }
   private buffer(c: AudioContext, step: Step, immediate: boolean) {
-    const key = [step.duration, step.after.bells ^ step.before.bells, immediate].join('/')
+    const key = [contactIndex(step), step.before.at, step.after.at, immediate].join('/')
     let buffer = this.cache.get(key)
     if (!buffer) {
       const pcm = samples(step,immediate)
-      buffer = c.createBuffer(1,pcm.length,rate)
-      buffer.getChannelData(0).set(pcm)
+      buffer = c.createBuffer(2,pcm.length,rate)
+      const left = buffer.getChannelData(0), right = buffer.getChannelData(1)
+      // Follow the drawing in free play, which can traverse a rail backwards.
+      // Use the same gain on all moves so the quieter pawls stay behind a bell.
+      const pan = (i: number) => Math.max(-.69, Math.min(.69, (center(i)[0]-500)/620))
+      const from = pan(step.before.at), to = pan(step.after.at)
+      for (let i=0; i<pcm.length; i++) {
+        const t = immediate ? 1 : Math.min(1, i/(rate * step.duration))
+        const p = from + (to-from)*t*t*(3-2*t)
+        const value = pcm[i]*4.9
+        left[i] = value*Math.sqrt(1-p)
+        right[i] = value*Math.sqrt(1+p)
+      }
       this.cache.set(key,buffer)
     }
     return buffer

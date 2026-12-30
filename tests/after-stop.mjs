@@ -4,6 +4,8 @@ import assert from 'node:assert/strict'
 // The player, when Safari's graphics process stops and comes back. tests/kept.mjs looks at the
 // pictures. Here it is about the order: first everything kept is forgotten, then the scene is
 // prepared again, and only then somebody paints. Sound and picture wait for each other.
+// The film, the pauses of its scenes and every wait below go by one clock, which only `turn` and
+// `wait` move on. So a slow machine sees the same film as a quick one.
 const log=[],ears=[],elements=new Map();let frames=new Map(),ids=0,now=0,down=false,refuses=false
 class Node extends EventTarget{
   style={setProperty(){}};dataset={};classList={add(){},remove(){},toggle(){},contains:()=>false}
@@ -25,6 +27,8 @@ Object.assign(globalThis,{document:page,location:{search:'',hash:'#t=3'},deviceP
   Audio:function(){return sound},HTMLButtonElement:Node,HTMLImageElement:class{},requestAnimationFrame:f=>{frames.set(++ids,f);return ids},cancelAnimationFrame:id=>frames.delete(id),
   window:Object.assign(new Node(),{document:page,navigator:{maxTouchPoints:0},setTimeout:()=>0,clearTimeout(){}})})
 performance.now=()=>now
+const alarms=new Map(),set=again=>(f,ms=0)=>{alarms.set(++ids,{f,at:now+ms,every:again&&ms});return ids},clear=id=>{alarms.delete(id)}
+Object.assign(globalThis,{setTimeout:set(false),setInterval:set(true),clearTimeout:clear,clearInterval:clear})
 const {player}=await import('../src/overture/player.ts'),{scene}=await import('../src/overture/stream.ts'),{emptied}=await import('../src/overture/kept.ts')
 let whole=true,open,plate='painted',ahead=async()=>{}
 emptied(()=>{log.push('forgotten');plate=undefined})
@@ -35,7 +39,18 @@ player({length:60,cues:[[0,'First']],playLabel:'Play',score:'',async load(){
 }})
 let at
 const settle=async()=>{for(let i=0;i<8;i++)await new Promise(go=>setImmediate(go))}
-const turn=async(n=1)=>{for(let i=0;i<n;i++){now+=1000/60;if(!sound.paused)sound.currentTime+=1/60;const due=[...frames.values()];frames.clear();for(const f of due)f(now);await settle()}}
+const wait=async ms=>{
+  const end=now+ms
+  for(;;){
+    const [id,next]=[...alarms].reduce((a,b)=>b[1].at<a[1].at?b:a,[0,{at:Infinity}])
+    if(next.at>end)break
+    now=next.at
+    if(next.every)next.at+=next.every;else alarms.delete(id)
+    next.f();await settle()
+  }
+  now=end
+}
+const turn=async(n=1)=>{for(let i=0;i<n;i++){await wait(1000/60);if(!sound.paused)sound.currentTime+=1/60;const due=[...frames.values()];frames.clear();for(const f of due)f(now);await settle()}}
 const stop=()=>{for(const kind of ['webglcontextlost','webglcontextrestored'])for(const el of ears)el.dispatchEvent(new Event(kind,{cancelable:true}))}
 const forgotten=()=>log.lastIndexOf('forgotten')
 await settle()
@@ -77,7 +92,7 @@ test('the next stop finds everything as the first one did',async()=>{
 test('a scene ahead that is only half painted starts over, and nothing of the first half comes after it',async()=>{
   const pieces=[],said=[],say=console.error;let times=0
   console.error=(...what)=>said.push(what);process.on('unhandledRejection',e=>said.push(e))
-  ahead=async pause=>{const mine=++times;for(let i=0;i<4;i++){await pause();pieces.push(mine)}}
+  ahead=async pause=>{const mine=++times;for(let i=0;i<4;i++){await pause?.();pieces.push(mine)}}
   const until=async there=>{for(let i=0;i<900&&!there();i++)await turn()}
   await until(()=>pieces.length>1)
   // The second stop comes while the scene is being prepared again.
@@ -86,17 +101,18 @@ test('a scene ahead that is only half painted starts over, and nothing of the fi
     const before=pieces.length
     assert.ok(pieces.filter(n=>n===nth).length<4,'it was interrupted')
     await until(()=>pieces.length>before);assert.equal(pieces[before],nth+1)
-    if(nth===2){await until(()=>pieces.length>=before+4);await new Promise(go=>setTimeout(go,80));assert.deepEqual(pieces.slice(before),[3,3,3,3])}
+    if(nth===2){await until(()=>pieces.length>=before+4);await turn(5);assert.deepEqual(pieces.slice(before),[3,3,3,3])}
   }
   await turn(30);console.error=say
   assert.equal(times,3,'and then it is ready')
+  assert.ok(sound.currentTime<40,'all of that before the film got there')
   assert.deepEqual(said,[]);assert.equal(page.body.dataset.state,'playing')
 })
 
 // In Chrome the film's own canvas is lost and back as well, half a second later and before WebGL.
 const hear=(kind,el=get('screen'))=>el.dispatchEvent(new Event(kind,{cancelable:true}))
-const wait=ms=>new Promise(go=>setTimeout(go,ms)),count=what=>log.filter(l=>l===what).length
-const timers=()=>process.getActiveResourcesInfo().filter(n=>n==='Timeout').length
+const count=what=>log.filter(l=>l===what).length
+const timers=()=>alarms.size
 const falls=()=>{down=true;hear('webglcontextlost',ears[0]);hear('contextlost')}
 test('one stop is over once, when WebGL is back, and nothing goes on waiting',async()=>{
   assert.equal(timers(),0)

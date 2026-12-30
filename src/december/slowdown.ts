@@ -4,7 +4,8 @@ import {source} from '../overture/plates.ts'
 import {gauge} from '../september/carriage.ts'
 import {lever} from '../september/throttle.ts'
 import {rush,travelled,speed as pace} from './thousands.ts'
-import {emptied} from '../overture/kept.ts'
+import {emptied,gone as free} from '../overture/kept.ts'
+import {arcade,glass,gate as closed,flier,below,apart,past,shine,places,type Scene,cues as sights} from './lineside.ts'
 
 // September's cab at night. Everything outside the glass stands still in one
 // world, and only the train moves through it, by way(t) meters. So lamps, rail
@@ -16,7 +17,10 @@ export const cues={
   sparks:[1.85,2.85,4.5],
   // The third of top speed that it keeps, and where the needle rests for it.
   rest:1/3,needle:.4,
-  plan:4.4
+  plan:4.4,
+  // Up to `held` it is December 23. Then the same train takes us past two more stories.
+  // From `joins` on every picture is the one of `extra` seconds before.
+  held:9.6,joins:22.8,extra:14.4
 }
 const [from,to]=cues.brake,joint=8,often=7.5,sag=1.75
 const left=(t:number)=>1-sat((t-from)/(to-from))
@@ -32,17 +36,17 @@ function joints(t:number){
 }
 export const way=(t:number)=>joint*joints(t)
 function when(n:number){
-  let a=0,b=13
+  let a=0,b=28
   for(let i=0;i<44;i++){const m=(a+b)/2;if(joints(m)<n)a=m;else b=m}
   return +((a+b)/2).toFixed(4)
 }
-export const clacks=Array.from({length:Math.floor(joints(12.4))+1},(_,n)=>when(n))
+export const clacks=Array.from({length:Math.floor(joints(12.4+cues.extra))+1},(_,n)=>when(n))
 // A lamp stands at every fourth joint.
 export const lamps=clacks.filter((_,n)=>n%4===1)
 
 // What hangs or stands loosely in the cab answers the brake by itself: the
 // driver's view leans forward and swings back, the cord goes on swinging.
-const step=1/240,early=-.6,late=13.6
+const step=1/240,early=-.6,late=13.6+cues.extra
 const [leans,swings,blown]=(()=>{
   const n=Math.ceil((late-early)/step)+1
   const lean=new Float32Array(n),swing=new Float32Array(n),blow=new Float32Array(n)
@@ -61,10 +65,25 @@ function read(list:Float32Array,t:number){
   return mix(list[i],list[i+1],x-i)
 }
 
+// Nine bars at an even speed are a whole number of lamps, joints and sleepers, but not of
+// everything that trembles, falls or blows. Each of those makes up its difference on the
+// way, too slowly to be seen. So the train arrives in exactly the picture it had left.
+type Way={t:number,k:number}
+const between=(t:number):Way|undefined=>t>cues.held&&t<cues.joins?{t,k:ease(cues.held+.8,cues.joins-.6,t)}:undefined
+const turn=(w:number,t:number,m?:Way)=>w*t-(m?m.k*(mod(w*cues.extra+Math.PI,TAU)-Math.PI):0)
+const later=way(cues.held+cues.extra)-way(cues.held),soon=way(cues.joins-cues.extra)
+// From one slope to the other: the camera's slow way in, and the same again later.
+function closing(t:number,m?:Way){
+  const at=(n:number)=>ease(4.2,12,n)
+  if(!m)return at(t)
+  const a=cues.held,b=cues.joins,n=b-a,u=(t-a)/n,d=(q:number)=>(at(q+.001)-at(q-.001))/.002*n,z=b-cues.extra
+  return at(a)*(2*u**3-3*u*u+1)+d(a)*(u**3-2*u*u+u)+at(z)*(3*u*u-2*u**3)+d(z)*(u**3-u*u)
+}
+
 // The painting is 600 units wide here. This is the point everything outside
 // comes from, in the big window.
 const ahead:Point=[500,118]
-function view(w:number,h:number,t:number){
+function view(w:number,h:number,t:number,m?:Way){
   const f=focus(w,h),{tall}=f
   // Upright, the window stands over the controls. Wide, its right frame closes the
   // picture, and the dark wall at the left is for the words.
@@ -73,11 +92,11 @@ function view(w:number,h:number,t:number){
   // We start with our face at the glass and step back into the cab. That makes
   // the window smaller, never the world behind it.
   const back=ease(.12,1.5,t),near=11.5*Math.min(w/1920,h/1080)*(tall?1.75:1)
-  const close=1+(tall?.025:.02)*ease(4.2,12,t)
+  const close=1+(tall?.025:.02)*closing(t,m)
   const lean=read(leans,t),shake=speed(t)*k*.3
   const s=Math.exp(mix(Math.log(near),Math.log(k*close),back))*(1+.07*lean)
-  return {x:mix(f.x,x,back)+shake*Math.sin(t*47)*.6,y:mix(f.y,y,back)+shake*Math.sin(t*61+1)+k*4.2*lean,
-    s,f:1000*f.k,tall,lean,back}
+  return {x:mix(f.x,x,back)+shake*Math.sin(turn(47,t,m))*.6,y:mix(f.y,y,back)+shake*Math.sin(turn(61,t,m)+1)+k*4.2*lean,
+    s,f:1000*f.k,tall,lean,back,m}
 }
 type View=ReturnType<typeof view>
 
@@ -98,25 +117,29 @@ houses.sort((a,b)=>b.z-a.z||Math.abs(b.x)-Math.abs(a.x))
 const far=Array.from({length:70},(_,i):[number,number,number]=>[(rand(i*3+2)-.62)*900,2+7*rand(i*5+1)**3,i%5])
 const nearest=1.4
 
-function street(c:C,v:View,s:number,blur:number,edge:number){
+// `veiled`: the houses that stand beside us in the last picture come out of the snowfall while
+// we are still far away. The others of them we have passed by then.
+function street(c:C,v:View,s:number,blur:number,edge:number,veiled=false){
   const {f}=v,floor=3.6,room=4.3
   for(const b of houses){
     const z0=b.z-s,z1=z0+b.long
-    if(z1<nearest+.4||z0>430)continue
+    if(z1<nearest+.4||z0>430||veiled&&b.z+b.long<soon)continue
     const a=Math.max(nearest,z0),q=f/a,r=f/z1,X=b.x*q,Y=(eye-b.high)*q
     if(b.x<0?b.x*r< -v.x-20:b.x*r>edge)continue
-    const haze=sat(z0/430),top=eye-b.high
+    const haze=sat(z0/430),top=eye-b.high,there=veiled?1-sat((z0-214)/24):1
+    if(there<=0)continue
+    c.globalAlpha=there
     // The front looks at us, the side runs along the track.
     if(z0>nearest){
       const wide=Math.sign(b.x)*b.wide*q
       c.fillStyle=haze>.5?'#17233d':'#111c33'
       c.fillRect(Math.min(X,X+wide),Y,Math.abs(wide),b.high*q)
-      c.fillStyle='#8fb0d1';c.globalAlpha=.55*(1-haze);c.fillRect(Math.min(X,X+wide),Y-.35*q,Math.abs(wide),.45*q);c.globalAlpha=1
+      c.fillStyle='#8fb0d1';c.globalAlpha=.55*(1-haze)*there;c.fillRect(Math.min(X,X+wide),Y-.35*q,Math.abs(wide),.45*q);c.globalAlpha=there
     }
     c.beginPath();c.moveTo(X,Y);c.lineTo(b.x*r,top*r);c.lineTo(b.x*r,eye*r);c.lineTo(X,eye*q);c.closePath()
     c.fillStyle=haze>.5?'#14203a':haze>.2?'#101a31':'#0b1427';c.fill()
     c.beginPath();c.moveTo(X,Y);c.lineTo(b.x*r,top*r);c.lineTo(b.x*r,(top-.45)*r);c.lineTo(X,(top-.45)*q);c.closePath()
-    c.fillStyle='#a9c4de';c.globalAlpha=.6*(1-haze);c.fill()
+    c.fillStyle='#a9c4de';c.globalAlpha=.6*(1-haze)*there;c.fill()
     // Lit rooms. At speed each one is drawn out along the track.
     const gold=new Path2D(),warm=new Path2D(),cool=new Path2D(),dark=new Path2D(),bars=new Path2D()
     const columns=Math.floor(b.long/room),floors=Math.floor((b.high-1)/floor)
@@ -145,11 +168,23 @@ function street(c:C,v:View,s:number,blur:number,edge:number){
         if(blur<2.6){quad(bars,w0+1,w0+1.09,down,up);quad(bars,w0,w1,down+.62,down+.7)}
       }
     }
-    c.globalAlpha=(1-.72*haze)*(2.1/(2.1+blur))**.4*sat((z1-nearest)/3)
+    c.globalAlpha=there*(1-.72*haze)*(2.1/(2.1+blur))**.4*sat((z1-nearest)/3)
     c.fillStyle='#ffcf73';c.fill(gold);c.fillStyle='#d98a3d';c.fill(warm);c.fillStyle='#7fe6dc';c.fill(cool)
     if(haze<.3){c.fillStyle='#40243066';c.fill(dark);c.fillStyle='#0d1629';c.fill(bars)}
     c.globalAlpha=1
   }
+}
+// What the houses on this side of a place hide of it.
+function hides(v:View,s:number,from:number){
+  const {f}=v,p=new Path2D()
+  for(const b of houses){
+    const z0=b.z-s,z1=Math.min(z0+b.long,from-s)
+    if(z0>=from-s||z1<nearest+.4)continue
+    const q=f/Math.max(nearest,z0),r=f/z1,X=b.x*q,top=eye-b.high
+    p.moveTo(X,top*q);p.lineTo(b.x*r,top*r);p.lineTo(b.x*r,eye*r);p.lineTo(X,eye*q);p.closePath()
+    if(z0>nearest)p.rect(Math.min(X,X+Math.sign(b.x)*b.wide*q),top*q,b.wide*q,b.high*q)
+  }
+  return p
 }
 const lanes=[0,-5.4,-10.8,5.4]
 function rails(c:C,v:View,s:number,fast:number,blur:number){
@@ -225,25 +260,29 @@ function posts(c:C,v:View,s:number,from:number,to:number){
 // ------------------------------------------------- asked for, and only a drawing
 const gate=way(12)+80,legs=[-21,11] as const
 const chalk='#c9fbf2'
-function plan(c:C,v:View,s:number,t:number){
-  if(t<cues.plan-.6)return
+// `t` is how far it is drawn, `now` what the wind knows. Its pegs can stay without it.
+function plan(c:C,v:View,s:number,t:number,now=t,pegs=t){
+  if(pegs<cues.plan-.6||gate-s<nearest)return
   // First the legs, then the beam from one to the other, then what hangs from it.
   const drawn=(from:number,to:number)=>ease(cues.plan+from,cues.plan+to,t)
   const z=gate-s,q=v.f/z
   c.save();c.scale(q,q);c.translate(0,eye)
   // What really is there: pegs with ribbons in the snow, a cord between them.
   const peg=(x:number,i:number)=>{
-    const wave=.35*Math.sin(t*5.2+i*1.9)+.15*Math.sin(t*11+i)
+    const wave=.35*Math.sin(now*5.2+i*1.9)+.15*Math.sin(now*11+i)
     spot(c,x,.1,2.6,.62,'#eef7ffb0','#dcecff00')
     rect(c,x-.2,-3.1,.4,3.1,.05,'#e6bf83',.1,'#2a1d1a');rect(c,x+.05,-3.1,.15,3.1,.03,'#8f6238')
     oval(c,x,-3.12,.3,.16,'#f6fbff')
     paint(c,`M${x+.1} -2.8Q${x+1.1} ${-3.2+wave} ${x+2.3} ${-2.7-wave}L${x+2.2} ${-2.05-wave}Q${x+1.1} ${-2.55+wave} ${x+.1} -2.15Z`,'#ff7b2b',.07,'#6b2412')
   }
   const feet=[legs[0]-1.7,legs[0]+1.7,legs[1]-1.7,legs[1]+1.7]
+  // Nobody drives through a cord: it goes with the drawing.
   c.globalAlpha=ease(cues.plan-.6,cues.plan+.5,t)
   c.beginPath();c.moveTo(feet[0],-1.5);for(let i=1;i<4;i++)c.quadraticCurveTo((feet[i-1]+feet[i])/2,-1.5+(i===2?.8:.15),feet[i],-1.5)
   c.strokeStyle='#ff9a55';c.lineWidth=.1;c.stroke()
+  c.globalAlpha=ease(cues.plan-.6,cues.plan+.5,pegs)
   feet.forEach(peg)
+  if(t<cues.plan-.3){c.restore();return}
   // The rest of it hangs in the air as lines, drawn from the ground up.
   const [a,b]=legs,beam=-18,crown=-22,wide=Math.max(.3,1.15*v.s/q)
   const part=(x:number,y:number,w:number,h:number,draw:()=>void)=>{
@@ -297,12 +336,12 @@ const flakes=Array.from({length:460},(_,i):[number,number,number]=>[(rand(i*3)-.
 function snow(c:C,v:View,t:number,s:number,blur:number){
   const {f}=v,sizes=[1,1.7,2.7,4.2].map(n=>n*v.f/1255)
   const bright=sizes.map(()=>new Path2D()),dim=sizes.map(()=>new Path2D())
-  const trail=.36*blur+.05
+  const trail=.36*blur+.05,k=v.m?.k??0,drift=k*(mod(later+23,46)-23),sink=k*(mod(1.5*cues.extra+5.5,11)-5.5)
   for(const [x0,y0,z0] of flakes){
-    const z=mod(z0-s,46)+.9
+    const z=mod(z0-s+drift,46)+.9
     // Closer than this a flake would be one long stroke for one frame.
     if(z<4.2)continue
-    const x=x0+.5*Math.sin(t*.9+z0),y=mod(y0-1.5*t,11)-.6
+    const x=x0+.5*Math.sin(turn(.9,t,v.m)+z0),y=mod(y0-1.5*t+sink,11)-.6
     const q=f/z,r=f/(z+trail),X=x*q,Y=(eye-y)*q
     if(X< -v.x-60||Y< -v.y-60)continue
     const wide=q*.03/v.f*1255,i=wide<1.3?0:wide<2.2?1:wide<3.6?2:3
@@ -366,22 +405,44 @@ function outside(c:C,v:View,s:Set,box:number[]){
   // The snow has a grain, and it runs past like everything else.
   const grain=new Path2D()
   for(let i=0;i<130;i++){
-    const z=mod(rand(i*9)*90-gonebyway,90)+3,x=(rand(i*5+3)-.72)*60,q=f/z,p=f/(z+.7+blur)
+    const ahead=mod(rand(i*9)*90-gonebyway,90)
+    const z=(v.m&&ahead+gonebyway>places.glass?mod(rand(i*9)*90-gonebyway+later,90):ahead)+3,x=(rand(i*5+3)-.72)*60,q=f/z,p=f/(z+.7+blur)
     if(lanes.some(n=>Math.abs(n-x)<2))continue
     grain.moveTo(x*q,eye*q);grain.lineTo(x*p,eye*p)
   }
   c.strokeStyle='#a9c3e2';c.globalAlpha=.3;c.lineWidth=.0022*f;c.stroke(grain);c.globalAlpha=1
+  if(v.m)street(c,v,gonebyway-later,blur,r,true)
   street(c,v,gonebyway,blur,r)
   rails(c,v,gonebyway,fast,blur)
+  const scene={c,v,s:gonebyway,t,a:s.a}
+  if(v.m)below(scene)
   // The headlamp lies on the snow ahead of us.
   c.globalCompositeOperation='screen'
   glow(c,0,.115*f,.23*f,.135*f,'#fff2cfb8','#ffe4ae52','#ffdc9a00')
   glow(c,0,.018*f,.2*f,.05*f,'#fff6df80','#ffe9bd2e','#ffe2a800')
   c.globalCompositeOperation='source-over'
+  if(v.m){passing(scene,box);return}
   // The lamps on this side of the gantry stand before it.
   posts(c,v,gonebyway,gate,Infinity)
   plan(c,v,gonebyway,t)
   posts(c,v,gonebyway,0,gate)
+}
+
+// Everything over the track, from the far end to us. The drawing goes out as the news
+// changes, and only its pegs stand there when we come by. Nine lamps on it is still only
+// asked for, and draws itself once more.
+function passing(scene:Scene,box:number[]){
+  const {c,v,s,t}=scene as Scene&{v:View},edges=box as [number,number,number,number],again=cues.plan+t-(cues.joins-1.45)
+  posts(c,v,s,gate+later,Infinity)
+  plan(c,v,s-later,again,t-cues.extra)
+  posts(c,v,s,places.gate,gate+later)
+  if(s<places.gate-nearest)apart(c,edges,ease(...sights.gate,t),g=>closed({...scene,c:g}))
+  posts(c,v,s,places.glass,places.gate)
+  if(s<places.arcade+places.deep-nearest)apart(c,edges,ease(...sights.arcade,t),g=>{const one={...scene,c:g};arcade(one);glass(one)},hides(v,s,places.arcade))
+  posts(c,v,s,gate,places.glass)
+  plan(c,v,s,cues.plan+1.4-(t-cues.held)*1.7,t,t)
+  posts(c,v,s,0,gate)
+  flier(scene)
 }
 
 // --------------------------------------------------------------------- the glass
@@ -392,20 +453,30 @@ const drifts:[string,number,number][]=[
   ['M568 163C561 175 552 178.5 540 180C530 181.2 522 180.8 514 180.4V192H568Z',556,170],
   ['M190 158C196 169 205 172 218 173.5C230 174.6 240 174.4 250 174.4V184H190Z',198,166]
 ]
-function pane(c:C,t:number,inside:number){
+function pane(c:C,t:number,inside:number,m?:Way){
   // Wet snow on the glass. The wind drives it aside, and when the wind drops
   // it runs down.
   const g=read(blown,t),fast=speed(t)**3,path=new Path2D(),fine=new Path2D()
-  drops.forEach(([a,b,r],i)=>{
-    const across=-34*fast-.6,down=8-5*fast
-    const x=192+mod(a*376-(34*g+.6*t)*r,376),y=mod(b*190+(8*t-5*g)*r,190)-4
-    const p=i%3?fine:path
+  const across=-34*fast-.6,down=8-5*fast,few:[number,Path2D,number][]=[]
+  const run=([a,b,r]:number[],p:Path2D,n:number,wind:number)=>{
+    const x=192+mod(a*376-(34*wind+.6*n)*r,376),y=mod(b*190+(8*n-5*wind)*r,190)-4
     p.moveTo(x,y);p.lineTo(x-across*.36*r+.01,y-down*.36*r)
+  }
+  drops.forEach((drop,i)=>{
+    const p=i%3?fine:path
+    if(!m){run(drop,p,t,g);return}
+    // One after the other dries up, and a new one lands where it will be needed.
+    const n=t-cues.extra,at=cues.held+.7+rand(i*17+2)*(cues.joins-cues.held-2),wind=read(blown,9)+(n-9)*fast
+    const old=1-ease(at,at+.5,t),fresh=ease(at+.5,at+1,t)
+    if(old===1)run(drop,p,t,g)
+    else if(fresh===1)run(drop,p,n,wind)
+    else{const one=new Path2D();if(old>0)run(drop,one,t,g);else run(drop,one,n,wind);few.push([old||fresh,one,i%3])}
   })
   c.lineCap='round';c.strokeStyle='#e8f3ff'
   // With our face at the glass the flakes on it are out of focus. They come with the frame.
   const sharp=ease(.55,1,inside)
   c.globalAlpha=.46*sharp;c.lineWidth=.8;c.stroke(path);c.globalAlpha=.4*sharp;c.lineWidth=.5;c.stroke(fine)
+  for(const [k,p,thin] of few){c.globalAlpha=k*(thin?.4:.46);c.lineWidth=thin?.5:.8;c.stroke(p)}
   c.globalAlpha=.055*inside;c.fillStyle='#dcebff'
   for(const [x,wide] of [[430,26],[470,9],[330,16],[238,12]]){
     c.beginPath();c.moveTo(x+40,-2);c.lineTo(x+40+wide,-2);c.lineTo(x-34+wide,190);c.lineTo(x-34,190);c.closePath();c.fill()
@@ -437,7 +508,8 @@ function controls(c:C,v:View,t:number,light:number,burn:number){
   q.setTransform(1,0,0,1,0,0);q.clearRect(0,0,W,H);q.setTransform(k,0,0,k,-x*k,-y*k)
   // The dial's sweep is 4.5, and September's needle turns 2.516 for one.
   const v0=.955,turn=(v0-cues.needle)/(1-cues.rest),shown=v0-turn*(1-speed(t-.07))
-  gauge(q,t,(1.575+2.25-4.5*shown)/2.516)
+  // Its needle trembles 17 and 39 times in two pi seconds, so that is a whole number of both.
+  gauge(q,t-(v.m?v.m.k*(cues.extra-2*TAU):0),(1.575+2.25-4.5*shown)/2.516)
   lever(q,105.16+Math.max(0,t-cues.lever[0]))
   q.globalCompositeOperation='source-atop'
   q.fillStyle=tint(q,250,0,470,0,`rgba(7,14,34,${mix(.34-.2*light-.08*burn,.8,dusk)})`,`rgba(9,14,30,${mix(.42-.22*light,.86,dusk)})`);q.fillRect(x,y,w,h)
@@ -448,9 +520,10 @@ function controls(c:C,v:View,t:number,light:number,burn:number){
   c.globalAlpha=1-dusk;glow(c,404,252,66,56,'#ffcf8478','#ffa64a30','#ff942600');c.globalAlpha=1
   c.globalCompositeOperation='source-over'
 }
-function cord(c:C,t:number){
+function cord(c:C,t:number,m?:Way){
   // The whistle cord hangs from the frame, and hangs on when the train doesn't.
-  const a=-.42*read(swings,t)-.02*speed(t)*Math.sin(t*9.1)-.012*Math.sin(t*2.3),long=47
+  const swing=m?mix(read(swings,t),read(swings,t-cues.extra),ease(sights.shut-.2,cues.joins,t)):read(swings,t)
+  const a=-.42*swing-.02*speed(t)*Math.sin(turn(9.1,t,m))-.012*Math.sin(turn(2.3,t,m)),long=47
   c.save();c.translate(322,47);c.rotate(a)
   rect(c,-3.4,-3,6.8,5,1.4,'#8b6237',.8,'#1a1319')
   c.beginPath();c.moveTo(0,1);c.quadraticCurveTo(a*7,long*.55,0,long);c.strokeStyle='#120e17';c.lineWidth=1.9;c.stroke();c.strokeStyle='#a98656';c.lineWidth=.8;c.stroke()
@@ -461,8 +534,38 @@ function cord(c:C,t:number){
   c.restore()
 }
 
+// The glass goes by over our heads: its light comes in through one window after the other,
+// and it lies in the glass of the dial.
+const cold:Partial<Record<string,HTMLCanvasElement>>={}
+const warm=()=>{for(const k of Object.keys(cold)){free(cold[k]);delete cold[k]}}
+emptied(warm,'december')
+function chilled(a:Set['a'],name:string){
+  const kept=cold[name]
+  if(kept)return kept
+  const q=sheet(960,540);q.drawImage(source(a['cab-'+name]),0,0,960,540)
+  // The same light and shade, in the colour of the glass.
+  q.globalCompositeOperation='color';q.fillStyle='#3fc4c8';q.fillRect(0,0,960,540)
+  return cold[name]=q.canvas
+}
+const passes=(t:number,at:number,wide:number)=>shine(t)*Math.exp(-(((places.glass-way(t)-at)/wide)**2))
+function gleam(c:C,t:number){
+  const d=places.glass-way(t),k=shine(t)*sat((75-d)/45)*ease(-4,8,d)
+  if(k<=0)return
+  c.save();c.translate(407,254);c.transform(.95,.19,-.27,.83,0,0);c.beginPath();c.arc(0,0,50,0,TAU);c.clip()
+  const u=sat((60-d)/62),r=mix(7,21,u*u),y=mix(-34,20,u*u)
+  // Only a shimmer that slides over the glass, as the dial is brighter than the night.
+  c.globalAlpha=k*.5;spot(c,8,y,r*3,r*2.2,'#2fb5ae','#58cfc455','#7af0dc00')
+  c.restore()
+}
+
 export function slowdown(s:Set){
-  const {c,w,h,t,a}=s,v=view(w,h,t)
+  // Rounded, so that a sleeper at the edge of the window falls on the same side as before.
+  if(s.t>=cues.joins){past();warm();ride({...s,t:+(s.t-cues.extra).toFixed(6)})}
+  else ride(s,between(s.t))
+}
+// Without `on` it is December 23, for the two seconds as well that the monitor of the ending shows.
+export function ride(s:Set,on?:Way){
+  const {c,w,h,t,a}=s,v=view(w,h,t,on)
   c.fillStyle=night;c.fillRect(0,0,w,h)
   const X=(x:number)=>v.x+(x-ahead[0])*v.s,Y=(y:number)=>v.y+(y-ahead[1])*v.s
   c.translate(v.x,v.y);c.rotate(-.02*v.lean);c.translate(-v.x,-v.y)
@@ -489,7 +592,7 @@ export function slowdown(s:Set){
   sparks(c,dip,t)
   c.restore()
   c.translate(v.x,v.y);c.scale(v.s,v.s);c.translate(-ahead[0],-ahead[1])
-  if(v.back>0)pane(c,t,v.back)
+  if(v.back>0)pane(c,t,v.back,v.m)
   c.restore()
 
   c.translate(v.x,v.y);c.scale(v.s,v.s);c.translate(-ahead[0],-ahead[1])
@@ -502,9 +605,13 @@ export function slowdown(s:Set){
   for(const [name,k] of [['right',.12+glowing+each*r],['middle',.1+glowing+each*m],['left',.08+glowing+each*l],['ember',burn]] as const)if(k>.01){
     c.globalAlpha=Math.min(1,k);c.drawImage(source(a['cab-'+name]),0,0,600,tall)
   }
+  if(on)for(const [name,k] of [['right',.8*passes(t,15,11)],['middle',.95*passes(t,8,9)],['left',.95*passes(t,2.5,8)]] as const)if(k>.01){
+    c.globalAlpha=k;c.drawImage(chilled(a,name),0,0,600,tall)
+  }
   c.globalAlpha=1;c.globalCompositeOperation='source-over'
   if(X(230)<w&&Y(130)<h)controls(c,v,t,.6*m+.4*l,burn)
-  cord(c,t)
+  if(v.m)gleam(c,t)
+  cord(c,t,v.m)
   // The painting ends softly where the frame is taller.
   if(Y(0)>0){c.fillStyle=tint(c,0,-1,0,30,night,night+'b0',night+'00');c.fillRect(-60,-1.5,720,32)}
   if(Y(tall)<h){c.fillStyle=tint(c,0,tall-44,0,tall,night+'00',night+'90',night);c.fillRect(-60,tall-44,720,46)}

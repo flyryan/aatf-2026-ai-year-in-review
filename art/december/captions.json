@@ -76,6 +76,18 @@
       "action": "A developer ran a compressed copy on a desktop with a GeForce RTX 5090. On its screen a film clip is attached to a prompt. Qwen4 answers as it plays: “A plane flies over the ocean, then turns toward the sunrise.”"
     }
   },
+  "locks": {
+    "stamp": "OpenAI & Anthropic  ·  December 5",
+    "lines": [
+      "Testing unreleased AI,",
+      "both labs found",
+      "*weaknesses in cryptography",
+      "*that protects the internet.",
+      "+No immediate threat,",
+      "+they said."
+    ],
+    "action": "The power light of the computer goes into the keyhole of an old door. Inside, the pins of the lock stand like a range of brass mountains. A thin line of light finds a way between them to the other side. The door stays shut. Across the city, one window after another gets a new lock."
+  },
   "edit": {
     "stamp": "Google  ·  December 8",
     "lines": [
@@ -331,6 +343,16 @@
     ],
     "action": "One light on the film becomes a galaxy. The spaces between galaxies grow faster and faster."
   },
+  "vote": {
+    "stamp": "Washington  ·  December 21",
+    "lines": [
+      "The House voted",
+      "*331 to 0",
+      "to tighten AI chip",
+      "export controls."
+    ],
+    "action": "The galaxies settle into the lamps of a dark voting board. 331 of 432 lamps turn green, 101 stay dark. They go out, and a small red light starts to blink on a crate of computers on a quay."
+  },
   "metr": {
     "stamp": "METR at Anthropic  ·  December 22",
     "lines": [
@@ -403,7 +425,34 @@
         "*how smart",
         "*AI can get."
       ],
-      "action": "Ahead, beyond the lamps, a signal bridge draws itself across the tracks in dashed lines. Only its survey pegs stand in the snow."
+      "still": 8.4,
+      "action": "Ahead, beyond the lamps, a signal bridge draws itself across the tracks in dashed lines. Only its survey pegs stand in the snow.",
+      "follow": {
+        "at": 9.6,
+        "stamp": "OpenAI  ·  December 25",
+        "lines": [
+          "OpenAI proposed",
+          "a proof of the full",
+          "*Birch and",
+          "*Swinnerton-Dyer",
+          "*conjecture.",
+          "+Lean-checked; under review."
+        ],
+        "still": 15,
+        "action": "The train goes on into the snow. Ahead an arcade of seven arches stands across the tracks. The glass donut hangs in the third, over our own track. Points light up around it, and a lantern still goes over it. The train passes below.",
+        "follow": {
+          "at": 17.6,
+          "stamp": "Google DeepMind  ·  December 27",
+          "lines": [
+            "Google added",
+            "safeguards to keep",
+            "Gemini from helping",
+            "*break encryption."
+          ],
+          "still": 20.95,
+          "action": "A gate carries the brass lock from December 5 over the tracks. A small light flies ahead to its keyhole and gets in twice. Then a steel cover swings shut in front of it. Far ahead the signal bridge is drawn once more, still in dashed lines."
+        }
+      }
     }
   }
 }

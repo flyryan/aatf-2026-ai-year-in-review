@@ -18,54 +18,44 @@ const beside=(arm,[u,v])=>{
 // How far the wrist is bent.
 const wrist=({elbow,wrist:[x,y],turn})=>angle(Math.atan2(elbow[1]-y,elbow[0]-x)-turn)
 
-test('Skunky’s finger touches the fifth terminal as it lights, and aims at the others',()=>{
+test('Skunky’s finger touches the fifth terminal as it lights',()=>{
   const rest=resting(0,0)
   const last=counting(rest,startTimes[4],tile),[x,y]=tip(last.arm),[u,v]=tile(4)
   assert.ok(Math.abs(x-u)<1.5&&Math.abs(y-v)<9,[x,y,u,v]+'')
-  for(let i=1;i<4;i++){
-    const {arm}=counting(rest,startTimes[i]+.1,tile),off=beside(arm,tile(i))
-    // A little over it, or the glass would hide his other fingers.
-    assert.ok(off<.17,i+' '+off)
-    assert.ok(tip(arm)[0]>tile(i)[0]+30,'the finger stays clear of the row')
-  }
-  assert.deepEqual(counting(rest,7.3,tile),{arm:rest,light:0})
+  assert.deepEqual(counting(rest,8,tile),{arm:rest,light:0})
   assert.deepEqual(counting(rest,12,tile),{arm:rest,light:0})
 })
 
-test('He reaches for the row once, for the fifth terminal, and holds back for the others',()=>{
-  const rest=resting(0,0),edge=tile(4)[0],last=startTimes[4],gap=t=>tip(counting(rest,t,tile).arm)[0]-edge
-  // While the others light he only drifts: no pushes, and never near the row.
-  const held=[];for(let t=startTimes[1]+.1;t<last-.62;t+=1/60)held.push(gap(t))
-  assert.ok(Math.min(...held)>20,'too near '+Math.min(...held))
-  held.forEach((x,i)=>assert.ok(!i||Math.abs(x-held[i-1])<.35,'a push at '+i))
-  // Then he draws back a little, and comes on in one go.
-  const from=Math.max(gap(last-.38),gap(last-.36))
-  assert.ok(from>held.at(-1)+3&&from<held.at(-1)+10,'draws back '+(from-held.at(-1)))
-  for(let t=last-.34,before=gap(last-.36);t<last;t+=1/60){const x=gap(t);assert.ok(x<=before+.01,'draws back at '+t);before=x}
-  // The tip is there as the window starts to light, not before. It rests, then lets go sideways.
-  assert.ok(gap(last-.15)>1.5&&gap(last-.04)<.5)
-  for(let t=last;t<last+.2;t+=1/60)assert.ok(Math.abs(gap(t))<.5,'it leaves at '+t)
-  const at=t=>tip(counting(rest,t,tile).arm),[x,y]=at(last),[u,v]=at(last+.4)
-  assert.ok(u-x>5&&Math.abs(v-y)<u-x,'he slides down the edge')
+test('His paw is on its way up until the tap, never waits in the air, and goes straight home',()=>{
+  const rest=resting(0,0),last=startTimes[4],at=t=>tip(counting(rest,t,tile).arm),end=at(last)
+  const left=t=>far(at(t),end),frame=1/60
+  // Every frame of the way brings the fingertip nearer, at a pace one can see.
+  for(let t=8.5;t<last-.05;t+=frame)assert.ok(left(t)-left(t+frame)>.6,'it waits at '+t)
+  // When the fourth lights it is still well away from the row.
+  assert.ok(left(startTimes[3])>45,'too early '+left(startTimes[3]))
+  // One tap: a tenth of a second at the glass, and off again, further with every frame.
+  for(let t=last;t<last+.07;t+=frame)assert.ok(left(t)<1,'it leaves at '+t)
+  for(let t=last+.12;t<11.6;t+=frame)assert.ok(left(t+frame)-left(t)>.2,'it waits on the way home at '+t)
+  assert.ok(left(last+.5)>50)
 })
 
-test('His paw gets brighter when a terminal lights, and not before',()=>{
+test('His paw gets brighter on its way to the lights, and most when a terminal lights',()=>{
   const rest=resting(0,0),light=t=>counting(rest,t,tile).light
-  for(const at of startTimes.slice(2)){
-    assert.ok(Math.abs(light(at-.1)-light(at-.3))<.005,'too early for '+at)
-    assert.ok(light(at+.09)>light(at-.1)+.05,'none for '+at)
-  }
+  for(let t=8.2;t<startTimes[4]+.08;t+=1/60)assert.ok(light(t+1/60)>=light(t),'darker at '+t)
+  const last=startTimes[4]
+  assert.ok(light(last+.09)-light(last-.1)>1.5*(light(last-.1)-light(last-.29)),'the tap does not show')
 })
 
-test('His wrist stays straight while he points',()=>{
+test('His wrist is straight at the tap, and never bent hard on the way',()=>{
   const rest=resting(0,0)
-  for(let t=8.4;t<10.4;t+=1/60)assert.ok(wrist(counting(rest,t,tile).arm)<.2,'at '+t)
+  for(let t=8.1;t<11.9;t+=1/60)assert.ok(wrist(counting(rest,t,tile).arm)<.7,'at '+t)
+  for(let t=10;t<10.45;t+=1/60)assert.ok(wrist(counting(rest,t,tile).arm)<.15,'at '+t)
 })
 
 test('His far arm leaves the desk and comes home without a jump, in a new shape every frame',()=>{
   const rest=resting(0,0)
-  let before=counting(rest,7.3,tile),quick=0
-  for(let t=7.3;t<12;t+=1/60){
+  let before=counting(rest,8,tile),quick=0
+  for(let t=8;t<12;t+=1/60){
     const now=counting(rest,t,tile),{arm}=now,past=before.arm
     for(const joint of ['wrist','elbow'])assert.ok(far(arm[joint],past[joint])<13,joint+' '+far(arm[joint],past[joint])+' at '+t)
     for(const name of digits){
@@ -78,10 +68,10 @@ test('His far arm leaves the desk and comes home without a jump, in a new shape 
     for(const [a,b] of [[arm.wrist,arm.elbow],[arm.elbow,arm.shoulder]]){
       const l=far(a,b);assert.ok(l>42&&l<130,l+' at '+t)
     }
-    if(t>7.6&&t<8.1||t>10.7&&t<11.5)assert.ok(far(tip(arm),tip(past))>.2,'still at '+t)
+    if(t>8.4&&t<10.1||t>10.4&&t<11.6)assert.ok(far(tip(arm),tip(past))>.2,'still at '+t)
     before=now
   }
-  assert.ok(quick>8)
+  assert.ok(quick>4&&quick<8,'pace '+quick)
 })
 
 test('The paw rises before its finger is stretched, and lands with the fingertips last',()=>{

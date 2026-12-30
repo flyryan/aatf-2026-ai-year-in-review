@@ -29,6 +29,11 @@
     "title": "Qwen on a gaming PC",
     "detail": "Qwen4 trailed Claude Opus 4.6 by three points on GPQA Diamond. It accepts video input and up to a million tokens. A developer ran a compressed version with a shorter context on a PC with an RTX 5090."
   },
+  "locks": {
+    "at": 3.6,
+    "title": "The one way through",
+    "detail": "Testing unreleased models, OpenAI and Anthropic each found weaknesses in some of the cryptography that protects the internet. The light finds the only gap between the pins. The door stays shut, because the companies saw no immediate threat, and the town changes its locks."
+  },
   "edit": {
     "at": 3.7,
     "title": "One picture, four layers",
@@ -134,6 +139,11 @@
     "title": "An accelerating universe",
     "detail": "GPT-Ada helped physicists propose a simpler model of an accelerating universe in M-theory. As the camera moves, the distance between the galaxies grows faster and faster."
   },
+  "vote": {
+    "at": 2.95,
+    "title": "331 to 0",
+    "detail": "Each lamp stands for a member of the House. 331 voted for tighter export controls on AI chips and nobody against. 101 lamps stay dark because those members didn’t vote. Exported chips would have to be traceable, so a light stays on the crate."
+  },
   "metr": {
     "at": 8.2,
     "title": "A test of the guards",
@@ -147,6 +157,6 @@
   "slowdown": {
     "at": 8.4,
     "title": "The throttle comes back",
-    "detail": "OpenAI CEO Sam Altman said the company had substantially slowed its AI’s progress. He proposed a US agency to limit how smart AI can get. The slowdown is OpenAI’s own statement. The train gets slower and doesn’t stop."
+    "detail": "OpenAI CEO Sam Altman said the company had substantially slowed its AI’s progress. He proposed a US agency to limit how smart AI can get. The slowdown is OpenAI’s own statement. The train gets slower and doesn’t stop. It passes under the glass donut of the Birch and Swinnerton-Dyer conjecture and a lock that shuts a light out."
   }
 }

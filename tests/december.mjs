@@ -17,7 +17,10 @@ test('December shots, caption holds and Sources share one musical clock',()=>{
   assert.equal(Math.round(end),outline.seconds)
   assert.ok(Math.abs(sheet.bars*bar-end)<1e-9)
   const script=[outline,...outline.beats].filter(s=>s.film).map(s=>s.film)
-  assert.deepEqual(script.map(s=>s.option),shots.map(s=>s.option))
+  // A story without a shot of its own starts `within` seconds into the one before it.
+  const own=script.filter(s=>!s.within),inside=i=>script.slice(script.indexOf(own[i])+1,script.indexOf(own[i+1])<0?undefined:script.indexOf(own[i+1]))
+  assert.deepEqual(own.map(s=>s.option),shots.map(s=>s.option))
+  for(const i of own.keys())for(const s of inside(i))assert.ok(track.some(c=>c.id===shots[i].id&&Math.abs(c.start-shots[i].start-s.within)<1e-6),'headline at '+s.within)
   let bars=0,time=0
   for(const [i,shot] of shots.entries()){
     assert.equal(shotAt(shot.start),i)
@@ -27,7 +30,7 @@ test('December shots, caption holds and Sources share one musical clock',()=>{
     assert.equal(shotAt(shot.start+shot.hold),i)
     assert.ok(cards[shot.id].lines.length&&cards[shot.id].action)
     bars+=shot.bars
-    time+=script[i].seconds
+    time+=[own[i],...inside(i)].reduce((n,s)=>n+s.seconds,0)
   }
   assert.equal(bars,sheet.bars)
   assert.equal(time,Math.round(end))
@@ -59,8 +62,8 @@ test('Claude’s film fills 35 bars between the plane and the station, after one
   assert.equal(shots[i].option,shots[i-1].option)
   assert.equal(shots[i].bars,sonnet.bars+1)
   assert.equal(sonnet.prelude,bar)
-  assert.equal(Math.round(at.opus*48000),10137600)
-  assert.equal(Math.round(poem*48000)-10137600,76800)
+  assert.equal(Math.round(at.opus*48000),10598400)
+  assert.equal(Math.round(poem*48000)-10598400,76800)
   assert.equal(Math.round(at.pretraining*48000)-Math.round(poem*48000),sonnet.duration*48000)
   assert.equal(guest,sonnet.duration)
   assert.equal(cards.opus.lines.join(' ').replaceAll('*',''),credit)

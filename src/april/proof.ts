@@ -25,13 +25,15 @@ function paper(stock:HTMLImageElement){
   return c.canvas
 }
 // The light comes from the upper left. Soften the outline of the arm once and
-// lay it to the right of the arm on every frame: one shadow for the forearm and
-// one for the upper arm. They fade into each other at the elbow, so that both
-// together are as dark there as each is alone.
-const margin=60,{elbow}=pen
+// lay it to the right of the arm on every frame: a shadow each for the paw, the
+// forearm and the upper arm. Two neighbors fade into each other at the joint, so
+// that both together are as dark there as each is alone.
+type Joint={x:number,from:number,to:number}
+const margin=60,{wrist,elbow}=pen
 function shaded(cel:HTMLImageElement){
-  const [from,to]=[elbow.from+margin,elbow.to+margin],w=(pen.width+2*margin)/2
-  const half=(top:number,bottom:number,ink:(k:number)=>number)=>{
+  const w=(pen.width+2*margin)/2,whole=pen.height+2*margin
+  const part=(above?:Joint,below?:Joint)=>{
+    const top=above?above.from+margin:0,bottom=below?below.to+margin:whole
     const c=sheet(w,(bottom-top)/2)
     c.scale(.5,.5);c.translate(0,-top)
     c.save()
@@ -39,20 +41,24 @@ function shaded(cel:HTMLImageElement){
     c.drawImage(cel,margin-4000,margin,pen.width,pen.height)
     c.restore()
     c.globalCompositeOperation='destination-in'
-    const g=c.createLinearGradient(0,from,0,to)
-    for(let i=0;i<=8;i++)g.addColorStop(i/8,`rgba(0,0,0,${ink(i/8)})`)
-    c.fillStyle=g;c.fillRect(0,top,2*w,bottom-top)
+    const fade=({from,to}:Joint,ink:(k:number)=>number)=>{
+      const g=c.createLinearGradient(0,from+margin,0,to+margin)
+      for(let i=0;i<=8;i++)g.addColorStop(i/8,`rgba(0,0,0,${ink(i/8)})`)
+      c.fillStyle=g;c.fillRect(0,top,2*w,bottom-top)
+    }
+    if(above)fade(above,k=>k/(1-.6*(1-k)))
+    if(below)fade(below,k=>1-k)
     return {image:c.canvas,top:top-margin,height:bottom-top}
   }
-  return {cel,fore:half(0,to,k=>1-k),upper:half(from,pen.height+2*margin,k=>k/(1-.6*(1-k)))}
+  return {cel,paw:part(undefined,wrist),fore:part(wrist,elbow),upper:part(elbow)}
 }
-// The upper arm turns by `bend` about the elbow, a little on every row of it.
-const folds=50
-function fold(c:C,bend:number,from:number,to:number){
-  const row=(elbow.to-elbow.from)/folds
-  for(let i=from;i<to;i++){
-    const y=elbow.from+i*row
-    c.translate(elbow.x,y);c.rotate(bend/folds);c.translate(-elbow.x,-y)
+// What lies below a joint turns about it, a little on every row of it.
+const folds=60
+function fold(c:C,{x,from,to}:Joint,bend:number,first=0,last=folds){
+  const row=(to-from)/folds
+  for(let i=first;i<last;i++){
+    const y=from+i*row
+    c.translate(x,y);c.rotate(bend/folds);c.translate(-x,-y)
   }
 }
 export function prepareProof(writing:HTMLImageElement,stock:HTMLImageElement){
@@ -80,9 +86,9 @@ function write(c:C,t:number,arm:Proof['arm']){
     }
   }
   if(t>=gone)return
-  // He writes with his left paw. The forearm turns about the graphite tip, and
-  // the upper arm about the elbow, back toward his body below the page.
-  const {x,y,lift,turn,size:k,bend}=penAt(t),alpha=c.globalAlpha
+  // He writes with his left paw. It turns about the graphite tip, the forearm about
+  // the wrist and the upper arm about the elbow, back to his shoulder below the page.
+  const {x,y,lift,turn,size:k,...bent}=penAt(t),alpha=c.globalAlpha
   const place=(dx:number,dy:number,ink:number)=>{
     c.globalAlpha=alpha*ink
     c.translate(x+dx,y+dy);c.rotate(turn);c.scale(k,k);c.translate(-pen.tip[0],-pen.tip[1])
@@ -90,8 +96,8 @@ function write(c:C,t:number,arm:Proof['arm']){
   // The shadow of the arm, then the darker one between the graphite and the
   // heel of the paw. Point and shadow meet on the page and part on a lift.
   c.save();place(4+12*lift,7+23*lift,.6-.26*lift)
-  const shadow=({image,top,height}:Proof['arm']['fore'])=>c.drawImage(image,-margin,top,pen.width+2*margin,height)
-  shadow(arm.fore);fold(c,bend,0,folds);shadow(arm.upper);c.restore()
+  const shadow=({image,top,height}:Proof['arm']['paw'])=>c.drawImage(image,-margin,top,pen.width+2*margin,height)
+  shadow(arm.paw);fold(c,wrist,bent.wrist);shadow(arm.fore);fold(c,elbow,bent.bend);shadow(arm.upper);c.restore()
   c.save();place(9*lift,21*lift,.9*(1-.9*lift)**2);c.translate(...pen.tip)
   paint(c,'M0 0Q-15 163 -86 343L-218 412Q-146 184 0 0Z',tint(c,0,0,-131,299,'#351d19b0','#33181170','#33181100'))
   c.restore()
@@ -102,13 +108,18 @@ function write(c:C,t:number,arm:Proof['arm']){
   // what it covers there is the same drawing: no seam, and no gap where the arm opens.
   c.save();place(0,0,1)
   const strip=(from:number,to:number)=>c.drawImage(arm.cel,0,from,pen.width,to-from,0,from,pen.width,to-from)
-  const row=(elbow.to-elbow.from)/folds
-  strip(0,elbow.from)
-  for(let i=0;i<folds;i++){
-    fold(c,bend,i,i+1)
-    const y=elbow.from+i*row
-    strip(y-4,i<folds-1?y+row:pen.height)
+  let from=0
+  for(const [joint,bend] of [[wrist,bent.wrist],[elbow,bent.bend]] as const){
+    const row=(joint.to-joint.from)/folds
+    strip(Math.max(0,from-6),joint.from)
+    for(let i=0;i<folds;i++){
+      fold(c,joint,bend,i,i+1)
+      const y=joint.from+i*row
+      strip(y-6,y+row)
+    }
+    from=joint.to
   }
+  strip(from-6,pen.height)
   c.restore()
 }
 
@@ -137,7 +148,10 @@ function connect(c:C,t:number){
 export function proofView(w:number,h:number,t:number){
   const a=w/h,small=a<1.12,zoom=ease(1.25,8.21,t)
   const width=small?Math.max(521,a*834):Math.max(891,a*540)
-  const view=(z:number)=>shot(w,h,663,259,width/(1+.077*z),small?.5:.68,small?.629:.466)
+  // The taller the picture, the more of his arm it shows. There the page lies lower at
+  // first, close to him while he writes the 6, and the camera follows him down to the 10.
+  const near=Math.min(180,Math.max(0,width/a-500))*(1-ease(1.86,3.1,t))
+  const view=(z:number)=>shot(w,h,663,259-near,width/(1+.077*z),small?.5:.68,small?.629:.466)
   return {...panToPaper(glassCamera(w,h,deskEnd),view(zoom),view(0),t),zoom}
 }
 export function drawProof(c:C,w:number,h:number,age:number,low:boolean,p:Proof,sky:HTMLImageElement,room:Night,s:Specimen){

@@ -306,5 +306,57 @@
     "confidence": "primary",
     "tier": 2,
     "archive": "https://news.aatf.ai/?date=2026-12-29&category=news#item-07643c0a6bf3"
+  },
+  {
+    "key": "chip-vote",
+    "month": 12,
+    "date": "2026-12-21",
+    "title": "The House voted 331 to 0 to tighten AI chip export controls",
+    "detail": "The Senate had passed the Export Controls Modernization Act a day earlier. The bill gives Congress a say over sales of advanced AI chips to China, limits chipmaking equipment and requires exported chips to be traceable. President Trump said on December 27 that he would let it become law without his signature.",
+    "source": "https://clerk.house.gov/Votes/2026382",
+    "sourceLabel": "House Clerk, roll call 382",
+    "links": {
+      "What the bill requires": "https://www.gtlaw.com/en/insights/2026/12/us-congress-passes-sweeping-export-controls-modernization-act-of-2026-targeting-ai-chips-and-compute-but-impacting-all-exporters",
+      "CNBC, December 27": "https://www.cnbc.com/2026/12/27/trump-chip-export-control-bill.html"
+    },
+    "confidence": "primary",
+    "tier": 1,
+    "archive": "https://news.aatf.ai/?date=2026-12-22&category=news#item-fd5a7759068c",
+    "archives": [
+      "https://news.aatf.ai/?date=2026-12-28&category=news#item-a79100236e88"
+    ]
+  },
+  {
+    "key": "megaspeed-charged",
+    "month": 12,
+    "date": "2026-12-28",
+    "title": "Singapore charged Megaspeed in the NVIDIA chip case",
+    "detail": "US investigators suspect the company of diverting advanced NVIDIA chips to China. Singapore charged it under its law on the proceeds of serious crimes. Megaspeed has denied wrongdoing.",
+    "source": "https://www.theguardian.com/technology/2026/dec/28/singapore-charges-megaspeed-case-linked-nvidia-chips-china",
+    "sourceLabel": "The Guardian",
+    "links": {
+      "The charges": "https://www.qatar-tribune.com/article/271337/business/megaspeed-to-face-two-charges-in-singapore-amid-nvidia-chip-probe"
+    },
+    "confidence": "reported",
+    "tier": 2,
+    "archive": "https://news.aatf.ai/?date=2026-12-29&category=news#item-7652fce639f1"
+  },
+  {
+    "key": "gemini-crypto",
+    "month": 12,
+    "date": "2026-12-27",
+    "title": "Google added safeguards to keep Gemini from helping break encryption",
+    "detail": "Google DeepMind began adding dedicated safeguards to Gemini Carbon and Neon. They are meant to stop anyone from using the models to break or weaken widely used cryptography. Google also updated its usage policy. Defensive security work, teaching and mathematical proofs stay allowed.",
+    "source": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+    "sourceLabel": "Google DeepMind",
+    "links": {
+      "TechCrunch": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/"
+    },
+    "confidence": "primary",
+    "tier": 1,
+    "archive": "https://news.aatf.ai/?date=2026-12-28&category=news#item-ada124030844",
+    "archives": [
+      "https://news.aatf.ai/?date=2026-12-28&category=news#item-99cfc17fa9f4"
+    ]
   }
 ]

@@ -389,10 +389,10 @@ def quicken(p,b,keys):
         timpani(p,q+2,keys[0],-25.9,b+1,True)
 
 
-def render(name):
+def render(name, until=None, silent=False):
     first,last = takes[name]
     p = Section(first,last)
-    p.until = 4*last_bar.get(name,np.inf)
+    p.until = 4*(until or last_bar.get(name,np.inf))
     p.rests = [4*b for b in rests.get(name,(np.inf,np.inf))]
     if name=='Answer':
         answer(p)
@@ -413,6 +413,8 @@ def render(name):
         cylinder(p)
     sound_line(p,first,last)
     load.cache_clear()
+    if silent:
+        return p.hall(level=.49)
     print_take(name,p.hall(level=.49))
 
 

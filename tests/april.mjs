@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs'
 import sharp from 'sharp'
 import {sentence} from '../src/february/copy.ts'
 import {shots,descriptions} from '../src/april/copy.ts'
-import {strokes,factors,point,pencilAt,penAt,pen,gone,held} from '../src/april/nib.ts'
+import {strokes,factors,point,pencilAt,penAt,shoulderAt,joint,bones,pen,gone,held} from '../src/april/nib.ts'
 import {proofView} from '../src/april/proof.ts'
 import {april as cut,comparisonOpacity,roomFade} from '../src/april/timing.ts'
 import {after,before,frame,speed,turn} from '../src/april/whip.ts'
@@ -120,17 +120,55 @@ test('the graphite tracks the point of the pencil and the chord follows the thre
   }
 })
 
-// Where a point of the upper arm lies in the drawing once the arm is bent (`fold` in proof.ts).
-function folded(bend,x,y,folds=50){
-  const {elbow}=pen,row=(elbow.to-elbow.from)/folds
-  for(let i=folds-1;i>=0;i--){
-    const u=x-elbow.x,v=y-elbow.from-i*row,c=Math.cos(bend/folds),s=Math.sin(bend/folds)
-    x=elbow.x+c*u-s*v;y=elbow.from+i*row+s*u+c*v
+// Where a point of the drawing lies below his elbow, or below his wrist, once the arm is bent (`fold` in proof.ts).
+function folded({wrist,bend},x,y,folds=60){
+  for(const [j,by] of [[pen.elbow,bend],[pen.wrist,wrist]]){
+    if(j===pen.elbow&&y<j.to)continue
+    const row=(j.to-j.from)/folds,c=Math.cos(by/folds),s=Math.sin(by/folds)
+    for(let i=folds-1;i>=0;i--){
+      const u=x-j.x,v=y-j.from-i*row
+      x=j.x+c*u-s*v;y=j.from+i*row+s*u+c*v
+    }
   }
   return [x,y]
 }
+// The same on the page.
+const laid=(p,x,y)=>[p.x+p.size*(Math.cos(p.turn)*(x-pen.tip[0])-Math.sin(p.turn)*(y-pen.tip[1])),
+  p.y+p.size*(Math.sin(p.turn)*(x-pen.tip[0])+Math.cos(p.turn)*(y-pen.tip[1]))]
 
-test('his writing arm is as short as in the closing: a big paw, a short forearm, and a bent elbow',async()=>{
+test('his arm hangs from a shoulder: the elbow opens as he reaches up and folds as he comes down',()=>{
+  const writing=s=>Array.from({length:9},(_,i)=>s.start+(s.end-s.start)*i/8)
+  const at=(i,k)=>strokes.slice(...i).flatMap(writing).map(t=>penAt(t)[k]*180/Math.PI),mean=v=>v.reduce((a,b)=>a+b)/v.length
+  const six=[0,1],ten=[1,3],fifteen=[3,6]
+  // Up to the 6 his arm is longer than down at the 10 and the 15, never quite straight.
+  assert.ok(mean(at(six,'open'))>mean(at(ten,'open'))+15)
+  assert.ok(mean(at(six,'open'))>mean(at(fifteen,'open'))+15)
+  for(const o of at([0,6],'open'))assert.ok(o>80&&o<150,'the elbow is at '+o.toFixed())
+  // Across the page the forearm swings about the elbow, and the paw takes part of it.
+  const swing=i=>mean(at(i,'turn'))+mean(at(i,'wrist'))
+  assert.ok(swing(fifteen)-swing(ten)>12,'the forearm only slides along')
+  let last=penAt(0),step=0
+  for(let t=0;t<gone;t+=1/60){
+    const p=penAt(t),lower=p.turn+p.wrist
+    // The drawn joints lie where the bones meet, within a finger's breadth of his shoulder.
+    const wrist=laid(p,...joint(pen.wrist)),fore=Math.atan2(joint(pen.elbow)[1]-joint(pen.wrist)[1],joint(pen.elbow)[0]-joint(pen.wrist)[0])+lower
+    const elbow=[wrist[0]+bones[0]*Math.cos(fore),wrist[1]+bones[0]*Math.sin(fore)]
+    const above=Math.atan2(pen.height-joint(pen.elbow)[1],(pen.foot[0]+pen.foot[1])/2-joint(pen.elbow)[0])+lower+p.bend
+    const end=[elbow[0]+bones[1]*Math.cos(above),elbow[1]+bones[1]*Math.sin(above)],[X,Y]=shoulderAt(t)
+    assert.ok(Math.hypot(end[0]-X,end[1]-Y)<12,`off the shoulder by ${Math.hypot(end[0]-X,end[1]-Y).toFixed()} at ${t.toFixed(2)}`)
+    step=Math.max(step,...['turn','wrist','bend'].map(k=>Math.abs(p[k]-last[k])));last=p
+  }
+  assert.ok(step<.04,'a joint jumps by '+step.toFixed(3))
+})
+test('while he reaches up, his elbow stays below the picture on every screen',()=>{
+  for(const [w,h] of [[1920,1080],[1440,1080],[1376,1032],[1366,960],[1080,1920],[2160,1000],[390,844],[820,1180]])
+    for(let t=strokes[0].start;t<strokes[0].end;t+=1/30){
+      const p=penAt(t),{paper:f,zoom}=proofView(w,h,t),r=-.096+.039*zoom,[u,v]=laid(p,...folded({...p,bend:0},413,1190))
+      const down=(260+Math.sin(r)*(u-235)+Math.cos(r)*(v-224)-f.top)*w/f.width
+      assert.ok(down>.97*h,`the crook of his arm is ${(down/h).toFixed(2)} down at ${t.toFixed(2)}, ${w}x${h}`)
+    }
+})
+test('his writing arm is as short as in the closing: a big paw and a short forearm',async()=>{
   const {data,info}=await sharp('public/april/writing.webp').ensureAlpha().raw().toBuffer({resolveWithObject:true})
   const ink=y=>{const row=[];for(let x=0;x<info.width;x++)if(data[(y*info.width+x)*4+3]>128)row.push(x);return row}
   const middle=y=>{const row=ink(y);return [(row[0]+row.at(-1))/2,y]},wide=y=>{const row=ink(y);return row.at(-1)-row[0]}
@@ -150,9 +188,6 @@ test('his writing arm is as short as in the closing: a big paw, a short forearm,
   for(const s of strokes)for(let t=s.start;t<=s.end;t+=1/60){
     const p=penAt(t),part=paw*p.size/sheet
     assert.ok(part>.31&&part<.4,`the paw is ${part.toFixed(2)} of the sheet at ${t}`)
-    // From the wrist to the elbow, and from there toward the shoulder.
-    const [x,y]=folded(p.bend,...middle(pen.height-1)),a=Math.atan2(elbow[0]-wrist[0],elbow[1]-wrist[1]),b=Math.atan2(x-elbow[0],y-elbow[1])
-    assert.ok(b-a>.45,`the arm is straight at ${t}: ${(b-a).toFixed(2)}`)
   }
   // Wide, no more than one and a half paws of arm ever show below the wrist.
   for(const [w,h] of [[1920,1080],[2160,1000]])for(let t=strokes[0].start;t<gone;t+=1/60){
@@ -161,10 +196,6 @@ test('his writing arm is as short as in the closing: a big paw, a short forearm,
     const below=f.top+h*f.width/w-(260+Math.sin(r)*X+Math.cos(r)*Y)
     assert.ok(below<1.5*paw*p.size,`${(below/paw/p.size).toFixed(2)} paws of arm at ${t}, ${w}x${h}`)
   }
-  // The elbow follows without a jolt.
-  let last=penAt(0),step=0
-  for(let t=1/60;t<gone;t+=1/60){const p=penAt(t);step=Math.max(step,Math.abs(p.bend-last.bend),Math.abs(p.turn-last.turn));last=p}
-  assert.ok(step<.03,'the arm jumps by '+step.toFixed(3))
 })
 
 test('he writes the three numbers with his left paw, like everywhere else, and is off the page before they are joined',async()=>{
@@ -188,7 +219,7 @@ test('he writes the three numbers with his left paw, like everywhere else, and i
     for(const [w,h] of [[1920,1080],[1440,1080],[1080,1920],[2160,1000],[390,844],[360,800],[820,1180]]){
       const {paper:f,zoom}=proofView(w,h,t),r=-.096+.039*zoom
       for(const x of pen.foot){
-        const [u,v]=on(p,...folded(p.bend,x,pen.height)),X=u-235,Y=v-224
+        const [u,v]=on(p,...folded(p,x,pen.height)),X=u-235,Y=v-224
         const left=(663+Math.cos(r)*X-Math.sin(r)*Y-f.left)*w/f.width,down=(260+Math.sin(r)*X+Math.cos(r)*Y-f.top)*w/f.width
         assert.ok(left<0||down>h,`the arm ends in the picture at ${t}, ${w}x${h}`)
       }

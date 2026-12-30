@@ -108,7 +108,7 @@ export function passed<T extends object>(rest:(me:T)=>void,me:T,...only:Part[]){
 // isn't there long before the first one: a scene prepares it from 18 seconds before. On the clock of
 // the score, where the look back has the time before 0. tests/parts.mjs holds the times against the chapters' own.
 const parts={'look back':-99,opening:0,january:52,february:92,march:131,april:169,may:238,june:374,july:498,august:580,
-  september:673,october:873,november:1172,december:1540,ending:1869.6} as const
+  september:673,october:873,november:1172,december:1540,ending:1900} as const
 export type Part=keyof typeof parts
 export const borders=Object.entries(parts) as [Part,number][]
 const passing:{forget:()=>void,only:readonly Part[],rests?:boolean}[]=[],after=3,before=20
@@ -156,11 +156,16 @@ export function graphics(canvas:HTMLCanvasElement,options:WebGLContextAttributes
   if(!gl&&(stops||away))refused=true
   if(gl&&canvas.addEventListener){
     for(const one of lent)if(!one.deref())lent.delete(one)
+    // A restored canvas can be taken again on a later jump. Keep one weak reference across stops.
     const one=new WeakRef(gl);lent.add(one)
+    let pending:ReturnType<typeof setTimeout>|undefined
     canvas.addEventListener('webglcontextlost',()=>{
-      lent.delete(one)
-      if(taken){missing.set(gl,taken);setTimeout(tell,600)}
-    },{once:true})
+      if(!lent.delete(one))return
+      if(taken){missing.set(gl,taken);pending=setTimeout(tell,600)}
+    })
+    canvas.addEventListener('webglcontextrestored',()=>{
+      clearTimeout(pending);missing.delete(gl);lent.add(one)
+    })
   }
   return gl
 }

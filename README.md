@@ -1,6 +1,6 @@
 # AATF’s 2026 AI Year in Review
 
-[**Watch the film**](https://2026.aatf.ai/) · Through December 23 · 38:29 · [Start December at 26:12](https://2026.aatf.ai/#t=1572) · [Run it locally](#run-it-locally)
+[**Watch the film**](https://2026.aatf.ai/) · Through December 27 · 39:00 · [Start December at 26:12](https://2026.aatf.ai/#t=1572) · [Run it locally](#run-it-locally)
 
 The [first 32 seconds](https://2026.aatf.ai/#t=1) take us back to the last line of our 2025 review. “2026 will be faster.” Skunky copies the prediction into his notebook. You can still see it there when he starts counting agents.
 

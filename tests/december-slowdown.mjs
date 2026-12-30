@@ -52,7 +52,9 @@ test('a street lamp stands before the planned gantry until the gantry is the nea
   globalThis.document={createElement:()=>({width:1,height:1,getContext:()=>stage()})}
   try{
     const a=new Proxy({},{get:()=>({width:600,height:338})});let both=0
-    for(const [w,h] of [[1920,1080],[390,844],[970,1322]])for(let t=5;t<12;t+=.1){
+    for(const [w,h] of [[1920,1080],[390,844],[970,1322]])for(let t=5;t<cues.held+cues.extra+2.4;t+=.1){
+      // Between them the drawing goes out, and stands further on again.
+      if(t>=cues.held&&t<cues.joins)continue
       drawn.length=0;slowdown({c:stage(),w,h,t,a})
       const plan=drawn.findIndex(([ink])=>ink==='#c9fbf2'),gantry=drawn[plan][2]
       // How large a thing is drawn says how far away it is.

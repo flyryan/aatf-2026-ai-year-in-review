@@ -80,8 +80,8 @@ export const neighbourhood=[
   [68,197,36,.79,.7],[-18,-220,52,.09,.26],[-360,-189,111,.48,.63],
   [372,-244,109,.93,.52],[378,239,138,-.73,.52],[-343,287,135,-.24,.55]
 ]
-// A moving light for the next dispatch to pick up. It leaves the big galaxy, and
-// the towers of December 22 see it out of the picture.
+// A moving light that leaves the big galaxy. It is out of the picture before the
+// camera has found the board of the next scene.
 export function courier(c:C,t:number){
   const fly=Math.max(0,t-5.17)
   if(!fly)return
@@ -94,16 +94,13 @@ export function courier(c:C,t:number){
     c.restore()
   })
 }
-export function cosmos(s:Set){
-  const {c,w,h,k,x,y,a,t}=s
-  developed()
-  cover(c,a.universe,w,h,.67,.43)
-  c.fillStyle='#07132b43';c.fillRect(0,0,w,h)
-  locate(s)
-  const age=Math.max(0,t),g=expansion(age)
-  const left=-x/k,right=(w-x)/k,top=-y/k,bottom=(h-y)/k
-  const main=151+18*ease(.28,3,t)
-  c.save();c.globalCompositeOperation='lighter'
+// Every galaxy as this scene leaves it, the big one first: place, size, angle, tilt.
+export const everyone=[[0,0,169/1.29*1.26,-.41,.687],...neighbourhood]
+// Which part of the painting a frame shows, and the night over it.
+export const framing=[.67,.43] as const,veil='#07132b43'
+// Only the stars between these edges are drawn. The House's board (vote.ts) lets them fade.
+export function stars(c:C,t:number,[left,top,right,bottom]:readonly number[],show=1){
+  const g=expansion(Math.max(0,t))
   for(let j=1;j<=490;j++){
     const a=rand(j*37)*TAU,r=140+Math.sqrt(rand(j*41))*1030
     const i=r*Math.cos(a),b=r*Math.sin(a)
@@ -112,7 +109,7 @@ export function cosmos(s:Set){
     const dx=i*z,dy=b*z
     if(dx<left||dx>right||dy<top||dy>bottom)continue
     const size=1.56+rand(j+3)**4*5
-    c.globalAlpha=v*.83
+    c.globalAlpha=v*.83*show
     if(j%13===0){
       halo(c,dx,dy,size*3,size*3,j%2?'gold':'cyan')
       sparkle(c,dx,dy,size*1.6,.13)
@@ -122,6 +119,18 @@ export function cosmos(s:Set){
     }
   }
   c.globalAlpha=1
+}
+export function cosmos(s:Set){
+  const {c,w,h,k,x,y,a,t}=s
+  developed()
+  cover(c,a.universe,w,h,...framing)
+  c.fillStyle=veil;c.fillRect(0,0,w,h)
+  locate(s)
+  const g=expansion(Math.max(0,t))
+  const left=-x/k,right=(w-x)/k,top=-y/k,bottom=(h-y)/k
+  const main=151+18*ease(.28,3,t)
+  c.save();c.globalCompositeOperation='lighter'
+  stars(c,t,[left,top,right,bottom])
   // All centres accelerate apart. Bound disks spin but retain their
   // own diameters. No zoom of the background or stretching of galaxies.
   for(const [i,[u,v,b,angle,tilt]] of neighbourhood.entries()){

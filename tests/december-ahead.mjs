@@ -28,8 +28,12 @@ const {agents}=await import('../src/december/windows.ts')
 const {grants,oversight}=await import('../src/december/inquiry.ts')
 const {bsd}=await import('../src/december/arches.ts')
 const {wedding}=await import('../src/december/invitation.ts')
+const {hidden,shown}=await import('../src/december/rollcall.ts')
+const {vote}=await import('../src/december/vote.ts')
+const {metr}=await import('../src/december/metr.ts')
 const {thousands}=await import('../src/december/thousands.ts')
 const {slowdown}=await import('../src/december/slowdown.ts')
+const {seen}=await import('../src/december/lineside.ts')
 const {stage}=await import('../src/december/stage.ts')
 const {source}=await import('../src/overture/plates.ts')
 globalThis.document={createElement:()=>paper(1,1),fonts:{check:()=>true}}
@@ -46,22 +50,31 @@ const pixels=key=>sizes[key]??=(()=>{
   if(kind==='VP8L'){const n=b.readUInt32LE(21);return ((n&16383)+1)*((n>>>14&16383)+1)}
   return (b.readUIntLE(24,3)+1)*(b.readUIntLE(27,3)+1)
 })()
-const next=layer(),reel=[['lyria',lyria,fade.lyria],['agents',agents,fade.agents],['grants',grants,.184],['oversight',oversight,0],['bsd',bsd,.19],['wedding',wedding,fade.wedding],['thousands',thousands,.2],['slowdown',slowdown,.2]]
+const next=layer(),reel=[['lyria',lyria,fade.lyria],['agents',agents,fade.agents],['grants',grants,.184],['oversight',oversight,0],['bsd',bsd,.19],['wedding',wedding,fade.wedding],['vote',vote,0],['metr',metr,0],['thousands',thousands,.2],['slowdown',slowdown,.2]]
 // The landing keeps the last scene running on Skunky's monitor.
 const scenes=[
   ['desktop',at.qwen+slicing,at.qwen+slicing+.4,['studio','tail','torso','head','arm'],opening],
+  ['locks',at.locks-.4,at.edit+.16,['lock-old','lock-close','lock-barrel','lock-front','lock-rail'],opening],
   ['planet',at.planet-fade.planet,at.waymo+fade.waymo,['sidereal','universe'],opening],
   ['lyria',at.lyria-fade.lyria,at.agents+fade.agents,['stage','case','postcard'],s=>project(s,reel,()=>next(s.w,s.h))],
   // The study is under the laboratory: it comes into sight before the cut.
   ['oversight',at.oversight-.3,at.bsd+.19,[...late.oversight,'drafting-table'],s=>project(s,reel,()=>next(s.w,s.h))],
   ['bsd',at.bsd-.19,at.wedding+fade.wedding,['archive','torus'],s=>project(s,reel,()=>next(s.w,s.h))],
   ['wedding',at.wedding-fade.wedding,at.opus,['sidereal','chip'],s=>project(s,reel,()=>next(s.w,s.h))],
-  ['slowdown',at.slowdown-.2,end+12,[...late.slowdown],s=>project(s,reel,()=>next(s.w,s.h))]
+  ['chamber',at.vote,at.vote+hidden,['bezel','chamber','chamber-light'],s=>project(s,reel,()=>next(s.w,s.h))],
+  ['quay',at.vote+shown,at.metr,['quay','quay-light'],s=>project(s,reel,()=>next(s.w,s.h))],
+  // The sky of the street is also the one over the city after it.
+  ['metr',at.metr,at.slowdown+.2,[...late.metr,'sidereal'],s=>project(s,reel,()=>next(s.w,s.h))],
+  ['slowdown',at.slowdown-.2,end+12,[...late.slowdown],s=>project(s,reel,()=>next(s.w,s.h))],
+  // Two more stories stand by its track.
+  ['arcade',at.slowdown+seen.glass[0],at.slowdown+seen.glass[1],['torus'],s=>project(s,reel,()=>next(s.w,s.h))],
+  ['lock on the gate',at.slowdown+seen.gate[0],at.slowdown+seen.gate[1],['lock-old','lock-pins'],s=>project(s,reel,()=>next(s.w,s.h))]
 ]
 // Where one follows straight after the other, the next is unpacked while this one is on screen.
-const pairs=[['oversight','bsd'],['bsd','wedding']],of=name=>scenes.find(s=>s[0]===name)[3]
+const pairs=[['desktop','locks'],['oversight','bsd'],['bsd','wedding'],['chamber','quay'],['chamber','metr'],['quay','metr'],['metr','slowdown'],['slowdown','arcade'],['arcade','slowdown'],['slowdown','lock on the gate'],['lock on the gate','slowdown'],['arcade','lock on the gate']],of=name=>scenes.find(s=>s[0]===name)[3]
 const beside=name=>pairs.filter(p=>p[1]===name).flatMap(p=>of(p[0]))
-const after=name=>pairs.filter(p=>p[0]===name).flatMap(p=>of(p[1]))
+// The sheets of the locks are painted from these two, before their scene.
+const sheets=['lock-pins','lock-roof'],after=name=>[...pairs.filter(p=>p[0]===name).flatMap(p=>of(p[1])),...name==='desktop'?sheets:[]]
 for(const [name,from,to,keys,draw] of scenes)test('no frame of '+name+' waits for a picture to be unpacked',async()=>{
   open.clear();const art=painting(),c=paper(1920,1080).getContext('2d'),update=unpack(art)
   const reach=async t=>{update(t);await new Promise(setImmediate)}
@@ -84,7 +97,7 @@ for(const [name,from,to,keys,draw] of scenes)test('no frame of '+name+' waits fo
 test('December holds the pictures of one scene, or of two that follow each other',async()=>{
   const update=unpack(painting()),sets=scenes.map(s=>s[3])
   // What stays on screen of the one, with all of the other.
-  sets.push(['drafting-table','archive','torus'],['archive','torus','sidereal','chip'])
+  sets.push([...sheets,...of('locks')],['drafting-table','archive','torus'],['archive','torus','sidereal','chip'])
   for(let t=at.memory;t<at.pretraining;t+=1/20){
     update(t);await new Promise(setImmediate)
     const held=[...open].map(b=>b.of.key)
@@ -93,6 +106,17 @@ test('December holds the pictures of one scene, or of two that follow each other
     assert.ok(size<8.3e6,t+': '+size+' pixels in '+held)
   }
   assert.equal(open.size,0)
+})
+test('the chamber is gone before the street is unpacked',async()=>{
+  const update=unpack(painting());let most=0
+  for(let t=at.cosmos;t<end+13;t+=1/20){
+    update(t);await new Promise(setImmediate)
+    const held=[...open].map(b=>b.of.key),size=held.reduce((n,k)=>n+pixels(k),0)
+    assert.ok(!held.includes('chamber')||!late.metr.some(k=>held.includes(k)),t+': '+held)
+    if(size>most)most=size
+  }
+  // The quay beside all of the street, in the last half second of the vote.
+  assert.ok(most<11.5e6,most+' pixels');assert.equal(open.size,0)
 })
 for(const [name,from,to,keys,draw] of scenes)for(const [when,moment] of [['while its pictures are unpacked',from-1],['as it begins',from-.2],['in the middle of it',from+.06]])
   test(name+' is whole again after the browser lost its graphics process '+when,async()=>{
@@ -111,7 +135,7 @@ for(const [name,from,to,keys,draw] of scenes)for(const [when,moment] of [['while
       if(lost&&!back)assert.equal(reads,0,'a canvas was read '+(t-from)+' after the start')
       update(t);await new Promise(setImmediate)
     }
-    assert.ok(back);update(to+30);assert.equal(open.size,0)
+    assert.ok(back);update(end+30);assert.equal(open.size,0)
   })
 // Painted once and kept: the lamps' beams on the dance floor, the glow of every lamp, and his shadow on the desk.
 for(const [name,moment,width] of [['lyria',at.lyria+8.9,64],['lyria',at.lyria+8.9,256],['oversight',at.resignation+1.5,201]])test('the soft light of '+name+', '+width+' wide, is painted again after such a stop',()=>{

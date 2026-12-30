@@ -1,0 +1,94 @@
+{
+  "style": "Style, exactly as in the reference picture: hand-drawn animated feature film set in a fantastical 1930s storybook world. 2D ink with delicately textured watercolor and gouache on paper. Exceptionally refined calligraphic contour lines in deep umber and deep Prussian blue, convincing cool ink-blue shadows, precise warm light. Not photographic and not a 3D render. No typography, letters, numbers, logos, badges with writing, watermarks or frame border.",
+  "briefs": {
+    "bay": {
+      "ratio": "3:4",
+      "resolution": "2K",
+      "refs": [
+        "public/december/study.webp",
+        "public/december/metr/archway.webp"
+      ],
+      "prompt": "One bay of the front of an old city house on a clear winter night, seen EXACTLY STRAIGHT ON like an architect's elevation, no perspective at all, strictly symmetrical, filling the whole picture edge to edge. In the middle a tall arched stone surround holds a pair of closed solid oak doors with plain vertical planks, painted deep teal blue and worn at the edges, with simple raised panels. THE DOORS ARE FIRMLY SHUT, a thin dark line where they meet. There is no lock, no handle, no knob, no keyhole and no letter box on them: the middle of the doors is plain empty wood. In front of the lowest part of the doors a slender wrought iron balcony railing with a little fresh snow on its top rail and on the stone ledge under it. Around the arch dressed blocks of blue grey granite. A straight horizontal stone moulding with a thin line of snow runs across the very top of the picture from edge to edge and another across the very bottom, so that such bays can be stacked and repeated. No lamp, no window glass, no people, no plants, no sky. Light: deep blue moonlit dusk, quite dark, soft cool light from above, no warm light anywhere."
+    },
+    "door": {
+      "ratio": "3:4",
+      "resolution": "2K",
+      "refs": [
+        "working/polish-4/candidates/locks/masters/bay.png"
+      ],
+      "prompt": "Exactly the same picture as the reference, same framing, same stones, same arch, same balcony railing, same snow, same mouldings, same colors, same light. Only one thing is different: instead of the pair of doors with a gap in the middle there is ONE SINGLE solid old oak door leaf filling the arch, painted the same worn deep teal blue, made of plain vertical planks, with one broad plain horizontal wooden rail across its middle at the height of a hand. The door is firmly shut. The middle of this rail, in the exact center of the door, is plain empty wood. There is no lock, no handle, no knob, no keyhole, no letter box, no hinge and no gap in the middle."
+    },
+    "cavern": {
+      "ratio": "16:9",
+      "resolution": "2K",
+      "refs": [
+        "public/december/study.webp",
+        "public/riemann/sidereal.webp"
+      ],
+      "prompt": "A background painting: the inside of an enormous old brass door lock, seen as if one stood in it as tiny as a grain of dust, like a vast mountain valley at night. Nothing stands in the valley, it is an empty stage. The upper two thirds are the great dark hollow of the lock: high up, almost lost in ink-blue darkness, the curved underside of a huge brass barrel with fine engraved rings and a few very large coil springs hanging down out of the shadows like clouds, only their lowest edges touched by faint honey light. Far away, exactly in the middle of the picture's width and at 62 percent of its height from the top, a very low, soft honey-amber glow lies along a perfectly horizontal horizon like the last minute of dusk behind hills, fading quickly upward through dusky violet into deep Prussian blue. Below the horizon only a plain dark blue-black polished metal floor, almost black toward the bottom edge. Calm, grand, mysterious, lots of empty dark space, soft atmospheric haze. No pins, no gears, no keyhole, no towers, no key, no people, no stars, no light source to be seen."
+    },
+    "lower": {
+      "ratio": "16:9",
+      "resolution": "2K",
+      "transparent": true,
+      "refs": [
+        "public/december/study.webp",
+        "working/polish-4/candidates/locks/masters/old.png"
+      ],
+      "prompt": "Five isolated objects on a fully transparent background, cut-outs for animation, standing upright side by side with wide empty gaps between them, all on one common straight base line. They are the lower pins of an old pin tumbler door lock as everybody knows them from a cutaway drawing, drawn enormous: short, stout, heavy solid brass pins. Each one is perfectly upright and perfectly symmetrical, turned on a lathe, seen EXACTLY FROM THE SIDE, camera level, no perspective, so the bottom is a flat straight horizontal cut. THE SHAPE: a thick cylinder as wide as a third to two thirds of its height, whose upper half narrows in soft rounded shoulders to a broad, smooth, well rounded top, like an old worn mountain. Each has one or two fine turned grooves. Broad and blunt, never slim, no sharp point, no separate tip, no neck, no cartridge, no bullet, no chess piece. All five have the same width at the foot. Heights from left to right, compared with the width: one and a half times, two and a quarter times, one and three quarter times, two and a half times, twice; each with a slightly different shoulder. Aged honey brass, brown patina in the grooves, tiny scratches, worn bright edges. Light: soft and even from the front, brightest along the middle and falling to deep umber at both the left and the right edge equally, strictly symmetrical, no cast shadows. Nothing else in the picture, no base plate, no ground."
+    },
+    "upper": {
+      "ratio": "16:9",
+      "resolution": "2K",
+      "transparent": true,
+      "refs": [
+        "public/december/study.webp",
+        "working/polish-4/candidates/locks/masters/old.png"
+      ],
+      "prompt": "Six isolated objects on a fully transparent background, cut-outs for animation, side by side with wide empty gaps between them. The first five are the upper driver pins of an old pin tumbler door lock as everybody knows them from a cutaway drawing, drawn enormous: short, stout, solid turned cylinders of dark blue-grey steel with a thin brass ring, seen EXACTLY FROM THE SIDE, camera level, no perspective, perfectly upright and symmetrical, each about one and a third times as high as wide. The top is a flat straight horizontal cut, the lower end is softly rounded at its corners and almost flat. One of them has a waist like a spool, the others one or two fine grooves. All five have the same width and height and stand on one common line. The sixth object, at the far right, is one tall coil spring of polished brass wire, perfectly upright, seen exactly from the side, nine even turns, as wide as the pins and three times as high, open and airy, one can see through between its turns. Light: soft and even from the front, brightest along the middle and falling to deep umber at both the left and the right edge equally, strictly symmetrical, no cast shadows. Nothing else in the picture, no base plate, no ground."
+    },
+    "front": {
+      "ratio": "3:4",
+      "resolution": "2K",
+      "refs": [
+        "working/polish-4/candidates/locks/masters/door.png"
+      ],
+      "prompt": "Exactly the same picture as the reference, same framing, same stones, same arch, same planks, same balcony railing, same snow, same mouldings, same colors, same light. Only one thing is different: the horizontal wooden rail across the middle of the door is TWICE AS HIGH as before, a broad flat solid oak board, its center exactly where it was, plain and empty, with only fine wood grain and a little worn paint at its edges. There is no lock, no handle, no knob, no keyhole on the door."
+    },
+    "close": {
+      "ratio": "16:9",
+      "resolution": "2K",
+      "refs": [
+        "working/polish-4/candidates/locks/masters/close-ref.png"
+      ],
+      "prompt": "The reference is a small detail of a finished painting: the middle of an old door. Paint exactly this detail again at a much higher resolution. The framing, every edge, the position and size of the broad horizontal board, the plank joints, the stones at the left and right border and all colors stay exactly where they are in the reference, so that both pictures lie on top of each other without any shift. Only add what is lost in the small picture: crisp calligraphic ink lines, fine oak grain under the worn teal paint, small cracks, a few grains of snow on the upper edge of the board. The middle of the board stays plain, empty wood. No lock, no handle, no keyhole, no nails in the middle."
+    },
+    "old": {
+      "ratio": "1:1",
+      "resolution": "2K",
+      "transparent": true,
+      "refs": [
+        "public/december/study.webp"
+      ],
+      "prompt": "One isolated object on a fully transparent background, a cut-out for animation: the round brass lock plate of an old front door, seen EXACTLY STRAIGHT ON, a perfect circle, strictly symmetrical, centered, filling 90 percent of the picture. A heavy turned brass disc with a raised rolled rim, a ring of fine engraved sunburst rays, a smooth inner ring, four slotted brass screws at top, bottom, left and right, and in the exact center one large classic keyhole: a round hole with a tapering slot below it, about a third as high as the disc, cut cleanly through, filled with flat pure black. Aged honey brass, brown patina in the engraving, small scratches around the keyhole. Light: soft cool night light from above left, a thin warm golden rim along the lower right. No door, no wood, no key, no shadow around it."
+    },
+    "roof": {
+      "ratio": "21:9",
+      "resolution": "2K",
+      "transparent": true,
+      "refs": [
+        "public/december/study.webp"
+      ],
+      "prompt": "One isolated piece of architecture on a fully transparent background, a cut-out for animation: the roof of a long old city house on a winter night, seen EXACTLY STRAIGHT ON like an architect's elevation, no perspective. A steep slate mansard roof thickly covered in fresh blue-white snow, a row of five small dormer windows with round tops, all dark and closed with teal shutters, tall brick chimneys with several clay pots at irregular distances, one slender weather vane, a stone gutter with small icicles along its whole length. The bottom edge is one perfectly straight horizontal stone moulding from the left edge of the picture to the right edge. Light: deep blue moonlit dusk, soft cool light from above, no lit window, no smoke, no warm light. No sky, no walls below the moulding, no people."
+    },
+    "tunnel": {
+      "ratio": "16:9",
+      "resolution": "2K",
+      "refs": [
+        "working/polish-4/candidates/locks/masters/cavern.png",
+        "public/december/study.webp"
+      ],
+      "prompt": "A background painting in exactly the colors, light and mood of the first reference: the inside of the round brass barrel of an enormous old door lock, seen as if one stood in it as tiny as a grain of dust and looked along it, like a vast tunnel or a mountain valley at dusk. The barrel is one long horizontal cylinder around us, in strict one point perspective, its center exactly in the middle of the picture's width and at 50 percent of its height. Its curved wall of dark engraved brass, with broad rings one behind the other, sweeps in great arcs over the top and down both sides, dark blue in the shadows, with thin honey light on the edges of the rings that face the far end. The far end is closed by a large plain round wall, a circle as wide as two fifths of the picture's width, covered in soft haze: glowing honey amber in its middle, fading through dusky violet to deep Prussian blue toward its rim, completely empty. The lower part of the barrel is filled by a level floor of dark blue-black oiled metal which reaches from the lower edge of the picture to the far wall, its far edge at 58 percent of the picture's height, with a faint honey reflection in the middle. No pins, no springs, no columns, no keyhole, no opening, no key, no gears, no people, no stars, no visible lamp."
+    }
+  }
+}
