@@ -113,7 +113,8 @@ test('a page whose graphics come back in a moment still gets the ending',async()
     assert.ok(late.waited&&late.whole,'a link into the credits waits');assert.equal(late.rail.max,'2310')
     assert.ok(plain.whole,'and so does the start, for a moment')
     // Without graphics the film ends with December, and nobody waits long to see it.
-    assert.equal(never.extra,0);assert.equal(never.sound,'december/review.m4a');assert.ok(Number(never.rail.max)<2310);assert.ok(never.time<2500)
+    // Its sound is the one that was built in: a film in one file has no other.
+    assert.equal(never.extra,0);assert.equal(never.sound,'ending/review.m4a');assert.ok(Number(never.rail.max)<2310);assert.ok(never.time<2500)
   }finally{Object.assign(globalThis,was);server.moduleGraph.invalidateAll()}
 })
 test('with reduced motion the ending knows from the first jump on that it shows finished pictures',async()=>{
