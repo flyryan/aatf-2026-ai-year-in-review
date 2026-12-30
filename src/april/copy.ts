@@ -44,7 +44,7 @@ export const shots:Shot[]=[
     detail:[],
     scene:'AATF illustrates the match with a rally. Ace returns two forehands. Skunky catches the second return and turns his paw to show us the ball. Ace won three of five matches against elite players in April 2025.'},
   {at:cut.results,date:aceDates[1],
-    headline:['By the time Nature','published the results,','Ace had beaten',['four pros.',1.44]],
+    headline:['When Nature','published the results,','Sony said Ace beat',['four pros.',1.44]],
     detail:[],
     scene:'The scorecard turns. Ace beat one pro in December 2025 and three more in March 2026. The paper appeared a year after the original matches.'}
 ]

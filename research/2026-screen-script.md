@@ -164,7 +164,7 @@ Show the Firefox headline above the idle press for a second. The butterfly glint
 
 **03:47–03:58** · 11 seconds
 
-> Sony’s robot Ace lost both matches against table tennis pros. By the time Nature published the results, Ace had beaten four pros.
+> Sony’s robot Ace lost both matches against table tennis pros. When Nature published the results, Sony said Ace beat four pros.
 
 Ace drives the second return toward the camera. Skunky catches the ball, then turns his paw to show it. Roll April 2025 forward one year to the publication date as the scorecard turns to the later wins. Bring both back in June. *Four racket hits, three bounces, a catch and the scorecard turning.* [Apr 22 · Sony AI](https://ai.sony/archive/sony-ai-announces-breakthrough-research-in-real-world-artificial-intelligence-and-robotics)
 
@@ -376,7 +376,7 @@ Follow a line of ink off the page into an illuminated circuit. A shorter route c
 
 **09:29–09:40** · 11 seconds
 
-> Letting GPT-5.6 Sol keep its reasoning between moves raised its ARC-AGI-3 score from 13.3% to 38.3%.
+> Saving its reasoning and recapping moves raised GPT-5.6 Sol’s ARC-AGI-3 score from 13.3% to 38.3%.
 
 Pick up the marble on the first wheel. Show seven taps. When it reaches the upper track, go straight through its glass to the viaduct, where the train is pulling away. *The gears turn in time with the strings. Behind the glass the train lets off steam and pulls away as the planes pass overhead.* [Jul 29 · OpenAI](https://openai.com/index/how-two-settings-tripled-our-arc-agi-3-scores/)
 
@@ -492,7 +492,7 @@ Planes carrying packages converge on a sorting station. More than 18 million peo
 
 **11:33–11:43** · 10 seconds
 
-> GPT-6 Astra’s ARC-AGI-3 score rose from 62.7% to 98.6% when it kept its reasoning between moves.
+> GPT-6 Astra’s ARC-AGI-3 score jumped from 62.7% to 98.6% with summaries of earlier moves and saved reasoning.
 
 Keep the same semi-private games and maximum reasoning effort in both runs. Start from August’s first bell. The marble rings the second and stops at the open bridge. The sails stay still. *Answer the first bell with a higher note. Leave room for the gate to swing open.* [Sep 3 · ARC Prize](https://arcprize.org/blog/astra)
 

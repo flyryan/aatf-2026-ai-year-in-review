@@ -16,7 +16,7 @@ export const titles:Title[]=[
     'NVIDIA agreed to buy','Hugging Face for','*$12.93 billion.'],
     action:'Paper planes converge on a sorting station above the clouds.'},
   {id:'windmill',stamp:'ARC-AGI-3  ·  September 3',lines:[
-    'GPT‑6 Astra’s score','jumped from','*62.7% to 98.6%','when it kept its','reasoning between','moves.','+ARC Prize used the same set','of semi-private games.'],
+    'GPT‑6 Astra’s score','jumped from','*62.7% to 98.6%','with summaries of','earlier moves and','saved reasoning.','+ARC Prize used the same set','of semi-private games.'],
     action:'The marble rings the second bell and opens the bridge to the windmill.'},
   {id:'fermat',stamp:'September 4, 2026',lines:[
     'Claude agents wrote a','computer-checkable','Lean proof of Fermat’s','Last Theorem in','*11 days.'],

@@ -38,7 +38,7 @@ export const news:Story[]=[
    lines:['GPT-5.6 Sol improved','its GPU code, helping','OpenAI cut serving',['costs by 20%.',1.22]],
    description:'A shorter path lights up on a processor. OpenAI reported that Sol helped reduce its cost to serve requests. Customers paid the same price.'},
   {at:july.replay,day:'Interactive puzzles  ·  July 29, 2026',
-   lines:['Letting GPT-5.6 Sol','keep its reasoning','between moves raised','its ARC-AGI-3 score',['from 13.3% to 38.3%.',1]],
+   lines:['Saving its reasoning','and recapping moves','raised GPT-5.6 Sol’s','ARC-AGI-3 score',['from 13.3% to 38.3%.',1]],
    description:'In AATF’s game, the marble picks up where it stopped in March. Seven moves bring it to the upper track. Inside the glass, a train pulls away over a viaduct. OpenAI kept Sol’s reasoning and summarized older moves. The same model played the same public games in both tests.'}
 ]
 export const narration:[number,string][]=news.map(({at,day,lines,description})=>[

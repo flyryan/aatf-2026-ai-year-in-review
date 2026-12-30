@@ -1212,7 +1212,7 @@ At OpenAI, 94 researchers answered 540 questions in all about decisions their Co
 
 Neel Nanda, who led Google DeepMind’s work on understanding how models work internally, announced his resignation. He argued that AI capabilities were advancing faster than people’s ability to understand and control them. [Dec 18 · The Guardian](https://www.theguardian.com/commentisfree/2026/dec/18/google-deepmind-ai-development)
 
-### OpenAI proposed an 896-page proof for part of another Millennium Prize problem
+### OpenAI proposed an 896-page proof for another Millennium Prize problem
 
 On December 19 OpenAI released a proof of the conjecture’s rank part, which is the Millennium Prize problem. Quanta reported that it ran to 896 pages. Independent Lean checks passed. Mathematicians still have to review the arguments and confirm that the formal statements say what the papers claim. [Dec 19 · GitHub](https://github.com/openai/math/blob/main/history.md#december-19-2026)
 

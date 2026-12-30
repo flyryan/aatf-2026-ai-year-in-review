@@ -300,7 +300,7 @@
       }
     },
     {
-      "title": "OpenAI proposed an 896-page proof for part of another Millennium Prize problem",
+      "title": "OpenAI proposed an 896-page proof for another Millennium Prize problem",
       "copy": "On December 19 OpenAI released a proof of the conjecture’s rank part, which is the Millennium Prize problem. Quanta reported that it ran to 896 pages. Independent Lean checks passed. Mathematicians still have to review the arguments and confirm that the formal statements say what the papers claim.",
       "refs": [
         "rank-report"
