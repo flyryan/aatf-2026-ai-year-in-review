@@ -63,7 +63,7 @@ const primary={
   m41:'OpenAI’s deployment company',m42:'Thinking Machines Lab’s demonstration',s23:'Formal Conjectures project',
   m39:'Ramp’s AI Index',w34:'Cerebras share sale',b1:'Reporting from Western Australia',w35:'Verdict coverage',
   m44:'Google’s Flow announcement',m40:'Gemini at Google I/O',m43:'Gemini 3.5 Flash in Search',b2:'Standard Chartered’s investor presentation',
-  b3:'Communications Workers Union',s24:'OpenAI’s explanation and proof',sawin:'Will Sawin’s preprint',s25:'Randomized study',
+  b3:'Communication Workers Union',s24:'OpenAI’s explanation and proof',sawin:'Will Sawin’s preprint',s25:'Randomized study',
   s26:'ObsCast paper',s27:'AutoformBot paper',b4:'Waymo’s announcement',w36:'Anthropic’s Series H announcement',
   m45:'Anthropic’s Opus 4.8 announcement',m47:'StepFun’s model card','rubin-ramp':'NVIDIA production update',
   instant:'OpenAI’s GPT-5.5 Instant announcement',daybreak:'OpenAI’s launch announcement','nexus-preprint':'AlphaProof Nexus preprint',
