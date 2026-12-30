@@ -92,10 +92,10 @@ test('The pieces of an arm meet along the knuckles and the wrist',()=>{
 
 test('The cut end of a sleeve never shows',()=>{
   const ends={left:[[0,1207],[640,1287]],right:[[926,1343],[702,1789]]}
-  for(const [w,h] of shapes)for(let t=68;t<80.6;t+=1/20){
+  for(const [w,h] of [...shapes,[412,924],[360,840],[344,882],[344,912]])for(let t=68;t<80.6;t+=1/20){
     const f=sewingFrame(w,h,t),high=f.width*h/w
     for(const side of sides){
-      const pose=poseAt(side,t,sewingAt(t)),[[a,b],[p,q]]=ends[side]
+      const pose=poseAt(side,t,sewingAt(t),w/h),[[a,b],[p,q]]=ends[side]
       for(let u=0;u<=1;u+=.1){
         const [x,y]=place(side,pose,a+(p-a)*u,b+(q-b)*u)
         assert.ok(x<f.left||x>f.left+f.width||y<f.top||y>f.top+high,`${w}x${h} ${side} at ${t.toFixed(2)}`)
