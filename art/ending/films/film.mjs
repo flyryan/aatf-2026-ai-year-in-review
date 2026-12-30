@@ -10,7 +10,7 @@ import sharp from 'sharp'
 import {releasePage,filmCover} from '../../../tools/previously-film.mjs'
 // Seconds on the clock of the film as people see it, with the look back at 2025.
 export const film={'swirl-3':61.5,'firstcut-2':110,'windmill-3':1297.6,'butterfly-4':215,'butterfly-5':226,'typing-4':334.5,
-  'pool-4':772.75,'pool-5':778,'dial-3':1390,'proved-3':1439.1,'proved-4':1440.25,'pencil-3':1639.1}
+  'pool-4':772.75,'pool-5':778,'dial-3':1390,'proved-3':1439.1,'proved-4':1440.25,'pencil-3':1648.7}
 const args=process.argv.slice(2),look=args[0]==='look',[w,h]=(look&&args[3]||'1920x1080').split('x').map(Number)
 const wanted=look?args[1].split(',').flatMap(s=>{const [a,b,step=1]=s.split(':').map(Number);return b===undefined?[a]:Array.from({length:Math.floor((b-a)/step+1.001)},(_,i)=>a+i*step)}):args.length?args:Object.keys(film)
 if(!look)for(const name of wanted)if(!(name in film))throw Error(name+' is none of these pictures')

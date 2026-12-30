@@ -40,7 +40,7 @@ export const stories:readonly Story[]=[
     'Second try: the lights turn into solid gold letters.',
     'In the film: points of light drift in from the right.',
     'In the film: the word stays made of lights. The camera flies on through the O.']},
-  {id:'pencil',name:'The hand with the pencil',at:'27:18',says:[
+  {id:'pencil',name:'The hand with the pencil',at:'27:27',says:[
     'Before: the paw is a stiff knot around the pencil.',
     'Redrawn: the thumb lies across the pencil, two fingers tuck under it.',
     'In the film. The city, the whale and the music did not change.']}
