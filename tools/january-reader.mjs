@@ -165,10 +165,13 @@ function links(r,related=[]){
       const query=new URL(url).searchParams
       const suffix=r.id==='gtig-may'||r.id==='w63'?(query.get('category')==='news'?' · News':' · Social'):
         item.archive.length>1?' ('+(i+1)+')':''
-      archive.push(link(url,'AATF · '+day(query.get('date'))+suffix))
+      archive.push([url,'AATF · '+day(query.get('date'))+suffix])
     }
   }
-  return '<p class="references">'+[...sources,...archive].join(' · ')+'</p>'
+  // Two stories told as one can share an edition. Their links are numbered too.
+  const same=label=>archive.filter(([,l])=>l===label)
+  const editions=archive.map(entry=>link(entry[0],same(entry[1]).length>1?entry[1]+' ('+(same(entry[1]).indexOf(entry)+1)+')':entry[1]))
+  return '<p class="references">'+[...sources,...editions].join(' · ')+'</p>'
 }
 
 // How a guest film was made, folded under its entry in Sources. The note
