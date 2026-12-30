@@ -27,6 +27,9 @@ const his:Record<Kind,Box>={wide:[500,130,680,550],tall:[490,130,510,690]}
 const room=(aspect:number):Box=>!upright(aspect)?art.wide:aspect>.74?[0,-258,1000,1333.3]:art.tall
 // Where the page lies, all around.
 const around=(kind:Kind)=>{const c=place.pad[kind].corners,[x,y]=[0,1].map(i=>c.map(p=>p[i]));return {left:Math.min(...x),top:Math.min(...y),low:Math.max(...y)}}
+// How low the three dots reach that the sun strikes, on a page that lies wide.
+let lowest=0
+const struck=()=>lowest||=Math.max(...dots(false).map(([x,y])=>through(onDesk(false),x,y+dotSize(false)/2)[1]))
 
 // What of the room is in the frame. It comes a little closer, and then breathes.
 export function framed(t:number,w:number,h:number):Box{
@@ -37,7 +40,10 @@ export function framed(t:number,w:number,h:number):Box{
   // His face and the page stay in, whatever is cut off, and the page stays above the film's
   // own bar. Wide, his tail does too, and what is left is for the window. On a phone that
   // stands, the wall over the lamp is for the links of the end, as much as the page allows.
-  const cx=wide?1172-vw/2:tablet?X+W*.5:vw/2,cy=wide?Math.max(Y+H*.5,Math.min(46,around('wide').low+6-.92*vh)+vh/2):tablet?Y+H*.45:Math.max(-660,around('tall').low+8-.88*vh)+vh/2
+  // Narrower than 4:3 there is no room for his tail as well, and on a very wide screen none for
+  // all of the wall. There the page decides.
+  const short=Math.max(0,H*4/3*near-vw),top=Math.max(Math.min(46,around('wide').low+6-.92*vh),struck()-.955*vh)
+  const cx=wide?1172-vw/2-1.12*short:tablet?X+W*.5:vw/2,cy=wide?Math.max(Y+H*.5,top+vh/2):tablet?Y+H*.45:Math.max(-660,around('tall').low+8-.88*vh)+vh/2
   return [Math.max(X,Math.min(X+W-vw,cx-vw/2)),Math.max(Y,Math.min(Y+H-vh,cy-vh/2)),vw,vh]
 }
 // The sun of art/ending/dawn/room.json. The cotangent of its height goes evenly, so the
