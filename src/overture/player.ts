@@ -462,6 +462,12 @@ export function player(options:Options){
         // Continue from the last displayed frame if sound is unavailable.
         time=Math.min(length,Math.max(time,(now-epoch)/1000*rate()))
       }
+      // Without graphics the film ends before its sound does, in the middle of the music. That goes
+      // out softly then, where a page may set the volume, and is back when somebody plays on.
+      if(audio.duration>length+1){
+        const out=Math.min(1,(length-time)*2)*level
+        if(out<level||audio.volume<level)audio.volume=out
+      }
       if(streaming){
         if(waitForArt())return
         prefetch(time,lookAhead*Math.max(1,rate()))
