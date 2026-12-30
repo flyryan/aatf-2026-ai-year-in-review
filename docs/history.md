@@ -8,6 +8,7 @@ The tags need the full history. In a shallow clone, run `git fetch --unshallow -
 
 ```sh
 git worktree add --detach ../april-cut review/08-april
+node tools/stand-in/install.mjs ../april-cut
 cd ../april-cut
 npm ci
 npm run april

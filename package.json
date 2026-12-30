@@ -4,6 +4,11 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "postinstall": "node tools/stand-in/install.mjs",
+    "predev": "node tools/stand-in/install.mjs",
+    "precheck": "node tools/stand-in/install.mjs",
+    "pretest": "node tools/stand-in/install.mjs",
+    "preoutline": "node tools/stand-in/install.mjs",
     "dev": "vite --host 127.0.0.1",
     "outline": "python3 -B research/build.py",
     "opening": "npm run check && node tools/overture-package.mjs",

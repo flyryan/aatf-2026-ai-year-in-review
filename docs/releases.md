@@ -1,6 +1,8 @@
 # Publishing the film
 
-[The Flyryan repository](https://github.com/flyryan/2026-ai-year-in-review) publishes [2026.aatf.ai](https://2026.aatf.ai/). Keep story work on `dev` and merge approved cuts into `main`. Every push to `main` starts a production run, including a direct push. Use the pull request to check the cut before it goes live.
+> This is the maintainers’ guide. The film is published from a private repository, and this public copy is brought up to date after a release. It has the same history, without Gotham and two borrowed sound files. A push here runs the tests and publishes nothing, and its commits have IDs of their own.
+
+The private repository publishes [2026.aatf.ai](https://2026.aatf.ai/). Keep story work on `dev` and merge approved cuts into `main`. Every push to `main` starts a production run, including a direct push. Use the pull request to check the cut before it goes live.
 
 ## Before merging
 
@@ -125,7 +127,7 @@ To go back to the test card, run `node art/ending/dawn/edition.mjs --waiting` an
 
 ## After merging
 
-Follow the [Film workflow](https://github.com/flyryan/2026-ai-year-in-review/actions/workflows/film.yml). **Publish to 2026.aatf.ai** uses the tested build from the same run. It uploads only files that Cloudflare doesn’t have, checks a seek near the end of the score and opens the staged film in Chrome. The last step replaces one entry page. Existing viewers keep their own copies of the artwork, code and score at stable URLs.
+Follow the [Film workflow](../.github/workflows/film.yml) there. **Publish to 2026.aatf.ai** uses the tested build from the same run. It uploads only files that Cloudflare doesn’t have, checks a seek near the end of the score and opens the staged film in Chrome. The last step replaces one entry page. Existing viewers keep their own copies of the artwork, code and score at stable URLs.
 
 Compare the public response with the merge commit. For a checkout with the Flyryan remote named `flyryan`, run
 
@@ -135,19 +137,6 @@ curl -fsSI https://2026.aatf.ai/ | grep -i '^x-review-commit:'
 ```
 
 The two commit IDs should match. A fresh clone usually calls the remote `origin`. To check playback again, build that commit locally and run `node tools/check-film.mjs https://2026.aatf.ai/`.
-
-## Refreshing the public copy
-
-This repository publishes the film and stays private. A second, public one, `flyryan/aatf-2026-ai-year-in-review`, has the same history without what we can’t pass on: Gotham, and the sound files cut from the Numberphile interview and the Twitter chirp. After a release, bring it up to date with one command. It needs [git-filter-repo](https://github.com/newren/git-filter-repo) and about 3 GB of room for a few minutes.
-
-```sh
-git fetch flyryan
-python3 tools/public-copy/make.py ../public-copy --from flyryan/main
-```
-
-It also needs a private list of internal details to change in every commit. The list is in `.git/info/public-copy.txt` of the maintainer’s checkout, or wherever `--private` points, and the command stops without it.
-
-The command makes or updates the folder and reads every object in it for anything that must not be there. It pushes nothing and prints the command that would. In the copy, [a narrowed Montserrat](../tools/public-copy/stand-in/face.py) stands in for Gotham, so it installs, builds and passes its tests. If the script stops because words it expects are gone, change that line in [make.py](../tools/public-copy/make.py).
 
 ## If a release fails
 

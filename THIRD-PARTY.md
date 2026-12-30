@@ -6,7 +6,8 @@ The code is under the [MIT License](LICENSE). The film, its artwork, Skunky, the
 
 | Typeface | Files | Notice | License |
 | --- | --- | --- | --- |
-| Gotham Black, Gotham Bold | `public/fonts/Gotham-*.otf`. Embedded in `AATF-2026-Editorial-Outline.html`. Letter outlines in `art/august/ink.json`. | Copyright © 2000, 2007 Hoefler & Frere-Jones. Gotham is a trademark of Hoefler & Frere-Jones. | Commercial. The [foundry’s terms](https://www.typography.com/) apply. Anyone who uses it elsewhere needs a license of their own. |
+| Gotham Black, Gotham Bold | Not in this repository. The film at 2026.aatf.ai is set in it. If you have a license, put your own `Gotham-Black.otf` and `Gotham-Bold.otf` in `public/fonts`. | Copyright © 2000, 2007 Hoefler & Frere-Jones. Gotham is a trademark of Hoefler & Frere-Jones. | Commercial. The [foundry’s terms](https://www.typography.com/) apply. Anyone who uses it elsewhere needs a license of their own. |
+| Montserrat, narrowed | [tools/stand-in](tools/stand-in). It stands in for Gotham, also in `AATF-2026-Editorial-Outline.html` and `art/august/ink.json`. | Copyright 2024 The Montserrat.Git Project Authors (https://github.com/JulietaUla/Montserrat.git) | [SIL OFL 1.1](tools/stand-in/OFL.txt) |
 | Work Sans | [work.woff2](public/fonts/work.woff2) | Copyright 2019 The Work Sans Project Authors (https://github.com/weiweihuanghuang/Work-Sans) | [SIL OFL 1.1](public/fonts/work.txt) |
 | JetBrains Mono | [jetbrains.woff2](public/fonts/jetbrains.woff2) | Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono) | [SIL OFL 1.1](public/fonts/jetbrains.txt) |
 | Newsreader | [newsreader.woff2](public/fonts/newsreader.woff2) | Copyright 2020 The Newsreader Project Authors (http://github.com/productiontype/Newsreader) | [SIL OFL 1.1](public/fonts/newsreader.txt) |
@@ -32,8 +33,8 @@ The paper town of “Fourteen Lines” is written in 51 handwriting typefaces. T
 
 | Source | Used for |
 | --- | --- |
-| [Numberphile’s interview with Terence Tao](https://www.youtube.com/watch?v=bAnwMdfcMVw&t=1045s), October 15, 2026, 17:25.68–17:34.64 | The nine seconds on the television in November. `public/riemann/numberphile.mp4`, `.avif` and `.webp`, and `art/riemann/foley/numberphile.flac`. Copyright remains with its makers. |
-| [Twitter Notifications](https://www.youtube.com/watch?v=b8HbliNN3Gw), uploaded by Sound Wala, 0.416–0.940 s | The chirp before the post in November. `art/riemann/foley/tweet.flac`. Copyright remains with its makers. |
+| [Numberphile’s interview with Terence Tao](https://www.youtube.com/watch?v=bAnwMdfcMVw&t=1045s), October 15, 2026, 17:25.68–17:34.64 | The nine seconds on the television in November. `public/riemann/numberphile.mp4`, `.avif` and `.webp`. The separate sound file isn’t in this repository. Copyright remains with its makers. |
+| [Twitter Notifications](https://www.youtube.com/watch?v=b8HbliNN3Gw), uploaded by Sound Wala, 0.416–0.940 s | The chirp before the post in November. The separate sound file isn’t in this repository. Copyright remains with its makers. |
 
 ## Field recordings
 

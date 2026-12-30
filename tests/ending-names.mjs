@@ -149,7 +149,7 @@ test('Gotham has every letter of every name',()=>{
         for(let v=from;v<=end&&v<65535;v++)if((skip?t.readUInt16BE(jump+skip+2*(v-from)):v+delta)%65536)has.add(v)}
     }
   }
-  assert.equal(has.size,344)
+  assert.ok([344,357].includes(has.size),'neither Gotham nor the stand-in')
   const set=[...new Set(parts.flatMap(p=>p.runs.filter(r=>r.name).map(r=>r.text)).join(''))]
   assert.deepEqual(set.filter(c=>!has.has(c.codePointAt(0))),[])
   // The other two typefaces set only what every font of the film has.

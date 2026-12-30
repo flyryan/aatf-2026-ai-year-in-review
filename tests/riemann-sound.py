@@ -11,6 +11,8 @@ import numpy as np
 root = Path(__file__).resolve().parents[1]
 out = root/"working/riemann"
 art = root/"art/riemann"
+if not all((art/"foley"/f).exists() for f in ("numberphile.flac", "tweet.flac")):
+    raise SystemExit("numberphile.flac and tweet.flac aren't in the public copy. art/riemann/foley/README.md says where they come from.")
 sample_rate = 48000
 edit = json.loads((art/"edit.json").read_text())
 cuts = edit["cuts"]

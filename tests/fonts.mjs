@@ -40,7 +40,8 @@ const strings=code=>[...code.replace(/^\s*\/\/.*$/gm,'').matchAll(/(['"`])((?:\\
 const missing=s=>[...new Set(s.replace(/\\u\{?([\da-f]{4})\}?/gi,(_,v)=>String.fromCharCode(parseInt(v,16))))].filter(v=>v>=' '&&!carried(v.codePointAt(0)))
 
 test('the font files are read right',()=>{
-  assert.deepEqual([bold.size,black.size,work.size,jet.size],[344,344,232,243])
+  assert.deepEqual([work.size,jet.size],[232,243])
+  for(const f of [bold,black])assert.ok([344,357].includes(f.size),'neither Gotham nor the stand-in')
   for(const v of '∀∃∈→∑≠∧≈πε∣ő◀⅝')assert.ok(jet.has(v.codePointAt(0)),v)
   assert.ok(bold.has(65)&&!bold.has(0x2248)&&!work.has(0x3c0)&&!jet.has(0x2728))
 })

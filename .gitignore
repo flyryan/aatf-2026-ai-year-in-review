@@ -14,5 +14,10 @@ AATF-AI-Year-in-Review-2026.html
 /AATF-2026-*.html
 !/AATF-2026-Editorial-Outline.html
 __pycache__/
+
+# Not ours to give away. npm puts a stand-in where Gotham is missing.
+/public/fonts/Gotham-*.otf
+/art/riemann/foley/numberphile.flac
+/art/riemann/foley/tweet.flac
 *.pyc
 

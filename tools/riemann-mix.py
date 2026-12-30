@@ -28,6 +28,8 @@ edit = music.cuts
 
 @cache
 def read(name):
+    if name in ("numberphile", "tweet") and not (music.art/"foley"/(name+".flac")).exists():
+        raise SystemExit("numberphile.flac and tweet.flac aren't in the public copy. art/riemann/foley/README.md says where they come from.")
     path, = (music.s.ROOT / "art").glob("*/foley/" + name + ".flac")
     raw = subprocess.check_output(["ffmpeg", "-v", "error", "-i", str(path), "-ac", "1",
                                    "-ar", str(sr), "-f", "f32le", "-"])
