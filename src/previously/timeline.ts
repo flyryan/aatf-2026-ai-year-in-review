@@ -1,4 +1,5 @@
 import times from './times.json' with {type:'json'}
+import {says} from './byline.ts'
 
 // The full review carries the rewind. Archived chapter studies keep their
 // own score, cover, notebook and local clock for frame-by-frame comparisons.
@@ -7,9 +8,9 @@ export const notebook=rewind?times.notebook:undefined
 // Nothing moves on the screen here: before the page scrolls, on its last line, and when
 // that line is marked. The sound goes on.
 export const still=(time:number)=>[[times.title+.6,times.startScroll],[times.endScroll,times.zoom],[times.marked,times.exit]].some(([from,to])=>time>=from&&time<to)
-export function withRewind(cues:[number,string][]){
+export function withRewind(cues:[number,string][],tells=false){
   const lines:[number,string][]=[
-    [0,'The last digit in the fireworks rolls back from 2027 to 2026.'],
+    [0,'The last digit in the fireworks rolls back from 2027 to 2026.'+(tells?' '+says.join(' '):'')],
     [2.53,'Previously.'],
     [times.title,'AATF’s 2025 AI Year in Review scrolls from January to December.'],
     [times.endScroll,'The last line reads “2026 will be faster.”'],
