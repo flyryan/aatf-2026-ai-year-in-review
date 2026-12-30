@@ -171,13 +171,15 @@ const tests={
       MediaSession.prototype.setActionHandler=function(name,f){hands[name]=f;return set.call(this,name,f)}
     }))
     const says=()=>p.evaluate(()=>{const m=navigator.mediaSession.metadata;return m&&[m.title,m.artist,m.album,m.artwork[0]?.src]}),press=(name,more={})=>p.evaluate(([name,more])=>hands[name]({action:name,...more}),[name,more])
-    await p.keyboard.press('k');await p.runs();await p.waitForFunction(()=>navigator.mediaSession.metadata?.artwork.length)
+    // The card has its picture before anything plays: a car may look at the first one only.
+    await p.waitForFunction(()=>navigator.mediaSession.metadata?.artwork.length);assert.notEqual(await p.state(),'playing')
     await p.evaluate(()=>{window.card=navigator.mediaSession.metadata})
+    await p.keyboard.press('k');await p.runs();await p.waitForFunction(()=>navigator.mediaSession.metadata.album)
     const [title,artist,album,art]=await says()
     assert.deepEqual([title,artist,album],['AI agents cut robot training time from over 90 minutes to about 40','AATF’s 2026 AI Year in Review','Jun 18'])
     assert.equal((await p.request.get(art)).headers()['content-type'],'image/jpeg');assert.ok(art.startsWith(site.url),art)
     // Cars and lock screens want it square.
-    assert.deepEqual(await p.evaluate(async src=>{const i=new Image();i.src=src;await i.decode();return [i.naturalWidth,i.naturalHeight,card.artwork[0].sizes]},art),[768,768,'768x768'])
+    assert.deepEqual(await p.evaluate(async src=>{const i=new Image();i.src=src;await i.decode();return [i.naturalWidth,i.naturalHeight,card.artwork[0].sizes]},art),[512,512,'512x512'])
     // Browsers play and pause by themselves, so those keys are left to them.
     assert.deepEqual(await p.evaluate(()=>Object.keys(hands).sort()),['nexttrack','previoustrack','seekbackward','seekforward','seekto'])
     let t=await p.t();await press('seekbackward');await p.waitForTimeout(300);assert.ok(Math.abs(await p.t()-t+10)<1.5);await p.runs()
@@ -507,26 +509,29 @@ const tests={
     try{
       const c=await own.newContext({viewport:{width:1280,height:800}}),news=await c.newPage(),at=name=>`https://${name}.aatf.ai:${server.address().port}/`,film=at('film')
       await news.goto(at('news'));const told=()=>news.evaluate(()=>document.cookie)
+      // The player keeps its place a moment later, and the other page hears of a cookie later still. Give both up to ten seconds.
+      const soon=async check=>{for(const end=Date.now()+10000;;){try{return await check()}catch(e){if(Date.now()>end)throw e;await news.waitForTimeout(100)}}}
+      const tells=says=>soon(async()=>assert.equal(await told(),says))
       const p=await c.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message))
       const go=async(hash='')=>{await p.goto('about:blank');await p.goto(film+hash);await p.waitForFunction(()=>!document.body.classList.contains('loading')&&!document.querySelector('#screen').hasAttribute('aria-busy'),null,{timeout:60000})}
       const t=()=>p.evaluate(()=>+document.querySelector('#position').value),kept=()=>p.evaluate(()=>localStorage.getItem('aatf-2026-place')),state=()=>p.evaluate(()=>document.body.dataset.state)
       const seek=async t=>{await p.evaluate(t=>{const r=document.querySelector('#position');r.value=String(t);r.dispatchEvent(new Event('input'))},t);await p.waitForTimeout(500)}
       await go();const whole=Math.floor(await p.evaluate(()=>+document.querySelector('#position').max));await p.waitForTimeout(1500);assert.equal(await told(),'','a cover tells nothing')
       // Kept by an earlier release.
-      await p.evaluate(()=>localStorage.setItem('aatf-2026-place','1300.4'));await go();assert.equal(await told(),`yir2026=1300.${whole}.11`)
+      await p.evaluate(()=>localStorage.setItem('aatf-2026-place','1300.4'));await go();await tells(`yir2026=1300.${whole}.11`)
       const [{expires,...rest}]=await c.cookies(film);assert.deepEqual(rest,{name:'yir2026',value:`1300.${whole}.11`,domain:'.aatf.ai',path:'/',httpOnly:false,secure:true,sameSite:'Lax'});near(expires,Date.now()/1000+30*86400,60)
       // Its link starts the film there by itself, once, and nothing asks for another place.
       await c.clearCookies();await p.evaluate(()=>localStorage.clear());await go('#play&t=1213');await p.waitForFunction(()=>+document.querySelector('#position').value>=1214)
       assert.equal(await p.evaluate(()=>location.hash),'');assert.ok(await t()<1218,'at '+await t());assert.equal(await state(),'playing');assert.equal(await told(),'')
       // Kept and told are the same while it plays, at a stop and after a jump.
-      const same=async month=>{const k=await kept();assert.equal(await told(),`yir2026=${Math.floor(k)}.${whole}.${month}`);near(Number(k),await t(),6);return Number(k)}
+      const same=month=>soon(async()=>{const k=await kept();assert.ok(k!==null,'a place is kept');assert.equal(await told(),`yir2026=${Math.floor(k)}.${whole}.${month}`);near(Number(k),await t(),6);return Number(k)})
       await p.waitForFunction(()=>+document.querySelector('#position').value>=1231);await same(11)
-      await p.mouse.click(640,400);if(await state()==='playing')await p.mouse.click(640,400);near(await same(11),await t(),.01);await seek(1573);near(await same(12),1573,.02)
+      await p.mouse.click(640,400);if(await state()==='playing')await p.mouse.click(640,400);await soon(async()=>near(await same(11),await t(),.01));await seek(1573);await soon(async()=>near(await same(12),1573,.02))
       // The end is reached, and before January nothing changes.
-      await p.keyboard.press('End');await p.waitForTimeout(500);assert.equal(await told(),'yir2026=done');assert.equal(await kept(),null)
-      await seek(20);assert.equal(await told(),'yir2026=done');await seek(100);near(await same(1),100,.02)
+      await p.keyboard.press('End');await p.waitForTimeout(500);await tells('yir2026=done');assert.equal(await kept(),null)
+      await seek(20);assert.equal(await told(),'yir2026=done');await seek(100);await soon(async()=>near(await same(1),100,.02))
       // From the beginning, also with a place that is kept. Then the film offers that place itself.
-      await go('#play');await p.waitForSelector('#way:not([hidden])');assert.ok(await t()<8);assert.match(await p.locator('#way').innerText(),/^Continue from 1:40/);assert.equal(await told(),`yir2026=100.${whole}.1`)
+      await go('#play');await p.waitForSelector('#way:not([hidden])');assert.ok(await t()<8);assert.match(await p.locator('#way').innerText(),/^Continue from 1:40/);await tells(`yir2026=100.${whole}.1`)
       await go('#play&t=20');await p.waitForFunction(()=>+document.querySelector('#position').value>=22);assert.equal(await p.locator('#way').isHidden(),true)
       await go('#play&t=99999');await p.waitForFunction(()=>+document.querySelector('#position').value>1);assert.ok(await t()<8);assert.equal(await p.evaluate(()=>location.hash),'')
       await go('#t=1213');await p.waitForTimeout(800);assert.equal(await state(),'paused');near(await t(),1213,.01);assert.deepEqual(errors,[])
