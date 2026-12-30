@@ -1,4 +1,4 @@
-import {type C,type Ink,type Point,TAU,paint,tint,spot,mix,ease,oval} from '../../overture/paint.ts'
+import {type C,type Ink,type Point,TAU,paint,beside,tint,spot,mix,ease,oval} from '../../overture/paint.ts'
 import {alpha,at,edge,flare,lens,plate,portrait,shot,type Frame} from '../../august/stage.ts'
 import {brass,screw} from '../../october/people/stage.ts'
 import {rand} from '../../stage/math.ts'
@@ -59,7 +59,7 @@ export function hoop(c:C,r:number,width:number,fill:Ink){
 export function label(c:C,s:string,x:number,y:number,em:number,color:Ink,font='700 Gotham',limit=Infinity,align:CanvasTextAlign='center'){
   if(c.globalAlpha<.001)return
   c.save()
-  c.font=font.replace(' ',' '+em+'px ')+',Jet,sans-serif'
+  c.font=font.replace(' ',' '+em+'px ')+beside(font)
   c.textAlign=align
   c.textBaseline='middle'
   c.fillStyle=color

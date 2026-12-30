@@ -48,14 +48,16 @@ export function oval(c:C,x:number,y:number,rx:number,ry:number,fill:Ink,angle=0,
   path.ellipse(x,y,rx,ry,angle,0,TAU)
   return paint(c,path,fill,weight,stroke)
 }
+// Jet carries the few signs that Gotham and Work lack. Georgia is the device's own, and a phone
+// with Android has none: there its own book face comes first, or a newspaper looks typewritten.
+export const beside=(font:string)=>font.endsWith(' Georgia')?',serif,Jet':',Jet,sans-serif'
 export function type(c:C,txt:string,x:number,y:number,size:number,color:string,font='900 Gotham',align:CanvasTextAlign='left',limit?:number) {
   // WebKit can cache the first invisible glyph run through the entire
   // fade until a layout pass. Draw text only once it has visible ink.
   if(c.globalAlpha<.001)return
   c.save()
   c.fillStyle=color;c.textAlign=align;c.textBaseline='alphabetic'
-  // Jet carries the few signs that Gotham and Work lack.
-  c.font=font.replace(' ', ' '+size+'px ')+', Jet, sans-serif'
+  c.font=font.replace(' ', ' '+size+'px ')+beside(font)
   if(limit && c.measureText(txt).width>limit)c.fillText(txt,x,y,limit)
   else c.fillText(txt,x,y)
   c.restore()
