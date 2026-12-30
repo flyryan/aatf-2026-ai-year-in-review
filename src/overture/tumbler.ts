@@ -40,6 +40,7 @@ function glint(c:Ctx,x:number,y:number,w:number,h:number,k:string,angle=0) {
 }
 
 const wall='M-64 0 C-62 40 -55 133 -53 164 C-52 184 52 184 53 164 L64 0 C64 -16 -64 -16 -64 0Z'
+export const glass=()=>shape(wall)
 const water='M-55 59 C-55 46 54 45 55 59 L48 145 C47 162 -45 162 -48 145Z'
 const skin='M-56 58 C-55 72 55 72 56 58 C57 44 -53 44 -56 58Z'
 

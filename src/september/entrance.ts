@@ -2,6 +2,7 @@ import {type C,TAU,ease,windowed,oval,spot,glow,tint,paint,mix,pulse} from '../o
 import {rand} from '../stage/math.ts'
 import {travel} from './camera.ts'
 import {water} from './light.ts'
+import {glass} from '../overture/tumbler.ts'
 import type {Studio} from '../overture/studio.ts'
 
 export const screenVertex=`
@@ -115,6 +116,7 @@ export function desk(c:C,w:number,h:number,room:Studio,t:number,reduced:boolean,
       const sink=ease(4.12,4.44,t)
       if(sink){
         g.save()
+        g.clip(glass())
         g.globalAlpha*=sink
         g.fillStyle=tint(g,0,64,0,96,'#154a56','#0a2c3a','#061d2a');g.fillRect(-70,58,140,124)
         g.restore()
