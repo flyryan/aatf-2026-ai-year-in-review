@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {clinicView,hangs,lit,visitAt} from '../src/october/people/care.ts'
+import {clinicView,hangs,leaf,lit,panes,visitAt} from '../src/october/people/care.ts'
 import {camera} from '../src/october/people/stage.ts'
 
 test('The Dresden clocks run together until the summary group reaches its 25-minute median',()=>{
@@ -49,4 +49,31 @@ test('The board hangs between the corner of the wall and the window, and ends wh
       assert.ok(y>=f.top&&y+high<=f.top+tall,`${w}x${h} at ${t}`)
     }
   }
+})
+
+test('No leaf appears or vanishes in view of the window: it moves smoothly or starts again outside the glass',()=>{
+  const top=Math.min(...panes.flat().map(p=>p[1])),bottom=Math.max(...panes.flat().map(p=>p[1]))
+  let turns=0
+  for(let i=0;i<10;i++){
+    let last=leaf(i,113)
+    for(let f=1;f<=720;f++){
+      const now=leaf(i,113+f/60)
+      if(now.y<last.y){
+        turns++
+        // Close in on the instant it starts again.
+        let a=113+(f-1)/60,b=113+f/60
+        for(let n=0;n<30;n++){
+          const m=(a+b)/2
+          if(leaf(i,m).y<last.y)b=m
+          else a=m
+        }
+        for(const q of [leaf(i,a),leaf(i,b)]){
+          const tall=Math.hypot(q.rx*Math.sin(q.angle),q.ry*Math.cos(q.angle))
+          assert.ok(q.y-tall>bottom||q.y+tall<top,`leaf ${i} at ${113+f/60}`)
+        }
+      }else assert.ok(Math.hypot(now.x-last.x,now.y-last.y)<2.2)
+      last=now
+    }
+  }
+  assert.ok(turns>10)
 })
