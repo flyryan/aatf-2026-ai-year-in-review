@@ -78,6 +78,7 @@ The edition is usually out by half past three in the morning, US Eastern. When i
 
 ```sh
 node art/ending/dawn/edition.mjs --eve  # fetches cover, date and headline
+node art/ending/lamp/closing.mjs        # the same page on the leaf “In the film”, at 36:41
 node tools/ending/says.mjs              # the headline for screen readers
 node tools/ending/shoot.mjs --at 2.8:3.2:.05,3.6,5,22 --size 1920x1080 --out working/eve/wide
 node tools/ending/shoot.mjs --at 2.8:3.2:.05,3.6,5,22 --size 590x1280 --out working/eve/phone
@@ -87,7 +88,9 @@ npm test
 
 Look at the pictures in `working/eve`. Date and headline should stand well on the glass, with no letter missing. For other words, run the first command again with `--headline "…"`, then the others.
 
-The first command writes nothing if the edition isn’t there yet. These files change: `src/ending/landing/eve.json`, `public/ending/landing/eve.webp`, `src/ending/says.json`, `public/peek/16.avif` and `art/peek/pictures.json`. Commit them and open a pull request into `main` as above. The film’s length and its sound stay the same, and so does the morning.
+The second command needs a graphics card and takes about two minutes. When the ending explains the lamp, his monitor is seen once more, on a leaf of glass cut from the closing. A test fails while that leaf shows another page than the closing. Look at `public/ending/lamp/film.avif` and `lever.avif`: 32 and 20 small pictures, with the new page on the monitor until the lamp goes off.
+
+The first command writes nothing if the edition isn’t there yet. These files change: `src/ending/landing/eve.json`, `public/ending/landing/eve.webp`, `public/ending/lamp/film.avif`, `public/ending/lamp/lever.avif`, `art/ending/lamp/closing.json`, `src/ending/says.json`, `public/peek/16.avif` and `art/peek/pictures.json`. Commit them and open a pull request into `main` as above. The film’s length and its sound stay the same, and so does the morning.
 
 ### January 1: the day’s news on the monitor
 

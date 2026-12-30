@@ -15,6 +15,8 @@ All four show the same movement at the same second of the closing.
 
 The files called `moves` say how far each part of a picture travels to the next one. With them the film has a picture for every sixtieth of a second.
 
+When only the page on his monitor has changed, `node art/ending/lamp/closing.mjs` cuts the leaf "In the film" again. It needs only the repository and a graphics card. `closing.json` says which page it shows.
+
 `film.sh` takes the film's own pictures, then `cut.py` cuts all of them. The clips are too large for the repository. They belong in `working/ending/lamp/clips/`:
 
 | Clip | SHA-256 |
