@@ -64,8 +64,7 @@ function covers(spans:readonly Span[]){
       if(on===!!mine)continue
       if(on)lists.set(image,shot.mine={})
       else{
-        // The end of a shot also ends what the one after it had ready. It goes on from the file,
-        // as the bitmaps of the lists do below.
+        // The end of a shot also ends what the one after it had ready. It goes on from the file.
         lists.delete(image)
         shot.mine=undefined
       }
@@ -77,7 +76,7 @@ export function ahead(spans:readonly Span[],load?:typeof decode){
   listen()
   const jobs=spans.flatMap(([start,end,...images])=>images.map((image,i)=>{
     const begin=start-3+i*.31,late=safari&&strips.has(image)
-    let pending:Promise<ImageBitmap>|undefined,seen=losses
+    let pending:Promise<ImageBitmap>|undefined,own:ImageBitmap|undefined,seen=losses
     return (t:number)=>{
       if(t<begin||t>=end||seen!==losses){
         seen=losses
@@ -85,8 +84,10 @@ export function ahead(spans:readonly Span[],load?:typeof decode){
           // After a loss its bitmap is no longer on the list.
           pending.then(b=>b.close(),()=>{})
           pending=undefined
-          prepared.get(image)?.close()
-          prepared.delete(image)
+          // The shot after it may have a bitmap of the same picture ready by now, and keeps it.
+          if(own&&prepared.get(image)===own)prepared.delete(image)
+          own?.close()
+          own=undefined
         }
       }else if(!pending&&!away&&image.src!==''&&(late||t<start-.45)){
         const job=pending=(load??decode)(image)
@@ -94,7 +95,7 @@ export function ahead(spans:readonly Span[],load?:typeof decode){
           if(pending!==job||seen!==losses){bitmap.close();return}
           // The shot before may still be showing a copy of its own.
           prepared.get(image)?.close()
-          prepared.set(image,bitmap)
+          prepared.set(image,own=bitmap)
         },()=>{/* Fall back to the loaded image until the next visit. */})
       }
     }

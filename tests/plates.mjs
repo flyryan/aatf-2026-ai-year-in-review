@@ -87,21 +87,22 @@ test('Outside Safari a painting that is cut into strips is prepared like any oth
   assert.ok(jobs[0].bitmap.closed)
 })
 
-test('Two shots that overlap on one plate leave no copy behind',async()=>{
+test('Two shots that overlap on one plate each free their own copy',async()=>{
   const {load,jobs}=decoder(),river={},folio={}
   const update=ahead([[10,20,river],[19,30,folio,river]],load)
   for(let t=6;t<19.5;t+=.1){update(t);for(const job of jobs)await job.ready()}
   const copies=jobs.filter(j=>j.image===river).map(j=>j.bitmap)
   assert.deepEqual(copies.map(b=>!!b.closed),[true,false])
   assert.equal(source(river),copies[1])
-  // The end of the first shot takes the second one's copy too. It then draws
-  // from the loaded picture, which is how these shots have always looked.
+  // The end of the first shot leaves the second one its copy. Without it Safari unpacks
+  // October's sky again in the middle of the move, for 60 to 90 milliseconds.
   update(20)
-  assert.ok(copies[1].closed)
-  assert.equal(source(river),river)
+  assert.equal(copies[1].closed,false)
+  assert.equal(source(river),copies[1])
   update(25)
-  assert.equal(source(river),river)
+  assert.equal(source(river),copies[1])
   update(30)
+  assert.equal(source(river),river)
   assert.ok(jobs.every(j=>j.bitmap.closed))
 })
 
