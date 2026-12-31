@@ -1,1 +1,6 @@
-[]
+[
+ {"id":"imprint","title":"A word that is only pressed into the paper","text":"The film ends on last year’s headline, “2026 will be faster.”, written so hard that its last word dents the next page. The dent took four versions and a light study in Blender.","at":1993.3,"clock":"33:13","notes":[
+   {"after":2,"when":"Ryan’s note, December 25, 11:44 AM","text":"I do think you might need to do a light study ... If you can make it realistically only show when the light hits it properly, that’d be really cool ... Maybe Blender can help with that ...?"}],
+  "seen":["A thick outline, readable in any light. The three red dots sit on top of it.","The dots move down, clear of the word.","A brighter burst and a paler page. The outline still looks printed.","The outline is gone. Only the edges that face the firework catch its light."]},
+ {"id":"butterfly","title":"A butterfly that needed a body","text":"April’s glass butterfly stands for Claude Mythos Preview. It learned to fly on the first day.","at":206,"clock":"3:26","notes":[],"seen":[]}
+]

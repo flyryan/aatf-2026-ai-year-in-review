@@ -149,6 +149,18 @@ It also needs a private list of internal details to change in every commit. The 
 
 The command makes or updates the folder and reads every object in it for anything that must not be there. It pushes nothing and prints the command that would. In the copy, [a narrowed Montserrat](../tools/public-copy/stand-in/face.py) stands in for Gotham, so it installs, builds and passes its tests. If the script stops because words it expects are gone, change that line in [make.py](../tools/public-copy/make.py).
 
+## The behind-the-scenes page
+
+[flyryan.github.io/aatf-2026-ai-year-in-review](https://flyryan.github.io/aatf-2026-ai-year-in-review/) is built from [behind/](../behind) with `npm run behind`. A push to `main` of the public copy publishes it, through [page.yml](../.github/workflows/page.yml). It never comes from this repository, because the outline page here holds Gotham.
+
+`npx vite --config vite.behind.ts` shows the page while you work on it. These commands make its pictures and data again:
+
+```sh
+python3 tools/behind/history.py ../public-copy   # one row for each change
+node tools/behind/pictures.mjs                   # frames of the film
+node tools/behind/drafts.mjs FOLDER              # old versions of a shot
+```
+
 ## If a release fails
 
 If the entry page still identifies the previous commit, viewers still have the last good cut. Correct the build on `dev` or rerun a transient failure on the current `main` commit. The publisher rejects older runs.
