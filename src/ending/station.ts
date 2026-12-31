@@ -121,7 +121,7 @@ export interface LandingKit{
 }
 export interface LandingFilm{
   // Built first is what second `t` shows.
-  prepare(t?:number):Generator<Step>
+  prepare(t?:number,early?:boolean):Generator<Step>
   // For a landing that keeps on the graphics card only what is seen soon. Is there what
   // this second shows? And one small step towards it, undefined once nothing is left to
   // do. While the landing is on, it takes these steps itself.

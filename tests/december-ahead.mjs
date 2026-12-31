@@ -33,6 +33,7 @@ const {vote}=await import('../src/december/vote.ts')
 const {metr}=await import('../src/december/metr.ts')
 const {thousands}=await import('../src/december/thousands.ts')
 const {slowdown}=await import('../src/december/slowdown.ts')
+const {cues:story}=await import('../src/december/strait.ts')
 const {seen}=await import('../src/december/lineside.ts')
 const {stage}=await import('../src/december/stage.ts')
 const {source}=await import('../src/overture/plates.ts')
@@ -65,13 +66,16 @@ const scenes=[
   ['quay',at.vote+shown,at.metr,['quay','quay-light'],s=>project(s,reel,()=>next(s.w,s.h))],
   // The sky of the street is also the one over the city after it.
   ['metr',at.metr,at.slowdown+.2,[...late.metr,'sidereal'],s=>project(s,reel,()=>next(s.w,s.h))],
-  ['slowdown',at.slowdown-.2,end+12,[...late.slowdown],s=>project(s,reel,()=>next(s.w,s.h))],
+  ['slowdown',at.slowdown-.2,end+12,late.slowdown.filter(k=>k.startsWith('cab')),s=>project(s,reel,()=>next(s.w,s.h))],
   // Two more stories stand by its track.
   ['arcade',at.slowdown+seen.glass[0],at.slowdown+seen.glass[1],['torus'],s=>project(s,reel,()=>next(s.w,s.h))],
-  ['lock on the gate',at.slowdown+seen.gate[0],at.slowdown+seen.gate[1],['lock-old','lock-pins'],s=>project(s,reel,()=>next(s.w,s.h))]
+  ['lock on the gate',at.slowdown+seen.gate[0],at.slowdown+seen.gate[1],['lock-old','lock-pins'],s=>project(s,reel,()=>next(s.w,s.h))],
+  // The desk and the strait take the picture away from the cab.
+  ['desk',at.slowdown+story.fills-.2,at.slowdown+story.sinks[1]+.3,['strait-desk','strait-ink'],s=>project(s,reel,()=>next(s.w,s.h))],
+  ['strait',at.slowdown+story.sinks[0],at.slowdown+story.back,['strait','strait-checker'],s=>project(s,reel,()=>next(s.w,s.h))]
 ]
 // Where one follows straight after the other, the next is unpacked while this one is on screen.
-const pairs=[['desktop','locks'],['oversight','bsd'],['bsd','wedding'],['chamber','quay'],['chamber','metr'],['quay','metr'],['metr','slowdown'],['slowdown','arcade'],['arcade','slowdown'],['slowdown','lock on the gate'],['lock on the gate','slowdown'],['arcade','lock on the gate']],of=name=>scenes.find(s=>s[0]===name)[3]
+const pairs=[['desktop','locks'],['oversight','bsd'],['bsd','wedding'],['chamber','quay'],['chamber','metr'],['quay','metr'],['metr','slowdown'],['slowdown','arcade'],['arcade','slowdown'],['slowdown','lock on the gate'],['lock on the gate','slowdown'],['arcade','lock on the gate'],['slowdown','desk'],['desk','slowdown'],['slowdown','strait'],['strait','slowdown'],['desk','strait'],['strait','desk']],of=name=>scenes.find(s=>s[0]===name)[3]
 const beside=name=>pairs.filter(p=>p[1]===name).flatMap(p=>of(p[0]))
 // The sheets of the locks are painted from these two, before their scene.
 const sheets=['lock-pins','lock-roof'],after=name=>[...pairs.filter(p=>p[0]===name).flatMap(p=>of(p[1])),...name==='desktop'?sheets:[]]

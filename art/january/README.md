@@ -28,7 +28,7 @@ For development, run `npm run dev` and open `/january.html`. Append `#t=69.5` fo
 
 ## Video exports
 
-When the music changes, run `uv run --offline tools/january-score.py` before rebuilding the player. The video command needs the uncompressed score in `working/january/score.wav`, Chrome and FFmpeg.
+When the music changes, run `uv run --offline tools/january-score.py` before rebuilding the player. This also replaces `public/january/score.m4a`, the finished sound, with an [earlier mix](../../docs/releases.md#the-finished-sound). `git restore public/january/score.m4a` brings it back. The video command needs the uncompressed score in `working/january/score.wav`, Chrome and FFmpeg.
 
 ```sh
 uv run --offline --with playwright python tools/overture-render.py --january

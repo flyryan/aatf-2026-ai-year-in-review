@@ -102,6 +102,14 @@ test('each of his three movements comes after a loss and after a silence, and th
     let step;await until(()=>(step=next())!=='wait');assert.equal(step,'work',name+' '+how);insist();await settled();assert.equal(asked.length,n)
   }
 })
+test('with time to spare his movements are asked for one after another, and at once when they are needed',async t=>{
+  const {Nets,himNets}=await server.ssrLoadModule('/src/ending/landing/nets.ts').then(async m=>({...m,...await server.ssrLoadModule('/src/ending/landing/him.ts')}))
+  t.mock.timers.enable({apis:['setTimeout']});asked=[]
+  const three=himNets.map((f,i)=>new Nets({},f,[],undefined,500*i))
+  assert.equal(asked.length,1);t.mock.timers.tick(499);assert.equal(asked.length,1);t.mock.timers.tick(1);assert.equal(asked.length,2)
+  assert.equal(three[2].bring([]).next().value,'wait');assert.equal(asked.length,3)
+  t.mock.timers.tick(5000);assert.equal(asked.length,3)
+})
 // Like the lamp: it stands, and fetches what is seen later only shortly before.
 test('a station that stands already says so as well when something it needs later is lost',async()=>{
   asked=[];const film=ending(),c=film.credits,t=start+landing+at.music+4,[music]=c.places

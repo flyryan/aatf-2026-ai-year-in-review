@@ -55,7 +55,8 @@ test('a street lamp stands before the planned gantry until the gantry is the nea
     for(const [w,h] of [[1920,1080],[390,844],[970,1322]])for(let t=5;t<cues.held+cues.extra+2.4;t+=.1){
       // Between them the drawing goes out, and stands further on again.
       if(t>=cues.held&&t<cues.joins)continue
-      drawn.length=0;slowdown({c:stage(),w,h,t,a})
+      // From there on the page and the strait come first.
+      drawn.length=0;slowdown({c:stage(),w,h,t:t<cues.insert.at?t:t+cues.insert.runs,a})
       const plan=drawn.findIndex(([ink])=>ink==='#c9fbf2'),gantry=drawn[plan][2]
       // How large a thing is drawn says how far away it is.
       const lamps=drawn.flatMap(([ink,wide,scale],i)=>ink==='#fffbe6'?[[i,wide*scale/.24]]:[])

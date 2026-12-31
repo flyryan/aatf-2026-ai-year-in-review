@@ -1,6 +1,6 @@
 # AATF’s 2026 AI Year in Review · Production plan
 
-The timed script runs **32:18**. Give viewers time to read each headline and follow the action. Opening the sources or playing the puzzle pauses the clock. The plan was written before the film was finished. [The film](https://2026.aatf.ai/) runs 39:09, with a look back at 2025 in front and a longer ending.
+The timed script runs **32:40**. Give viewers time to read each headline and follow the action. Opening the sources or playing the puzzle pauses the clock. The plan was written before the film was finished. [The film](https://2026.aatf.ai/) runs 39:32, with a look back at 2025 in front and a longer ending.
 
 Start with a single desk and keep returning to it. Each time, let the reader recognize a job, a question or an object from an earlier month. The changes will be easier to feel when the view stays familiar.
 
@@ -191,11 +191,11 @@ Build speed toward the interview. Let the room go quiet when the television goes
 
 [Read the November outline](2026-outline.md#november)
 
-### 25:40–31:50 · December · GPT-6.3 Astra could follow picture and sound together
+### 25:40–32:12 · December · GPT-6.3 Astra could follow picture and sound together
 
 > Skunky taps a glass. Bells, a train and a whale play the tune back. The film runs through a scanner into the next discovery.
 
-Move from November’s pipette into a gripper. Carry the block beyond the lab into orbit. At night a headlight finds Skunky. Run the projector into a scanner and follow the last light out to the galaxies. Let them settle into the lamps of a voting board, and let the last one light a street, and end in the cab of a slowing train that rolls on under a glass donut, past a shut lock and below a glass case.
+Move from November’s pipette into a gripper. Carry the block beyond the lab into orbit. At night a headlight finds Skunky. Run the projector into a scanner and follow the last light out to the galaxies. Let them settle into the lamps of a voting board, and let the last one light a street, and end in the cab of a slowing train that rolls on under a glass donut, past a shut lock and below a glass case. A page blows against its window, and the drawing on it opens into a strait at night. Come back to the cab at the end.
 
 Keep 150 beats a minute underneath the action. Build the rush with overlapping sounds and objects in motion while each headline stays still. [Dec 11 · OpenAI](https://openai.com/index/introducing-gpt-6-3-astra/)
 

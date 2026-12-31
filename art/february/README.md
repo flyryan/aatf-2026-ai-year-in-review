@@ -56,7 +56,7 @@ For development, run `npm run dev` and open `/february.html`. Appending `#t=99.6
 
 ## Video exports
 
-When the music changes, run `uv run --offline tools/february-score.py` before rebuilding the player. The renderer uses Chrome, FFmpeg and the uncompressed master at `working/february/score.wav`. Add `--threads 3` to limit FFmpeg’s CPU use during an export.
+When the music changes, run `uv run --offline tools/february-score.py` before rebuilding the player. This also replaces `public/february/score.m4a`, the finished sound, with an [earlier mix](../../docs/releases.md#the-finished-sound). `git restore public/february/score.m4a` brings it back. The renderer uses Chrome, FFmpeg and the uncompressed master at `working/february/score.wav`. Add `--threads 3` to limit FFmpeg’s CPU use during an export.
 
 ```sh
 uv run --offline --with playwright python tools/overture-render.py --february

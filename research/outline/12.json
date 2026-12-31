@@ -546,6 +546,27 @@
         "move": "November’s four enamel tiles hang over the tracks in a glass case. An employee’s badge turns the reader green, and the glass goes up. Carbon and Hydrogen come off their mounts, fall and land on a dark rail wagon. It drives off with them into the snow. The train passes below the two empty places.",
         "sound": "Let the badge, the glass and each tile land with its weight. Take the wagon’s rails away faster than ours."
       }
+    },
+    {
+      "title": "An anonymous account posted 18 million lines of Lean for part of the Langlands program",
+      "copy": "In January 1967, Robert Langlands sent André Weil a handwritten letter of 17 pages. The idea in it became the Langlands program, which is often called a grand unified theory of mathematics. On December 29, 2026, a GitHub account that signs as “anonymous” published 129,496 Lean files with 18,164,373 lines. Among other results, they claim to prove a part of it: reciprocity for GL(n) over number fields.",
+      "refs": [
+        "langlands-lean"
+      ],
+      "notes": [
+        "MIT mathematician Andrew Sutherland put the files through eight checks. When we read his page on December 30, six had passed and two had given no verdict. None had rejected the files. He writes that the checks don’t answer whether the statements say what their names suggest. So it is still open whether the definitions are right.",
+        "The twelve pairs of lamps show an example that was known long before 2026. It isn’t the new result. One number of each pair counts the solutions of y² + y = x³ − x² modulo p, for the twelve primes p from 2 to 37. The other is the coefficient of q to the power p in q∏(1 − qⁿ)²(1 − q¹¹ⁿ)². Take the solutions away from p, and you get that coefficient every time.",
+        "The page in the film is our own illustration, and so is the drawing on it. Neither is by Langlands. His cover note to Weil is linked below."
+      ],
+      "film": {
+        "order": 36,
+        "option": 67,
+        "within": 33.6,
+        "seconds": 22,
+        "line": "Langlands wrote 17 pages. His idea became math’s “grand unified theory.” Someone answered with 18 million lines of Lean. The files claim to prove part of it. Six of eight checks have passed. Whether the definitions are right is still open.",
+        "move": "A handwritten page blows against the cab’s window. On a desk in 1967, seventeen pages land beside an empty waste basket. The ink drawing on the last one turns into a strait at night. Twelve pairs of lamps on its two shores stand at the same heights, joined by threads of light. Lines of code fall like snow and become a bridge. Eight lanterns hang on it. Six light up and two stay dark. Somebody walks out onto the boards with a lantern of their own, until snow covers the picture. Then we are back in the cab.",
+        "sound": "Let the rails go under the page and keep the strait quiet. Give each lantern its own small sound. Bring the rails back with the cab."
+      }
     }
   ],
   "feature": "m111",
@@ -553,9 +574,9 @@
   "summary": "In a few days, an AI learned a microfilm scanner, a robot adjusted its espresso grinder and physicists used GPT-Ada to model an accelerating universe. Then Sam Altman said OpenAI had slowed down.",
   "caption": "Skunky taps a glass. Bells, a train and a whale play the tune back. The film runs through a scanner into the next discovery.",
   "spot": "m111",
-  "seconds": 370,
+  "seconds": 392,
   "montage": true,
-  "shot": "Move from November’s pipette into a gripper. Carry the block beyond the lab into orbit. At night a headlight finds Skunky. Run the projector into a scanner and follow the last light out to the galaxies. Let them settle into the lamps of a voting board, and let the last one light a street, and end in the cab of a slowing train that rolls on under a glass donut, past a shut lock and below a glass case.",
+  "shot": "Move from November’s pipette into a gripper. Carry the block beyond the lab into orbit. At night a headlight finds Skunky. Run the projector into a scanner and follow the last light out to the galaxies. Let them settle into the lamps of a voting board, and let the last one light a street, and end in the cab of a slowing train that rolls on under a glass donut, past a shut lock and below a glass case. A page blows against its window, and the drawing on it opens into a strait at night. Come back to the cab at the end.",
   "direction": "Keep 150 beats a minute underneath the action. Build the rush with overlapping sounds and objects in motion while each headline stays still.",
   "also": [
     "m108",

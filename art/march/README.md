@@ -47,7 +47,7 @@ uv run --offline --with playwright python tests/march.py
 ENGINE=webkit PLAYWRIGHT_BROWSERS_PATH="$PWD/working/qa/browsers" uv run --offline --with playwright python tests/march.py
 ```
 
-Run `node tools/march-art.mjs` only to reprocess the local image masters. Run `uv run --offline tools/march-score.py` to rebuild the sound from the February master. Rebuild the player after changing art, score, copy or animation.
+Run `node tools/march-art.mjs` only to reprocess the local image masters. Run `uv run --offline tools/march-score.py` to rebuild the sound from the February master. This also replaces `public/march/score.m4a`, the finished sound, with an [earlier mix](../../docs/releases.md#the-finished-sound). `git restore public/march/score.m4a` brings it back. Rebuild the player after changing art, score, copy or animation.
 
 ## Video
 

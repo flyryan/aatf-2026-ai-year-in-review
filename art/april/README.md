@@ -50,7 +50,7 @@ ENGINE=webkit PLAYWRIGHT_BROWSERS_PATH="$PWD/working/qa/browsers" uv run --offli
 
 The browser checks mute their own audio output. They cover touch, keyboard, chapter jumps, the source panel, seeking, reduced motion, frame transitions and the windmill game. In development, open `/april.html#t=176.72` for takeoff, `#t=187.3` for the lit wings, `#t=206.35` for the paper opening, `#t=211.2` for the rolling count, `#t=216.42` for the idle press, `#t=224.81` for the upswing, `#t=225.10` for the stamp, `#t=231.04` for the catch or `#t=235.41` for the publication date.
 
-Repack the local art masters with `node tools/april-art.mjs` only when the plates change. To rebuild the soundtrack, run `uv run --offline tools/april-score.py` with the March master in place. Rebuild the standalone player after either step.
+Repack the local art masters with `node tools/april-art.mjs` only when the plates change. To rebuild the soundtrack, run `uv run --offline tools/april-score.py` with the March master in place. This also replaces `public/april/score.m4a`, the finished sound, with an [earlier mix](../../docs/releases.md#the-finished-sound). `git restore public/april/score.m4a` brings it back. Rebuild the standalone player after either step.
 
 The [catch study](catch.webp) sets the colors for Skunky’s paw. A five-second Seedance 2.5 reference on Higgsfield guided the motion. The [hand](../../src/april/grip.ts) closes around the ball with the palm facing Ace, then turns toward the viewer. The [renderer](../../src/april/glove.ts) checks depth at the fingers, thumb and ball as they turn. The reference footage stays out of the player.
 
