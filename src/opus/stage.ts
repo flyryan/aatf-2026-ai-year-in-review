@@ -396,7 +396,10 @@ export class Stage{
     // Its paint still reads yellow by moonlight.
     this.wood.uniforms.own.value=.62*ramp(57,62,b)
     this.lands=ramp(7.1,8,b)*(1-.65*ramp(56,60,b))
-    const at=onPage(n.line??n.row,n.glide??n.x),wag=low||!n.moving?0:1
+    // The hill's shot ends just after it has gone out of the picture to the second line. Only its
+    // shadow is still there, on the foot of the hill, and a stroke would make that swell for one frame.
+    const still=b>15&&b<16?ramp(15.4,15.7,b):1
+    const at=onPage(n.line??n.row,n.glide??n.x),wag=low||!n.moving?0:still
     at.z+=wag*.26*Math.sin(b*21)-.12;at.x+=wag*.05*Math.sin(b*17+1)
     p.position.set(at.x+(1-arrive)*-7,at.y+n.up*1.15+(1-arrive)*9+leave*12,at.z+(1-arrive)*12+leave*8)
     p.rotation.set(.62+.03*Math.sin(b*21)*wag+.08*n.up,0,-.46-.05*Math.sin(b*3.1)-.05*n.up,'XYZ')
