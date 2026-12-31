@@ -38,3 +38,31 @@ section{padding:clamp(56px,9vw,120px) var(--edge) 0}
 .lens b{position:absolute;top:0;bottom:0;background:var(--red)}
 .lens:hover span{color:var(--red)}
 #days .small{margin-top:28px}
+
+/* Three peg holes hold a picture: a round one between two slots. */
+.pinned{position:relative;background:var(--sheet);border:1px solid var(--rule);padding:44px 14px 14px;box-shadow:0 10px 24px -14px #14211b66}
+.pinned::before{content:'';position:absolute;inset:14px 0 auto;height:16px;background:radial-gradient(circle at 50% 50%,var(--paper) 7px,var(--rule) 7.5px 8px,transparent 8.5px),linear-gradient(var(--paper),var(--paper)) 25% 50%/52px 12px no-repeat,linear-gradient(var(--paper),var(--paper)) 75% 50%/52px 12px no-repeat}
+blockquote{font-size:.9375rem;line-height:1.6;max-width:62ch}
+mark{background:none;color:inherit;font-weight:650;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:3px;text-underline-offset:.22em;text-decoration-skip-ink:none}
+.ask{display:grid;gap:16px;align-content:start}
+figure{margin:0}
+img{display:block;max-width:100%;height:auto}
+figcaption{font-size:.9375rem;padding-top:10px}
+
+.pair-face{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;border-top:2px solid var(--rule);padding-block:clamp(28px,4vw,56px)}
+#face{--cut:52%;touch-action:pan-y}
+#face canvas{display:block;width:100%;aspect-ratio:1}
+#face::after{content:'';position:absolute;top:44px;bottom:14px;left:calc(14px + (100% - 28px)*var(--n,.52));width:3px;margin-left:-1.5px;background:var(--red);pointer-events:none}
+#face input{position:absolute;inset:44px 14px 14px;width:calc(100% - 28px);height:calc(100% - 58px);margin:0;opacity:0;cursor:ew-resize}
+#face:focus-within{outline:3px solid var(--red);outline-offset:3px}
+
+#pairs article{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px clamp(18px,2.4vw,36px);border-top:2px solid var(--rule);padding-block:clamp(30px,4vw,60px)}
+#pairs header,#pairs details{grid-column:1/-1}
+#pairs header{display:grid;gap:10px}
+#pairs header p{display:flex;flex-wrap:wrap;gap:6px 28px;max-width:none}
+#pairs q{quotes:none;font-weight:650;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:3px;text-underline-offset:.22em;text-decoration-skip-ink:none}
+#pairs img{width:100%;aspect-ratio:16/9;object-fit:contain;background:var(--sheet)}
+#pairs img.full{object-fit:cover}
+summary{cursor:pointer;width:fit-content;font-weight:600}
+details blockquote{margin:14px 0}
+@media(max-width:900px){.pair-face,#pairs article{grid-template-columns:minmax(0,1fr)}}

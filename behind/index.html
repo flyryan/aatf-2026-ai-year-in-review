@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Take the film apart · AATF’s 2026 AI Year in Review</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23dce5da'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%2314211b'/%3E%3Cpath d='M3 13h7v6H3zM22 13h7v6h-7z' fill='%2314211b'/%3E%3C/svg%3E">
 <meta name="description" content="How a 39-minute animated film was made in code. Undraw a picture, follow every change to the film and drag shots back to their first drafts.">
 <meta name="theme-color" content="#dce5da">
 <link rel="preload" href="./fonts/title.woff2" as="font" type="font/woff2" crossorigin>
@@ -31,6 +32,25 @@
       </div>
     </div>
     <p class="small">The ideas and the first sketches go back to December 16. The first 50 rows share one time stamp, because the work before the first commit was split up afterwards. <a href="https://github.com/flyryan/aatf-2026-ai-year-in-review/blob/main/docs/history.md">How the early history was rebuilt</a></p>
+  </section>
+  <section id="prompts" aria-labelledby="prompts-title">
+    <div class="intro">
+      <h2 id="prompts-title">The prompts say what to leave out</h2>
+      <p>An AI painted the film’s stages and figures. The prompts keep asking it for less: no net, blank wheels, empty eyes. The missing parts are the ones that move, and code draws those.</p>
+    </div>
+    <div class="pair-face">
+      <div id="face" class="pinned">
+        <canvas role="img" aria-label="Skunky’s head. To the left of the red line, the painting: no ears, empty eyes, a closed mouth. To the right, the same head with ears, pupils, eyebrows and a smile, looking at the pointer."></canvas>
+        <input type="range" min="0" max="100" value="52" step="0.5" aria-label="Move the line between the painting and the finished face">
+      </div>
+      <div class="ask">
+        <h3>A face without a look</h3>
+        <p>Left of the red line is the painting. Right of it, the film’s own code adds the ears, eyebrows, pupils and mouth. His eyes follow you, as they follow the story in the film.</p>
+        <blockquote id="face-prompt"></blockquote>
+        <a class="small" href="https://github.com/flyryan/aatf-2026-ai-year-in-review/blob/main/src/overture/face.ts">The code for his face</a>
+      </div>
+    </div>
+    <div id="pairs"></div>
   </section>
 </main>
 </body>

@@ -5,7 +5,7 @@ const rows=history.rows as Row[],columns=history.columns
 const repo='https://github.com/flyryan/aatf-2026-ai-year-in-review/commit/'
 // What the film lasted at the end of these days. The making-of counts them the same way.
 const lengths:Record<string,string>={'2026-12-17':'8:18','2026-12-18':'11:13','2026-12-19':'18:38','2026-12-20':'20:04','2026-12-21':'26:12','2026-12-22':'31:08','2026-12-23':'36:04','2026-12-30':'39:32'}
-const head=34,lens=64
+const lens=64
 const day=(when:string)=>'Dec '+Number(when.slice(8,10))
 const clock=(when:string)=>{const h=Number(when.slice(11,13));return (h%12||12)+':'+when.slice(14,16)+(h<12?' AM':' PM')}
 
@@ -13,12 +13,12 @@ export function days(){
   const sheet=document.getElementById('sheet')!,canvas=document.getElementById('marks') as HTMLCanvasElement,strip=document.getElementById('lens') as HTMLAnchorElement
   const c=canvas.getContext('2d')!,view=canvas.parentElement!,time=strip.querySelector('time')!,ticks=strip.querySelector('i')!,text=strip.querySelector('span')!
   const ink=getComputedStyle(document.documentElement),colour=(n:string)=>ink.getPropertyValue(n).trim()
-  let wide=0,tall=0,margin=0,step=0,ratio=1,at=-1,pointer:number|undefined,queued=false
+  let head=34,wide=0,tall=0,margin=0,step=0,ratio=1,at=-1,pointer:number|undefined,queued=false
   const starts=rows.flatMap((r,i)=>i&&rows[i-1][1].slice(0,10)===r[1].slice(0,10)?[]:[i])
   sheet.setAttribute('aria-valuemax',String(rows.length))
   function size(){
     wide=view.clientWidth;tall=view.clientHeight;ratio=Math.min(devicePixelRatio||1,2)
-    margin=wide<700?62:112;step=wide<700?2.2:2.6
+    margin=wide<700?62:112;step=wide<700?2.2:2.6;head=(wide-margin)/columns.length<44?50:34
     canvas.width=Math.round(wide*ratio);canvas.height=Math.round(tall*ratio)
     sheet.style.height=rows.length*step+lens+head+tall*.5+'px';sheet.style.setProperty('--margin',margin+'px');ask()
   }

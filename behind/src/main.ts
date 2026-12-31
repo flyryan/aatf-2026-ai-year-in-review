@@ -1,2 +1,4 @@
 import {days} from './days.ts'
-days()
+import {face} from './face.ts'
+import {prompts} from './prompts.ts'
+days();prompts();face()
