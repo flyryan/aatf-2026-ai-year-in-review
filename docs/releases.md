@@ -80,14 +80,14 @@ To change it, edit the lossless 39:32.0 and encode the chapters from it again. T
 
 ### December 31: the page he looks at that evening
 
-In the first seconds of the landing, at 32:46.8, Skunky presses a key and the old monitor changes from the last news to the front page of AI News Daily of December 31, 2026. It stays until the lamp goes off. [src/ending/landing/eve.json](../src/ending/landing/eve.json) holds its date and headline. It has no test card: until that edition is out, the front page of December 30 is there with its own date. A test fails with any older one, so that can’t be released.
+In the first seconds of the landing, at 32:46.8, Skunky presses a key and the old monitor changes from the last news to AI News Daily of December 31, 2026: a picture of the site itself, as a browser shows it, without the banner for this film. It stays until the lamp goes off. [src/ending/landing/eve.json](../src/ending/landing/eve.json) holds its date. It has no test card: until that edition is out, the front page of December 30 is there with its own date. A test fails with any older one, so that can’t be released.
 
 The edition is usually out by half past three in the morning, US Eastern. When it is on [AI News Daily](https://news.aatf.ai/?date=2026-12-31), run this on `dev`:
 
 ```sh
-node art/ending/dawn/edition.mjs --eve  # fetches cover, date and headline
+node art/ending/dawn/edition.mjs --eve  # photographs the site
 node art/ending/lamp/closing.mjs        # the same page on the leaf “In the film”, at 37:03
-node tools/ending/says.mjs              # the headline for screen readers
+node tools/ending/says.mjs              # the date for screen readers
 node tools/ending/shoot.mjs --at 2.8:3.2:.05,3.6,5,22 --size 1920x1080 --out working/eve/wide
 node tools/ending/shoot.mjs --at 2.8:3.2:.05,3.6,5,22 --size 590x1280 --out working/eve/phone
 npm run peek -- 1966 1987               # the sheet with his monitor above the scrubber
@@ -95,7 +95,7 @@ npm run peek -- 2221 2229               # and the one with the leaf
 npm test
 ```
 
-Look at the pictures in `working/eve`. Date and headline should stand well on the glass, with no letter missing. For other words, run the first command again with `--headline "…"`, then the others.
+Look at the pictures in `working/eve`. The page should fill the glass, with its date easy to read and nothing cut off at the round corners. The window it is photographed in is set in [page.mjs](../art/ending/dawn/page.mjs).
 
 The second command needs a graphics card and takes about two minutes. When the ending explains the lamp, his monitor is seen once more, on a leaf of glass cut from the closing. A test fails while that leaf shows another page than the closing. Look at `public/ending/lamp/film.avif` and `lever.avif`: 32 and 20 small pictures, with the new page on the monitor until the lamp goes off.
 
@@ -103,21 +103,21 @@ The first command writes nothing if the edition isn’t there yet. These files c
 
 ### January 1: the day’s news on the monitor
 
-The last picture of the film shows an old monitor on Skunky’s desk. Until the first edition of the new year is out, it shows a test card. After that it shows the cover, the date and the headline of January 1, 2027. One small file decides it, [src/ending/dawn/edition.json](../src/ending/dawn/edition.json). The film’s length and its sound stay the same.
+The last picture of the film shows an old monitor on Skunky’s desk. Until the first edition of the new year is out, it shows a test card. After that it shows the site as it looks on January 1, 2027. One small file decides it, [src/ending/dawn/edition.json](../src/ending/dawn/edition.json). The film’s length and its sound stay the same.
 
 When the edition is on [AI News Daily](https://news.aatf.ai/?date=2027-01-01), run this on `dev`:
 
 ```sh
-node art/ending/dawn/edition.mjs        # fetches cover, date and headline
+node art/ending/dawn/edition.mjs        # photographs the site
 rm public/ending/dawn/town.webp         # only the test card needs it
-node tools/ending/says.mjs              # the headline for screen readers
+node tools/ending/says.mjs              # the date for screen readers
 node tools/ending/shoot.mjs --only dawn --at 14 --size 1920x1080 --out working/dawn/wide
 node tools/ending/shoot.mjs --only dawn --at 14 --size 590x1280 --out working/dawn/phone
 npm run peek -- 2312                    # the last sheet above the scrubber
 npm test
 ```
 
-The headline is the edition’s first topic. Look at both pictures in `working/dawn`: it should stand well on the glass, with no letter missing. For other words, run the first command again with `--headline "…"`, then `says.mjs`, the pictures and `peek`.
+Look at both pictures in `working/dawn`: the page should fill the glass, with its date easy to read and nothing cut off at the round corners.
 
 The first command writes nothing if the edition isn’t there yet. These files change: `edition.json`, `edition.webp` and `town.webp` for the monitor, `src/ending/says.json`, `public/peek/19.avif` and `art/peek/pictures.json`. Commit them and open a pull request into `main` as above. Merging it publishes the new picture.
 
