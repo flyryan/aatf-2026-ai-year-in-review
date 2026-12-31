@@ -4,6 +4,7 @@ import {chapterNotes} from '../overture/chapters.ts'
 import {peek,small} from '../overture/peek.ts'
 import {emptied} from '../overture/kept.ts'
 import {later} from '../overture/later.ts'
+import {lettered,streaming} from '../overture/stream.ts'
 import {again} from '../overture/again.ts'
 import {wear} from '../overture/wear.ts'
 import line from '../overture/again.css?inline'
@@ -39,6 +40,10 @@ function open(){
   peek(more.at)
   again(()=>wear(line))
   paperTown()
+  // October's notebook is written in these two, in one step while the film runs. Coming from the
+  // browser's store only then, they held a picture up for 0.1 seconds. October still asks for them
+  // itself, and again if they were lost.
+  if(streaming)lettered(['700 40px Caveat','500 40px Newsreader']).catch(()=>{})
   player({
     length:length+extra,cues:[],score:sound,playLabel:review?'Play film':'Play December',startAt:review?0:start,
     async load(canvas){return (await months()).months(canvas)},

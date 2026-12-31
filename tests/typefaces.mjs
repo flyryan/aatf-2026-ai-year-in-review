@@ -276,3 +276,10 @@ test('October goes on without its two hands when they are lost for good',async t
   const {typefaces}=await import('../src/october/desks.ts?lost')
   await inTime('October',typefaces())
 })
+test('October’s two hands are asked for as the player opens, so its notebook finds them ready',()=>{
+  const read=p=>readFileSync(new URL('../src/'+p,import.meta.url),'utf8')
+  const hands=/const hands=(\[[^\]]+\])/.exec(read('october/desks.ts'))[1]
+  const open=/function open\(\)\{[\s\S]*?\n\}/.exec(read('december/player.ts'))[0]
+  // Nothing waits for them there: the film starts without them.
+  assert.ok(open.includes(`  if(streaming)lettered(${hands}).catch(()=>{})\n`))
+})
