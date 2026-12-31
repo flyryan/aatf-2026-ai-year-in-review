@@ -146,3 +146,5 @@ footer{border:0}
 .plain{position:fixed;inset:auto 0 0;z-index:9;background:var(--sheet);border-top:2px solid var(--rule);padding:14px var(--edge);max-width:none}
 
 a.small,.shot a,#prompts a{display:inline-block;padding-block:6px}
+#lens time{white-space:nowrap}
+@media(max-width:760px){#lens time{font-size:.875rem;letter-spacing:-.01em}}
