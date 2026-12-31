@@ -2,7 +2,7 @@
 
 An animated film about AI in 2026, drawn live in your browser. It runs 39:32, and code in this repository draws every scene while you watch.
 
-**[Watch the film at 2026.aatf.ai](https://2026.aatf.ai/)** · [How it was made](#how-it-was-made) · [Run it](#run-it) · [Read the code](#read-the-code)
+**[Watch the film at 2026.aatf.ai](https://2026.aatf.ai/)** · [Take it apart](https://flyryan.github.io/aatf-2026-ai-year-in-review/) · [How it was made](#how-it-was-made) · [Run it](#run-it) · [Read the code](#read-the-code)
 
 [![Skunky, a skunk with a red scarf, stands on the golden prow of an airship. Across the water a city climbs to a white tower, with gold rings turning around its top and the sun behind it.](docs/pictures/city.webp)](https://2026.aatf.ai/#t=1482.6)
 
@@ -141,7 +141,7 @@ In the film, **Sources** (key **S**) lists every story with links to the origina
 
 ## How the repository grew
 
-It starts with [three pitches](2026-creative-directions.html), and fourteen tags mark the way from the first sketches to September. The [production history](docs/history.md) shows how to build an old cut and how the early commits were put together.
+It starts with [three pitches](https://flyryan.github.io/aatf-2026-ai-year-in-review/pitches.html), and fourteen tags mark the way from the first sketches to September. The [production history](docs/history.md) shows how to build an old cut and how the early commits were put together.
 
 ## Credits and license
 
