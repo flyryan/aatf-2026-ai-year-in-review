@@ -110,6 +110,9 @@ For a new print use FFmpeg, Chrome and the local 48 kHz master WAV.
 On a fresh checkout, first download the sample libraries and perform
 the score. A sound effects edit can reuse the music with `--cache-music`.
 Rebuild the player after changing either sound or picture.
+`riemann-mix.py` also replaces `public/riemann/score.m4a`, the finished sound,
+with an [earlier mix](../../docs/releases.md#the-finished-sound).
+`git restore public/riemann/score.m4a` brings it back.
 
 ```sh
 python3 tools/july-samples.py

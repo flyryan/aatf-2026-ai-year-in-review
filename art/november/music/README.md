@@ -42,6 +42,8 @@ uv run --python 3.10 tools/november-audio/mix.py --master
 node --experimental-strip-types --test tests/november-audio.mjs
 ```
 
+The first command also replaces `public/november/review.m4a`, the finished sound, with an [earlier mix](../../../docs/releases.md#the-finished-sound). `git restore public/november/review.m4a` brings it back.
+
 Omit `--master` for a chapter audition. Add `--cache-music` to reuse the two main performances and `City.wav` while editing the cutaways or effects. The isolated effects and the full 6:08 chapter are `November-Foley.wav` and `November-Preview.wav` in `working/november/audio/`. The effects file holds just the new sounds. Tomorrow’s effects stay in its own recording.
 
 The master preserves October’s first 19:30 sample for sample. The pickup enters two seconds before November. Only the first 690 ms and last 912.5 ms of Tomorrow overlap the new recordings. The mixer checks the rest against the approved master after writing the WAV.

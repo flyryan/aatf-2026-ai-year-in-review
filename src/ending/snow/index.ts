@@ -297,7 +297,16 @@ export const make:Make=kit=>{
   let art:Art|undefined,shape:Shape|undefined,prints:Prints|undefined,gold:Strands|undefined,ends:Vector3[]=[]
   // Unpacked beside the film, not in the moment a canvas first asks for it.
   const open:ImageBitmap[]=[]
-  const load=(path:string)=>kit.picture(path).then(i=>unpack(i))
+  // Safari unpacks a large one at once, for up to 57 milliseconds: so each in a step of its own.
+  function* unpacked(image:HTMLImageElement):Generator<Step>{
+    let got:ImageBitmap|undefined,wrong:unknown,gone=false
+    unpack(image).then(b=>{if(gone)b.close();else got=b},e=>{wrong=e??Error(image.src)})
+    try{
+      yield 'work'
+      while(!got){if(wrong)throw wrong;yield 'wait'}
+      open.push(got);got=undefined
+    }finally{gone=true;got?.close()}
+  }
   // One picture after the other, but each is asked for while the one before it is still being
   // worked on. Only one more than before is in memory that way. Whoever stops in the middle closes
   // what has come and what still comes.
@@ -331,7 +340,7 @@ export const make:Make=kit=>{
     red:{enter:[-2.42,2.1,-3.65],until:.2},
     late:3.4,
     *prepare(){
-      yield* each(['may/typing-room','may/empty-keys','january/coast','january/plaster','january/meadow'].map(n=>n+'.webp'),load,function*(i){open.push(i)})
+      yield* each(['may/typing-room','may/empty-keys','january/coast','january/plaster','january/meadow'].map(n=>n+'.webp'),kit.picture,unpacked)
       const [room,empty,coast,plaster,meadow]=open as unknown as HTMLImageElement[]
       const winter={'typing-room':room,'empty-keys':empty,coast,plaster,meadow} as WinterArt
       // These hold display values, as the parts do that the film's code draws. The study is a picture.

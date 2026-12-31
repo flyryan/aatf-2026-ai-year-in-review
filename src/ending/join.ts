@@ -1,6 +1,7 @@
 import {start,landing,at,stations,ends,type Ends,length} from './timing.ts'
 import {busy,fetched,scene,settle,streaming} from '../overture/stream.ts'
 import {leadsTo} from '../overture/link.ts'
+import {laid} from '../overture/wear.ts'
 import {hurry} from '../overture/rate.ts'
 import {rewind} from '../previously/timeline.ts'
 import times from '../previously/times.json' with {type:'json'}
@@ -78,7 +79,14 @@ let dressed:Promise<void>|undefined
 // The script and its styles come first and count afterwards, so that whoever presses while the film
 // waits can have them asked for again.
 const waiting=()=>document.getElementById('screen')?.getAttribute('aria-busy')==='true'
-const dress=(style:string,here=false)=>dressed??=(here?sheet(style):fetched(style,waiting).then(()=>sheet(style))).catch(e=>{dressed=undefined;throw e})
+// The styles are made from what has come, and a link asks for them only where that can't be done.
+let ready:ReturnType<typeof laid>
+const styles=async(style:string)=>{
+  const come:Uint8Array[]=[]
+  await fetched(style,waiting,come)
+  ready=laid(await new Blob(come as BlobPart[]).text())
+}
+const dress=(style:string,here=false)=>dressed??=(here?Promise.resolve():styles(style)).then(()=>ready?ready():sheet(style)).catch(e=>{dressed=undefined;throw e})
 // Both on their way to that moment.
 let early:'come'|'here'|'run'|undefined
 function run(t:number){
@@ -88,7 +96,7 @@ function run(t:number){
   if(!early){
     if(busy())return
     early='come'
-    Promise.all([script,...style?[style]:[]].map(url=>fetched(url,waiting))).then(()=>{early='here'},()=>{/* They are asked for again when they are needed. */})
+    Promise.all([fetched(script,waiting),style&&styles(style)]).then(()=>{early='here'},()=>{/* They are asked for again when they are needed. */})
   }else if(early==='here'&&t>=from){
     early='run'
     // Nothing of them is used yet. What breaks here breaks again below, and is told there.

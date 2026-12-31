@@ -47,7 +47,7 @@ PLAYWRIGHT_BROWSERS_PATH="$PWD/working/qa/browsers" ENGINE=webkit uv run --with 
 
 ## Rendering the two videos
 
-Run these commands from the project root with the npm dependencies, Google Chrome, uv and FFmpeg installed. The first command synthesizes the score and effects. Skip it when the WAV and browser audio are already up to date.
+Run these commands from the project root with the npm dependencies, Google Chrome, uv and FFmpeg installed. The first command synthesizes the score and effects. Skip it when the WAV and browser audio are already up to date. It also replaces `public/overture/score.m4a`, the finished sound, with an [earlier mix](../../docs/releases.md#the-finished-sound). `git restore public/overture/score.m4a` brings it back.
 
 ```sh
 uv run tools/overture-score.py

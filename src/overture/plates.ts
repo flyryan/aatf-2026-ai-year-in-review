@@ -39,6 +39,13 @@ export async function decode(image:HTMLImageElement){
 const strips=new WeakSet<HTMLImageElement>()
 export function cut(image:HTMLImageElement){strips.add(image);return image}
 
+// Where two shots share a picture, the end of the first also closes the bitmap of the second,
+// which then draws from the file. That is how these shots look: a small moving part has a
+// smoother rim that way. A large background looks the same from both, and there Safari takes 30 to
+// 60 milliseconds to unpack the file again in the middle of the move. It is written keep(image).
+const kept=new WeakSet<HTMLImageElement>()
+export function keep(image:HTMLImageElement){kept.add(image);return image}
+
 // A lost graphics process empties every bitmap at once. The scenes go on from
 // their files, and nothing new is prepared before the next process is there.
 let heard=false,away=false,losses=0
@@ -77,7 +84,7 @@ export function ahead(spans:readonly Span[],load?:typeof decode){
   listen()
   const jobs=spans.flatMap(([start,end,...images])=>images.map((image,i)=>{
     const begin=start-3+i*.31,late=safari&&strips.has(image)
-    let pending:Promise<ImageBitmap>|undefined,seen=losses
+    let pending:Promise<ImageBitmap>|undefined,own:ImageBitmap|undefined,seen=losses
     return (t:number)=>{
       if(t<begin||t>=end||seen!==losses){
         seen=losses
@@ -85,8 +92,8 @@ export function ahead(spans:readonly Span[],load?:typeof decode){
           // After a loss its bitmap is no longer on the list.
           pending.then(b=>b.close(),()=>{})
           pending=undefined
-          prepared.get(image)?.close()
-          prepared.delete(image)
+          if(!kept.has(image)||prepared.get(image)===own){prepared.get(image)?.close();prepared.delete(image)}
+          own=undefined
         }
       }else if(!pending&&!away&&image.src!==''&&(late||t<start-.45)){
         const job=pending=(load??decode)(image)
@@ -94,7 +101,7 @@ export function ahead(spans:readonly Span[],load?:typeof decode){
           if(pending!==job||seen!==losses){bitmap.close();return}
           // The shot before may still be showing a copy of its own.
           prepared.get(image)?.close()
-          prepared.set(image,bitmap)
+          prepared.set(image,own=bitmap)
         },()=>{/* Fall back to the loaded image until the next visit. */})
       }
     }

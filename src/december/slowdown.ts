@@ -1,4 +1,4 @@
-import {type C,type Set,type Point,ease,mix,mod,rand,sat,sheet,spot,oval,rect,line,halo,tint,focus,paint,TAU} from './stage.ts'
+import {type C,type Set,type Point,ease,mix,mod,rand,sat,sheet,spot,oval,rect,line,halo,tint,focus,paint,dissolve,TAU} from './stage.ts'
 import {glow} from '../overture/paint.ts'
 import {source} from '../overture/plates.ts'
 import {gauge} from '../september/carriage.ts'
@@ -6,6 +6,7 @@ import {lever} from '../september/throttle.ts'
 import {rush,travelled,speed as pace} from './thousands.ts'
 import {emptied,gone as free} from '../overture/kept.ts'
 import {vitrine,wagon,ahead as away,places as spots,cues as theft,under,ready,past as cleared} from './vitrine.ts'
+import {strait,away as across,flying,filling,ready as write,past as posted,cues as story} from './strait.ts'
 import {arcade,glass,gate as closed,flier,below,apart,past,shine,places,type Scene,cues as sights} from './lineside.ts'
 
 // September's cab at night. Everything outside the glass stands still in one
@@ -21,7 +22,10 @@ export const cues={
   plan:4.4,
   // Up to `held` it is December 23. Then the same train takes us past three more stories.
   // From `joins` on every picture is the one of `extra` seconds before.
-  held:9.6,joins:32.4,extra:24
+  held:9.6,joins:32.4,extra:24,
+  // There a page flies against the glass, and its story takes the whole picture (strait.ts).
+  // When it is over, the ride goes on where the page had stopped it.
+  insert:{at:32.4,runs:22.4}
 }
 const [from,to]=cues.brake,joint=8,often=7.5,sag=1.75
 const left=(t:number)=>1-sat((t-from)/(to-from))
@@ -84,7 +88,11 @@ function closing(t:number,m?:Way){
 // The painting is 600 units wide here. This is the point everything outside
 // comes from, in the big window.
 const ahead:Point=[500,118]
-function view(w:number,h:number,t:number,m?:Way){
+// Another look at the same ride: how far we have stepped back from the glass, how close we go
+// to the middle of the big window, and what is there in place of the night outside.
+type Look={back?:number,near?:number,through?:(c:C,v:View)=>void}
+const pageAt:Point=[497,96],pageWide=66
+function view(w:number,h:number,t:number,m?:Way,look?:Look){
   const f=focus(w,h),{tall}=f
   // Upright, the window stands over the controls. Wide, its right frame closes the
   // picture, and the dark wall at the left is for the words.
@@ -92,10 +100,16 @@ function view(w:number,h:number,t:number,m?:Way){
   const k=w/units,x=tall?w*.5+100*k:w-(mix(563,592,wider)-ahead[0])*k,y=tall?h*.612-50*k:(ahead[1]-3.5)*k
   // We start with our face at the glass and step back into the cab. That makes
   // the window smaller, never the world behind it.
-  const back=ease(.12,1.5,t),near=11.5*Math.min(w/1920,h/1080)*(tall?1.75:1)
+  const back=look?.back??ease(.12,1.5,t),near=11.5*Math.min(w/1920,h/1080)*(tall?1.75:1)
   const close=1+(tall?.025:.02)*closing(t,m)
   const lean=read(leans,t),shake=speed(t)*k*.3
   const s=Math.exp(mix(Math.log(near),Math.log(k*close),back))*(1+.07*lean)
+  if(look?.near){
+    // Straight towards the page, until it covers everything.
+    const X=mix(f.x,x,back)+(pageAt[0]-ahead[0])*s,Y=mix(f.y,y,back)+(pageAt[1]-ahead[1])*s
+    const S=filling(w,h)/pageWide,z=s*(S/s)**look.near,g=(z-s)/(S-s),px=mix(X,w/2,g),py=mix(Y,h/2,g)
+    return {x:px-(pageAt[0]-ahead[0])*z,y:py-(pageAt[1]-ahead[1])*z,s:z,f:1000*f.k,tall,lean,back,m}
+  }
   return {x:mix(f.x,x,back)+shake*Math.sin(turn(47,t,m))*.6,y:mix(f.y,y,back)+shake*Math.sin(turn(61,t,m)+1)+k*4.2*lean,
     s,f:1000*f.k,tall,lean,back,m}
 }
@@ -575,13 +589,28 @@ function gleam(c:C,t:number){
 }
 
 export function slowdown(s:Set){
+  const {t}=s,{at,runs}=cues.insert,over=at+runs
+  write(t)
+  if(t<cues.joins){
+    ride(s,between(t),t<story.flies?undefined:{through:(c,v)=>page(c,v,t)})
+    return
+  }
+  past();cleared();warm()
   // Rounded, so that a sleeper at the edge of the window falls on the same side as before.
-  if(s.t>=cues.joins){past();cleared();warm();ride({...s,t:+(s.t-cues.extra).toFixed(6)})}
-  else ride(s,between(s.t))
+  if(t>=over)posted()
+  if(t>=story.fills&&t<story.snows){strait(s);return}
+  if(t<story.fills)ride({...s,t:+(t-cues.extra).toFixed(6)},undefined,{near:ease(story.slaps+.08,story.fills,t),through:(c,v)=>page(c,v,t)})
+  else{
+    const still=1-ease(story.snows+.55,story.back-.1,t)
+    ride({...s,t:+(t-cues.extra-runs).toFixed(6)},undefined,t>=story.back?undefined:{back:ease(story.snows,story.back,t),through:c=>{
+      if(still>0)dissolve(c,still,()=>c.drawImage(across(s),0,0))
+    }})
+  }
 }
+const page=(c:C,v:View,t:number)=>flying(c,t,v.x+(pageAt[0]-ahead[0])*v.s,v.y+(pageAt[1]-ahead[1])*v.s,pageWide*v.s,ease(story.slaps+.08,story.fills,t))
 // Without `on` it is December 23, for the two seconds as well that the monitor of the ending shows.
-export function ride(s:Set,on?:Way){
-  const {c,w,h,t,a}=s,v=view(w,h,t,on)
+export function ride(s:Set,on?:Way,look?:Look){
+  const {c,w,h,t,a}=s,v=view(w,h,t,on,look)
   c.fillStyle=night;c.fillRect(0,0,w,h)
   const X=(x:number)=>v.x+(x-ahead[0])*v.s,Y=(y:number)=>v.y+(y-ahead[1])*v.s
   c.translate(v.x,v.y);c.rotate(-.02*v.lean);c.translate(-v.x,-v.y)
@@ -607,6 +636,7 @@ export function ride(s:Set,on?:Way){
   snow(c,dip,t,way(t),60*fast*.034)
   sparks(c,dip,t)
   c.restore()
+  look?.through?.(c,v)
   c.translate(v.x,v.y);c.scale(v.s,v.s);c.translate(-ahead[0],-ahead[1])
   if(v.back>0)pane(c,t,v.back,v.m)
   c.restore()

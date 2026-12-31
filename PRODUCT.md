@@ -24,7 +24,7 @@ A public browser experience at [2026.aatf.ai](https://2026.aatf.ai/), served by 
 
 ## Capabilities and Constraints
 
-Use public sources for public claims. Identify the date of the event separately from the date of the next news edition. Preserve the difference between a demonstration, a release, a scientific result and independent verification. Keep evidence and technical details available. The stories run through December 29, 2026, and the film lasts 39:09.
+Use public sources for public claims. Identify the date of the event separately from the date of the next news edition. Preserve the difference between a demonstration, a release, a scientific result and independent verification. Keep evidence and technical details available. The stories run through December 29, 2026, and the film lasts 39:32.
 
 ## Brand Commitments
 

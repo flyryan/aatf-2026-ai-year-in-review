@@ -30,6 +30,8 @@ uv run tools/august-mix.py --master
 npm run august:site
 ```
 
+The first command also replaces `public/august/score.m4a`, the finished sound, with an [earlier mix](../../docs/releases.md#the-finished-sound). `git restore public/august/score.m4a` brings it back.
+
 Run `uv run tests/august-sound.py` after mixing to check timing, pitch contours and the harmony from the first moving light through the final trail against the animation. The mixer writes the music, effects and chapter mix to `working/august/mix`. The two seconds of new orchestration that play over July are in `bridge.wav`. Use `--cache-music` only for changes to the effects when the orchestration, lead sheet and tempo are unchanged. The master build compares every PCM sample before 9:38 with July and checks the level on both sides of 9:40 in the WAV and AAC. It replaces `working/august/score.wav` and `public/august/score.m4a` after those checks pass.
 
 | Stereo master | Full 11:13 | August 1:33 |

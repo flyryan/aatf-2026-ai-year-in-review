@@ -13,7 +13,8 @@ for try in 1 2 3; do
     sudo apt-get -qq install -y --no-install-recommends --no-download ffmpeg && command -v ffmpeg && command -v ffprobe && exit
   fi
   echo "FFmpeg didn't arrive (try $try). Asking Ubuntu's main server."
-  [ -f /etc/apt/apt-mirrors.txt ] && echo 'http://archive.ubuntu.com/ubuntu/ priority:1' | sudo tee /etc/apt/apt-mirrors.txt >/dev/null
+  # A tab has to stand before the priority: with a space, apt takes it for part of the address.
+  [ -f /etc/apt/apt-mirrors.txt ] && printf 'http://archive.ubuntu.com/ubuntu/\tpriority:1\n' | sudo tee /etc/apt/apt-mirrors.txt >/dev/null
   sudo sed -i 's#http://azure\.archive\.ubuntu\.com#http://archive.ubuntu.com#g' /etc/apt/sources.list /etc/apt/sources.list.d/* 2>/dev/null
 done
 exit 1

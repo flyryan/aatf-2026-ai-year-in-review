@@ -56,7 +56,7 @@ The cover needs the player and the look back at 2025, and nothing else. So the m
 
 Chrome only lets the sound start there if the click came from a page of the same site and the link sends its referrer. So the link may have `rel="noopener"`, but not `noreferrer`. Where a browser holds the sound back, the film runs in silence with the button “Turn on sound”, and the first press anywhere brings the sound in.
 
-`#play&t=1213` starts at that second. News Daily knows it from the cookie `yir2026`, which the film leaves for all of `aatf.ai` whenever it keeps somebody’s place (`src/overture/left.ts`): `1213.2349.11` is the second, the film’s length and the month, `done` means that somebody has reached the ending. It is written on `aatf.ai` and its subdomains only. `node tools/check-controls.mjs banner` checks both sides on this machine and needs OpenSSL.
+`#play&t=1213` starts at that second. News Daily knows it from the cookie `yir2026`, which the film leaves for all of `aatf.ai` whenever it keeps somebody’s place (`src/overture/left.ts`): `1213.2372.11` is the second, the film’s length and the month, `done` means that somebody has reached the ending. It is written on `aatf.ai` and its subdomains only. `node tools/check-controls.mjs banner` checks both sides on this machine and needs OpenSSL.
 
 ### Where the film ends
 
@@ -66,34 +66,34 @@ One word in [src/ending/release.json](../src/ending/release.json) decides it. Th
 
 | `ends` | The film runs to | Its sound |
 | --- | --- | --- |
-| `december` | 32:21 | `public/december/review.m4a` |
-| `landing` | 33:14, the page with the three dots | `public/ending/landing.m4a` |
-| `credits` | 39:09, the morning after the credits | `public/ending/review.m4a` |
+| `december` | 32:44 | `public/december/review.m4a` |
+| `landing` | 33:36, the page with the three dots | `public/ending/landing.m4a` |
+| `credits` | 39:32, the morning after the credits | `public/ending/review.m4a` |
 
 Change the word and run `npm run peek -- 1800`. The sound of the finished film is described [below](#the-finished-sound). When a station’s description changed, run `node tools/ending/says.mjs`; also when the film got longer or shorter, because the last of the eight towers says how long it is. The day of the release is `released` in `src/ending/year/numbers.ts`. When the film has room for another eight seconds, that tower needs one more picture: `src/ending/year/later.ts`. To try another end without changing the file, put `FILM_ENDS=credits` in front of any of these commands.
 
-The ending waits in a script, a stylesheet and files of its own. The page fetches the script and the stylesheet about 170 seconds before December is over, if nothing else is loading, and uses them 20 seconds later, while the picture is almost still. The rest follows 75 seconds before the end of December, or when somebody jumps past that point. `tools/check-film.mjs` fails if anything of it comes earlier. `node tools/ending/hosted.mjs 4173` serves the built site on this computer by the Worker’s own rules.
+The ending waits in a script, a stylesheet and files of its own. The page fetches the script and the stylesheet about 220 seconds before December is over, if nothing else is loading, and uses them 20 seconds later, while the picture is almost still. The rest follows 75 seconds before the end of December, or when somebody jumps past that point. `tools/check-film.mjs` fails if anything of it comes earlier. `node tools/ending/hosted.mjs 4173` serves the built site on this computer by the Worker’s own rules.
 
 ### The finished sound
 
-The film’s sound is one approved mix of 39:09.6. The effects and joins were made over again after the chapters had been printed, and laid into the lossless mix as signed changes. The files under `public/` were encoded from that. The scripts here made the mix underneath: running `print.py`, `join.py` or a month’s own mix script brings the older sound back.
+The film’s sound is one approved mix of 39:32.0. The effects and joins were made over again after the chapters had been printed, and laid into the lossless mix as signed changes. The files under `public/` were encoded from that. The scripts here made the mix underneath: running `print.py`, `join.py` or a month’s own mix script brings the older sound back.
 
-To change it, edit the lossless 39:09.6 and encode the chapters from it again. That master, the approved changes and the scripts that encoded them are too large for the repository. AATF keeps them, and a clone doesn’t have them.
+To change it, edit the lossless 39:32.0 and encode the chapters from it again. That master, the approved changes and the scripts that encoded them are too large for the repository. AATF keeps them, and a clone doesn’t have them.
 
 ### December 31: the page he looks at that evening
 
-In the first seconds of the landing, at 32:24.4, Skunky presses a key and the old monitor changes from the last news to the front page of AI News Daily of December 31, 2026. It stays until the lamp goes off. [src/ending/landing/eve.json](../src/ending/landing/eve.json) holds its date and headline. It has no test card: until that edition is out, the front page of December 30 is there with its own date. A test fails with any older one, so that can’t be released.
+In the first seconds of the landing, at 32:46.8, Skunky presses a key and the old monitor changes from the last news to the front page of AI News Daily of December 31, 2026. It stays until the lamp goes off. [src/ending/landing/eve.json](../src/ending/landing/eve.json) holds its date and headline. It has no test card: until that edition is out, the front page of December 30 is there with its own date. A test fails with any older one, so that can’t be released.
 
 The edition is usually out by half past three in the morning, US Eastern. When it is on [AI News Daily](https://news.aatf.ai/?date=2026-12-31), run this on `dev`:
 
 ```sh
 node art/ending/dawn/edition.mjs --eve  # fetches cover, date and headline
-node art/ending/lamp/closing.mjs        # the same page on the leaf “In the film”, at 36:41
+node art/ending/lamp/closing.mjs        # the same page on the leaf “In the film”, at 37:03
 node tools/ending/says.mjs              # the headline for screen readers
 node tools/ending/shoot.mjs --at 2.8:3.2:.05,3.6,5,22 --size 1920x1080 --out working/eve/wide
 node tools/ending/shoot.mjs --at 2.8:3.2:.05,3.6,5,22 --size 590x1280 --out working/eve/phone
-npm run peek -- 1944 1964               # the sheet with his monitor above the scrubber
-npm run peek -- 2199 2206               # and the one with the leaf
+npm run peek -- 1966 1987               # the sheet with his monitor above the scrubber
+npm run peek -- 2221 2229               # and the one with the leaf
 npm test
 ```
 
@@ -115,7 +115,7 @@ rm public/ending/dawn/town.webp         # only the test card needs it
 node tools/ending/says.mjs              # the headline for screen readers
 node tools/ending/shoot.mjs --only dawn --at 14 --size 1920x1080 --out working/dawn/wide
 node tools/ending/shoot.mjs --only dawn --at 14 --size 590x1280 --out working/dawn/phone
-npm run peek -- 2290                    # the last sheet above the scrubber
+npm run peek -- 2312                    # the last sheet above the scrubber
 npm test
 ```
 

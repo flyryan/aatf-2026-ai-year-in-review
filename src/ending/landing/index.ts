@@ -21,7 +21,7 @@ import {hurry} from '../../overture/rate.ts'
 import {dust,hum,warmth} from './mood.ts'
 import {Window,starVertex,windowFiles} from './window.ts'
 import {Long,roomFiles} from './long.ts'
-import {Him,himFiles} from './him.ts'
+import {Him,himFiles,pages as large} from './him.ts'
 import {Cast,follows} from './cast.ts'
 import {limbs} from './limbs.ts'
 import {leant} from './seat.ts'
@@ -148,12 +148,12 @@ class Film implements LandingFilm{
   }
   // Whoever stops in the middle gets everything back.
   // It is built for one second first: the start, or where somebody jumped to.
-  *prepare(t=0):Generator<Step>{
-    this.last=t;this.building=this.build(Math.max(0,t))
+  *prepare(t=0,early=false):Generator<Step>{
+    this.last=t;this.building=this.build(Math.max(0,t),early)
     while(!this.ready&&!this.gone&&(!this.failed||waiting()))yield this.advance()
   }
   private building?:Generator<Step>
-  private *build(from:number):Generator<Step>{
+  private *build(from:number,early=false):Generator<Step>{
     const glass=this.glass=new Glass()
     this.rake=new Rake(glass);this.macro=new Macro(glass);this.bend=new Bend(this.tubes=new Glass());this.eve=new Eve(this.bend);this.window=new Window(glass);this.long=new Long(glass);this.him=new Him(glass);this.cast=new Cast(glass);this.lying=new Lying(glass);this.leaf=new Leaf(glass);this.paws=new Paws(glass);this.shade=new Shade(glass)
     this.lying.compile();yield 'work'
@@ -163,12 +163,16 @@ class Film implements LandingFilm{
     this.bend.compile();yield 'work'
     this.window.compile();yield 'work'
     this.long.compile(starVertex);yield 'work'
-    this.him.compile();yield 'work'
+    this.him.compile(early);yield 'work'
     this.cast.compile();yield 'work'
     let open=0
     for(const name of Object.keys(files) as Name[]){
+      // Thirty pictures that arrive together stop Safari for a third of a second.
+      while(early&&open>1)yield 'wait'
       open++
       this.kit.picture(files[name]).then(im=>{this.art[name]=im;open--})
+      // Skunky's four pages of poses and the two pictures of the room are the largest. Two of those together still stop it.
+      while(early&&open&&([...large,'lit','night'] as readonly string[]).includes(name))yield 'wait'
     }
     const type=document.fonts.load('900 36px Gotham').then(()=>document.fonts.load('700 20px Gotham'))
     let set=false;type.then(()=>set=true)
