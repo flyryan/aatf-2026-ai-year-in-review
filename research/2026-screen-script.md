@@ -1342,7 +1342,7 @@ November’s four enamel tiles hang over the tracks in a glass case. An employee
 
 > Langlands wrote 17 pages. His idea became math’s “grand unified theory.” Someone answered with 18 million lines of Lean. The files claim to prove part of it. Six of eight checks have passed. Whether the definitions are right is still open.
 
-A handwritten page blows against the cab’s window. On a desk in 1967, seventeen pages land beside an empty waste basket. The ink drawing on the last one turns into a strait at night. Twelve pairs of lamps on its two shores stand at the same heights, joined by threads of light. Lines of code fall like snow and become a bridge. Eight lanterns hang on it. Six light up and two stay dark, and a small hand lantern goes along the boards. Then we are back in the cab. *Let the rails go under the page and keep the strait quiet. Give each lantern its own small sound. Bring the rails back with the cab.* [Dec 29 · GitHub](https://github.com/constantterm/gln)
+A handwritten page blows against the cab’s window. On a desk in 1967, seventeen pages land beside an empty waste basket. The ink drawing on the last one turns into a strait at night. Twelve pairs of lamps on its two shores stand at the same heights, joined by threads of light. Lines of code fall like snow and become a bridge. Eight lanterns hang on it. Six light up and two stay dark. Somebody walks out onto the boards with a lantern of their own, until snow covers the picture. Then we are back in the cab. *Let the rails go under the page and keep the strait quiet. Give each lantern its own small sound. Bring the rails back with the cab.* [Dec 29 · GitHub](https://github.com/constantterm/gln)
 
 ## End credits
 

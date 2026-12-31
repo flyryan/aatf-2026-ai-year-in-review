@@ -3,7 +3,8 @@ import test from 'node:test'
 import {cues,speed,way,clacks,lamps,slowdown,ride} from '../src/december/slowdown.ts'
 import {cues as sights,places,light} from '../src/december/lineside.ts'
 import {cues as theft,places as spots,ahead} from '../src/december/vitrine.ts'
-import {cues as story,numbers,primes,checks,lanterns,lightsAt,lands,clear,place,stops} from '../src/december/strait.ts'
+import {cues as story,numbers,primes,checks,lanterns,lightsAt,lands,clear,place,way as beside} from '../src/december/strait.ts'
+import {at as walked,deeper,foot,pose,step,touches} from '../src/december/walker.ts'
 import {at,end} from '../src/december/timing.ts'
 import words from '../art/december/captions.json' with {type:'json'}
 const near=(a,b,by=1e-6)=>Math.abs(a-b)<=by,{held,joins,extra,insert}=cues,bar=1.6,nearest=1.4
@@ -174,10 +175,35 @@ test('all eight lanterns can be counted, whatever the shape of the screen',()=>{
     const free=clear(w,h);assert.equal(free.length,checks.all);assert.ok(Math.min(...free)>.2,w+'x'+h+' '+free.map(v=>v.toFixed(2)))
   }
 })
-test('the person on the bridge stops where they can be seen',()=>{
-  for(const [w,h] of [[1920,1080],[1911,1335],[1024,768],[1600,900],[2560,1080],[3440,1440],[844,390],[600,600],[1080,1920],[390,844],[768,1024]]){
-    const p=place(w,h),z=stops(p),at=(z,x)=>p.vx+(p.off+x*p.half)/z,half=p.high*.4/z*335/720/2,post=p.m*.0085/1.15,name=w+'x'+h+' '+z.toFixed(2)
-    assert.ok(z>1.05&&z<=1.5,name)
-    if(z>=1.15){assert.ok(at(z,.5)-half>at(1.15,-1.07)+post,name);assert.ok(at(z,.5)+half<at(1.15,1.07)-post,name)}
+const shapes=[[1920,1080],[1911,1335],[1024,768],[1600,900],[2560,1080],[3440,1440],[844,390],[600,600],[1080,1920],[390,844],[768,1024]]
+test('the person comes in from outside the picture and through the first tower between its posts',()=>{
+  for(const [w,h] of shapes){
+    const p=place(w,h),x=(z,x)=>p.vx+(p.off+x*p.half)/z,half=z=>p.high*.4*.16/z,post=p.m*.0085/1.15,name=w+'x'+h
+    const first=walked(story.walks[0]);assert.ok(x(first,beside)-half(first)>w,name)
+    for(let z=1.15;z<=walked(story.snows+.8);z+=.01){
+      assert.ok(x(z,beside)-half(z)>x(1.15,-1.07)+post,name+' '+z.toFixed(2));assert.ok(x(z,beside)+half(z)<x(1.15,1.07)-post,name+' '+z.toFixed(2))
+    }
   }
+})
+test('a foot on the ground stays where it stands, and nothing jumps',()=>{
+  const go=step.long/step.every,frame=1/60;let was
+  for(let t=47;t<54.4;t+=frame){
+    const now=pose(t)
+    for(const l of now.legs){
+      const old=was?.legs[l.side]
+      if(old){
+        if(l.down&&old.down)assert.ok(Math.abs(l.on+go*frame-old.on)<1e-9,'slides at '+t)
+        for(const part of ['knee','ankle'])assert.ok(Math.hypot(l[part][0]-old[part][0],l[part][1]-old[part][1])<.03,part+' at '+t)
+        assert.ok(Math.abs(l.turn-old.turn)<.22,'turns at '+t)
+      }
+      assert.ok(l.ankle[1]>.05,'under the ground at '+t)
+    }
+    assert.ok(now.legs.some(l=>l.down),'both feet up at '+t)
+    was=now
+  }
+})
+test('the soles come down three to a bar, and the first step on the boards is on a downbeat',()=>{
+  const all=touches(47,54.4);assert.equal(all[1],48)
+  for(const [i,t] of all.entries())assert.ok(near(t,48+(i-1)*1.6/3,2e-3))
+  const boards=all.find(t=>walked(t)+foot(Math.round((t-48)/step.every)%2,t).on*deeper>=1);assert.ok(near((boards-48)%1.6,0,2e-3)||near((boards-48)%1.6,1.6,2e-3),String(boards))
 })
