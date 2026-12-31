@@ -689,8 +689,8 @@ test('in Chrome the pad’s strips fail once: its pixels are read as elsewhere, 
 })
 // Whoever watches the film gets there with time to spare. A jump doesn't, and has everything asked for at once.
 for(const early of [true,false])
-test(early?'with time to spare its pictures come two at a time, and the four largest one after another':'after a jump all its pictures are asked for at once',async()=>{
-  const {make,picture}=await drawnScene(),canvas=forever(new Canvas(...wide)),news=forever(new Canvas(1600,900)),open=new Set(),large=/(slides|pulls|pulls-2|returns)\.webp$/
+test(early?'with time to spare its pictures come two at a time, and the six largest one after another':'after a jump all its pictures are asked for at once',async()=>{
+  const {make,picture}=await drawnScene(),canvas=forever(new Canvas(...wide)),news=forever(new Canvas(1600,900)),open=new Set(),large=/(slides|pulls|pulls-2|returns|\/room|room-night)\.webp$/
   let most=0,big=0,after=0,all=0
   const f=make({canvas,film:()=>news,alone:false,picture:async file=>{
     if([...open].some(o=>large.test(o)))after++
@@ -700,7 +700,7 @@ test(early?'with time to spare its pictures come two at a time, and the four lar
   try{
     for(const step of f.prepare(0,early))if(step==='wait')await rest()
     assert(f.ready);assert(all>=30,all+' pictures')
-    if(early)assert.deepEqual([most,big,after],[2,1,0]);else assert.deepEqual([most>=30,big],[true,4])
+    if(early)assert.deepEqual([most,big,after],[2,1,0]);else assert.deepEqual([most>=30,big],[true,6])
   }finally{f.dispose()}
 })
 // The dots as one sees them from close by are most of the sums, and only the last two seconds show them.

@@ -171,8 +171,8 @@ class Film implements LandingFilm{
       while(early&&open>1)yield 'wait'
       open++
       this.kit.picture(files[name]).then(im=>{this.art[name]=im;open--})
-      // Skunky's four pages of poses are the largest by far. Two of those together still stop it for a sixth.
-      while(early&&open&&(large as readonly string[]).includes(name))yield 'wait'
+      // Skunky's four pages of poses and the two pictures of the room are the largest. Two of those together still stop it.
+      while(early&&open&&([...large,'lit','night'] as readonly string[]).includes(name))yield 'wait'
     }
     const type=document.fonts.load('900 36px Gotham').then(()=>document.fonts.load('700 20px Gotham'))
     let set=false;type.then(()=>set=true)
