@@ -1,7 +1,7 @@
 import shots from '../data/drafts.json'
 
 type Draft={file:string,sha:string,when:string,seen:string}
-type Shot={id:string,title:string,text:string,at:number,clock:string,notes:{after:number,when:string,text:string}[],drafts:Draft[]}
+type Shot={id:string,title:string,text:string,at:number,clock:string,today?:boolean,notes:{after:number,when:string,text:string}[],drafts:Draft[]}
 const repo='https://github.com/flyryan/aatf-2026-ai-year-in-review/commit/'
 const day=(w:string)=>{const h=Number(w.slice(11,13));return `Dec ${Number(w.slice(8,10))}, ${h%12||12}:${w.slice(14,16)} ${h<12?'AM':'PM'}`}
 
@@ -9,11 +9,11 @@ const day=(w:string)=>{const h=Number(w.slice(11,13));return `Dec ${Number(w.sli
 export function drafts(){
   const box=document.getElementById('stacks')!
   box.append(...(shots as Shot[]).map(shot=>{
-    const n=shot.drafts.length,el=document.createElement('article');el.className='stack'
+    const n=shot.drafts.length,name=(i:number)=>shot.today&&i===n-1?'Today':day(shot.drafts[i].when),el=document.createElement('article');el.className='stack'
     el.innerHTML=`<div class="tell"><h3>${shot.title}</h3><p>${shot.text}</p></div>
       <div class="pinned"><div class="glass">${shot.drafts.map((d,i)=>`<img src="./drafts/${d.file}" width="1280" height="720" alt="${i===n-1?'The shot today':'Draft '+(i+1)+' of '+n}: ${d.seen}" loading="lazy" decoding="async" draggable="false">`).join('')}<i class="cut"></i></div>
       <input type="range" min="0" max="${n-1}" step="0.01" value="${n-1}" aria-label="Versions of this shot, oldest to newest"></div>
-      <div class="about"><ol>${shot.drafts.map((d,i)=>`<li><button type="button">${day(d.when)}</button></li>`).join('')}</ol><p class="seen" aria-live="polite"></p><p class="hand"></p></div>`
+      <div class="about"><ol>${shot.drafts.map((d,i)=>`<li><button type="button">${name(i)}</button></li>`).join('')}</ol><p class="seen" aria-live="polite"></p><p class="hand"></p></div>`
     const rail=el.querySelector('input')!,glass=el.querySelector<HTMLElement>('.glass')!,pictures=[...el.querySelectorAll('img')],cut=el.querySelector<HTMLElement>('.cut')!
     const buttons=[...el.querySelectorAll('button')],seen=el.querySelector('.seen')!,hand=el.querySelector('.hand')!
     let shown=-1,moving=0
@@ -24,9 +24,9 @@ export function drafts(){
       const k=Math.round(v);if(k===shown)return
       shown=k;const d=shot.drafts[k],note=shot.notes.find(m=>m.after===k)
       buttons.forEach((b,i)=>b.setAttribute('aria-current',String(i===k)))
-      seen.innerHTML=`${d.seen} <a href="${repo+d.sha}">The change</a>${k===n-1?` <a href="https://2026.aatf.ai/#t=${shot.at}">See it at ${shot.clock}</a>`:''}`
-      hand.textContent=note?note.text:'';if(note){const t=document.createElement('time');t.textContent=note.when;hand.append(t)}
-      rail.setAttribute('aria-valuetext',`${day(d.when)}. ${d.seen}`)
+      seen.innerHTML=`${d.seen}<br>${shot.today&&k===n-1?'':`<a href="${repo+d.sha}">The code change</a> &nbsp; `}${k===n-1?`<a href="https://2026.aatf.ai/#t=${shot.at}">See it at ${shot.clock}</a>`:''}`
+      hand.textContent=note?`“${note.text}”`:'';if(note){const t=document.createElement('time');t.textContent=note.when;hand.append(t)}
+      rail.setAttribute('aria-valuetext',`${name(k)}. ${d.seen}`)
     }
     const go=(to:number)=>{
       cancelAnimationFrame(moving)

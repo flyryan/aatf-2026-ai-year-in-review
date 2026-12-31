@@ -148,3 +148,4 @@ footer{border:0}
 a.small,.shot a,#prompts a{display:inline-block;padding-block:6px}
 #lens time{white-space:nowrap}
 @media(max-width:760px){#lens time{font-size:.875rem;letter-spacing:-.01em}}
+.seen a{display:inline-block;margin-top:8px}
