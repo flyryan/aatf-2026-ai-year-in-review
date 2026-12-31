@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {ahead,cut,source} from '../src/overture/plates.ts'
+import {ahead,cut,keep,source} from '../src/overture/plates.ts'
 
 const ears={webglcontextlost:[],webglcontextrestored:[]},tell=k=>ears[k].forEach(f=>f({preventDefault(){}}))
 const lost=()=>tell('webglcontextlost'),back=()=>tell('webglcontextrestored')
@@ -87,8 +87,25 @@ test('Outside Safari a painting that is cut into strips is prepared like any oth
   assert.ok(jobs[0].bitmap.closed)
 })
 
-test('Two shots that overlap on one plate each free their own copy',async()=>{
+test('Two shots that overlap on one plate leave no copy behind',async()=>{
   const {load,jobs}=decoder(),river={},folio={}
+  const update=ahead([[10,20,river],[19,30,folio,river]],load)
+  for(let t=6;t<19.5;t+=.1){update(t);for(const job of jobs)await job.ready()}
+  const copies=jobs.filter(j=>j.image===river).map(j=>j.bitmap)
+  assert.deepEqual(copies.map(b=>!!b.closed),[true,false])
+  assert.equal(source(river),copies[1])
+  // The end of the first shot takes the second one's copy too. It then draws
+  // from the loaded picture, which is how these shots have always looked.
+  update(20)
+  assert.ok(copies[1].closed)
+  assert.equal(source(river),river)
+  update(25)
+  assert.equal(source(river),river)
+  update(30)
+  assert.ok(jobs.every(j=>j.bitmap.closed))
+})
+test('A picture that is kept stays ready where one shot hands over to the next',async()=>{
+  const {load,jobs}=decoder(),river=keep({}),folio={}
   const update=ahead([[10,20,river],[19,30,folio,river]],load)
   for(let t=6;t<19.5;t+=.1){update(t);for(const job of jobs)await job.ready()}
   const copies=jobs.filter(j=>j.image===river).map(j=>j.bitmap)

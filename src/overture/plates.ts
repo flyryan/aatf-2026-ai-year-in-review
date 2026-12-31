@@ -39,6 +39,13 @@ export async function decode(image:HTMLImageElement){
 const strips=new WeakSet<HTMLImageElement>()
 export function cut(image:HTMLImageElement){strips.add(image);return image}
 
+// Where two shots share a picture, the end of the first also closes the bitmap of the second,
+// which then draws from the file. That is how these shots look: a small moving part has a
+// smoother rim that way. A large background looks the same from both, and there Safari takes 30 to
+// 60 milliseconds to unpack the file again in the middle of the move. It is written keep(image).
+const kept=new WeakSet<HTMLImageElement>()
+export function keep(image:HTMLImageElement){kept.add(image);return image}
+
 // A lost graphics process empties every bitmap at once. The scenes go on from
 // their files, and nothing new is prepared before the next process is there.
 let heard=false,away=false,losses=0
@@ -64,7 +71,8 @@ function covers(spans:readonly Span[]){
       if(on===!!mine)continue
       if(on)lists.set(image,shot.mine={})
       else{
-        // The end of a shot also ends what the one after it had ready. It goes on from the file.
+        // The end of a shot also ends what the one after it had ready. It goes on from the file,
+        // as the bitmaps of the lists do below.
         lists.delete(image)
         shot.mine=undefined
       }
@@ -84,9 +92,7 @@ export function ahead(spans:readonly Span[],load?:typeof decode){
           // After a loss its bitmap is no longer on the list.
           pending.then(b=>b.close(),()=>{})
           pending=undefined
-          // The shot after it may have a bitmap of the same picture ready by now, and keeps it.
-          if(own&&prepared.get(image)===own)prepared.delete(image)
-          own?.close()
+          if(!kept.has(image)||prepared.get(image)===own){prepared.get(image)?.close();prepared.delete(image)}
           own=undefined
         }
       }else if(!pending&&!away&&image.src!==''&&(late||t<start-.45)){
