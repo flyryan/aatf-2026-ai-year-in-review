@@ -20,7 +20,17 @@
   </nav>
 </header>
 <main>
-  <section id="picture"></section>
+  <section id="picture" aria-labelledby="picture-title">
+    <div class="lead">
+      <h1 id="picture-title">Take the film apart</h1>
+      <p>Code draws every picture of this <span>39-minute</span> film while you watch. This one takes 1,030 steps. Drag it back to the empty sheet.</p>
+    </div>
+    <div class="pinned" id="frame">
+      <div class="glass"><img src="./tape/finished.webp" width="1280" height="720" alt="A teal steam train crosses a bridge at dusk in front of a city and a lit stadium. The headline says: After 19 days, Anthropic brought Fable 5 back worldwide." fetchpriority="high"><canvas id="view" width="1280" height="720" aria-hidden="true"></canvas></div>
+      <div class="rail"><output id="step" for="rail">All 1,030 steps</output><input id="rail" type="range" min="0" max="1000" value="1000" aria-label="How far the picture is drawn" disabled></div>
+    </div>
+    <p class="small">The film has the same view built in: pause any scene and press D. <a href="https://2026.aatf.ai/#t=535">Try it with this scene at 8:55</a></p>
+  </section>
   <section id="days" aria-labelledby="days-title">
     <div class="intro">
       <h2 id="days-title">Fifteen days, one row for every change</h2>
@@ -52,6 +62,35 @@
     </div>
     <div id="pairs"></div>
   </section>
+  <section id="sound" aria-labelledby="sound-title">
+    <div class="intro">
+      <h2 id="sound-title">A score written as text</h2>
+      <p>GPT-6.3 Astra wrote the melody of its own film, “The City That Answered”, in a text file. Between the notes it left directions for the orchestra. Play it and read along.</p>
+    </div>
+    <div class="player">
+      <button id="play" class="press" type="button">Play the score</button>
+      <a href="https://2026.aatf.ai/#t=1647.2">Watch this film at 27:27</a>
+    </div>
+    <div id="roll" tabindex="0" role="slider" aria-label="Position in the score" aria-valuemin="1"><canvas aria-hidden="true"></canvas></div>
+    <ol id="passages"></ol>
+    <details><summary>Read the file</summary><pre id="abc"></pre><a class="small" href="https://github.com/flyryan/aatf-2026-ai-year-in-review/blob/main/art/astra/City.abc">City.abc on GitHub</a></details>
+    <p class="small">Played by VSCO 2 Community Edition. Choir from <a href="https://doi.org/10.5281/zenodo.1442513">VocalSet</a> by Wilkins, Seetharaman, Wahl and Pardo, by way of <a href="https://github.com/thepok/epic-choir">Epic Choir</a> by thepok, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, retuned, layered and mixed for the film. <a href="https://github.com/flyryan/aatf-2026-ai-year-in-review/blob/main/THIRD-PARTY.md">All recordings and their terms</a></p>
+  </section>
+  <section id="archive" aria-labelledby="archive-title">
+    <div class="intro">
+      <h2 id="archive-title">The archive</h2>
+      <p>What the film began as, and what it was built from. All of it is open.</p>
+    </div>
+    <ul class="drawer">
+      <li><a href="./pitches.html">Three pitches</a><p>December 16. The page the project started with: three ideas for a four-minute piece. The film grew into something else.</p></li>
+      <li><a href="./outline.html">The editorial outline</a><p>The year month by month, with the sources and the shot notes the film was directed from. It covers the news through December 29.</p></li>
+      <li><a href="https://github.com/flyryan/aatf-2026-ai-year-in-review/blob/main/art/december/claude-brief.md">The brief to Claude Opus 5.6</a><p>The invitation to make a sequence of its own. The result starts at <a href="https://2026.aatf.ai/#t=1792.8">29:52</a>.</p></li>
+      <li><a href="https://github.com/flyryan/aatf-2026-ai-year-in-review/tree/main/art/briefs">430 prompt files</a><p>One for each painting that was asked for, including those the film never used.</p></li>
+      <li><a href="https://github.com/flyryan/aatf-2026-ai-year-in-review/blob/main/research/README.md">The research</a><p>The stories that were considered, and why each one was chosen or left out.</p></li>
+      <li><a href="https://github.com/flyryan/aatf-2026-ai-year-in-review/blob/main/README.md#run-it">Run the film yourself</a><p>The code is MIT licensed. The art, the score and Skunky belong to the AATF.</p></li>
+    </ul>
+  </section>
 </main>
+<footer><a href="https://2026.aatf.ai/">Watch the film</a><a href="https://github.com/flyryan/aatf-2026-ai-year-in-review">The code on GitHub</a><a href="https://news.aatf.ai/">AI News Daily</a></footer>
 </body>
 </html>
