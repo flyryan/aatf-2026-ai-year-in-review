@@ -35,9 +35,25 @@ export class Footage {
       function finish(){clearTimeout(timer);resolve()}
       v.addEventListener('loadeddata',finish,{once:true})
       v.addEventListener('error',finish,{once:true})
+      this.again(v)
       v.src=resource(this.path)
     })
     return this.loading
+  }
+
+  // A film that plays from what is already here loses its connection without a sign, and only the
+  // clip is missing: it stood still until the page was loaded again. Now it is asked for until it
+  // comes, and goes on where the score is. A browser that can't play it would ask for ever, so the
+  // pauses grow, up to a minute.
+  private again(v:HTMLVideoElement){
+    let pause=1000,timer:number|undefined
+    const ask=()=>{clearTimeout(timer);timer=undefined;if(v.error||v.readyState<1)v.load()}
+    v.addEventListener('error',()=>{
+      clearTimeout(timer);timer=window.setTimeout(ask,pause)
+      pause=Math.min(pause*2,60_000)
+    })
+    v.addEventListener('loadeddata',()=>{clearTimeout(timer);pause=1000;this.redraw?.()})
+    globalThis.addEventListener?.('online',()=>{pause=1000;ask()})
   }
 
   frame(still:HTMLImageElement|HTMLCanvasElement,low:boolean){
@@ -59,7 +75,8 @@ export class Footage {
 
   sync(t:number,running:boolean,redraw:()=>void,rate=1){
     const v=this.video
-    if(!v||v.error)return
+    if(!v)return
+    if(v.error){this.redraw=running?undefined:redraw;return}
     if(v.playbackRate!==rate)v.playbackRate=rate
     if(!this.visible(t)){this.pause();this.held=undefined;return}
     // WebKit can reach the last sample a tick before the score. Play on
