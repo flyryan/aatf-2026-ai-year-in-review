@@ -142,3 +142,5 @@ footer{border:0}
 .hand{font:600 1.75rem/1.15 Hand,cursive;color:var(--red);transform:rotate(-1.5deg)}
 .hand time{display:block;font-size:1.25rem;padding-top:6px}
 @media(max-width:900px){.stack{grid-template-columns:minmax(0,1fr)}.about ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));column-gap:14px}}
+
+.plain{position:fixed;inset:auto 0 0;z-index:9;background:var(--sheet);border-top:2px solid var(--rule);padding:14px var(--edge);max-width:none}
