@@ -39,7 +39,8 @@
     [0.36,3.79,"[Three plucked violin notes]"]
   ],
   "waymo": [
-    [0.42,5.95,"[An electric motor whirs past]"]
+    [0.47,2.55,"[Two sliders click to a stop]"],
+    [2.6,5.95,"[An electric motor whirs past]"]
   ],
   "scanner": [
     [0.16,2.01,"[A film projector slows]"],
@@ -103,7 +104,8 @@
   ],
   "voyager": [
     [0.22,2.48,"[A card slips into place]"],
-    [4.17,8.24,"[Two film projectors run side by side]"],
+    [4.17,7,"[Two projectors run at different speeds]"],
+    [7.04,8.24,"[One shared clack]"],
     [8.32,9.58,"[A high harp note]"]
   ],
   "cosmos": [
