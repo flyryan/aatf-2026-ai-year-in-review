@@ -1,6 +1,6 @@
 import {type C,type Point,ease,mix,sheet} from '../overture/paint.ts'
 import {loadCels,scene,streaming,type PaintBreak} from '../overture/stream.ts'
-import {ahead} from '../overture/plates.ts'
+import {ahead,keep} from '../overture/plates.ts'
 import {falloff} from '../february/desk.ts'
 import {reveal} from '../july/frame.ts'
 import {alpha,flare,portrait} from '../august/stage.ts'
@@ -123,6 +123,7 @@ export class October{
         scene(cut+v+.05,images,prepare)
       }else scene(cut,images,prepare)
     })
+    for(const k of ['sky-gulf','sky-dome','sky-starlight','cyclone'] as const)keep(a[k])
     this.warm=ahead(entries.map((images,i):[number,number,...HTMLImageElement[]]=>[
       cuts[i]-overlap[i],(cuts[i+1]??end)+(overlap[i+1]??0),...images]))
   }

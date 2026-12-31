@@ -51,14 +51,15 @@ test('The library is the same whether it is built in pieces or whole',()=>{
 })
 
 test('No piece is a large part of the whole',()=>{
-  // The best of several runs: other programs share this computer.
+  // The best of several runs, and only the time this thread was at work itself: other programs share
+  // this computer, and waiting for them would count as part of a piece.
   // The library of the run before is cleared away first, or the next one's first piece pays for it.
   setFlagsFromString('--expose-gc')
-  const best=[],clear=runInNewContext('gc')
+  const best=[],clear=runInNewContext('gc'),own=()=>{const {user,system}=process.threadCpuUsage();return (user+system)/1000}
   for(let k=0;k<7;k++){
     clear()
     const work=building(book)
-    for(let i=0,done=false;!done;i++){const a=performance.now();done=work.next().done;best[i]=Math.min(best[i]??1e9,performance.now()-a)}
+    for(let i=0,done=false;!done;i++){const a=own();done=work.next().done;best[i]=Math.min(best[i]??1e9,own()-a)}
   }
   const sum=best.reduce((a,b)=>a+b)
   assert.ok(Math.max(...best)<sum/4,best.map(x=>x.toFixed(1)).join(' '))

@@ -21,7 +21,7 @@ import {hurry} from '../../overture/rate.ts'
 import {dust,hum,warmth} from './mood.ts'
 import {Window,starVertex,windowFiles} from './window.ts'
 import {Long,roomFiles} from './long.ts'
-import {Him,himFiles} from './him.ts'
+import {Him,himFiles,pages as large} from './him.ts'
 import {Cast,follows} from './cast.ts'
 import {limbs} from './limbs.ts'
 import {leant} from './seat.ts'
@@ -171,6 +171,8 @@ class Film implements LandingFilm{
       while(early&&open>1)yield 'wait'
       open++
       this.kit.picture(files[name]).then(im=>{this.art[name]=im;open--})
+      // Skunky's four pages of poses and the two pictures of the room are the largest. Two of those together still stop it.
+      while(early&&open&&([...large,'lit','night'] as readonly string[]).includes(name))yield 'wait'
     }
     const type=document.fonts.load('900 36px Gotham').then(()=>document.fonts.load('700 20px Gotham'))
     let set=false;type.then(()=>set=true)

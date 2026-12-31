@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {ahead,cut,source} from '../src/overture/plates.ts'
+import {ahead,cut,keep,source} from '../src/overture/plates.ts'
 
 const ears={webglcontextlost:[],webglcontextrestored:[]},tell=k=>ears[k].forEach(f=>f({preventDefault(){}}))
 const lost=()=>tell('webglcontextlost'),back=()=>tell('webglcontextrestored')
@@ -102,6 +102,24 @@ test('Two shots that overlap on one plate leave no copy behind',async()=>{
   update(25)
   assert.equal(source(river),river)
   update(30)
+  assert.ok(jobs.every(j=>j.bitmap.closed))
+})
+test('A picture that is kept stays ready where one shot hands over to the next',async()=>{
+  const {load,jobs}=decoder(),river=keep({}),folio={}
+  const update=ahead([[10,20,river],[19,30,folio,river]],load)
+  for(let t=6;t<19.5;t+=.1){update(t);for(const job of jobs)await job.ready()}
+  const copies=jobs.filter(j=>j.image===river).map(j=>j.bitmap)
+  assert.deepEqual(copies.map(b=>!!b.closed),[true,false])
+  assert.equal(source(river),copies[1])
+  // The end of the first shot leaves the second one its copy. Without it Safari unpacks
+  // October's sky again in the middle of the move, for 60 to 90 milliseconds.
+  update(20)
+  assert.equal(copies[1].closed,false)
+  assert.equal(source(river),copies[1])
+  update(25)
+  assert.equal(source(river),copies[1])
+  update(30)
+  assert.equal(source(river),river)
   assert.ok(jobs.every(j=>j.bitmap.closed))
 })
 

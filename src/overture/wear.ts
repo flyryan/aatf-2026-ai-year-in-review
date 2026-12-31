@@ -25,6 +25,15 @@ export function wear(style:string|string[]){
   throw Error('No sheet for the styles')
 }
 
+// Styles that are made now and put on later. They have to come last: a sheet before others, like a link
+// in the page, seems to have Safari work out all rules anew, for a seventh of a second after a long play.
+// So nothing in them may need to give way to a sheet that is there already. Where a sheet can't be
+// made, or a style names a file beside it, there is nothing to put on.
+export function laid(style:string){
+  const sheet=/url\(|@import/i.test(style)?undefined:made(style)
+  return sheet&&(()=>{document.adoptedStyleSheets=[...document.adoptedStyleSheets,sheet]})
+}
+
 // A room is a shadow root. Dress it after its content is there, every time that is written anew.
 export function outfit(style:string){
   const sheet=made(style)

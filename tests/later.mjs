@@ -124,6 +124,18 @@ test('a browser that can’t make a sheet gets the styles as one rule of a sheet
   const back=wear(['c{}','e{}']);assert.equal(document.adoptedStyleSheets[1].text,'c{}e{}');back();assert.deepEqual(document.adoptedStyleSheets,[1]);assert.equal(rules.length,2)
   for(const file of ['controls.css','guide/guide.css','../windmill/game.css','../breakdown/panel.css','../../tools/astra/score.css'])assert.doesNotMatch(readFileSync(new URL('../src/overture/'+file,import.meta.url),'utf8'),/@(?:import|charset)/)
 })
+test('styles can be made early and put on later, after all others',async t=>{
+  const before=globalThis.CSSStyleSheet
+  globalThis.document={styleSheets:[],adoptedStyleSheets:[1]}
+  t.after(()=>{globalThis.CSSStyleSheet=before;delete globalThis.document})
+  const {laid}=await import('../src/overture/wear.ts')
+  globalThis.CSSStyleSheet=class{replaceSync(text){this.text=text}}
+  const on=laid('a{}');assert.deepEqual(document.adoptedStyleSheets,[1]);on();assert.equal(document.adoptedStyleSheets[0],1);assert.equal(document.adoptedStyleSheets[1].text,'a{}')
+  // Such a sheet has no place of its own from which a file beside it could be found.
+  assert.equal(laid('a{background:url(b.webp)}'),undefined);assert.equal(laid('@import "b.css";'),undefined)
+  globalThis.CSSStyleSheet=class{constructor(){throw TypeError('Illegal constructor')}}
+  assert.equal(laid('a{}'),undefined)
+})
 test('every style that a script brings goes through the same helper',()=>{
   const files=readdirSync(new URL('../src',import.meta.url),{recursive:true}).filter(f=>f.endsWith('.ts')&&f!==join('overture','wear.ts'))
   for(const file of files)assert.doesNotMatch(readFileSync(new URL('../src/'+file,import.meta.url),'utf8'),/new CSSStyleSheet|adoptedStyleSheets/,file)

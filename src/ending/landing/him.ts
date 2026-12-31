@@ -81,7 +81,7 @@ export const apart:Record<Way,readonly number[]>={slides:[3],pulls:[89,343,383],
 const on={slides:1} as Partial<Record<Way,number>>
 const of=(v:string)=>'ending/landing/'+v+'.webp',names=Object.keys(ways) as Way[]
 // The longest has a second page: some phones take no picture with a side of more than 4096.
-const pages=['slides','pulls','pulls-2','returns'] as const,pagesOf=(n:Way)=>pages.filter(p=>p.startsWith(n))
+export const pages=['slides','pulls','pulls-2','returns'] as const,pagesOf=(n:Way)=>pages.filter(p=>p.startsWith(n))
 type Page=typeof pages[number]
 export const himFiles={...Object.fromEntries(Object.entries(cels).flatMap(([k,c])=>[...(c.night==='only'?[]:[[k,of(c.file??k)]]),...(c.night?[[k+'-night',of((c.file??k)+'-night')]]:[])])),...Object.fromEntries(pages.map(n=>[n,of(n)]))} as Record<Files,string>
 // The nets that go with the three sheets.
