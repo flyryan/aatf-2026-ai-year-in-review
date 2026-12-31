@@ -1,0 +1,77 @@
+[
+ {
+  "id": "imprint",
+  "title": "A word that is only pressed into the paper",
+  "text": "The film ends on last year’s headline, “2026 will be faster.” Its last word was written so hard that it dents the next page. Getting that dent right took four versions and a light study in Blender.",
+  "at": 1993.3,
+  "clock": "33:13",
+  "notes": [
+   {
+    "after": 2,
+    "when": "Ryan’s note, December 25, 11:44 AM",
+    "text": "I do think you might need to do a light study ... If you can make it realistically only show when the light hits it properly, that’d be really cool ... Maybe Blender can help with that ...?"
+   }
+  ],
+  "drafts": [
+   {
+    "file": "imprint-1.webp",
+    "sha": "4c3796d9cb2187af95a33bf70bff512d628451d8",
+    "when": "2026-12-24T03:47:21-05:00",
+    "seen": "A hard, dark outline all the way round. The red dots touch the letters."
+   },
+   {
+    "file": "imprint-2.webp",
+    "sha": "c7e6506a70b4517f08e45c9bb7267a0007173b71",
+    "when": "2026-12-24T05:25:18-05:00",
+    "seen": "The word sits lower, and the dots move clear of it."
+   },
+   {
+    "file": "imprint-3.webp",
+    "sha": "9546e1c2869f52ee020a81a095d573ff47868faf",
+    "when": "2026-12-24T14:36:53-05:00",
+    "seen": "A brighter page and a thinner, paler outline. It still looks printed."
+   },
+   {
+    "file": "imprint-4.webp",
+    "sha": "7aafb34634090ce5346f6bd79919e6b6a8e95b62",
+    "when": "2026-12-25T15:22:53-05:00",
+    "seen": "The outline is gone. What’s left are the grooves of the pencil, and only a firework’s low light shows them."
+   }
+  ]
+ },
+ {
+  "id": "butterfly",
+  "title": "A butterfly that needed a body",
+  "text": "In April this butterfly stands for Claude Mythos Preview. The film’s first day gave it a new body and taught it to face the camera.",
+  "at": 206,
+  "clock": "3:26",
+  "today": true,
+  "notes": [],
+  "drafts": [
+   {
+    "file": "butterfly-1.webp",
+    "sha": "23f1ee04377a950bb4c1db296a8ac6418f219494",
+    "when": "2026-12-17T12:50:09-05:00",
+    "seen": "A small head, and little gears along a thin body. The whole butterfly leans."
+   },
+   {
+    "file": "butterfly-2.webp",
+    "sha": "238c45d5aca1349ac84a4af5b05095f26f04b4f5",
+    "when": "2026-12-17T14:47:03-05:00",
+    "seen": "A new body with a smooth head, large eyes and a dark shell. It still leans."
+   },
+   {
+    "file": "butterfly-3.webp",
+    "sha": "d32a8a7567f943524a4ab27b9bb17d7139a1b157",
+    "when": "2026-12-17T15:01:08-05:00",
+    "seen": "It faces the camera, with its body upright and its wings level."
+   },
+   {
+    "file": "butterfly-4.webp",
+    "sha": "f78d5fd78bbe842645c8f615abc8a31e700ce0bc",
+    "when": "2026-12-31T03:29:50-05:00",
+    "seen": "The butterfly has stayed the same. The room moved behind it, and the key got a new end."
+   }
+  ]
+ }
+]

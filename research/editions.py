@@ -19,7 +19,7 @@ def outline():
     doc = ['# '+book['title'],f'Working outline · {window}',
            book['intro']+' '+refs('s46 s56'),
            f'The film follows {stats["guidedScenes"]} stories across twelve months. The reading edition has {stats["scenes"]} stories and {stats["inCopy"]} source-linked entries in the main text. Another {stats["selected"]-stats["inCopy"]} appear in the monthly reading lists. The file ends on December 29.',
-           '[Open the local reader](../AATF-2026-Editorial-Outline.html) · [Production plan](production-plan.md) · [Timed captions](2026-screen-script.md) · [Evidence and forecasts](2026-comparisons.md) · [Complete catalog](2026-catalog.csv)',
+           '[Read the outline](https://flyryan.github.io/aatf-2026-ai-year-in-review/outline.html) · [Production plan](production-plan.md) · [Timed captions](2026-screen-script.md) · [Evidence and forecasts](2026-comparisons.md) · [Complete catalog](2026-catalog.csv)',
            '## The year at a glance',
            '| Month | Lead | What else happened |\n| --- | --- | --- |\n'+'\n'.join(
                f'| [{m["name"]}](#{m["slug"]}) | {m["indexTitle"]} | {m["summary"]} |' for m in months)]

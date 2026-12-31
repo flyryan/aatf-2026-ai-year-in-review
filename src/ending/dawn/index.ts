@@ -132,7 +132,7 @@ export const make:Make=(kit:Kit):Station=>{
       // From the right, along the row of the dots.
       comes(w,h){const phone=upright(w,h),[x,y]=dots(phone)[2],[a,b]=through(onDesk(phone),x,y),[c,d]=through(onDesk(phone),size(phone)[0],y);return [c-a,b-d]}},
     says:[[.4,'New Year’s morning. Snow falls over the roofs. Skunky is asleep at his desk, his head on his arms, and the first sun comes through the window behind him. Beside him lies the page: “2027 will be”, and three red dots. Next to it, on last year’s turned leaf, lies the red pencil.'],
-      [cues.wakes+.4,'The old monitor wakes by itself. '+(today.shows==='waiting'?'It shows a test card, and in its circle it is snowing: AI News Daily, January 1, 2027.':'It shows AI News Daily, '+today.date+': “'+today.headline.replace(/[^.?!]$/,'$&.')+'”')]],
+      [cues.wakes+.4,'The old monitor wakes by itself. '+(today.shows==='waiting'?'It shows a test card, and in its circle it is snowing: AI News Daily, January 1, 2027.':'It shows the front page of AI News Daily, '+today.date+(today.headline?': “'+today.headline+'.”':'.'))]],
     stills:[[-1.6,3.4],[4.6,cues.sun[1]]],
     hall:()=>0,
     *prepare():Generator<Step>{
@@ -142,7 +142,7 @@ export const make:Make=(kit:Kit):Station=>{
       page=new Page(art as unknown as Paints)
       const {crest,shown}=art
       pencil=art.pencil
-      screen=upright=>today.shows==='waiting'?card(crest,shown,upright):paper(crest,shown,today,upright)
+      screen=upright=>today.shows==='waiting'?card(crest,shown,upright):paper(shown)
       uniforms.glass.value=keep(yield* kit.send(tube(),plain))
       // A canvas nobody has sized yet is 300 by 150.
       const c=kit.renderer.domElement,kind=kindOf(c.width===300&&c.height===150?innerWidth/innerHeight:c.width/c.height)

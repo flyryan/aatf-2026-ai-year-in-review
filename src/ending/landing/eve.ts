@@ -8,10 +8,10 @@ import {type Bend,gap} from './bend.ts'
 import {cues} from './times.ts'
 import type {Good} from './supply.ts'
 
-// New Year's Eve: he presses a key, and the old monitor shows the front page of that day,
-// AI News Daily of December 31, 2026, or the one before until that is out. It stays until the monitor goes off with the lamp. The
-// next morning the same monitor shows the next day's (dawn/edition.ts), in the same layout.
-// art/ending/dawn/edition.mjs --eve writes eve.json and its cover.
+// New Year's Eve: he presses a key, and the old monitor shows AI News Daily of that day,
+// December 31, 2026, as the site looks in a browser. It stays until the monitor goes off
+// with the lamp. The next morning the same monitor shows the next day's (dawn/edition.ts).
+// art/ending/dawn/edition.mjs --eve writes eve.json and its picture.
 export const evening=edition as Extract<Edition,{shows:'edition'}>
 const {lifts,at,stands,lets}=cues.eve
 export {at,stands}
@@ -30,38 +30,19 @@ export function press(t:number){
   if(t<at)return 6-8*((t-up)/(at-up))**2
   return -2*(1-ease(at+.08,lets,t))
 }
-// The printed page on the card, for the tube. It comes with his paintings, before he
-// presses, and goes with them.
+// The page on the card, for the tube. It comes with his paintings, before he presses, and
+// goes with them. An upright phone gets the same one.
 export class Eve{
-  private crest?:HTMLImageElement
-  private cover?:HTMLImageElement
-  private upright=false
   constructor(private readonly bend:Bend){}
-  goods({crest,eve}:Record<'crest'|'eve',HTMLImageElement>,upright:boolean):Good{
-    this.crest=crest;this.cover=eve;this.upright=upright
-    return {uses:[[at,cues.lampOff+.5]],bring:()=>this.brings(),drop:()=>this.drop()}
+  goods({eve}:Record<'eve',HTMLImageElement>):Good{
+    return {uses:[[at,cues.lampOff+.5]],bring:()=>this.brings(eve),drop:()=>this.drop()}
   }
-  private *brings():Generator<Step>{
-    for(let made:boolean|undefined;made!==this.upright;){
-      made=this.upright
-      const page=paper(this.crest!,this.cover!,evening,made)
-      // What was just drawn is still under way. One picture later it is there.
-      yield 'wait'
-      const sent=yield* this.bend.glass.send(page)
-      page.width=page.height=0;this.drop();this.bend.page=this.plain(sent)
-    }
-  }
-  // The phone was turned: the page of the other shape, at once.
-  turned(upright:boolean){
-    if(this.upright===upright)return
-    this.upright=upright
-    if(!this.bend.page)return
-    const {gl}=this.bend.glass,page=paper(this.crest!,this.cover!,evening,upright),texture=gl.createTexture()!
-    gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texture)
-    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE)
-    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,page);page.width=page.height=0
-    for(const k of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE)
-    this.drop();this.bend.page=this.plain({texture})
+  private *brings(eve:HTMLImageElement):Generator<Step>{
+    const page=paper(eve)
+    // What was just drawn is still under way. One picture later it is there.
+    yield 'wait'
+    const sent=yield* this.bend.glass.send(page)
+    page.width=page.height=0;this.drop();this.bend.page=this.plain(sent)
   }
   // The tube shows it nearly as large as it is printed: no smaller copy is ever read.
   private plain(page:Texture){

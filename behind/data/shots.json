@@ -1,0 +1,37 @@
+[
+ {
+  "id": "imprint",
+  "title": "A word that is only pressed into the paper",
+  "text": "The film ends on last year’s headline, “2026 will be faster.” Its last word was written so hard that it dents the next page. Getting that dent right took four versions and a light study in Blender.",
+  "at": 1993.3,
+  "clock": "33:13",
+  "notes": [
+   {
+    "after": 2,
+    "when": "Ryan’s note, December 25, 11:44 AM",
+    "text": "I do think you might need to do a light study ... If you can make it realistically only show when the light hits it properly, that’d be really cool ... Maybe Blender can help with that ...?"
+   }
+  ],
+  "seen": [
+   "A hard, dark outline all the way round. The red dots touch the letters.",
+   "The word sits lower, and the dots move clear of it.",
+   "A brighter page and a thinner, paler outline. It still looks printed.",
+   "The outline is gone. What’s left are the grooves of the pencil, and only a firework’s low light shows them."
+  ]
+ },
+ {
+  "id": "butterfly",
+  "title": "A butterfly that needed a body",
+  "text": "In April this butterfly stands for Claude Mythos Preview. The film’s first day gave it a new body and taught it to face the camera.",
+  "at": 206,
+  "clock": "3:26",
+  "notes": [],
+  "seen": [
+   "A small head, and little gears along a thin body. The whole butterfly leans.",
+   "A new body with a smooth head, large eyes and a dark shell. It still leans.",
+   "It faces the camera, with its body upright and its wings level.",
+   "The butterfly has stayed the same. The room moved behind it, and the key got a new end."
+  ],
+  "today": true
+ }
+]

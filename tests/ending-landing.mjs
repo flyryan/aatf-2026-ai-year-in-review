@@ -288,11 +288,11 @@ test('on New Year’s Eve the monitor shows the front page of December 31, 2026,
 
 test('the front page of New Year’s Eve has all its parts, and its cover is small',async()=>{
   const {evening}=await load('/src/ending/landing/eve.ts')
-  assert.deepEqual(Object.keys(evening).sort(),['cover','date','headline','shows']);assert.equal(evening.shows,'edition')
-  assert.match(evening.date,/^December \d{1,2}, 2026$/);assert.ok(evening.headline.trim().length>8)
+  assert.deepEqual(Object.keys(evening).sort(),['cover','date','shows']);assert.equal(evening.shows,'edition')
+  assert.match(evening.date,/^December \d{1,2}, 2026$/)
   assert.equal(evening.cover,'ending/landing/eve.webp')
   const {format,width,height}=await sharp('public/'+evening.cover).metadata()
-  assert.equal(format,'webp');assert(width<=1024&&width>height);assert(readFileSync('public/'+evening.cover).length<2e5)
+  assert.equal(format,'webp');assert(width===960&&width>height);assert(readFileSync('public/'+evening.cover).length<2e5)
 })
 
 test('he presses a key on a beat, and only then the page takes the place of the train and stays until the lamp goes off',async()=>{
@@ -329,12 +329,11 @@ test('the page is on the card before he presses the key, and the film draws no p
 
 test('a screen reader hears the landing in order, each line while its picture is on',async()=>{
   const {says}=await load('/src/ending/landing/times.ts'),{evening}=await load('/src/ending/landing/eve.ts'),lasts=cues.end
-  assert(says[0][1].includes(evening.date)&&says[0][1].includes(evening.headline))
+  assert(says[0][1].includes(evening.date))
   says.forEach(([t,line],i)=>{
     // Time enough to say the one before: three words a second.
     assert.ok(t>=0&&t<lasts-3&&(!i||t-says[i-1][0]>=Math.min(3,says[i-1][1].split(' ').length/3)),line)
-    // The headline is the paper's own.
-    assert.ok(!/[!]| — /.test(line.replace(evening.headline,'')),line)
+    assert.ok(!/[!]| — /.test(line),line)
   })
   // Dots, lamp and word are named once they are there.
   const at=word=>says.find(([,line])=>line.includes(word))[0]

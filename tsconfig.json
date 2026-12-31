@@ -4,5 +4,5 @@
     "moduleResolution":"Bundler","strict":true,"allowImportingTsExtensions":true,"skipLibCheck":true,
     "noEmit":true,"resolveJsonModule":true,"isolatedModules":true,"types":["vite/client"]
   },
-  "include":["src","vite.config.ts"]
+  "include":["src","behind/src","vite.config.ts","vite.behind.ts"]
 }

@@ -1,7 +1,6 @@
 import {type C,TAU,oval,paint,sheet,tint,type} from '../../overture/paint.ts'
 import {glass} from '../../may/winter.ts'
 import type {Box} from './paint.ts'
-import type {Edition} from './edition.ts'
 
 // The two pictures of the old monitor (edition.ts chooses), flat; the shader bends
 // them into the tube.
@@ -44,32 +43,13 @@ export function card(crest:HTMLImageElement,town:HTMLImageElement,upright:boolea
   centred(c,name,upright?223.6:224.8,31.5,ink);centred(c,day,upright?246:244.4,upright?21:16.4,'#4b5580','700 Gotham')
   return c.canvas
 }
-// Words into lines that fit; the last line takes what is left.
-function lines(c:C,text:string,width:number,size:number,most:number){
-  c.save();c.font='900 '+size+'px Gotham, Jet, sans-serif'
-  const out=['']
-  for(const word of text.split(' ')){
-    const next=(out.at(-1)+' '+word).trim()
-    if(c.measureText(next).width<=width||!out.at(-1))out[out.length-1]=next
-    else out.push(word)
-  }
-  c.restore();return out.length<=most?out:undefined
-}
-// The first edition of the new year: badge, name and date, its picture and its headline.
-export function paper(crest:HTMLImageElement,cover:HTMLImageElement,e:Extract<Edition,{shows:'edition'}>,upright:boolean){
-  const c=start(),x=288,w=222
-  c.fillStyle='#f4f1ea';c.fillRect(...tubeBox)
-  c.drawImage(crest,x,133,34,34)
-  type(c,name,x+41,upright?149.6:151,24,'#1f2127');type(c,e.date,x+41.5,166.2,upright?16.4:13.4,'#5b5d63','700 Gotham')
-  c.fillStyle='#1f2127';c.fillRect(x,172.6,w,1.1)
-  const W=cover.naturalWidth,H=cover.naturalHeight,h=Math.min(w*H/W,98),k=Math.max(w/W,h/H)
-  c.drawImage(cover,(W-w/k)/2,(H-h/k)/2,w/k,h/k,x,178,w,h)
-  for(const size of [17,15.5,14,12.8,11.6,10.6]){
-    const all=lines(c,e.headline,w,size,Math.floor((316-178-h)/(size*1.14)))
-    if(!all&&size>10.6)continue
-    ;(all??[e.headline]).forEach((t,i)=>type(c,t,x,178+h+5+size*(.86+1.14*i),size,'#1f2127','900 Gotham','left',w))
-    break
-  }
+// The site itself, as a browser shows it: a picture of the page, fitted to the glass. The
+// glass is round at its corners, so the page ends a little inside and its edges run on.
+export const pageBox:Box=[284,122,236,206.5]
+export function paper(page:HTMLImageElement){
+  const c=start(),[x,y,w,h]=pageBox,[X,Y,W,H]=tubeBox,pw=page.naturalWidth,ph=page.naturalHeight
+  const cuts=(from:number,to:number,a:number,b:number,size:number)=>[[0,1,from,a-from+.5],[0,size,a,b-a],[size-1,1,b-.5,to-b+.5]]
+  for(const [sy,sh,dy,dh] of cuts(Y,Y+H,y,y+h,ph))for(const [sx,sw,dx,dw] of cuts(X,X+W,x,x+w,pw))c.drawImage(page,sx,sy,sw,sh,dx,dy,dw,dh)
   return c.canvas
 }
 // Red: the glass. The painting is the film's room, so it is the film's glass.

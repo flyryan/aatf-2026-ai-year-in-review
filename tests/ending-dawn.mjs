@@ -114,7 +114,7 @@ test('the shadow of the lower bar leaves each dot as its note sounds',async()=>{
 test('the monitor shows either the test card or the real first edition of the year',()=>{
   assert.ok(['waiting','edition'].includes(today.shows))
   if(today.shows==='edition'){
-    assert.equal(today.date,'January 1, 2027');assert.equal(today.cover,'ending/dawn/edition.webp');assert.ok(today.headline.trim().length>8)
+    assert.equal(today.date,'January 1, 2027');assert.equal(today.cover,'ending/dawn/edition.webp')
   }else assert.deepEqual(Object.keys(today),['shows'])
   // Every picture is there, none is left over, and together they stay small.
   assert.deepEqual(readdirSync('public/ending/dawn').filter(f=>f!=='.DS_Store').map(f=>'ending/dawn/'+f).sort(),[...pictures].sort())
