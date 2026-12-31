@@ -300,7 +300,9 @@ export const make:Make=kit=>{
   // Safari unpacks a large one at once, for up to 57 milliseconds: so each in a step of its own.
   function* unpacked(image:HTMLImageElement):Generator<Step>{
     let got:ImageBitmap|undefined,wrong:unknown,gone=false
-    unpack(image).then(b=>{if(gone)b.close();else got=b},e=>{wrong=e??Error(image.src)})
+    // By decode() first, away from the page, as in world/send.ts: the browser may have thrown away
+    // what it unpacked when these loaded, half an hour before.
+    image.decode().catch(()=>{}).then(()=>unpack(image)).then(b=>{if(gone)b.close();else got=b},e=>{wrong=e??Error(image.src)})
     try{
       yield 'work'
       while(!got){if(wrong)throw wrong;yield 'wait'}
