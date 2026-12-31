@@ -37,7 +37,7 @@ const reasons={
   'A station of the credits. The hall is closed after a stop, with all of its stations, and built anew.':`
     ending/after/walk.ts Wipe.to · ending/films/film.ts Answer.desk Answer.painted Answer.to Answer.unpacked · ending/films/inset.ts Inset.to · ending/films/town.ts Town.inner
     ending/names/index.ts boards · ending/pool/figure.ts Figure.sheets · ending/pool/flight.ts Flight.main Flight.back · ending/pool/index.ts Pool.full · ending/pool/rows.ts Rows.all
-    ending/snow/flat.ts Flat.map · ending/snow/index.ts open · ending/snow/layers.ts Sheets.map Sheets.glow · ending/snow/live.ts Page.c Page.texture Page.side
+    ending/snow/flat.ts Flat.map · ending/snow/index.ts open unpacked.got · ending/snow/layers.ts Sheets.map Sheets.glow · ending/snow/live.ts Page.c Page.texture Page.side
     ending/world/label.ts set.c · ending/year/letters.ts paintSign.c`,
   'It lives for one step of the work: made, sent and closed.':`
     overture/shaders.ts upload.bitmap · ending/films/fill.ts fromBottom.strip · ending/music/world.ts paintings.piece · ending/year/pages.ts pieces.piece load.image loadNear.image`,
