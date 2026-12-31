@@ -3,6 +3,7 @@ import {glow} from '../overture/paint.ts'
 import {source} from '../overture/plates.ts'
 import {emptied,gone} from '../overture/kept.ts'
 import {letter,page,drop} from './letter.ts'
+import {at as walkAt,deeper,walker,light,pool,type Ground} from './walker.ts'
 
 // December 29 and 30: 18 million lines of Lean without a name, and the letter from 1967 that
 // they answer. A page of it blows against the glass of the cab. Its ink becomes two shores at
@@ -15,7 +16,7 @@ export const cues={
   sinks:[36,37.4],
   pairs:37.6,beat:.4,
   code:[40.4,45.6],towers:[41.6,42.8,44,45.2],
-  lanterns:48,walks:[51.2,53],
+  lanterns:48,walks:[45.4,54.4],
   snows:52.8,back:54.4
 } as const
 // y² + y = x³ − x² has N solutions modulo a prime p, and p − N is the number at q^p when
@@ -324,35 +325,16 @@ function lantern(c:C,p:Place,n:number,t:number){
     rect(c,x-r*.95,Y+r*.95,r*1.9,r*.3,r*.1,'#2c4270',Math.max(.7,r*.12),'#070c1c')
   })
 }
-// Somebody goes out on it with a light of their own and looks at the boards, on the side where
-// no post hides them.
-// How far out they stop: as far as they can and still be seen whole between the posts of the first
-// tower, or just before it. The picture of them is 335 dots wide and 720 high.
-export function stops(p:Place){
-  const free=(z:number)=>{
-    if(z<stands[0])return true
-    const x=across(p,z,.5),half=p.high*.4/z*335/720/2,post=p.m*.0085/stands[0]
-    return x-half>across(p,stands[0],-1.07)+post&&x+half<across(p,stands[0],1.07)-post
-  }
-  let z=1.5;while(z>1.08&&!free(z))z-=.01
-  return z
-}
-function walked(p:Place,t:number){
-  const [a,b]=cues.walks,u=sat((t-a+.35)/(b-a+.35))
-  return {u,z:u>0?grow(.52,stops(p),1-(1-u)**1.5):0}
-}
+// Somebody goes out on it with a light of their own (walker.ts), in the middle of the right half
+// of the boards: there they come through the first tower with a post at neither side of them.
+export const way=.5
 function checker(c:C,s:Set,p:Place,t:number){
-  const {u,z}=walked(p,t),walks=1-ease(.86,1,u)
-  const im=source(s.a['strait-checker']),high=p.high*.4/z,wide=high*im.width/im.height,step=t*7.4
-  const x=across(p,z,.5)+wide*.035*Math.sin(step)*walks,y=down(p,z)-high*.012*Math.abs(Math.sin(step))*walks
-  const hx=x+wide*.47,hy=y-high*.6,drop=high*mix(.13,.4,ease(.8,1,u)),swing=.12*Math.sin(step+.6)*walks+.03*Math.sin(t*2.3),r=high*.033
-  const lx=hx+drop*Math.sin(swing),ly=hy+drop*Math.cos(swing)
-  c.save();c.globalCompositeOperation='lighter';glow(c,lx,y,high*.7,high*.15,'#ffc46ab8','#ff9a3a30','#00000000');c.restore()
-  spot(c,x,y,wide*.5,high*.03,'#040818b0','#04081800')
-  c.drawImage(im,x-wide/2,y-high,wide,high)
-  c.save();c.globalCompositeOperation='lighter';glow(c,lx,ly,high*.3,high*.3,'#ffc46a60','#ff9a3a10','#00000000');c.restore()
-  line(c,[hx,hy],[lx,ly-r*1.4],Math.max(.6,r*.16),'#0a1024')
-  rect(c,lx-r*.72,ly-r*1.4,r*1.44,r*2.4,r*.3,'#ffe0a0',Math.max(.7,r*.2),'#1a1420')
+  const z=walkAt(t),size=p.high*.4,high=size/z
+  const ground:Ground=(x,on,up)=>{const Z=z+on*deeper;return [p.vx+(p.off+way*p.half+x*size)/Z,p.eye+(p.quay-p.eye-up*size)/Z]}
+  const floor=ground(-.2,.12,0)
+  pool(c,floor,high)
+  const {hand,sway}=walker(c,source(s.a['strait-checker']),ground,high,t)
+  light(c,hand,sway,high)
 }
 
 function night(c:C,s:Set,t:number,p:Place){
@@ -390,7 +372,7 @@ function night(c:C,s:Set,t:number,p:Place){
     const x=((rand(i*7+2)*1.1+.01*Math.sin(t+i))%1.1-.1)*w,Y=y*p.quay,wide=high*long(n)/row.high
     dissolve(c,falls*mix(.2,.62,deep)*(1-ease(.78,.98,y)),()=>c.drawImage(script(),0,n*row.high,long(n),row.high,x,Y,wide,high))
   }
-  const walks=walked(p,t).z
+  const walks=t>cues.walks[0]&&t<cues.walks[1]?walkAt(t):0
   if(t>cues.code[0]-.5){
     for(let n=0;n<8;n++){const i=3-(n>>1),z=stands[i],b=burns(n,t);if(b>0)glitter(c,across(p,z,n%2?1.2:-1.2),down(p,z)+p.H*.06/z,p.H*.2/z,p.H*.008/z**.8,'#ffbe62',.6*Math.min(1,b),t)}
     deck(c,p,t)

@@ -6,7 +6,7 @@ import {createHash} from 'node:crypto'
 import sharp from 'sharp'
 const from=(process.argv[2]??'working/december-last/strait/masters')+'/',to='public/december/slowdown/'
 const masters=[]
-for(const id of ['desk','strait','ink','checker'])masters.push({id,sha256:createHash('sha256').update(await readFile(from+id+'.png')).digest('hex'),prompt:(await readFile(from+id+'.txt','utf8')).trim()})
+for(const id of ['desk','strait','ink','walker','walker-body','walker-parts'])masters.push({id,sha256:createHash('sha256').update(await readFile(from+id+'.png')).digest('hex'),prompt:(await readFile(from+id+'.txt','utf8')).trim()})
 await writeFile('art/december/strait/paintings.json',JSON.stringify({provider:'OpenRouter',model:'google/gemini-nano-banana-3',use_case:'film_story',masters},null,2)+'\n')
 async function save(name,image,quality=88){
   const png=await image.png().toBuffer()
@@ -27,19 +27,57 @@ await save('strait',sharp(from+'strait.png').resize(2240))
   }
   await save('strait-ink',sharp(out,{raw:{width:info.width,height:info.height,channels:4}}),84)
 }
-// The one who checks, cut from the green. Under the cap nobody is anybody.
+// The one who checks, in five parts that src/december/walker.ts puts together and makes walk:
+// the coat with the head, the left arm, the upper and the lower half of a leg, a boot. Cut from
+// the green, all at one scale, side by side. `walker` is the whole figure the parts were painted after.
 {
-  const {data,info}=await sharp(from+'checker.png').ensureAlpha().raw().toBuffer({resolveWithObject:true}),{width:w,height:h}=info
-  let [l,o,r,b]=[w,h,0,0]
-  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
-    const i=4*(y*w+x),most=Math.max(data[i],data[i+2]),spill=data[i+1]-most
-    const a=Math.max(0,Math.min(1,1-(spill-24)/90))
-    if(spill>0)data[i+1]=most
-    const grey=Math.max(data[i],data[i+1],data[i+2])
-    if(y<h*.185&&grey>84){const k=(84+(grey-84)*.12)/grey*.8;data[i]*=k;data[i+1]*=k*.9;data[i+2]*=k*.86}
-    data[i+3]=Math.round(255*a)
-    if(a>.5){l=Math.min(l,x);r=Math.max(r,x);o=Math.min(o,y);b=Math.max(b,y)}
+  async function cut(file){
+    const {data,info}=await sharp(from+file).ensureAlpha().raw().toBuffer({resolveWithObject:true}),{width:w,height:h}=info,parts=[]
+    for(let i=0;i<4*w*h;i+=4){
+      const most=Math.max(data[i],data[i+2]),spill=data[i+1]-most
+      if(spill>0)data[i+1]=most
+      data[i+3]=Math.round(255*Math.max(0,Math.min(1,1-(spill-24)/90)))
+    }
+    const solid=(x,y)=>data[4*(y*w+x)+3]>128
+    for(let x=0,left=-1;x<=w;x++){
+      let any=false;if(x<w)for(let y=0;y<h&&!any;y++)any=solid(x,y)
+      if(any&&left<0)left=x
+      if(!any&&left>=0){
+        if(x-left>40){
+          let top=h,low=0;for(let y=0;y<h;y++)for(let X=left;X<x;X++)if(solid(X,y)){top=Math.min(top,y);low=Math.max(low,y)}
+          parts.push({left,top,width:x-left,height:low-top+1})
+        }
+        left=-1
+      }
+    }
+    return {data,w,h,parts}
   }
-  const box={left:l-3,top:o-3,width:r-l+6,height:b-o+6}
-  await save('strait-checker',sharp(await sharp(data,{raw:{width:w,height:h,channels:4}}).extract(box).png().toBuffer()).resize({height:720}))
+  const body=await cut('walker-body.png'),rest=await cut('walker-parts.png')
+  // Under the cap nobody is anybody: what shows of the head lies in shadow.
+  const [box]=body.parts
+  for(let y=0;y<box.height*.185;y++)for(let x=0;x<box.width;x++){
+    const i=4*((y+box.top)*body.w+x+box.left),[r,g,b]=body.data.subarray(i,i+3),most=Math.max(r,g,b)
+    const skin=r-b>24&&most>70&&y>box.height*.09&&x<box.width*.37,hair=most>104&&r-b<=24&&y>box.height*.08
+    if(skin||hair){const k=(58+(most-58)*.18)/most;body.data[i]=r*k;body.data[i+1]=g*k;body.data[i+2]=Math.min(255,b*k*1.12)}
+  }
+  // The person is 900 dots tall.
+  const all=[[body,box,900/4463],...rest.parts.map((p,i)=>[rest,p,900/3298*(i===3?.78:1)])],pieces=[],at={};let x=2,high=0
+  for(const [i,[src,p,k]] of all.entries()){
+    const width=Math.round(p.width*k),height=Math.round(p.height*k)
+    const dots=await sharp(await sharp(src.data,{raw:{width:src.w,height:src.h,channels:4}}).extract(p).png().toBuffer()).resize({width,height,fit:'fill'}).raw().toBuffer()
+    // The shin starts softly, so that no line runs across the knee, and the line of the empty
+    // armhole goes under cloth from beside it.
+    if(i===3)for(let y=0;y<46;y++)for(let X=0;X<width;X++)dots[4*(y*width+X)+3]*=Math.max(0,Math.min(1,(y-16)/28))
+    if(i===0){
+      const was=Buffer.from(dots)
+      for(let y=222;y<322;y++)for(let X=20;X<82;X++){
+        const k=Math.max(0,Math.min(1,Math.min((X-20)/8,(82-X)/10,(y-222)/16,(322-y)/14))),a=4*(y*width+X),b=4*(y*width+X+62)
+        if(was[a+3]>250&&was[b+3]>250)for(let n=0;n<3;n++)dots[a+n]=was[a+n]*(1-k)+was[b+n]*k
+      }
+    }
+    pieces.push({input:await sharp(dots,{raw:{width,height,channels:4}}).png().toBuffer(),left:x,top:2})
+    at[['body','arm','thigh','shin','boot'][i]]=[x,2,width,height];x+=width+4;high=Math.max(high,height)
+  }
+  console.log('walker.ts:',JSON.stringify(at))
+  await save('strait-checker',sharp({create:{width:x,height:high+4,channels:4,background:'#0000'}}).composite(pieces))
 }
