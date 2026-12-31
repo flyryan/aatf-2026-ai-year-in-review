@@ -73,7 +73,7 @@ export function asleep(t:number){
 export const own=(t:number)=>ease(cues.page.over-1.2,cues.page.dot+.3,t)
 // What a screen reader hears.
 export const says=[
-  [.6,'The last news shrinks into an old monitor on Skunky’s desk. He sits at the keyboard, watches it and taps with a red pencil. He presses a key, and it shows AI News Daily, '+eve.date+': “'+eve.headline.replace(/[^.?!]$/,'$&.')+'”'],
+  [.6,'The last news shrinks into an old monitor on Skunky’s desk. He sits at the keyboard, watches it and taps with a red pencil. He presses a key, and it shows the front page of AI News Daily, '+eve.date+'.'],
   [5.2,'He looks at the pad beside him and slides over to it on his stool.'],
   [8.8,'On the top sheet stands last year’s line, “2026 will be faster.”, its last word in red pencil. He turns the leaf over to the left and rubs it flat. Below it is a new one: “2027 will be”, and after it faint dents, where the pencil went through last year.'],
   [12.2,'With his left paw he sets the pencil on the paper, and writes nothing.'],

@@ -1,6 +1,6 @@
 # AATF’s 2026 AI Year in Review
 
-Open [the editorial outline](../AATF-2026-Editorial-Outline.html) in a browser. The file works offline. The storyboard plays the timed script and shows shot directions. [The finished film](https://2026.aatf.ai/) runs 39:32. It has a look back at 2025 in front and a longer ending than the script.
+Read [the editorial outline](https://flyryan.github.io/aatf-2026-ai-year-in-review/outline.html). The same page is in this repository as [AATF-2026-Editorial-Outline.html](../AATF-2026-Editorial-Outline.html). Download it and it works offline. The storyboard plays the timed script and shows shot directions. [The finished film](https://2026.aatf.ai/) runs 39:32. It has a look back at 2025 in front and a longer ending than the script.
 
 ## Editing the review
 

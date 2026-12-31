@@ -6,7 +6,7 @@ Last December, AATF closed with four words. “2026 will be faster.” In Septem
 
 The film follows 181 stories across twelve months. The reading edition has 229 stories and 244 source-linked entries in the main text. Another 212 appear in the monthly reading lists. The file ends on December 29.
 
-[Open the local reader](../AATF-2026-Editorial-Outline.html) · [Production plan](production-plan.md) · [Timed captions](2026-screen-script.md) · [Evidence and forecasts](2026-comparisons.md) · [Complete catalog](2026-catalog.csv)
+[Read the outline](https://flyryan.github.io/aatf-2026-ai-year-in-review/outline.html) · [Production plan](production-plan.md) · [Timed captions](2026-screen-script.md) · [Evidence and forecasts](2026-comparisons.md) · [Complete catalog](2026-catalog.csv)
 
 ## The year at a glance
 

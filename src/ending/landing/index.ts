@@ -198,7 +198,7 @@ class Film implements LandingFilm{
     for(const name of this.bend.programs)while(!this.tubes.ready(name))yield 'wait'
     for(const name of ['rake','early','paper','lying',...this.leaf.programs,...this.paws.programs,...this.shade.programs,...this.window.programs,...this.long.programs,...this.him.programs,...this.cast.programs])while(!this.glass.ready(name))yield 'wait'
     yield* this.unpacked.open(this.plates())
-    const supply=this.supply=new Supply([...this.long.goods(a),...this.him.goods(a),...this.window.goods(a),...this.paws.goods(a),this.eve.goods(a,this.upright)],exact)
+    const supply=this.supply=new Supply([...this.long.goods(a),...this.him.goods(a),...this.window.goods(a),...this.paws.goods(a),this.eve.goods(a)],exact)
     yield* supply.open(this.moment(from))
     // Somebody may have turned the phone since the page was printed, or turns it during the proof.
     yield* this.fit();yield* this.proof();yield* this.fit()
@@ -295,7 +295,6 @@ class Film implements LandingFilm{
       this.phone=phone;this.waxing?.return(undefined);this.waxing=undefined
       yield* this.page.bind(phone)
       this.page.before(phone);yield 'work'
-      this.eve.turned(phone)
       yield* this.leaf.bind(this.page,phone)
       yield* prepareDots(phone)
       prepareLeft(this.art,phone);yield 'work'

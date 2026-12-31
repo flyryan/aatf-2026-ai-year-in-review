@@ -1,6 +1,6 @@
 # Production history
 
-The film began with [three pitches](../2026-creative-directions.html) and a four-minute prototype. Fourteen tags mark the way from there to the September work in progress, from `review/01-directions` to `review/14-september-workprint`.
+The film began with [three pitches](https://flyryan.github.io/aatf-2026-ai-year-in-review/pitches.html) and a four-minute prototype. Fourteen tags mark the way from there to the September work in progress, from `review/01-directions` to `review/14-september-workprint`.
 
 ## Build an old cut
 

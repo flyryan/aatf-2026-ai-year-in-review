@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Take the film apart · AATF’s 2026 AI Year in Review</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23dce5da'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%2314211b'/%3E%3Cpath d='M3 13h7v6H3zM22 13h7v6h-7z' fill='%2314211b'/%3E%3C/svg%3E">
+<meta name="description" content="How a 39-minute animated film was made in code. Undraw a picture, follow every change to the film and drag shots back to their first drafts.">
+<link rel="canonical" href="https://flyryan.github.io/aatf-2026-ai-year-in-review/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://flyryan.github.io/aatf-2026-ai-year-in-review/">
+<meta property="og:title" content="Take the film apart">
+<meta property="og:description" content="Behind the scenes of AATF’s 2026 AI Year in Review: drag a finished frame back to the empty sheet.">
+<meta property="og:image" content="https://flyryan.github.io/aatf-2026-ai-year-in-review/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A film frame of a steam train on a bridge, half drawn, pinned to an animator’s green exposure sheet.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#dce5da">
+<link rel="preload" href="./fonts/title.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./src/sheet.css">
+<script type="module" src="./src/main.ts"></script>
+</head>
+<body>
+<a class="skip" href="#picture">Skip to the page</a>
+<header class="form" id="top">
+  <nav aria-label="Sections">
+    <a href="#picture">Picture</a><a href="#days">Changes</a><a href="#drafts">Drafts</a><a href="#prompts">Prompts</a><a href="#sound">Sound</a><a href="#archive">Archive</a>
+    <a class="watch" href="https://2026.aatf.ai/">Watch the film</a>
+  </nav>
+</header>
+<main>
+  <section id="picture" aria-labelledby="picture-title">
+    <div class="lead">
+      <h1 id="picture-title">Take the film apart</h1>
+      <p>Code draws every picture of this <span>39-minute</span> film while you watch. This one takes 1,030 steps. Drag it back to the empty sheet.</p>
+    </div>
+    <div class="pinned" id="frame">
+      <div class="glass"><img src="./tape/finished.webp" width="1280" height="720" alt="A teal steam train crosses a bridge at dusk in front of a city and a lit stadium. The headline says: After 19 days, Anthropic brought Fable 5 back worldwide." fetchpriority="high"><canvas id="view" width="1280" height="720" aria-hidden="true"></canvas></div>
+      <div class="rail"><output id="step" for="rail">All 1,030 steps</output><input id="rail" type="range" min="0" max="1000" value="1000" aria-label="How far the picture is drawn" disabled></div>
+    </div>
+    <p class="small">The film has the same view built in: pause any scene and press D. <a href="https://2026.aatf.ai/#t=535">Try it with this scene at 8:55</a></p>
+  </section>
+  <section id="days" aria-labelledby="days-title">
+    <div class="intro">
+      <h2 id="days-title">Fifteen days, one row for every change</h2>
+      <p>Animators plan a film on an exposure sheet: time runs down, and each column is a layer. This one is the making of the film itself. Every row is a change to the code, and a mark shows which part it touched.</p>
+    </div>
+    <div class="sheet" id="sheet" tabindex="0" role="slider" aria-label="Changes to the film, in order" aria-orientation="vertical" aria-valuemin="1">
+      <div class="window"><canvas id="marks" aria-hidden="true"></canvas>
+        <a class="lens" id="lens" tabindex="-1"><time></time><span></span><i></i></a>
+      </div>
+    </div>
+    <p class="small">The ideas and the first sketches go back to December 16. The first 50 rows share one time stamp, because the work before the first commit was split up afterwards. <a href="https://github.com/flyryan/aatf-2026-ai-year-in-review/blob/main/docs/history.md">How the early history was rebuilt</a></p>
+  </section>
+  <section id="drafts" aria-labelledby="drafts-title">
+    <div class="intro">
+      <h2 id="drafts-title">Pull a shot back to its first draft</h2>
+      <p>The film is code, so its old versions still run. Each of these pictures was drawn again by the version of the code named beside it. Drag the red line across.</p>
+    </div>
+    <div id="stacks"></div>
+  </section>
+  <section id="prompts" aria-labelledby="prompts-title">
+    <div class="intro">
+      <h2 id="prompts-title">The prompts say what to leave out</h2>
+      <p>An AI painted the film’s stages and figures. The prompts keep asking it for less: no net, blank wheels, empty eyes. The missing parts are the ones that move, and code draws those.</p>
+    </div>
+    <div class="pair-face">
+      <div id="face" class="pinned">
+        <canvas role="img" aria-label="Skunky’s head. To the left of the red line, the painting: no ears, empty eyes, a closed mouth. To the right, the same head with ears, pupils, eyebrows and a smile, looking at the pointer."></canvas>
+        <input type="range" min="0" max="100" value="52" step="0.5" aria-label="Move the line between the painting and the finished face">
+      </div>
+      <div class="ask">
+        <h3>A face without a look</h3>
+        <p>Left of the red line is the painting. Right of it, the film’s own code adds the ears, eyebrows, pupils and mouth. His eyes follow you, as they follow the story in the film.</p>
+        <blockquote id="face-prompt"></blockquote>
+        <a class="small" href="https://github.com/flyryan/aatf-2026-ai-year-in-review/blob/main/src/overture/face.ts">The code for his face</a>
+      </div>
+    </div>
+    <div id="pairs"></div>
+  </section>
+  <section id="sound" aria-labelledby="sound-title">
+    <div class="intro">
+      <h2 id="sound-title">A score written as text</h2>
+      <p>GPT-6.3 Astra wrote the melody of its own film, “The City That Answered”, in a text file. Between the notes it left directions for the orchestra. Play it and read along.</p>
+    </div>
+    <div class="player">
+      <button id="play" class="press" type="button">Play the score</button>
+      <a href="https://2026.aatf.ai/#t=1647.2">Watch this film at 27:27</a>
+    </div>
+    <div id="roll" tabindex="0" role="slider" aria-label="Position in the score" aria-valuemin="1"><canvas aria-hidden="true"></canvas></div>
+    <ol id="passages"></ol>
+    <details><summary>Read the file</summary><pre id="abc"></pre><a class="small" href="https://github.com/flyryan/aatf-2026-ai-year-in-review/blob/main/art/astra/City.abc">City.abc on GitHub</a></details>
+    <p class="small">Played by VSCO 2 Community Edition. Choir from <a href="https://doi.org/10.5281/zenodo.1442513">VocalSet</a> by Wilkins, Seetharaman, Wahl and Pardo, by way of <a href="https://github.com/thepok/epic-choir">Epic Choir</a> by thepok, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, retuned, layered and mixed for the film. The whale is made from humpback recordings by the NOAA Pacific Marine Environmental Laboratory and the National Park Service. <a href="https://github.com/flyryan/aatf-2026-ai-year-in-review/blob/main/THIRD-PARTY.md">All recordings and their terms</a></p>
+  </section>
+  <section id="archive" aria-labelledby="archive-title">
+    <div class="intro">
+      <h2 id="archive-title">The archive</h2>
+      <p>What the film began as, and what it was built from. All of it is open.</p>
+    </div>
+    <ul class="drawer">
+      <li><a href="./pitches.html">Three pitches</a><p>December 16. The page the project started with: three ideas for a four-minute piece. The film grew into something else.</p></li>
+      <li><a href="./outline.html">The editorial outline</a><p>The year month by month, with the sources and the shot notes the film was directed from. It covers the news through December 29.</p></li>
+      <li><a href="https://github.com/flyryan/aatf-2026-ai-year-in-review/blob/main/art/december/claude-brief.md">The brief to Claude Opus 5.6</a><p>The invitation to make a sequence of its own. The result starts at <a href="https://2026.aatf.ai/#t=1792.8">29:52</a>.</p></li>
+      <li><a href="https://github.com/flyryan/aatf-2026-ai-year-in-review/tree/main/art/briefs">430 prompt files</a><p>One for each painting that was asked for, including those the film never used.</p></li>
+      <li><a href="https://github.com/flyryan/aatf-2026-ai-year-in-review/blob/main/research/README.md">The research</a><p>The stories that were considered, and why each one was chosen or left out.</p></li>
+      <li><a href="https://github.com/flyryan/aatf-2026-ai-year-in-review/blob/main/README.md#run-it">Run the film yourself</a><p>The code is MIT licensed. The art, the score and Skunky belong to the AATF.</p></li>
+    </ul>
+  </section>
+  <section id="lights" aria-labelledby="lights-title">
+    <div class="nave">
+      <canvas aria-hidden="true"></canvas>
+      <div class="say">
+        <h2 id="lights-title">175,187 lights</h2>
+        <p>In November, Claude used Lean to check a proof that spanned 175,187 files. The film gives each file a light. This is the same code, and your scrolling moves the camera.</p>
+        <a class="press" href="https://2026.aatf.ai/">Watch the film</a>
+      </div>
+    </div>
+  </section>
+</main>
+<noscript><p class="plain">This page draws its pictures with JavaScript, and it’s switched off. The <a href="./pitches.html">pitches</a>, the <a href="./outline.html">outline</a> and the <a href="https://github.com/flyryan/aatf-2026-ai-year-in-review">code</a> are still here to read.</p></noscript>
+<footer><a href="https://2026.aatf.ai/">Watch the film</a><a href="https://github.com/flyryan/aatf-2026-ai-year-in-review">The code on GitHub</a><a href="https://news.aatf.ai/">AI News Daily</a></footer>
+</body>
+</html>
