@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Take the film apart · AATF’s 2026 AI Year in Review</title>
+<meta name="description" content="How a 39-minute animated film was made in code. Undraw a picture, follow every change to the film and drag shots back to their first drafts.">
+<meta name="theme-color" content="#dce5da">
+<link rel="preload" href="./fonts/title.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./src/sheet.css">
+<script type="module" src="./src/main.ts"></script>
+</head>
+<body>
+<a class="skip" href="#picture">Skip to the page</a>
+<header class="form" id="top">
+  <nav aria-label="Sections">
+    <a href="#picture">Picture</a><a href="#days">Changes</a><a href="#drafts">Drafts</a><a href="#prompts">Prompts</a><a href="#sound">Sound</a><a href="#archive">Archive</a>
+    <a class="watch" href="https://2026.aatf.ai/">Watch the film</a>
+  </nav>
+</header>
+<main>
+  <section id="picture"></section>
+  <section id="days" aria-labelledby="days-title">
+    <div class="intro">
+      <h2 id="days-title">Fifteen days, one row for every change</h2>
+      <p>Animators plan a film on an exposure sheet: time runs down, and each column is a layer. This one is the making of the film itself. Every row is a change to the code, and a mark shows which part it touched.</p>
+    </div>
+    <div class="sheet" id="sheet" tabindex="0" role="slider" aria-label="Changes to the film, in order" aria-orientation="vertical" aria-valuemin="1">
+      <div class="window"><canvas id="marks" aria-hidden="true"></canvas>
+        <a class="lens" id="lens" tabindex="-1"><time></time><span></span><i></i></a>
+      </div>
+    </div>
+    <p class="small">The ideas and the first sketches go back to December 16. The first 50 rows share one time stamp, because the work before the first commit was split up afterwards. <a href="https://github.com/flyryan/aatf-2026-ai-year-in-review/blob/main/docs/history.md">How the early history was rebuilt</a></p>
+  </section>
+</main>
+</body>
+</html>
