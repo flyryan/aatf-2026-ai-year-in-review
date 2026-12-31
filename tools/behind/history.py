@@ -9,9 +9,11 @@ the ID, the minute, the columns that the change touched, as bits, and the first 
 import json, re, subprocess, sys
 from datetime import datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 MONTHS = 'january february march april may june july august september october november december'.split()
 COLUMNS = ['Opening', *(m[:3].title() for m in MONTHS), 'Astra', 'Claude', 'Ending', 'Sound', 'Player', 'Story', 'Tests']
+EASTERN = ZoneInfo('America/New_York')
 AT = {name: i for i, name in enumerate(COLUMNS)}
 FOLDERS = {**{m: m[:3].title() for m in MONTHS}, 'riemann': 'Nov', 'navier': 'Sep', 'previously': 'Opening', 'windmill': 'Mar',
            'astra': 'Astra', 'opus': 'Claude', 'ending': 'Ending', 'lamp': 'Ending'}
@@ -59,7 +61,9 @@ def main():
         for file in filter(None, files):
             for column in columns(file):
                 mask |= 1 << AT[column]
-        rows.append([sha[:10], when[:16], mask, subject])
+        rows.append([sha[:10], datetime.fromisoformat(when).astimezone(EASTERN).strftime('%Y-%m-%dT%H:%M'), mask, subject])
+    # Work done side by side came in by merges. The sheet runs by the clock.
+    rows.sort(key=lambda row: row[1])
     out = Path(__file__).resolve().parents[2] / 'behind/data/history.json'
     out.write_text(json.dumps({'columns': COLUMNS, 'rows': rows}, ensure_ascii=False, separators=(',', ':')) + '\n')
     empty = sum(not r[2] for r in rows)
