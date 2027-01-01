@@ -22,7 +22,7 @@ export const touches=(from:number,to:number)=>{
 // How high the ground is where the sole lands that comes down at `t`: the snow on the quay, the one
 // step of stone, and then the boards.
 export const level=(t:number)=>t>onto-.01?0:t>onto-step.every-.01?-.15:-.3
-const ankle=.075,ball=.055,heel=-.04,lead=.18,bone=.226,hips=.5
+const ankle=.075,ball=.055,tip=.105,heel=-.04,lead=.18,bone=.226,hips=.5
 // A foot whose next place is higher comes up sooner: seen from above and behind, the leg that stays
 // back would look far too long.
 const climbs=(last:number)=>level(step.from+(last+2)*step.every)>level(step.from+last*step.every)
@@ -67,7 +67,9 @@ export function figure(t:number){
     const last=2*Math.floor((u-l.side)/2)+l.side,a=u-last,low=level(step.from+last*step.every),next=level(step.from+(last+2)*step.every)
     const {stands}=stays(last),w=sat((a-stands)/(2-stands)),ground=mix(low,next,ease(0,.55,w))+(next-low)*.35*Math.sin(Math.PI*w),s=Math.sin(l.turn),k=Math.cos(l.turn)
     const x=(l.side?1:-1)*.074,[on,high]=l.ankle,point=(ahead:number,above:number)=>[x,ground+(high+ahead*s+above*k)*m,z+(on+ahead*k-above*s)*m] as const
-    return {side:l.side,down:l.down,turn:l.turn,ground,x,ankle:point(0,0),heel:point(-.045,-ankle),toe:point(.105,-ankle)}
+    // The foot bends at the ball: the toes stay flat on the ground until it has left it.
+    const under=point(ball,-ankle),[,by,bz]=under,long=(tip-ball)*m,dips=Math.max(s*long,Math.min(0,ground-by)),toe=[x,by+dips,bz+Math.sqrt(long*long-dips*dips)] as const
+    return {side:l.side,down:l.down,turn:l.turn,ground,x,ankle:point(0,0),heel:point(-.045,-ankle),ball:under,toe}
   })
   return {u,z,base,up,over:over*m,feet,legs}
 }
@@ -86,12 +88,12 @@ export function walker(c:C,im:CanvasImageSource,see:See,t:number,under:()=>void)
   // The leg that is further ahead is behind the other one.
   const hipY=base+up*m
   for(const f of [...feet].sort((a,b)=>b.ankle[2]-a.ankle[2])){
-    const s=f.side?1:-1,heel=see(...f.heel),toe=see(...f.toe),ankle=see(...f.ankle),K=see(1,0,f.ankle[2])[0]-see(0,0,f.ankle[2])[0],r=K*m/tall
+    const s=f.side?1:-1,heel=see(...f.heel),low=Math.max(see(...f.ball)[1],see(...f.toe)[1]),ankle=see(...f.ankle),K=see(1,0,f.ankle[2])[0]-see(0,0,f.ankle[2])[0],r=K*m/tall
     // The bent knee, half way between hip and ankle and as far ahead as the bones want it.
     const hx=f.x*.95+over*.8,dy=hipY-f.ankle[1],dz=f.ankle[2]-z,n=Math.hypot(dy,dz),bend=Math.sqrt(Math.max(0,(bone*m)**2-n*n/4))
     const knee=see(mix(hx,f.x,.5)+s*.008,(hipY+f.ankle[1])/2+bend*dz/n,z+dz/2+bend*dy/n),hip=see(hx,hipY,z)
-    // How much of the sole we see: the toe comes below the heel.
-    const open=toe[1]-heel[1],seen=open/(62*r)
+    // How much of the sole we see: the ball of the foot, or the toe in the air, comes below the heel.
+    const open=low-heel[1],seen=open/(62*r)
     c.save();c.translate(heel[0],heel[1]);c.scale(-s*r,r)
     // First the heel only leaves the ground, and then the sole turns to us.
     const turned=ease(.13,.34,seen)
