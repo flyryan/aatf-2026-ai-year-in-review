@@ -24,7 +24,7 @@ const reasons={
   'It goes with another that is let go: whoever holds it forgets it as a whole.':`
     february/drawer.ts Drawer.first Drawer.ink Drawer.stack Drawer.wood · january/coast.ts Coast.wash
     january/meadow.ts Meadow.tufts Meadow.atlas · july/frame.ts cutout.part · june/switchboard.ts red green
-    may/weather.ts Postcard.c Postcard.tower Postcard.roof Postcard.set accumulation.mask accumulation.surface · october/stacks.ts cuts · riemann/paperLight.ts paperLight.surface`,
+    may/weather.ts Postcard.c Postcard.tower Postcard.roof Postcard.set accumulation.mask accumulation.surface · october/stacks.ts cuts nights · riemann/paperLight.ts paperLight.surface`,
   'Its scene has a 3D canvas of its own, and is thrown away and built anew.':`
     september/optics.ts Optics.under · september/reservoir.ts Reflections.chain · september/canvas.ts CanvasOptics.frame CanvasOptics.amber CanvasOptics.gold
     september/canvas-atrium.ts CanvasAtrium.image · september/canvas-hall.ts Pool.wide Pool.fine Pool.texture CanvasHall.image CanvasHall.light

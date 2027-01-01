@@ -43,8 +43,9 @@ const board=(p:Place)=>(x:number,s:number,up=0)=>
   p(x,back-s*Math.sin(lean)+up*Math.cos(lean),s*Math.cos(lean)+up*Math.sin(lean))
 
 // A picture on a surface in perspective, cut into strips of equal depth. Each
-// is laid whole, without a clip, so it stays cheap in Safari.
-export function lay(c:C,im:CanvasImageSource&{width:number,height:number},at:Surface,rows=0,cols=1,from=0,most=90){
+// is laid whole, without a clip, so it stays cheap in Safari. Pieces with
+// nothing on them can be left out.
+export function lay(c:C,im:CanvasImageSource&{width:number,height:number},at:Surface,rows=0,cols=1,from=0,most=90,empty?:(u:number,v:number,U:number,V:number)=>boolean){
   const a=at(0,from),b=at(1,from),d=at(1,1),e=at(0,1)
   const across=Math.max(Math.hypot(b.x-a.x,b.y-a.y),Math.hypot(d.x-e.x,d.y-e.y))
   const depth=Math.abs(Math.log(Math.max(.2,a.depth)/Math.max(.2,e.depth)))
@@ -60,7 +61,7 @@ export function lay(c:C,im:CanvasImageSource&{width:number,height:number},at:Sur
     const x=col(i),y=row(j),sw=col(i+1)-x,sh=row(j+1)-y
     const u=x/w,U=(x+sw)/w,v=y/h,V=(y+sh)/h
     const m=at((u+U)/2,(v+V)/2),l=at(u,(v+V)/2),r=at(U,(v+V)/2),n=at((u+U)/2,v),s=at((u+U)/2,V)
-    if(m.depth<.3)continue
+    if(m.depth<.3||empty?.(u,v,U,V))continue
     const ux=r.x-l.x,uy=r.y-l.y,vx=s.x-n.x,vy=s.y-n.y
     // The pieces overlap by at least half a pixel on the screen.
     const px=Math.min(w-x-sw,Math.ceil(.6*sw/Math.max(1,Math.hypot(ux,uy)))),py=Math.min(h-y-sh,Math.ceil(.7*sh/Math.max(1,Math.hypot(vx,vy))))

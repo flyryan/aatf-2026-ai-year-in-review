@@ -1,4 +1,4 @@
-import {type C,ease,oval,paint,pulse,sheet,spot,tint,within} from '../overture/paint.ts'
+import {type C,ease,mix,oval,paint,pulse,sheet,spot,tint,within} from '../overture/paint.ts'
 import {alpha,edge,rand,source,sky} from '../september/stage.ts'
 import {enter,polygon} from './studio.ts'
 import {type Art} from './art.ts'
@@ -54,7 +54,7 @@ function shelves(pic:HTMLImageElement,variant:number,k=1){
   return c.canvas
 }
 
-function rail(k=1,dim=false){
+function rail(k=1){
   const c=sheet(216*k,138*k)
   c.scale(k,k)
   const metal=(x:number)=>tint(c,x-8,0,x+8,0,...brass)
@@ -67,7 +67,6 @@ function rail(k=1,dim=false){
     c.fillStyle=tint(c,0,y,0,y+h,...brass)
     c.fillRect(0,y,216,h)
   }
-  if(dim){c.globalCompositeOperation='source-atop';c.fillStyle=blue;c.fillRect(0,0,216,138)}
   return c.canvas
 }
 const blue='#081528'
@@ -80,13 +79,16 @@ function bind(pic:HTMLImageElement){
   }
   return entry
 }
-// The same brass and bindings for the moment the camera is right beside them.
-let close=new WeakMap<HTMLImageElement,{volumes:HTMLCanvasElement[],rail:HTMLCanvasElement,dim:HTMLCanvasElement[]}>()
+// The same brass and bindings twice as fine, and finer still for the moment the camera is right beside
+// them: three sets of books and, last, the rail.
+let close=new WeakMap<HTMLImageElement,Record<'small'|'middle'|'fine',HTMLCanvasElement[]>>()
 emptied(()=>{texture=new WeakMap();close=new WeakMap()},'october')
 export function prepareGallery(pic:HTMLImageElement){
   let entry=close.get(pic)
   if(!entry){
-    entry={volumes:[0,1,2].map(i=>shelves(pic,i,4)),rail:rail(5),dim:[rail(1,true),rail(5,true)]}
+    const own=bind(pic),all=(k:number,rails=k)=>[...[0,1,2].map(i=>shelves(pic,i,k)),rail(rails)]
+    entry={small:[...own.volumes,own.rail],middle:all(2),fine:all(4,5)}
+    for(const im of entry.middle)halves(im)
     close.set(pic,entry)
   }
   return entry
@@ -122,6 +124,22 @@ export function halves(im:HTMLCanvasElement){
   return pair
 }
 
+// The rail in the dark. As a second layer over the first, the night lay there twice wherever two
+// pieces overlap, and a dark scar ran across every rail.
+const nights=new WeakMap<HTMLCanvasElement,{c:C,dim:number}>()
+function night(im:HTMLCanvasElement,dim:number){
+  if(!dim)return im
+  let own=nights.get(im)
+  if(!own)nights.set(im,own={c:sheet(im.width,im.height),dim:0})
+  const {c}=own
+  if(own.dim!==dim){
+    own.dim=dim
+    c.globalCompositeOperation='copy';c.globalAlpha=1;c.drawImage(im,0,0)
+    c.globalCompositeOperation='source-atop';c.globalAlpha=dim;c.fillStyle=blue;c.fillRect(0,0,im.width,im.height)
+  }
+  return c.canvas
+}
+
 // Texture one panel. Its left and right sides are projected separately,
 // including the inner gallery, so the rail moves past the books in depth.
 export function panel(c:C,im:HTMLCanvasElement,a:Mark,b:Mark,d:Mark,e:Mark,
@@ -149,30 +167,70 @@ export function panel(c:C,im:HTMLCanvasElement,a:Mark,b:Mark,d:Mark,e:Mark,
   half(d,e,b,true)
 }
 
+// Where a panel between two posts of a ring lies, `u` across and `v` down. Ten metres ahead of us and
+// more it is flat and in two halves, as `panel` lays it. Within seven it stands in the room as the
+// builders made it, straight from post to post. In between each post has its own share of that, so
+// two panels always meet, and none of them jumps.
+export function hung(cam:Camera,t:number,i:number,r:number,top:number,bottom:number){
+  const shell=(i:number,y:number)=>cam.ring((i-.5)*step,r,y)
+  const A=shell(i,top),B=shell(i+1,top),D=shell(i+1,bottom),E=shell(i,bottom)
+  // Until `morning` all of them are flat, also near ones.
+  const share=(i:number)=>ease(morning,morning+2,t)*(1-ease(7,10,cam.r+r*Math.cos((i-.5)*step+cam.axis)))
+  const left=share(i),right=share(i+1),turned=left+right
+  const at=(second:number)=>{
+    const [o,p,q]=second?[D,E,B]:[A,B,E]
+    return (u:number,v:number):Mark=>{
+      const a=second?1-u:u,b=second?1-v:v
+      const x=o.x+(p.x-o.x)*a+(q.x-o.x)*b,y=o.y+(p.y-o.y)*a+(q.y-o.y)*b
+      if(!turned)return {x,y,depth:o.depth}
+      const height=top+(bottom-top)*v,l=shell(i,height),m=shell(i+1,height)
+      const k=u*m.depth/(l.depth+u*(m.depth-l.depth)||1),s=mix(left,right,u)
+      return {x:mix(x,l.x+(m.x-l.x)*k,s),y:mix(y,l.y+(m.y-l.y)*k,s),depth:l.depth+(m.depth-l.depth)*u}
+    }
+  }
+  return {A,B,D,E,turned,at}
+}
+
+// The light of the shock on the books of one panel.
+function shine(c:C,cam:Camera,a:number,y:number,k:number){
+  const p=cam.ring(a,radius-.11,y-1.7),s=cam.f/p.depth
+  if(k>.005&&p.depth>.6)alpha(c,k,()=>{
+    c.globalCompositeOperation='screen'
+    spot(c,p.x,p.y,s*1.8,s*2.14,'#ffdf87','#f7aa43ca','#fe6e0600')
+  })
+}
+
 // With people at work in the galleries: every storey from the far one to the
 // near one, each with its floor, its desks and then the rail in front.
 const steps=desks.map(d=>({d,n:Math.min(d.bay,bays-d.bay)})).sort((a,b)=>b.n-a.n)
 function galleries(c:C,cam:Camera,art:Art,t:number){
-  const far=bind(art.shelf),fine=prepareGallery(art.shelf)
+  const {small,middle,fine}=prepareGallery(art.shelf)
   const shell=(i:number,r:number,y:number)=>cam.ring((i-.5)*step,r,y)
-  const face=(i:number,r:number,top:number,bottom:number,small:HTMLCanvasElement,large:HTMLCanvasElement)=>{
-    const A=shell(i,r,top),B=shell(i+1,r,top),D=shell(i+1,r,bottom),E=shell(i,r,bottom)
-    if(outside(cam,A,B,D,E))return
+  const face=(i:number,r:number,top:number,bottom:number,n:number,dim=0)=>{
+    const {A,B,D,E,turned,at}=hung(cam,t,i,r,top,bottom)
+    if(outside(cam,A,B,D,E))return false
     const ends=[Math.min(A.depth,B.depth),Math.min(D.depth,E.depth)],wide=Math.max(Math.abs(B.x-A.x),Math.abs(D.x-E.x))
-    if(Math.min(...ends)>1.1&&wide<420){panel(c,small,A,B,D,E);return}
     // Leave out what stands behind the lens.
     const from=ends[0]>.42?0:(.42-ends[0])/(ends[1]-ends[0])
-    if(ends[1]<.42)return
-    lay(c,large,(u,v)=>{
-      const y=top+(bottom-top)*v,p=shell(i,r,y),q=shell(i+1,r,y)
-      // Straight between the two posts, as the builders made it.
-      const k=u*p.depth/(q.depth+u*(p.depth-q.depth)||1)
-      return {x:p.x+(q.x-p.x)*k,y:p.y+(q.y-p.y)*k,depth:p.depth+(q.depth-p.depth)*k}
-    },1,Math.abs(Math.log(A.depth>.3&&B.depth>.3?A.depth/B.depth:D.depth/E.depth))>.02?3:1,from,300)
+    if(ends[1]<.42)return false
+    const bent=Math.abs(Math.log(A.depth>.3&&B.depth>.3?A.depth/B.depth:D.depth/E.depth))>.02
+    // Each painting up to its own width, so nobody sees one take over from the other.
+    const whole=turned===2,im=(wide<216?small:wide<432||!whole?middle:fine)[n]
+    // A little past every edge, or a dark line stays open between two panels.
+    const past=turned?1:.38,px=past/Math.max(20,wide),py=past/Math.max(20,Math.hypot(E.x-A.x,E.y-A.y),Math.hypot(D.x-B.x,D.y-B.y))
+    // While it turns, no strip is more than about a dot wider than the one above, or the posts look
+    // notched. The corner that a half leaves bare is not laid: the first runs a little past the diagonal.
+    const cols=turned&&bent?3:1,rows=turned&&!whole?Math.ceil(wide*Math.abs(Math.log(ends[0]/ends[1]))/cols/1.1):1
+    for(const [second,part] of (whole?[im]:halves(im)).entries()){
+      const place=at(second),empty=(u:number,v:number,U:number,V:number)=>!whole&&(second?U+V<1:u+v>1.04)
+      lay(c,night(part,dim),(u,v)=>place(u+(2*u-1)*px,v+(2*v-1)*py),rows,cols,from,turned?300:1,empty)
+    }
+    return true
   }
   for(let i=0;i<bays;i++)for(let j=0;j<6;j++){
     const y=eaves-level*j
-    face(i,radius,y,y-level,far.volumes[(i*5+j)%3],fine.volumes[(i*5+j)%3])
+    // What the shock left on the books goes out while the desks come in.
+    if(face(i,radius,y,y-level,(i*5+j)%3)&&j<5)shine(c,cam,i*step,y,.187*(1-ease(morning,morning+.8,t)))
   }
   const inner=radius-1.17,floors=Array.from({length:6},(_,j)=>eaves-level*j-.05)
   const order=[...floors.keys()].sort((a,b)=>Math.abs(floors[b]-cam.altitude)-Math.abs(floors[a]-cam.altitude))
@@ -187,10 +245,7 @@ function galleries(c:C,cam:Camera,art:Art,t:number){
       if(dim)alpha(c,dim,()=>polygon(c,shape,blue))
     }
     for(const {d} of steps)if(d.story===j)desk(c,cam,d,t,art)
-    for(let i=0;i<bays;i++){
-      face(i,inner,y+1.03,y-.38,far.rail,fine.rail)
-      if(dim)alpha(c,dim,()=>face(i,inner,y+1.03,y-.38,...fine.dim as [HTMLCanvasElement,HTMLCanvasElement]))
-    }
+    for(let i=0;i<bays;i++)face(i,inner,y+1.03,y-.38,3,dim)
   }
   storey(0,0)
   roof(c,cam,t)
@@ -210,14 +265,7 @@ function walls(c:C,cam:Camera,art:Art,t:number){
       if(outside(cam,A,B,D,E))continue
       panel(c,volumes[(i*5+j)%3],A,B,D,E)
       const lit=t-30.81-.431*Math.abs(a+.231)-.095*(eaves-y)
-      const flash=.74*pulse(lit,.15,.23)+.187*ease(0,.46,lit)
-      if(flash>.005&&j<5){
-        const p=cam.ring(a,radius-.11,y-1.7),s=cam.f/p.depth
-        if(p.depth>.6)alpha(c,flash,()=>{
-          c.globalCompositeOperation='screen'
-          spot(c,p.x,p.y,s*1.8,s*2.14,'#ffdf87','#f7aa43ca','#fe6e0600')
-        })
-      }
+      if(j<5)shine(c,cam,a,y,.74*pulse(lit,.15,.23)+.187*ease(0,.46,lit))
     }
   }
 
