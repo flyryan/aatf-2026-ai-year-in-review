@@ -64,3 +64,16 @@ test('The far water is read at every dot, so no line lies over it',()=>{
   const branches=main.slice(main.indexOf('if(d.z>='),main.indexOf('float depth='))
   assert.doesNotMatch(branches,/texture2D\(|city\(/)
 })
+
+test("The bridge's shadow ends at the banks",()=>{
+  // Past the quay it drew a thin dark line over the far water beside the warehouses.
+  const line=text('src/september/riverside.ts').match(/float shade=(.*);/)[1]
+  const smoothstep=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)}
+  const shade=(x,z)=>Function('p','smoothstep','abs','return '+line)({x,z},smoothstep,Math.abs)
+  assert.equal(shade(0,0),1)
+  assert.equal(shade(-160,5),1)
+  assert.equal(shade(-185,0),0)
+  assert.equal(shade(185,0),0)
+  assert.equal(shade(0,40),0)
+  assert.equal(shade(-400,40),0)
+})

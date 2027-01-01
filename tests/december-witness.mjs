@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
 import {rig,crane,sight,props,landing} from '../src/december/witness.ts'
 import {focus} from '../src/december/stage.ts'
 
@@ -63,4 +64,10 @@ test('the microphone and nameplate leave before the first page turns',()=>{
     assert.ok(foot[0]<end[0]&&far[0]<w&&end[1]<h)
     assert.ok(low.see(mic[0],mic[1],400*s.k)[1]>0)
   }
+})
+test('the window light on the varnish stays until all of it has left the picture',()=>{
+  const code=readFileSync(new URL('../src/december/witness.ts',import.meta.url),'utf8')
+  const reach=code.match(/fillRect\(0,rim\[1\],w,(\d+)\*k\)/)?.[1]
+  assert.ok(Number(reach)>0)
+  assert.ok(code.includes('if(rim[1]>-'+reach+'*k){'),'the light is '+reach+'k high')
 })

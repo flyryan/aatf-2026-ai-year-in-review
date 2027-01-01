@@ -523,8 +523,8 @@ export function testify(s:Set,pose:Pose,leaf:(c:C)=>void){
   }
   sweep(c,w,h,eye,b.boards,r.far,0,1,0,3)
   whole(c)
-  if(rim[1]>-20){
-    // Far off, the varnish carries a little of the window light.
+  if(rim[1]>-190*k){
+    // Far off, the varnish carries a little of the window light, for as long as any of it is in the picture.
     c.fillStyle=tint(c,0,rim[1],0,rim[1]+190*k,'#ffd59a4d','#ffc98a1f','#ffc98a00')
     dissolve(c,1-e,()=>c.fillRect(0,rim[1],w,190*k))
     rect(c,-9,rim[1]-2.4*k,w+18,5.2*k,0,'#7a4527',1.6*k,'#2a1512')
