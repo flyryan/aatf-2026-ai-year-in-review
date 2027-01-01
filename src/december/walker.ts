@@ -22,12 +22,16 @@ export const touches=(from:number,to:number)=>{
 // How high the ground is where the sole lands that comes down at `t`: the snow on the quay, the one
 // step of stone, and then the boards.
 export const level=(t:number)=>t>onto-.01?0:t>onto-step.every-.01?-.15:-.3
-const stands=1.24,ankle=.075,ball=.055,heel=-.04,lead=.18,bone=.226,hips=.5
+const ankle=.075,ball=.055,heel=-.04,lead=.18,bone=.226,hips=.5
+// A foot whose next place is higher comes up sooner: seen from above and behind, the leg that stays
+// back would look far too long.
+const climbs=(last:number)=>level(step.from+(last+2)*step.every)>level(step.from+last*step.every)
+const stays=(last:number)=>climbs(last)?{lifts:.3,stands:1.02}:{lifts:.7,stands:1.24}
 // One foot, seen from its side: how far it is before the hips, how high, and which way it points.
 export function foot(side:0|1,t:number){
-  const u=(t-step.from)/step.every,last=2*Math.floor((u-side)/2)+side,a=u-last
+  const u=(t-step.from)/step.every,last=2*Math.floor((u-side)/2)+side,a=u-last,{lifts,stands}=stays(last)
   let on=(last-u)*step.long+lead,turn:number,up=0
-  if(a<stands)turn=a<.22?.36*(1-ease(0,.22,a)):-1.12*sat((a-.7)/(stands-.7))**1.6
+  if(a<stands)turn=a<.22?.36*(1-ease(0,.22,a)):-1.12*sat((a-lifts)/(stands-lifts))**1.6
   else{
     // The heel goes on up while the knee folds, and only then the foot comes through.
     const w=(a-stands)/(2-stands)
@@ -61,20 +65,11 @@ export function figure(t:number){
   const {u,up,over,legs}=pose(t),z=at(t),base=-.3*(1-ease(onto-.78,onto+.3,t)),m=size
   const feet=legs.map(l=>{
     const last=2*Math.floor((u-l.side)/2)+l.side,a=u-last,low=level(step.from+last*step.every),next=level(step.from+(last+2)*step.every)
-    const w=sat((a-stands)/(2-stands)),ground=mix(low,next,ease(.05,.7,w))+(next-low)*.35*Math.sin(Math.PI*w),s=Math.sin(l.turn),k=Math.cos(l.turn)
+    const {stands}=stays(last),w=sat((a-stands)/(2-stands)),ground=mix(low,next,ease(0,.55,w))+(next-low)*.35*Math.sin(Math.PI*w),s=Math.sin(l.turn),k=Math.cos(l.turn)
     const x=(l.side?1:-1)*.074,[on,high]=l.ankle,point=(ahead:number,above:number)=>[x,ground+(high+ahead*s+above*k)*m,z+(on+ahead*k-above*s)*m] as const
     return {side:l.side,down:l.down,turn:l.turn,ground,x,ankle:point(0,0),heel:point(-.045,-ankle),toe:point(.105,-ankle)}
   })
   return {u,z,base,up,over:over*m,feet,legs}
-}
-// What the soles leave in the snow, until the boards begin.
-export function prints(c:C,see:See,t:number){
-  for(const at0 of touches(onto-4*step.every-.01,onto-.01)){
-    if(t<at0+.1)continue
-    const s=Math.round((at0-step.from)/step.every)%2?1:-1,z=at(at0)+.19*size,y=level(at0),[x,Y]=see(s*.074,y,z),k=see(1,0,z)[0]-see(0,0,z)[0],[,far]=see(0,y,z+.14),[,near]=see(0,y,z-.14)
-    // The sole, and behind it the heel.
-    const e=near-far;oval(c,x,Y-e*.14,.05*k,e*.34,'#5f739a88');oval(c,x,Y+e*.34,.038*k,e*.17,'#5f739a88')
-  }
 }
 export function walker(c:C,im:CanvasImageSource,see:See,t:number,under:()=>void){
   const {u,z,base,up,over,feet}=figure(t),m=size,k=see(1,0,z)[0]-see(0,0,z)[0],q=k*m/tall,high=k*m
@@ -114,6 +109,8 @@ export function walker(c:C,im:CanvasImageSource,see:See,t:number,under:()=>void)
   // its own.
   const top=see(over,base+up*m,z),[bx,by,bw,bh]=parts.body,mid=125,hips=(size-.5*m)/m*tall,belt=392,roll=.014*Math.sin(Math.PI*(u-.08))
   c.save();c.translate(top[0],top[1]);c.rotate(roll);c.scale(q,q);c.translate(-mid,-hips)
+  // The rows lap over each other by more than one pixel of the picture, or light would come through.
+  const now=c.getTransform(),lap=1.6/Math.hypot(now.c,now.d)
   const rows=14,late=Math.sin(Math.PI*(u-.45))
   // The dark lining in the vent.
   c.fillStyle='#101a33';c.beginPath();c.moveTo(mid-4,belt-4);c.lineTo(mid+4,belt-4);c.lineTo(mid+6,500);c.lineTo(mid+24+late*9,bh-14);c.lineTo(mid-24+late*9,bh-14);c.lineTo(mid-6,500);c.fill()
@@ -123,10 +120,10 @@ export function walker(c:C,im:CanvasImageSource,see:See,t:number,under:()=>void)
       const a=i/rows,b=(i+1)/rows,y0=belt+(bh-belt)*a,y1=belt+(bh-belt)*b,v=((a+b)/2)**1.6
       // The half over the leg that is behind comes towards us and hangs lower.
       const Y=(y:number,e:number)=>y+e**1.6*(13*back-5),x=v*(8*late+s*(4+5*back)),wide=w*(1+v*.035*back)
-      c.drawImage(im,bx+X,by+y0,w,Math.min(y1-y0+1.5,bh-y0),s<0?mid+x-wide:mid+x,Y(y0,a),wide,Y(y1,b)-Y(y0,a)+1.5)
+      c.drawImage(im,bx+X,by+y0,w,Math.min(y1-y0+lap,bh-y0),s<0?mid+x-wide:mid+x,Y(y0,a),wide,Y(y1,b)-Y(y0,a)+Math.min(lap,bh-y1))
     }
   }
-  c.drawImage(im,bx,by,bw,belt+1,0,0,bw,belt+1)
+  c.drawImage(im,bx,by,bw,belt+lap,0,0,bw,belt+lap)
   c.restore()
   // Both arms. The one with the light hardly swings, and the light swings after it.
   const turn=(x:number,y:number):Dot=>[top[0]+q*((x-mid)*Math.cos(roll)-(y-hips)*Math.sin(roll)),top[1]+q*((x-mid)*Math.sin(roll)+(y-hips)*Math.cos(roll))]

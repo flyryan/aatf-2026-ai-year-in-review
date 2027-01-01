@@ -4,7 +4,7 @@ import {source} from '../overture/plates.ts'
 import {emptied,gone} from '../overture/kept.ts'
 import {letter,page,drop} from './letter.ts'
 import {place,see,nearer,reach,plank,planks,gates,hangs,lamp as hung,edge,start,end,forward,type Place,type See} from './bridge.ts'
-import {at as walkAt,walker,light,pool,prints} from './walker.ts'
+import {at as walkAt,walker,light,pool} from './walker.ts'
 
 // December 29 and 30: 18 million lines of Lean without a name, and the letter from 1967 that
 // they answer. A page of it blows against the glass of the cab. Its ink becomes two shores at
@@ -143,8 +143,10 @@ function posts(p:Place,on:number){
   const u=p.H*.0135,v=p.H*.0062,gate=(p.out+p.post/2)*p.meter*edge/gates[0]/p.w,L=p.cx/p.w-gate,R=p.cx/p.w+gate,shoreZ=reach(p,p.shore)
   const row=(i:number,[a,b,c,d]:readonly number[])=>p.w*(i<6?mix(a,b,i/5):mix(c,d,(i-6)/5))
   const front=p.up?[.055,L-.045,R+.045,.945]:[L-.155,L-.024,R+.024,Math.min(.962,R+.155)],back=p.up?[.055,L-.02,R+.02,.945]:[L-.115,L-.01,R+.01,R+.115]
+  // Their numbers are still on the picture when we have gone as far as we go.
+  const step=.03*Math.min(1,p.h/p.w*.75)
   return lamps.map((l,i)=>{
-    const x=row(i,front),X=row(i,back),fore=p.up&&i%2===1,foot=p.quay+p.H*(fore?.045:.012),z=reach(p,foot),k=(foot-p.eye)/(p.quay+p.H*.012-p.eye),to=nearer(p,on)
+    const x=row(i,front),X=row(i,back),fore=p.up&&i%2===1,foot=p.quay+p.H*(fore?step:.012),z=reach(p,foot),k=(foot-p.eye)/(p.quay+p.H*.012-p.eye),to=nearer(p,on)
     return {...l,z,fore,k:k*z/(z-on),near:to([x,foot],z) as Point,tip:to([x,foot-k*(p.H*.042+u*(l.n+2))],z) as Point,far:to([X,p.shore],shoreZ) as Point,top:to([X,p.shore-p.H*.012-v*(l.n+2)],shoreZ) as Point}
   })
 }
@@ -360,13 +362,20 @@ function lantern(c:C,p:Place,on:number,n:number,t:number){
   })
 }
 // One step of stone, with snow on it, from the quay up to the boards.
-export const stair={near:8.72,far:9.2,half:.95,up:-.15,low:-.3} as const
-function doorstep(c:C,p:Place,on:number){
-  const at=see(p,on),{near,far,half,up,low}=stair,a=at(-half,up,near),b=at(half,up,near),d=at(half,up,far),e=at(-half,up,far),f=at(half,low,near),g=at(-half,low,near),k=p.f/(near-on)
-  spot(c,p.cx,(a[1]+g[1])/2,half*1.35*k,(g[1]-e[1])*.9,'#0b142aa0','#0b142a50','#0b142a00')
-  pen(c,[a,b,f,g],'#2b3447',Math.max(.8,k*.014),'#0a1020')
-  pen(c,[a,b,d,e],tint(c,0,e[1],0,a[1],'#8fa6c8','#b4c6e0'),Math.max(.8,k*.014),'#0a1020')
-  c.lineCap='butt';line(c,[a[0],a[1]+k*.02],[b[0],b[1]+k*.02],k*.05,'#c3d3ea')
+export const stair={near:8.72,far:9.2,up:-.15,low:-.3} as const
+// One of the stones of the painted quay, with its snow, along its own outline. As it is painted it
+// has the size and the slant that the step has, a little nearer to us.
+const stone={x:845,y:1066.5,edge:[[735.6,1091],[733.8,1077],[737.5,1064],[755,1047.5],[768,1038.5],[790,1036.2],[817.5,1035.2],[849,1037],[880,1041],[917,1042],[962,1039.4],[972,1045],[967,1065],[969,1091.5],[930,1090],[911,1094.5],[880,1090.5],[849,1089.2],[830,1088],[800,1091.2],[759,1095]]} as const
+function doorstep(c:C,p:Place,on:number,im:CanvasImageSource&{width:number,height:number}){
+  const [x,y]=see(p,on)(0,stair.up,stair.near),[,foot]=see(p,on)(0,stair.low,stair.near),k=p.W/2240*stair.near/(stair.near-on),n=im.width/2240
+  const shape=()=>{c.beginPath();stone.edge.forEach(([X,Y],i)=>i?c.lineTo(X,Y):c.moveTo(X,Y));c.closePath()}
+  // It is sunk into the snow, and keeps the light of the night off it.
+  spot(c,x,foot,150*k,11*k,'#16264ab0','#16264a58','#16264a00')
+  c.save();c.translate(x,y);c.scale(k,k);c.translate(-stone.x,-stone.y)
+  c.save();shape();c.clip();c.drawImage(im,725*n,1030*n,255*n,70*n,725,1030,255,70)
+  // The boards keep the snow under their edge in the dark.
+  c.fillStyle=tint(c,0,1035,0,1062,'#0b1838d8','#1a2c5600');c.fillRect(725,1030,255,34);c.restore()
+  c.restore()
 }
 // Somebody goes out on it with a light of their own (walker.ts), along the middle of the boards.
 function checker(c:C,s:Set,p:Place,on:number,t:number){
@@ -455,8 +464,7 @@ function night(c:C,s:Set,t:number,p:Place){
       text(c,String(l.n).replace('-','−'),l.near[0],y,size,b>.5?'#ffe3a6':'#8b9cc4','700 Jet','center')
     })
   }
-  if(t>cues.code[0]-.5)dissolve(c,ease(lands(0)-.3,lands(0),t),()=>doorstep(c,p,gone))
-  if(walks)prints(c,see0,t)
+  if(t>cues.code[0]-.5)dissolve(c,ease(lands(0)-.3,lands(0),t),()=>doorstep(c,p,gone,source(a.strait)))
   // Before the quay's edge the person is nearer to us than all of it.
   if(walks>0&&walks<edge)person()
   c.restore()
@@ -474,11 +482,11 @@ export function strait(s:Set){
   // The night runs out of the ink like water, from the far shore to the edges.
   const spreads=ease(from+.45,to+.1,t)
   const X=(x:number)=>q.fx+(x-q.fx)*q.z,Y=(y:number)=>q.fy+(y-q.fy)*q.z,W=q.A*q.z,H=W*9/16,L=X(q.ax),T=Y(q.ay)
-  // It never reaches an edge of the painting that is still in the picture.
-  const room=(gap:number,past:number)=>gap+40*Math.max(0,past)
-  const R=Math.min(Math.hypot(w,h)*3.6*spreads**2.4+1,room(W/2,-L),room(W/2,L+W-w),room(H*.503/.8,-T),room(H*.497/.8,T+H-h))
+  const R=Math.hypot(w,h)*3.6*spreads**2.4+1
+  // It thins out towards the edges of the painting, as long as they are still in the picture.
+  const thin=H*.25*(1-ease(from+.85,to,t)),over=Math.min(-L,L+W-w,-T,T+H-h)
   // A third of the way out it is all night. When the corners are, nothing else has to be drawn.
-  const mx=L+W/2,my=T+H*.503,all=[0,w].every(x=>[0,h].every(y=>Math.hypot(x-mx,(y-my)/.8)<R/3))
+  const mx=L+W/2,my=T+H*.503,all=over>=thin&&[0,w].every(x=>[0,h].every(y=>Math.hypot(x-mx,(y-my)/.8)<R/3))
   const paint=(g:CanvasRenderingContext2D)=>{if(t<to)g.drawImage(source(a.strait),L,T,W,H);else night(g,s,t,p)}
   if(all)paint(c)
   else{
@@ -491,6 +499,11 @@ export function strait(s:Set){
     g.translate(mx,my);g.scale(R,R*.8)
     const soft=g.createRadialGradient(0,0,0,0,0,1);[1,1,.7,0].forEach((k,i)=>soft.addColorStop(i/3,`rgba(0,0,0,${k})`))
     g.fillStyle=soft;g.fillRect(-mx/R,-my/R/.8,w/R,h/R/.8);g.setTransform(1,0,0,1,0,0)
+    if(over<thin)for(const [x,y,X,Y] of [[L,0,L+W,0],[0,T,0,T+H]]){
+      const sides=g.createLinearGradient(x,y,X,Y),d=Math.min(.5,thin/(X-x||Y-y))
+      for(const u of [0,.25,.5,.75,1]){const ink=`rgba(0,0,0,${u*u*(3-2*u)})`;sides.addColorStop(d*u,ink);sides.addColorStop(1-d*u,ink)}
+      g.fillStyle=sides;g.fillRect(0,0,w,h)
+    }
     g.globalCompositeOperation='source-over'
     c.drawImage(g.canvas,0,0)
   }
