@@ -17,11 +17,17 @@ export const forward=.5
 // Half of a lantern's width, and how far its middle hangs below the beam.
 export const lamp={half:.19,drop:.42,up:.27,down:.25} as const
 
+// Half of how deep the beams are: the thin one in meters, the upper one in parts of a post.
+export const thick={low:.06,high:.625} as const
+
 export type Spot=readonly [number,number]
 // Where the painting lies on the picture, and the camera that fits it.
 export function place(w:number,h:number){
   const up=portrait(w,h),cx=w*(up?.5:Math.max(.6,.7-.16*Math.max(0,w/h-16/9)))
-  const W=Math.max(2*Math.max(cx,w-cx)*1.06,1.15*h*16/9),H=W*9/16,y=Math.min(0,h*.9-.828*H)
+  // It covers the picture, but on a very wide one only up to a size: larger, its horizon would climb so
+  // high that we looked down on the beams, and they would lie over the lanterns. There the water and
+  // the hills go on at its sides (strait.ts).
+  const W=Math.min(Math.max(2*Math.max(cx,w-cx)*1.06,1.15*h*16/9),3.06*h),H=W*9/16,y=Math.min(0,h*.9-.828*H)
   const shore=y+.503*H,quay=h*.905,eye=quay+(shore-quay)/(1-1/end),m=Math.min(w,1.6*h)
   const size=up?{half:1.14,out:1.36,post:.24,hang:.94}:{half:1.45,out:1.68,post:.26,hang:.95}
   // How large a meter is at the quay's edge, and how high above the boards we stand.
@@ -41,10 +47,14 @@ export const reach=({f,above,eye,shore}:Place,y:number)=>f*above/(Math.max(y,sho
 
 // Everything that could stand before a lantern, as boxes on the picture: for the tests.
 export function boxes(p:Place,on=0){
-  const at=see(p,on),box=(kind:string,i:number,z:number,x0:number,x1:number,y0:number,y1:number)=>{const [l,b]=at(x0,y0,z),[r,t]=at(x1,y1,z);return {kind,i,z,l,r,t,b}}
+  // `deep` is half of how far it reaches to the front and to the back.
+  const at=see(p,on),box=(kind:string,i:number,z:number,x0:number,x1:number,y0:number,y1:number,deep=0)=>{
+    const all=[z-deep,z+deep].flatMap(z=>[at(x0,y0,z),at(x1,y1,z)]),x=all.map(v=>v[0]),y=all.map(v=>v[1])
+    return {kind,i,z,l:Math.min(...x),r:Math.max(...x),t:Math.min(...y),b:Math.max(...y)}
+  }
   return gates.flatMap((z,i)=>[
-    ...[-1,1].map(s=>box('post',i,z,s*p.out-p.post/2,s*p.out+p.post/2,0,p.high)),
-    box('beam',i,z,-p.out,p.out,p.high,p.high+p.post),box('beam',i,z,-p.out,p.out,p.low,p.low+.13),
+    ...[-1,1].map(s=>box('post',i,z,s*p.out-p.post/2,s*p.out+p.post/2,0,p.high,p.post/2)),
+    box('beam',i,z,-p.out,p.out,p.high,p.high+p.post,thick.high*p.post),box('beam',i,z,-p.out,p.out,p.low,p.low+.13,thick.low),
     ...[-1,1].map(s=>box('lantern',i,z,s*p.hang-lamp.half,s*p.hang+lamp.half,p.low-lamp.drop-lamp.down,p.low-lamp.drop+lamp.up))
   ])
 }

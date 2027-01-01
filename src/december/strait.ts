@@ -3,7 +3,7 @@ import {glow} from '../overture/paint.ts'
 import {source} from '../overture/plates.ts'
 import {emptied,gone} from '../overture/kept.ts'
 import {letter,page,drop} from './letter.ts'
-import {place,see,nearer,reach,plank,planks,gates,hangs,lamp as hung,edge,start,end,forward,type Place,type See} from './bridge.ts'
+import {place,see,nearer,reach,plank,planks,gates,hangs,thick,lamp as hung,edge,start,end,forward,type Place,type See} from './bridge.ts'
 import {at as walkAt,walker,light,pool} from './walker.ts'
 
 // December 29 and 30: 18 million lines of Lean without a name, and the letter from 1967 that
@@ -113,7 +113,7 @@ function desk(c:C,s:Set,t:number){
 function sinking(s:Set,t:number,p:Place){
   const {w,h}=s,d=table(w,h),[x,y]=d.mid,A=d.wide*sketch.wide,ax=x-A/2,ay=y+d.wide*sketch.y-A*9/32
   const k=p.W/A,u=sat((t-cues.sinks[0])/(cues.sinks[1]-cues.sinks[0])),z=k**(u*u*u*(u*(6*u-15)+10))
-  return {A,ax,ay,z,fx:(p.x-k*ax)/(1-k),fy:(p.y-k*ay)/(1-k)}
+  return {A,ax,ay,z,k,fx:(p.x-k*ax)/(1-k),fy:(p.y-k*ay)/(1-k)}
 }
 
 // ------------------------------------------------------------------ the strait
@@ -274,12 +274,21 @@ function gate(c:C,p:Place,on:number,i:number,t:number,carried?:readonly [z:numbe
   const up=risen(i,t);if(up<=0)return
   const at=see(p,on),z=gates[i],k=p.f/(z-on),P=p.post/2,high=p.high*up,look=paints[i],ink=Math.max(.8,k*.022)
   const burn=[0,1].map(n=>Math.min(1,burns(2*(3-i)+n,t))),lampY=p.low-hung.drop
+  // We stand lower than the beams and see them from below: their back edge lies lower on the picture.
+  // The lanterns under them light that side most.
+  const below=(o:number,y:number,deep:number,r:number)=>{
+    const side=[at(-o,y,z-deep),at(o,y,z-deep),at(o,y,z+deep),at(-o,y,z+deep)];if(side[2][1]<=side[1][1])return
+    pen(c,side,look.under,ink*.5,look.line)
+    burn.forEach((v,n)=>warm(c,side,at((n?1:-1)*p.hang,y,z),r*k,v))
+  }
+  // The upper one lies on the posts, so they stand before its lower side.
+  if(up>.985)below(p.out+P*1.7,p.high,thick.high*p.post,1.3)
   // The thin beam for the lanterns is behind the front of the posts.
   if(p.low<high){
-    const [a,y]=at(-p.out,p.low,z-.06),[b]=at(p.out,p.low,z-.06),[,Y]=at(0,p.low,z+.06),tall=.13*k
-    if(y>Y)pen(c,[[a,y],[b,y],[b,Y],[a,Y]],look.under)
+    const [a,y]=at(-p.out,p.low,z-thick.low),[b]=at(p.out,p.low,z-thick.low),tall=.13*k
+    below(p.out,p.low,thick.low,.8)
     rect(c,a,y-tall,b-a,tall,tall*.12,tint(c,0,y-tall,0,y,...look.beam),ink*.8,look.line)
-    burn.forEach((v,n)=>{const [x,Y]=at((n?1:-1)*p.hang,p.low-.1,z-.06);warm(c,[[a,y],[b,y],[b,y-tall],[a,y-tall]],[x,Y],.8*k,v)})
+    burn.forEach((v,n)=>{const [x,Y]=at((n?1:-1)*p.hang,p.low-.1,z-thick.low);warm(c,[[a,y],[b,y],[b,y-tall],[a,y-tall]],[x,Y],.8*k,v)})
   }
   for(const s of [-1,1]){
     const inner=s*(p.out-P),[a,y]=at(s*p.out-P,0,z-P),[b,top]=at(s*p.out+P,high,z-P),f=at(inner,0,z-P),F=at(inner,high,z-P),g=at(inner,0,z+P),G=at(inner,high,z+P)
@@ -293,8 +302,7 @@ function gate(c:C,p:Place,on:number,i:number,t:number,carried?:readonly [z:numbe
     if(carried){const [Z,h]=carried,much=Math.exp(-(((Z-z)/1.25)**2)),q=at(inner,h,z);warm(c,side,q,1.5*k,much*.95);if(Z<z)warm(c,[[a,y],[b,y],[b,top],[a,top]],q,1.25*k,much*.6)}
   }
   if(up>.985){
-    const o=p.out+P*1.7,[a,y]=at(-o,p.high,z-P*1.25),[b]=at(o,p.high,z-P*1.25),[,Y]=at(0,p.high,z+P*1.25),tall=p.post*.95*k
-    if(y>Y)pen(c,[[a,y],[b,y],[at(o,p.high,z+P*1.25)[0],Y],[at(-o,p.high,z+P*1.25)[0],Y]],look.under,ink*.7,look.line)
+    const o=p.out+P*1.7,near=z-thick.high*p.post,[a,y]=at(-o,p.high,near),[b]=at(o,p.high,near),tall=p.post*.95*k
     rect(c,a,y-tall,b-a,tall,tall*.1,tint(c,0,y-tall,0,y,...look.beam),ink,look.line)
     burn.forEach((v,n)=>{const [x,Y]=at((n?1:-1)*p.hang,p.high,z);warm(c,[[a,y],[b,y],[b,y-tall],[a,y-tall]],[x,Y+.3*k],1.1*k,v*.5)})
     // Snow lies on it.
@@ -385,19 +393,30 @@ function checker(c:C,s:Set,p:Place,on:number,t:number){
 
 // The painting, after we have gone `on` meters. Water and quay lie flat before us, so what is near
 // grows faster than the town: row by row, as far away as the camera says.
-function backdrop(c:C,im:CanvasImageSource&{width:number,height:number},p:Place,on:number){
-  if(on<1e-5){c.drawImage(im,p.x,p.y,p.W,p.H);return}
+type Painting=CanvasImageSource&{width:number,height:number}
+// A strip of it, from `a` on `high` rows, goes to this place. Where it ends before the picture does,
+// its mirror image goes on.
+function lay(c:C,im:Painting,w:number,a:number,high:number,x:number,y:number,W:number,H:number){
+  for(const [gap,edge,from] of [[x,x,0],[w-x-W,x+W,1]])if(gap>0){
+    const n=Math.min(im.width,Math.ceil((gap+2)/W*im.width)),wide=n/im.width*W
+    // It reaches a little under the strip, so that no seam is left.
+    c.save();c.translate(edge+(from?-1:1),0);c.scale(-1,1);c.drawImage(im,from?im.width-n:0,a,n,high,from?-wide:0,y,wide,H);c.restore()
+  }
+  c.drawImage(im,0,a,im.width,high,x,y,W,H)
+}
+function backdrop(c:C,im:Painting,p:Place,on:number){
+  if(on<1e-5){lay(c,im,p.w,0,im.height,p.x,p.y,p.W,p.H);return}
   const k=im.height/p.H,last=p.y+p.H,step=Math.max(6,p.h*.0115),move=nearer(p,on)
   const part=(a:number,b:number,z:number)=>{
     const [x0,y0]=move([p.x,a],z),[x1,y1]=move([p.x+p.W,b],z)
-    c.drawImage(im,0,(a-p.y)*k,im.width,(b-a)*k,x0,y0,x1-x0,y1-y0)
+    lay(c,im,p.w,(a-p.y)*k,(b-a)*k,x0,y0,x1-x0,y1-y0)
   }
   part(p.y,p.shore+1,reach(p,p.shore))
   for(let y=p.shore;y<last;y+=step){
     // Its lower edge lies where the next one begins.
     const b=Math.min(last,y+step),z0=reach(p,y),z1=reach(p,b),y0=move([0,y],z0)[1],y1=move([0,b],z1)[1],[x0]=move([p.x,0],(z0+z1)/2),[x1]=move([p.x+p.W,0],(z0+z1)/2)
     const more=Math.min(1.5,y-p.y)
-    c.drawImage(im,0,(y-more-p.y)*k,im.width,(b-y+more)*k,x0,y0-more,x1-x0,y1-y0+more)
+    lay(c,im,p.w,(y-more-p.y)*k,(b-y+more)*k,x0,y0-more,x1-x0,y1-y0+more)
     if(y0>p.h)break
   }
 }
@@ -484,10 +503,12 @@ export function strait(s:Set){
   const X=(x:number)=>q.fx+(x-q.fx)*q.z,Y=(y:number)=>q.fy+(y-q.fy)*q.z,W=q.A*q.z,H=W*9/16,L=X(q.ax),T=Y(q.ay)
   const R=Math.hypot(w,h)*3.6*spreads**2.4+1
   // It thins out towards the edges of the painting, as long as they are still in the picture.
-  const thin=H*.25*(1-ease(from+.85,to,t)),over=Math.min(-L,L+W-w,-T,T+H-h)
+  // On a very wide one the night flows on past them, to the edges of the picture.
+  const flows=ease(from+.7,to-.1,t),E=L-Math.max(0,p.x+2)*q.z/q.k*flows,F=L+W+Math.max(0,w-p.x-p.W+2)*q.z/q.k*flows
+  const thin=H*.25*(1-ease(from+.85,to,t)),over=Math.min(-E,F-w,-T,T+H-h)
   // A third of the way out it is all night. When the corners are, nothing else has to be drawn.
   const mx=L+W/2,my=T+H*.503,all=over>=thin&&[0,w].every(x=>[0,h].every(y=>Math.hypot(x-mx,(y-my)/.8)<R/3))
-  const paint=(g:CanvasRenderingContext2D)=>{if(t<to)g.drawImage(source(a.strait),L,T,W,H);else night(g,s,t,p)}
+  const paint=(g:CanvasRenderingContext2D)=>{if(t<to)lay(g,source(a.strait),w,0,source(a.strait).height,L,T,W,H);else night(g,s,t,p)}
   if(all)paint(c)
   else{
     c.save();c.translate(q.fx,q.fy);c.scale(q.z,q.z);c.translate(-q.fx,-q.fy)
@@ -499,7 +520,7 @@ export function strait(s:Set){
     g.translate(mx,my);g.scale(R,R*.8)
     const soft=g.createRadialGradient(0,0,0,0,0,1);[1,1,.7,0].forEach((k,i)=>soft.addColorStop(i/3,`rgba(0,0,0,${k})`))
     g.fillStyle=soft;g.fillRect(-mx/R,-my/R/.8,w/R,h/R/.8);g.setTransform(1,0,0,1,0,0)
-    if(over<thin)for(const [x,y,X,Y] of [[L,0,L+W,0],[0,T,0,T+H]]){
+    if(over<thin)for(const [x,y,X,Y] of [[E,0,F,0],[0,T,0,T+H]]){
       const sides=g.createLinearGradient(x,y,X,Y),d=Math.min(.5,thin/(X-x||Y-y))
       for(const u of [0,.25,.5,.75,1]){const ink=`rgba(0,0,0,${u*u*(3-2*u)})`;sides.addColorStop(d*u,ink);sides.addColorStop(1-d*u,ink)}
       g.fillStyle=sides;g.fillRect(0,0,w,h)
