@@ -171,10 +171,13 @@ void main(){
   float filterWidth=abs(dFdy(p.z));
   // Where the painting shows water, up to the foot of each quay and hull.
   vec2 place=vec2(column(at.x),(at.y*${f(layout.height)}-${f(layout.top)})/${f(layout.rows)});
-  float wet=1.;
+  // Both pictures are read at every dot, needed or not: a graphics card works in blocks of four
+  // and would otherwise guess how finely to read along the edge, as a thin bright line.
+  float wet=1.,known=texture2D(tide,place).r;
+  vec3 town=city(at,0.);
   if(d.z>=-.006||at.y<${row(layout.top+1)})wet=0.;
-  else if(at.y<${row(meets)})wet=texture2D(tide,place).r;
-  vec3 horizon=wet<1.?evening(city(at,0.),at,d):vec3(0.);
+  else if(at.y<${row(meets)})wet=known;
+  vec3 horizon=wet<1.?evening(town,at,d):vec3(0.);
   if(wet<=0.){gl_FragColor=vec4(horizon,1.);return;}
   float depth=1.-smoothstep(9.,335.,z);
   float t=elapsed;

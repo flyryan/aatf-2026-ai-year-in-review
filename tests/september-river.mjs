@@ -54,3 +54,13 @@ test('Both rivers draw from it, and it is fetched with the painting',()=>{
   assert.match(text('src/september/reel.ts'),/a\.river,a\.tide/)
   assert.ok(JSON.stringify(JSON.parse(text('art/september/layers.json'))).includes('"river","tide"'))
 })
+
+test('The far water is read at every dot, so no line lies over it',()=>{
+  // A picture read in only some dots of a block of four comes out too fine or too coarse along the edge.
+  const main=text('src/september/riverside.ts').split('void main(){').find(s=>s.includes('float wet=1.'))
+  const before=main.slice(0,main.indexOf('if(d.z>='))
+  assert.match(before,/known=texture2D\(tide,place\)/)
+  assert.match(before,/vec3 town=city\(at,0\.\);/)
+  const branches=main.slice(main.indexOf('if(d.z>='),main.indexOf('float depth='))
+  assert.doesNotMatch(branches,/texture2D\(|city\(/)
+})
