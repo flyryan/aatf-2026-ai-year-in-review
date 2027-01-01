@@ -216,7 +216,8 @@ void main(){
   vec2 stroke=vec2(.555+.375*d.x+distort.x,.716+.271*smoothstep(.006,.56,-d.y)+.54*distort.y);
   vec3 paint=texture2D(shore,stroke).rgb;
   float amber=1.-smoothstep(.012,.103+max(0.,h-.25)*.19,abs(d.x/max(.05,-d.z)+.036*(c-.5)-(160.-cameraPosition.x)/(1075.+cameraPosition.z)));
-  float shade=1.-smoothstep(9.1,17.,abs(p.z));
+  // The bridge's shadow lies on the river and ends at its banks.
+  float shade=(1.-smoothstep(9.1,17.,abs(p.z)))*(1.-smoothstep(168.,180.,abs(p.x)));
   float tilt=smoothstep(.08,.68,-d.y);
   vec3 water=mix(mix(vec3(.243,.341,.373),vec3(.145,.26,.317),tilt),vec3(.6,.43,.32),.6*away);
   vec3 river=mix(mix(water,paint,.51),image,.691+.15*away-.374*tilt);
