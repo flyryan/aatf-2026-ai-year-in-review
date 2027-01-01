@@ -27,9 +27,10 @@ await save('strait',sharp(from+'strait.png').resize(2240))
   }
   await save('strait-ink',sharp(out,{raw:{width:info.width,height:info.height,channels:4}}),84)
 }
-// The one who checks, in five parts that src/december/walker.ts puts together and makes walk:
-// the coat with the head, the left arm, the upper and the lower half of a leg, a boot. Cut from
-// the green, all at one scale, side by side. `walker` is the whole figure the parts were painted after.
+// The one who checks, in six parts that src/december/walker.ts puts together and makes walk, all
+// seen from behind: the coat with the head, both arms, a leg, a boot that stands and one whose sole
+// is turned to us. Cut from the green, side by side. `walker` is the whole figure the parts were
+// painted after, and the one in the motion study.
 {
   async function cut(file){
     const {data,info}=await sharp(from+file).ensureAlpha().raw().toBuffer({resolveWithObject:true}),{width:w,height:h}=info,parts=[]
@@ -52,31 +53,21 @@ await save('strait',sharp(from+'strait.png').resize(2240))
     }
     return {data,w,h,parts}
   }
-  const body=await cut('walker-body.png'),rest=await cut('walker-parts.png')
+  const whole=await cut('walker.png'),body=await cut('walker-body.png'),rest=await cut('walker-parts.png')
   // Under the cap nobody is anybody: what shows of the head lies in shadow.
   const [box]=body.parts
-  for(let y=0;y<box.height*.185;y++)for(let x=0;x<box.width;x++){
+  for(let y=Math.round(box.height*.06);y<box.height*.17;y++)for(let x=0;x<box.width;x++){
     const i=4*((y+box.top)*body.w+x+box.left),[r,g,b]=body.data.subarray(i,i+3),most=Math.max(r,g,b)
-    const skin=r-b>24&&most>70&&y>box.height*.09&&x<box.width*.37,hair=most>104&&r-b<=24&&y>box.height*.08
-    if(skin||hair){const k=(58+(most-58)*.18)/most;body.data[i]=r*k;body.data[i+1]=g*k;body.data[i+2]=Math.min(255,b*k*1.12)}
+    if(r-b>10&&most>46||most>112){const k=(44+(most-44)*.16)/most;body.data[i]=r*k*.9;body.data[i+1]=g*k;body.data[i+2]=Math.min(255,b*k*1.25)}
   }
-  // The person is 900 dots tall.
-  const all=[[body,box,900/4463],...rest.parts.map((p,i)=>[rest,p,900/3298*(i===3?.78:1)])],pieces=[],at={};let x=2,high=0
-  for(const [i,[src,p,k]] of all.entries()){
-    const width=Math.round(p.width*k),height=Math.round(p.height*k)
-    const dots=await sharp(await sharp(src.data,{raw:{width:src.w,height:src.h,channels:4}}).extract(p).png().toBuffer()).resize({width,height,fit:'fill'}).raw().toBuffer()
-    // The shin starts softly, so that no line runs across the knee, and the line of the empty
-    // armhole goes under cloth from beside it.
-    if(i===3)for(let y=0;y<46;y++)for(let X=0;X<width;X++)dots[4*(y*width+X)+3]*=Math.max(0,Math.min(1,(y-16)/28))
-    if(i===0){
-      const was=Buffer.from(dots)
-      for(let y=222;y<322;y++)for(let X=20;X<82;X++){
-        const k=Math.max(0,Math.min(1,Math.min((X-20)/8,(82-X)/10,(y-222)/16,(322-y)/14))),a=4*(y*width+X),b=4*(y*width+X+62)
-        if(was[a+3]>250&&was[b+3]>250)for(let n=0;n<3;n++)dots[a+n]=was[a+n]*(1-k)+was[b+n]*k
-      }
-    }
-    pieces.push({input:await sharp(dots,{raw:{width,height,channels:4}}).png().toBuffer(),left:x,top:2})
-    at[['body','arm','thigh','shin','boot'][i]]=[x,2,width,height];x+=width+4;high=Math.max(high,height)
+  // The person is 900 dots tall. The sheet with the limbs was painted larger than the figure.
+  const tall=900/whole.parts[0].height,names=['body','left','right','leg','stands','sole'],scales=[1,.685,.685,.685,.655,.655]
+  const all=[[body,box],...rest.parts.map(p=>[rest,p])],pieces=[],at={};let x=2,high=0
+  if(all.length!==6)throw Error('Six parts, not '+all.length)
+  for(const [i,[src,p]] of all.entries()){
+    const width=Math.round(p.width*tall*scales[i]),height=Math.round(p.height*tall*scales[i])
+    const dots=await sharp(await sharp(src.data,{raw:{width:src.w,height:src.h,channels:4}}).extract(p).png().toBuffer()).resize({width,height,fit:'fill'}).png().toBuffer()
+    pieces.push({input:dots,left:x,top:2});at[names[i]]=[x,2,width,height];x+=width+4;high=Math.max(high,height)
   }
   console.log('walker.ts:',JSON.stringify(at))
   await save('strait-checker',sharp({create:{width:x,height:high+4,channels:4,background:'#0000'}}).composite(pieces))

@@ -3,7 +3,8 @@ import {glow} from '../overture/paint.ts'
 import {source} from '../overture/plates.ts'
 import {emptied,gone} from '../overture/kept.ts'
 import {letter,page,drop} from './letter.ts'
-import {at as walkAt,deeper,walker,light,pool,type Ground} from './walker.ts'
+import {place,see,nearer,reach,plank,planks,gates,hangs,lamp as hung,edge,start,end,forward,type Place,type See} from './bridge.ts'
+import {at as walkAt,walker,light,pool,prints} from './walker.ts'
 
 // December 29 and 30: 18 million lines of Lean without a name, and the letter from 1967 that
 // they answer. A page of it blows against the glass of the cab. Its ink becomes two shores at
@@ -29,7 +30,7 @@ export const checks={all:8,passed:6} as const
 
 const gold='#ffd27a',sea='#8ff0e4'
 let code:C|undefined,wash:C|undefined
-export const past=()=>{gone(code,wash);code=wash=undefined;drop()}
+export const past=()=>{gone(code,wash,laid?.g);code=wash=laid=undefined;drop()}
 emptied(past,'december')
 function layer(w:number,h:number){
   const g=wash??=sheet(w,h)
@@ -108,20 +109,6 @@ function desk(c:C,s:Set,t:number){
     sheetAt(c,n,[x+far*wide*(.5+.5*rand(i)),y+far*h*.75,wide*(1+.34*far),angle+far*(rand(i*3)-.2)],far,1,n===2?a:undefined)
   })
 }
-// Where the strait lies on the picture, and what stands in it.
-export function place(w:number,h:number){
-  const up=portrait(w,h),cx=w*(up?.5:.68),W=Math.max(2*Math.max(cx,w-cx)*1.06,1.15*h*16/9),H=W*9/16
-  const y=Math.min(0,h*.9-.828*H),shore=y+.503*H,quay=h*.905,m=Math.min(w,1.6*h),end=6.5
-  const eye=quay+(shore-quay)/(1-1/end)
-  // The bridge starts at our right and leads to the middle of the town, so that we see it from the side.
-  const near=w*(up?.7275:.8335),far=w*(up?.4475:.5825),off=(near-far)/(1-1/end)
-  return {up,cx,x:cx-W/2,y,W,H,shore,quay,eye,end,vx:near-off,off,half:up?.12*w:Math.min(.074*w,.12*h),high:up?.4*h:.6*h,m,w}
-}
-type Place=ReturnType<typeof place>
-const down=({eye,quay}:Place,z:number)=>eye+(quay-eye)/z
-// `x` is measured from the middle of the bridge, in half its width.
-const across=({vx,off,half}:Place,z:number,x=0)=>vx+(off+x*half)/z
-
 // Into the drawing, along a straight line: the pen's strait ends exactly on the painted one.
 function sinking(s:Set,t:number,p:Place){
   const {w,h}=s,d=table(w,h),[x,y]=d.mid,A=d.wide*sketch.wide,ax=x-A/2,ay=y+d.wide*sketch.y-A*9/32
@@ -132,34 +119,33 @@ function sinking(s:Set,t:number,p:Place){
 // ------------------------------------------------------------------ the strait
 const lines=['theorem main','import Mathlib','open Complex','have h := key n','intro x hx','simp [trace]','exact h.symm','rw [step_one]','apply ext','lemma local','norm_num','cases h','by_contra h','obtain h','use n','ring_nf'] as const
 const row={wide:560,high:44}
-function script(){
-  if(code)return code.canvas
-  const c=sheet(row.wide,row.high*lines.length)
+function write(k=1){
+  const c=sheet(row.wide*k,row.high*k*lines.length);c.scale(k,k)
   lines.forEach((words,i)=>{
     const [first,...rest]=words.split(' '),y=row.high*(i+.76)
     text(c,first,6,y,36,'#ffd98c','600 Jet')
     c.save();c.font='600 36px Jet, monospace';const at=6+c.measureText(first+' ').width;c.restore()
     text(c,rest.join(' '),at,y,36,'#c9fff6','600 Jet')
   })
-  return (code=c).canvas
+  return c
 }
+const script=()=>(code??=write()).canvas
 const long=(i:number)=>12+lines[i%lines.length].length*21.8
 
-const planks=42
 export const lands=(i:number)=>cues.code[0]+.75+(cues.code[1]-cues.code[0]-.75)*(i/(planks-1))**.82
 const lamps=numbers.map((n,i)=>{
   return {n,lights:+(cues.pairs+i*cues.beat).toFixed(2)}
 })
 export const lightsAt=lamps.map(l=>l.lights)
-function posts(p:Place){
-  const u=p.H*.0135,v=p.H*.0062
-  // Nine stand at the left of the bridge and three at its right.
-  const row=(i:number,[a,b,c,d]:readonly number[])=>p.w*(i<9?mix(a,b,i/8):mix(c,d,(i-9)/2))
-  const front=p.up?[.045,.525,.88,.968]:[.4,.725,.925,.982],back=p.up?[.13,.4,.525,.62]:[.45,.56,.632,.68]
+// Six stand at the left of the bridge and six at its right, so that their threads run beside it.
+// Upright there is less room: every second one stands a step nearer to us.
+function posts(p:Place,on:number){
+  const u=p.H*.0135,v=p.H*.0062,gate=(p.out+p.post/2)*p.meter*edge/gates[0]/p.w,L=p.cx/p.w-gate,R=p.cx/p.w+gate,shoreZ=reach(p,p.shore)
+  const row=(i:number,[a,b,c,d]:readonly number[])=>p.w*(i<6?mix(a,b,i/5):mix(c,d,(i-6)/5))
+  const front=p.up?[.055,L-.045,R+.045,.945]:[L-.155,L-.024,R+.024,Math.min(.962,R+.155)],back=p.up?[.055,L-.02,R+.02,.945]:[L-.115,L-.01,R+.01,R+.115]
   return lamps.map((l,i)=>{
-    const x=row(i,front),X=row(i,back)
-    return {...l,near:[x,p.quay+p.H*.012] as Point,tip:[x,p.quay-p.H*.03-u*(l.n+2)] as Point,
-      far:[X,p.shore] as Point,top:[X,p.shore-p.H*.012-v*(l.n+2)] as Point}
+    const x=row(i,front),X=row(i,back),fore=p.up&&i%2===1,foot=p.quay+p.H*(fore?.045:.012),z=reach(p,foot),k=(foot-p.eye)/(p.quay+p.H*.012-p.eye),to=nearer(p,on)
+    return {...l,z,fore,k:k*z/(z-on),near:to([x,foot],z) as Point,tip:to([x,foot-k*(p.H*.042+u*(l.n+2))],z) as Point,far:to([X,p.shore],shoreZ) as Point,top:to([X,p.shore-p.H*.012-v*(l.n+2)],shoreZ) as Point}
   })
 }
 function lamp(c:C,[x,y]:Point,[tx,ty]:Point,r:number,on:number,kind:'gold'|'cyan'){
@@ -198,74 +184,143 @@ function flakes(c:C,w:number,h:number,t:number,much:number){
   }
 }
 
-// The deck runs from the quay (z = 1) to the far shore, everything in it at 1/z.
-const stands=[1.15,1.8,2.9,4.9]
-function deck(c:C,p:Place,t:number){
-  const dz=(p.end-1)/planks
+// ------------------------------------------------------------------ the bridge
+// Where it stands is in bridge.ts. Here are its colors: night, and a little haze far away.
+const shade=(a:string,b:string,k:number)=>'#'+[1,3,5].map(i=>Math.round(mix(parseInt(a.slice(i,i+2),16),parseInt(b.slice(i,i+2),16),k)).toString(16).padStart(2,'0')).join('')
+const hazy=(z:number)=>.62*(1-Math.exp(-(z-edge)/34)),air='#1d355f'
+const woods=Array.from({length:planks},(_,i)=>{const k=hazy(plank(i).near);return {top:shade(i%2?'#1b3263':'#182d5a',air,k*.8),face:shade('#070d20',air,k),rim:'#7fa6d8'+Math.round(176*(1-k)).toString(16).padStart(2,'0')}})
+const paints=gates.map(z=>{const k=hazy(z),on=(v:string)=>shade(v,air,k);return {post:[on('#0d1a3a'),on('#33538f'),on('#152650')],side:[on('#0b1631'),on('#1b315f')],beam:[on('#33538f'),on('#14244c')],under:on('#0a142e'),line:shade('#060b1c',air,k*.8),rim:on('#8fc4e8')+'a0',snow:on('#dbe8fb')}})
+
+// How wide a line lies on its plank: as wide as it, and short ones with letters of the same size.
+const broad=(p:Place,n:number)=>Math.min(1.84*p.half,lines[n].length*.155*p.half)/2
+// All lines as they lie on the planks, row by row in the perspective of the camera. Made once for each size.
+let laid:{of:string,g:C}|undefined
+function plate(p:Place){
+  const of=[p.w,p.h].join(),[,top]=see(p)(0,0,end*edge),at=see(p),wide=Math.ceil(2*at(p.half,0,start)[0]-2*p.cx)+2
+  if(laid?.of===of)return laid.g.canvas
+  const g=laid?.g??sheet(1,1);g.canvas.width=wide;g.canvas.height=Math.ceil(at(0,0,start)[1]-top)+2
+  g.imageSmoothingQuality='high'
+  // The letters as large as the nearest plank needs them.
+  const k=Math.max(1,Math.min(4,Math.ceil((at(0,0,start)[1]-at(0,0,plank(0).far)[1])/row.high))),big=write(k).canvas
+  for(let i=0;i<planks;i++){
+    const [z0,z1]=written(i),n=i%lines.length,b=broad(p,n),row0=Math.round(at(0,0,z1)[1]-top),row1=Math.max(row0+1,Math.round(at(0,0,z0)[1]-top))
+    const v=(y:number)=>sat((z1-p.f*p.above/(y+top-p.eye))/(z1-z0))
+    for(let y=row0;y<row1;y++){
+      const from=v(y),to=Math.max(from+.02,v(y+1)),x=b*p.f/(p.f*p.above/(y+.5+top-p.eye))
+      g.drawImage(big,0,(n+from)*row.high*k,long(n)*k,Math.min(1-from,to-from)*row.high*k,wide/2-x,y,2*x,1)
+    }
+  }
+  big.width=big.height=1
+  laid={of,g};return g.canvas
+}
+const written=(i:number)=>{const near=edge+i*(end-1)*edge/planks,{far}=plank(i);return [mix(near,far,.05),mix(near,far,.97)] as const}
+const four=(c:C,at:See,x0:number,x1:number,y:number,z0:number,z1:number,fill:string|CanvasGradient)=>pen(c,[at(x0,y,z0),at(x1,y,z0),at(x1,y,z1),at(x0,y,z1)],fill)
+
+function deck(c:C,p:Place,on:number,t:number){
+  const at=see(p,on),flat=see(p),[,top]=flat(0,0,end*edge),sheetOf=plate(p)
+  // What the posts stand on, and below it the piles in the water. The boards lie on it.
+  for(let i=gates.length-1;i>=0;i--){
+    if(risen(i,t)<=0)continue
+    const z=gates[i],{post,beam,line:ink}=paints[i],k=p.f/(z-on),o=p.out+p.post*.9
+    for(const s of [-1,1]){
+      const [x,y]=at(s*p.out,-.2,z),low=Math.min(at(0,-.95,z)[1],p.quay),half=p.post*.42*k
+      if(low>y)rect(c,x-half,y,2*half,low-y,0,tint(c,x-half,0,x+half,0,...post),Math.max(.6,k*.014),ink)
+      const [a]=at(s*(p.half-.1),0,z-.22),[b,Y]=at(s*o,-.03,z-.22),[d,T]=at(s*o,-.03,z+.22),[e]=at(s*(p.half-.1),0,z+.22),thick=.2*k
+      pen(c,[[a,Y],[b,Y],[d,T],[e,T]],beam[0],Math.max(.6,k*.012),ink);pen(c,[[a,Y],[b,Y],[b,Y+thick],[a,Y+thick]],beam[1],Math.max(.6,k*.012),ink)
+      // The post's own shadow, where it stands.
+      spot(c,at(s*p.out,0,z)[0],(Y+T)/2,p.post*.95*k,(Y-T)*.75+1,ink+'d0',ink+'60',ink+'00')
+    }
+  }
   for(let i=planks-1;i>=0;i--){
     const land=lands(i),u=(t-land+1.15)/1.15
     if(u<=0)continue
-    const near=1+i*dz,far=near+dz*.9,mid=(near+far)/2,y1=down(p,near),y0=down(p,far),n=i%lines.length
-    const flat=.8*(y1-y0),broad=1.84*p.half/mid,slant=(across(p,near)-across(p,far))/(y1-y0)
-    const words=(x:number,y:number,wide:number,high:number,k:number)=>{
-      c.save();c.transform(1,0,slant*k,1,x,y);c.drawImage(script(),0,n*row.high,long(n),row.high,-wide/2,-high/2,wide,high);c.restore()
-    }
+    const {near,far}=plank(i),n=i%lines.length,wood=woods[i]
     if(u<1){
-      // It falls as a line of code and turns flat on the way.
-      const e=u*u*(1.6-.6*u),turns=ease(.5,1,u),high=mix(p.H*.03/mid**.45,flat,turns),wide=mix(high*long(n)/row.high,broad,turns)
-      const x=across(p,mid)+(1-e)*p.m*.62*(rand(i*9+4)-.62)+(1-u)*6*Math.sin(t*3+i),y=mix(p.eye-p.H*(.26+.3*rand(i*5+1)),(y0+y1)/2,e)
-      dissolve(c,ease(0,.18,u),()=>words(x,y,wide,high,turns))
+      // It falls as a line of code and turns flat on the way, into the place where it will lie.
+      const [z0,z1]=written(i),b=broad(p,n),A=at(-b,0,z0),B=at(-b,0,z1),e=u*u*(1.6-.6*u),turns=ease(.5,1,u),far=(z0+z1)/2/edge
+      const high=mix(p.H*.03/far**.45,A[1]-B[1],turns),wide=p.H*.03/far**.45*long(n)/row.high/2
+      const x=p.cx+(1-e)*(p.m*.62*(rand(i*9+4)-.62))+(1-u)*6*Math.sin(t*3+i),y=mix(p.eye-p.H*(.26+.3*rand(i*5+1)),(A[1]+B[1])/2,e)
+      const w0=mix(wide,p.cx-A[0],turns),w1=mix(wide,p.cx-B[0],turns),parts=turns>0?Math.max(2,Math.min(10,Math.ceil(high/9))):1
+      // A row of the letters lies as far back as the camera says, the more the flatter it is.
+      const back=(s:number)=>mix(s,sat((z1-1/mix(1/z1,1/z0,s))/(z1-z0)),turns)
+      dissolve(c,ease(0,.18,u),()=>{
+        for(let k=0;k<parts;k++){
+          const a=k/parts,b=(k+1)/parts,half=mix(w1,w0,(a+b)/2),v=back(a),V=back(b)
+          c.drawImage(script(),0,(n+v)*row.high,long(n),(V-v)*row.high,x-half,y+high*(a-.5),2*half,high*(b-a)+(k<parts-1?.4:0))
+        }
+      })
       continue
     }
-    const glow=Math.exp(-(t-land)*2.6),thick=p.H*.017
-    const L1=across(p,near,-1),R1=across(p,near,1),L0=across(p,far,-1),R0=across(p,far,1)
-    // Below it the water is darker, and its side is towards us.
-    pen(c,[[L1,y1+thick*3.4/near],[L0,y0+thick*3.4/far],[R0,y0+thick*3.4/far],[R1,y1+thick*3.4/near]],'#050a1a38')
-    pen(c,[[L1,y1],[L0,y0],[L0,y0+thick/far],[L1,y1+thick/near]],'#0b1530')
-    pen(c,[[L1,y1],[R1,y1],[R1,y1+thick/near],[L1,y1+thick/near]],'#070d20')
-    pen(c,[[L1,y1],[L0,y0],[R0,y0],[R1,y1]],'#1a3160')
-    if(glow>.02)pen(c,[[L1,y1],[L0,y0],[R0,y0],[R1,y1]],`rgba(143,240,228,${(.55*glow).toFixed(3)})`)
-    line(c,[L1,y1],[R1,y1],Math.max(.6,thick*.1/near),'#7fa6d8b0')
-    if(y1-y0>2.5)words(across(p,mid),(y0+y1)/2,broad,flat,1)
-    else line(c,[across(p,mid,-.8),(y0+y1)/2],[across(p,mid,.8),(y0+y1)/2],.8,'#b9f6ee90')
+    const glow=Math.exp(-(t-land)*2.6),[x0,y0]=at(-p.half,0,near),[x1]=at(p.half,0,near),thick=(i?.05:.12)*p.f/(near-on)
+    four(c,at,-p.half,p.half,0,near,far,wood.top)
+    c.fillStyle=wood.face;c.fillRect(x0,y0-.3,x1-x0,thick+.3)
+    if(glow>.02)four(c,at,-p.half,p.half,0,near,far,`rgba(143,240,228,${(.55*glow).toFixed(3)})`)
+    line(c,[x0,y0],[x1,y0],Math.max(.5,.0115*p.f/(near-on)),wood.rim)
+    const [z0,z1]=written(i),Y0=at(0,0,z0)[1],Y1=at(0,0,z1)[1],r1=Math.round(flat(0,0,z1)[1]-top),r0=Math.max(r1+1,Math.round(flat(0,0,z0)[1]-top)),half=sheetOf.width/2*z0/(z0-on)
+    c.globalAlpha=1-.45*hazy(near);c.drawImage(sheetOf,0,r1,sheetOf.width,r0-r1,p.cx-half,Y1,2*half,Math.max(Y0-Y1,.8));c.globalAlpha=1
   }
 }
 const risen=(i:number,t:number)=>{const u=sat((t-cues.towers[i])/.9);return 1-(1-u)**3}
-function tower(c:C,p:Place,i:number,t:number){
+// Light on a post's inner side, from a lamp at the height `y`.
+function warm(c:C,corners:Point[],[x,y]:Point,r:number,much:number){
+  if(much<.02)return
+  c.save();c.globalCompositeOperation='lighter';c.globalAlpha*=Math.min(1,much)
+  const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'#ffa23cc0');g.addColorStop(.35,'#ff86205c');g.addColorStop(1,'#ff7a1800')
+  pen(c,corners,g);c.restore()
+}
+function gate(c:C,p:Place,on:number,i:number,t:number,carried?:readonly [z:number,y:number]){
   const up=risen(i,t);if(up<=0)return
-  const z=stands[i],y=down(p,z),mid=across(p,z),x=p.half*1.07/z,wide=p.m*.017/z,top=y-p.high/z*up,foot=y+p.H*.075/z
-  for(const side of [-1,1]){
-    const X=mid+side*x
-    rect(c,X-wide/2,top,wide,foot-top,wide*.12,tint(c,X-wide/2,0,X+wide/2,0,'#0d1a3a','#33538f','#152650'),Math.max(.8,wide*.09),'#060b1c')
-    line(c,[X-wide*.22,top+wide*.4],[X-wide*.22,foot-wide],Math.max(.5,wide*.07),'#8fc4e8a0')
+  const at=see(p,on),z=gates[i],k=p.f/(z-on),P=p.post/2,high=p.high*up,look=paints[i],ink=Math.max(.8,k*.022)
+  const burn=[0,1].map(n=>Math.min(1,burns(2*(3-i)+n,t))),lampY=p.low-hung.drop
+  // The thin beam for the lanterns is behind the front of the posts.
+  if(p.low<high){
+    const [a,y]=at(-p.out,p.low,z-.06),[b]=at(p.out,p.low,z-.06),[,Y]=at(0,p.low,z+.06),tall=.13*k
+    if(y>Y)pen(c,[[a,y],[b,y],[b,Y],[a,Y]],look.under)
+    rect(c,a,y-tall,b-a,tall,tall*.12,tint(c,0,y-tall,0,y,...look.beam),ink*.8,look.line)
+    burn.forEach((v,n)=>{const [x,Y]=at((n?1:-1)*p.hang,p.low-.1,z-.06);warm(c,[[a,y],[b,y],[b,y-tall],[a,y-tall]],[x,Y],.8*k,v)})
   }
-  for(const [level,k] of [[.985,.9],[.8,.6]]){
-    const Y=y-p.high/z*Math.min(level,up),a=x+wide*.75
-    if(up<level)continue
-    rect(c,mid-a,Y,2*a,wide*k,wide*.12,tint(c,0,Y,0,Y+wide*k,'#33538f','#14244c'),Math.max(.8,wide*.09),'#060b1c')
-    if(level>.9)rect(c,mid-a,Y-wide*.24,2*a,wide*.3,wide*.15,'#dbe8fb')
+  for(const s of [-1,1]){
+    const inner=s*(p.out-P),[a,y]=at(s*p.out-P,0,z-P),[b,top]=at(s*p.out+P,high,z-P),f=at(inner,0,z-P),F=at(inner,high,z-P),g=at(inner,0,z+P),G=at(inner,high,z+P)
+    const side:Point[]=[f,F,G,g]
+    pen(c,side,tint(c,f[0],0,g[0],0,...look.side),ink,look.line)
+    rect(c,a,top,b-a,y-top,0,tint(c,a,0,b,0,...look.post),ink,look.line)
+    line(c,[a+(b-a)*.2,top+k*.05],[a+(b-a)*.2,y-k*.05],Math.max(.5,k*.016),look.rim)
+    // The lantern beside it lights the side that is turned to the boards, and a little of the front.
+    const lit=burn[s<0?0:1],L=at(inner,lampY,z);warm(c,side,L,1.9*k,lit);warm(c,[[a,y],[b,y],[b,top],[a,top]],L,.9*k,lit*.55)
+    // So does the one that is carried past.
+    if(carried){const [Z,h]=carried,much=Math.exp(-(((Z-z)/1.25)**2)),q=at(inner,h,z);warm(c,side,q,1.5*k,much*.95);if(Z<z)warm(c,[[a,y],[b,y],[b,top],[a,top]],q,1.25*k,much*.6)}
+  }
+  if(up>.985){
+    const o=p.out+P*1.7,[a,y]=at(-o,p.high,z-P*1.25),[b]=at(o,p.high,z-P*1.25),[,Y]=at(0,p.high,z+P*1.25),tall=p.post*.95*k
+    if(y>Y)pen(c,[[a,y],[b,y],[at(o,p.high,z+P*1.25)[0],Y],[at(-o,p.high,z+P*1.25)[0],Y]],look.under,ink*.7,look.line)
+    rect(c,a,y-tall,b-a,tall,tall*.1,tint(c,0,y-tall,0,y,...look.beam),ink,look.line)
+    burn.forEach((v,n)=>{const [x,Y]=at((n?1:-1)*p.hang,p.high,z);warm(c,[[a,y],[b,y],[b,y-tall],[a,y-tall]],[x,Y+.3*k],1.1*k,v*.5)})
+    // Snow lies on it.
+    const snow=new Path2D(),n=14;snow.moveTo(a-tall*.06,y-tall*.72)
+    for(let j=0;j<=n;j++)snow.lineTo(mix(a,b,j/n),y-tall*(1.13+.07*Math.sin(j*2.1+i)))
+    snow.lineTo(b+tall*.06,y-tall*.72)
+    for(let j=n;j>=0;j--)snow.lineTo(mix(a,b,j/n),y-tall*(.72+.09*Math.sin(j*1.7+i*2)))
+    snow.closePath();paint(c,snow,look.snow,ink*.6,look.line)
   }
 }
-// From the quay over the tops of the towers to the other side, and what hangs from it.
-function cables(c:C,p:Place,t:number){
-  const ends:[number,number,number][]=[[1,.03,cues.towers[0]+.5],...stands.map((z,i):[number,number,number]=>[z,.97,cues.towers[i]+.9]),[p.end,.02,cues.towers[3]+1.3]]
-  for(const side of [-1,1]){
-    const main=new Path2D(),hang=new Path2D()
-    for(let i=0;i<ends.length-1;i++){
-      const [z0,h0]=ends[i],[z1,h1,from]=ends[i+1],u=sat((t-from+.7)/.7)
-      if(u<=0)continue
-      const n=16,steps=Math.ceil(n*u)
-      for(let k=0;k<=steps;k++){
-        const v=Math.min(u,k/n),z=mix(z0,z1,v),sag=i===0||i===4?.05:.14,level=mix(h0,h1,v)-sag*4*v*(1-v)
-        const x=across(p,z,side*1.07),y=down(p,z)-p.high*level/z
-        if(k)main.lineTo(x,y);else main.moveTo(x,y)
-        if(k%2===1&&level>.05){hang.moveTo(x,y);hang.lineTo(x,down(p,z))}
-      }
-    }
-    c.lineCap='round';c.strokeStyle='#060b1c';c.lineWidth=Math.max(1.4,p.m*.0034);c.stroke(main)
-    c.strokeStyle='#9fd6ee';c.lineWidth=Math.max(.7,p.m*.0011);c.stroke(main)
-    c.strokeStyle='#86b4dc78';c.lineWidth=Math.max(.5,p.m*.0007);c.stroke(hang)
+// From the quay over the tops of the gates to the other side, and what hangs from it. Both lie in
+// the same two planes as the posts. `i` is the way from the gate before to gate `i`.
+function cables(c:C,p:Place,on:number,i:number,t:number){
+  const from=i?cues.towers[Math.min(3,i)]+(i===4?1.3:.9):cues.towers[0]+.5,u=sat((t-from+.7)/.7)
+  if(u<=0)return
+  const at=see(p,on),{z0,z1,at:level}=hangs(i),hazeOf=1-hazy(mix(z0,z1,.5))
+  // The hangers stand as far apart as the planks are long.
+  const n=i?Math.round((z1-z0)/((end-1)*edge/planks)):2,pieces=Math.ceil(n/5),thin=new Path2D()
+  c.lineCap='round'
+  for(let q=pieces-1;q>=0;q--){
+    const a=q/pieces,b=Math.min(u,(q+1)/pieces);if(b<=a)continue
+    const main=new Path2D(),k=p.f/(mix(z0,z1,(a+b)/2)-on)
+    for(const s of [-1,1])for(let j=0;j<=12;j++){const v=mix(a,b,j/12),d=at(s*p.out,level(p,v),mix(z0,z1,v));if(j)main.lineTo(...d);else main.moveTo(...d)}
+    c.strokeStyle='#060b1c';c.lineWidth=Math.max(1.2,k*.042);c.stroke(main)
+    c.strokeStyle=`rgba(159,214,238,${hazeOf.toFixed(3)})`;c.lineWidth=Math.max(.6,k*.014);c.stroke(main)
   }
+  if(i)for(let j=1;j<n;j++){const v=j/n;if(v>u)break;const y=level(p,v),z=mix(z0,z1,v);if(y<.2)continue;for(const s of [-1,1]){thin.moveTo(...at(s*p.out,y,z));thin.lineTo(...at(s*p.half,-.02,z))}}
+  c.strokeStyle=`rgba(134,180,220,${(.5*hazeOf).toFixed(3)})`;c.lineWidth=Math.max(.5,p.m*.0008);c.stroke(thin)
 }
 // The far ones first. The two nearest to us are the two that came to no result.
 const burns=(n:number,t:number)=>{
@@ -275,78 +330,79 @@ const burns=(n:number,t:number)=>{
   // One try, and it goes out.
   return .55*ease(0,.07,s)*(1-ease(.1,.34,s))
 }
-// Where on its beam each lantern hangs: no post and no lantern of a nearer tower may stand in front
-// of it, because all eight are there to be counted. Nearest tower first, left and right.
-const size=(p:Place,z:number)=>p.m*.015/z**.72
-let hung:{of:string,at:[number,number][]}|undefined
-export function hangs(p:Place){
-  const of=[p.w,p.half,p.high,p.m].join()
-  if(hung?.of===of)return hung.at
-  const before:[number,number][]=[],at=stands.map((z):[number,number]=>{
-    const r=size(p,z),wide=p.m*.0085/z,own=[-1,1].map((s):[number,number]=>{const x=across(p,z,s*1.07);return [x-wide,x+wide]}),all=[...before,...own]
-    const free=Array.from({length:99},(_,i)=>{const x=across(p,z,(i-49)/46);return [x,Math.min(...all.map(([a,b])=>Math.max(a-x,x-b)))/r-1,(i-49)/46]})
-    let best=-Infinity,pair:[number,number]=[own[0][1]+1.6*r,own[1][0]-1.6*r]
-    for(const [a,left,i] of free)for(const [b,right,k] of free){
-      if(b-a<2.4*r)continue
-      const v=100*Math.min(left,right,.3)-Math.abs(i+.75)-Math.abs(k-.75)
-      if(v>best){best=v;pair=[a,b]}
-    }
-    before.push(...own,...pair.map((x):[number,number]=>[x-r,x+r]))
-    return pair
-  })
-  hung={of,at};return at
-}
-// How much of each lantern's half width is free beside it, for the tests.
-export const clear=(w:number,h:number)=>{
-  const p=place(w,h),at=hangs(p)
-  return stands.flatMap((z,i)=>at[i].map(x=>{
-    const r=size(p,z),before=stands.slice(0,i+1).flatMap((n,k)=>[...[-1,1].map(s=>[across(p,n,s*1.07),p.m*.0085/n]),...k<i?at[k].map(X=>[X,size(p,n)]):[]])
-    return Math.min(...before.map(([X,half])=>Math.abs(X-x)-half-r))/r
-  }))
-}
 export const lanterns=(t:number)=>Array.from({length:checks.all},(_,n)=>burns(n,t))
-function lantern(c:C,p:Place,n:number,t:number){
-  const i=3-(n>>1),z=stands[i],side=n%2?1:-1,up=risen(i,t)
-  if(up<1)return
-  const on=burns(n,t),y=down(p,z),r=size(p,z),x=hangs(p)[i][n%2],Y=y-p.high/z*.8+p.m*.0108/z+r*1.9
+// What a lantern's light leaves on the boards below it.
+function lights(c:C,p:Place,on:number,t:number){
+  const at=see(p,on);c.save();c.globalCompositeOperation='lighter'
+  for(let n=0;n<checks.all;n++){
+    const b=Math.min(1,burns(n,t));if(b<=0)continue
+    const z=gates[3-(n>>1)],s=n%2?1:-1,[x,y]=at(s*p.hang*.8,0,z),k=p.f/(z-on),tall=at(0,0,z-1.9)[1]-at(0,0,z+1.9)[1]
+    c.globalAlpha=b;glow(c,x,y,1.5*k,tall*.55,'#ffb65382','#ff9a3a2e','#00000000')
+  }
+  c.restore()
+}
+function lantern(c:C,p:Place,on:number,n:number,t:number){
+  const i=3-(n>>1);if(risen(i,t)<1)return
+  const b=burns(n,t),z=gates[i],k=p.f/(z-on),r=.2*k,[x,Y]=see(p,on)((n%2?1:-1)*p.hang,p.low-hung.drop,z),{line:ink}=paints[i],frame=shade('#2c4270',air,hazy(z)*.6)
   const show=ease(cues.towers[i]+.9,cues.towers[i]+1.2,t)
   dissolve(c,show,()=>{
-    if(on>0){
-      c.save();c.globalCompositeOperation='lighter';c.globalAlpha*=Math.min(1,on)
-      glow(c,x,Y,r*8,r*8,'#ffc061a8','#ff9c3c38','#00000000')
-      glow(c,x-side*r,y,r*7,r*1.7,'#ffb65370','#00000000');c.restore()
+    if(b>0){
+      c.save();c.globalCompositeOperation='lighter';c.globalAlpha*=Math.min(1,b)
+      glow(c,x,Y,r*6.4,r*6.4,'#ffc0618c','#ff9c3c2c','#00000000');c.restore()
     }
-    line(c,[x,Y-r*2.1],[x,Y-r*1.2],Math.max(.7,r*.14),'#0a1024')
-    paint(c,new Path2D(`M${x-r*.5} ${Y-r*1.2}L${x+r*.5} ${Y-r*1.2}L${x+r*.95} ${Y-r*.75}L${x-r*.95} ${Y-r*.75}Z`),'#2c4270',Math.max(.7,r*.12),'#070c1c')
-    const lit=Math.min(1,on)
-    rect(c,x-r*.78,Y-r*.75,r*1.56,r*1.7,r*.14,lit>.02?tint(c,0,Y-r*.7,0,Y+r,`rgb(${mix(28,255,lit)|0},${mix(42,196,lit)|0},${mix(76,92,lit)|0})`,`rgb(${mix(18,255,lit)|0},${mix(28,240,lit)|0},${mix(56,190,lit)|0})`):'#141f3e',Math.max(.8,r*.15),'#070c1c')
-    line(c,[x,Y-r*.75],[x,Y+r*.95],Math.max(.5,r*.1),'#0a1024')
+    line(c,[x,Y-r*2.1],[x,Y-r*1.2],Math.max(.7,r*.14),ink)
+    paint(c,new Path2D(`M${x-r*.5} ${Y-r*1.2}L${x+r*.5} ${Y-r*1.2}L${x+r*.95} ${Y-r*.75}L${x-r*.95} ${Y-r*.75}Z`),frame,Math.max(.7,r*.12),ink)
+    const lit=Math.min(1,b)
+    rect(c,x-r*.78,Y-r*.75,r*1.56,r*1.7,r*.14,lit>.02?tint(c,0,Y-r*.7,0,Y+r,`rgb(${mix(28,255,lit)|0},${mix(42,196,lit)|0},${mix(76,92,lit)|0})`,`rgb(${mix(18,255,lit)|0},${mix(28,240,lit)|0},${mix(56,190,lit)|0})`):'#141f3e',Math.max(.8,r*.15),ink)
+    line(c,[x,Y-r*.75],[x,Y+r*.95],Math.max(.5,r*.1),ink)
     if(lit<.5)line(c,[x-r*.5,Y-r*.5],[x-r*.5,Y+r*.55],Math.max(.5,r*.1),'#8aa4d490')
-    rect(c,x-r*.95,Y+r*.95,r*1.9,r*.3,r*.1,'#2c4270',Math.max(.7,r*.12),'#070c1c')
+    rect(c,x-r*.95,Y+r*.95,r*1.9,r*.3,r*.1,frame,Math.max(.7,r*.12),ink)
   })
 }
-// Somebody goes out on it with a light of their own (walker.ts), in the middle of the right half
-// of the boards: there they come through the first tower with a post at neither side of them.
-export const way=.5
-function checker(c:C,s:Set,p:Place,t:number){
-  const z=walkAt(t),size=p.high*.4,high=size/z
-  const ground:Ground=(x,on,up)=>{const Z=z+on*deeper;return [p.vx+(p.off+way*p.half+x*size)/Z,p.eye+(p.quay-p.eye-up*size)/Z]}
-  const floor=ground(-.2,.12,0)
-  pool(c,floor,high)
-  const {hand,sway}=walker(c,source(s.a['strait-checker']),ground,high,t)
-  light(c,hand,sway,high)
+// One step of stone, with snow on it, from the quay up to the boards.
+export const stair={near:8.72,far:9.2,half:.95,up:-.15,low:-.3} as const
+function doorstep(c:C,p:Place,on:number){
+  const at=see(p,on),{near,far,half,up,low}=stair,a=at(-half,up,near),b=at(half,up,near),d=at(half,up,far),e=at(-half,up,far),f=at(half,low,near),g=at(-half,low,near),k=p.f/(near-on)
+  spot(c,p.cx,(a[1]+g[1])/2,half*1.35*k,(g[1]-e[1])*.9,'#0b142aa0','#0b142a50','#0b142a00')
+  pen(c,[a,b,f,g],'#2b3447',Math.max(.8,k*.014),'#0a1020')
+  pen(c,[a,b,d,e],tint(c,0,e[1],0,a[1],'#8fa6c8','#b4c6e0'),Math.max(.8,k*.014),'#0a1020')
+  c.lineCap='butt';line(c,[a[0],a[1]+k*.02],[b[0],b[1]+k*.02],k*.05,'#c3d3ea')
+}
+// Somebody goes out on it with a light of their own (walker.ts), along the middle of the boards.
+function checker(c:C,s:Set,p:Place,on:number,t:number){
+  const at=see(p,on),{lamp:glass}=walker(c,source(s.a['strait-checker']),at,t,()=>pool(c,at,t))
+  light(c,glass.hand,glass.sway,glass.high)
+}
+
+// The painting, after we have gone `on` meters. Water and quay lie flat before us, so what is near
+// grows faster than the town: row by row, as far away as the camera says.
+function backdrop(c:C,im:CanvasImageSource&{width:number,height:number},p:Place,on:number){
+  if(on<1e-5){c.drawImage(im,p.x,p.y,p.W,p.H);return}
+  const k=im.height/p.H,last=p.y+p.H,step=Math.max(6,p.h*.0115),move=nearer(p,on)
+  const part=(a:number,b:number,z:number)=>{
+    const [x0,y0]=move([p.x,a],z),[x1,y1]=move([p.x+p.W,b],z)
+    c.drawImage(im,0,(a-p.y)*k,im.width,(b-a)*k,x0,y0,x1-x0,y1-y0)
+  }
+  part(p.y,p.shore+1,reach(p,p.shore))
+  for(let y=p.shore;y<last;y+=step){
+    // Its lower edge lies where the next one begins.
+    const b=Math.min(last,y+step),z0=reach(p,y),z1=reach(p,b),y0=move([0,y],z0)[1],y1=move([0,b],z1)[1],[x0]=move([p.x,0],(z0+z1)/2),[x1]=move([p.x+p.W,0],(z0+z1)/2)
+    const more=Math.min(1.5,y-p.y)
+    c.drawImage(im,0,(y-more-p.y)*k,im.width,(b-y+more)*k,x0,y0-more,x1-x0,y1-y0+more)
+    if(y0>p.h)break
+  }
 }
 
 function night(c:C,s:Set,t:number,p:Place){
   const {w,h,a}=s,on=(i:number)=>ease(0,.13,t-lamps[i].lights)*(1+.4*Math.exp(-Math.max(0,t-lamps[i].lights)*6))
-  // We drift towards the far shore, all the time.
-  const z=1+.045*sat((t-cues.sinks[1])/17)**1.35
-  c.save();c.translate(p.cx,p.eye);c.scale(z,z);c.translate(-p.cx,-p.eye)
-  c.drawImage(source(a.strait),p.x,p.y,p.W,p.H)
+  // We go towards the far shore, all the time.
+  const gone=forward*sat((t-cues.sinks[1])/17)**1.35,see0=see(p,gone)
+  c.save()
+  backdrop(c,source(a.strait),p,gone)
   // The posts and the snow come when the pen's lines are gone.
   const there=ease(cues.sinks[1],cues.sinks[1]+.45,t)
-  const all=posts(p),built=ease(...cues.code,t)
-  for(let i=0;i<12;i++)glitter(c,all[i].far[0],p.shore+p.H*.008,p.H*(.05+.007*(all[i].n+2)),p.H*.0036,'#7fece0',.75*Math.min(1,on(i)),t)
+  const all=posts(p,gone),built=ease(...cues.code,t)
+  for(let i=0;i<12;i++)glitter(c,all[i].far[0],all[i].far[1]+p.H*.008,p.H*(.05+.007*(all[i].n+2)),p.H*.0036,'#7fece0',.75*Math.min(1,on(i)),t)
   // The threads: from both ends at once.
   c.save();c.lineCap='round'
   for(let i=0;i<12;i++){
@@ -372,28 +428,37 @@ function night(c:C,s:Set,t:number,p:Place){
     const x=((rand(i*7+2)*1.1+.01*Math.sin(t+i))%1.1-.1)*w,Y=y*p.quay,wide=high*long(n)/row.high
     dissolve(c,falls*mix(.2,.62,deep)*(1-ease(.78,.98,y)),()=>c.drawImage(script(),0,n*row.high,long(n),row.high,x,Y,wide,high))
   }
-  const walks=t>cues.walks[0]&&t<cues.walks[1]?walkAt(t):0
+  const walks=t>cues.walks[0]&&t<cues.walks[1]?walkAt(t):0,person=()=>checker(c,s,p,gone,t),carried=walks?[walks,.55] as const:undefined
   if(t>cues.code[0]-.5){
-    for(let n=0;n<8;n++){const i=3-(n>>1),z=stands[i],b=burns(n,t);if(b>0)glitter(c,across(p,z,n%2?1.2:-1.2),down(p,z)+p.H*.06/z,p.H*.2/z,p.H*.008/z**.8,'#ffbe62',.6*Math.min(1,b),t)}
-    deck(c,p,t)
-    cables(c,p,t)
-    for(let i=3;i>=0;i--){
-      tower(c,p,i,t)
-      lantern(c,p,2*(3-i),t);lantern(c,p,2*(3-i)+1,t)
-      if(i===1&&walks>=stands[0])checker(c,s,p,t)
+    // What the lanterns leave on the water beside the bridge.
+    for(let n=0;n<8;n++){const z=gates[3-(n>>1)],b=burns(n,t),k=p.f/(z-gone);if(b>0){const [x,y]=see0((n%2?1:-1)*(p.out+.5),-.9,z);glitter(c,x,y,k*2.2,k*.11,'#ffbe62',.5*Math.min(1,b),t)}}
+    deck(c,p,gone,t);lights(c,p,gone,t)
+    // From the far end to us. The person walks between two of the gates.
+    for(let i=4;i>=0;i--){
+      cables(c,p,gone,i,t)
+      if(i<4&&walks>=edge&&walks<gates[i]&&(!i||walks>=gates[i-1]))person()
+      if(!i)break
+      gate(c,p,gone,i-1,t,i===1?carried:undefined)
+      lantern(c,p,gone,2*(4-i),t);lantern(c,p,gone,2*(4-i)+1,t)
     }
-    if(walks>=1&&walks<stands[0])checker(c,s,p,t)
   }
-  all.forEach((l,i)=>{
-    const b=Math.min(1,on(i))
-    if(b>0){c.save();c.globalCompositeOperation='lighter';c.globalAlpha=b;glow(c,l.near[0],p.quay+p.H*.02,p.m*.05,p.H*.022,'#ffb0504c','#00000000');c.restore()}
-    dissolve(c,there,()=>lamp(c,l.near,l.tip,p.m*.0062,on(i),'gold'))
-    // Its number, on a plate on the post.
-    const size=p.m*(p.up?.026:.0135),y=p.quay+p.H*.012+size*1.25
-    dissolve(c,ease(cues.sinks[1],37.9,t),()=>text(c,String(l.n).replace('-','−'),l.near[0],y,size,b>.5?'#ffe3a6':'#8b9cc4','700 Jet','center'))
-  })
-  // Before the quay's edge the person is nearer to us than the lamps.
-  if(walks>0&&walks<1)checker(c,s,p,t)
+  const nearest=p.m*.0062,rows=p.up?[0,2,4,6,8,10,1,3,5,7,9,11]:all.map((_,i)=>i)
+  for(const i of rows){
+    const l=all[i],b=Math.min(1,on(i)),y0=l.near[1]
+    if(b>0){c.save();c.globalCompositeOperation='lighter';c.globalAlpha=b;glow(c,l.near[0],y0+p.H*.008,p.m*.05,p.H*.022,'#ffb0504c','#00000000');c.restore()}
+    dissolve(c,there,()=>lamp(c,l.near,l.tip,nearest*l.k,on(i),'gold'))
+    // Its number, below the post.
+    const size=p.m*(p.up?.024:.0135)*l.k,y=y0+size*1.25
+    dissolve(c,ease(cues.sinks[1],37.9,t),()=>{
+      // On the snow it needs a plate of its own. The stone of the edge is dark enough.
+      if(l.fore)rect(c,l.near[0]-size*.86,y-size*.98,size*1.72,size*1.26,size*.2,'#101c3c',Math.max(.7,size*.07),'#060b1c')
+      text(c,String(l.n).replace('-','−'),l.near[0],y,size,b>.5?'#ffe3a6':'#8b9cc4','700 Jet','center')
+    })
+  }
+  if(t>cues.code[0]-.5)dissolve(c,ease(lands(0)-.3,lands(0),t),()=>doorstep(c,p,gone))
+  if(walks)prints(c,see0,t)
+  // Before the quay's edge the person is nearer to us than all of it.
+  if(walks>0&&walks<edge)person()
   c.restore()
   dissolve(c,there,()=>flakes(c,w,h,t,ease(cues.snows-.9,cues.snows+.6,t)))
   // For a moment there is hardly more than snow.
