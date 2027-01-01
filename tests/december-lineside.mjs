@@ -171,10 +171,12 @@ test('six lanterns stay lit, two go out, and everything keeps the beat',()=>{
   assert.ok(lands(0)>story.code[0]&&near(lands(41),story.code[1]))
   assert.ok(story.flies<insert.at&&story.back<insert.at+insert.runs)
 })
-const shapes=[[1920,1080],[1911,1335],[1024,768],[1600,900],[2732,2048],[2560,1080],[3440,1440],[844,390],[1180,820],[600,600],[1080,1920],[590,1280],[390,844],[430,932],[768,1024],[970,1322]]
+const shapes=[[1920,1080],[1911,1335],[1024,768],[1600,900],[2732,2048],[2560,1080],[3440,1440],[3840,1200],[3840,1080],[1920,540],[844,390],[1180,820],[600,600],[1080,1920],[590,1280],[390,844],[430,932],[768,1024],[970,1322]]
 const apart=(a,b)=>Math.max(a.l-b.r,b.l-a.r,a.t-b.b,b.t-a.b)
 test('all eight lanterns can be counted, whatever the shape of the screen',()=>{
-  for(const [w,h] of shapes)for(const on of [0,forward/2,forward]){
+  // The real screens, and everything between 1:3 and 4:1 in small steps.
+  const every=[...shapes];for(let r=1/3;r<4.02;r*=1.01)every.push([Math.round(r*1000),1000])
+  for(const [w,h] of every)for(const on of [0,forward/2,forward]){
     const p=place(w,h),all=boxes(p,on),lamps=all.filter(b=>b.kind==='lantern'),name=w+'x'+h+' after '+on;assert.equal(lamps.length,checks.all)
     for(const a of lamps){
       assert.ok(a.l>0&&a.r<w&&a.t>0&&a.b<h,name+': on the picture')
@@ -186,6 +188,9 @@ test('all eight lanterns can be counted, whatever the shape of the screen',()=>{
       }
     }
   }
+})
+test('the beams are above our eyes, so we see them from below, and not their upper sides',()=>{
+  for(let r=1/3;r<4.02;r*=1.01){const p=place(Math.round(r*1000),1000);assert.ok(p.low-p.above>.2,'at '+r.toFixed(2)+' to 1: '+(p.low-p.above).toFixed(2))}
 })
 test('everything stands in the one perspective: what is further away is smaller and lies inside what is nearer',()=>{
   for(const [w,h] of shapes){
@@ -230,7 +235,10 @@ test('a foot on the ground stays where it stands, and nothing jumps',()=>{
         const [a,b]=[joints[f.side].knee,bones[f.side].knee];assert.ok(Math.hypot(a[0]-b[0],a[1]-b[1])<.03,'knee at '+t)
         assert.ok(Math.abs(f.turn-old.turn)<.22,'turns at '+t)
       }
-assert.ok(f.ankle[1]>f.ground+.05*size-1e-9&&f.heel[1]>f.ground-.012,'under the ground at '+t.toFixed(3))
+      assert.ok(f.ankle[1]>f.ground+.05*size-1e-9&&f.heel[1]>f.ground-.012&&f.toe[1]>f.ground-.002,'under the ground at '+t.toFixed(3))
+      // The toes stay on it until the foot has left it, and never fly off the foot.
+      if(f.down&&f.turn<-.1)assert.ok(near(f.toe[1],f.ground,.002),'toes in the air at '+t.toFixed(3))
+      if(old)assert.ok(Math.hypot(...[0,1,2].map(i=>f.toe[i]-old.toe[i]))<.09,'toes at '+t.toFixed(3))
     }
     assert.ok(now.feet.some(f=>f.down),'both feet up at '+t)
     was=now;bones=joints
@@ -242,7 +250,7 @@ test('the leg that stays back never looks much longer than one that stands, on t
     for(let t=49;t<54.4;t+=1/60){
       // From the hem of the coat to the sole, against a leg that stands straight.
       const at=see(p,forward*Math.min(1,(t-story.sinks[1])/17)**1.35),f=figure(t),k=at(1,0,f.z)[0]-at(0,0,f.z)[0],hem=at(0,f.base+f.up*size,f.z)[1]+.229*size*k
-      for(const o of f.feet){const sole=Math.max(at(...o.heel)[1],at(...o.toe)[1]);if(sole<h)assert.ok((sole-hem)/(.271*size*k)<1.6,w+'x'+h+' at '+t.toFixed(2))}
+      for(const o of f.feet){const sole=Math.max(at(...o.heel)[1],at(...o.ball)[1],at(...o.toe)[1]);if(sole<h)assert.ok((sole-hem)/(.271*size*k)<1.6,w+'x'+h+' at '+t.toFixed(2))}
     }
   }
 })
