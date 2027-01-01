@@ -153,3 +153,13 @@ test('without the tree he looks down at the town and never up in awe',async()=>{
   const turns=span(47.7,54,.3).reverse().map(tree=>follow(54,16/9,pose(),false,tree).turn)
   assert.ok(turns[0]>-3&&turns.at(-1)<-10,turns.join())
 })
+
+test('the pencil’s shadow lies still on the hill once the pencil is out of the picture',async()=>{
+  const film=new Opus(new Canvas,art);film.resize(w,h);const {stage}=film;stage.ready()
+  // How far its upper end swings to and fro in one picture of the film. That end throws the shadow.
+  const end=b=>{stage.pose(b,false);const {position:p,rotation:r}=stage.pencil;return p.z+21*Math.cos(r.z)*Math.sin(r.x)}
+  const swing=(from,to)=>{let most=0;for(let b=from;b+1/24<to;b+=1/24)most=Math.max(most,Math.abs(end(b+1/24)-end(b)));return most}
+  // From its first stroke on the second line to the cut. The first line is written in full view.
+  const hidden=swing(15.16,15.4),seen=swing(12.2,13)
+  assert.ok(hidden<.05,'it swings by '+hidden.toFixed(2));assert.ok(seen>.3,'it no longer writes: '+seen.toFixed(2))
+})

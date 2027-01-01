@@ -183,3 +183,35 @@ test('A jump into the interview takes one seek at any speed',t=>{
   }
   t.after(()=>{delete globalThis.window;delete globalThis.document})
 })
+
+test('A clip that didn’t load is asked for again, at once when the connection is back',async t=>{
+  t.mock.timers.enable({apis:['setTimeout']})
+  let loads=0
+  const heard={},v=Object.assign(new EventTarget(),{readyState:0,currentTime:0,paused:true,error:null,
+    play(){this.paused=false;return Promise.resolve()},pause(){this.paused=true},
+    load(){loads++;this.error=null}})
+  const fail=()=>{v.readyState=0;v.error=new Error('no connection');v.dispatchEvent(new Event('error'))}
+  globalThis.document={createElement:()=>v};globalThis.window={setTimeout}
+  globalThis.addEventListener=(name,f)=>{heard[name]=f}
+  t.after(()=>{delete globalThis.window;delete globalThis.document;delete globalThis.addEventListener})
+  const clip=new Footage('film/clip.mp4',25,218),ready=clip.prepare()
+  fail();await ready
+  assert.equal(clip.frame('poster',false),'poster','the film goes on with the still picture')
+  t.mock.timers.tick(999);assert.equal(loads,0)
+  t.mock.timers.tick(1);assert.equal(loads,1)
+  // Each pause is twice as long as the one before, up to a minute.
+  for(const wait of [2,4,8,16,32,60,60]){
+    fail();const before=loads
+    t.mock.timers.tick(wait*1000-1);assert.equal(loads,before);t.mock.timers.tick(1);assert.equal(loads,before+1,wait+' s')
+  }
+  fail();const before=loads
+  heard.online();assert.equal(loads,before+1)
+  t.mock.timers.tick(120_000);assert.equal(loads,before+1,'and not a second time')
+  // It joins the score where that is now, also when the film stands still there.
+  let drawn=0
+  v.error=new Error('no connection');clip.sync(3,false,()=>drawn++);v.error=null
+  v.readyState=4;v.dispatchEvent(new Event('loadeddata'));assert.equal(drawn,1)
+  clip.sync(4,true,()=>{});assert.equal(v.currentTime,4.02);assert.equal(v.paused,false)
+  assert.equal(clip.frame('poster',false),v)
+  heard.online();assert.equal(loads,before+1,'a clip that is there is left alone')
+})
