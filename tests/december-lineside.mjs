@@ -3,8 +3,9 @@ import test from 'node:test'
 import {cues,speed,way,clacks,lamps,slowdown,ride} from '../src/december/slowdown.ts'
 import {cues as sights,places,light} from '../src/december/lineside.ts'
 import {cues as theft,places as spots,ahead} from '../src/december/vitrine.ts'
-import {cues as story,numbers,primes,checks,lanterns,lightsAt,lands,clear,place,way as beside} from '../src/december/strait.ts'
-import {at as walked,deeper,foot,pose,step,touches} from '../src/december/walker.ts'
+import {cues as story,numbers,primes,checks,lanterns,lightsAt,lands} from '../src/december/strait.ts'
+import {place,see,boxes,gates,hangs,planks,plank,edge,end as shore,forward} from '../src/december/bridge.ts'
+import {at as walked,figure,size,onto,pose,step,touches} from '../src/december/walker.ts'
 import {at,end} from '../src/december/timing.ts'
 import words from '../art/december/captions.json' with {type:'json'}
 const near=(a,b,by=1e-6)=>Math.abs(a-b)<=by,{held,joins,extra,insert}=cues,bar=1.6,nearest=1.4
@@ -170,40 +171,92 @@ test('six lanterns stay lit, two go out, and everything keeps the beat',()=>{
   assert.ok(lands(0)>story.code[0]&&near(lands(41),story.code[1]))
   assert.ok(story.flies<insert.at&&story.back<insert.at+insert.runs)
 })
+const shapes=[[1920,1080],[1911,1335],[1024,768],[1600,900],[2732,2048],[2560,1080],[3440,1440],[3840,1200],[3840,1080],[1920,540],[844,390],[1180,820],[600,600],[1080,1920],[590,1280],[390,844],[430,932],[768,1024],[970,1322]]
+const apart=(a,b)=>Math.max(a.l-b.r,b.l-a.r,a.t-b.b,b.t-a.b)
 test('all eight lanterns can be counted, whatever the shape of the screen',()=>{
-  for(const [w,h] of [[1920,1080],[1911,1335],[1024,768],[2732,2048],[2560,1080],[3440,1440],[844,390],[1180,820],[600,600],[1080,1920],[390,844],[430,932],[768,1024],[970,1322]]){
-    const free=clear(w,h);assert.equal(free.length,checks.all);assert.ok(Math.min(...free)>.2,w+'x'+h+' '+free.map(v=>v.toFixed(2)))
-  }
-})
-const shapes=[[1920,1080],[1911,1335],[1024,768],[1600,900],[2560,1080],[3440,1440],[844,390],[600,600],[1080,1920],[390,844],[768,1024]]
-test('the person comes in from outside the picture and through the first tower between its posts',()=>{
-  for(const [w,h] of shapes){
-    const p=place(w,h),x=(z,x)=>p.vx+(p.off+x*p.half)/z,half=z=>p.high*.4*.16/z,post=p.m*.0085/1.15,name=w+'x'+h
-    const first=walked(story.walks[0]);assert.ok(x(first,beside)-half(first)>w,name)
-    for(let z=1.15;z<=walked(story.snows+.8);z+=.01){
-      assert.ok(x(z,beside)-half(z)>x(1.15,-1.07)+post,name+' '+z.toFixed(2));assert.ok(x(z,beside)+half(z)<x(1.15,1.07)-post,name+' '+z.toFixed(2))
+  // The real screens, and everything between 1:3 and 4:1 in small steps.
+  const every=[...shapes];for(let r=1/3;r<4.02;r*=1.01)every.push([Math.round(r*1000),1000])
+  for(const [w,h] of every)for(const on of [0,forward/2,forward]){
+    const p=place(w,h),all=boxes(p,on),lamps=all.filter(b=>b.kind==='lantern'),name=w+'x'+h+' after '+on;assert.equal(lamps.length,checks.all)
+    for(const a of lamps){
+      assert.ok(a.l>0&&a.r<w&&a.t>0&&a.b<h,name+': on the picture')
+      // Whatever hangs or stands nearer leaves it free, and so does every other lantern.
+      for(const b of all)if(b!==a&&(b.z<=a.z||b.kind==='lantern'))assert.ok(apart(a,b)>0,name+': the '+b.kind+' of gate '+b.i+' before a lantern of gate '+a.i+' '+apart(a,b).toFixed(2))
+      for(let i=0;i<gates.length;i++){
+        const {z0,z1,at:low}=hangs(i);if(z0>a.z)continue
+        for(let v=0;v<=1;v+=.02){const z=z0+(z1-z0)*v;if(z>a.z)break;for(const s of [-1,1]){const [x,y]=see(p,on)(s*p.out,low(p,v),z);assert.ok(x<a.l||x>a.r||y<a.t||y>a.b,name+': a cable before a lantern of gate '+a.i)}}
+      }
     }
   }
+})
+test('the beams are above our eyes, so we see them from below, and not their upper sides',()=>{
+  for(let r=1/3;r<4.02;r*=1.01){const p=place(Math.round(r*1000),1000);assert.ok(p.low-p.above>.2,'at '+r.toFixed(2)+' to 1: '+(p.low-p.above).toFixed(2))}
+})
+test('everything stands in the one perspective: what is further away is smaller and lies inside what is nearer',()=>{
+  for(const [w,h] of shapes){
+    const p=place(w,h),at=see(p),name=w+'x'+h
+    // The painted edges of the quay and of the town are where the boards begin and end.
+    assert.ok(near(at(0,0,edge)[1],p.quay,1e-6)&&near(at(0,0,edge*shore)[1],p.shore,1e-6),name)
+    for(let i=1;i<planks;i++)assert.ok(plank(i).near>plank(i-1).far&&at(0,0,plank(i).near)[1]<at(0,0,plank(i-1).far)[1],name+' plank '+i)
+    for(const on of [0,forward]){
+      const posts=boxes(p,on).filter(b=>b.kind==='post')
+      for(let i=1;i<gates.length;i++){const [L,R]=posts.filter(b=>b.i===i-1),[l,r]=posts.filter(b=>b.i===i);assert.ok(l.l>L.l&&r.r<R.r&&l.r-l.l<L.r-L.l,name+' gate '+i)}
+      for(const b of posts.slice(0,2))assert.ok(b.l>0&&b.r<w,name+': the first gate is on the picture')
+    }
+  }
+})
+test('the person comes in from outside the picture, and goes along the middle of the boards through the first gate',()=>{
+  for(const [w,h] of shapes){
+    const p=place(w,h),on=t=>forward*Math.min(1,Math.max(0,(t-story.sinks[1])/17))**1.35,name=w+'x'+h
+    const f=figure(story.walks[0]+1/60);assert.ok(see(p,on(story.walks[0]))(0,f.base+size*1.03,f.z)[1]>h,name+': not yet on the picture')
+    for(let t=onto;t<=story.snows+.8;t+=1/30){
+      const f=figure(t),wide=.34
+      assert.ok(Math.abs(f.over)+wide<p.half&&Math.abs(f.over)+wide<p.out-p.post/2,name+': between the posts')
+      // The head stays below the lanterns as long as they are counted.
+      const head=see(p,on(t))(0,f.base+size*1.03,f.z)[1]
+      assert.ok(Math.max(...boxes(p,on(t)).filter(b=>b.kind==='lantern').map(b=>b.b))<head,name+' at '+t.toFixed(2))
+    }
+  }
+  assert.ok(walked(story.snows+.8)>gates[0],'through the first gate before the snow')
 })
 test('a foot on the ground stays where it stands, and nothing jumps',()=>{
-  const go=step.long/step.every,frame=1/60;let was
+  const frame=1/60;let was,bones
   for(let t=47;t<54.4;t+=frame){
-    const now=pose(t)
-    for(const l of now.legs){
-      const old=was?.legs[l.side]
+    const now=figure(t),joints=pose(t).legs
+    for(const f of now.feet){
+      const old=was?.feet[f.side]
       if(old){
-        if(l.down&&old.down)assert.ok(Math.abs(l.on+go*frame-old.on)<1e-9,'slides at '+t)
-        for(const part of ['knee','ankle'])assert.ok(Math.hypot(l[part][0]-old[part][0],l[part][1]-old[part][1])<.03,part+' at '+t)
-        assert.ok(Math.abs(l.turn-old.turn)<.22,'turns at '+t)
+        if(f.down&&old.down){
+          // The sole rolls, but the place it stands on does not move.
+          const place=(who,legs)=>who.z+legs[f.side].on*size;assert.ok(near(place(now,joints),place(was,bones),1e-9),'slides at '+t)
+          assert.equal(f.ground,old.ground);assert.equal(f.x,old.x)
+        }
+        assert.ok(Math.hypot(...[0,1,2].map(i=>f.ankle[i]-old.ankle[i]))<.075,'ankle at '+t)
+        const [a,b]=[joints[f.side].knee,bones[f.side].knee];assert.ok(Math.hypot(a[0]-b[0],a[1]-b[1])<.03,'knee at '+t)
+        assert.ok(Math.abs(f.turn-old.turn)<.22,'turns at '+t)
       }
-      assert.ok(l.ankle[1]>.05,'under the ground at '+t)
+      assert.ok(f.ankle[1]>f.ground+.05*size-1e-9&&f.heel[1]>f.ground-.012&&f.toe[1]>f.ground-.002,'under the ground at '+t.toFixed(3))
+      // The toes stay on it until the foot has left it, and never fly off the foot.
+      if(f.down&&f.turn<-.1)assert.ok(near(f.toe[1],f.ground,.002),'toes in the air at '+t.toFixed(3))
+      if(old)assert.ok(Math.hypot(...[0,1,2].map(i=>f.toe[i]-old.toe[i]))<.09,'toes at '+t.toFixed(3))
     }
-    assert.ok(now.legs.some(l=>l.down),'both feet up at '+t)
-    was=now
+    assert.ok(now.feet.some(f=>f.down),'both feet up at '+t)
+    was=now;bones=joints
+  }
+})
+test('the leg that stays back never looks much longer than one that stands, on the step as on the boards',()=>{
+  for(const [w,h] of shapes){
+    const p=place(w,h)
+    for(let t=49;t<54.4;t+=1/60){
+      // From the hem of the coat to the sole, against a leg that stands straight.
+      const at=see(p,forward*Math.min(1,(t-story.sinks[1])/17)**1.35),f=figure(t),k=at(1,0,f.z)[0]-at(0,0,f.z)[0],hem=at(0,f.base+f.up*size,f.z)[1]+.229*size*k
+      for(const o of f.feet){const sole=Math.max(at(...o.heel)[1],at(...o.ball)[1],at(...o.toe)[1]);if(sole<h)assert.ok((sole-hem)/(.271*size*k)<1.6,w+'x'+h+' at '+t.toFixed(2))}
+    }
   }
 })
 test('the soles come down three to a bar, and the first step on the boards is on a downbeat',()=>{
   const all=touches(47,54.4);assert.equal(all[1],48)
   for(const [i,t] of all.entries())assert.ok(near(t,48+(i-1)*1.6/3,2e-3))
-  const boards=all.find(t=>walked(t)+foot(Math.round((t-48)/step.every)%2,t).on*deeper>=1);assert.ok(near((boards-48)%1.6,0,2e-3)||near((boards-48)%1.6,1.6,2e-3),String(boards))
+  const sole=t=>figure(t+1e-3).feet[Math.round((t-step.from)/step.every)&1],boards=all.find(t=>sole(t).heel[2]>=plank(0).near)
+  assert.ok(near(boards,onto,2e-3)&&near((boards-48)/1.6,Math.round((boards-48)/1.6),2e-3),String(boards));assert.equal(sole(boards).ground,0)
 })
